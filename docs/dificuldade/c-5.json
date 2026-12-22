@@ -1,0 +1,209 @@
+{
+  "id": "c-5",
+  "facil": {
+    "visao_geral": "O cartório precisa apurar as urnas: ler os números do texto, achar os pares que somam o alvo e imprimi-los do maior para o menor, sem deixar sobrar memória. É uma linha de montagem com quatro estações que você já construiu nas tarefas anteriores (o vetor que cresce, os dois dedos, a lista invertida e a limpeza). Agora elas precisam trabalhar juntas e aguentar texto com lixo, falta de memória e números gigantes. Se cada estação já faz bem o seu trabalho, o desafio é a ligação entre elas e o cuidado de não deixar nada pelo caminho.",
+    "pre_requisitos": [
+      "O vetor que cresce com realloc (c-1): incluir devolve 1 ou 0, e liberar devolve o bloco.",
+      "A busca de pares com dois dedos em uma lista ordenada (c-2).",
+      "Inverter uma lista ligada trocando setas (c-3) e liberar uma lista nó a nó (c-4).",
+      "qsort(vetor, quantidade, tamanho de cada item, comparador) ordena um vetor.",
+      "strtol lê um número de um texto e diz onde parou."
+    ],
+    "codigo_inicial": [
+      "/* Etapa 1 · Juntar as quatro peças (incluir, achar_pares, inverter, liberar) e apurar sem vazar memória.\n   Quase tudo já está aqui, com os defeitos do original resolvidos de um jeito simples; troque cada ____ pelo que falta.\n   Dica de ordem: ler os números -> ordenar -> achar os pares -> inverter -> imprimir -> liberar tudo. */\ntypedef struct { int *v; int n, cap; } Vetor;\nstruct par { int a, b; struct par *prox; };\n\n/* Peça da tarefa 1: acrescenta x e dobra a capacidade quando enche. */\nint incluir(Vetor *a, int x)\n{\n    if (a->n == a->cap) {\n        a->cap = a->cap ? a->cap * 2 : 2;\n        a->v = realloc(a->v, a->cap * sizeof(int));\n    }\n    a->v[a->n++] = x;\n    return 1;\n}\n\n/* Agora de verdade: devolve o bloco e zera o vetor. (O original só zerava os contadores e vazava.) */\nvoid liberar(Vetor *a)\n{\n    ____(a->v);\n    a->v = NULL;\n    a->n = a->cap = 0;\n}\n\n/* Lê números separados por espaço, tabulação ou quebra de linha, e devolve quantos leu. */\nint ler_urnas(const char *texto, Vetor *a)\n{\n    const char *p = texto;\n\n    while (*p) {\n        incluir(a, atoi(p));\n        /* anda até o fim do número... */\n        while (*p && !isspace((unsigned char)*p)) p++;\n        /* ...e pula os espaços até o próximo */\n        while (*p && isspace((unsigned char)*p)) p++;\n    }\n    return a->n;\n}\n\n/* Comparador do qsort: negativo se x vem antes de y, zero se igual, positivo se depois. */\nint comparar(const void *x, const void *y)\n{\n    return *(const int *)x - *(const int *)y;\n}\n\n/* Tarefa 2: dois dedos. Monta uma lista ligada de pares, acrescentando no FIM (por isso sai em ordem crescente de a). */\nstruct par *achar_pares(const Vetor *o, int alvo, int *erro)\n{\n    struct par *lista = NULL, *ultimo = NULL, *novo;\n    int l = 0, r = o->n - 1;\n\n    *erro = 0;\n    while (l < r) {\n        int soma = o->v[l] + o->v[r];\n        if (soma < alvo) l++;\n        else if (soma > alvo) r--;\n        else {\n            novo = malloc(sizeof *novo);\n            novo->a = o->v[l]; novo->b = o->v[r];\n            novo->prox = NULL;\n            /* primeiro par: vira a cabeça; os outros são engatados depois do último */\n            if (ultimo == NULL) lista = novo;\n            else ultimo->prox = novo;\n            ultimo = novo;\n            l++; r--;\n        }\n    }\n    return lista;\n}\n\n/* Tarefa 3: inverte só trocando setas, agora guardando o próximo antes de virar. */\nstruct par *inverter(struct par *p)\n{\n    struct par *ant = NULL, *prox;\n\n    while (p != NULL) {\n        prox = p->____;\n        p->prox = ant;\n        ant = p;\n        p = prox;\n    }\n    return ant;\n}\n\n/* Tarefa 4: guarda o próximo antes de liberar cada par. */\nvoid liberar_pares(struct par *p)\n{\n    struct par *prox;\n\n    while (p != NULL) {\n        prox = p->prox;\n        ____(p);\n        p = prox;\n    }\n}\n\nvoid apurar(const char *texto, int alvo)\n{\n    Vetor urnas = { NULL, 0, 0 };\n    struct par *pares, *q;\n    int erro = 0;\n\n    ler_urnas(texto, &urnas);\n    qsort(urnas.v, urnas.n, sizeof(int), comparar);\n    pares = achar_pares(&urnas, alvo, &erro);\n    /* A lista saiu em ordem crescente; a apuração imprime do maior para o menor. */\n    pares = ____(pares);\n    for (q = pares; q != NULL; q = q->prox)\n        printf(\"%d + %d\\n\", q->a, q->b);\n    /* Nenhum bloco vivo no fim: os pares e o vetor voltam para o computador. */\n    liberar_pares(pares);\n    liberar(&____);\n}\n",
+      "/* Etapa 2 · Entradas ruins, falta de memória e valores repetidos.\n   Agora a leitura confere o que lê (strtol), o malloc pode falhar, e 5 5 5 5 só vale uma vez. Troque cada ____. */\ntypedef struct { int *v; int n, cap; } Vetor;\nstruct par { int a, b; struct par *prox; };\n\n/* Da tarefa 1: realloc seguro (resultado em outra variável). */\nint incluir(Vetor *a, int x)\n{\n    int cap, *novo;\n\n    if (a->n == a->cap) {\n        cap = a->cap ? a->cap * 2 : 2;\n        novo = realloc(a->v, (size_t)cap * sizeof(int));\n        if (novo == NULL) return 0;       /* falta de memória: o vetor continua como estava */\n        a->v = novo;\n        a->cap = cap;\n    }\n    a->v[a->n++] = x;\n    return 1;\n}\n\nvoid liberar(Vetor *a)\n{\n    free(a->v);\n    a->v = NULL;\n    a->n = a->cap = 0;\n}\n\n/* Agora com validação: devolve quantos leu, ou -1 (com o vetor liberado) se algo der errado. */\nint ler_urnas(const char *texto, Vetor *a)\n{\n    const char *p = texto;\n    char *fim;\n    long x;\n\n    for (;;) {\n        while (*p && isspace((unsigned char)*p)) p++;    /* pula qualquer espaço em branco */\n        if (*p == '\\0') break;                           /* acabou o texto */\n        /* strtol lê um número e põe em \"fim\" o ponto onde parou de entender. */\n        x = strtol(p, &fim, ____);          /* 10 = números comuns (base decimal) */\n        /* fim == p: nem começou um número. *fim sem espaço: sobrou lixo grudado (\"7x\"). */\n        if (fim == ____ || (*fim && !isspace((unsigned char)*fim))\n            || x < INT_MIN || x > INT_MAX || !incluir(a, (int)x)) {\n            liberar(a);\n            return -1;\n        }\n        p = fim;\n    }\n    return a->n;\n}\n\nint comparar(const void *x, const void *y)\n{\n    return *(const int *)x - *(const int *)y;\n}\n\nvoid liberar_pares(struct par *p)\n{\n    struct par *prox;\n\n    while (p != NULL) {\n        prox = p->prox;\n        free(p);\n        p = prox;\n    }\n}\n\n/* Agora confere o malloc, pula repetidos e, se faltar memória, desfaz o que já fez. */\nstruct par *achar_pares(const Vetor *o, int alvo, int *erro)\n{\n    struct par *lista = NULL, *ultimo = NULL, *novo;\n    int l = 0, r = o->n - 1;\n\n    *erro = 0;\n    while (l < r) {\n        int soma = o->v[l] + o->v[r];\n        if (soma < alvo) l++;\n        else if (soma > alvo) r--;\n        else {\n            novo = malloc(sizeof *novo);\n            if (novo == ____) {              /* faltou memória no meio da construção */\n                liberar_pares(lista);        /* desfaz os nós já criados */\n                *erro = 1;\n                return NULL;\n            }\n            novo->a = o->v[l]; novo->b = o->v[r];\n            novo->prox = NULL;\n            if (ultimo == NULL) lista = novo;\n            else ultimo->prox = novo;\n            ultimo = novo;\n            /* pula os valores repetidos, sem sair da lista */\n            do l++; while (l < r && o->v[l] == o->v[l - ____]);\n            do r--; while (l < r && o->v[r] == o->v[r + 1]);\n        }\n    }\n    return lista;\n}\n\nstruct par *inverter(struct par *p)\n{\n    struct par *ant = NULL, *prox;\n\n    while (p != NULL) {\n        prox = p->prox;\n        p->prox = ant;\n        ant = p;\n        p = prox;\n    }\n    return ant;\n}\n\nvoid apurar(const char *texto, int alvo)\n{\n    Vetor urnas = { NULL, 0, 0 };\n    struct par *pares, *q;\n    int n, erro;\n\n    n = ler_urnas(texto, &urnas);\n    if (n < 0) {                             /* lixo no texto: a leitura já liberou o vetor */\n        printf(\"urna invalida\\n\");\n        return;\n    }\n    qsort(urnas.v, urnas.n, sizeof(int), comparar);\n    pares = achar_pares(&urnas, alvo, &erro);\n    if (erro) {                              /* achar_pares já liberou os pares */\n        printf(\"____\\n\");\n        liberar(&urnas);\n        return;\n    }\n    pares = inverter(pares);\n    for (q = pares; q != NULL; q = q->prox)\n        printf(\"%d + %d\\n\", q->a, q->b);\n    liberar_pares(pares);\n    liberar(&urnas);\n}\n",
+      "/* Etapa 3 · Extremos e escala: int no limite, cem mil urnas, separadores variados.\n   Três contas ainda podem estourar o int: dobrar a capacidade, subtrair no comparador e somar o par. Troque cada ____. */\ntypedef struct { int *v; int n, cap; } Vetor;\nstruct par { int a, b; struct par *prox; };\n\n/* Da tarefa 1: realloc seguro (resultado em outra variável). */\nint incluir(Vetor *a, int x)\n{\n    int cap, *novo;\n\n    if (a->n == a->cap) {\n        /* dobrar e multiplicar por sizeof(int) tem de caber num int: senão, recuse sem chamar o realloc */\n        if (a->cap > INT_MAX / 2 / (int)sizeof(int)) return ____;\n        cap = a->cap ? a->cap * 2 : 2;\n        novo = realloc(a->v, (size_t)cap * sizeof(int));\n        if (novo == NULL) return 0;       /* falta de memória: o vetor continua como estava */\n        a->v = novo;\n        a->cap = cap;\n    }\n    a->v[a->n++] = x;\n    return 1;\n}\n\nvoid liberar(Vetor *a)\n{\n    free(a->v);\n    a->v = NULL;\n    a->n = a->cap = 0;\n}\n\n/* Agora com validação: devolve quantos leu, ou -1 (com o vetor liberado) se algo der errado. */\nint ler_urnas(const char *texto, Vetor *a)\n{\n    const char *p = texto;\n    char *fim;\n    long x;\n\n    for (;;) {\n        while (*p && isspace((unsigned char)*p)) p++;    /* pula qualquer espaço em branco */\n        if (*p == '\\0') break;                           /* acabou o texto */\n        /* strtol lê um número e põe em \"fim\" o ponto onde parou de entender. */\n        x = strtol(p, &fim, 10);\n        /* fim == p: nem começou um número. *fim sem espaço: sobrou lixo grudado (\"7x\"). */\n        if (fim == p || (*fim && !isspace((unsigned char)*fim))\n            || x < INT_MIN || x > INT_MAX || !incluir(a, (int)x)) {\n            liberar(a);\n            return -1;\n        }\n        p = fim;\n    }\n    return a->n;\n}\n\n/* Subtrair dois int pode estourar (2147483647 - (-1)). Comparar nunca estoura: (a > b) vale 1 ou 0. */\nint comparar(const void *x, const void *y)\n{\n    int a = *(const int *)x, b = *(const int *)y;\n    return (a > b) - (____);\n}\n\nvoid liberar_pares(struct par *p)\n{\n    struct par *prox;\n\n    while (p != NULL) {\n        prox = p->prox;\n        free(p);\n        p = prox;\n    }\n}\n\n/* Agora confere o malloc, pula repetidos e, se faltar memória, desfaz o que já fez. */\nstruct par *achar_pares(const Vetor *o, int alvo, int *erro)\n{\n    struct par *lista = NULL, *ultimo = NULL, *novo;\n    int l = 0, r = o->n - 1;\n\n    *erro = 0;\n    while (l < r) {\n        long long soma = (____)o->v[l] + o->v[r];   /* a soma de dois int cabe em 64 bits */\n        if (soma < alvo) l++;\n        else if (soma > alvo) r--;\n        else {\n            novo = malloc(sizeof *novo);\n            if (novo == NULL) {              /* faltou memória no meio da construção */\n                liberar_pares(lista);        /* desfaz os nós já criados */\n                *erro = 1;\n                return NULL;\n            }\n            novo->a = o->v[l]; novo->b = o->v[r];\n            novo->prox = NULL;\n            if (ultimo == NULL) lista = novo;\n            else ultimo->prox = novo;\n            ultimo = novo;\n            /* pula os valores repetidos, sem sair da lista */\n            do l++; while (l < r && o->v[l] == o->v[l - 1]);\n            do r--; while (l < r && o->v[r] == o->v[r + 1]);\n        }\n    }\n    return lista;\n}\n\nstruct par *inverter(struct par *p)\n{\n    struct par *ant = NULL, *prox;\n\n    while (p != NULL) {\n        prox = p->prox;\n        p->prox = ant;\n        ant = p;\n        p = prox;\n    }\n    return ant;\n}\n\nvoid apurar(const char *texto, int alvo)\n{\n    Vetor urnas = { NULL, 0, 0 };\n    struct par *pares, *q;\n    int n, erro;\n\n    n = ler_urnas(texto, &urnas);\n    if (n < 0) {                             /* lixo no texto: a leitura já liberou o vetor */\n        printf(\"urna invalida\\n\");\n        return;\n    }\n    qsort(urnas.v, urnas.n, sizeof(int), comparar);\n    pares = achar_pares(&urnas, alvo, &erro);\n    if (erro) {                              /* achar_pares já liberou os pares */\n        printf(\"sem memoria\\n\");\n        liberar(&urnas);\n        return;\n    }\n    pares = inverter(pares);\n    for (q = pares; q != NULL; q = q->prox)\n        printf(\"%d + %d\\n\", q->a, q->b);\n    liberar_pares(pares);\n    liberar(&urnas);\n}\n"
+    ],
+    "passos": [
+      {
+        "etapa": 1,
+        "titulo": "A linha de montagem",
+        "explicacao": "A apuração faz cinco coisas, sempre nesta ordem: (1) ler os números do texto para o vetor, (2) ordenar o vetor, (3) montar a lista de pares, (4) inverter a lista, (5) imprimir e liberar tudo. Escreva cada passo como um comentário em apurar() e depois preencha uma linha por vez.",
+        "exemplo_minimo": "/* 1 ler  2 ordenar  3 pares  4 inverter  5 imprimir e liberar */"
+      },
+      {
+        "etapa": 1,
+        "titulo": "Ordenar com qsort",
+        "explicacao": "qsort(início, quantos, bytes de cada item, comparador) reorganiza o vetor em ordem crescente. O comparador recebe dois endereços genéricos (const void *); converta-os para const int * e leia o valor com *. Devolva negativo, zero ou positivo.",
+        "exemplo_minimo": "int menor_primeiro(const void *x, const void *y) {\n  return *(const int *)x - *(const int *)y;\n}\nqsort(v, n, sizeof(int), menor_primeiro);"
+      },
+      {
+        "etapa": 1,
+        "titulo": "Ligar a lista de pares na ordem certa",
+        "explicacao": "Os dois dedos geram os pares do menor para o maior valor de a. Para a lista sair nessa ordem, cada par novo vai no FIM (guarde o último). Como a apuração imprime do maior para o menor, depois você chama inverter(), que só vira os engates.",
+        "exemplo_minimo": "if (ultimo == NULL) lista = novo;   /* primeiro par */\nelse ultimo->prox = novo;          /* os outros, no fim */\nultimo = novo;"
+      },
+      {
+        "etapa": 1,
+        "titulo": "Liberar tudo, na ordem do dono",
+        "explicacao": "Cada estação criou algo: o vetor (liberar), cada par (liberar_pares). No fim de apurar, os dois precisam ser devolvidos, e liberar_pares precisa guardar o próximo antes de dar free. O teste confere que nenhum bloco ficou vivo.",
+        "exemplo_minimo": "liberar_pares(pares);\nliberar(&urnas);"
+      },
+      {
+        "etapa": 2,
+        "titulo": "Ler com cuidado: strtol",
+        "explicacao": "atoi aceita lixo e devolve 0 sem avisar. strtol(texto, &fim, 10) lê um número e deixa em fim o endereço onde parou: se fim é igual ao começo, não havia número; se logo depois há uma letra, o texto tinha lixo grudado. Pule os espaços em branco (isspace) antes de cada número.",
+        "exemplo_minimo": "char *fim;\nlong x = strtol(\"42abc\", &fim, 10);   /* x = 42, fim aponta para 'a' */"
+      },
+      {
+        "etapa": 2,
+        "titulo": "Se algo deu errado, desfaça tudo",
+        "explicacao": "ler_urnas devolve -1 quando acha lixo, número grande demais ou falta de memória, e nesse caso precisa deixar o vetor liberado (nada de metade das urnas esquecidas). apurar então imprime \"urna invalida\" e termina. O mesmo princípio vale para achar_pares: se o malloc falhar no meio, libere os pares já criados e avise pelo parâmetro erro.",
+        "exemplo_minimo": "if (deu_errado) {\n  liberar(a);\n  return -1;\n}"
+      },
+      {
+        "etapa": 2,
+        "titulo": "Checar o malloc",
+        "explicacao": "malloc devolve NULL se não houver memória. Escrever em NULL derruba o programa. Depois de cada malloc de um par, teste NULL: se for, libere a lista parcial, ponha 1 em *erro e devolva NULL. apurar vê o erro, imprime \"sem memoria\" e libera o vetor.",
+        "exemplo_minimo": "novo = malloc(sizeof *novo);\nif (novo == NULL) { /* desfazer e avisar */ }"
+      },
+      {
+        "etapa": 2,
+        "titulo": "Repetidos entram uma vez",
+        "explicacao": "Com 5 5 5 5 e alvo 10, o par 5 + 5 existe de várias formas, mas deve sair uma vez. É a mesma regra do c-2: depois de usar um par, pule os valores iguais nos dois lados, sempre conferindo l < r antes de ler a lista.",
+        "exemplo_minimo": "do l++; while (l < r && v[l] == v[l - 1]);"
+      },
+      {
+        "etapa": 3,
+        "titulo": "O comparador que não estoura",
+        "explicacao": "Subtrair dois int pode não caber em um int: 2147483647 - (-1) vira um número negativo, e o qsort acha que o maior vem antes. Comparar nunca estoura: (a > b) vale 1 ou 0 e (a < b) também; a diferença deles é 1, 0 ou -1.",
+        "exemplo_minimo": "return (a > b) - (a < b);"
+      },
+      {
+        "etapa": 3,
+        "titulo": "A soma do par em long long",
+        "explicacao": "A mesma conta do c-2: dois int somados podem passar de INT_MAX. Converta um lado para long long antes de somar e compare com o alvo. Isso faz os valores extremos (2147483647 e -2147483648) funcionarem.",
+        "exemplo_minimo": "long long soma = (long long)v[l] + v[r];"
+      },
+      {
+        "etapa": 3,
+        "titulo": "Cem mil urnas e separadores variados",
+        "explicacao": "A leitura precisa aceitar espaço, tabulação e quebra de linha entre os números: isspace reconhece os três. O qsort faz em torno de n vezes log n comparações, e os dois dedos mais n passos: cem mil urnas cabem em menos de 1 segundo. Para não vazar em volume, o vetor e cada par precisam ser liberados exatamente uma vez.",
+        "exemplo_minimo": "while (*p && isspace((unsigned char)*p)) p++;"
+      },
+      {
+        "etapa": 3,
+        "titulo": "Crescer sem estourar o tamanho",
+        "explicacao": "O incluir da etapa 1 dobra a capacidade sem conferir. Para recusar tamanhos gigantes sem chamar o realloc, compare a capacidade com INT_MAX / 2 / sizeof(int) antes de dobrar. Se incluir falhar dentro de ler_urnas, a leitura inteira falha, libera o vetor e devolve -1.",
+        "exemplo_minimo": "if (a->cap > INT_MAX / 2 / (int)sizeof(int)) return 0;"
+      }
+    ],
+    "erros_comuns": [
+      {
+        "padrao": "saída '5 + 5\n3 + 7\n1 + 9",
+        "sintoma": "A saída está no sentido contrário ao esperado (do menor para o maior).",
+        "causa": "A lista de pares sai em ordem crescente e inverter() não foi chamada (ou foi chamada duas vezes).",
+        "como_corrigir": "Chame pares = inverter(pares); uma vez, antes de imprimir."
+      },
+      {
+        "padrao": "ficaram blocos vivos",
+        "sintoma": "A apuração imprime certo, mas o teste acusa blocos vivos no fim.",
+        "causa": "Faltou liberar_pares(pares) ou liberar(&urnas), ou algum caminho de erro (urna inválida, sem memória) saiu sem liberar.",
+        "como_corrigir": "Confira cada return de apurar: todos devem passar pelas liberações."
+      },
+      {
+        "padrao": "passing 'const char **' to parameter of type 'char **' discards qualifiers in nested pointer types",
+        "sintoma": "Aviso de compilação na chamada de strtol.",
+        "causa": "O segundo argumento do strtol é o endereço de uma variável char * (sem const), e você passou o endereço de um const char *.",
+        "como_corrigir": "Declare char *fim; separada do texto e chame strtol(p, &fim, 10); depois use p = fim;."
+      },
+      {
+        "padrao": "ISO C does not allow indirection on operand of type 'const void *'",
+        "sintoma": "Aviso no comparador do qsort.",
+        "causa": "*x lê através de um ponteiro genérico (void *), que não tem tipo.",
+        "como_corrigir": "Converta antes: *(const int *)x."
+      },
+      {
+        "padrao": "ler_urnas devia devolver -1 e liberar o vetor",
+        "sintoma": "O teste do lixo (\"7 x 3\") falha.",
+        "causa": "A leitura com atoi devolveu 0 para o x e seguiu adiante, ou devolveu -1 sem liberar o vetor.",
+        "como_corrigir": "Use strtol; se fim == p ou sobrou lixo, chame liberar(a) e devolva -1."
+      },
+      {
+        "padrao": "AddressSanitizer: SEGV on unknown address 0x000000000000",
+        "sintoma": "O teste de falta de memória derruba o programa.",
+        "causa": "O malloc do par devolveu NULL e o código escreveu em novo->a mesmo assim.",
+        "como_corrigir": "Teste if (novo == NULL) logo depois do malloc."
+      },
+      {
+        "padrao": "saída diferente do gabarito",
+        "sintoma": "O teste de valores extremos ou de cem mil urnas mostra pares errados ou fora de ordem.",
+        "causa": "O comparador subtrai (estoura) ou a soma do par foi feita em int.",
+        "como_corrigir": "Comparador com (a > b) - (a < b) e soma em long long."
+      },
+      {
+        "padrao": "AddressSanitizer: heap-use-after-free",
+        "sintoma": "liberar_pares derruba o programa.",
+        "causa": "Leu p->prox depois de free(p).",
+        "como_corrigir": "Guarde prox = p->prox antes do free."
+      }
+    ],
+    "glossario": [
+      {
+        "termo": "qsort",
+        "definicao": "Função do C que ordena um vetor usando um comparador que você escreve."
+      },
+      {
+        "termo": "comparador",
+        "definicao": "Função que diz qual de dois itens vem antes: negativo, zero ou positivo."
+      },
+      {
+        "termo": "strtol",
+        "definicao": "Lê um número de um texto e informa onde parou, permitindo detectar lixo."
+      },
+      {
+        "termo": "isspace",
+        "definicao": "Diz se um caractere é espaço, tabulação ou quebra de linha."
+      },
+      {
+        "termo": "lista de pares",
+        "definicao": "Lista ligada em que cada nó guarda dois números (a e b) que somam o alvo."
+      },
+      {
+        "termo": "caminho feliz",
+        "definicao": "O percurso em que nada dá errado; os outros caminhos são os de erro."
+      },
+      {
+        "termo": "bloco vivo",
+        "definicao": "Memória pedida com malloc/realloc que ainda não foi liberada."
+      },
+      {
+        "termo": "O(n log n)",
+        "definicao": "Custo de ordenar: cresce um pouco mais rápido que o tamanho da lista."
+      },
+      {
+        "termo": "estouro (overflow)",
+        "definicao": "Conta cujo resultado não cabe no tipo e dá a volta."
+      }
+    ],
+    "solucao_comentada": [
+      "/* Etapa 1 · As quatro peças funcionando juntas (caminho feliz, sem vazamento). */\ntypedef struct { int *v; int n, cap; } Vetor;\nstruct par { int a, b; struct par *prox; };\n\n/* Peça da tarefa 1: acrescenta x e dobra a capacidade quando enche. */\nint incluir(Vetor *a, int x)\n{\n    if (a->n == a->cap) {\n        a->cap = a->cap ? a->cap * 2 : 2;\n        a->v = realloc(a->v, a->cap * sizeof(int));\n    }\n    a->v[a->n++] = x;\n    return 1;\n}\n\n/* Agora de verdade: devolve o bloco e zera o vetor. (O original só zerava os contadores e vazava.) */\nvoid liberar(Vetor *a)\n{\n    free(a->v);\n    a->v = NULL;\n    a->n = a->cap = 0;\n}\n\n/* Lê números separados por espaço, tabulação ou quebra de linha, e devolve quantos leu. */\nint ler_urnas(const char *texto, Vetor *a)\n{\n    const char *p = texto;\n\n    while (*p) {\n        incluir(a, atoi(p));\n        /* anda até o fim do número... */\n        while (*p && !isspace((unsigned char)*p)) p++;\n        /* ...e pula os espaços até o próximo */\n        while (*p && isspace((unsigned char)*p)) p++;\n    }\n    return a->n;\n}\n\n/* Comparador do qsort: negativo se x vem antes de y, zero se igual, positivo se depois. */\nint comparar(const void *x, const void *y)\n{\n    return *(const int *)x - *(const int *)y;\n}\n\n/* Tarefa 2: dois dedos. Monta uma lista ligada de pares, acrescentando no FIM (por isso sai em ordem crescente de a). */\nstruct par *achar_pares(const Vetor *o, int alvo, int *erro)\n{\n    struct par *lista = NULL, *ultimo = NULL, *novo;\n    int l = 0, r = o->n - 1;\n\n    *erro = 0;\n    while (l < r) {\n        int soma = o->v[l] + o->v[r];\n        if (soma < alvo) l++;\n        else if (soma > alvo) r--;\n        else {\n            novo = malloc(sizeof *novo);\n            novo->a = o->v[l]; novo->b = o->v[r];\n            novo->prox = NULL;\n            /* primeiro par: vira a cabeça; os outros são engatados depois do último */\n            if (ultimo == NULL) lista = novo;\n            else ultimo->prox = novo;\n            ultimo = novo;\n            l++; r--;\n        }\n    }\n    return lista;\n}\n\n/* Tarefa 3: inverte só trocando setas, agora guardando o próximo antes de virar. */\nstruct par *inverter(struct par *p)\n{\n    struct par *ant = NULL, *prox;\n\n    while (p != NULL) {\n        prox = p->prox;\n        p->prox = ant;\n        ant = p;\n        p = prox;\n    }\n    return ant;\n}\n\n/* Tarefa 4: guarda o próximo antes de liberar cada par. */\nvoid liberar_pares(struct par *p)\n{\n    struct par *prox;\n\n    while (p != NULL) {\n        prox = p->prox;\n        free(p);\n        p = prox;\n    }\n}\n\nvoid apurar(const char *texto, int alvo)\n{\n    Vetor urnas = { NULL, 0, 0 };\n    struct par *pares, *q;\n    int erro = 0;\n\n    ler_urnas(texto, &urnas);\n    qsort(urnas.v, urnas.n, sizeof(int), comparar);\n    pares = achar_pares(&urnas, alvo, &erro);\n    /* A lista saiu em ordem crescente; a apuração imprime do maior para o menor. */\n    pares = inverter(pares);\n    for (q = pares; q != NULL; q = q->prox)\n        printf(\"%d + %d\\n\", q->a, q->b);\n    /* Nenhum bloco vivo no fim: os pares e o vetor voltam para o computador. */\n    liberar_pares(pares);\n    liberar(&urnas);\n}\n",
+      "/* Etapa 2 · Entradas ruins, falta de memória e valores repetidos. */\ntypedef struct { int *v; int n, cap; } Vetor;\nstruct par { int a, b; struct par *prox; };\n\n/* Da tarefa 1: realloc seguro (resultado em outra variável). */\nint incluir(Vetor *a, int x)\n{\n    int cap, *novo;\n\n    if (a->n == a->cap) {\n        cap = a->cap ? a->cap * 2 : 2;\n        novo = realloc(a->v, (size_t)cap * sizeof(int));\n        if (novo == NULL) return 0;       /* falta de memória: o vetor continua como estava */\n        a->v = novo;\n        a->cap = cap;\n    }\n    a->v[a->n++] = x;\n    return 1;\n}\n\nvoid liberar(Vetor *a)\n{\n    free(a->v);\n    a->v = NULL;\n    a->n = a->cap = 0;\n}\n\n/* Agora com validação: devolve quantos leu, ou -1 (com o vetor liberado) se algo der errado. */\nint ler_urnas(const char *texto, Vetor *a)\n{\n    const char *p = texto;\n    char *fim;\n    long x;\n\n    for (;;) {\n        while (*p && isspace((unsigned char)*p)) p++;    /* pula qualquer espaço em branco */\n        if (*p == '\\0') break;                           /* acabou o texto */\n        /* strtol lê um número e põe em \"fim\" o ponto onde parou de entender. */\n        x = strtol(p, &fim, 10);\n        /* fim == p: nem começou um número. *fim sem espaço: sobrou lixo grudado (\"7x\"). */\n        if (fim == p || (*fim && !isspace((unsigned char)*fim))\n            || x < INT_MIN || x > INT_MAX || !incluir(a, (int)x)) {\n            liberar(a);\n            return -1;\n        }\n        p = fim;\n    }\n    return a->n;\n}\n\nint comparar(const void *x, const void *y)\n{\n    return *(const int *)x - *(const int *)y;\n}\n\nvoid liberar_pares(struct par *p)\n{\n    struct par *prox;\n\n    while (p != NULL) {\n        prox = p->prox;\n        free(p);\n        p = prox;\n    }\n}\n\n/* Agora confere o malloc, pula repetidos e, se faltar memória, desfaz o que já fez. */\nstruct par *achar_pares(const Vetor *o, int alvo, int *erro)\n{\n    struct par *lista = NULL, *ultimo = NULL, *novo;\n    int l = 0, r = o->n - 1;\n\n    *erro = 0;\n    while (l < r) {\n        int soma = o->v[l] + o->v[r];\n        if (soma < alvo) l++;\n        else if (soma > alvo) r--;\n        else {\n            novo = malloc(sizeof *novo);\n            if (novo == NULL) {              /* faltou memória no meio da construção */\n                liberar_pares(lista);        /* desfaz os nós já criados */\n                *erro = 1;\n                return NULL;\n            }\n            novo->a = o->v[l]; novo->b = o->v[r];\n            novo->prox = NULL;\n            if (ultimo == NULL) lista = novo;\n            else ultimo->prox = novo;\n            ultimo = novo;\n            /* pula os valores repetidos, sem sair da lista */\n            do l++; while (l < r && o->v[l] == o->v[l - 1]);\n            do r--; while (l < r && o->v[r] == o->v[r + 1]);\n        }\n    }\n    return lista;\n}\n\nstruct par *inverter(struct par *p)\n{\n    struct par *ant = NULL, *prox;\n\n    while (p != NULL) {\n        prox = p->prox;\n        p->prox = ant;\n        ant = p;\n        p = prox;\n    }\n    return ant;\n}\n\nvoid apurar(const char *texto, int alvo)\n{\n    Vetor urnas = { NULL, 0, 0 };\n    struct par *pares, *q;\n    int n, erro;\n\n    n = ler_urnas(texto, &urnas);\n    if (n < 0) {                             /* lixo no texto: a leitura já liberou o vetor */\n        printf(\"urna invalida\\n\");\n        return;\n    }\n    qsort(urnas.v, urnas.n, sizeof(int), comparar);\n    pares = achar_pares(&urnas, alvo, &erro);\n    if (erro) {                              /* achar_pares já liberou os pares */\n        printf(\"sem memoria\\n\");\n        liberar(&urnas);\n        return;\n    }\n    pares = inverter(pares);\n    for (q = pares; q != NULL; q = q->prox)\n        printf(\"%d + %d\\n\", q->a, q->b);\n    liberar_pares(pares);\n    liberar(&urnas);\n}\n",
+      "/* Etapa 3 · Extremos e escala: int no limite, cem mil urnas, separadores variados. */\ntypedef struct { int *v; int n, cap; } Vetor;\nstruct par { int a, b; struct par *prox; };\n\n/* Da tarefa 1: realloc seguro (resultado em outra variável). */\nint incluir(Vetor *a, int x)\n{\n    int cap, *novo;\n\n    if (a->n == a->cap) {\n        /* dobrar e multiplicar por sizeof(int) tem de caber num int: senão, recuse sem chamar o realloc */\n        if (a->cap > INT_MAX / 2 / (int)sizeof(int)) return 0;\n        cap = a->cap ? a->cap * 2 : 2;\n        novo = realloc(a->v, (size_t)cap * sizeof(int));\n        if (novo == NULL) return 0;       /* falta de memória: o vetor continua como estava */\n        a->v = novo;\n        a->cap = cap;\n    }\n    a->v[a->n++] = x;\n    return 1;\n}\n\nvoid liberar(Vetor *a)\n{\n    free(a->v);\n    a->v = NULL;\n    a->n = a->cap = 0;\n}\n\n/* Agora com validação: devolve quantos leu, ou -1 (com o vetor liberado) se algo der errado. */\nint ler_urnas(const char *texto, Vetor *a)\n{\n    const char *p = texto;\n    char *fim;\n    long x;\n\n    for (;;) {\n        while (*p && isspace((unsigned char)*p)) p++;    /* pula qualquer espaço em branco */\n        if (*p == '\\0') break;                           /* acabou o texto */\n        /* strtol lê um número e põe em \"fim\" o ponto onde parou de entender. */\n        x = strtol(p, &fim, 10);\n        /* fim == p: nem começou um número. *fim sem espaço: sobrou lixo grudado (\"7x\"). */\n        if (fim == p || (*fim && !isspace((unsigned char)*fim))\n            || x < INT_MIN || x > INT_MAX || !incluir(a, (int)x)) {\n            liberar(a);\n            return -1;\n        }\n        p = fim;\n    }\n    return a->n;\n}\n\n/* Subtrair dois int pode estourar (2147483647 - (-1)). Comparar nunca estoura: (a > b) vale 1 ou 0. */\nint comparar(const void *x, const void *y)\n{\n    int a = *(const int *)x, b = *(const int *)y;\n    return (a > b) - (a < b);\n}\n\nvoid liberar_pares(struct par *p)\n{\n    struct par *prox;\n\n    while (p != NULL) {\n        prox = p->prox;\n        free(p);\n        p = prox;\n    }\n}\n\n/* Agora confere o malloc, pula repetidos e, se faltar memória, desfaz o que já fez. */\nstruct par *achar_pares(const Vetor *o, int alvo, int *erro)\n{\n    struct par *lista = NULL, *ultimo = NULL, *novo;\n    int l = 0, r = o->n - 1;\n\n    *erro = 0;\n    while (l < r) {\n        long long soma = (long long)o->v[l] + o->v[r];   /* a soma de dois int cabe em 64 bits */\n        if (soma < alvo) l++;\n        else if (soma > alvo) r--;\n        else {\n            novo = malloc(sizeof *novo);\n            if (novo == NULL) {              /* faltou memória no meio da construção */\n                liberar_pares(lista);        /* desfaz os nós já criados */\n                *erro = 1;\n                return NULL;\n            }\n            novo->a = o->v[l]; novo->b = o->v[r];\n            novo->prox = NULL;\n            if (ultimo == NULL) lista = novo;\n            else ultimo->prox = novo;\n            ultimo = novo;\n            /* pula os valores repetidos, sem sair da lista */\n            do l++; while (l < r && o->v[l] == o->v[l - 1]);\n            do r--; while (l < r && o->v[r] == o->v[r + 1]);\n        }\n    }\n    return lista;\n}\n\nstruct par *inverter(struct par *p)\n{\n    struct par *ant = NULL, *prox;\n\n    while (p != NULL) {\n        prox = p->prox;\n        p->prox = ant;\n        ant = p;\n        p = prox;\n    }\n    return ant;\n}\n\nvoid apurar(const char *texto, int alvo)\n{\n    Vetor urnas = { NULL, 0, 0 };\n    struct par *pares, *q;\n    int n, erro;\n\n    n = ler_urnas(texto, &urnas);\n    if (n < 0) {                             /* lixo no texto: a leitura já liberou o vetor */\n        printf(\"urna invalida\\n\");\n        return;\n    }\n    qsort(urnas.v, urnas.n, sizeof(int), comparar);\n    pares = achar_pares(&urnas, alvo, &erro);\n    if (erro) {                              /* achar_pares já liberou os pares */\n        printf(\"sem memoria\\n\");\n        liberar(&urnas);\n        return;\n    }\n    pares = inverter(pares);\n    for (q = pares; q != NULL; q = q->prox)\n        printf(\"%d + %d\\n\", q->a, q->b);\n    liberar_pares(pares);\n    liberar(&urnas);\n}\n"
+    ]
+  },
+  "dificil": {
+    "codigo_inicial": [
+      "typedef struct { int *v; int n, cap; } Vetor;\nstruct par { int a, b; struct par *prox; };\n\nint incluir(Vetor *a, int x) {}\nvoid liberar(Vetor *a) {}\nint ler_urnas(const char *texto, Vetor *a) {}\nint comparar(const void *x, const void *y) {}\nstruct par *achar_pares(const Vetor *o, int alvo, int *erro) {}\nstruct par *inverter(struct par *p) {}\nvoid liberar_pares(struct par *p) {}\nvoid apurar(const char *texto, int alvo) {}\n",
+      "typedef struct { int *v; int n, cap; } Vetor;\nstruct par { int a, b; struct par *prox; };\n\nint incluir(Vetor *a, int x) {}\nvoid liberar(Vetor *a) {}\nint ler_urnas(const char *texto, Vetor *a) {}\nint comparar(const void *x, const void *y) {}\nstruct par *achar_pares(const Vetor *o, int alvo, int *erro) {}\nstruct par *inverter(struct par *p) {}\nvoid liberar_pares(struct par *p) {}\nvoid apurar(const char *texto, int alvo) {}\n",
+      "typedef struct { int *v; int n, cap; } Vetor;\nstruct par { int a, b; struct par *prox; };\n\nint incluir(Vetor *a, int x) {}\nvoid liberar(Vetor *a) {}\nint ler_urnas(const char *texto, Vetor *a) {}\nint comparar(const void *x, const void *y) {}\nstruct par *achar_pares(const Vetor *o, int alvo, int *erro) {}\nstruct par *inverter(struct par *p) {}\nvoid liberar_pares(struct par *p) {}\nvoid apurar(const char *texto, int alvo) {}\n"
+    ],
+    "desafio_extra": "Apuração sem desperdício: nenhum bloco vivo em nenhum caminho (feliz, urna inválida e sem memória), no máximo 18 chamadas a realloc para as 100.000 urnas, sem usar atoi, sprintf nem funções de texto além de strtol e isspace, e no máximo 120 linhas de código (sem comentários nem linhas em branco). As 100.000 urnas devem ser apuradas em menos de meio segundo.",
+    "restricoes": {
+      "max_tentativas_por_etapa": 6,
+      "c": {
+        "blocos_vivos_final": 0,
+        "max_chamadas_realloc": 18,
+        "funcoes_proibidas": [
+          "atoi",
+          "atol",
+          "sscanf",
+          "sprintf"
+        ],
+        "max_linhas_codigo": 120,
+        "tempo_ms": 500
+      }
+    },
+    "pontos_extra": 300
+  }
+}
