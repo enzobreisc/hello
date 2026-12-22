@@ -758,8 +758,8 @@
       "id": "a2",
       "tipo": "evento",
       "ano": 2005,
-      "fato": "O MySQL 5.0 passou a versão estável em outubro de 2005, com procedures, triggers e views.",
-      "fonte": "https://atmarkit.itmedia.co.jp/fdb/rensai/dbwatch2006/dbwatch200601_1.html",
+      "fato": "O MySQL 5.0 foi declarado estável para produção em 24 de outubro de 2005 (versão 5.0.15), com procedures, triggers e views.",
+      "fonte": "https://betanews.com/2005/10/25/mysql-5-0-ready-for-primetime",
       "nos": [
         "c19b"
       ]
@@ -768,7 +768,7 @@
       "id": "a3",
       "tipo": "cultura",
       "ano": 2004,
-      "fato": "O Orkut foi lançado em janeiro de 2004 e, já no segundo semestre daquele ano, o Brasil tinha 700 mil cadastrados, 51% do total.",
+      "fato": "O Orkut foi lançado em janeiro de 2004 (dia 22 ou 24, conforme a fonte) e, já no segundo semestre daquele ano, o Brasil tinha 700 mil cadastrados, 51% do total.",
       "fonte": "https://canaltech.com.br/redes-sociais/15-anos-do-orkut-a-rede-social-que-ensinou-a-uma-geracao-o-que-e-a-internet-131441/",
       "nos": [
         "c19d"

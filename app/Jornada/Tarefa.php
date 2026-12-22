@@ -5,14 +5,16 @@ namespace App\Jornada;
 /**
  * Uma tarefa de uma fase, lida de docs/tarefas*.json.
  *
- * Campos que o loader não conhece (por exemplo, testes escondidos) ficam em
- * $extras e nunca vão para o navegador: ver paraNavegador().
+ * Campos que o loader não conhece (`solucao`, `testes_arquivo`, `pistas`, testes escondidos)
+ * ficam em $extras e nunca vão para o navegador: ver paraNavegador(). O `fim` e o terminal
+ * de cada etapa também ficam só no servidor.
  */
 final readonly class Tarefa
 {
     /**
-     * @param  array<string, mixed>  $fim
-     * @param  array<string, mixed>  $extras
+     * @param  array<string, mixed>  $fim  só do servidor
+     * @param  list<array<string, mixed>>  $etapas  só do servidor; o navegador recebe etapasParaNavegador()
+     * @param  array<string, mixed>  $extras  `solucao`, `pistas`, `testes_arquivo` e o que for novo no arquivo
      */
     public function __construct(
         public string $id,
@@ -26,6 +28,9 @@ final readonly class Tarefa
         public string $db,
         public string $de,
         public array $fim,
+        public string $historia = '',
+        public string $enunciado = '',
+        public array $etapas = [],
         public array $extras = [],
     ) {}
 
@@ -43,12 +48,64 @@ final readonly class Tarefa
             'versao' => $this->versao,
             'nome' => $this->nome,
             'desc' => $this->desc,
+            'historia' => $this->historia,
+            'enunciado' => $this->enunciado,
             'code' => $this->code,
             'hl' => $this->hl,
             'dt' => $this->dt,
             'db' => $this->db,
             'de' => $this->de,
-            'fim' => $this->fim,
+            'etapas' => $this->etapasParaNavegador(),
         ];
+    }
+
+    /**
+     * Das etapas, só o que o jogador pode ver: o nome de cada teste, sem o terminal esperado,
+     * que é o `fim` daquela etapa.
+     *
+     * @return list<array<string, mixed>>
+     */
+    public function etapasParaNavegador(): array
+    {
+        $saida = [];
+        foreach ($this->etapas as $etapa) {
+            $testes = [];
+            foreach ((array) ($etapa['testes'] ?? []) as $t) {
+                if (is_array($t)) {
+                    $testes[] = ['id' => (string) ($t['id'] ?? ''), 'nome' => (string) ($t['nome'] ?? '')];
+                }
+            }
+            $saida[] = [
+                'n' => (int) ($etapa['n'] ?? 0),
+                'tipo' => (string) ($etapa['tipo'] ?? ''),
+                'titulo' => (string) ($etapa['titulo'] ?? ''),
+                'objetivo' => (string) ($etapa['objetivo'] ?? ''),
+                'testes' => $testes,
+            ];
+        }
+
+        return $saida;
+    }
+
+    /**
+     * Quantas etapas, em ordem, tiveram todos os testes aprovados.
+     *
+     * @param  list<bool>  $passou  um valor por teste, na ordem das etapas
+     */
+    public function etapasConcluidas(array $passou): int
+    {
+        $concluidas = 0;
+        $inicio = 0;
+        foreach ($this->etapas as $etapa) {
+            $quantidade = count((array) ($etapa['testes'] ?? []));
+            $fatia = array_slice($passou, $inicio, $quantidade);
+            if ($quantidade === 0 || count($fatia) < $quantidade || in_array(false, $fatia, true)) {
+                break;
+            }
+            $concluidas++;
+            $inicio += $quantidade;
+        }
+
+        return $concluidas;
     }
 }

@@ -1,0 +1,436 @@
+/* Palcos da abertura e das viagens 1 e 2. Cores e medidas de design/tokens.css (sem identidade nova). */
+
+/* VT323 (SIL OFL 1.1, ver fontes/OFL.txt), hospedada no projeto e recortada para latim: terminais de 1985 e 1989. */
+@font-face {
+    font-family: 'VT323';
+    src: url('./fontes/VT323-Regular.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+.hp-quadro {
+    --hp-tinta: #101218;
+    --hp-papel: #f2f0e8;
+    --hp-ambar: #ffb23e;
+    --hp-fundo-cena: #07090d;
+    --hp-claro: #d5d2e2;
+    --hp-fantasma: #6b7080;
+    --hp-ui: 'Space Grotesk', system-ui, sans-serif;
+    --hp-mono: 'IBM Plex Mono', ui-monospace, monospace;
+    --hp-retro: 'VT323', 'IBM Plex Mono', ui-monospace, monospace;
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: var(--hp-fundo-cena);
+    color: var(--hp-papel);
+    font-family: var(--hp-ui);
+    container-type: inline-size;
+    isolation: isolate;
+    user-select: none;
+}
+
+.hp-quadro > svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.hp-camera {
+    transform-origin: 0 0;
+    transition: transform 1.3s cubic-bezier(0.42, 0, 0.58, 1);
+    will-change: transform;
+}
+
+.hp-luz {
+    transition: fill 0.9s ease, opacity 0.9s ease;
+    pointer-events: none;
+}
+
+.hp-luz.tensa {
+    animation: hp-pulso-tenso 1.1s ease-in-out infinite;
+}
+
+@keyframes hp-pulso-tenso {
+    50% {
+        opacity: 0.08;
+    }
+}
+
+/* Entrada de cada momento: corte com fade curto, como numa cutscene. */
+.hp-entra {
+    animation: hp-entra 0.7s ease both;
+}
+
+@keyframes hp-entra {
+    from {
+        opacity: 0;
+    }
+}
+
+/* ---------- micro-animações de fundo ---------- */
+.hp-gira {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: hp-gira var(--hp-giro, 0.6s) linear infinite;
+}
+
+@keyframes hp-gira {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.hp-pisca {
+    animation: hp-pisca 1.06s steps(1) infinite;
+}
+
+@keyframes hp-pisca {
+    50% {
+        opacity: 0;
+    }
+}
+
+.hp-crt {
+    animation: hp-crt 4.7s linear infinite;
+}
+
+@keyframes hp-crt {
+    0%,
+    100% {
+        opacity: 1;
+    }
+    47% {
+        opacity: 1;
+    }
+    48% {
+        opacity: 0.86;
+    }
+    49% {
+        opacity: 1;
+    }
+    83% {
+        opacity: 0.94;
+    }
+    84% {
+        opacity: 1;
+    }
+}
+
+.hp-varredura {
+    animation: hp-varredura 6s linear infinite;
+}
+
+@keyframes hp-varredura {
+    from {
+        transform: translateY(-40px);
+    }
+    to {
+        transform: translateY(260px);
+    }
+}
+
+.hp-chuva {
+    animation: hp-chuva var(--hp-dur, 0.55s) linear infinite;
+    animation-delay: var(--hp-atraso, 0s);
+}
+
+@keyframes hp-chuva {
+    from {
+        transform: translate(0, -60px);
+    }
+    to {
+        transform: translate(-14px, 380px);
+    }
+}
+
+.hp-gota {
+    animation: hp-gota var(--hp-dur, 5s) ease-in infinite;
+    animation-delay: var(--hp-atraso, 0s);
+}
+
+@keyframes hp-gota {
+    0%,
+    40% {
+        transform: translateY(0);
+        opacity: 0.9;
+    }
+    100% {
+        transform: translateY(220px);
+        opacity: 0;
+    }
+}
+
+.hp-balanca {
+    transform-box: view-box;
+    transform-origin: var(--hp-pivo, 640px 0px);
+    animation: hp-balanca 5.5s ease-in-out infinite alternate;
+}
+
+@keyframes hp-balanca {
+    from {
+        transform: rotate(-2.2deg);
+    }
+    to {
+        transform: rotate(2.2deg);
+    }
+}
+
+.hp-respira {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: hp-respira 4.2s ease-in-out infinite;
+}
+
+@keyframes hp-respira {
+    50% {
+        transform: scaleY(1.012) translateY(-1px);
+    }
+}
+
+.hp-fala {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: hp-fala 0.42s ease-in-out infinite alternate;
+}
+
+@keyframes hp-fala {
+    to {
+        transform: translateY(-3px) rotate(0.6deg);
+    }
+}
+
+.hp-poeira {
+    animation: hp-poeira var(--hp-dur, 14s) ease-in-out infinite alternate;
+    animation-delay: var(--hp-atraso, 0s);
+}
+
+@keyframes hp-poeira {
+    from {
+        transform: translate(0, 0);
+        opacity: 0.15;
+    }
+    50% {
+        opacity: 0.7;
+    }
+    to {
+        transform: translate(var(--hp-dx, 30px), var(--hp-dy, -40px));
+        opacity: 0.2;
+    }
+}
+
+.hp-led {
+    animation: hp-led var(--hp-dur, 0.9s) steps(1) infinite;
+    animation-delay: var(--hp-atraso, 0s);
+}
+
+@keyframes hp-led {
+    0%,
+    100% {
+        opacity: 1;
+    }
+    30% {
+        opacity: 0.15;
+    }
+    55% {
+        opacity: 1;
+    }
+    70% {
+        opacity: 0.2;
+    }
+}
+
+.hp-tremido {
+    animation: hp-tremido 0.12s linear infinite;
+}
+
+@keyframes hp-tremido {
+    25% {
+        transform: translate(1.5px, -1px);
+    }
+    50% {
+        transform: translate(-1px, 1px);
+    }
+    75% {
+        transform: translate(1px, 1.5px);
+    }
+}
+
+.hp-onda {
+    animation: hp-onda 1.6s ease-out infinite;
+    transform-box: fill-box;
+    transform-origin: 0% 50%;
+    animation-delay: var(--hp-atraso, 0s);
+}
+
+@keyframes hp-onda {
+    from {
+        transform: scale(0.3);
+        opacity: 0.9;
+    }
+    to {
+        transform: scale(1.4);
+        opacity: 0;
+    }
+}
+
+.hp-deriva {
+    animation: hp-deriva var(--hp-dur, 40s) linear infinite;
+    animation-delay: var(--hp-atraso, 0s);
+}
+
+@keyframes hp-deriva {
+    from {
+        transform: translateY(0);
+    }
+    to {
+        transform: translateY(-900px);
+    }
+}
+
+/* ---------- camadas em HTML ---------- */
+.hp-interjeicao {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 14%;
+    text-align: center;
+    font: 700 max(36px, 9cqw) / 1 var(--hp-ui);
+    color: var(--hp-papel);
+    -webkit-text-stroke: max(2px, 0.4cqw) var(--hp-tinta);
+    paint-order: stroke fill;
+    pointer-events: none;
+    letter-spacing: -0.02em;
+}
+
+.hp-objeto {
+    position: absolute;
+    left: 50%;
+    top: 8%;
+    width: 40%;
+    transform: translateX(-50%);
+    pointer-events: none;
+}
+
+.hp-objeto svg {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.hp-som {
+    position: absolute;
+    top: max(8px, 1.2cqw);
+    right: max(8px, 1.2cqw);
+    z-index: 3;
+}
+
+.hp-botao {
+    min-height: 48px;
+    padding: 0 max(14px, 1.4cqw);
+    border: 1px solid var(--hp-fantasma);
+    border-radius: 4px;
+    background: rgba(7, 9, 13, 0.72);
+    color: var(--hp-papel);
+    font: 500 max(15px, 1.25cqw) var(--hp-ui);
+    cursor: pointer;
+}
+
+.hp-botao:hover {
+    border-color: var(--hp-papel);
+}
+
+.hp-botao:focus-visible {
+    outline: 3px solid var(--hp-ambar);
+    outline-offset: 2px;
+}
+
+.hp-botao.principal {
+    background: var(--hp-ambar);
+    border-color: var(--hp-ambar);
+    color: var(--hp-tinta);
+    font-weight: 700;
+}
+
+/* Faixas da ida (design/componentes.md: superior 48, inferior 112, #07090D). */
+.hp-faixa-topo,
+.hp-faixa-base {
+    position: absolute;
+    left: 0;
+    right: 0;
+    background: var(--hp-fundo-cena);
+    z-index: 2;
+}
+
+.hp-faixa-topo {
+    top: 0;
+    height: 6%;
+}
+
+.hp-faixa-base {
+    bottom: 0;
+    height: 14%;
+    display: flex;
+    align-items: center;
+    gap: 2.2cqw;
+    padding: 0 2.6cqw;
+}
+
+.hp-ano {
+    font: 600 max(28px, 4.69cqw) / 1 var(--hp-mono);
+    width: 13.3cqw;
+    min-width: 90px;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+}
+
+.hp-legenda {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5cqw;
+    min-width: 0;
+}
+
+.hp-arquivo {
+    font: 600 max(16px, 1.875cqw) / 1 var(--hp-mono);
+    letter-spacing: -0.04em;
+}
+
+.hp-frase {
+    font: 400 max(14px, 1.48cqw) / 1.3 var(--hp-ui);
+    color: var(--hp-claro);
+    transition: opacity 0.6s ease;
+}
+
+.hp-acoes {
+    display: flex;
+    gap: 10px;
+}
+
+.hp-reduzir *,
+.hp-reduzir *::before,
+.hp-reduzir *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+}
+
+.hp-reduzir .hp-camera {
+    transition: none;
+}
+
+.hp-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+.hp-reduzir .hp-entra {
+    animation-duration: 0.5s !important;
+}

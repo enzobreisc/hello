@@ -1,16 +1,27 @@
-import { Head, Link } from '@inertiajs/react';
+import { Head, router, usePage } from '@inertiajs/react';
 
-import Layout from '../componentes/Layout';
+import { CenaDeRoteiro } from '../dialogos';
+import type { ProgressoSalvo, Roteiro } from '../dialogos';
+import { useReduzirMovimento } from '../tema';
+import type { PropsCompartilhadas } from '../tipos';
 
-export default function Final() {
+export default function Final({ roteiro, progresso }: { roteiro: Roteiro; progresso: ProgressoSalvo | null }) {
+    const reduzirMovimento = useReduzirMovimento();
+    const { jogador } = usePage<PropsCompartilhadas>().props;
+
     return (
-        <Layout>
+        <div className="cena-tela">
             <Head title="Final" />
-            <h1>hello, world</h1>
-            <p className="suave">O final do jogo entra aqui.</p>
-            <Link href="/" className="botao secundario">
-                Voltar ao início
-            </Link>
-        </Layout>
+            <CenaDeRoteiro
+                key={roteiro.id}
+                roteiro={roteiro}
+                progresso={progresso}
+                reduzirMovimento={reduzirMovimento}
+                salvarProgresso={jogador !== null}
+                rotuloFinal="Voltar ao início"
+                semIda
+                onFim={() => router.visit('/')}
+            />
+        </div>
     );
 }

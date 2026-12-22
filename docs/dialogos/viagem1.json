@@ -140,7 +140,7 @@
       "cena": "saida",
       "falante": "dalva",
       "emocao": "serio",
-      "texto": "Anote: o EDLIN já vinha no 86-DOS, de 1980, escrito por Tim Paterson. O nome MS-DOS só apareceu em 1981.",
+      "texto": "Anote: o EDLIN foi escrito em 1980 por Tim Paterson, para o 86-DOS. O nome MS-DOS só apareceu em 1981.",
       "acao": "Vira uma página do caderno.",
       "vai_para": "s08"
     },
@@ -788,8 +788,8 @@
       "id": "a6",
       "tipo": "ferramenta",
       "ano": 1980,
-      "fato": "O 86-DOS (QDOS) trouxe o EDLIN já em 1980; o nome MS-DOS veio em 1981.",
-      "fonte": "https://en.wikipedia.org/wiki/86-DOS",
+      "fato": "Tim Paterson escreveu o EDLIN em cerca de duas semanas, em 1980, para o 86-DOS (QDOS) da Seattle Computer Products; a Microsoft rebatizou o sistema como MS-DOS em 1981 e o EDLIN seguiu nas versões 1.0 a 5.0.",
+      "fonte": "https://en.wikipedia.org/wiki/Edlin",
       "nos": [
         "s07"
       ]

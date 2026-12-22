@@ -2,6 +2,7 @@
 
 use App\Contas\Http\VisitanteController;
 use App\Correcao\Http\TentativaController;
+use App\Jornada\Dialogos\Http\ProgressoController;
 use App\Jornada\Http\PaginasController;
 use Illuminate\Support\Facades\Route;
 
@@ -17,3 +18,7 @@ Route::post('/sair', [VisitanteController::class, 'sair'])->name('sair');
 Route::post('/tarefas/{tarefa}/tentativas', [TentativaController::class, 'store'])
     ->middleware(['auth', 'throttle:30,1'])
     ->name('tentativas.store');
+
+Route::post('/roteiros/{roteiro}/progresso', [ProgressoController::class, 'store'])
+    ->middleware(['auth', 'throttle:120,1'])
+    ->name('roteiros.progresso');

@@ -1,0 +1,10 @@
+/**
+ * Registro da abertura (1984 → 1985). O motor de diálogo usa `palcoDaAbertura` com o contrato
+ * de `../palco.ts`; `EsperaDoServidor` é a mesma cena de boot, em laço, para quando o servidor acorda.
+ */
+import type { Palco } from '../palco';
+import PalcoAbertura from './PalcoAbertura';
+
+export const palcoDaAbertura: Palco = PalcoAbertura;
+export { default as EsperaDoServidor } from './EsperaDoServidor';
+export { DURACAO_IDA_ABERTURA } from './IdaAbertura';

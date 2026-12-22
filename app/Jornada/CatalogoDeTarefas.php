@@ -111,7 +111,7 @@ class CatalogoDeTarefas
             throw new ArquivoDeTarefasInvalido("Tarefa sem id na fase {$fase} em {$this->caminho}");
         }
 
-        $conhecidos = ['id', 'versao', 'nome', 'desc', 'code', 'hl', 'dt', 'db', 'de', 'fim'];
+        $conhecidos = ['id', 'versao', 'nome', 'desc', 'historia', 'enunciado', 'etapas', 'code', 'hl', 'dt', 'db', 'de', 'fim'];
 
         return new Tarefa(
             id: $t['id'],
@@ -125,6 +125,9 @@ class CatalogoDeTarefas
             db: (string) ($t['db'] ?? ''),
             de: (string) ($t['de'] ?? ''),
             fim: is_array($t['fim'] ?? null) ? $t['fim'] : [],
+            historia: (string) ($t['historia'] ?? ''),
+            enunciado: (string) ($t['enunciado'] ?? ''),
+            etapas: array_values(array_filter((array) ($t['etapas'] ?? []), 'is_array')),
             extras: array_diff_key($t, array_flip($conhecidos)),
         );
     }

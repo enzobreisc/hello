@@ -1,4 +1,6 @@
 /* Tokens do hello.*: identidade vem do protótipo (docs/prototipo), sem copiar o HTML dele. */
+@import './fontes.css';
+
 :root {
     --fundo: #101218;
     --texto: #f2f0e8;

@@ -1,0 +1,148 @@
+<?php
+
+use App\Correcao\Tentativa;
+use App\Jornada\CatalogoDeTarefas;
+use App\Jornada\Progresso;
+use App\Montador\CorretorAssembly;
+
+function enviar($teste, string $tarefa, string $codigo, string $chave = 'envio-1')
+{
+    return $teste->postJson("/tarefas/{$tarefa}/tentativas", ['codigo' => $codigo, 'chave' => $chave]);
+}
+
+it('a fase 1 tem o CorretorAssembly registrado', function () {
+    expect(config('hello.corretores.1'))->toBe(CorretorAssembly::class);
+});
+
+it('aprova a solução de referência de cada tarefa, com todos os testes e etapas', function (string $id, int $testes) {
+    $this->post('/visitante');
+
+    $r = enviar($this, $id, solucao($id))->assertCreated();
+
+    expect($r->json('situacao'))->toBe('aprovada')
+        ->and($r->json('resultados'))->toHaveCount($testes)
+        ->and(collect($r->json('resultados'))->every(fn ($x) => $x['passou'] === true))->toBeTrue()
+        ->and($r->json('etapas_concluidas'))->toBe(3)
+        ->and($r->json())->not->toHaveKey('fim')
+        ->and($r->json('exemplo.status'))->toBe('concluido')
+        ->and(Progresso::where('tarefa', $id)->count())->toBe(1);
+})->with([['asm-1', 9], ['asm-2', 10], ['asm-3', 10], ['asm-4', 10], ['asm-5', 10]]);
+
+it('cada resultado leva só o nome do teste, se passou e uma mensagem', function () {
+    $this->post('/visitante');
+    $tarefa = app(CatalogoDeTarefas::class)->tarefa('asm-1');
+
+    $r = enviar($this, 'asm-1', $tarefa->code)->assertCreated();
+
+    expect($r->json('situacao'))->toBe('reprovada')
+        ->and($r->json('resultados.0'))->toBe(['nome' => 'soma da lista de exemplo', 'passou' => false, 'mensagem' => 'AX não terminou com o valor esperado.'])
+        ->and(collect($r->json('resultados'))->pluck('nome')->all())->toBe(
+            collect($tarefa->etapasParaNavegador())->pluck('testes')->flatten(1)->pluck('nome')->all(),
+        )
+        ->and($r->json('etapas_concluidas'))->toBe(0)
+        ->and($r->json())->not->toHaveKey('fim');
+});
+
+it('devolve o traço do exemplo visível, que roda no navegador sem falar com o servidor', function () {
+    $this->post('/visitante');
+
+    $r = enviar($this, 'asm-1', solucao('asm-1'))->assertCreated();
+
+    expect($r->json('exemplo'))->toHaveKeys(['versao', 'status', 'instrucoes', 'passos', 'inicial', 'final'])
+        ->and($r->json('exemplo.final.registradores.AX'))->toBe(0x37)
+        ->and($r->json('exemplo.final.instrucoes'))->toBe(28)
+        ->and($r->json('exemplo.passos'))->toHaveCount(28)
+        ->and($r->json('exemplo.inicial.registradores.AX'))->toBe(0);
+});
+
+it('uma etapa conta quando os testes dela e os das anteriores passam', function () {
+    $this->post('/visitante');
+    // asm-1 sem a defesa contra estouro: passa as etapas 1 e 2 e reprova na 3.
+    $codigo = str_replace("        JC   TRAVA\n", '', solucao('asm-1'));
+
+    $r = enviar($this, 'asm-1', $codigo)->assertCreated();
+
+    expect($r->json('situacao'))->toBe('reprovada')
+        ->and($r->json('etapas_concluidas'))->toBe(2)
+        ->and(collect($r->json('resultados'))->pluck('passou')->all())->toBe([true, true, true, true, true, true, false, true, false])
+        ->and(Progresso::count())->toBe(0);
+});
+
+it('código que não monta reprova todos os testes com a linha do erro, sem quebrar', function () {
+    $this->post('/visitante');
+
+    $r = enviar($this, 'asm-1', "DADOS SEGMENT\nDADOS ENDS\nCODIGO SEGMENT\nINICIO: SUB AX, 1\nCODIGO ENDS\n END INICIO")->assertCreated();
+
+    expect($r->json('situacao'))->toBe('reprovada')
+        ->and(collect($r->json('resultados'))->every(fn ($x) => ! $x['passou'] && str_contains($x['mensagem'], 'Linha 4')))->toBeTrue()
+        ->and($r->json('exemplo.status'))->toBe('erro_de_montagem')
+        ->and($r->json('exemplo.erro.linha'))->toBe(4)
+        ->and($r->json('exemplo.passos'))->toBe([]);
+});
+
+it('laço infinito é interrompido em 10 mil instruções e a tentativa termina', function () {
+    $this->post('/visitante');
+    $codigo = "DADOS SEGMENT\nNUMS DW 1\nN EQU 1\nDADOS ENDS\nCODIGO SEGMENT\nINICIO: JMP INICIO\nCODIGO ENDS\n END INICIO";
+
+    $r = enviar($this, 'asm-1', $codigo)->assertCreated();
+
+    expect($r->json('situacao'))->toBe('reprovada')
+        ->and($r->json('exemplo.status'))->toBe('interrompido')
+        ->and($r->json('exemplo.final.instrucoes'))->toBe(10_000)
+        ->and(collect($r->json('resultados'))->every(fn ($x) => str_contains($x['mensagem'], '10.000 instruções')))->toBeTrue();
+});
+
+it('aceita o código com a moldura do editor de época', function () {
+    $this->post('/visitante');
+    $solucao = solucao('asm-1');
+    $emoldurado = "A>EDLIN HELLO.ASM\n*L\n";
+    foreach (explode("\n", rtrim($solucao)) as $i => $linha) {
+        $emoldurado .= sprintf("%8d:%s%s\n", $i + 1, $i === 0 ? '*' : ' ', $linha);
+    }
+    $emoldurado .= "*E\nA>_";
+
+    $r = enviar($this, 'asm-1', $emoldurado)->assertCreated();
+
+    expect($r->json('situacao'))->toBe('aprovada');
+});
+
+it('o envio repetido (200) devolve o mesmo resultado e o exemplo, sem corrigir de novo', function () {
+    $this->post('/visitante');
+
+    $primeira = enviar($this, 'asm-1', solucao('asm-1'), 'mesma')->assertCreated();
+    $segunda = enviar($this, 'asm-1', solucao('asm-1'), 'mesma')->assertOk();
+
+    expect($segunda->json('resultados'))->toBe($primeira->json('resultados'))
+        ->and($segunda->json('exemplo.final.instrucoes'))->toBe(28)
+        ->and(Tentativa::count())->toBe(1);
+});
+
+it('código hostil (UTF-8 inválido, bytes nulos, texto gigante) vira resultado, não erro 500', function (string $codigo) {
+    $this->post('/visitante');
+
+    $r = enviar($this, 'asm-2', $codigo);
+
+    expect($r->status())->toBeIn([201, 422])
+        ->and($r->status() === 201 ? $r->json('situacao') : 'reprovada')->toBe('reprovada');
+})->with([
+    'bytes nulos' => ["DADOS SEGMENT\0\0\nDADOS ENDS\n END"],
+    'símbolos soltos' => ['!@#$%^&*()'],
+    'só comentário' => ['; nada aqui'],
+    'multiplicação que estoura o inteiro do PHP' => [asmFonte('MOV AX, 0FFFFFFFFH*0FFFFFFFFH')],
+    'número gigante' => [asmFonte('MOV AX, '.str_repeat('9', 40))],
+    'unicode' => ["DADOS SEGMENT\nX DB 'çãõ😀'\nDADOS ENDS\nCODIGO SEGMENT\nI: NOP\nCODIGO ENDS\n END I"],
+]);
+
+it('um erro de montagem só com os dados de um teste não revela esses dados', function () {
+    $this->post('/visitante');
+    // O programa monta (DB com números pequenos), mas os testes escondidos trocam NUMS por valores que não cabem em um byte.
+    $codigo = str_replace('NUMS    DW', 'NUMS    DB', solucao('asm-1'));
+
+    $r = enviar($this, 'asm-1', $codigo)->assertCreated();
+    $corpo = collect($r->json('resultados'))->pluck('mensagem')->implode(' | ');
+
+    expect($r->json('situacao'))->toBe('reprovada')
+        ->and($corpo)->toContain('não monta com os dados deste teste')
+        ->and($corpo)->not->toMatch('/\d{3,}/')
+        ->and($corpo)->not->toContain('40000');
+});

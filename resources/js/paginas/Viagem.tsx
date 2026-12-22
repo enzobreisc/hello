@@ -1,22 +1,41 @@
-import { Head, router } from '@inertiajs/react';
+import { Head, router, usePage } from '@inertiajs/react';
 
-import Layout from '../componentes/Layout';
 import { cenaDaViagem } from '../cutscenes/cenas';
+import { CenaDeRoteiro, PalcoPadrao } from '../dialogos';
+import type { ProgressoSalvo, Roteiro } from '../dialogos';
 import { useReduzirMovimento } from '../tema';
+import type { PropsCompartilhadas } from '../tipos';
 
-export default function Viagem({ numero }: { numero: number }) {
+export default function Viagem({
+    numero,
+    proxima,
+    roteiro,
+    progresso,
+}: {
+    /** Fase de onde o jogador sai. */
+    numero: number;
+    /** Fase para onde ele vai (pode pular fases na versão 1) e a linguagem dela. */
+    proxima: { fase: number; linguagem: string | null };
+    roteiro: Roteiro;
+    progresso: ProgressoSalvo | null;
+}) {
     const reduzirMovimento = useReduzirMovimento();
-    const Cena = cenaDaViagem(numero);
+    const { jogador } = usePage<PropsCompartilhadas>().props;
 
     return (
-        <Layout>
+        <div className="cena-tela">
             <Head title={`Viagem ${numero}`} />
-            <h1>Viagem {numero}</h1>
-            {Cena ? (
-                <Cena key={numero} reduzirMovimento={reduzirMovimento} onFim={() => router.visit(`/fase/${numero + 1}`)} />
-            ) : (
-                <p>Esta viagem não existe.</p>
-            )}
-        </Layout>
+            <CenaDeRoteiro
+                key={roteiro.id}
+                roteiro={roteiro}
+                // Ponte da versão 1: ainda sem palco próprio.
+                palco={roteiro.tipo === 'ponte' ? PalcoPadrao : cenaDaViagem(numero)}
+                progresso={progresso}
+                reduzirMovimento={reduzirMovimento}
+                salvarProgresso={jogador !== null}
+                rotuloFinal={proxima.linguagem ? `Começar ${proxima.linguagem}` : 'Continuar'}
+                onFim={() => router.visit(`/fase/${proxima.fase}`)}
+            />
+        </div>
     );
 }

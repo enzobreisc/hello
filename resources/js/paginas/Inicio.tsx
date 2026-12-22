@@ -13,7 +13,7 @@ const epocas = [
     { fase: 6, ext: 'md', ano: 2026, nome: 'Agentes de IA' },
 ];
 
-export default function Inicio() {
+export default function Inicio({ fasesAtivas }: { fasesAtivas: number[] }) {
     const { jogador } = usePage<PropsCompartilhadas>().props;
 
     return (
@@ -33,7 +33,7 @@ export default function Inicio() {
             <section aria-labelledby="epocas">
                 <h2 id="epocas">Ir direto para uma época</h2>
                 <ul className="lista">
-                    {epocas.map((e) => (
+                    {epocas.filter((e) => fasesAtivas.includes(e.fase)).map((e) => (
                         <li key={e.fase}>
                             <Link href={`/fase/${e.fase}`}>
                                 <span className="mono">

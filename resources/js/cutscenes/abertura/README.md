@@ -1,0 +1,44 @@
+# Palcos da abertura e das viagens 1 e 2
+
+Cada palco implementa `PalcoProps` (`../palco.ts`) e cobre os quatro momentos: `saida`, `ida`, `chegada` e `cartoes`.
+
+| Palco | Arquivo | Saída | Ida | Chegada |
+| --- | --- | --- | --- | --- |
+| Abertura (1984 → 1985) | `abertura/PalcoAbertura.tsx` | Loja de componentes, vitrine com o XT, Seu Tadeu, a Profa. Dalva entra pela porta | 30 s: o caderno escrito à mão, três semanas de céu e relógio, a caixa FRÁGIL, o boot até 256K e o túnel de fósforo verde | Laboratório de 1985, manhã, XT com plástico-bolha, rádio, Naldo e Dalva |
+| Viagem 1 (1985 → 1989) | `viagem1/PalcoViagem1.tsx` | Laboratório com chuva, tela `AX=0078`, a folha "existe", a luz apagando | 32 s: o CRT desliga, os anos passam (a etiqueta da revista troca de moeda: Cr$, Cz$, NCz$; sem valores, que ainda não têm fonte), o XT sai, o PC de 1989 entra, o disquete de 5¼, o boot até 640K e o túnel de janelas azuis | Laboratório de 1989, fim de tarde, ventilador de teto, quadro com `realloc`, disquetes, Vânia e Seu Orestes, a página do livro de 1978 |
+| Viagem 2 (1989 → 2000) | `viagem2/PalcoViagem2.tsx` | Laboratório vazio, o conserto do `free`, o disquete "hello.c, NÃO FORMATAR" | 34 s: disquete de 5¼ → 3½ → CD com a memória do Hello subindo, meia-noite (um pulso só), discando, ocupado, de novo, a negociação, "Conectado a 56.000 bps" e o túnel de janelas com bisel | Agência de 2000 de madrugada: lâmpada balançando, modem com LEDs, pôster da CBBS, pizza, servidor, Kelly e Rubão |
+
+## Como o palco reage ao diálogo
+
+`comum/reacao.ts` transforma o `EventoDePalco` em estado visual, uma vez por nó:
+
+- **emoção** muda a luz da sala (`quente`, `fria`, `tensa` pulsando, `escura`, `suave`);
+- **falante** puxa a câmera um pouco na direção dele; personagens em cena "falam" (balanço curto); quando quem fala é o Hello, a tela brilha e reage à emoção sem repetir a fala (`comum/hello.ts`: `!!`, `???` tremendo, o cursor que encolhe, a memória);
+- **zoom** e **camera**: o texto livre do `valor` ("na margem do caderno", "no rosto dela", "enquadra os dois lado a lado") é casado por palavra-chave com os alvos de cada palco (`MapaDoPalco`);
+- **tremer**: tremor do quadro (Web Animations API); **piscar**: flash curto; **interjeicao**: texto grande que salta; **tela**: fusão de dia e noite; **objeto**: o objeto em destaque (folha do caderno, página do livro, disquete, pôster); **som**: efeito sintetizado, se o som estiver ligado;
+- marcos do roteiro (`ordem.ts`, gerado de `docs/dialogos/*.json`): o PC liga em `c12`, a Dalva entra em `s09`, a luz apaga em `s14`, a missão aparece no quadro em `c22` e assim por diante.
+
+## Ida
+
+- `comum/useIda.ts`: relógio por `requestAnimationFrame`, com `dt` limitado (aba escondida não pula a cena). Chama `onIdaFim` uma única vez: no fim, no botão "Pular" ou com Esc.
+- Faixas de 48 e 112 px em `#07090D` com ano, `hello.ext`, frase de época, "Som" e "Pular" (`comum/Faixas.tsx`, `design/componentes.md` §8–9).
+- **Movimento reduzido**: a ida mostra direto o quadro final, parado, com "Continuar" (que chama `onIdaFim`). Nas outras cenas, a câmera fica parada, as micro-animações param e o resto vira fade.
+
+## Som
+
+Opcional e desligado por padrão. O botão "Som" é o gesto do jogador que cria o `AudioContext`; tudo é sintetizado em `comum/som.ts` (bipe, teclas, sininho, DTMF, sinal de ocupado, negociação do modem, chuva e ventoinha em laço). Não há arquivo de áudio.
+
+## Registro
+
+- `abertura/index.ts`: `palcoDaAbertura` e `EsperaDoServidor` (o XT contando a memória em laço, para quando o servidor do Render acorda).
+- `viagem1/index.ts` e `viagem2/index.ts`: `palcoDaViagem1/2` (o `Palco` completo, para o motor de diálogo) e `cenaDaViagem1/2`, o adaptador do contrato antigo `CenaProps` usado em `../cenas.ts` (mostra só a ida e chama `onFim`).
+
+## Bancada de dev
+
+Com `npm run dev` rodando, abra `http://localhost:5173/resources/js/cutscenes/abertura/dev/index.html` (troque a porta se o Vite usar outra). Ela percorre os nós reais de `docs/dialogos/*.json` e permite disparar efeitos, trocar falante e emoção, ligar o movimento reduzido e, na ida, mudar a velocidade, começar em um segundo qualquer e congelar. Parâmetros de URL: `palco`, `cena`, `no` (índice ou id), `t`, `congelar=1`, `reduzir=1`, `so=1` (só o palco, para capturas). A bancada não entra no build do jogo.
+
+Capturas de cada momento: `docs/cenas/<palco>/`.
+
+## Fonte
+
+`comum/fontes/VT323-Regular.woff2` (SIL OFL 1.1, `comum/fontes/OFL.txt`), recortada para latim, para os terminais de 1985 e 1989. Space Grotesk e IBM Plex Mono ainda não estão hospedadas no projeto: os palcos usam as pilhas de fallback dos tokens.
