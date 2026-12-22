@@ -1,5 +1,6 @@
 <?php
 
+use App\BancoDescartavel\Limites;
 use App\Contas\Jogador;
 use App\Correcao\CorretorRestringivel;
 use App\Correcao\ResultadoDeTeste;
@@ -7,8 +8,10 @@ use App\Correcao\Tentativa;
 use App\Dificuldade\Modo;
 use App\Dificuldade\Restricoes;
 use App\Dificuldade\SolucaoVista;
+use App\Jornada\CatalogoDeTarefas;
 use App\Jornada\Progresso;
 use App\Jornada\Tarefa;
+use App\Montador\CorretorAssembly;
 use Illuminate\Support\Facades\Cache;
 
 /**
@@ -85,7 +88,7 @@ function mudarPreferencia(Modo $modo): Jogador
     return $jogador;
 }
 
-function enviar(string $tarefa = 'asm-1', string $codigo = 'NOP')
+function enviarNoModo(string $tarefa = 'asm-1', string $codigo = 'NOP')
 {
     static $contador = 0;
 
@@ -218,7 +221,7 @@ it('Fácil: todas as pistas, sem custo e sem tentar antes', function () {
 it('Normal: uma por vez, depois de tentar, com custo', function () {
     jogadorNoModo(Modo::Normal);
     $this->postJson('/tarefas/asm-1/pistas')->assertStatus(409)->assertJsonPath('erro', 'tente_antes');
-    enviar();
+    enviarNoModo();
     $this->postJson('/tarefas/asm-1/pistas')->assertCreated()->assertJsonPath('dicas.gasto', 10);
 });
 
@@ -236,7 +239,7 @@ it('Difícil: pista bloqueada, e as abertas em outro modo não aparecem', functi
 
 it('Fácil: cada teste traz o que confere e o erro explicado quando a mensagem casa', function () {
     jogadorNoModo(Modo::Facil);
-    $r = enviar()->assertCreated();
+    $r = enviarNoModo()->assertCreated();
     $r->assertJsonPath('modo', 'facil')
         ->assertJsonPath('resultados.0.nome', 'soma da lista de exemplo')
         ->assertJsonPath('resultados.0.explicacao', 'EXPLICA-T1: confere a soma da lista de exemplo.')
@@ -250,12 +253,12 @@ it('Fácil: cada teste traz o que confere e o erro explicado quando a mensagem c
 it('Fácil: mensagem sem padrão conhecido não inventa explicação', function () {
     jogadorNoModo(Modo::Facil);
     CorretorDeModoTeste::$mensagem = 'Algo que ninguém previu.';
-    enviar()->assertJsonPath('resultados.0.didatico', null);
+    enviarNoModo()->assertJsonPath('resultados.0.didatico', null);
 });
 
 it('Normal: nome, passou e a mensagem do corretor, sem explicação extra', function () {
     jogadorNoModo(Modo::Normal);
-    $r = enviar()->assertCreated();
+    $r = enviarNoModo()->assertCreated();
     $r->assertJsonPath('modo', 'normal')->assertJsonPath('resultados.0.mensagem', 'AX não terminou com o valor esperado.');
     expect($r->json('resultados.0'))->not->toHaveKey('explicacao')->not->toHaveKey('didatico');
     semSegredos($r->getContent(), 'resposta do Normal');
@@ -263,7 +266,7 @@ it('Normal: nome, passou e a mensagem do corretor, sem explicação extra', func
 
 it('Difícil: só passou ou falhou, sem nome nem mensagem', function () {
     jogadorNoModo(Modo::Dificil);
-    $r = enviar()->assertCreated();
+    $r = enviarNoModo()->assertCreated();
     expect($r->json('resultados.0'))->toBe(['nome' => 'Teste 1', 'passou' => false, 'mensagem' => null])
         ->and($r->json('resultados.8.nome'))->toBe('Teste 3');
     expect(collect($r->json('resultados'))->pluck('nome')->all())->each->toMatch('/^Teste \d$/');
@@ -276,23 +279,23 @@ it('Difícil: só passou ou falhou, sem nome nem mensagem', function () {
 it('Difícil: o limite de tentativas por etapa vale no servidor e a recusa não grava tentativa', function () {
     $jogador = jogadorNoModo(Modo::Dificil);
     foreach ([1, 2, 3] as $_) {
-        enviar()->assertCreated();
+        enviarNoModo()->assertCreated();
     }
     expect(estadoDe()['tentativas'])->toBe(['usadas' => 3, 'limite' => 3, 'restantes' => 0]);
 
     $antes = Tentativa::count();
-    enviar()->assertStatus(422)->assertJsonPath('situacao', 'sem_tentativas');
+    enviarNoModo()->assertStatus(422)->assertJsonPath('situacao', 'sem_tentativas');
     expect(Tentativa::count())->toBe($antes);
 });
 
 it('Difícil: esgotadas as tentativas, trocar de modo destrava e a tarefa continua', function () {
     jogadorNoModo(Modo::Dificil);
     foreach ([1, 2, 3] as $_) {
-        enviar();
+        enviarNoModo();
     }
     expect(estadoDe()['travado'])->toBeFalse();
     $this->postJson('/modo', ['modo' => 'normal', 'tarefa' => 'asm-1'])->assertOk();
-    $r = enviar()->assertCreated()->assertJsonPath('modo', 'normal');
+    $r = enviarNoModo()->assertCreated()->assertJsonPath('modo', 'normal');
     expect($r->json('estado.modo'))->toBe('normal')->and(estadoDe()['travado'])->toBeTrue();
 });
 
@@ -300,13 +303,13 @@ it('o Difícil repassa as restrições ao corretor; Fácil e Normal não', funct
     foreach ([Modo::Facil, Modo::Normal] as $modo) {
         CorretorDeModoTeste::reiniciar();
         jogadorNoModo($modo);
-        enviar('asm-1');
+        enviarNoModo('asm-1');
         expect(CorretorDeModoTeste::$recebida)->toBeNull();
     }
 
     CorretorDeModoTeste::reiniciar();
     jogadorNoModo(Modo::Dificil);
-    enviar('asm-1');
+    enviarNoModo('asm-1');
     $r = CorretorDeModoTeste::$recebida;
     expect($r)->toBeInstanceOf(Restricoes::class)
         ->and($r->asmMaxInstrucoes)->toBe(73317)->and($r->sqlTempoMs)->toBe(4242)->and($r->sqlLinhasMaximas)->toBe(9191)
@@ -317,7 +320,7 @@ it('o Difícil repassa as restrições ao corretor; Fácil e Normal não', funct
 
 it('no meio da etapa o servidor recusa trocar de modo (409) e o modo da tarefa continua o mesmo', function () {
     $jogador = jogadorNoModo(Modo::Facil);
-    enviar()->assertCreated();
+    enviarNoModo()->assertCreated();
     expect(estadoDe()['travado'])->toBeTrue();
 
     $this->postJson('/modo', ['modo' => 'dificil', 'tarefa' => 'asm-1'])->assertStatus(409)->assertJsonPath('erro', 'travado');
@@ -325,7 +328,7 @@ it('no meio da etapa o servidor recusa trocar de modo (409) e o modo da tarefa c
 
     // Burlar trocando a preferência sem avisar a tarefa também não vale: a etapa segue no Fácil.
     $this->postJson('/modo', ['modo' => 'dificil'])->assertOk();
-    $r = enviar()->assertCreated();
+    $r = enviarNoModo()->assertCreated();
     expect($r->json('modo'))->toBe('facil');
     expect(Tentativa::latest('id')->first()->modo)->toBe(Modo::Facil);
     // E outra tarefa, ainda sem registro, já vale a preferência nova.
@@ -341,14 +344,14 @@ it('pedir pista ou ver a solução também começa a etapa', function () {
 it('entre uma etapa e outra o modo pode mudar, e a tarefa fica no modo mais fácil usado', function () {
     $jogador = jogadorNoModo(Modo::Facil);
     CorretorDeModoTeste::$etapasQuePassam = 1;
-    enviar()->assertCreated(); // vence a etapa 1, reprova a 2
+    enviarNoModo()->assertCreated(); // vence a etapa 1, reprova a 2
     expect(estadoDe())->toMatchArray(['etapa' => 2, 'travado' => false]);
 
     $this->postJson('/modo', ['modo' => 'dificil', 'tarefa' => 'asm-1'])->assertOk();
     expect(estadoDe()['modo'])->toBe('dificil');
 
     CorretorDeModoTeste::$etapasQuePassam = 3;
-    $r = enviar()->assertCreated();
+    $r = enviarNoModo()->assertCreated();
     expect($r->json('concluida'))->toBeTrue();
     // 100 de base x 0,5 do Fácil: o modo que vale é o mais fácil usado na tarefa.
     expect(Progresso::where('tarefa', 'asm-1')->first())->modo->toBe(Modo::Facil)->pontos->toBe(50);
@@ -361,11 +364,11 @@ it('Fácil: a solução comentada só abre depois de 5 falhas, por pedido, e só
     $jogador = jogadorNoModo(Modo::Facil);
     $this->postJson('/tarefas/asm-1/solucao')->assertStatus(409)->assertJsonPath('erro', 'ainda_nao');
     foreach (range(1, 4) as $_) {
-        enviar();
+        enviarNoModo();
     }
     $this->postJson('/tarefas/asm-1/solucao')->assertStatus(409)->assertJsonPath('falhas', 4);
     expect(estadoDe()['ajuda_final_disponivel'])->toBeFalse();
-    enviar();
+    enviarNoModo();
     expect(estadoDe()['ajuda_final_disponivel'])->toBeTrue();
     // Disponível não é entregue: nada na página nem na resposta da tentativa.
     semSegredos(json_encode(paginaDaFase(), JSON_UNESCAPED_UNICODE), 'props com a solução liberada');
@@ -383,11 +386,11 @@ it('Fácil: a solução comentada só abre depois de 5 falhas, por pedido, e só
 it('com a solução vista a tarefa conclui com 0 ponto, marcada com_ajuda e fora do ranking', function () {
     jogadorNoModo(Modo::Facil);
     foreach (range(1, 5) as $_) {
-        enviar();
+        enviarNoModo();
     }
     $this->postJson('/tarefas/asm-1/solucao')->assertOk();
     CorretorDeModoTeste::$etapasQuePassam = 3;
-    $r = enviar()->assertCreated();
+    $r = enviarNoModo()->assertCreated();
 
     $r->assertJsonPath('resumo.com_ajuda', true)->assertJsonPath('resumo.pontos', 0)->assertJsonPath('resumo.modo', 'facil');
     $linha = Progresso::where('tarefa', 'asm-1')->firstOrFail();
@@ -398,7 +401,7 @@ it('com a solução vista a tarefa conclui com 0 ponto, marcada com_ajuda e fora
 it('Normal e Difícil nunca recebem a solução comentada', function (Modo $modo) {
     jogadorNoModo($modo);
     foreach (range(1, 6) as $_) {
-        enviar();
+        enviarNoModo();
     }
     $r = $this->postJson('/tarefas/asm-1/solucao')->assertForbidden();
     semSegredos($r->getContent(), 'recusa da solução');
@@ -414,7 +417,7 @@ it('o pedido da solução exige estar logado', function () {
 it('os pontos seguem o multiplicador do modo, o custo das pistas e o extra do Difícil', function (Modo $modo, int $esperado) {
     jogadorNoModo($modo);
     CorretorDeModoTeste::$etapasQuePassam = 3;
-    $r = enviar()->assertCreated();
+    $r = enviarNoModo()->assertCreated();
     $r->assertJsonPath('resumo.pontos', $esperado);
     expect($r->json('resumo.multiplicador'))->toEqual($modo->multiplicador());
     expect(paginaDaFase()['progresso']['pontos_total'])->toBe($esperado)
@@ -427,16 +430,16 @@ it('os pontos seguem o multiplicador do modo, o custo das pistas e o extra do Di
 
 it('pistas do Normal descontam antes do multiplicador', function () {
     jogadorNoModo(Modo::Normal);
-    enviar();
+    enviarNoModo();
     $this->postJson('/tarefas/asm-1/pistas')->assertCreated(); // -10
     CorretorDeModoTeste::$etapasQuePassam = 3;
-    enviar()->assertJsonPath('resumo.pontos', 90)->assertJsonPath('resumo.custo_dicas', 10);
+    enviarNoModo()->assertJsonPath('resumo.pontos', 90)->assertJsonPath('resumo.custo_dicas', 10);
 });
 
 it('o desafio de fase vale mais', function () {
     jogadorNoModo(Modo::Normal);
     CorretorDeModoTeste::$etapasQuePassam = 3;
-    enviar('asm-5')->assertJsonPath('resumo.pontos', 150);
+    enviarNoModo('asm-5')->assertJsonPath('resumo.pontos', 150);
 });
 
 // ---------------------------------------------------------------- arquivos ausentes e quebrados
@@ -447,7 +450,7 @@ it('sem arquivo da tarefa, o jogo segue: código da tarefa, sem conteúdo, e as 
     expect($tarefa['code'])->not->toBe('')->and($tarefa['hl'])->toBeGreaterThanOrEqual(0)
         ->and(paginaDaFase()['dificuldade']['tarefas']['asm-2']['tem_conteudo'])->toBeFalse()
         ->and(paginaDaFase()['dificuldade']['tarefas']['asm-2']['facil'])->toBeNull();
-    enviar('asm-2')->assertCreated();
+    enviarNoModo('asm-2')->assertCreated();
 })->with([Modo::Facil, Modo::Normal, Modo::Dificil]);
 
 it('arquivo com JSON quebrado cai para o comportamento normal, sem erro 500', function () {
@@ -461,9 +464,9 @@ it('arquivo com JSON quebrado cai para o comportamento normal, sem erro 500', fu
 it('Difícil sem arquivo usa o limite padrão de tentativas', function () {
     config(['hello.dificuldade.max_tentativas_padrao' => 2]);
     jogadorNoModo(Modo::Dificil);
-    enviar('asm-2')->assertCreated();
-    enviar('asm-2')->assertCreated();
-    enviar('asm-2')->assertStatus(422);
+    enviarNoModo('asm-2')->assertCreated();
+    enviarNoModo('asm-2')->assertCreated();
+    enviarNoModo('asm-2')->assertStatus(422);
 });
 
 // ---------------------------------------------------------------- restrições só apertam
@@ -480,9 +483,9 @@ it('uma restrição maior que o limite da fase é ignorada, e 0 usa o padrão', 
 });
 
 it('o limite de instruções do Assembly aperta no Difícil e não passa do padrão', function () {
-    $corretor = new App\Montador\CorretorAssembly;
+    $corretor = new CorretorAssembly;
     $tentativa = new Tentativa(['codigo' => solucao('asm-1')]);
-    $tarefa = app(App\Jornada\CatalogoDeTarefas::class)->tarefa('asm-1');
+    $tarefa = app(CatalogoDeTarefas::class)->tarefa('asm-1');
 
     $normal = collect($corretor->corrigir($tentativa, $tarefa))->every(fn ($r) => $r->passou);
     $apertado = collect($corretor->comRestricoes(new Restricoes(asmMaxInstrucoes: 3))->corrigir($tentativa, $tarefa))->contains(fn ($r) => ! $r->passou);
@@ -492,7 +495,7 @@ it('o limite de instruções do Assembly aperta no Difícil e não passa do padr
 });
 
 it('os limites de SQL só apertam', function () {
-    $base = App\BancoDescartavel\Limites::daConfig();
+    $base = Limites::daConfig();
     $apertado = $base->restringir(new Restricoes(sqlTempoMs: 1000, sqlLinhasMaximas: 10));
     $frouxo = $base->restringir(new Restricoes(sqlTempoMs: 999_999, sqlLinhasMaximas: 999_999));
 
@@ -508,8 +511,8 @@ it('solução comentada, restrições e testes escondidos não aparecem em nenhu
     $corpos = [];
 
     $corpos['pagina'] = json_encode(paginaDaFase(), JSON_UNESCAPED_UNICODE);
-    $corpos['tentativa'] = enviar()->getContent();
-    $corpos['tentativa 2'] = enviar()->getContent();
+    $corpos['tentativa'] = enviarNoModo()->getContent();
+    $corpos['tentativa 2'] = enviarNoModo()->getContent();
     $corpos['pista'] = $this->postJson('/tarefas/asm-1/pistas')->getContent();
     $corpos['guia'] = $this->getJson('/guias/asm')->getContent();
     $corpos['modo'] = $this->postJson('/modo', ['modo' => $modo->value, 'tarefa' => 'asm-1'])->getContent();
@@ -525,7 +528,7 @@ it('solução comentada, restrições e testes escondidos não aparecem em nenhu
 it('nenhuma chave de props carrega solução ou restrição, para os três modos e depois de pedir ajuda', function () {
     jogadorNoModo(Modo::Facil);
     foreach (range(1, 5) as $_) {
-        enviar();
+        enviarNoModo();
     }
     $this->postJson('/tarefas/asm-1/solucao')->assertOk();
 
