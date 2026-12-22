@@ -20,7 +20,9 @@ it('manda para a página só o que o jogador pode ver', function () {
     $this->get('/fase/1')->assertInertia(fn ($page) => $page
         ->where('fase.numero', 1)
         ->where('fase.arquivo', 'hello.asm')
-        ->has('fase.tarefas', 4)
+        ->has('fase.tarefas', 5)
         ->has('fase.tarefas.0', fn ($t) => $t
-            ->hasAll(['id', 'fase', 'versao', 'nome', 'desc', 'code', 'hl', 'dt', 'db', 'de', 'fim'])));
+            ->hasAll(['id', 'fase', 'versao', 'nome', 'desc', 'historia', 'enunciado', 'code', 'hl', 'dt', 'db', 'de', 'etapas'])
+            ->has('etapas', 3)
+            ->has('etapas.0', fn ($e) => $e->hasAll(['n', 'tipo', 'titulo', 'objetivo', 'testes'])->has('testes', 3)->has('testes.0', fn ($x) => $x->hasAll(['id', 'nome'])))));
 });

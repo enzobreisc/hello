@@ -2,7 +2,9 @@
 
 namespace App\Correcao\Http;
 
+use App\Correcao\CorretorComExemplo;
 use App\Correcao\CorrigirTentativa;
+use App\Correcao\RegistroDeCorretores;
 use App\Correcao\SituacaoDaTentativa;
 use App\Correcao\Tentativa;
 use App\Jornada\CatalogoDeTarefas;
@@ -11,7 +13,7 @@ use Illuminate\Http\Request;
 
 class TentativaController
 {
-    public function store(Request $request, string $tarefa, CatalogoDeTarefas $catalogo): JsonResponse
+    public function store(Request $request, string $tarefa, CatalogoDeTarefas $catalogo, RegistroDeCorretores $corretores): JsonResponse
     {
         $dados = $request->validate([
             'codigo' => ['required', 'string', 'max:20000'],
@@ -48,14 +50,26 @@ class TentativaController
             $tentativa->refresh();
         }
 
+        $resultados = $tentativa->resultados()->orderBy('id')->get();
+
+        // O `fim` da tarefa só sai para as etapas que o jogador já passou.
+        $etapa = $definicao->etapasConcluidas($resultados->pluck('passou')->map(fn ($p) => (bool) $p)->all());
+
+        // O exemplo visível é o código do próprio jogador rodando nos dados dele; não vai nenhum teste escondido.
+        $corretor = $corretores->paraFase($definicao->fase);
+        $exemplo = $corretor instanceof CorretorComExemplo ? $corretor->exemplo($tentativa, $definicao) : null;
+
         return response()->json([
             'situacao' => $tentativa->situacao->value,
             'duracao_ms' => $tentativa->duracao_ms,
-            'resultados' => $tentativa->resultados->map(fn ($r) => [
+            'resultados' => $resultados->map(fn ($r) => [
                 'nome' => $r->nome,
                 'passou' => $r->passou,
                 'mensagem' => $r->mensagem,
             ])->all(),
+            'etapas_concluidas' => $etapa,
+            'fim' => $etapa > 0 ? $definicao->fimDaEtapa($etapa) : null,
+            'exemplo' => $exemplo,
         ], $tentativa->wasRecentlyCreated ? 201 : 200);
     }
 }

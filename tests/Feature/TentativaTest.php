@@ -25,6 +25,7 @@ it('exige jogador para enviar tentativa', function () {
 });
 
 it('sem corretor registrado a tentativa termina em erro, sem quebrar', function () {
+    config(['hello.corretores' => []]);
     $this->post('/visitante');
 
     $this->postJson('/tarefas/asm-1/tentativas', envio())
