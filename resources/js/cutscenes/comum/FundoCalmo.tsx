@@ -25,7 +25,7 @@ export default function FundoCalmo({ fundo, cor, sinais, fonte = "'VT323', 'IBM 
         t: sinais[i % sinais.length] ?? '',
     }));
     return (
-        <svg viewBox="0 0 1280 800" preserveAspectRatio="xMidYMid slice" role="img" aria-label={rotulo} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }}>
+        <svg viewBox="0 0 1280 800" preserveAspectRatio="xMidYMin slice" role="img" aria-label={rotulo} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }}>
             <rect width="1280" height="800" fill={fundo} />
             <g fontFamily={fonte} fill={cor}>
                 {itens.map((it, i) => (

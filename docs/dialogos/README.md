@@ -21,7 +21,7 @@ Cada época termina e começa com uma **cena de diálogo**, no estilo de convers
 As duas **pontes** são da versão 1 do jogo, que só tem Assembly, SQL e Agentes de IA. Elas substituem as viagens que passariam por C, PHP e JavaScript: `ponte_asm_sql` no lugar de `viagem1`, `viagem2` e `viagem3` (pula 1989 e 2000), e `ponte_sql_md` no lugar de `viagem4` e `viagem5` (pula 2015). Na versão 2, valem `viagem1` a `viagem5`. Os ids de tarefa seguem `docs/tarefas.v2.json`, e os chefes são `asm-5`, `c-5`, `php-5`, `sql-5`, `js-5` e `md-5`.
 
 Nas pontes, o Hello explica em fala por que "pulou": só fica estável em três épocas (a máquina nua, os dados e os agentes), e as outras ficam atrás de um tapume com a placa "VERSÃO 2, EM BREVE". É piada do próprio Hello, e ele cita as pessoas e os marcos das épocas puladas (C, PHP, JavaScript) com cartão "Quem foi".
-Cada arquivo tem de 46 a 63 nós, 3 pontos de escolha, 4 a 5 personagens (9 no Final, com os recados dos antigos), de 2 a 4 cartões "Quem foi" e de 5 a 7 anotações históricas.
+Cada arquivo tem de 21 a 24 nós (a rota mais longa passa por todos menos as opções não escolhidas), 1 ou 2 pontos de escolha, 4 a 5 personagens (9 no Final, com os recados dos antigos), no máximo 2 cartões "Quem foi", curtos, e de 2 a 6 anotações históricas. Cada fala cabe em uma ou duas linhas de balão.
 
 ## Estrutura de cada arquivo
 
@@ -85,7 +85,7 @@ Cada arquivo tem de 46 a 63 nós, 3 pontos de escolha, 4 a 5 personagens (9 no F
 
 ### Escolhas: mudam o tom, não o resultado
 
-Cada arquivo tem 3 pontos de escolha. Cada opção tem um `efeito` de tipo `tom` com valor diferente: `caloroso`, `seco`, `brincalhao`, `curioso`, `humilde` ou `confiante`. A opção leva a uma réplica própria (um nó por opção, nunca dois caminhos para o mesmo nó) e todas as réplicas voltam ao mesmo nó seguinte. A tarefa, a recompensa e o gancho são os mesmos qualquer que seja a escolha. O jogo pode guardar o último `tom` escolhido para colorir falas futuras ou o resumo da jornada.
+Cada arquivo tem 1 ou 2 pontos de escolha, de 2 ou 3 opções. Cada opção tem um `efeito` de tipo `tom` com valor diferente: `caloroso`, `seco`, `brincalhao`, `curioso`, `humilde` ou `confiante`. A opção leva a uma réplica própria (um nó por opção, nunca dois caminhos para o mesmo nó) e todas as réplicas voltam ao mesmo nó seguinte. A tarefa, a recompensa e o gancho são os mesmos qualquer que seja a escolha. O jogo pode guardar o último `tom` escolhido para colorir falas futuras ou o resumo da jornada.
 
 ### `quem_foi[]`
 
@@ -109,7 +109,7 @@ O script sai com código 1 se houver erro. Ele confere:
 - esquema e tipos de todos os campos acima;
 - ids duplicados, `vai_para` e `escolhas` quebrados, nós inalcançáveis, ciclos, e se todo nó chega ao nó final;
 - convergência das escolhas e tons distintos por opção;
-- limites: 25 a 70 nós, 2 a 3 escolhas por viagem, 8 ou mais efeitos, 25% de nós com ação, Hello com 5 ou mais falas;
+- limites: 12 a 30 nós, 1 a 2 pontos de escolha, 5 ou mais efeitos, 25% de nós com ação, Hello com 4 ou mais falas;
 - a cadeia de anos (1984 → 1985 → 1989 → 2000 → 2005 → 2015 → 2026), os ids de tarefa (inclusive os chefes `-5`, conferidos com `docs/tarefas.v2.json` quando ele existe) e o par referência/gancho de cada arquivo;
 - missão: briefing no nó do gancho e recompensa na cena de saída;
 - pontes: `pula` igual ao esperado, uma fala do Hello com "versão 2", falas que citam cada época pulada e anos que casam com as viagens que a ponte substitui;
@@ -190,3 +190,10 @@ Os fatos de época foram checados em 22 de dezembro de 2026 com pesquisa na web.
 - <https://www12.senado.leg.br/noticias/materias/2020/09/18/lei-geral-de-protecao-de-dados-entra-em-vigor>: viagem5/a4, ponte_sql_md/a6
 - <https://www12.senado.leg.br/radio/1/noticia/2024/12/10/senado-envia-a-camara-proposta-que-regulamenta-uso-da-ia-no-brasil>: viagem5/a6, ponte_sql_md/a8
 - <https://www2.senado.leg.br/jspui/bitstream/id/390130/1/noticia.htm>: viagem2/a2, viagem2/betinho
+
+## Arquivos espelhados nos palcos
+
+Os palcos não leem o JSON em tempo de execução para saber "onde estão". Dois mecanismos dependem dos ids dos nós:
+
+- `cutscenes/abertura/ordem.ts`, `viagem1/ordem.ts` e `viagem2/ordem.ts` repetem a ordem dos nós do roteiro (`passou(no, 's12')`). Regenere-os quando o roteiro mudar.
+- Os palcos de `viagem3`, `viagem4`, `viagem5`, `ponte_asm_sql`, `ponte_sql_md` e `final` usam o número do id (`s12` vale 12) em limiares como `n >= 12`. Por isso os roteiros enxutos mantêm os ids originais e removem nós sem renumerar. Ao cortar um nó, confira os limiares do palco.
