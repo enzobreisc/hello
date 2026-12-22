@@ -76,7 +76,11 @@ final class TestesSql5 extends SuiteSql
         }));
     }
 
-    /** Relatório em D5: cada linha é [nome, pedidos, total, pago, devendo]. @return list<array{0: string, 1: int, 2: string, 3: string, 4: string}> */
+    /**
+     * Relatório em D5: cada linha é [nome, pedidos, total, pago, devendo].
+     *
+     * @return list<array{0: string, 1: int, 2: string, 3: string, 4: string}>
+     */
     private function linhas(Ambiente $a): array
     {
         /** @var list<array{0: string, 1: int, 2: string, 3: string, 4: string}> */
@@ -119,8 +123,8 @@ final class TestesSql5 extends SuiteSql
     /** Roda com o pedido 210 (D5c) no banco e apaga no fim. */
     private function comD5c(Ambiente $a, callable $f): void
     {
-        Massas::d5c($a);
         try {
+            Massas::d5c($a);
             $f();
         } finally {
             $a->executar('DELETE FROM pagamentos WHERE pedido_id = 210');

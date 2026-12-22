@@ -13,7 +13,7 @@ use Throwable;
  */
 abstract class SuiteSql
 {
-    /** O que a tela mostra depois de executar (res, plano, msg). @var array<string, mixed>|null */
+    /** @var array<string, mixed>|null O que a tela mostra depois de executar (res, plano, msg). */
     public ?array $exemplo = null;
 
     /** Monta os dados e roda o SQL do jogador. Devolve o motivo de falha geral, ou null se deu certo. */
@@ -66,6 +66,7 @@ abstract class SuiteSql
     }
 
     /** Roda o SQL do jogador; devolve o resultado ou lança o motivo para o jogador. */
+    /** @param array<string, int> $parametros */
     protected function rodar(Ambiente $a, string $sql, bool $soLeitura = false, array $parametros = []): ResultadoDoScript
     {
         $r = $a->executor->executar($sql, $soLeitura, $parametros);
@@ -94,6 +95,7 @@ abstract class SuiteSql
         }
     }
 
+    /** @param list<scalar|null> $params */
     protected function exigirErro(Ambiente $a, string $sql, string $esperado, string $quando, array $params = []): void
     {
         $estado = $a->sqlstate($sql, $params);

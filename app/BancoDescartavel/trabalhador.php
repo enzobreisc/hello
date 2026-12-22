@@ -23,6 +23,7 @@ if (! is_array($cfg)) {
     exit(2);
 }
 
+/** @param array<string, mixed> $c */
 function conectar(array $c): PDO
 {
     $dsn = "pgsql:host={$c['host']};port={$c['port']};dbname={$c['dbname']};sslmode={$c['sslmode']};connect_timeout=5";
@@ -34,6 +35,7 @@ function conectar(array $c): PDO
     ]);
 }
 
+/** @param array<string, mixed> $dado */
 function dizer(array $dado): void
 {
     fwrite(STDOUT, json_encode($dado, JSON_UNESCAPED_UNICODE)."\n");

@@ -145,6 +145,7 @@ final class DivisorDeComandos
         return $blocos;
     }
 
+    /** @param list<string> $comandos */
     private static function fechar(array &$comandos, string $atual): void
     {
         $atual = trim($atual);

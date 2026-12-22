@@ -127,7 +127,7 @@ final class Esquema
         $nomes = $admin->query(
             "SELECT nspname FROM pg_namespace WHERE nspname ~ '^t_[0-9]{10}_[0-9a-f]{12}\$'
              UNION SELECT rolname FROM pg_roles WHERE rolname ~ '^r_[0-9]{10}_[0-9a-f]{12}\$'"
-        )?->fetchAll(PDO::FETCH_COLUMN) ?: [];
+        )->fetchAll(PDO::FETCH_COLUMN);
 
         $sufixos = [];
         foreach ($nomes as $nome) {

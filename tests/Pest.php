@@ -1,5 +1,9 @@
 <?php
 
+use App\BancoDescartavel\Ambiente;
+use App\BancoDescartavel\Esquema;
+use App\BancoDescartavel\Limites;
+use App\BancoDescartavel\Servidor;
 use App\Jornada\CatalogoDeTarefas;
 use App\Jornada\Tarefa;
 use App\Montador\Execucao;
@@ -42,4 +46,63 @@ function tarefasDeAssembly(): array
 function solucao(string $id): string
 {
     return (string) app(CatalogoDeTarefas::class)->tarefa($id)->extras['solucao'];
+}
+
+/**
+ * Testes de integração do banco descartável rodam contra um PostgreSQL de verdade. Sem ele eles
+ * são pulados com uma mensagem clara, a menos que HELLO_EXIGIR_DESCARTAVEL=1 (CI): aí é falha.
+ */
+function exigirBancoDescartavel(): void
+{
+    static $disponivel = null;
+    $servidor = Servidor::daConfig();
+    $disponivel ??= $servidor->disponivel();
+    if ($disponivel) {
+        return;
+    }
+    $d = $servidor->destino();
+    $msg = "PostgreSQL descartável indisponível em {$d['host']}:{$d['port']} (banco {$d['dbname']}). "
+        .'Suba o banco (docker compose up -d) e ajuste DB_DESCARTAVEL_* no .env (a porta local é 5433 no compose).';
+    if (config('hello.sql.exigir')) {
+        test()->fail($msg);
+    }
+    test()->markTestSkipped($msg);
+}
+
+/** Esquemas criados pelo teste: apagados no fim, mesmo se o teste falhar. @var list<Esquema> */
+$GLOBALS['esquemasDeTeste'] = [];
+
+function novoEsquema(?Limites $limites = null, bool $vigiar = true): Esquema
+{
+    $e = Esquema::criar(Servidor::daConfig(), $limites ?? Limites::daConfig());
+    $GLOBALS['esquemasDeTeste'][] = $e;
+    if ($vigiar) {
+        $e->vigiar();
+    }
+
+    return $e;
+}
+
+function novoAmbiente(?Limites $limites = null): Ambiente
+{
+    return new Ambiente(novoEsquema($limites));
+}
+
+function apagarEsquemasDeTeste(): void
+{
+    foreach ($GLOBALS['esquemasDeTeste'] as $e) {
+        $e->apagar();
+    }
+    $GLOBALS['esquemasDeTeste'] = [];
+}
+
+/** @return array{esquemas: int, roles: int} o que de tentativa existe agora no banco descartável */
+function restosNoBanco(): array
+{
+    $admin = Servidor::daConfig()->admin();
+
+    return [
+        'esquemas' => (int) $admin->query("SELECT count(*) FROM pg_namespace WHERE nspname ~ '^t_[0-9]{10}_[0-9a-f]{12}$'")->fetchColumn(),
+        'roles' => (int) $admin->query("SELECT count(*) FROM pg_roles WHERE rolname ~ '^r_[0-9]{10}_[0-9a-f]{12}$'")->fetchColumn(),
+    ];
 }

@@ -22,7 +22,11 @@ final readonly class ResultadoDeComando
         return $this->colunas !== null;
     }
 
-    /** No formato que o front espera (`TabelaDeResultado`: cols e lin). @return array{cols: list<array{t: string}>, lin: list<array{cs: list<array{t: string}>}>} */
+    /**
+     * No formato que o front espera (`TabelaDeResultado`: cols e lin).
+     *
+     * @return array{cols: list<array{t: string}>, lin: list<array{cs: list<array{t: string}>}>}
+     */
     public function paraTabela(): array
     {
         return [

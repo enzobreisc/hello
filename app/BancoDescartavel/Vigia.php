@@ -95,7 +95,11 @@ final class Vigia
         return false;
     }
 
-    /** Espera a próxima linha com a chave dada (ou null no tempo esgotado). */
+    /**
+     * Espera a próxima linha com a chave dada (ou null no tempo esgotado).
+     *
+     * @return array<string, mixed>|null
+     */
     public function esperarLinha(string $chave, float $segundos): ?array
     {
         $limite = microtime(true) + $segundos;
@@ -169,7 +173,7 @@ final class Vigia
 
     private function rodando(): bool
     {
-        return (bool) (proc_get_status($this->processo)['running'] ?? false);
+        return proc_get_status($this->processo)['running'];
     }
 
     /** @return list<array<string, mixed>> */

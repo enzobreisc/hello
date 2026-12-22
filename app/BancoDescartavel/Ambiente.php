@@ -59,7 +59,11 @@ final class Ambiente
         return $v === null ? null : (string) $v;
     }
 
-    /** Roda o comando (dentro de `isolado`) e devolve o SQLSTATE do erro, ou null se foi aceito. */
+    /**
+     * Roda o comando (dentro de `isolado`) e devolve o SQLSTATE do erro, ou null se foi aceito.
+     *
+     * @param  list<scalar|null>  $params
+     */
     public function sqlstate(string $sql, array $params = []): ?string
     {
         $pdo = $this->pdo();
