@@ -1379,3 +1379,9 @@
     background-color: var(--ep-painel, var(--ep-fundo));
     background-image: linear-gradient(color-mix(in srgb, currentColor 10%, transparent), color-mix(in srgb, currentColor 10%, transparent));
 }
+
+@media (max-width: 1100px) {
+    .fase-ia .ia-rodape {
+        max-height: none;
+    }
+}

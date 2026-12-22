@@ -164,3 +164,22 @@ it('o limite de tentativas por minuto responde 429 com Retry-After', function ()
         ->assertStatus(429)
         ->assertHeader('Retry-After');
 });
+
+it('a tentativa de Assembly devolve o traço do exemplo e nunca o fim nem a solução', function () {
+    entrarComo();
+    $solucao = (string) app(CatalogoDeTarefas::class)->tarefa('asm-1')->extras['solucao'];
+
+    $json = $this->postJson('/tarefas/asm-1/tentativas', ['codigo' => $solucao, 'chave' => 'asm-traco-1'])
+        ->assertCreated()
+        ->assertJsonPath('concluida', true)
+        ->assertJsonStructure(['resultados' => [['nome', 'passou', 'mensagem']], 'exemplo' => ['status', 'instrucoes', 'passos', 'inicial']])
+        ->json();
+
+    expect($json)->not->toHaveKeys(['fim', 'solucao', 'pistas', 'testes_arquivo']);
+    expect(json_encode($json))->not->toContain('A5A5');
+});
+
+it('"Fechar a fase" leva à viagem da fase, e a última fase ativa leva ao final', function () {
+    $this->get('/fase/1')->assertInertia(fn ($p) => $p->where('proxima', '/viagem/1'));
+    $this->get('/fase/6')->assertInertia(fn ($p) => $p->where('proxima', '/final'));
+});
