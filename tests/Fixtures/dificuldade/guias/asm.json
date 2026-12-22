@@ -1,0 +1,18 @@
+{
+  "linguagem": "asm",
+  "titulo": "Assembly 8086 em 10 minutos",
+  "secoes": [
+    {
+      "titulo": "Registradores",
+      "itens": [
+        {
+          "codigo": "MOV AX, 5",
+          "explicacao": "Põe 5 no registrador AX."
+        }
+      ]
+    }
+  ],
+  "armadilhas": [
+    "Esquecer de zerar o AX"
+  ]
+}

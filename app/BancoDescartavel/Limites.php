@@ -2,6 +2,8 @@
 
 namespace App\BancoDescartavel;
 
+use App\Dificuldade\Restricoes;
+
 /** Limites da fase de SQL, lidos de config('hello.sql'). */
 final readonly class Limites
 {
@@ -34,6 +36,23 @@ final readonly class Limites
             conexoes: $c['conexoes'] ?? 5,
             tamanhoMaximoEsquema: $c['tamanho_maximo_esquema'] ?? 268435456,
             idadeLimpezaS: $c['idade_limpeza_s'] ?? 600,
+        );
+    }
+
+    /** Uma cópia com o tempo por comando e as linhas máximas do Difícil. Só aperta: nunca passa do limite atual. */
+    public function restringir(Restricoes $r): self
+    {
+        return new self(
+            tempoMs: $r->sqlTempoMs($this->tempoMs),
+            tempoTotalMs: $this->tempoTotalMs,
+            lockMs: $this->lockMs,
+            ociosoMs: $this->ociosoMs,
+            tamanhoMaximo: $r->sqlTamanho($this->tamanhoMaximo),
+            comandosMaximos: $r->sqlComandos($this->comandosMaximos),
+            linhasMaximas: $r->sqlLinhas($this->linhasMaximas),
+            conexoes: $this->conexoes,
+            tamanhoMaximoEsquema: $this->tamanhoMaximoEsquema,
+            idadeLimpezaS: $this->idadeLimpezaS,
         );
     }
 }

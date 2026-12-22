@@ -92,4 +92,25 @@ return [
         // Em CI, banco descartável fora do ar é falha, e não "teste pulado".
         'exigir' => (bool) env('HELLO_EXIGIR_DESCARTAVEL', false),
     ],
+
+    /*
+    | Modos de dificuldade (docs/dificuldade/README.md). O conteúdo de cada tarefa e os guias das
+    | linguagens ficam em arquivos JSON; a pasta pode ser trocada nos testes.
+    */
+    'dificuldade' => [
+        'pasta' => base_path('docs/dificuldade'),
+        // Falhas na etapa antes de o Fácil poder pedir a solução comentada.
+        'falhas_para_solucao' => 5,
+        // Tentativas por etapa no Difícil quando o arquivo da tarefa não diz.
+        'max_tentativas_padrao' => 10,
+    ],
+
+    /*
+    | Pontos por tarefa concluída (antes do multiplicador do modo e do desconto das pistas).
+    | O desafio de fase (a quinta tarefa) vale mais.
+    */
+    'pontos' => [
+        'base' => 100,
+        'desafio' => 150,
+    ],
 ];

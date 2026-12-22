@@ -28,6 +28,7 @@ class HandleInertiaRequests extends Middleware
                 'id' => $jogador->id,
                 'nome' => $jogador->nome,
                 'visitante' => $jogador->ehVisitante(),
+                'modo' => $jogador->modo->value,
             ] : null,
         ];
     }

@@ -85,7 +85,7 @@ export default function LayoutAssembly({ fase, jogo, config, proxima, logado }: 
                 </ol>
                 <div className="caderno-meio">
                     <Aviso jogo={jogo} logado={logado} />
-                    <Enunciado tarefa={tarefa} />
+                    <Enunciado tarefa={tarefa} jogo={jogo} />
                     <Acompanhamento jogo={jogo} logado={logado} />
                 </div>
                 <Acoes jogo={jogo} config={config} proxima={proxima} logado={logado} classe="botao-era">
