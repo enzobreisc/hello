@@ -984,6 +984,7 @@
 
 .fase-sql .barra-acoes {
     display: flex;
+    flex-wrap: wrap;
     gap: 10px;
     align-items: center;
     padding: 8px 18px;
@@ -994,6 +995,7 @@
 .fase-sql .barra-acoes .acoes {
     margin-left: auto;
     flex-direction: row;
+    flex-wrap: wrap;
 }
 
 .fase-sql .botao-era {

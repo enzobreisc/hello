@@ -59,7 +59,7 @@ export function Acoes({ jogo, config, proxima, logado, children, classe }: Omit<
                     {config.rotuloProxima}
                 </button>
             )}
-            {feita && ultima && faseFeita && (
+            {faseFeita && (
                 <Link href={proxima} className={`${classe} acao-proxima`}>
                     {config.rotuloFechar}
                 </Link>

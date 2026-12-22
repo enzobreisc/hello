@@ -35,7 +35,8 @@ function guardarRascunho(tarefa: TarefaDoJogo, codigo: string): void {
 /** Primeira tarefa ainda não concluída; se todas estão feitas, a primeira. */
 function tarefaInicial(fase: FaseDoJogo, progresso: ProgressoDoJogador | null): number {
     const i = fase.tarefas.findIndex((t) => !progresso?.tarefas[t.id]?.concluida);
-    return i < 0 ? 0 : i;
+    // Fase toda feita: abre no desafio, onde fica o caminho para fechar a fase.
+    return i < 0 ? fase.tarefas.length - 1 : i;
 }
 
 export interface Jogo {

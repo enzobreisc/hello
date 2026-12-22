@@ -27,9 +27,9 @@ Resultado em tabela e plano do `EXPLAIN` (uma coluna `QUERY PLAN` vira bloco mon
 
 Frota de agentes, terminal e editor das mudanças como no protótipo. `ExecucaoDoAgente` mostra passos, ferramentas, tokens e custo, e aceita a execução inteira (`exemplo: {passos, tokens, custo, gravada}`) ou aos poucos: se a resposta vier como `application/x-ndjson`, cada linha `{"tipo": "passo", "passo": {...}}` entra na lista na hora e `{"tipo": "fim", "resposta": {...}}` fecha o envio (a lista é `aria-live`). Execução gravada (cota do dia) ganha um aviso.
 
-## Hoje: SQL e IA sem corretor
+## Corretores ligados
 
-O servidor responde 503 (`indisponivel`) e a tela mostra "Correção indisponível" sem gastar tentativa. As telas já estão prontas para quando os corretores existirem. Por isso o jogador **não** vê o "depois" encenado do protótipo nessas fases (o `fim` não sai do servidor).
+As três fases da versão 1 têm corretor: Assembly (`app/Montador`), SQL (`app/BancoDescartavel`, `docs/sql.md`) e IA (`app/Agentes`, `docs/agentes.md`). O 503 `indisponivel` só aparece quando uma fase **ativa** não tem corretor registrado, e a tela mostra "Correção indisponível" sem gastar tentativa. O front-end ainda não chama `POST /agentes/partida`: a execução do agente (`ExecucaoDoAgente`) só aparece se o corretor devolver `exemplo` com `passos`, e o `CorretorAgentes` não devolve (ver `docs/qa.md`).
 
 ## Acessibilidade e responsivo
 
@@ -41,6 +41,6 @@ Foco visível em tudo, alvos de 44 px, `aria-current` na tarefa e na etapa, resu
 
 ## Pendências
 
-- Corretores de SQL e IA (e o contrato de `exemplo` acima).
+- Ligar a partida do agente (`POST /agentes/partida`) à tela de IA.
 - O `hl` de uma tarefa continua apontando a linha do código inicial; depois de substituir o texto inteiro a marca fica na primeira linha.
 - Visual do "Passo a passo" em 1985 usa o mesmo fósforo verde da tela, não existe no protótipo: é decisão desta tela.
