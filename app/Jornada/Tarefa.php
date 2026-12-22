@@ -56,7 +56,28 @@ final readonly class Tarefa
             'db' => $this->db,
             'de' => $this->de,
             'etapas' => $this->etapasParaNavegador(),
+            'chefe' => (bool) ($this->extras['chefe'] ?? false),
+            'tela' => $this->telaInicial(),
         ];
+    }
+
+    /**
+     * O estado de partida da tela da fase (o "antes" das capturas): tabela de resultado e mensagem
+     * em SQL; relógio, tokens, terminal e agentes em IA. Lista fixa, como o resto: nada do `fim`
+     * (o "depois" encenado) entra aqui. Null quando a fase não tem nada além do código (Assembly).
+     *
+     * @return array<string, mixed>|null
+     */
+    public function telaInicial(): ?array
+    {
+        $tela = [];
+        foreach (['res', 'msg', 'hora', 'tok', 'acao', 'mid', 'tit', 'ags'] as $campo) {
+            if (array_key_exists($campo, $this->extras)) {
+                $tela[$campo] = $this->extras[$campo];
+            }
+        }
+
+        return $tela === [] ? null : $tela;
     }
 
     /**

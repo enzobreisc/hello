@@ -1,0 +1,141 @@
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import type { ReactNode } from 'react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
+import type { FaseDoJogo, ProgressoDoJogador, TarefaDoJogo } from '../tipos';
+import Fase from './Fase';
+
+const jogador = { id: 1, nome: null, visitante: true };
+
+vi.mock('@inertiajs/react', () => ({
+    Head: () => null,
+    Link: ({ href, children, className }: { href: string; children: ReactNode; className?: string }) => (
+        <a href={href} className={className}>
+            {children}
+        </a>
+    ),
+    router: { post: vi.fn(), visit: vi.fn() },
+    usePage: () => ({ props: { jogador } }),
+}));
+
+function tarefa(n: number, extra: Partial<TarefaDoJogo> = {}): TarefaDoJogo {
+    return {
+        id: `asm-${n}`,
+        fase: 1,
+        versao: 1,
+        nome: `Tarefa ${n}`,
+        desc: 'desc',
+        historia: 'Uma história.',
+        enunciado: `Enunciado ${n}`,
+        code: 'MOV AX, 1\nEND',
+        hl: 0,
+        dt: 'JCXZ',
+        db: 'Texto da doc',
+        de: 'JCXZ FIM',
+        chefe: n === 5,
+        tela: null,
+        etapas: [{ n: 1, tipo: 'funcionar', titulo: 'Etapa um', objetivo: 'Objetivo um', testes: [{ id: 't1', nome: 'teste um' }] }],
+        ...extra,
+    };
+}
+
+const fase: FaseDoJogo = { numero: 1, ano: 1985, linguagem: 'Assembly', arquivo: 'hello.asm', versao: 1, tarefas: [1, 2, 3, 4, 5].map((n) => tarefa(n)) };
+
+const vazio = { liberadas: [], total: 3, proxima: { nivel: 1, rotulo: 'Dica sutil', custo: 10 }, tentativas: 0, gasto: 0 };
+const progresso = (feitas: number): ProgressoDoJogador => ({
+    concluida: feitas === 5,
+    tarefas: Object.fromEntries(fase.tarefas.map((t, i) => [t.id, { concluida: i < feitas, etapas: i < feitas ? 1 : 0, dicas: vazio }])),
+});
+
+function resposta(corpo: Record<string, unknown>, status = 201) {
+    return new Response(JSON.stringify(corpo), { status, headers: { 'Content-Type': 'application/json' } });
+}
+
+const base = { tarefa: 'asm-1', etapas_total: 1, proxima_etapa: null, fase_concluida: false, duracao_ms: 5, exemplo: null };
+
+beforeEach(() => {
+    window.localStorage.clear();
+});
+afterEach(() => vi.restoreAllMocks());
+
+describe('Página da fase (Assembly)', () => {
+    it('mostra a tarefa, as 5 tarefas da lista e o progresso', () => {
+        render(<Fase fase={fase} progresso={progresso(2)} limites={{ tentativas_por_minuto: 30 }} proxima="/viagem/1" />);
+        expect(screen.getByText('2/5')).toBeInTheDocument();
+        expect(screen.getAllByRole('listitem').length).toBeGreaterThanOrEqual(5);
+        // Abre na primeira tarefa que falta.
+        expect(screen.getByText('Enunciado 3')).toBeInTheDocument();
+        expect(screen.getByText('Tarefa 3 de 5')).toBeInTheDocument();
+    });
+
+    it('executa, mostra o resultado por teste e libera a próxima tarefa', async () => {
+        const espiao = vi.spyOn(globalThis, 'fetch').mockResolvedValue(
+            resposta({ ...base, situacao: 'aprovada', concluida: true, etapas_concluidas: 1, resultados: [{ nome: 'teste um', passou: true, mensagem: null }] }),
+        );
+        render(<Fase fase={fase} progresso={progresso(0)} limites={{ tentativas_por_minuto: 30 }} proxima="/viagem/1" />);
+        fireEvent.click(screen.getByRole('button', { name: /Montar e executar/ }));
+        expect(await screen.findByText('Todos os 1 testes passaram. Tarefa concluída.')).toBeInTheDocument();
+        const corpo = JSON.parse(String(espiao.mock.calls[0][1]?.body)) as { codigo: string; chave: string };
+        expect(corpo.codigo).toContain('MOV AX, 1');
+        expect(corpo.chave).toBeTruthy();
+        expect(screen.getByRole('button', { name: 'Próxima tarefa' })).toBeInTheDocument();
+        fireEvent.click(screen.getByRole('button', { name: 'Próxima tarefa' }));
+        expect(screen.getByText('Enunciado 2')).toBeInTheDocument();
+    });
+
+    it('limite de envios desliga o botão e conta os segundos', async () => {
+        vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response('{}', { status: 429, headers: { 'Content-Type': 'application/json', 'Retry-After': '7' } }));
+        render(<Fase fase={fase} progresso={progresso(0)} limites={{ tentativas_por_minuto: 30 }} proxima="/viagem/1" />);
+        fireEvent.click(screen.getByRole('button', { name: /Montar e executar/ }));
+        expect(await screen.findByRole('alert')).toHaveTextContent('Espere 7 s');
+        expect(screen.getByRole('button', { name: /Espere 7 s/ })).toBeDisabled();
+    });
+
+    it('correção indisponível aparece como aviso, sem tratar como erro do jogador', async () => {
+        vi.spyOn(globalThis, 'fetch').mockResolvedValue(resposta({ situacao: 'indisponivel', mensagem: 'A correção desta fase ainda não está disponível.' }, 503));
+        render(<Fase fase={fase} progresso={progresso(0)} limites={{ tentativas_por_minuto: 30 }} proxima="/viagem/1" />);
+        fireEvent.click(screen.getByRole('button', { name: /Montar e executar/ }));
+        expect(await screen.findByText('Correção indisponível.')).toBeInTheDocument();
+        expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+    });
+
+    it('ao fechar as 5 tarefas, "Fechar a fase" leva à viagem', async () => {
+        vi.spyOn(globalThis, 'fetch').mockResolvedValue(
+            resposta({ ...base, tarefa: 'asm-5', situacao: 'aprovada', concluida: true, etapas_concluidas: 1, fase_concluida: true, resultados: [{ nome: 'teste um', passou: true, mensagem: null }] }),
+        );
+        render(<Fase fase={fase} progresso={progresso(4)} limites={{ tentativas_por_minuto: 30 }} proxima="/viagem/1" />);
+        expect(screen.getByText('Tarefa 5 de 5')).toBeInTheDocument();
+        expect(screen.getByText('desafio de fase')).toBeInTheDocument();
+        fireEvent.click(screen.getByRole('button', { name: /Montar e executar/ }));
+        const link = await screen.findByRole('link', { name: 'Fechar a fase' });
+        expect(link).toHaveAttribute('href', '/viagem/1');
+    });
+
+    it('pede pista com confirmação e mostra o texto liberado', async () => {
+        const espiao = vi.spyOn(globalThis, 'fetch').mockResolvedValue(
+            resposta({ nivel: 1, dicas: { ...vazio, tentativas: 1, gasto: 10, proxima: null, liberadas: [{ nivel: 1, rotulo: 'Dica sutil', custo: 10, texto: 'Olhe o CX.' }] } }),
+        );
+        const p = progresso(0);
+        p.tarefas['asm-1'].dicas.tentativas = 1;
+        render(<Fase fase={fase} progresso={p} limites={{ tentativas_por_minuto: 30 }} proxima="/viagem/1" />);
+        fireEvent.click(screen.getByRole('button', { name: /Pedir pista/ }));
+        expect(espiao).not.toHaveBeenCalled();
+        await act(async () => fireEvent.click(screen.getByRole('button', { name: /Liberar/ })));
+        expect(await screen.findByText('Olhe o CX.')).toBeInTheDocument();
+        expect(espiao.mock.calls[0][0]).toBe('/tarefas/asm-1/pistas');
+    });
+
+    it('abre a doc de ajuda com o dt, o db e o de', () => {
+        render(<Fase fase={fase} progresso={progresso(0)} limites={{ tentativas_por_minuto: 30 }} proxima="/viagem/1" />);
+        fireEvent.click(screen.getByRole('button', { name: 'Abrir o manual' }));
+        expect(screen.getByRole('dialog', { name: 'JCXZ' })).toHaveTextContent('Texto da doc');
+        fireEvent.keyDown(screen.getByRole('dialog'), { key: 'Escape' });
+        expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    });
+
+    it('o botão de executar está sempre à mão e o código inicial volta com um clique', async () => {
+        render(<Fase fase={fase} progresso={progresso(0)} limites={{ tentativas_por_minuto: 30 }} proxima="/viagem/1" />);
+        await waitFor(() => expect(screen.getByTestId('editor')).toBeInTheDocument());
+        expect(screen.getByRole('button', { name: 'Código inicial' })).toBeDisabled();
+    });
+});

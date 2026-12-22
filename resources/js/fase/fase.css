@@ -1,0 +1,1387 @@
+/* Páginas da fase: tokens e valores de cada época vêm de design/ (copiados do protótipo, nada inventado aqui). */
+@import '../../../design/tokens.css';
+@import '../../../design/epocas/1985.css';
+@import '../../../design/epocas/2005.css';
+@import '../../../design/epocas/2026.css';
+
+.visualmente-oculto {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.fase {
+    min-height: 100vh;
+    background: var(--ep-fundo);
+    color: var(--ep-texto);
+    font-family: var(--ep-fonte-ui);
+    font-size: var(--ep-tam-ui);
+    box-sizing: border-box;
+    position: relative;
+}
+
+.fase *,
+.fase *::before,
+.fase *::after {
+    box-sizing: border-box;
+}
+
+.fase h1,
+.fase h2,
+.fase h3,
+.fase h4 {
+    margin: 0;
+    font-weight: 600;
+}
+
+.fase button,
+.fase select,
+.fase input {
+    font: inherit;
+}
+
+.fase :focus-visible {
+    outline: 3px solid var(--ep-foco, #ffb23e);
+    outline-offset: 2px;
+}
+
+.fase .suave {
+    color: inherit;
+    opacity: 0.72;
+}
+
+.fase .rolagem {
+    overflow: auto;
+    min-height: 0;
+}
+
+/* ---------- editor (CodeMirror) ---------- */
+
+.fase .editor {
+    height: 100%;
+    min-height: 0;
+}
+
+.fase .cm-editor {
+    height: 100%;
+    background: transparent;
+    color: var(--ep-codigo);
+    font-family: var(--ep-fonte-codigo);
+    font-size: var(--ep-tam-codigo);
+}
+
+.fase .cm-scroller {
+    font-family: inherit;
+    line-height: var(--ep-alt-linha-codigo);
+    overflow: auto;
+}
+
+.fase .cm-content {
+    caret-color: var(--ep-codigo);
+    padding: 0;
+}
+
+.fase .cm-line {
+    padding: 0 8px;
+    white-space: pre;
+}
+
+.fase .cm-editor.cm-focused {
+    outline: 3px solid var(--ep-foco, #ffb23e);
+    outline-offset: 3px;
+}
+
+.fase .cm-cursor {
+    border-left: 2px solid var(--ep-codigo);
+}
+
+.fase .cm-selectionBackground,
+.fase .cm-editor .cm-selectionBackground {
+    background: color-mix(in srgb, var(--ep-codigo) 30%, transparent) !important;
+}
+
+.fase .cm-linha-destacada {
+    background: var(--ep-destaque-bg);
+    color: var(--ep-destaque-fg);
+}
+
+.fase .cm-gutters {
+    background: transparent;
+    border: 0;
+    color: var(--ep-numero-linha, inherit);
+}
+
+.fase .cm-lineNumbers .cm-gutterElement {
+    min-width: 44px;
+    padding: 0 8px 0 0;
+    text-align: right;
+}
+
+.fase .tok-palavra {
+    color: var(--ep-sintaxe-palavra);
+}
+.fase .tok-texto {
+    color: var(--ep-sintaxe-texto);
+}
+.fase .tok-numero {
+    color: var(--ep-sintaxe-numero);
+}
+.fase .tok-funcao {
+    color: var(--ep-sintaxe-funcao);
+}
+.fase .tok-comentario {
+    color: var(--ep-sintaxe-comentario);
+}
+.fase .cm-diff-adicao {
+    background: var(--ep-adicao-bg);
+}
+.fase .cm-diff-remocao {
+    background: var(--ep-remocao-bg);
+}
+
+/* ---------- peças comuns ---------- */
+
+.fase .tarefas {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.fase .tarefa {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 44px;
+    padding: 0 10px;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.fase .tarefa .tarefa-marca {
+    width: 26px;
+    flex-shrink: 0;
+}
+
+.fase .tarefa[aria-current='true'] {
+    background: var(--ep-selecao-bg);
+    color: var(--ep-selecao-fg);
+}
+
+.fase .botao-era {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 0 18px;
+    border: 2px solid var(--ep-acao-borda, var(--ep-acao-bg));
+    background: var(--ep-acao-bg);
+    color: var(--ep-acao-fg);
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.fase .botao-era.vazado {
+    background: transparent;
+    color: inherit;
+    border-color: var(--ep-contorno, var(--ep-acao-borda, currentColor));
+}
+
+.fase .botao-era:disabled,
+.fase .botao-pista:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.fase .atalho {
+    font: 400 0.72em var(--ep-fonte-codigo);
+    opacity: 0.75;
+    border: 1px solid currentColor;
+    border-radius: 3px;
+    padding: 0 5px;
+}
+
+.fase .acoes {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.fase .enunciado-texto {
+    margin: 0 0 8px;
+    white-space: pre-line;
+}
+
+.fase .historia summary {
+    cursor: pointer;
+    min-height: 32px;
+    display: flex;
+    align-items: center;
+    font-weight: 600;
+}
+
+.fase .historia p {
+    margin: 6px 0 0;
+    opacity: 0.85;
+}
+
+.fase .etapas-titulo {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin: 0 0 4px;
+    font-weight: 600;
+}
+
+.fase .selo-chefe {
+    font-size: 0.8em;
+    border: 1px solid currentColor;
+    border-radius: 3px;
+    padding: 0 6px;
+}
+
+.fase .etapas-lista {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.fase .etapa {
+    display: flex;
+    gap: 10px;
+    min-height: 28px;
+    align-items: center;
+}
+
+.fase .etapa-marca {
+    width: 26px;
+    flex-shrink: 0;
+}
+
+.fase .etapa-adiante {
+    opacity: 0.6;
+}
+
+.fase .etapa-atual {
+    font-weight: 600;
+}
+
+.fase .etapa-objetivo {
+    margin: 4px 0 0;
+    opacity: 0.85;
+}
+
+.fase .resultados-resumo {
+    margin: 0 0 6px;
+    font-weight: 600;
+}
+
+.fase .resultados-resumo.ok {
+    color: var(--ep-ok, #1e5c3a);
+}
+
+.fase .resultados-resumo.falha {
+    color: var(--ep-erro, #8c1d1d);
+}
+
+.fase .resultados h4 {
+    font-size: 0.92em;
+    margin: 8px 0 2px;
+    opacity: 0.85;
+}
+
+.fase .resultados ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.fase .resultados li {
+    display: flex;
+    gap: 8px;
+    padding: 2px 0;
+}
+
+.fase .teste-marca {
+    width: 1.2em;
+    flex-shrink: 0;
+    font-weight: 700;
+}
+
+.fase .resultados li.passou .teste-marca {
+    color: var(--ep-ok, #1e5c3a);
+}
+
+.fase .resultados li.falhou .teste-marca {
+    color: var(--ep-erro, #8c1d1d);
+}
+
+.fase .teste-mensagem {
+    display: block;
+    opacity: 0.85;
+    font-size: 0.93em;
+}
+
+.fase .pistas h3 {
+    font-size: 1em;
+    margin-top: 10px;
+}
+
+.fase .pistas-lista {
+    margin: 4px 0;
+    padding-left: 20px;
+}
+
+.fase .pistas-lista p {
+    margin: 2px 0 8px;
+}
+
+.fase .botao-pista {
+    min-height: 44px;
+    padding: 0 14px;
+    border: 1px solid currentColor;
+    border-radius: 4px;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+}
+
+.fase .botao-pista.vazado {
+    opacity: 0.85;
+}
+
+.fase .pista-botoes {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.fase .pista-aviso,
+.fase .pista-gasto {
+    margin: 4px 0 0;
+    font-size: 0.92em;
+}
+
+.fase .aviso {
+    margin: 8px 0;
+    padding: 8px 12px;
+    border-left: 4px solid currentColor;
+    background: color-mix(in srgb, currentColor 10%, transparent);
+}
+
+.fase .aviso-erro {
+    color: var(--ep-erro, #8c1d1d);
+}
+
+.fase .aviso-alerta {
+    color: var(--ep-alerta, #8a4b00);
+}
+
+.fase .aviso-acao {
+    min-height: 32px;
+    padding: 0 10px;
+    border: 1px solid currentColor;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+}
+
+.fase .girando {
+    display: inline-block;
+    width: 0.9em;
+    height: 0.9em;
+    border: 2px solid currentColor;
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: fase-giro 0.8s linear infinite;
+    vertical-align: -2px;
+}
+
+@keyframes fase-giro {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fase .girando {
+        animation: none;
+        border-top-color: currentColor;
+    }
+}
+
+/* ---------- doc de ajuda ---------- */
+
+.fase .doc-fundo {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    background: rgb(0 0 0 / 0.35);
+}
+
+.fase .doc {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    overflow: auto;
+    max-width: calc(100vw - 24px);
+    max-height: calc(100vh - 24px);
+}
+
+.fase .doc h2 {
+    font-size: 30px;
+}
+
+.fase .doc-texto {
+    margin: 0;
+}
+
+.fase .doc-exemplo {
+    margin: 0;
+    white-space: pre;
+    overflow: auto;
+    font-family: var(--ep-fonte-codigo);
+    font-size: 15px;
+}
+
+.fase .doc-fechar {
+    margin-top: auto;
+    align-self: flex-start;
+    min-height: 44px;
+    padding: 0 20px;
+    border: 0;
+    cursor: pointer;
+}
+
+/* ---------- 1985: o micro com monitor CRT e o caderno ---------- */
+
+.fase-asm {
+    display: grid;
+    grid-template-columns: minmax(0, 1.9fr) minmax(330px, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    gap: 28px;
+    padding: 28px;
+    height: 100vh;
+    min-height: 0;
+}
+
+.fase-asm .monitor {
+    background: var(--ep-moldura);
+    border-radius: 18px;
+    padding: 34px 30px 30px;
+    display: flex;
+    min-height: 0;
+}
+
+.fase-asm .crt {
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    background: var(--ep-tela);
+    border-radius: 14px;
+    box-shadow: 0 0 0 10px var(--ep-aro);
+    padding: 12px 18px 16px;
+    color: var(--ep-codigo);
+    font-family: var(--ep-fonte-codigo);
+}
+
+.fase-asm .crt-abas {
+    display: flex;
+    gap: 8px;
+    padding-bottom: 8px;
+    font-size: 18px;
+}
+
+.fase-asm .crt-abas button {
+    min-height: 44px;
+    padding: 0 14px;
+    border: 1px solid var(--ep-codigo);
+    background: transparent;
+    color: var(--ep-codigo);
+    font-family: var(--ep-fonte-codigo);
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.fase-asm .crt-abas button[aria-selected='true'] {
+    background: var(--ep-codigo);
+    color: var(--ep-tela);
+}
+
+.fase-asm .crt-abas button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.fase-asm .crt-abas .crt-restaurar {
+    margin-left: auto;
+}
+
+.fase-asm .crt-corpo {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+}
+
+.fase-asm .crt-corpo[hidden] {
+    display: none;
+}
+
+#painel-codigo {
+    display: flex;
+    flex-direction: column;
+}
+
+#painel-codigo .editor {
+    flex: 1;
+}
+
+.fase-asm .crt-dica {
+    margin: 6px 0 0;
+    font: 400 12px var(--ep-fonte-ui);
+}
+
+.fase-asm .cm-editor {
+    font-size: 22px;
+}
+
+.fase-asm .cm-linha-destacada {
+    background: transparent;
+    color: var(--ep-destaque-fg);
+    text-shadow: 0 0 6px var(--ep-destaque-fg);
+}
+
+.fase-asm .caderno {
+    background: var(--ep-painel);
+    border-radius: 4px;
+    border-left: 3px solid var(--ep-painel-margem);
+    padding: 30px 22px 22px 38px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-height: 0;
+    line-height: 1.5;
+}
+
+.fase-asm .caderno-topo {
+    display: flex;
+    justify-content: space-between;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.fase-asm .caderno .tarefas {
+    margin-left: -10px;
+}
+
+.fase-asm .caderno .tarefa {
+    border-bottom: 1px solid var(--ep-painel-linha);
+    font-size: 15px;
+    min-height: 46px;
+}
+
+.fase-asm .caderno-meio {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    font-size: 15px;
+    padding-right: 4px;
+}
+
+.fase-asm .link-inicio {
+    text-align: center;
+    padding: 10px;
+    color: inherit;
+}
+
+.fase-asm .botao-era {
+    border-radius: 3px;
+    min-height: 46px;
+}
+
+.fase-asm .doc {
+    left: 60px;
+    top: 60px;
+    width: 760px;
+    height: min(660px, calc(100vh - 80px));
+    background: var(--ep-doc-fundo);
+    color: var(--ep-doc-texto);
+    padding: 44px 56px 36px 96px;
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+.fase-asm .doc::before {
+    content: '';
+    position: absolute;
+    left: 28px;
+    top: 70px;
+    bottom: 70px;
+    width: 26px;
+    background: radial-gradient(circle at 13px 13px, var(--ep-doc-furo) 13px, transparent 14px) 0 0 / 26px 100% no-repeat;
+    border-radius: 50%;
+}
+
+.fase-asm .doc-cabecalho {
+    border-bottom: 3px solid var(--ep-doc-texto);
+    padding-bottom: 10px;
+}
+
+.fase-asm .doc-exemplo-bloco {
+    border: 2px solid var(--ep-doc-texto);
+    padding: 12px 16px;
+}
+
+.fase-asm .doc-fechar {
+    background: var(--ep-doc-texto);
+    color: var(--ep-doc-fundo);
+}
+
+/* O passo a passo no monitor: fósforo verde sobre preto. */
+
+.traco {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font: 400 14px/1.4 var(--ep-fonte-ui);
+    color: var(--ep-codigo);
+}
+
+.traco button,
+.traco select {
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0 12px;
+    border: 1px solid currentColor;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+}
+
+.traco button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.traco button[aria-pressed='true'] {
+    background: var(--ep-codigo);
+    color: var(--ep-tela);
+}
+
+.traco-controles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+
+.traco-velocidade {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+
+.traco-barra {
+    width: 100%;
+    accent-color: var(--ep-codigo);
+}
+
+.traco-agora {
+    margin: 0;
+    font-weight: 600;
+}
+
+.traco-aviso,
+.traco-erro {
+    border: 1px solid #ff8a7a;
+    color: #ff8a7a;
+    padding: 8px 12px;
+    margin: 0;
+}
+
+.traco-grade {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 12px;
+}
+
+.traco-bloco {
+    border: 1px solid color-mix(in srgb, var(--ep-codigo) 45%, transparent);
+    padding: 8px 10px;
+    min-width: 0;
+}
+
+.traco-bloco h4 {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin: 0 0 6px;
+}
+
+.traco-bloco h4:not(:first-child) {
+    margin-top: 10px;
+}
+
+.traco-programa ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-height: 220px;
+    overflow: auto;
+}
+
+.traco-programa li {
+    display: flex;
+    gap: 10px;
+    padding: 1px 4px;
+}
+
+.traco-programa li.proxima {
+    background: var(--ep-codigo);
+    color: var(--ep-tela);
+}
+
+.traco-programa li.ultima {
+    outline: 1px dashed currentColor;
+}
+
+.traco .linha-numero {
+    width: 2.2em;
+    text-align: right;
+    opacity: 0.7;
+}
+
+.traco code,
+.traco pre {
+    font-family: var(--ep-fonte-codigo);
+    font-size: 17px;
+    margin: 0;
+}
+
+.registradores {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px 10px;
+    margin: 0;
+}
+
+.registradores div {
+    display: flex;
+    gap: 6px;
+    padding: 0 3px;
+}
+
+.registradores dt {
+    opacity: 0.7;
+}
+
+.registradores dd {
+    margin: 0;
+    font-family: var(--ep-fonte-codigo);
+    font-size: 17px;
+}
+
+.traco .mudou {
+    background: #ffd08a;
+    color: #07130b;
+}
+
+.flags {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+}
+
+.flags li {
+    border: 1px solid currentColor;
+    padding: 0 6px;
+    display: flex;
+    gap: 6px;
+    opacity: 0.7;
+}
+
+.flags li.ligada {
+    opacity: 1;
+    font-weight: 700;
+}
+
+.pilha {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-family: var(--ep-fonte-codigo);
+    font-size: 17px;
+}
+
+.pilha-endereco {
+    opacity: 0.7;
+}
+
+.traco-memoria table {
+    border-collapse: collapse;
+    font-family: var(--ep-fonte-codigo);
+    font-size: 17px;
+}
+
+.traco-memoria th {
+    text-align: left;
+    opacity: 0.7;
+    padding-right: 10px;
+    font-weight: 400;
+}
+
+.traco-memoria td {
+    padding: 0 4px;
+}
+
+.memoria-legenda {
+    margin: 6px 0 0;
+    font-size: 12px;
+}
+
+.traco-saida pre {
+    white-space: pre-wrap;
+    min-height: 2em;
+}
+
+/* ---------- 2005: o cliente de banco ---------- */
+
+.fase-sql {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    min-height: 0;
+    background: var(--ep-fundo);
+    color: var(--ep-texto);
+}
+
+.fase-sql .sql-grade {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 400px;
+    grid-template-rows: minmax(0, 1fr) 236px;
+    grid-template-areas:
+        'consulta direita'
+        'resultado direita';
+    gap: 14px;
+    padding: 18px;
+}
+
+.fase-sql .sql-consulta {
+    grid-area: consulta;
+}
+.fase-sql .sql-resultado {
+    grid-area: resultado;
+}
+.fase-sql .sql-direita {
+    grid-area: direita;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-height: 0;
+}
+
+.fase-sql .sql-chamado {
+    flex: 1;
+    min-height: 0;
+}
+
+.fase-sql .janela {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    background: var(--ep-painel);
+    border: 1px solid var(--ep-painel-borda);
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.fase-sql .janela-titulo {
+    background: var(--ep-titulo-bg);
+    color: var(--ep-titulo-fg);
+    font-size: 15px;
+    padding: 9px 14px;
+}
+
+.fase-sql .janela-corpo {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    padding: 10px 14px;
+    font-size: 16px;
+}
+
+.fase-sql .campo-editor {
+    background: var(--ep-campo);
+    border: 1px solid var(--ep-campo-borda);
+    margin: 10px;
+    padding: 10px 0;
+}
+
+.fase-sql .sql-chamados .janela-corpo {
+    padding: 8px;
+    flex: none;
+}
+
+.fase-sql .tarefa {
+    border-radius: 3px;
+    font-size: 15px;
+}
+
+.fase-sql .sql-tempo {
+    font-weight: 700;
+    margin: 8px 0 0;
+}
+
+.fase-sql .tabela-rolagem {
+    background: var(--ep-campo);
+    border: 1px solid var(--ep-campo-borda);
+    max-height: 100%;
+    overflow: auto;
+}
+
+.fase-sql table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 15px;
+}
+
+.fase-sql th {
+    background: var(--ep-cabecalho-tabela);
+    text-align: left;
+    font-weight: 700;
+}
+
+.fase-sql th,
+.fase-sql td {
+    padding: 5px 12px;
+    border-bottom: 1px solid var(--ep-linha-tabela);
+}
+
+.fase-sql .plano td {
+    font-family: var(--ep-fonte-codigo);
+    font-size: 14px;
+    white-space: pre;
+}
+
+.fase-sql .barra-acoes {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    padding: 8px 18px;
+    background: var(--ep-painel);
+    border-top: 2px solid var(--ep-painel-borda);
+}
+
+.fase-sql .barra-acoes .acoes {
+    margin-left: auto;
+    flex-direction: row;
+}
+
+.fase-sql .botao-era {
+    border-radius: 4px;
+    border-color: var(--ep-painel-borda);
+}
+
+.fase-sql .botao-era.vazado {
+    background: var(--ep-botao-secundario-bg);
+    color: var(--ep-texto);
+}
+
+.fase-sql .doc {
+    left: 50%;
+    top: 70px;
+    width: 760px;
+    transform: translateX(-50%);
+    background: var(--ep-painel);
+    border: 2px solid var(--ep-painel-borda);
+    padding: 0 0 24px;
+}
+
+.fase-sql .doc-cabecalho {
+    background: var(--ep-titulo-bg);
+    color: var(--ep-titulo-fg);
+    padding: 9px 14px;
+}
+
+.fase-sql .doc > :not(.doc-cabecalho) {
+    margin-left: 24px;
+    margin-right: 24px;
+}
+
+.fase-sql .doc h2 {
+    color: var(--ep-doc-titulo);
+    font-size: 28px;
+}
+
+.fase-sql .doc-exemplo-bloco {
+    background: var(--ep-doc-exemplo-bg);
+    padding: 12px 16px;
+}
+
+.fase-sql .doc-fechar {
+    background: var(--ep-acao-bg);
+    color: var(--ep-acao-fg);
+    border: 1px solid var(--ep-painel-borda);
+}
+
+/* ---------- 2026: a frota de agentes ---------- */
+
+.fase-ia {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    min-height: 0;
+    --ep-ok: #5cd68a;
+    --ep-erro: #ff8a7a;
+    --ep-alerta: #ffb23e;
+}
+
+.fase-ia .ia-topo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 48px;
+    padding: 0 20px;
+    border-bottom: 1px solid var(--ep-linha);
+}
+
+.fase-ia .ia-relogio {
+    margin-left: auto;
+}
+
+.fase-ia .ia-tarefas {
+    border-bottom: 1px solid var(--ep-linha);
+    padding: 8px 14px;
+}
+
+.fase-ia .ia-tarefas .tarefas {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.fase-ia .tarefa {
+    border-radius: 8px;
+    min-height: 48px;
+}
+
+.fase-ia .ia-corpo {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 230px minmax(0, 1fr) minmax(0, 1.1fr);
+}
+
+.fase-ia .ia-agentes {
+    border-right: 1px solid var(--ep-linha);
+    padding: 16px 20px;
+    overflow: auto;
+}
+
+.fase-ia .ia-agentes ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.fase-ia .ia-agentes li {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.fase-ia .agente-nome {
+    font-weight: 700;
+}
+
+.fase-ia .agente-bolinha {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+.fase-ia .agente-branch {
+    font: 400 13px var(--ep-fonte-codigo);
+}
+
+.fase-ia .ia-terminal,
+.fase-ia .ia-alteracoes {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    min-width: 0;
+    border-right: 1px solid var(--ep-linha);
+}
+
+.fase-ia .ia-terminal {
+    background: var(--ep-terminal);
+}
+
+.fase-ia .painel-titulo {
+    font-size: 15px;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--ep-linha);
+}
+
+.fase-ia .painel-corpo {
+    flex: 1;
+    padding: 12px 16px;
+}
+
+.fase-ia .terminal-texto {
+    margin: 0;
+    font: 400 15px/2 var(--ep-fonte-codigo);
+    white-space: pre-wrap;
+}
+
+.fase-ia .ia-editor {
+    flex: 1;
+    min-height: 140px;
+    overflow: hidden;
+    padding: 6px 0;
+}
+
+.fase-ia .ia-rodape {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-height: 58%;
+    min-height: 0;
+    padding: 14px 16px;
+    border-top: 1px solid var(--ep-linha);
+}
+
+.fase-ia .ia-rodape-texto {
+    font-size: 17px;
+}
+
+.fase-ia .acoes {
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+
+.fase-ia .botao-era {
+    border-radius: 8px;
+}
+
+.fase-ia .empurra {
+    margin-left: auto;
+}
+
+.fase-ia .execucao {
+    margin-top: 12px;
+    font-size: 14px;
+}
+
+.fase-ia .execucao-cabecalho h3 {
+    font-size: 15px;
+}
+
+.fase-ia .execucao-cabecalho p {
+    margin: 2px 0 8px;
+}
+
+.fase-ia .execucao-passos {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.fase-ia .passo {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    border-left: 3px solid var(--ep-agente-trabalhando);
+    padding-left: 10px;
+}
+
+.fase-ia .passo-ferramenta {
+    color: var(--ep-agente-pronto);
+}
+
+.fase-ia .passo-resposta {
+    border-color: var(--ep-agente-aprovado);
+}
+
+.fase-ia .passo code {
+    font: 400 13px var(--ep-fonte-codigo);
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.fase-ia .doc {
+    right: 0;
+    top: 0;
+    width: 560px;
+    height: 100vh;
+    max-height: none;
+    background: var(--ep-doc-fundo);
+    color: var(--ep-doc-texto);
+    padding: 32px;
+}
+
+.fase-ia .doc-cabecalho {
+    font-family: var(--ep-fonte-codigo);
+}
+
+.fase-ia .doc h2 {
+    font-size: 34px;
+}
+
+.fase-ia .doc-exemplo-bloco {
+    background: var(--ep-doc-exemplo-bg);
+    color: var(--ep-doc-exemplo-fg);
+    padding: 14px 16px;
+    border-radius: 6px;
+}
+
+.fase-ia .doc-fechar {
+    background: var(--ep-acao-bg);
+    color: var(--ep-acao-fg);
+    border-radius: 8px;
+}
+
+/* ---------- até 1024 px: tudo em uma coluna, a página rola ---------- */
+
+@media (max-width: 1100px) {
+    .fase-asm,
+    .fase-sql,
+    .fase-ia {
+        height: auto;
+        min-height: 100vh;
+    }
+
+    .fase-asm {
+        grid-template-rows: none;
+        grid-template-columns: minmax(0, 1fr);
+        padding: 14px;
+    }
+
+    .fase-asm .monitor {
+        padding: 20px 16px 16px;
+        height: 70vh;
+    }
+
+    .fase-asm .caderno {
+        min-height: 460px;
+    }
+
+    .fase-asm .doc {
+        left: 12px;
+        top: 12px;
+        width: calc(100vw - 24px);
+        padding: 32px 24px 24px 64px;
+    }
+
+    .fase-sql .sql-grade {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: none;
+        grid-template-areas:
+            'consulta'
+            'direita'
+            'resultado';
+    }
+
+    .fase-sql .sql-consulta {
+        min-height: 300px;
+    }
+
+    .fase-sql .sql-direita {
+        min-height: 420px;
+    }
+
+    .fase-sql .sql-resultado {
+        min-height: 240px;
+    }
+
+    .fase-ia .ia-corpo {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .fase-ia .ia-agentes ul {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 18px 28px;
+    }
+
+    .fase-ia .ia-terminal {
+        min-height: 260px;
+    }
+
+    .fase-ia .ia-alteracoes {
+        min-height: 560px;
+    }
+
+    .fase-ia .ia-tarefas .tarefas {
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    }
+
+    .fase-ia .doc {
+        width: min(560px, 100vw);
+    }
+
+    .fase-sql .doc {
+        width: calc(100vw - 24px);
+    }
+}
+
+.fase-asm .caderno-topo h1 {
+    font-size: 20px;
+}
+
+.fase [hidden] {
+    display: none !important;
+}
+
+/* O texto só para leitor de tela é absoluto: sem um ancestral posicionado ele estica a rolagem da página. */
+.fase li,
+.fase .caderno-meio,
+.fase .janela-corpo,
+.fase .painel-corpo,
+.fase .ia-rodape-texto,
+.fase .resultados-resumo {
+    position: relative;
+}
+
+.fase .aviso-topo {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+}
+
+.fase .aviso-topo .aviso {
+    background-color: var(--ep-painel, var(--ep-fundo));
+    background-image: linear-gradient(color-mix(in srgb, currentColor 10%, transparent), color-mix(in srgb, currentColor 10%, transparent));
+}
+
+@media (max-width: 1100px) {
+    .fase-ia .ia-rodape {
+        max-height: none;
+    }
+}

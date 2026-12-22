@@ -1,32 +1,52 @@
-import { Head, Link } from '@inertiajs/react';
+import { Head } from '@inertiajs/react';
+import { usePage } from '@inertiajs/react';
 
 import Layout from '../componentes/Layout';
-import type { FaseDoJogo } from '../tipos';
+import { configDaFase } from '../fase/epocas';
+import LayoutAssembly from '../fase/LayoutAssembly';
+import LayoutIa from '../fase/LayoutIa';
+import LayoutSql from '../fase/LayoutSql';
+import { useJogo } from '../fase/useJogo';
+import type { FaseDoJogo, LimitesDaFase, ProgressoDoJogador, PropsCompartilhadas } from '../tipos';
 
 interface Props {
     fase: FaseDoJogo;
+    /** Null quando ainda não há jogador (visitante que não entrou). */
+    progresso: ProgressoDoJogador | null;
+    limites: LimitesDaFase;
     /** '/viagem/N' (viagem ou ponte) ou '/final'. */
     proxima: string;
 }
 
-export default function Fase({ fase, proxima }: Props) {
+const LAYOUTS = { 1: LayoutAssembly, 4: LayoutSql, 6: LayoutIa } as const;
+
+export default function Fase({ fase, progresso, proxima }: Props) {
+    const config = configDaFase(fase.numero);
+    const Tela = LAYOUTS[fase.numero as keyof typeof LAYOUTS];
+    const { jogador } = usePage<PropsCompartilhadas>().props;
+
+    // Fases da versão 2 (C, PHP, JS) ainda não têm tela jogável.
+    if (!config || !Tela || fase.tarefas.length === 0) {
+        return (
+            <Layout>
+                <Head title={`Fase ${fase.numero}`} />
+                <h1>{fase.arquivo}</h1>
+                <p className="suave">Esta fase ainda não tem tela jogável.</p>
+            </Layout>
+        );
+    }
+
+    return <FaseJogavel fase={fase} progresso={progresso} proxima={proxima} Tela={Tela} logado={jogador !== null} />;
+}
+
+function FaseJogavel({ fase, progresso, proxima, Tela, logado }: { fase: FaseDoJogo; progresso: ProgressoDoJogador | null; proxima: string; Tela: (typeof LAYOUTS)[keyof typeof LAYOUTS]; logado: boolean }) {
+    const jogo = useJogo(fase, progresso);
+    const config = configDaFase(fase.numero)!;
+
     return (
-        <Layout>
-            <Head title={`Fase ${fase.numero}`} />
-            <h1>
-                {fase.arquivo} · {fase.ano} · {fase.linguagem}
-            </h1>
-            <ol>
-                {fase.tarefas.map((t) => (
-                    <li key={t.id}>
-                        <strong>{t.nome}</strong>
-                        <p className="suave">{t.desc}</p>
-                    </li>
-                ))}
-            </ol>
-            <Link href={proxima} className="botao secundario">
-                {proxima === '/final' ? 'Ver o final' : 'Viajar para a próxima época'}
-            </Link>
-        </Layout>
+        <>
+            <Head title={`Fase ${fase.numero} · ${fase.linguagem}`} />
+            <Tela fase={fase} jogo={jogo} config={config} proxima={proxima} logado={logado} />
+        </>
     );
 }

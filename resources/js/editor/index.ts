@@ -1,2 +1,3 @@
-// Módulo vazio de propósito: preenchido nas próximas etapas.
-export {};
+export { default as EditorDeCodigo } from './EditorDeCodigo';
+export type { EditorDeCodigoProps, LinguagemDoEditor } from './EditorDeCodigo';
+export { classeDeDiff, tokenizarSql } from './realce';
