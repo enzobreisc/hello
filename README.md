@@ -21,6 +21,8 @@ npm run dev        # em um terminal
 php artisan serve  # em outro, e abra http://localhost:8000
 ```
 
+O serviço `app` do `docker-compose.yml` é opcional (só para quem quer tudo no Docker): ele usa o `vendor/` e o `public/build` do seu computador, então rode `composer install` e `npm run build` antes. O compose ainda não foi validado em uma máquina com Docker.
+
 Sem Docker, use SQLite: no `.env`, troque por `DB_CONNECTION=sqlite` e `DB_DATABASE=database/database.sqlite`, depois `touch database/database.sqlite && php artisan migrate`.
 
 ## Verificações
