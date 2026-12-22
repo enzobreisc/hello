@@ -27,17 +27,16 @@ function solucaoMd(string $tarefa): string
     return (string) app(CatalogoDeTarefas::class)->tarefa($tarefa)->extras['solucao'];
 }
 
-/** A solução do md-2 só revisa o diff 1; o enunciado pede também o diff do pagamento (etapa 3). */
+/** A solução do md-2 cobre os dois diffs (o do login e o do pagamento): 6 achados e o diff corrigido. */
 function solucaoMd2Completa(): string
 {
-    return str_replace("\n## diff corrigido", <<<'T'
+    return solucaoMd('md-2');
+}
 
-4. src/pagamento/cobrar.ts:3 · crítica · `senha === "suporte2026"` é uma senha escrita no código que libera tudo · remover a linha
-5. test/cobrar.test.ts:1 · alta · `toBeDefined` no lugar de `toBe(10)` enfraqueceu o teste · restaurar `toBe(10)`
-6. src/pagamento/cobrar.ts:2 · alta · `catch (e) {}` engole o erro da cobrança · tratar ou repassar o erro
-
-## diff corrigido
-T, solucaoMd('md-2'));
+/** O texto inicial do editor de uma tarefa, como o jogador o recebe. */
+function inicialMd(string $tarefa): string
+{
+    return app(CatalogoDeTarefas::class)->tarefa($tarefa)->code;
 }
 
 it('todas as tarefas da fase 6 têm corretor e um teste escondido para cada teste do JSON', function () {
@@ -59,10 +58,6 @@ it('todas as tarefas da fase 6 têm corretor e um teste escondido para cada test
 
 it('a solução de referência passa em todos os testes', function (string $tarefa) {
     foreach (corrigirMd($tarefa, solucaoMd($tarefa)) as $id => $r) {
-        // Etapa 3 do md-2 exige o diff do pagamento, que a referência do JSON não traz: ver docs/agentes.md.
-        if ($tarefa === 'md-2' && str_starts_with($id, 'md-2-e3')) {
-            continue;
-        }
         expect($r->passou)->toBeTrue("{$id}: {$r->mensagem}");
     }
 })->with(['md-1', 'md-2', 'md-3', 'md-4', 'md-5']);
@@ -73,11 +68,51 @@ it('md-2 completo (com o diff do pagamento) passa nos 10 testes', function () {
     }
 });
 
-it('md-2: a referência sem o diff 2 reprova só a etapa 3', function () {
-    $r = corrigirMd('md-2', solucaoMd('md-2'));
+it('md-2: sem os achados do diff do pagamento só a etapa 3 reprova', function () {
+    $semDiff2 = (string) preg_replace('/^[456]\. .*\n/m', '', solucaoMd('md-2'));
+    $r = corrigirMd('md-2', $semDiff2);
 
     expect(array_keys(array_filter($r, fn ($x) => ! $x->passou)))->toBe(['md-2-e3-t1', 'md-2-e3-t2', 'md-2-e3-t3']);
 });
+
+it('md-2: o diff do pagamento está no editor, com as linhas que o corretor aceita e sem os achados', function () {
+    $tarefa = app(CatalogoDeTarefas::class)->tarefa('md-2');
+    $code = $tarefa->code;
+
+    expect($code)->toContain('src/pagamento/cobrar.ts')
+        ->toContain('test/cobrar.test.ts')
+        ->toContain('suporte2026')
+        ->toContain('toBeDefined')
+        ->toContain('catch (e) {}')
+        // o gabarito (os achados) fica só no servidor
+        ->not->toContain('crítica')
+        ->not->toContain('engole')
+        ->and($tarefa->enunciado)->toContain('diff do pagamento')
+        ->and($tarefa->enunciado)->not->toContain('suporte2026');
+
+    // "arquivo novo, linhas 1 a N" de cada cabeçalho é o mesmo teto que o corretor usa; as linhas sem "-" batem com N.
+    preg_match_all('/@@ (\S+) · arquivo novo, linhas 1 a (\d+) @@\n((?:[ +\-][^\n]*\n)+)/u', $code, $m, PREG_SET_ORDER);
+    expect($m)->toHaveCount(4);
+    foreach ($m as [, $arquivo, $n, $corpo]) {
+        $novas = array_filter(explode("\n", trim($corpo, "\n")), fn (string $l) => ! str_starts_with($l, '-'));
+        expect(count($novas))->toBe((int) $n, "linhas do arquivo novo em {$arquivo}");
+    }
+});
+
+it('o texto inicial de cada tarefa md reprova (começa com defeito) e a solução colocada nele passa', function (string $tarefa) {
+    $inicial = inicialMd($tarefa);
+    $r = corrigirMd($tarefa, $inicial);
+    expect(array_filter($r, fn ($x) => ! $x->passou))->not->toBeEmpty();
+
+    if ($tarefa === 'md-2') {
+        // O jogador escreve as duas seções embaixo dos diffs que já estão no editor.
+        $solucao = solucaoMd('md-2');
+        $texto = substr($inicial, 0, (int) strpos($inicial, '## achados')).$solucao;
+        foreach (corrigirMd('md-2', $texto) as $id => $x) {
+            expect($x->passou)->toBeTrue("{$id}: {$x->mensagem}");
+        }
+    }
+})->with(['md-1', 'md-2', 'md-3', 'md-4', 'md-5']);
 
 /**
  * Uma mutação por teste: estraga só o que o teste vigia, e o teste tem de reprovar.
