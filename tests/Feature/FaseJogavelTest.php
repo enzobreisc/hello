@@ -142,7 +142,8 @@ describe('pistas', function () {
 
     it('as pistas de um jogador não aparecem para outro', function () {
         config(['hello.corretores' => [1 => CorretorQueReprova::class]]);
-        entrarComo();
+        // Uma conta, para sair sem apagar o jogador (sair como visitante apaga, e o id poderia ser reaproveitado).
+        $this->actingAs(Jogador::create(['nome' => 'Ana', 'email' => 'ana@exemplo.com.br', 'password' => 'segredo-forte']));
         $this->postJson('/tarefas/asm-1/tentativas', ['codigo' => 'NOP', 'chave' => 'q1'])->assertCreated();
         $this->postJson('/tarefas/asm-1/pistas')->assertCreated();
 
