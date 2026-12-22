@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 
-import { PC2000 } from '../abertura/comum/objetos';
+import { PC2000 } from '../comum/objetos';
 import { CaixasDePizza, Desktop, JanelaBisel, Modem, Telefone } from './objetos2000';
 
 /** Onde fica a tela do PC principal da agência, no quadro 1280×800. */

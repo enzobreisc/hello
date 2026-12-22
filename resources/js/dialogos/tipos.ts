@@ -4,7 +4,7 @@
  */
 import type { CenaDoRoteiro, EfeitoDeNo } from '../cutscenes/palco';
 
-export type { CenaDoRoteiro, EfeitoDeNo, EventoDePalco } from '../cutscenes/palco';
+export type { CenaDoRoteiro, EfeitoDeNo, EfeitoVisual, EventoDePalco } from '../cutscenes/palco';
 
 /** Cenas que existem como nós do arquivo; 'ida' é só a animação entre 'saida' e 'chegada'. */
 export type CenaDeNo = Exclude<CenaDoRoteiro, 'ida'>;

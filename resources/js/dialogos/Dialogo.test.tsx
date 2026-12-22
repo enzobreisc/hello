@@ -299,3 +299,60 @@ describe('oculto (viagem em curso)', () => {
         expect(onNo).not.toHaveBeenCalled();
     });
 });
+
+describe('dono único dos efeitos de tela', () => {
+    const TODOS = () => ['tremer', 'piscar', 'zoom', 'interjeicao'] as const;
+
+    it('o efeito que o palco cobre não é desenhado pelo motor (nem tremer, nem interjeição)', () => {
+        const { container, onNo } = montar({ efeitosDoPalco: TODOS });
+        passar();
+
+        // o palco ainda recebe o evento com os efeitos, para desenhá-los ele mesmo
+        expect(onNo).toHaveBeenLastCalledWith(expect.objectContaining({ efeitos: expect.arrayContaining([{ tipo: 'interjeicao', valor: '!!' }]) }));
+        const tela = container.querySelector('.dialogo-tela')!;
+        expect(tela).not.toHaveAttribute('data-tremer');
+        expect(tela).not.toHaveAttribute('data-zoom');
+        expect(container.querySelector('.dialogo-interjeicao')).toBeNull();
+        expect(container.querySelector('.dialogo-interjeicao-fixa')).toBeNull();
+    });
+
+    it('no movimento reduzido o palco também fica com a interjeição: o motor não põe a versão parada', () => {
+        const { container } = montar({ reduzirMovimento: true, efeitosDoPalco: TODOS });
+        apertar('Enter');
+
+        expect(texto()).toBe('CINCO FATORIAL!!');
+        expect(container.querySelector('.dialogo-interjeicao')).toBeNull();
+        expect(container.querySelector('.dialogo-interjeicao-fixa')).toBeNull();
+    });
+
+    it('cada efeito tem o seu dono: o que o palco não declara continua com o motor', () => {
+        const { container } = montar({ efeitosDoPalco: () => ['interjeicao'] });
+        passar();
+
+        expect(container.querySelector('.dialogo-interjeicao')).toBeNull();
+        expect(container.querySelector('.dialogo-tela')).toHaveAttribute('data-tremer');
+    });
+
+    it('a cobertura vale por cena do nó', () => {
+        const { container } = montar({ efeitosDoPalco: (cena) => (cena === 'saida' ? TODOS() : []) });
+        passar();
+        expect(container.querySelector('.dialogo-interjeicao')).toBeNull();
+
+        const cenas: string[] = [];
+        montar({ efeitosDoPalco: (cena) => (cenas.push(cena), []) });
+        expect(cenas).toContain('saida');
+    });
+
+    it('há um só botão de som, na barra, que também fica visível durante a ida', () => {
+        const { container, rerender } = montar();
+        expect(screen.getAllByRole('button', { name: /^Som:/ })).toHaveLength(1);
+        expect(container.querySelector('.dialogo-barra')).toContainElement(screen.getByRole('button', { name: /^Som:/ }));
+
+        rerender(
+            <Dialogo roteiro={roteiroDeExemplo()} reduzirMovimento={false} oculto onFim={vi.fn()}>
+                <div data-testid="palco" />
+            </Dialogo>,
+        );
+        expect(screen.getAllByRole('button', { name: /^Som:/ })).toHaveLength(1);
+    });
+});

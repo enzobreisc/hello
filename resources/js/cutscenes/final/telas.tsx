@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 
-import type { Alvos } from './comum/Estagio';
+import type { Alvos } from '../comum/Estagio';
 
 /** Terminais do monitor de 2026 no Final (área 298..982 × 298..508). */
 const MONO = '"IBM Plex Mono", ui-monospace, monospace';

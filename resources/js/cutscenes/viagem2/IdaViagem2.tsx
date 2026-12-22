@@ -1,11 +1,11 @@
-import Faixas from '../abertura/comum/Faixas';
-import Quadro from '../abertura/comum/Quadro';
-import Tunel from '../abertura/comum/Tunel';
-import { Disquete525, Relogio } from '../abertura/comum/objetos';
-import { sons } from '../abertura/comum/som';
-import { janela, janelaSuave, misturar } from '../abertura/comum/tempo';
-import { useIda } from '../abertura/comum/useIda';
-import { useMarcos } from '../abertura/comum/useMarcos';
+import Faixas from '../comum/Faixas';
+import Quadro from '../comum/Quadro';
+import Tunel from '../comum/Tunel';
+import { Disquete525, Relogio } from '../comum/objetos';
+import { sons } from '../comum/somAbertura';
+import { janela, janelaSuave, misturar } from '../comum/tempo';
+import { useIda } from '../comum/useIda';
+import { useMarcos } from '../comum/useMarcos';
 import Agencia, { JanelaHello, TELA_AGENCIA } from './Agencia';
 import { CD, Disquete35, JanelaBisel } from './objetos2000';
 
@@ -78,7 +78,7 @@ export default function IdaViagem2({ reduzir, onIdaFim }: { reduzir: boolean; on
 
     if (reduzir || terminou) {
         return (
-            <Quadro rotulo="Agência de sites em agosto de 2000, de madrugada, com o modem conectado" reduzir botaoSom={false} sobre={<Faixas ano={2000} extensao="php" corExtensao="#8AA6FF" frase={FRASE} mostrarFrase onPular={pular} rotuloPular="Continuar" />}>
+            <Quadro rotulo="Agência de sites em agosto de 2000, de madrugada, com o modem conectado" reduzir sobre={<Faixas ano={2000} extensao="php" corExtensao="#8AA6FF" frase={FRASE} mostrarFrase onPular={pular} rotuloPular="Continuar" />}>
                 <Agencia modemAtivo={false} conectado tela={<JanelaHello linhas={['memória: 64 mega', 'conectado a 56.000 bps']} tremendo={false} />} />
             </Quadro>
         );
@@ -90,7 +90,6 @@ export default function IdaViagem2({ reduzir, onIdaFim }: { reduzir: boolean; on
             reduzir={false}
             camera={noTunel || noFim ? { x: 640, y: 400, s: 1 } : camera}
             cameraDireta
-            botaoSom={false}
             sobre={<Faixas ano={ano} extensao={extensao} corExtensao={extensao === 'c' ? '#C9C6BC' : '#8AA6FF'} frase={FRASE} mostrarFrase={t > 11.8} onPular={pular} />}
         >
             {/* A: as mídias passando de mão em mão */}

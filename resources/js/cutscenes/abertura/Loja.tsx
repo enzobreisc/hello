@@ -1,7 +1,7 @@
-import Figura from './comum/Figura';
-import Tela from './comum/Tela';
-import { Caderno, PC1985, Radio } from './comum/objetos';
-import { semente } from './comum/tempo';
+import Figura from '../comum/Figura';
+import Tela from '../comum/Tela';
+import { Caderno, PC1985, Radio } from '../comum/objetos';
+import { semente } from '../comum/tempo';
 
 export interface LojaProps {
     falante: string | null;

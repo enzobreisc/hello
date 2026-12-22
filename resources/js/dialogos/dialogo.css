@@ -27,6 +27,15 @@
 .dialogo-palco {
     position: absolute;
     inset: 0;
+    container-type: size;
+    display: grid;
+    place-items: center;
+}
+
+/* Palcos de proporção fixa (o Quadro de 16:10 da abertura e das viagens 1 e 2) cabem inteiros no espaço do palco:
+   sem isto o quadro passa da altura e a faixa da ida, com o botão "Pular", fica cortada atrás da barra. */
+.dialogo-palco > :is(.hp-entra, .hp-quadro) {
+    width: min(100cqw, 160cqh);
 }
 
 /* --- Efeitos de nó (só com movimento permitido; o React nem marca os atributos se reduzido) --- */

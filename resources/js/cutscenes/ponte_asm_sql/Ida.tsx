@@ -1,14 +1,14 @@
 import { useRef } from 'react';
 
-import '../abertura/comum/palco.css';
+import '../comum/quadro.css';
 
-import Laboratorio, { TELA_LAB } from '../abertura/comum/Laboratorio';
-import Tela from '../abertura/comum/Tela';
-import { cam } from '../final/comum/camera';
-import CenaDeIda, { type Legenda } from '../final/comum/CenaDeIda';
-import Estrada from '../final/comum/Estrada';
-import { entre, escrever, type Passo, type RoteiroDaIda } from '../final/comum/ida';
-import Tapume from '../final/comum/Tapume';
+import Laboratorio, { TELA_LAB } from '../comum/Laboratorio';
+import Tela from '../comum/Tela';
+import { cam } from '../comum/camera';
+import CenaDeIda, { type Legenda } from '../comum/CenaDeIda';
+import Estrada from '../comum/Estrada';
+import { entre, escrever, type Passo, type RoteiroDaIda } from '../comum/ida';
+import Tapume from '../comum/Tapume';
 import Loja2005 from '../viagem3/Loja2005';
 
 /**

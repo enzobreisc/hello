@@ -1,7 +1,8 @@
 import { Head, Link, router, usePage } from '@inertiajs/react';
 
 import Layout from '../componentes/Layout';
-import { corDaFase } from '../tema';
+import EsperaPorDemora from '../cutscenes/abertura/EsperaPorDemora';
+import { corDaFase, useReduzirMovimento } from '../tema';
 import type { PropsCompartilhadas } from '../tipos';
 
 const epocas = [
@@ -15,6 +16,7 @@ const epocas = [
 
 export default function Inicio({ fasesAtivas }: { fasesAtivas: number[] }) {
     const { jogador } = usePage<PropsCompartilhadas>().props;
+    const reduzirMovimento = useReduzirMovimento();
 
     return (
         <Layout>
@@ -47,6 +49,7 @@ export default function Inicio({ fasesAtivas }: { fasesAtivas: number[] }) {
                     ))}
                 </ul>
             </section>
+            <EsperaPorDemora reduzirMovimento={reduzirMovimento} />
         </Layout>
     );
 }

@@ -1,8 +1,8 @@
 import devBruto from '../../../../design/svg/dev-2005.svg?raw';
 import quartoBruto from '../../../../design/svg/quarto-2005.svg?raw';
 import telaBruto from '../../../../design/svg/tela-2005.svg?raw';
-import type { Alvos } from '../final/comum/Estagio';
-import { Camada, interiorDoSvg, prepararQuarto } from '../final/comum/svg';
+import type { Alvos } from '../comum/Estagio';
+import { Camada, interiorDoSvg, prepararQuarto } from '../comum/svg';
 
 const QUARTO = prepararQuarto(quartoBruto);
 const DEV = interiorDoSvg(devBruto);

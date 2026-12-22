@@ -6,7 +6,26 @@ use App\Correcao\Http\TentativaController;
 use App\Jornada\Dialogos\Http\ProgressoController;
 use App\Jornada\Http\PaginasController;
 use App\Jornada\Http\PistaController;
+use App\Http\Middleware\HandleInertiaRequests;
+use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
+use Illuminate\Cookie\Middleware\EncryptCookies;
+use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
+use Illuminate\Session\Middleware\StartSession;
 use Illuminate\Support\Facades\Route;
+use Illuminate\View\Middleware\ShareErrorsFromSession;
+
+// Ping leve do front-end (a tela de espera do servidor, em cutscenes/abertura): sem sessão, cookie, Inertia
+// nem banco. Só prova que o Laravel acordou e responde. Fica em /saude; o /up do framework é o do deploy.
+Route::get('/saude', fn () => response()->noContent()->header('Cache-Control', 'no-store'))
+    ->withoutMiddleware([
+        EncryptCookies::class,
+        AddQueuedCookiesToResponse::class,
+        StartSession::class,
+        ShareErrorsFromSession::class,
+        PreventRequestForgery::class,
+        HandleInertiaRequests::class,
+    ])
+    ->name('saude');
 
 Route::get('/', [PaginasController::class, 'inicio'])->name('inicio');
 Route::get('/abertura', [PaginasController::class, 'abertura'])->name('abertura');

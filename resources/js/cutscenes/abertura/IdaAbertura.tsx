@@ -1,13 +1,13 @@
-import Faixas from './comum/Faixas';
-import Laboratorio, { TELA_LAB } from './comum/Laboratorio';
-import Quadro from './comum/Quadro';
-import Tela from './comum/Tela';
-import Tunel from './comum/Tunel';
-import { Caderno, CaixaFragil, Calendario, Caneca, Janela, PC1985, Planta, Relogio, Teclado } from './comum/objetos';
-import { sons } from './comum/som';
-import { digitado, janela, janelaSuave, limitar, misturar, misturarCor } from './comum/tempo';
-import { useIda } from './comum/useIda';
-import { useMarcos } from './comum/useMarcos';
+import Faixas from '../comum/Faixas';
+import Laboratorio, { TELA_LAB } from '../comum/Laboratorio';
+import Quadro from '../comum/Quadro';
+import Tela from '../comum/Tela';
+import Tunel from '../comum/Tunel';
+import { Caderno, CaixaFragil, Calendario, Caneca, Janela, PC1985, Planta, Relogio, Teclado } from '../comum/objetos';
+import { sons } from '../comum/somAbertura';
+import { digitado, janela, janelaSuave, limitar, misturar, misturarCor } from '../comum/tempo';
+import { useIda } from '../comum/useIda';
+import { useMarcos } from '../comum/useMarcos';
 
 /** Duração da ida da abertura, em segundos. */
 export const DURACAO_IDA_ABERTURA = 30;
@@ -79,7 +79,7 @@ export default function IdaAbertura({ reduzir, onIdaFim }: { reduzir: boolean; o
 
     if (reduzir || terminou) {
         return (
-            <Quadro rotulo="Laboratório do departamento em 1985, com o XT nacional ligado" reduzir botaoSom={false} sobre={<Faixas ano={1985} extensao="asm" corExtensao="#5CFF8F" frase="O PC é nacional. O código vem da revista, digitado linha por linha." mostrarFrase onPular={pular} rotuloPular="Continuar" />}>
+            <Quadro rotulo="Laboratório do departamento em 1985, com o XT nacional ligado" reduzir sobre={<Faixas ano={1985} extensao="asm" corExtensao="#5CFF8F" frase="O PC é nacional. O código vem da revista, digitado linha por linha." mostrarFrase onPular={pular} rotuloPular="Continuar" />}>
                 <Laboratorio ano={1985} luz="manha" hora={[8, 0]} mes="JAN" plastico tela={<Tela id="ida-fim" {...TELA_LAB[1985]} fundo="#07130B" cor="#4FD977" linhas={['A>']} tamanho={28} />} />
             </Quadro>
         );
@@ -91,7 +91,6 @@ export default function IdaAbertura({ reduzir, onIdaFim }: { reduzir: boolean; o
             reduzir={false}
             camera={noTunel || noLab ? { x: 640, y: 400, s: 1 } : camera}
             cameraDireta
-            botaoSom={false}
             sobre={<Faixas ano={ano} extensao="asm" corExtensao="#5CFF8F" frase={frase} mostrarFrase={fraseVisivel} onPular={pular} />}
         >
             {!noTunel && !noLab && (

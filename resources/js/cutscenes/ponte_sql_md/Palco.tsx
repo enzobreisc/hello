@@ -1,7 +1,7 @@
-import Estagio, { useAlvos, type Foco } from '../final/comum/Estagio';
-import { useNumeroDoNo } from '../final/comum/ordem';
-import { PlacaDeObra } from '../final/comum/Tapume';
-import { comDirecao, useReacoes, type Direcao } from '../final/comum/reacoes';
+import Estagio, { useAlvos, type Foco } from '../comum/Estagio';
+import { useNumeroDoNo } from '../comum/useNumeroDoNo';
+import { PlacaDeObra } from '../comum/Tapume';
+import { comDirecao, useReacoes, type Direcao } from '../comum/reacoes';
 import type { PalcoProps } from '../palco';
 import Loja2005, { type TelaDaLoja } from '../viagem3/Loja2005';
 import Escritorio2026, { type EstadoDeAgente } from '../viagem5/Escritorio2026';

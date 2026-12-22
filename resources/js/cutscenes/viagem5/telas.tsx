@@ -1,4 +1,4 @@
-import type { Alvos } from '../final/comum/Estagio';
+import type { Alvos } from '../comum/Estagio';
 
 /** Conteúdos do terminal do monitor de 2026 (área 298..982 × 298..508). */
 const MONO = '"IBM Plex Mono", ui-monospace, monospace';

@@ -1,7 +1,7 @@
 import Escritorio2026 from '../viagem5/Escritorio2026';
-import { cam } from './comum/camera';
-import CenaDeIda, { type Legenda } from './comum/CenaDeIda';
-import { entre, type Passo, type RoteiroDaIda } from './comum/ida';
+import { cam } from '../comum/camera';
+import CenaDeIda, { type Legenda } from '../comum/CenaDeIda';
+import { entre, type Passo, type RoteiroDaIda } from '../comum/ida';
 import { EPOCAS, TelaDaEpoca } from './Epocas';
 import Molduras, { MOLDURA } from './Molduras';
 import { Testes } from './telas';

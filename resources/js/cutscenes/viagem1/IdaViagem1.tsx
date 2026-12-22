@@ -1,14 +1,14 @@
-import Faixas from '../abertura/comum/Faixas';
-import Laboratorio, { TELA_LAB } from '../abertura/comum/Laboratorio';
-import Quadro from '../abertura/comum/Quadro';
-import Tela from '../abertura/comum/Tela';
-import TelaTurbo from '../abertura/comum/TelaTurbo';
-import Tunel from '../abertura/comum/Tunel';
-import { Disquete525, PC1985, PC1989 } from '../abertura/comum/objetos';
-import { sons } from '../abertura/comum/som';
-import { janela, janelaSuave, misturar, misturarCor } from '../abertura/comum/tempo';
-import { useIda } from '../abertura/comum/useIda';
-import { useMarcos } from '../abertura/comum/useMarcos';
+import Faixas from '../comum/Faixas';
+import Laboratorio, { TELA_LAB } from '../comum/Laboratorio';
+import Quadro from '../comum/Quadro';
+import Tela from '../comum/Tela';
+import TelaTurbo from '../comum/TelaTurbo';
+import Tunel from '../comum/Tunel';
+import { Disquete525, PC1985, PC1989 } from '../comum/objetos';
+import { sons } from '../comum/somAbertura';
+import { janela, janelaSuave, misturar, misturarCor } from '../comum/tempo';
+import { useIda } from '../comum/useIda';
+import { useMarcos } from '../comum/useMarcos';
 
 export const DURACAO_IDA_VIAGEM1 = 32;
 
@@ -83,7 +83,7 @@ export default function IdaViagem1({ reduzir, onIdaFim }: { reduzir: boolean; on
 
     if (reduzir || terminou) {
         return (
-            <Quadro rotulo="Laboratório em dezembro de 1989, fim de tarde, com o PC novo e a tela azul" reduzir botaoSom={false} sobre={<Faixas ano={1989} extensao="c" corExtensao="#C9C6BC" frase={FRASE} mostrarFrase onPular={pular} rotuloPular="Continuar" />}>
+            <Quadro rotulo="Laboratório em dezembro de 1989, fim de tarde, com o PC novo e a tela azul" reduzir sobre={<Faixas ano={1989} extensao="c" corExtensao="#C9C6BC" frase={FRASE} mostrarFrase onPular={pular} rotuloPular="Continuar" />}>
                 <Laboratorio ano={1989} luz="tarde" hora={[17, 40]} mes="DEZ" tela={<TelaTurbo {...TELA_LAB[1989]} titulo="HELLO.C" linhas={['main()', '{', '  printf("hello, world\\n");', '}']} status="F1 Ajuda  F9 Compilar" />} />
             </Quadro>
         );
@@ -95,7 +95,6 @@ export default function IdaViagem1({ reduzir, onIdaFim }: { reduzir: boolean; on
             reduzir={false}
             camera={noTunel || noLab ? { x: 640, y: 400, s: 1 } : camera}
             cameraDireta
-            botaoSom={false}
             sobre={<Faixas ano={ano} extensao={ano >= 1989 && t > 12.5 ? 'c' : 'asm'} corExtensao={ano >= 1989 && t > 12.5 ? '#C9C6BC' : '#5CFF8F'} frase={FRASE} mostrarFrase={fraseVisivel} onPular={pular} />}
         >
             {!noTunel && !noLab && (

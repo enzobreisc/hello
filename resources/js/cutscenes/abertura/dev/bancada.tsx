@@ -11,10 +11,11 @@ import { createRoot } from 'react-dom/client';
 import aberturaJson from '../../../../../docs/dialogos/abertura.json?raw';
 import viagem1Json from '../../../../../docs/dialogos/viagem1.json?raw';
 import viagem2Json from '../../../../../docs/dialogos/viagem2.json?raw';
+import BotaoSom from '../../comum/BotaoSom';
 import type { CenaDoRoteiro, EfeitoDeNo, EventoDePalco, PalcoProps } from '../../palco';
 import { palcoDaViagem1 } from '../../viagem1';
 import { palcoDaViagem2 } from '../../viagem2';
-import { depuracao } from '../comum/depuracao';
+import { depuracao } from '../../comum/depuracao';
 import { palcoDaAbertura, EsperaDoServidor } from '../index';
 
 interface No {
@@ -140,6 +141,7 @@ function Bancada() {
                 <label>
                     <input type="checkbox" checked={reduzir} onChange={(e) => setReduzir(e.target.checked)} /> reduzir movimento
                 </label>
+                <BotaoSom className="" />
             </header>
 
             <main>

@@ -1,17 +1,18 @@
 import { useEffect } from 'react';
 
-import Figura from '../abertura/comum/Figura';
-import FundoCalmo from '../abertura/comum/FundoCalmo';
-import { telaDoHello } from '../abertura/comum/hello';
-import Laboratorio, { TELA_LAB } from '../abertura/comum/Laboratorio';
-import Objeto from '../abertura/comum/Objeto';
-import Quadro, { useSom } from '../abertura/comum/Quadro';
-import type { MapaDoPalco } from '../abertura/comum/reacao';
-import { useReacao } from '../abertura/comum/reacao';
-import { laço } from '../abertura/comum/som';
-import Tela from '../abertura/comum/Tela';
-import TelaTurbo from '../abertura/comum/TelaTurbo';
-import { Caderno, CaixaDeDisquetes } from '../abertura/comum/objetos';
+import Figura from '../comum/Figura';
+import FundoCalmo from '../comum/FundoCalmo';
+import { telaDoHello } from '../comum/hello';
+import Laboratorio, { TELA_LAB } from '../comum/Laboratorio';
+import Objeto from '../comum/Objeto';
+import Quadro from '../comum/Quadro';
+import { useSomLigado } from '../comum/som';
+import type { MapaDoPalco } from '../comum/reacao';
+import { useReacao } from '../comum/reacao';
+import { laço } from '../comum/somAbertura';
+import Tela from '../comum/Tela';
+import TelaTurbo from '../comum/TelaTurbo';
+import { Caderno, CaixaDeDisquetes } from '../comum/objetos';
 import type { PalcoProps } from '../palco';
 import IdaViagem1 from './IdaViagem1';
 import { passou } from './ordem';
@@ -63,7 +64,7 @@ export default function PalcoViagem1({ cena, evento, reduzirMovimento, onIdaFim 
 }
 
 function useLaco(nome: 'chuva' | 'ventilador' | 'ventoinha') {
-    const [ligado] = useSom();
+    const ligado = useSomLigado();
     useEffect(() => {
         laço(nome, ligado);
         return () => laço(nome, false);

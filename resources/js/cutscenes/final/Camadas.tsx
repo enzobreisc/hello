@@ -8,7 +8,7 @@ import t1989 from '../../../../design/svg/tela-1989.svg?raw';
 import t2000 from '../../../../design/svg/tela-2000.svg?raw';
 import t2005 from '../../../../design/svg/tela-2005.svg?raw';
 import t2015 from '../../../../design/svg/tela-2015.svg?raw';
-import { Camada, interiorDoSvg } from './comum/svg';
+import { Camada, interiorDoSvg } from '../comum/svg';
 import { EPOCAS } from './Epocas';
 
 const QUARTOS = [q1985, q1989, q2000, q2005, q2015].map(interiorDoSvg);
