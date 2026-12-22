@@ -7,7 +7,6 @@ use App\Correcao\CorrigirTentativa;
 use App\Correcao\RegistroDeCorretores;
 use App\Correcao\SituacaoDaTentativa;
 use App\Correcao\Tentativa;
-use App\Contas\Jogador;
 use App\Dificuldade\ApresentadorDoModo;
 use App\Dificuldade\CalculadoraDoEstado;
 use App\Dificuldade\CarregadorDeDificuldade;
@@ -45,7 +44,7 @@ class TentativaController
         }
 
         $jogadorId = (int) $jogador->getAuthIdentifier();
-        $preferencia = $jogador instanceof Jogador ? $jogador->modo : Modo::Normal;
+        $preferencia = $jogador->modo;
 
         // O modo e a etapa valem os que o SERVIDOR calcula: nada que o navegador mande muda isto.
         $estado = $estados->de($jogadorId, $definicao, $preferencia);
@@ -141,7 +140,7 @@ class TentativaController
                 'modo' => $linha->modo->value,
                 'pontos' => $linha->pontos,
                 'com_ajuda' => $linha->com_ajuda,
-                'custo_pistas' => $depois['dicas']['gasto'],
+                'custo_dicas' => $depois['dicas']['gasto'],
                 'tentativas' => Tentativa::where('jogador_id', $jogadorId)->where('tarefa', $definicao->id)->count(),
                 'multiplicador' => $linha->modo->multiplicador(),
             ],

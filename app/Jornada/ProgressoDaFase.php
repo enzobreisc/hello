@@ -85,7 +85,7 @@ class ProgressoDaFase
                 'restantes' => $estado->tentativasRestantes(),
             ],
             'falhas_na_etapa' => $estado->falhasNaEtapa,
-            'solucao_disponivel' => $estado->solucaoDisponivel,
+            'ajuda_final_disponivel' => $estado->solucaoDisponivel,
             'com_ajuda' => $estado->comAjuda,
             'pontos' => $pontos,
         ];

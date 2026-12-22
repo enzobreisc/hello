@@ -2,7 +2,6 @@
 
 namespace App\Dificuldade\Http;
 
-use App\Contas\Jogador;
 use App\Dificuldade\CalculadoraDoEstado;
 use App\Dificuldade\CarregadorDeDificuldade;
 use App\Dificuldade\Modo;
@@ -28,7 +27,7 @@ class SolucaoController
         abort_if($jogador === null, 401);
         $id = (int) $jogador->getAuthIdentifier();
 
-        $estado = $estados->de($id, $definicao, $jogador instanceof Jogador ? $jogador->modo : Modo::Normal);
+        $estado = $estados->de($id, $definicao, $jogador->modo);
 
         if ($estado->modo !== Modo::Facil) {
             return response()->json(['erro' => 'indisponivel_no_modo', 'mensagem' => 'A solução comentada só existe no modo Fácil.'], 403);

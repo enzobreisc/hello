@@ -4,9 +4,9 @@ namespace App\Montador;
 
 use App\Correcao\CorretorComExemplo;
 use App\Correcao\CorretorRestringivel;
-use App\Dificuldade\Restricoes;
 use App\Correcao\ResultadoDeTeste;
 use App\Correcao\Tentativa;
+use App\Dificuldade\Restricoes;
 use App\Jornada\Tarefa;
 use Throwable;
 

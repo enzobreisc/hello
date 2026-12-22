@@ -2,10 +2,10 @@
 
 use App\Agentes\Http\PartidaController;
 use App\Contas\Http\VisitanteController;
+use App\Correcao\Http\TentativaController;
 use App\Dificuldade\Http\GuiaController;
 use App\Dificuldade\Http\ModoController;
 use App\Dificuldade\Http\SolucaoController;
-use App\Correcao\Http\TentativaController;
 use App\Http\Middleware\HandleInertiaRequests;
 use App\Jornada\Dialogos\Http\ProgressoController;
 use App\Jornada\Http\PaginasController;

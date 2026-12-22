@@ -5,9 +5,9 @@ namespace App\Agentes\Avaliacao;
 use App\Agentes\Avaliacao\Juiz\JuizDeRubrica;
 use App\Agentes\Avaliacao\Testes\CatalogoDeTestesDeAgentes;
 use App\Correcao\CorretorRestringivel;
-use App\Dificuldade\Restricoes;
 use App\Correcao\ResultadoDeTeste;
 use App\Correcao\Tentativa;
+use App\Dificuldade\Restricoes;
 use App\Jornada\Tarefa;
 use Throwable;
 

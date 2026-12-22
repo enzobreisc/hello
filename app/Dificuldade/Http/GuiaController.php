@@ -2,7 +2,6 @@
 
 namespace App\Dificuldade\Http;
 
-use App\Contas\Jogador;
 use App\Dificuldade\CalculadoraDoEstado;
 use App\Dificuldade\CarregadorDeDificuldade;
 use App\Dificuldade\Modo;
@@ -24,7 +23,7 @@ class GuiaController
         $jogador = $request->user();
         abort_if($jogador === null, 401);
 
-        $modo = $jogador instanceof Jogador ? $jogador->modo : Modo::Normal;
+        $modo = $jogador->modo;
         $id = $request->query('tarefa');
         if (is_string($id) && ($tarefa = $catalogo->tarefa($id)) !== null && CarregadorDeDificuldade::linguagemDe($id) === $linguagem) {
             $modo = $estados->de((int) $jogador->getAuthIdentifier(), $tarefa, $modo)->modo;

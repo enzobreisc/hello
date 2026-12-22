@@ -2,7 +2,6 @@
 
 namespace App\Jornada\Http;
 
-use App\Contas\Jogador;
 use App\Dificuldade\CalculadoraDoEstado;
 use App\Dificuldade\Modo;
 use App\Jornada\CatalogoDeTarefas;
@@ -23,7 +22,7 @@ class PistaController
         abort_if($jogador === null, 401);
         $id = (int) $jogador->getAuthIdentifier();
 
-        $estado = $estados->de($id, $definicao, $jogador instanceof Jogador ? $jogador->modo : Modo::Normal);
+        $estado = $estados->de($id, $definicao, $jogador->modo);
 
         if ($estado->modo === Modo::Dificil) {
             return response()->json([
@@ -39,9 +38,9 @@ class PistaController
             $mensagem = match ($resultado['erro']) {
                 'sem_pistas' => 'Esta tarefa não tem pistas.',
                 'todas_liberadas' => 'Você já liberou as três pistas desta tarefa.',
-                default => ($resultado['faltam'] ?? 1) === 1
+                default => $resultado['faltam'] === 1
                     ? 'Envie mais uma tentativa antes de pedir esta pista.'
-                    : 'Envie mais '.($resultado['faltam'] ?? 1).' tentativas antes de pedir esta pista.',
+                    : "Envie mais {$resultado['faltam']} tentativas antes de pedir esta pista.",
             };
 
             return response()->json([

@@ -2,6 +2,8 @@
 
 namespace App\BancoDescartavel;
 
+use App\Dificuldade\Restricoes;
+
 /** Limites da fase de SQL, lidos de config('hello.sql'). */
 final readonly class Limites
 {
@@ -38,7 +40,7 @@ final readonly class Limites
     }
 
     /** Uma cópia com o tempo por comando e as linhas máximas do Difícil. Só aperta: nunca passa do limite atual. */
-    public function restringir(\App\Dificuldade\Restricoes $r): self
+    public function restringir(Restricoes $r): self
     {
         return new self(
             tempoMs: $r->sqlTempoMs($this->tempoMs),

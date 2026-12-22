@@ -43,8 +43,9 @@ class Pontuacao
         $base = (int) config($tarefa->extras['chefe'] ?? false ? 'hello.pontos.desafio' : 'hello.pontos.base', 100);
 
         $pontos = (int) round(max(0, $base - $custo) * $modo->multiplicador());
-        if ($modo === Modo::Dificil) {
-            $pontos += $this->conteudos->tarefa($tarefa->id)?->pontosExtra ?? 0;
+        $conteudo = $this->conteudos->tarefa($tarefa->id);
+        if ($modo === Modo::Dificil && $conteudo !== null) {
+            $pontos += $conteudo->pontosExtra;
         }
 
         return [

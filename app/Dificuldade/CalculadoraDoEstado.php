@@ -49,15 +49,17 @@ class CalculadoraDoEstado
             $registros[] = [$r->criado_em?->getTimestamp() ?? 0, 2, (int) $r->id, Modo::Facil];
         }
         usort($registros, fn (array $x, array $y) => [$x[0], $x[1], $x[2]] <=> [$y[0], $y[1], $y[2]]);
-        $ultimo = $registros === [] ? null : $registros[array_key_last($registros)][3];
+        $ultimo = $this->modoDoUltimo($registros);
         $iniciada = ! $concluida && $ultimo !== null;
 
         $limite = $this->limiteDe($tarefa);
         $usadasNoDificil = $naEtapa->where('modo', Modo::Dificil)->count();
         $esgotada = $iniciada && $ultimo === Modo::Dificil && $usadasNoDificil >= $limite;
 
-        $travado = $iniciada && ! $esgotada;
-        $modo = $travado && $ultimo !== null ? $ultimo : $preferencia;
+        // Com a etapa iniciada (e as tentativas do Difícil ainda sobrando), o modo fica preso ao do último registro.
+        $fixado = $iniciada && ! $esgotada ? $ultimo : null;
+        $travado = $fixado !== null;
+        $modo = $fixado ?? $preferencia;
 
         $falhas = $concluida ? 0 : $naEtapa->filter(fn ($t) => (int) $t->etapas_ok < $etapa)->count();
         $minimo = (int) config('hello.dificuldade.falhas_para_solucao', 5);
@@ -85,5 +87,13 @@ class CalculadoraDoEstado
         $doArquivo = $this->conteudos->tarefa($tarefa->id)?->restricoes()->maxTentativasPorEtapa ?? 0;
 
         return $doArquivo > 0 ? $doArquivo : max(1, (int) config('hello.dificuldade.max_tentativas_padrao', 10));
+    }
+
+    /**
+     * @param  list<array{int, int, int, Modo}>  $registros  já em ordem: o último é o mais recente
+     */
+    private function modoDoUltimo(array $registros): ?Modo
+    {
+        return $registros === [] ? null : $registros[count($registros) - 1][3];
     }
 }
