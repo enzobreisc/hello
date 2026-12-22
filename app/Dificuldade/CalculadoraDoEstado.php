@@ -61,6 +61,7 @@ class CalculadoraDoEstado
         $travado = $fixado !== null;
         $modo = $fixado ?? $preferencia;
 
+        $conteudo = $this->conteudos->tarefa($tarefa->id);
         $falhas = $concluida ? 0 : $naEtapa->filter(fn ($t) => (int) $t->etapas_ok < $etapa)->count();
         $minimo = (int) config('hello.dificuldade.falhas_para_solucao', 5);
 
@@ -76,7 +77,8 @@ class CalculadoraDoEstado
             limiteDeTentativas: $modo === Modo::Dificil ? $limite : null,
             esgotada: $esgotada,
             falhasNaEtapa: $falhas,
-            solucaoDisponivel: ! $concluida && $modo === Modo::Facil && $falhas >= $minimo,
+            // O botão só abre quando há o que entregar: sem a solução da etapa no arquivo, o jogador fica com as pistas.
+            solucaoDisponivel: ! $concluida && $modo === Modo::Facil && $falhas >= $minimo && $conteudo !== null && $conteudo->temSolucao($etapa),
             comAjuda: $solucoes->isNotEmpty(),
             custoDePistas: (int) $pistas->sum('custo'),
         );

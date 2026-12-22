@@ -138,6 +138,9 @@ export interface ProgressoDaTarefa {
 export interface ProgressoDoJogador {
     tarefas: Record<string, ProgressoDaTarefa>;
     concluida: boolean;
+    /** Pontos desta fase. */
+    pontos_da_fase?: number;
+    /** Pontos do jogador em todas as fases; tarefa feita com ajuda soma 0. */
     pontos_total?: number;
 }
 

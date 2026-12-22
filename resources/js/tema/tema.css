@@ -162,7 +162,8 @@ a:focus-visible {
 }
 
 .aviso-erro {
-    color: #ff8a80;
+    color: var(--destaque);
+    font-weight: 700;
 }
 
 @media (max-width: 800px) {

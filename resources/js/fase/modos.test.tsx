@@ -2,7 +2,6 @@ import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { ConteudoFacil, GuiaDaLinguagem as Guia, RespostaDaTentativa, ResumoDePistas, TarefaDoJogo } from '../tipos';
-import { selo } from './modos';
 import ContadorDeTentativas from './ContadorDeTentativas';
 import GuiaDaLinguagem from './GuiaDaLinguagem';
 import PassosGuiados from './PassosGuiados';
@@ -214,11 +213,15 @@ describe('Resumo da tarefa', () => {
 describe('Rascunho por modo', () => {
     const t = { id: 'asm-1', versao: 1, code: 'MOV AX, 1' } as TarefaDoJogo;
 
-    it('o Normal mantém a chave de sempre; Fácil e Difícil têm a sua, ligada ao código inicial', () => {
+    it('o Normal mantém a chave de sempre; Fácil e Difícil têm a sua', () => {
         expect(chaveDoRascunho(t, 'normal')).toBe('hello:codigo:asm-1:v1');
-        expect(chaveDoRascunho(t, 'facil')).toBe(`hello:codigo:asm-1:v1:facil:${selo('MOV AX, 1')}`);
+        expect(chaveDoRascunho(t, 'facil')).toBe('hello:codigo:asm-1:v1:facil');
         expect(chaveDoRascunho(t, 'dificil')).not.toBe(chaveDoRascunho(t, 'facil'));
-        expect(chaveDoRascunho({ ...t, code: '; outra etapa' }, 'facil')).not.toBe(chaveDoRascunho(t, 'facil'));
+    });
+
+    it('vencer uma etapa não troca a chave: o código inicial novo não esconde o que o jogador escreveu', () => {
+        expect(chaveDoRascunho({ ...t, code: '; esqueleto da etapa 2' }, 'facil')).toBe(chaveDoRascunho(t, 'facil'));
+        expect(chaveDoRascunho({ ...t, code: '' }, 'dificil')).toBe(chaveDoRascunho(t, 'dificil'));
     });
 });
 

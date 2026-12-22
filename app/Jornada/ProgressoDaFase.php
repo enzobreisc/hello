@@ -21,7 +21,7 @@ class ProgressoDaFase
     ) {}
 
     /**
-     * @return array{tarefas: array<string, array<string, mixed>>, concluida: bool, pontos_total: int}
+     * @return array{tarefas: array<string, array<string, mixed>>, concluida: bool, pontos_da_fase: int, pontos_total: int}
      */
     public function de(int $jogadorId, Fase $fase, ?Modo $preferencia = null): array
     {
@@ -55,7 +55,9 @@ class ProgressoDaFase
         return [
             'tarefas' => $tarefas,
             'concluida' => $fase->tarefas !== [] && count(array_filter($tarefas, fn ($t) => $t['concluida'])) === count($fase->tarefas),
-            'pontos_total' => $total,
+            // Os pontos desta fase e o total do jogador em todas as fases (tarefa com ajuda soma 0): o ranking lê daqui.
+            'pontos_da_fase' => $total,
+            'pontos_total' => (int) Progresso::where('jogador_id', $jogadorId)->whereNotNull('concluida_em')->sum('pontos'),
         ];
     }
 

@@ -17,6 +17,8 @@ final readonly class Restricoes
         public int $sqlLinhasMaximas = 0,
         public int $mdPassos = 0,
         public int $mdCotaPedidos = 0,
+        public int $sqlComandosMaximos = 0,
+        public int $sqlTamanhoMaximo = 0,
     ) {}
 
     public static function vazias(): self
@@ -38,6 +40,8 @@ final readonly class Restricoes
             sqlLinhasMaximas: self::natural($sql['linhas_maximas'] ?? 0),
             mdPassos: self::natural($md['passos'] ?? 0),
             mdCotaPedidos: self::natural($md['cota_pedidos'] ?? 0),
+            sqlComandosMaximos: self::natural($sql['comandos_maximos'] ?? 0),
+            sqlTamanhoMaximo: self::natural($sql['tamanho_maximo'] ?? 0),
         );
     }
 
@@ -60,6 +64,16 @@ final readonly class Restricoes
     public function sqlLinhas(int $padrao): int
     {
         return self::apertar($padrao, $this->sqlLinhasMaximas);
+    }
+
+    public function sqlComandos(int $padrao): int
+    {
+        return self::apertar($padrao, $this->sqlComandosMaximos);
+    }
+
+    public function sqlTamanho(int $padrao): int
+    {
+        return self::apertar($padrao, $this->sqlTamanhoMaximo);
     }
 
     /** Passos do agente por partida: vale o menor entre o teto da plataforma, `passos` e `cota_pedidos` (um passo = um pedido). */

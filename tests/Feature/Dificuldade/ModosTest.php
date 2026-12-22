@@ -5,6 +5,7 @@ use App\Contas\Jogador;
 use App\Correcao\CorretorRestringivel;
 use App\Correcao\ResultadoDeTeste;
 use App\Correcao\Tentativa;
+use App\Dificuldade\ErrosDidaticos;
 use App\Dificuldade\Modo;
 use App\Dificuldade\Restricoes;
 use App\Dificuldade\SolucaoVista;
@@ -497,11 +498,44 @@ it('o limite de instruções do Assembly aperta no Difícil e não passa do padr
 it('os limites de SQL só apertam', function () {
     $base = Limites::daConfig();
     $apertado = $base->restringir(new Restricoes(sqlTempoMs: 1000, sqlLinhasMaximas: 10));
-    $frouxo = $base->restringir(new Restricoes(sqlTempoMs: 999_999, sqlLinhasMaximas: 999_999));
+    $frouxo = $base->restringir(new Restricoes(sqlTempoMs: 999_999, sqlLinhasMaximas: 999_999, sqlComandosMaximos: 999_999, sqlTamanhoMaximo: 999_999));
+    $comandos = $base->restringir(new Restricoes(sqlComandosMaximos: 6, sqlTamanhoMaximo: 900));
 
     expect($apertado->tempoMs)->toBe(1000)->and($apertado->linhasMaximas)->toBe(10)
         ->and($frouxo->tempoMs)->toBe($base->tempoMs)->and($frouxo->linhasMaximas)->toBe($base->linhasMaximas)
+        ->and($frouxo->comandosMaximos)->toBe($base->comandosMaximos)->and($frouxo->tamanhoMaximo)->toBe($base->tamanhoMaximo)
+        ->and($comandos->comandosMaximos)->toBe(6)->and($comandos->tamanhoMaximo)->toBe(900)
         ->and($frouxo->tempoTotalMs)->toBe($base->tempoTotalMs)->and($frouxo->conexoes)->toBe($base->conexoes);
+});
+
+it('o padrão do erro aceita ... como "qualquer coisa", como nos arquivos de conteúdo', function () {
+    $erros = [
+        ['padrao' => 'O rótulo ... não foi definido', 'sintoma' => 's1', 'causa' => 'c', 'como_corrigir' => 'k'],
+        ['padrao' => 'Falta a seção "## ..."', 'sintoma' => 's2', 'causa' => 'c', 'como_corrigir' => 'k'],
+        ['padrao' => '/limite de \\d+ instru/i', 'sintoma' => 's3', 'causa' => 'c', 'como_corrigir' => 'k'],
+    ];
+    expect(ErrosDidaticos::casar($erros, 'O programa não foi montado. O rótulo FIM não foi definido (linha 4)')['sintoma'])->toBe('s1')
+        ->and(ErrosDidaticos::casar($erros, 'Falta a seção "## Riscos" no plano')['sintoma'])->toBe('s2')
+        ->and(ErrosDidaticos::casar($erros, 'passou do Limite de 10000 instruções')['sintoma'])->toBe('s3')
+        ->and(ErrosDidaticos::casar($erros, 'algo que ninguém previu'))->toBeNull()
+        ->and(ErrosDidaticos::casar($erros, null))->toBeNull();
+});
+
+it('a solução comentada só abre se o arquivo traz a solução daquela etapa', function () {
+    jogadorNoModo(Modo::Facil);
+    foreach (range(1, 5) as $_) {
+        enviarNoModo('asm-2'); // sem arquivo de conteúdo
+    }
+    expect(estadoDe('asm-2')['falhas_na_etapa'])->toBe(5)->and(estadoDe('asm-2')['ajuda_final_disponivel'])->toBeFalse();
+    $this->postJson('/tarefas/asm-2/solucao')->assertStatus(409);
+});
+
+it('os pontos do jogador somam todas as fases e a fase mostra a sua parte', function () {
+    jogadorNoModo(Modo::Normal);
+    CorretorDeModoTeste::$etapasQuePassam = 3;
+    enviarNoModo('asm-1');
+    enviarNoModo('asm-2');
+    expect(paginaDaFase()['progresso'])->toMatchArray(['pontos_da_fase' => 200, 'pontos_total' => 200]);
 });
 
 // ---------------------------------------------------------------- vazamento zero, nos três modos

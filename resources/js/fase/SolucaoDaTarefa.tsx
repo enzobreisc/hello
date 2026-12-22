@@ -41,7 +41,7 @@ export default function SolucaoDaTarefa({ falhas, minimo = 5, disponivel, comAju
                 </>
             ) : !disponivel ? (
                 <p className="suave">
-                    {comAjuda ? 'Você já pediu a solução desta tarefa.' : `Travou? Depois de ${minimo} tentativas que não passem na mesma etapa, a solução comentada abre aqui. Até lá, as pistas são grátis. Falhas nesta etapa: ${Math.min(falhas, minimo)} de ${minimo}.`}
+                    {comAjuda ? 'Você já pediu a solução desta tarefa.' : falhas >= minimo ? 'Esta etapa ainda não tem solução comentada. As pistas são grátis e o guia da linguagem está à mão: use os dois.' : `Travou? Depois de ${minimo} tentativas que não passem na mesma etapa, a solução comentada abre aqui. Até lá, as pistas são grátis. Falhas nesta etapa: ${Math.min(falhas, minimo)} de ${minimo}.`}
                 </p>
             ) : confirmando ? (
                 <div className="pista-confirmar" role="group" aria-label="Confirmar a solução comentada">

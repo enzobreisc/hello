@@ -91,7 +91,7 @@ export function Acompanhamento({ jogo, logado, mostrarEtapas = true }: { jogo: J
             {jogo.modo === 'dificil' && !concluida && progresso.tentativas && <ContadorDeTentativas tentativas={progresso.tentativas} />}
             {jogo.etapaNova !== null && (
                 <p className="aviso aviso-info" role="status">
-                    Você venceu uma etapa. Quer o código inicial da etapa {jogo.etapaNova}?{' '}
+                    Você venceu uma etapa. O código inicial da etapa {jogo.etapaNova} é outro (e troca o que está no editor).{' '}
                     <button type="button" className="aviso-acao" onClick={jogo.carregarEtapa}>
                         Carregar etapa {jogo.etapaNova}
                     </button>

@@ -17,9 +17,3 @@ export function modoValido(valor: unknown): ModoDeJogo {
     return valor === 'facil' || valor === 'dificil' ? valor : 'normal';
 }
 
-/** Um número curto e estável do texto: separa o rascunho de cada código inicial. */
-export function selo(texto: string): string {
-    let h = 5381;
-    for (let i = 0; i < texto.length; i++) h = ((h << 5) + h + texto.charCodeAt(i)) | 0;
-    return (h >>> 0).toString(36);
-}

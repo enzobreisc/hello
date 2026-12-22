@@ -3,7 +3,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { router } from '@inertiajs/react';
 
 import { FalhaDeApi, enviarTentativa, escolherModo, novaChave, pedirPista, pedirSolucao } from './api';
-import { modoValido, selo } from './modos';
+import { modoValido } from './modos';
 import type { DificuldadeDaFase, DificuldadeDaTarefa, FaseDoJogo, ModoDeJogo, PassoDoAgente, ProgressoDaTarefa, ProgressoDoJogador, RespostaDaTentativa, ResumoDePistas, SolucaoComentada, TarefaDoJogo } from '../tipos';
 
 export type SituacaoDoEnvio =
@@ -15,12 +15,14 @@ export type SituacaoDoEnvio =
 const SEM_DICAS: ResumoDePistas = { liberadas: [], total: 0, proxima: null, tentativas: 0, gasto: 0 };
 
 /**
- * Onde o rascunho de uma tarefa fica no navegador. No Normal é a chave de sempre; no Fácil e no Difícil ela
- * leva o modo e uma marca do código inicial (que muda por etapa), para o rascunho de um modo nunca aparecer em outro.
+ * Onde o rascunho de uma tarefa fica no navegador. No Normal é a chave de sempre; no Fácil e no Difícil ela leva o
+ * modo, para o rascunho de um modo nunca aparecer em outro. Ela NÃO muda de etapa para etapa: vencer uma etapa não
+ * pode esconder o programa que o jogador já escreveu. O código inicial da etapa seguinte só entra por "Código inicial"
+ * ou "Carregar etapa N".
  */
 export function chaveDoRascunho(tarefa: TarefaDoJogo, modo: ModoDeJogo): string {
     const base = `hello:codigo:${tarefa.id}:v${tarefa.versao}`;
-    return modo === 'normal' ? base : `${base}:${modo}:${selo(tarefa.code)}`;
+    return modo === 'normal' ? base : `${base}:${modo}`;
 }
 
 function lerRascunho(tarefa: TarefaDoJogo, modo: ModoDeJogo): string {
@@ -113,6 +115,8 @@ export function useJogo(fase: FaseDoJogo, inicial: ProgressoDoJogador | null, di
     // A mesma chave volta a ser usada se o envio falhou por rede com o mesmo código: sem tentativa dobrada.
     const pendente = useRef<{ tarefa: string; codigo: string; chave: string } | null>(null);
     const ocupado = useRef(false);
+    // "Carregar etapa N": quando a página nova chegar, o código inicial dela entra no editor.
+    const querCarregar = useRef(false);
 
     // O servidor manda de novo o progresso depois de uma troca de modo: ele é a verdade.
     useEffect(() => {
@@ -213,6 +217,15 @@ export function useJogo(fase: FaseDoJogo, inicial: ProgressoDoJogador | null, di
         }
     }, [tarefa.id]);
 
+    useEffect(() => {
+        if (querCarregar.current) {
+            querCarregar.current = false;
+            setCodigo(tarefa.code);
+        }
+        // Só quando o código inicial servido muda (a página nova chegou).
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [tarefa.code]);
+
     const trocarModo = useCallback(
         async (novo: ModoDeJogo) => {
             setModoErro(null);
@@ -261,7 +274,10 @@ export function useJogo(fase: FaseDoJogo, inicial: ProgressoDoJogador | null, di
         solucaoErro,
         verSolucao,
         etapaNova,
-        carregarEtapa: () => router.reload?.({ only: ['fase', 'progresso', 'dificuldade'] }),
+        carregarEtapa: () => {
+            querCarregar.current = true;
+            router.reload?.({ only: ['fase', 'progresso', 'dificuldade'] });
+        },
         irPara,
         proximaTarefa: () => irPara(indice + 1),
         progressoDe,

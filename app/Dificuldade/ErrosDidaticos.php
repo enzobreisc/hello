@@ -4,7 +4,8 @@ namespace App\Dificuldade;
 
 /**
  * Casa a mensagem do corretor com `erros_comuns[].padrao` do arquivo da tarefa (só no Fácil).
- * `padrao` é um trecho de texto (sem diferenciar maiúsculas) ou uma expressão `/.../i`.
+ * `padrao` é um trecho de texto (sem diferenciar maiúsculas); `...` (ou `…`) vale por "qualquer coisa", como em
+ * `O rótulo ... não foi definido`. Também aceita uma expressão `/.../i`.
  */
 final class ErrosDidaticos
 {
@@ -31,6 +32,13 @@ final class ErrosDidaticos
     {
         if (strlen($padrao) > 2 && $padrao[0] === '/' && preg_match('#^/(.+)/([imsu]*)$#', $padrao, $m) === 1) {
             return @preg_match('/'.str_replace('/', '\/', $m[1]).'/'.$m[2], $mensagem) === 1;
+        }
+
+        $pedacos = preg_split('/\.\.\.|…/u', $padrao) ?: [$padrao];
+        if (count($pedacos) > 1) {
+            $expressao = implode('.*?', array_map(fn (string $p) => preg_quote($p, '/'), $pedacos));
+
+            return preg_match('/'.$expressao.'/isu', $mensagem) === 1;
         }
 
         return mb_stripos($mensagem, $padrao) !== false;
