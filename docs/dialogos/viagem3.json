@@ -90,7 +90,7 @@
       "cena": "saida",
       "falante": "narracao",
       "emocao": "neutro",
-      "texto": "Fim de 2000. A agência esvaziou para o recesso. Sobrou a pizza, o ventilador do servidor e um teste que acabou de dar errado do jeito certo.",
+      "texto": "Fim de 2000. A agência esvaziou para o recesso. Sobrou a pizza, o ventilador do servidor e um teste que deu errado do jeito certo.",
       "efeito": {
         "tipo": "som",
         "valor": "ventilador de servidor, telefone sem tocar"
@@ -102,7 +102,7 @@
       "cena": "saida",
       "falante": "hello",
       "emocao": "animado",
-      "texto": "achei: com ' OR '1'='1 no campo, a busca mostrava os pedidos de todo mundo. a aspa fecha o texto da consulta e o resto vira comando!",
+      "texto": "achei: com ' OR '1'='1 no campo, a busca mostrava os pedidos de todo mundo. a aspa fecha o texto e o resto vira comando!",
       "acao": "Letrinhas minúsculas em tom de descoberta.",
       "efeito": {
         "tipo": "interjeicao",
@@ -116,28 +116,12 @@
       "cena": "saida",
       "falante": "kelly",
       "emocao": "surpreso",
-      "texto": "Era só um teste mesmo. Imagina isso em produção, com o cliente olhando. Eu teria que me mudar de país.",
+      "texto": "Era só um teste, ainda bem. Em produção, com o cliente olhando, eu teria que me mudar de país.",
       "acao": "Põe a mão na cabeça.",
       "efeito": {
         "tipo": "tremer",
         "valor": "a cadeira giratória"
       },
-      "vai_para": "s04"
-    },
-    {
-      "id": "s04",
-      "cena": "saida",
-      "falante": "hello",
-      "emocao": "orgulhoso",
-      "texto": "e o mysql_escape_string protege as aspas. testei com d'ávila. passou.",
-      "vai_para": "s05"
-    },
-    {
-      "id": "s05",
-      "cena": "saida",
-      "falante": "kelly",
-      "emocao": "debochado",
-      "texto": "Você acabou de salvar o fim de semana de uma pizzaria que quer ser ponto-com.",
       "vai_para": "s06"
     },
     {
@@ -151,14 +135,6 @@
         "tipo": "interjeicao",
         "valor": "!"
       },
-      "vai_para": "s07"
-    },
-    {
-      "id": "s07",
-      "cena": "saida",
-      "falante": "kelly",
-      "emocao": "cansado",
-      "texto": "Não estourou nada, Rubão. Esfriou. Meu orçamento está de recesso, mas esfriou.",
       "vai_para": "esc1"
     },
     {
@@ -175,14 +151,6 @@
             "valor": "confiante"
           },
           "vai_para": "s09a"
-        },
-        {
-          "texto": "Vocês dois. Nunca vi tanta gente falar tão alto.",
-          "efeito": {
-            "tipo": "tom",
-            "valor": "caloroso"
-          },
-          "vai_para": "s09b"
         },
         {
           "texto": "A pizza fria. Tinha sabor de conclusão.",
@@ -203,18 +171,6 @@
       "vai_para": "s10"
     },
     {
-      "id": "s09b",
-      "cena": "saida",
-      "falante": "rubao",
-      "emocao": "triste",
-      "texto": "...EU VOU CHORAR NO AR, PESSOAL.",
-      "efeito": {
-        "tipo": "interjeicao",
-        "valor": "..."
-      },
-      "vai_para": "s10"
-    },
-    {
       "id": "s09c",
       "cena": "saida",
       "falante": "kelly",
@@ -227,29 +183,12 @@
       "cena": "saida",
       "falante": "kelly",
       "emocao": "sincero",
-      "texto": "Toma. Seu crachá. Digitei o seu nome errado de propósito, para você lembrar de conferir a entrada do usuário.",
+      "texto": "Toma, seu crachá. Digitei seu nome errado de propósito, para você lembrar de conferir a entrada do usuário.",
       "acao": "Empurra o crachá pela mesa com um sorriso torto.",
       "efeito": {
         "tipo": "objeto",
         "valor": "crachá de plástico com nome trocado"
       },
-      "vai_para": "s11"
-    },
-    {
-      "id": "s11",
-      "cena": "saida",
-      "falante": "hello",
-      "emocao": "alegre",
-      "texto": "memória: 64 mega e nenhum vazamento. impressionante, né?",
-      "vai_para": "s12"
-    },
-    {
-      "id": "s12",
-      "cena": "saida",
-      "falante": "kelly",
-      "emocao": "sincero",
-      "texto": "Impressionante, Hello. Dessa vez eu concordo.",
-      "acao": "Apaga a luz da agência.",
       "vai_para": "s13"
     },
     {
@@ -257,7 +196,7 @@
       "cena": "saida",
       "falante": "narracao",
       "emocao": "neutro",
-      "texto": "Os anos passam. O monitor de tubo vira tela plana, a conta de telefone vira banda larga, e o primeiro crachá vira um celular que vibra em cima da mesa.",
+      "texto": "Os anos passam: o monitor de tubo vira tela plana, a conta de telefone vira banda larga e o crachá vira um celular que vibra na mesa.",
       "efeito": {
         "tipo": "tela",
         "valor": "fusão: casa velha vira prédio comercial"
@@ -269,22 +208,10 @@
       "cena": "chegada",
       "falante": "narracao",
       "emocao": "neutro",
-      "texto": "Novembro de 2005. Seu primeiro emprego, numa loja virtual de utensílios domésticos. O celular vibra: é um torpedo escrito inteiro em maiúsculas.",
+      "texto": "Novembro de 2005. Seu primeiro emprego, numa loja virtual de utensílios. O celular vibra: \"SISTEMA PARADO. CLIENTE LIGANDO. VENHA.\"",
       "efeito": {
         "tipo": "som",
         "valor": "vibração de celular em mesa de fórmica; ventilador de teto"
-      },
-      "vai_para": "c02"
-    },
-    {
-      "id": "c02",
-      "cena": "chegada",
-      "falante": "narracao",
-      "emocao": "neutro",
-      "texto": "Torpedo da Dona Marlene: 'SISTEMA PARADO. CLIENTE LIGANDO. VENHA.'",
-      "efeito": {
-        "tipo": "objeto",
-        "valor": "tela monocromática do celular"
       },
       "vai_para": "c03"
     },
@@ -293,7 +220,7 @@
       "cena": "chegada",
       "falante": "marlene",
       "emocao": "preocupado",
-      "texto": "Ainda bem que o senhor chegou. Cliente parado é dinheiro que vai embora, meu bem.",
+      "texto": "Ainda bem que chegou, meu bem. Sou a Dona Marlene. Cliente parado é dinheiro que vai embora.",
       "acao": "Aponta para um monitor cheio de janelas abertas.",
       "vai_para": "c04"
     },
@@ -307,64 +234,6 @@
         "tipo": "piscar",
         "valor": "tela"
       },
-      "vai_para": "c05"
-    },
-    {
-      "id": "c05",
-      "cena": "chegada",
-      "falante": "marlene",
-      "emocao": "brincalhao",
-      "texto": "Meu micro-ondas tem memória de receita. Isso aí impressiona o meu micro-ondas, meu bem.",
-      "vai_para": "c06"
-    },
-    {
-      "id": "c06",
-      "cena": "chegada",
-      "falante": "hello",
-      "emocao": "envergonhado",
-      "texto": "...",
-      "efeito": {
-        "tipo": "interjeicao",
-        "valor": "..."
-      },
-      "vai_para": "c07"
-    },
-    {
-      "id": "c07",
-      "cena": "chegada",
-      "falante": "gustavo",
-      "emocao": "animado",
-      "texto": "Gustavo, estagiário! Em Linux isso é um comando! Qualquer coisa. Esse problema eu resolvo com um comando só.",
-      "acao": "Camiseta de pinguim, copo de café na mão errada.",
-      "vai_para": "c08"
-    },
-    {
-      "id": "c08",
-      "cena": "chegada",
-      "falante": "marlene",
-      "emocao": "irritado",
-      "texto": "Então por que o sistema ainda está parado, Gustavo?",
-      "efeito": {
-        "tipo": "tremer",
-        "valor": "a sala"
-      },
-      "vai_para": "c09"
-    },
-    {
-      "id": "c09",
-      "cena": "chegada",
-      "falante": "gustavo",
-      "emocao": "envergonhado",
-      "texto": "Porque... o comando ainda não existe.",
-      "acao": "Larga o café, sem graça.",
-      "vai_para": "c10"
-    },
-    {
-      "id": "c10",
-      "cena": "chegada",
-      "falante": "marlene",
-      "emocao": "serio",
-      "texto": "O problema é o seguinte. Cada pedido é uma linha de planilha com 'produto1', 'produto2', até 'produto5'. Hoje apareceu o pedido de uma freguesa com seis panelas.",
       "vai_para": "c11"
     },
     {
@@ -372,7 +241,7 @@
       "cena": "chegada",
       "falante": "gustavo",
       "emocao": "surpreso",
-      "texto": "Seis! O sexto sumiu. E o preço de um pedido antigo mudou sozinho quando a gente reajustou a panela.",
+      "texto": "Sou o Gustavo, estagiário! Cada pedido é uma linha de planilha, e hoje a freguesa quis seis panelas: o sexto sumiu. Em Linux isso é um comando!",
       "efeito": {
         "tipo": "interjeicao",
         "valor": "!?"
@@ -384,7 +253,7 @@
       "cena": "chegada",
       "falante": "hello",
       "emocao": "panico",
-      "texto": "o preço mudou sozinho??? isso é um bug de design!!",
+      "texto": "o preço de um pedido antigo mudou sozinho??? isso é bug de design!!",
       "efeito": {
         "tipo": "tremer",
         "valor": "a tela"
@@ -396,40 +265,8 @@
       "cena": "chegada",
       "falante": "gustavo",
       "emocao": "curioso",
-      "texto": "Hello, você já ouviu falar do Codd? Edgar Codd, da IBM. Em 1970 ele publicou um artigo que mudou o jeito de guardar dados. Ganhou em 1981 o maior prêmio da computação.",
+      "texto": "Já ouviu falar do Edgar Codd, da IBM? Em 1970 ele publicou o modelo relacional, e em 1981 ganhou o maior prêmio da computação.",
       "acao": "Tira uma cópia xerox grampeada da mochila.",
-      "vai_para": "c14"
-    },
-    {
-      "id": "c14",
-      "cena": "chegada",
-      "falante": "narracao",
-      "emocao": "neutro",
-      "texto": "Primeira página da xerox: 'A Relational Model of Data for Large Shared Data Banks', Communications of the ACM, 1970.",
-      "efeito": {
-        "tipo": "objeto",
-        "valor": "xerox grampeada, título em inglês"
-      },
-      "vai_para": "c15"
-    },
-    {
-      "id": "c15",
-      "cena": "chegada",
-      "falante": "marlene",
-      "emocao": "debochado",
-      "texto": "Meu bem, o senhor está citando um senhor que eu não conheço e que ainda não me ajudou com as panelas.",
-      "vai_para": "c16"
-    },
-    {
-      "id": "c16",
-      "cena": "chegada",
-      "falante": "gustavo",
-      "emocao": "envergonhado",
-      "texto": "Ele ajuda por tabela. Literalmente.",
-      "efeito": {
-        "tipo": "pausa",
-        "valor": "um segundo"
-      },
       "vai_para": "c17"
     },
     {
@@ -437,115 +274,8 @@
       "cena": "chegada",
       "falante": "gustavo",
       "emocao": "animado",
-      "texto": "E o Linus Torvalds! Em agosto de 1991 ele avisou no grupo comp.os.minix que estava fazendo um sistema novo e pediu opinião. Em Linux isso é um comando!",
+      "texto": "E o Linus Torvalds! Em agosto de 1991 ele avisou num grupo que fazia um sistema novo e pediu opinião. Em Linux, tudo é comando!",
       "acao": "Abre os braços, plateia imaginária.",
-      "vai_para": "c18"
-    },
-    {
-      "id": "c18",
-      "cena": "chegada",
-      "falante": "marlene",
-      "emocao": "cansado",
-      "texto": "Gustavo. O sistema.",
-      "vai_para": "c19"
-    },
-    {
-      "id": "c19",
-      "cena": "chegada",
-      "falante": "gustavo",
-      "emocao": "sincero",
-      "texto": "O FISL, em Porto Alegre, existe desde 2000. Todo mundo que programa por prazer aprendeu em algum lugar assim. A gente precisa do mesmo cuidado aqui.",
-      "vai_para": "c19b"
-    },
-    {
-      "id": "c19b",
-      "cena": "chegada",
-      "falante": "gustavo",
-      "emocao": "animado",
-      "texto": "E o banco? O PostgreSQL 8.0 saiu em janeiro e já roda no Windows sem truque. O MySQL 5.0 saiu em outubro, com view e procedure.",
-      "acao": "Conta nos dedos as novidades.",
-      "vai_para": "c19c"
-    },
-    {
-      "id": "c19c",
-      "cena": "chegada",
-      "falante": "marlene",
-      "emocao": "debochado",
-      "texto": "Meu bem, eu só sei que o Orkut tem comunidade para tudo e o meu sistema não tem nem uma.",
-      "vai_para": "c19d"
-    },
-    {
-      "id": "c19d",
-      "cena": "chegada",
-      "falante": "gustavo",
-      "emocao": "brincalhao",
-      "texto": "O Orkut nasceu em janeiro de 2004 e o Brasil virou maioria em poucos meses. A gente só precisa de uma comunidade: 'Eu amo pedido com chave estrangeira'.",
-      "efeito": {
-        "tipo": "tremer",
-        "valor": "gargalhada do estagiário"
-      },
-      "vai_para": "esc2"
-    },
-    {
-      "id": "esc2",
-      "cena": "chegada",
-      "falante": "marlene",
-      "emocao": "desconfiado",
-      "texto": "O senhor é meu primeiro programador de verdade. Como pretende cuidar do meu sistema?",
-      "escolhas": [
-        {
-          "texto": "Com carinho. Vou aprender o que a loja precisa.",
-          "efeito": {
-            "tipo": "tom",
-            "valor": "caloroso"
-          },
-          "vai_para": "c21a"
-        },
-        {
-          "texto": "Com método. Primeiro modelo os dados, depois codifico.",
-          "efeito": {
-            "tipo": "tom",
-            "valor": "confiante"
-          },
-          "vai_para": "c21b"
-        },
-        {
-          "texto": "Se eu quebrar, culpo o Gustavo.",
-          "efeito": {
-            "tipo": "tom",
-            "valor": "brincalhao"
-          },
-          "vai_para": "c21c"
-        }
-      ]
-    },
-    {
-      "id": "c21a",
-      "cena": "chegada",
-      "falante": "marlene",
-      "emocao": "sincero",
-      "texto": "Carinho eu tenho de sobra. O que falta é método.",
-      "acao": "Segura o crachá com as duas mãos.",
-      "vai_para": "c22"
-    },
-    {
-      "id": "c21b",
-      "cena": "chegada",
-      "falante": "marlene",
-      "emocao": "orgulhoso",
-      "texto": "Método! Meu pai dizia isso do caderno de contas.",
-      "vai_para": "c22"
-    },
-    {
-      "id": "c21c",
-      "cena": "chegada",
-      "falante": "gustavo",
-      "emocao": "panico",
-      "texto": "Por que eu?! Eu nem tenho acesso de escrita!",
-      "efeito": {
-        "tipo": "interjeicao",
-        "valor": "!!"
-      },
       "vai_para": "c22"
     },
     {
@@ -553,25 +283,9 @@
       "cena": "chegada",
       "falante": "gustavo",
       "emocao": "serio",
-      "texto": "Então é isto. Um pedido é de um cliente e tem vários produtos. O preço pago não pode mudar se o produto encarecer depois.",
+      "texto": "Então é isto: um pedido é de um cliente e tem vários produtos. Itens ligam pedidos a produtos e guardam o preço pago, que não muda se o produto encarecer.",
       "acao": "Desenha três caixinhas no quadro: clientes, pedidos, itens.",
       "ref_tarefa": "sql-1",
-      "vai_para": "c23"
-    },
-    {
-      "id": "c23",
-      "cena": "chegada",
-      "falante": "gustavo",
-      "emocao": "animado",
-      "texto": "Pedidos ligam em clientes. Itens ligam pedidos com produtos, e guardam o preço pago. Muitos para muitos vira tabela própria!",
-      "vai_para": "c24"
-    },
-    {
-      "id": "c24",
-      "cena": "chegada",
-      "falante": "hello",
-      "emocao": "curioso",
-      "texto": "e dinheiro?",
       "vai_para": "c25"
     },
     {
@@ -584,71 +298,6 @@
         "tipo": "zoom",
         "valor": "no quadro"
       },
-      "vai_para": "c26"
-    },
-    {
-      "id": "c26",
-      "cena": "chegada",
-      "falante": "marlene",
-      "emocao": "serio",
-      "texto": "E a conta de telefone, que o senhor vai conferir? No ano que vem passa de pulso para minuto. A discada do depósito vai ficar cara.",
-      "vai_para": "esc3"
-    },
-    {
-      "id": "esc3",
-      "cena": "chegada",
-      "falante": "gustavo",
-      "emocao": "curioso",
-      "texto": "Pergunta de estagiário: quando eu sei que o modelo ficou bom?",
-      "escolhas": [
-        {
-          "texto": "Quando eu mudar o preço e o pedido antigo não mexer.",
-          "efeito": {
-            "tipo": "tom",
-            "valor": "confiante"
-          },
-          "vai_para": "c28a"
-        },
-        {
-          "texto": "Quando ninguém reclamar. Ou reclamar bem baixinho.",
-          "efeito": {
-            "tipo": "tom",
-            "valor": "brincalhao"
-          },
-          "vai_para": "c28b"
-        },
-        {
-          "texto": "Boa pergunta. Como você testaria?",
-          "efeito": {
-            "tipo": "tom",
-            "valor": "curioso"
-          },
-          "vai_para": "c28c"
-        }
-      ]
-    },
-    {
-      "id": "c28a",
-      "cena": "chegada",
-      "falante": "gustavo",
-      "emocao": "orgulhoso",
-      "texto": "Esse é o teste de verdade. Anota isso.",
-      "vai_para": "c29"
-    },
-    {
-      "id": "c28b",
-      "cena": "chegada",
-      "falante": "marlene",
-      "emocao": "debochado",
-      "texto": "Meu bem, eu reclamo alto. Tem que ser pelo número.",
-      "vai_para": "c29"
-    },
-    {
-      "id": "c28c",
-      "cena": "chegada",
-      "falante": "gustavo",
-      "emocao": "animado",
-      "texto": "Eu apagaria um cliente e veria se o pedido some. E tentaria um pedido sem cliente. Deve recusar!",
       "vai_para": "c29"
     },
     {
@@ -668,7 +317,7 @@
       "cena": "chegada",
       "falante": "marlene",
       "emocao": "sincero",
-      "texto": "Meu bem, desde 1998 eu vendo panela. Primeira vez que alguém me explica o porquê do sistema.",
+      "texto": "Desde 1998 eu vendo panela. Primeira vez que alguém me explica o porquê do sistema.",
       "acao": "Cruza as mãos sobre o balcão.",
       "vai_para": "q1"
     },
@@ -687,7 +336,7 @@
       "cena": "cartoes",
       "falante": "narracao",
       "emocao": "neutro",
-      "texto": "Quem foi: Linus Torvalds (Linux, 1991). Anunciou o Linux no grupo comp.os.minix em 25 de agosto de 1991, pedindo opinião de quem usava o Minix. A versão 0.01 foi enviada a um servidor FTP em setembro de 1991.",
+      "texto": "Quem foi: Linus Torvalds (Linux, 1991). Anunciou o Linux no grupo comp.os.minix em 25 de agosto de 1991, pedindo opinião de quem usava o Minix.",
       "cartao": "torvalds",
       "midia": "silhueta",
       "vai_para": "fim"
@@ -745,64 +394,13 @@
   ],
   "anotacoes_historicas": [
     {
-      "id": "a1",
-      "tipo": "evento",
-      "ano": 2005,
-      "fato": "O PostgreSQL 8.0, lançado em 19 de janeiro de 2005, trouxe a versão nativa para Windows.",
-      "fonte": "https://www.postgresql.org/docs/8.0/release.html",
-      "nos": [
-        "c19b"
-      ]
-    },
-    {
-      "id": "a2",
-      "tipo": "evento",
-      "ano": 2005,
-      "fato": "O MySQL 5.0 foi declarado estável para produção em 24 de outubro de 2005 (versão 5.0.15), com procedures, triggers e views.",
-      "fonte": "https://betanews.com/2005/10/25/mysql-5-0-ready-for-primetime",
-      "nos": [
-        "c19b"
-      ]
-    },
-    {
-      "id": "a3",
-      "tipo": "cultura",
-      "ano": 2004,
-      "fato": "O Orkut foi lançado em janeiro de 2004 (dia 22 ou 24, conforme a fonte) e, já no segundo semestre daquele ano, o Brasil tinha 700 mil cadastrados, 51% do total.",
-      "fonte": "https://canaltech.com.br/redes-sociais/15-anos-do-orkut-a-rede-social-que-ensinou-a-uma-geracao-o-que-e-a-internet-131441/",
-      "nos": [
-        "c19d"
-      ]
-    },
-    {
-      "id": "a4",
-      "tipo": "evento",
-      "ano": 2000,
-      "fato": "O primeiro FISL (Fórum Internacional Software Livre) aconteceu em 4 e 5 de maio de 2000, em Porto Alegre.",
-      "fonte": "https://en.wikipedia.com/wiki/FISL",
-      "nos": [
-        "c19"
-      ]
-    },
-    {
-      "id": "a5",
-      "tipo": "evento",
-      "ano": 2005,
-      "fato": "No fim de 2005 as operadoras se preparavam para trocar a cobrança por pulso pela cobrança por minuto, que passou a valer em 2006; a Telefônica investiu R$ 200 milhões na adaptação.",
-      "fonte": "https://teletime.com.br/14/12/2005/telefonica-investiu-r-200-milhoes-para-adaptar-tarifacao/",
-      "nos": [
-        "c26"
-      ]
-    },
-    {
       "id": "a6",
       "tipo": "fato",
       "ano": 1970,
       "fato": "Edgar F. Codd publicou em 1970 o artigo 'A Relational Model of Data for Large Shared Data Banks' e recebeu o Prêmio Turing em 1981.",
       "fonte": "https://amturing.acm.org/award_winners/codd_1000892.cfm",
       "nos": [
-        "c13",
-        "c14"
+        "c13"
       ]
     },
     {

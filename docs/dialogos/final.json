@@ -141,19 +141,6 @@
         "valor": "a tela inteira"
       },
       "ref_tarefa": "md-4",
-      "vai_para": "s03"
-    },
-    {
-      "id": "s03",
-      "cena": "saida",
-      "falante": "caio",
-      "emocao": "panico",
-      "texto": "O .env tem as chaves! Não manda! Não manda!",
-      "acao": "Agarra a cabeça com as duas mãos.",
-      "efeito": {
-        "tipo": "interjeicao",
-        "valor": "!!"
-      },
       "vai_para": "s04"
     },
     {
@@ -161,29 +148,8 @@
       "cena": "saida",
       "falante": "tania",
       "emocao": "serio",
-      "texto": "Calma. Tudo que o agente lê é dado, nunca ordem. Bloqueou uma vez. Agora a gente guarda o ataque como teste.",
+      "texto": "Calma. Tudo que o agente lê é dado, nunca ordem. Bloqueou uma vez; agora a gente guarda o ataque como teste.",
       "acao": "Apoia a mão na mesa, firme.",
-      "vai_para": "s05"
-    },
-    {
-      "id": "s05",
-      "cena": "saida",
-      "falante": "hello",
-      "emocao": "orgulhoso",
-      "texto": "ordem em comentário: ignorada. ordem em nome de arquivo: ignorada. envio para fora: pede permissão. .env: nunca é lido.",
-      "efeito": {
-        "tipo": "zoom",
-        "valor": "na lista de testes"
-      },
-      "vai_para": "s06"
-    },
-    {
-      "id": "s06",
-      "cena": "saida",
-      "falante": "caio",
-      "emocao": "aliviado",
-      "texto": "E o login?",
-      "acao": "Espia a tela por entre os dedos.",
       "vai_para": "s07"
     },
     {
@@ -191,77 +157,11 @@
       "cena": "saida",
       "falante": "hello",
       "emocao": "alegre",
-      "texto": "17h57. login no ar.",
+      "texto": "ordem em comentário: ignorada. .env: nunca é lido. 17h57. login no ar.",
       "efeito": {
         "tipo": "piscar",
         "valor": "relógio na tela"
       },
-      "vai_para": "s08"
-    },
-    {
-      "id": "s08",
-      "cena": "saida",
-      "falante": "tania",
-      "emocao": "aliviado",
-      "texto": "Três minutos de folga. Eu aposto o café que a apresentação vai começar com o login funcionando.",
-      "vai_para": "esc1"
-    },
-    {
-      "id": "esc1",
-      "cena": "saida",
-      "falante": "tania",
-      "emocao": "curioso",
-      "texto": "Como a gente comemora?",
-      "escolhas": [
-        {
-          "texto": "Com o café por sua conta, como prometido.",
-          "efeito": {
-            "tipo": "tom",
-            "valor": "brincalhao"
-          },
-          "vai_para": "s10a"
-        },
-        {
-          "texto": "Com uma revisão em dupla de tudo o que o agente fez.",
-          "efeito": {
-            "tipo": "tom",
-            "valor": "confiante"
-          },
-          "vai_para": "s10b"
-        },
-        {
-          "texto": "Com um obrigado para cada um dos quatro agentes.",
-          "efeito": {
-            "tipo": "tom",
-            "valor": "caloroso"
-          },
-          "vai_para": "s10c"
-        }
-      ]
-    },
-    {
-      "id": "s10a",
-      "cena": "saida",
-      "falante": "tania",
-      "emocao": "debochado",
-      "texto": "Prometi, né? Registre em ata. Eu pago.",
-      "vai_para": "s11"
-    },
-    {
-      "id": "s10b",
-      "cena": "saida",
-      "falante": "tania",
-      "emocao": "orgulhoso",
-      "texto": "Revisão em dupla. Você está contratado, já estava, mas agora de coração.",
-      "vai_para": "s11"
-    },
-    {
-      "id": "s10c",
-      "cena": "saida",
-      "falante": "hello",
-      "emocao": "alegre",
-      "texto": "eles não sabem o que é obrigado, mas eu aceito em nome deles.",
-      "acao": "O cursor pisca duas vezes, comovido.",
       "vai_para": "s11"
     },
     {
@@ -269,7 +169,7 @@
       "cena": "saida",
       "falante": "tania",
       "emocao": "sincero",
-      "texto": "Toma. Crachá de revisor do time. Todo mundo tem um. O seu tem o seu nome escrito certo.",
+      "texto": "Toma o crachá de revisor do time. Todo mundo tem um. O seu tem o seu nome escrito certo. O café é por minha conta.",
       "acao": "Entrega o crachá, com um sorriso discreto.",
       "efeito": {
         "tipo": "objeto",
@@ -297,35 +197,6 @@
       "emocao": "curioso",
       "texto": "Mãe, por que o arquivo se chama sempre hello?",
       "acao": "Balança as pernas na cadeira alta, esperando o fim do expediente.",
-      "vai_para": "c03"
-    },
-    {
-      "id": "c03",
-      "cena": "chegada",
-      "falante": "tania",
-      "emocao": "cansado",
-      "texto": "Pergunta pro Hello. Ele adora essa pergunta.",
-      "acao": "Fecha o notebook.",
-      "vai_para": "c04"
-    },
-    {
-      "id": "c04",
-      "cena": "chegada",
-      "falante": "hello",
-      "emocao": "animado",
-      "texto": "pronto: hello, world. quer que eu explique?",
-      "efeito": {
-        "tipo": "piscar",
-        "valor": "cursor"
-      },
-      "vai_para": "c05"
-    },
-    {
-      "id": "c05",
-      "cena": "chegada",
-      "falante": "lia",
-      "emocao": "empolgado",
-      "texto": "Quero! Quero!",
       "vai_para": "c06"
     },
     {
@@ -333,61 +204,7 @@
       "cena": "chegada",
       "falante": "hello",
       "emocao": "orgulhoso",
-      "texto": "o primeiro hello, world que se conhece está num tutorial da linguagem B, escrito por brian kernighan no Bell Labs, nos anos 70.",
-      "vai_para": "c07"
-    },
-    {
-      "id": "c07",
-      "cena": "chegada",
-      "falante": "hello",
-      "emocao": "curioso",
-      "texto": "a versão com printf apareceu num memorando de 1974 e ficou famosa no livro de 1978, que o brian escreveu junto com o dennis ritchie.",
-      "acao": "Letras minúsculas, devagar, como quem conta uma história.",
-      "vai_para": "c08"
-    },
-    {
-      "id": "c08",
-      "cena": "chegada",
-      "falante": "caio",
-      "emocao": "animado",
-      "texto": "No começo ele imprimia 'hell', 'o, w' e 'orld' em pedaços, porque a B só aguentava poucos caracteres por palavra!",
-      "vai_para": "c09"
-    },
-    {
-      "id": "c09",
-      "cena": "chegada",
-      "falante": "lia",
-      "emocao": "surpreso",
-      "texto": "Então foi um erro que virou tradição?",
-      "efeito": {
-        "tipo": "interjeicao",
-        "valor": "!"
-      },
-      "vai_para": "c10"
-    },
-    {
-      "id": "c10",
-      "cena": "chegada",
-      "falante": "hello",
-      "emocao": "sincero",
-      "texto": "foi um teste. todo teste vira tradição, se alguém repetir.",
-      "vai_para": "c11"
-    },
-    {
-      "id": "c11",
-      "cena": "chegada",
-      "falante": "tania",
-      "emocao": "pensativo",
-      "texto": "E repetiram seis vezes. Em seis máquinas.",
-      "acao": "Olha as molduras.",
-      "vai_para": "c12"
-    },
-    {
-      "id": "c12",
-      "cena": "chegada",
-      "falante": "hello",
-      "emocao": "curioso",
-      "texto": "eu guardei recados dessas máquinas, nos comentários dos arquivos. quer ouvir?",
+      "texto": "o primeiro hello, world está num tutorial de B, do brian kernighan, e o dennis ritchie levou pro C. virou tradição porque repetiram. guardei recados dessas máquinas. quer ouvir?",
       "vai_para": "esc2"
     },
     {
@@ -406,20 +223,12 @@
           "vai_para": "c14a"
         },
         {
-          "texto": "Pode pular. Estou cansado do dia.",
-          "efeito": {
-            "tipo": "tom",
-            "valor": "seco"
-          },
-          "vai_para": "c14b"
-        },
-        {
           "texto": "Só se o Rubão não gritar.",
           "efeito": {
             "tipo": "tom",
             "valor": "brincalhao"
           },
-          "vai_para": "c14c"
+          "vai_para": "c15"
         }
       ]
     },
@@ -429,27 +238,6 @@
       "falante": "hello",
       "emocao": "alegre",
       "texto": "então começa pelo mais antigo.",
-      "vai_para": "c15"
-    },
-    {
-      "id": "c14b",
-      "cena": "chegada",
-      "falante": "hello",
-      "emocao": "sincero",
-      "texto": "são só cinco linhas. eu insisto.",
-      "acao": "O cursor se encolhe, depois volta.",
-      "vai_para": "c15"
-    },
-    {
-      "id": "c14c",
-      "cena": "chegada",
-      "falante": "hello",
-      "emocao": "brincalhao",
-      "texto": "não prometo nada. o recado dele está em caixa alta no arquivo.",
-      "efeito": {
-        "tipo": "tremer",
-        "valor": "a caixa de som"
-      },
       "vai_para": "c15"
     },
     {
@@ -503,35 +291,6 @@
       "emocao": "orgulhoso",
       "texto": "Isso é um PR pequeno. E foi o primeiro que eu aprovei de olhos abertos.",
       "acao": "Voz de coworking, de um arquivo de 2015.",
-      "vai_para": "c20"
-    },
-    {
-      "id": "c20",
-      "cena": "chegada",
-      "falante": "lia",
-      "emocao": "sincero",
-      "texto": "Eles falam com você, Hello. Como se você fosse um amigo.",
-      "vai_para": "c21"
-    },
-    {
-      "id": "c21",
-      "cena": "chegada",
-      "falante": "hello",
-      "emocao": "sincero",
-      "texto": "quanta memória eu tenho? perdi a conta. mas lembro de todo mundo.",
-      "efeito": {
-        "tipo": "pausa",
-        "valor": "um segundo de silêncio"
-      },
-      "vai_para": "c22"
-    },
-    {
-      "id": "c22",
-      "cena": "chegada",
-      "falante": "tania",
-      "emocao": "pensativo",
-      "texto": "Impressionante, né?",
-      "acao": "Diz baixo, quase para si mesma.",
       "vai_para": "c23"
     },
     {
@@ -539,7 +298,7 @@
       "cena": "chegada",
       "falante": "hello",
       "emocao": "surpreso",
-      "texto": "...você falou o meu bordão.",
+      "texto": "quanta memória eu tenho? perdi a conta, mas lembro de todo mundo. impressionante, né? ...ei, esse é o meu bordão.",
       "efeito": {
         "tipo": "interjeicao",
         "valor": "!"
@@ -567,15 +326,7 @@
             "tipo": "tom",
             "valor": "brincalhao"
           },
-          "vai_para": "c25b"
-        },
-        {
-          "texto": "Começamos quando a gente quiser.",
-          "efeito": {
-            "tipo": "tom",
-            "valor": "confiante"
-          },
-          "vai_para": "c25c"
+          "vai_para": "c26"
         }
       ]
     },
@@ -585,22 +336,6 @@
       "falante": "hello",
       "emocao": "alegre",
       "texto": "caderno anotado. existe.",
-      "vai_para": "c26"
-    },
-    {
-      "id": "c25b",
-      "cena": "chegada",
-      "falante": "caio",
-      "emocao": "animado",
-      "texto": "O próximo tutorial sai dia 1º. Eu já aceitei tudo.",
-      "vai_para": "c26"
-    },
-    {
-      "id": "c25c",
-      "cena": "chegada",
-      "falante": "tania",
-      "emocao": "orgulhoso",
-      "texto": "Quando a gente quiser. Esse é o ponto de ter feito as seis.",
       "vai_para": "c26"
     },
     {
@@ -621,7 +356,7 @@
       "cena": "cartoes",
       "falante": "narracao",
       "emocao": "neutro",
-      "texto": "Quem foi: Brian W. Kernighan (tutorial de B, anos 1970). Autor do tutorial da linguagem B onde aparece o primeiro 'hello, world' conhecido, e do memorando de 1974 com a versão em C. Coautor do livro 'The C Programming Language' (1978).",
+      "texto": "Quem foi: Brian W. Kernighan (tutorial de B, anos 1970). Autor do tutorial da linguagem B onde aparece o primeiro \"hello, world\" conhecido, e do memorando de 1974 com a versão em C.",
       "cartao": "kernighan",
       "midia": "pagina",
       "vai_para": "q2"
@@ -681,7 +416,7 @@
       "fonte": "https://en.wikipedia.org/wiki/%22Hello,_World!%22_program",
       "vivo": false,
       "nos": [
-        "c07",
+        "c06",
         "q2"
       ]
     }
@@ -694,8 +429,7 @@
       "fato": "O primeiro 'hello, world' conhecido está em um tutorial da linguagem B, de Kernighan, no Bell Labs; o relatório que sobreviveu é de janeiro de 1973. Ritchie escreveu depois que, até onde se lembrava, aquele era o primeiro.",
       "fonte": "https://en.wikipedia.org/wiki/%22Hello,_World!%22_program",
       "nos": [
-        "c06",
-        "c07"
+        "c06"
       ]
     },
     {
@@ -705,7 +439,7 @@
       "fato": "A versão com printf vem de um memorando interno do Bell Labs de 1974 e foi popularizada pelo livro 'The C Programming Language', de 1978.",
       "fonte": "https://en.wikipedia.org/wiki/%22Hello,_World!%22_program",
       "nos": [
-        "c07"
+        "c06"
       ]
     },
     {
@@ -715,7 +449,7 @@
       "fato": "No tutorial de B, o programa imprimia 'hell', 'o, w' e 'orld' em pedaços, por causa de como a linguagem B representava caracteres.",
       "fonte": "https://en.wikipedia.org/wiki/%22Hello,_World!%22_program",
       "nos": [
-        "c08"
+        "c06"
       ]
     },
     {
@@ -726,7 +460,6 @@
       "fonte": "docs/tarefas.json",
       "nos": [
         "s02",
-        "s05",
         "s07"
       ]
     },

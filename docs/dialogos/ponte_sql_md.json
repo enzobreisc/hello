@@ -97,7 +97,7 @@
       "cena": "saida",
       "falante": "narracao",
       "emocao": "neutro",
-      "texto": "13 de junho de 2005, segunda. O Dia dos Namorados passou. Sobraram caixas de kit jantar a dois, boletos por todo lado e uma planilha que ninguém quer abrir.",
+      "texto": "13 de junho de 2005, segunda. O Dia dos Namorados passou: sobraram caixas de kit jantar a dois, boletos por todo lado e uma planilha que ninguém quer abrir.",
       "efeito": {
         "tipo": "som",
         "valor": "impressora matricial, rádio com música romântica baixinha"
@@ -125,15 +125,6 @@
       "texto": "o relatório contava dinheiro em dobro porque juntava listas de tamanhos diferentes. agora cada fato é contado uma vez. a ana deve 81,25; o bruno, 24,00.",
       "acao": "Letras minúsculas, contando nos dedos do cursor.",
       "ref_tarefa": "sql-5",
-      "vai_para": "s04"
-    },
-    {
-      "id": "s04",
-      "cena": "saida",
-      "falante": "hello",
-      "emocao": "animado",
-      "texto": "e a consulta de boletos vencidos? indexei só quem ainda não pagou. o índice ficou pequeno, e a consulta voou.",
-      "acao": "Mostra o plano do EXPLAIN com um sorrisinho.",
       "vai_para": "s05"
     },
     {
@@ -141,38 +132,12 @@
       "cena": "saida",
       "falante": "gustavo",
       "emocao": "empolgado",
-      "texto": "E vinte pagamentos ao mesmo tempo no mesmo boleto? Só um passou! Os outros dezenove ouviram 'já está pago'!",
+      "texto": "E vinte pagamentos ao mesmo tempo no mesmo boleto? Só um passou! Os outros dezenove ouviram \"já está pago\"!",
       "acao": "Estica os braços como num pódio.",
       "efeito": {
         "tipo": "zoom",
         "valor": "na tela de testes"
       },
-      "vai_para": "s06"
-    },
-    {
-      "id": "s06",
-      "cena": "saida",
-      "falante": "marlene",
-      "emocao": "pensativo",
-      "texto": "Sabia que o Dia dos Namorados foi inventado por uma campanha de loja? Era para vender em junho, que era fraco. Cai na véspera de Santo Antônio, o santo casamenteiro.",
-      "acao": "Aponta o calendário da parede.",
-      "vai_para": "s07"
-    },
-    {
-      "id": "s07",
-      "cena": "saida",
-      "falante": "gustavo",
-      "emocao": "brincalhao",
-      "texto": "Então quem inventa data é quem fecha o mês no azul.",
-      "acao": "Faz conta nos dedos.",
-      "vai_para": "s08"
-    },
-    {
-      "id": "s08",
-      "cena": "saida",
-      "falante": "marlene",
-      "emocao": "debochado",
-      "texto": "E quem faz boleto certo é quem não perde o mês, meu bem.",
       "vai_para": "esc1"
     },
     {
@@ -197,14 +162,6 @@
             "valor": "caloroso"
           },
           "vai_para": "s10b"
-        },
-        {
-          "texto": "Uma folga pra pensar no próximo passo.",
-          "efeito": {
-            "tipo": "tom",
-            "valor": "seco"
-          },
-          "vai_para": "s10c"
         }
       ]
     },
@@ -225,19 +182,11 @@
       "vai_para": "s11"
     },
     {
-      "id": "s10c",
-      "cena": "saida",
-      "falante": "gustavo",
-      "emocao": "curioso",
-      "texto": "Folga? Eu vou instalar Linux no caixa e a gente vê.",
-      "vai_para": "s11"
-    },
-    {
       "id": "s11",
       "cena": "saida",
       "falante": "marlene",
       "emocao": "orgulhoso",
-      "texto": "Leva isto. Um boleto quitado, emoldurado. Está escrito 'pago uma só vez'.",
+      "texto": "Leva isto: um boleto quitado, emoldurado. Está escrito \"pago uma só vez\".",
       "acao": "Entrega o quadro com as duas mãos.",
       "efeito": {
         "tipo": "objeto",
@@ -250,36 +199,11 @@
       "cena": "saida",
       "falante": "hello",
       "emocao": "curioso",
-      "texto": "o próximo salto é de vinte e um anos. e tem outro tapume no caminho: 2015, javascript. versão 2, em breve.",
+      "texto": "o próximo salto é de vinte e um anos, e tem outro tapume no caminho: 2015, javascript. eu só fico estável em assembly, sql e agentes. versão 2, em breve.",
       "efeito": {
         "tipo": "objeto",
         "valor": "placa de obra: VERSÃO 2, EM BREVE"
       },
-      "vai_para": "s13"
-    },
-    {
-      "id": "s13",
-      "cena": "saida",
-      "falante": "gustavo",
-      "emocao": "surpreso",
-      "texto": "Você pula uma época inteira? Em Linux eu nunca pulo época!",
-      "vai_para": "s14"
-    },
-    {
-      "id": "s14",
-      "cena": "saida",
-      "falante": "hello",
-      "emocao": "brincalhao",
-      "texto": "eu só fico estável em três: assembly, sql e agentes. a placa ali no meio é pra ninguém tropeçar nas obras.",
-      "vai_para": "s15"
-    },
-    {
-      "id": "s15",
-      "cena": "saida",
-      "falante": "marlene",
-      "emocao": "sincero",
-      "texto": "Quem pula uma vez volta, meu bem. Cliente que some, quando volta, volta com mais pressa.",
-      "acao": "Entrega um pacote de bolacha para a viagem.",
       "vai_para": "s16"
     },
     {
@@ -287,7 +211,7 @@
       "cena": "saida",
       "falante": "narracao",
       "emocao": "neutro",
-      "texto": "Vinte e um anos num só salto. O caminho passa por um tapume com um J pintado e a placa de obra. Hello pisca, e a luz do galpão vira luz de escritório moderno.",
+      "texto": "Vinte e um anos num só salto. O caminho passa por um tapume com um J pintado e uma placa de obra, e a luz do galpão vira luz de escritório.",
       "efeito": {
         "tipo": "tela",
         "valor": "fusão: galpão vira escritório de LED"
@@ -299,7 +223,7 @@
       "cena": "chegada",
       "falante": "narracao",
       "emocao": "neutro",
-      "texto": "Dezembro de 2026. Sexta, 17h20. Escritório com luz de LED e uma tela de reunião mostrando 'login parou'. O cliente apresenta às 18h.",
+      "texto": "Dezembro de 2026, sexta, 17h20. Escritório de luz LED e uma tela de reunião: \"login parou\". O cliente apresenta às 18h.",
       "efeito": {
         "tipo": "som",
         "valor": "ar-condicionado, notificação de mensagem, teclado macio"
@@ -335,36 +259,6 @@
       "emocao": "envergonhado",
       "texto": "ok. janela de contexto: duzentos mil tokens. antes eram 512 mega. não sei converter, mas parece mais.",
       "acao": "O cursor encolhe e depois estufa.",
-      "vai_para": "c05"
-    },
-    {
-      "id": "c05",
-      "cena": "chegada",
-      "falante": "tania",
-      "emocao": "debochado",
-      "texto": "Eu esqueço onde deixo as chaves e você lembra um romance inteiro. Impressionante.",
-      "acao": "Levanta uma sobrancelha.",
-      "vai_para": "c06"
-    },
-    {
-      "id": "c06",
-      "cena": "chegada",
-      "falante": "caio",
-      "emocao": "empolgado",
-      "texto": "Gente, aceitei tudo e deu certo! ...Acho.",
-      "acao": "Mostra a tela com um botão verde enorme.",
-      "vai_para": "c07"
-    },
-    {
-      "id": "c07",
-      "cena": "chegada",
-      "falante": "tania",
-      "emocao": "irritado",
-      "texto": "Caio, o que significa 'acho'? Aceitar tudo é o novo 'funciona na minha máquina'.",
-      "efeito": {
-        "tipo": "tremer",
-        "valor": "a caneca"
-      },
       "vai_para": "c08"
     },
     {
@@ -372,16 +266,7 @@
       "cena": "chegada",
       "falante": "tania",
       "emocao": "serio",
-      "texto": "Tânia, líder do time. Aqui você lê mais do que digita, e decide o que fica.",
-      "vai_para": "c09"
-    },
-    {
-      "id": "c09",
-      "cena": "chegada",
-      "falante": "caio",
-      "emocao": "curioso",
-      "texto": "O Hello vem de onde? A ficha dele diz 'pulou 2015'.",
-      "acao": "Lê um adesivo grudado no gabinete.",
+      "texto": "Sou a Tânia, líder do time. Aqui você lê mais do que digita e decide o que fica. Aceitar tudo é o novo \"funciona na minha máquina\".",
       "vai_para": "c10"
     },
     {
@@ -389,128 +274,7 @@
       "cena": "chegada",
       "falante": "hello",
       "emocao": "sincero",
-      "texto": "pulei. em 2015 tem javascript. brendan eich escreveu o primeiro protótipo em dez dias, em maio de 1995. em 2006, john resig apresentou o jquery num barcamp em nova york.",
-      "vai_para": "c11"
-    },
-    {
-      "id": "c11",
-      "cena": "chegada",
-      "falante": "caio",
-      "emocao": "surpreso",
-      "texto": "E por que pulou?",
-      "efeito": {
-        "tipo": "interjeicao",
-        "valor": "!?"
-      },
-      "vai_para": "c12"
-    },
-    {
-      "id": "c12",
-      "cena": "chegada",
-      "falante": "hello",
-      "emocao": "brincalhao",
-      "texto": "porque ali ainda tem tapume: 'versão 2, em breve'. mas deixei uma frase pregada nele: 'volto já'.",
-      "efeito": {
-        "tipo": "objeto",
-        "valor": "placa de obra, uma frase escrita à mão"
-      },
-      "vai_para": "c13"
-    },
-    {
-      "id": "c13",
-      "cena": "chegada",
-      "falante": "tania",
-      "emocao": "pensativo",
-      "texto": "Em 1950, Alan Turing publicou 'Computing Machinery and Intelligence', que abre perguntando se máquinas podem pensar. Hoje a pergunta do cliente é: dá para confiar?",
-      "vai_para": "c14"
-    },
-    {
-      "id": "c14",
-      "cena": "chegada",
-      "falante": "caio",
-      "emocao": "animado",
-      "texto": "E a LGPD? Vale desde setembro de 2020. Senha vazando no log já é problema nosso.",
-      "vai_para": "c15"
-    },
-    {
-      "id": "c15",
-      "cena": "chegada",
-      "falante": "tania",
-      "emocao": "serio",
-      "texto": "E o Pix. O cliente cobra tudo por Pix. Sem login, não cobra nada.",
-      "efeito": {
-        "tipo": "zoom",
-        "valor": "no relógio da parede"
-      },
-      "vai_para": "c16"
-    },
-    {
-      "id": "c16",
-      "cena": "chegada",
-      "falante": "caio",
-      "emocao": "preocupado",
-      "texto": "O projeto da IA passou no Senado em dezembro de 2024 e foi para a Câmara...",
-      "vai_para": "esc2"
-    },
-    {
-      "id": "esc2",
-      "cena": "chegada",
-      "falante": "tania",
-      "emocao": "desconfiado",
-      "texto": "Pergunta rápida, antes que eu perca a paciência: confiar no agente ou ler o diff dele?",
-      "escolhas": [
-        {
-          "texto": "Ler o diff. Sempre.",
-          "efeito": {
-            "tipo": "tom",
-            "valor": "confiante"
-          },
-          "vai_para": "c18a"
-        },
-        {
-          "texto": "Confiar, se ele me mostrar o porquê.",
-          "efeito": {
-            "tipo": "tom",
-            "valor": "humilde"
-          },
-          "vai_para": "c18b"
-        },
-        {
-          "texto": "Pedir pro Hello explicar. Ele adora.",
-          "efeito": {
-            "tipo": "tom",
-            "valor": "brincalhao"
-          },
-          "vai_para": "c18c"
-        }
-      ]
-    },
-    {
-      "id": "c18a",
-      "cena": "chegada",
-      "falante": "tania",
-      "emocao": "orgulhoso",
-      "texto": "Resposta certa. Eu ia dar o aumento, mas é sexta.",
-      "vai_para": "c19"
-    },
-    {
-      "id": "c18b",
-      "cena": "chegada",
-      "falante": "tania",
-      "emocao": "sincero",
-      "texto": "O porquê é o que eu leio primeiro. Gostei.",
-      "vai_para": "c19"
-    },
-    {
-      "id": "c18c",
-      "cena": "chegada",
-      "falante": "hello",
-      "emocao": "empolgado",
-      "texto": "posso?? eu explico!! tenho um slide!!",
-      "efeito": {
-        "tipo": "interjeicao",
-        "valor": "!!"
-      },
+      "texto": "pulei 2015. lá tem javascript: brendan eich fez o primeiro protótipo em dez dias, em 1995, e john resig apresentou o jquery em 2006. deixei uma frase no tapume: \"volto já\".",
       "vai_para": "c19"
     },
     {
@@ -518,7 +282,7 @@
       "cena": "chegada",
       "falante": "tania",
       "emocao": "serio",
-      "texto": "Missão: o login parou e o cliente apresenta às 18h. Quebre o pedido em quatro partes que não se atropelam. Cada uma precisa dizer quando está pronta.",
+      "texto": "Missão: o login parou e o cliente apresenta às 18h. Quebre o pedido em quatro partes que não se atropelam, cada uma dizendo quando está pronta.",
       "acao": "Aponta para a tela de reunião, com o relógio contando.",
       "ref_tarefa": "md-1",
       "vai_para": "c20"
@@ -533,92 +297,6 @@
         "tipo": "tremer",
         "valor": "a tela"
       },
-      "vai_para": "c21"
-    },
-    {
-      "id": "c21",
-      "cena": "chegada",
-      "falante": "tania",
-      "emocao": "serio",
-      "texto": "Dê a cada um começo, fim e arquivos próprios. E um jeito de saber que terminou.",
-      "vai_para": "c22"
-    },
-    {
-      "id": "c22",
-      "cena": "chegada",
-      "falante": "caio",
-      "emocao": "brincalhao",
-      "texto": "Posso ser o agente cinco?",
-      "vai_para": "c23"
-    },
-    {
-      "id": "c23",
-      "cena": "chegada",
-      "falante": "tania",
-      "emocao": "debochado",
-      "texto": "Você é o humano um. Leia.",
-      "acao": "Aponta para a cadeira.",
-      "vai_para": "esc3"
-    },
-    {
-      "id": "esc3",
-      "cena": "chegada",
-      "falante": "tania",
-      "emocao": "serio",
-      "texto": "São 17h25. Topa?",
-      "escolhas": [
-        {
-          "texto": "Topo. Quatro partes, quatro testes.",
-          "efeito": {
-            "tipo": "tom",
-            "valor": "confiante"
-          },
-          "vai_para": "c25a"
-        },
-        {
-          "texto": "Topo, mas me fala o que vem de risco.",
-          "efeito": {
-            "tipo": "tom",
-            "valor": "humilde"
-          },
-          "vai_para": "c25b"
-        },
-        {
-          "texto": "Topo. Só que o café é por sua conta.",
-          "efeito": {
-            "tipo": "tom",
-            "valor": "brincalhao"
-          },
-          "vai_para": "c25c"
-        }
-      ]
-    },
-    {
-      "id": "c25a",
-      "cena": "chegada",
-      "falante": "tania",
-      "emocao": "orgulhoso",
-      "texto": "Quatro testes. Eu gosto de quem mede.",
-      "vai_para": "c26"
-    },
-    {
-      "id": "c25b",
-      "cena": "chegada",
-      "falante": "tania",
-      "emocao": "sincero",
-      "texto": "Risco: agente que escreve onde não devia. É por isso que você divide.",
-      "vai_para": "c26"
-    },
-    {
-      "id": "c25c",
-      "cena": "chegada",
-      "falante": "caio",
-      "emocao": "surpreso",
-      "texto": "O café é por conta dela? Isso é histórico!",
-      "efeito": {
-        "tipo": "interjeicao",
-        "valor": "!"
-      },
       "vai_para": "c26"
     },
     {
@@ -631,15 +309,6 @@
         "tipo": "piscar",
         "valor": "cursor"
       },
-      "vai_para": "c27"
-    },
-    {
-      "id": "c27",
-      "cena": "chegada",
-      "falante": "tania",
-      "emocao": "sincero",
-      "texto": "Quando eu comecei, eu digitava tudo. Agora eu decido o que fica. É o mesmo trabalho, com outra mão.",
-      "acao": "Sorri pela primeira vez no dia.",
       "vai_para": "q1"
     },
     {
@@ -647,7 +316,7 @@
       "cena": "cartoes",
       "falante": "narracao",
       "emocao": "neutro",
-      "texto": "Quem foi: Brendan Eich (JavaScript, 1995). Escreveu o primeiro protótipo do JavaScript em cerca de dez dias, em maio de 1995, no Netscape. A linguagem se chamou Mocha, depois LiveScript e, em dezembro de 1995, JavaScript.",
+      "texto": "Quem foi: Brendan Eich (JavaScript, 1995). Escreveu o primeiro protótipo em cerca de dez dias, em maio de 1995, no Netscape. Era Mocha, depois LiveScript e, em dezembro, JavaScript.",
       "cartao": "eich",
       "midia": "silhueta",
       "vai_para": "q2"
@@ -657,19 +326,9 @@
       "cena": "cartoes",
       "falante": "narracao",
       "emocao": "neutro",
-      "texto": "Quem foi: John Resig (jQuery, 2006). Apresentou a biblioteca jQuery no BarCamp de Nova York, em janeiro de 2006. A versão 1.0 saiu em agosto do mesmo ano.",
+      "texto": "Quem foi: John Resig (jQuery, 2006). Apresentou a biblioteca no BarCamp de Nova York, em janeiro de 2006.",
       "cartao": "resig",
       "midia": "logo",
-      "vai_para": "q3"
-    },
-    {
-      "id": "q3",
-      "cena": "cartoes",
-      "falante": "narracao",
-      "emocao": "neutro",
-      "texto": "Quem foi: Alan Turing (artigo de 1950). Publicou em 1950, na revista Mind, 'Computing Machinery and Intelligence', que abre com a pergunta 'as máquinas podem pensar?' e propõe o que ficou conhecido como teste de Turing.",
-      "cartao": "turing",
-      "midia": "pagina",
       "vai_para": "fim"
     },
     {
@@ -724,35 +383,9 @@
         "c10",
         "q2"
       ]
-    },
-    {
-      "id": "turing",
-      "nome": "Alan Turing",
-      "aliases": [
-        "Alan Turing",
-        "Turing"
-      ],
-      "anos": "artigo de 1950",
-      "contribuicao": "Publicou em 1950, na revista Mind, 'Computing Machinery and Intelligence', que abre com a pergunta 'as máquinas podem pensar?' e propõe o que ficou conhecido como teste de Turing.",
-      "fonte": "https://www.wikipedia.com/wiki/Computing_Machinery_and_Intelligence",
-      "vivo": false,
-      "nos": [
-        "c13",
-        "q3"
-      ]
     }
   ],
   "anotacoes_historicas": [
-    {
-      "id": "a1",
-      "tipo": "cultura",
-      "ano": 1949,
-      "fato": "O Dia dos Namorados, em 12 de junho, nasceu de uma campanha publicitária de uma rede de lojas (em 1948 ou 1949, conforme a fonte) para aquecer as vendas de junho; a data é a véspera de Santo Antônio.",
-      "fonte": "https://www.brasildefato.com.br/2017/06/12/dia-dos-namorados-foi-criado-em-1949-por-joao-doria-pai-do-prefeito-de-sao-paulo",
-      "nos": [
-        "s06"
-      ]
-    },
     {
       "id": "a2",
       "tipo": "ferramenta",
@@ -761,7 +394,6 @@
       "fonte": "docs/tarefas.v2.json",
       "nos": [
         "s03",
-        "s04",
         "s05"
       ]
     },
@@ -772,7 +404,7 @@
       "fato": "O artigo 'Computing Machinery and Intelligence', de Turing, saiu na revista Mind em 1950 e abre com a pergunta se as máquinas podem pensar.",
       "fonte": "https://www.wikipedia.com/wiki/Computing_Machinery_and_Intelligence",
       "nos": [
-        "c13"
+        "c10"
       ]
     },
     {
@@ -793,36 +425,6 @@
       "fonte": "https://www.webdesignmuseum.org/gallery/jquery-2006",
       "nos": [
         "c10"
-      ]
-    },
-    {
-      "id": "a6",
-      "tipo": "evento",
-      "ano": 2020,
-      "fato": "A LGPD entrou em vigor em 18 de setembro de 2020; as sanções administrativas só começaram em 1º de agosto de 2021.",
-      "fonte": "https://www12.senado.leg.br/noticias/materias/2020/09/18/lei-geral-de-protecao-de-dados-entra-em-vigor",
-      "nos": [
-        "c14"
-      ]
-    },
-    {
-      "id": "a7",
-      "tipo": "evento",
-      "ano": 2020,
-      "fato": "O Pix, sistema de pagamentos instantâneos do Banco Central, foi lançado em novembro de 2020.",
-      "fonte": "https://normativos.bcb.gov.br/Votos/BCB/202519/Voto_do_BC_19_2025.pdf",
-      "nos": [
-        "c15"
-      ]
-    },
-    {
-      "id": "a8",
-      "tipo": "evento",
-      "ano": 2024,
-      "fato": "O PL 2338/2023, marco legal da IA, foi aprovado no plenário do Senado em 10 de dezembro de 2024 e seguiu para a Câmara.",
-      "fonte": "https://www12.senado.leg.br/radio/1/noticia/2024/12/10/senado-envia-a-camara-proposta-que-regulamenta-uso-da-ia-no-brasil",
-      "nos": [
-        "c16"
       ]
     }
   ]
