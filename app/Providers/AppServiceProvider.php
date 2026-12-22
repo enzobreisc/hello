@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Jornada\CatalogoDeTarefas;
+use App\Jornada\Dialogos\RepositorioDeRoteiros;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -12,6 +13,11 @@ class AppServiceProvider extends ServiceProvider
         $this->app->singleton(
             CatalogoDeTarefas::class,
             fn () => new CatalogoDeTarefas((string) config('hello.tarefas_arquivo')),
+        );
+
+        $this->app->singleton(
+            RepositorioDeRoteiros::class,
+            fn () => new RepositorioDeRoteiros(base_path('docs/dialogos')),
         );
     }
 
