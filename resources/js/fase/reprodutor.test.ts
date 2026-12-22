@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { ehTraco, hex, Reprodutor } from './traco';
-import type { Traco } from './traco';
+import { ehTraco, hex, Reprodutor } from './reprodutor';
+import type { Traco } from './reprodutor';
 
 function traco(): Traco {
     return {
