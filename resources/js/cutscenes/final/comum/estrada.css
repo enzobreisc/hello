@@ -1,0 +1,40 @@
+/* Estrada das pontes da versão 1: as faixas do asfalto correm para a câmera. */
+.pt-faixa {
+    animation: pt-faixa 0.7s linear infinite;
+}
+
+@keyframes pt-faixa {
+    from {
+        stroke-dashoffset: 0;
+    }
+    to {
+        stroke-dashoffset: -120;
+    }
+}
+
+.pt-poste {
+    animation: pt-poste 1.6s linear infinite;
+}
+
+@keyframes pt-poste {
+    from {
+        transform: translate(0px, 0px) scale(0.2);
+        opacity: 0;
+    }
+    15% {
+        opacity: 1;
+    }
+    to {
+        transform: translate(var(--pt-dx), 520px) scale(1.6);
+        opacity: 1;
+    }
+}
+
+[data-reduzir] .pt-faixa,
+[data-reduzir] .pt-poste {
+    animation: none;
+}
+
+[data-reduzir] .pt-poste {
+    opacity: 0;
+}

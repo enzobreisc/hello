@@ -126,3 +126,21 @@ export function luzDaEmocao(emocao: string | null): Luz {
             return { tinta: '#000000', forca: 0, vinheta: 0.16, alerta: false };
     }
 }
+
+/** Efeitos de câmera e de cena que o palco põe por conta própria, por nó do roteiro. */
+export type Direcao = Record<string, Partial<Pick<Reacoes, 'tremer' | 'piscar' | 'zoom' | 'camera' | 'objeto' | 'tela' | 'interjeicao' | 'pausa' | 'som'>>>;
+
+/**
+ * Junta a direção do palco às reações do nó. O roteiro manda: um efeito que o nó já
+ * traz não é trocado. Serve aos roteiros sem efeitos (as pontes da versão 1).
+ */
+export function comDirecao(r: Reacoes, direcao: Direcao): Reacoes {
+    const id = r.no?.split('#')[0];
+    const extra = id ? direcao[id] : undefined;
+    if (!extra) return r;
+    const saida = { ...r };
+    for (const [k, v] of Object.entries(extra) as Array<[keyof typeof extra, string]>) {
+        if (saida[k] == null) saida[k] = v;
+    }
+    return saida;
+}

@@ -11,11 +11,12 @@ const TELA = interiorDoSvg(telaBruto);
 const TAHOMA = 'Tahoma, Verdana, Arial, sans-serif';
 const COURIER = '"Courier New", monospace';
 
-export type TelaDaLoja = 'erros' | 'sql' | 'create' | 'dobro' | 'ok';
+export type TelaDaLoja = 'erros' | 'planilha' | 'sql' | 'create' | 'dobro' | 'ok' | 'explain';
 
 /**
  * Escritório da loja virtual de utensílios, nos fundos de um galpão (2005).
- * Serve à chegada da viagem 3 (novembro) e à saída da viagem 4 (véspera de Natal).
+ * Serve à chegada da viagem 3 (novembro), à saída da viagem 4 (véspera de Natal) e às
+ * duas pontes da versão 1 (maio e junho, Dia dos Namorados).
  */
 export default function Loja2005({
     alvo,
@@ -23,6 +24,7 @@ export default function Loja2005({
     tela,
     quadro,
     natal = false,
+    namorados = false,
     celularVibra = false,
     imprimindo = false,
 }: {
@@ -32,6 +34,8 @@ export default function Loja2005({
     /** O quadro branco já tem as três caixinhas (clientes, pedidos, itens). */
     quadro: boolean;
     natal?: boolean;
+    /** Guirlanda de coração na janela e kits de jantar a dois empilhados. */
+    namorados?: boolean;
     celularVibra?: boolean;
     imprimindo?: boolean;
 }) {
@@ -60,6 +64,27 @@ export default function Loja2005({
                 </g>
             )}
 
+            {/* janela: guirlanda de corações de papel no Dia dos Namorados */}
+            {namorados && (
+                <g aria-hidden="true">
+                    <path d="M78 104Q154 150 230 104" fill="none" stroke="#C9332B" strokeWidth={2} />
+                    {[0, 1, 2, 3, 4].map((i) => {
+                        const t = (i + 0.5) / 5;
+                        const cx = 78 + t * 152;
+                        const cy = 104 + 4 * 46 * t * (1 - t) * 0.5 + 10;
+                        return (
+                            <path
+                                key={i}
+                                className="pp-balanca"
+                                style={{ transformOrigin: `${cx}px ${cy - 10}px`, animationDelay: `${-i * 0.7}s` }}
+                                d={`M${cx} ${cy + 14}l-12 -12a7 7 0 0 1 12 -9a7 7 0 0 1 12 9z`}
+                                fill={i % 2 ? '#E57A8A' : '#D83A3A'}
+                            />
+                        );
+                    })}
+                </g>
+            )}
+
             {/* estante de metal com caixas de panela */}
             <g aria-hidden="true">
                 <rect x={262} y={96} width={6} height={276} fill="#7E8794" />
@@ -84,6 +109,25 @@ export default function Loja2005({
                     </g>
                 ))}
             </g>
+
+            {/* kits de jantar a dois, empilhados no chão */}
+            {namorados && (
+                <g aria-hidden="true">
+                    {[
+                        [14, 594, 96, 56],
+                        [22, 542, 82, 52],
+                        [34, 498, 62, 44],
+                    ].map(([x, y, w, h], i) => (
+                        <g key={i}>
+                            <rect x={x} y={y} width={w} height={h} fill="#C49A6C" stroke="#9C7448" strokeWidth={2} />
+                            <path d={`M${x + w / 2} ${y}v${h}`} stroke="#D83A3A" strokeWidth={5} />
+                            <text x={x + w / 2} y={y + h / 2 + 4} textAnchor="middle" fontFamily={TAHOMA} fontSize={9} fontWeight={700} fill="#5A3A1E" stroke="#C49A6C" strokeWidth={3} paintOrder="stroke">
+                                KIT A DOIS
+                            </text>
+                        </g>
+                    ))}
+                </g>
+            )}
 
             {/* quadro branco: pedidos do dia, depois as três caixinhas do Gustavo */}
             <g aria-hidden="true">
@@ -111,7 +155,7 @@ export default function Loja2005({
                 ) : (
                     <g fontFamily={TAHOMA} fontSize={13} fill="#2D6CA2">
                         <text x={860} y={98} fontWeight={700}>
-                            {natal ? 'ENTREGAS ATÉ 23/12' : 'PEDIDOS DE HOJE'}
+                            {natal ? 'ENTREGAS ATÉ 23/12' : namorados ? 'NAMORADOS: 12/6' : 'PEDIDOS DE HOJE'}
                         </text>
                         {[0, 1, 2, 3].map((i) => (
                             <path key={i} d={`M862 ${118 + i * 26}h${120 - i * 18}`} stroke="#5A6B7E" strokeWidth={3} strokeLinecap="round" />
@@ -216,6 +260,54 @@ export default function Loja2005({
                                 </text>
                             </g>
                         ))}
+                    </g>
+                )}
+                {tela === 'planilha' && (
+                    <g fontFamily={TAHOMA}>
+                        <rect x={470} y={232} width={340} height={256} fill="#FFFFFF" />
+                        <rect x={470} y={232} width={340} height={20} fill="#1E5C3A" />
+                        <text x={480} y={247} fontSize={11} fontWeight={700} fill="#FFFFFF">
+                            pedidos.xls
+                        </text>
+                        {['pedido', 'cliente', 'produto1', 'produto2', 'produto3', 'produto4', 'produto5'].map((c, i) => (
+                            <g key={c}>
+                                <rect x={472 + i * 48} y={256} width={47} height={20} fill="#E4E1D6" />
+                                <text x={474 + i * 48} y={270} fontSize={8.5} fontWeight={700} fill="#101218">
+                                    {c}
+                                </text>
+                            </g>
+                        ))}
+                        {[0, 1, 2, 3, 4, 5, 6].map((j) => (
+                            <g key={j}>
+                                <path d={`M472 ${296 + j * 24}h336`} stroke="#D0D3D8" />
+                                {[0, 1, 2, 3, 4, 5, 6].map((i) =>
+                                    i < 2 || (j * 3 + i) % 4 !== 0 ? <rect key={i} x={476 + i * 48} y={282 + j * 24} width={i < 2 ? 32 : 26} height={7} fill={i < 2 ? '#5B606B' : '#9AA3AE'} /> : null,
+                                )}
+                            </g>
+                        ))}
+                        <rect x={760} y={420} width={48} height={22} fill="#FFE08A" stroke="#C9332B" strokeWidth={2} />
+                        <text x={784} y={436} textAnchor="middle" fontSize={11} fontWeight={700} fill="#8C1D1D">
+                            6º?
+                        </text>
+                    </g>
+                )}
+                {tela === 'explain' && (
+                    <g fontFamily={COURIER}>
+                        <rect x={470} y={232} width={340} height={256} fill="#0C0F14" />
+                        <rect x={470} y={232} width={340} height={16} fill="#2D6CA2" />
+                        <text x={480} y={274} fontSize={13} fill="#FF9A5C">
+                            sql&gt; EXPLAIN SELECT ... vencidos;
+                        </text>
+                        <text x={480} y={306} fontSize={13} fill="#5CD68A">
+                            Index Scan using boletos_abertos
+                        </text>
+                        <text x={480} y={330} fontSize={13} fill="#B9BCC8">
+                            {'  rows=38  (antes: Seq Scan)'}
+                        </text>
+                        <text x={480} y={372} fontSize={13} fill="#5CD68A">
+                            20 pagamentos, 1 baixa. OK
+                        </text>
+                        <rect x={480} y={386} width={9} height={16} fill="#FF9A5C" className="pp-pisca" ref={alvo?.('cursor')} />
                     </g>
                 )}
                 {tela === 'create' && (
