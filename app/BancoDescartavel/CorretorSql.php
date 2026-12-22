@@ -8,6 +8,8 @@ use App\BancoDescartavel\Testes\TestesSql3;
 use App\BancoDescartavel\Testes\TestesSql4;
 use App\BancoDescartavel\Testes\TestesSql5;
 use App\Correcao\CorretorComExemplo;
+use App\Correcao\CorretorRestringivel;
+use App\Dificuldade\Restricoes;
 use App\Correcao\ResultadoDeTeste;
 use App\Correcao\Tentativa;
 use App\Jornada\Tarefa;
@@ -18,8 +20,18 @@ use RuntimeException;
  * descartável, um vigia de 5 s por comando, e apaga tudo no fim, mesmo em erro. O SQL do jogador
  * nunca toca o banco do jogo. Devolve, por teste, só o nome, se passou e a mensagem.
  */
-final class CorretorSql implements CorretorComExemplo
+final class CorretorSql implements CorretorComExemplo, CorretorRestringivel
 {
+    private ?Restricoes $restricoes = null;
+
+    public function comRestricoes(Restricoes $restricoes): static
+    {
+        $copia = clone $this;
+        $copia->restricoes = $restricoes;
+
+        return $copia;
+    }
+
     /** @var array<int, array<string, mixed>|null> o exemplo de cada tentativa, guardado pela correção que acabou de rodar */
     private static array $exemplos = [];
 
@@ -33,6 +45,9 @@ final class CorretorSql implements CorretorComExemplo
         }
 
         $limites = Limites::daConfig();
+        if ($this->restricoes !== null) {
+            $limites = $limites->restringir($this->restricoes);
+        }
         $codigo = mb_scrub($tentativa->codigo, 'UTF-8');
         if (strlen($codigo) > $limites->tamanhoMaximo) {
             $msg = 'O SQL passou do tamanho máximo de '.number_format($limites->tamanhoMaximo, 0, ',', '.').' caracteres.';

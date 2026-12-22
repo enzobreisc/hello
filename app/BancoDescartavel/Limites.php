@@ -36,4 +36,21 @@ final readonly class Limites
             idadeLimpezaS: $c['idade_limpeza_s'] ?? 600,
         );
     }
+
+    /** Uma cópia com o tempo por comando e as linhas máximas do Difícil. Só aperta: nunca passa do limite atual. */
+    public function restringir(\App\Dificuldade\Restricoes $r): self
+    {
+        return new self(
+            tempoMs: $r->sqlTempoMs($this->tempoMs),
+            tempoTotalMs: $this->tempoTotalMs,
+            lockMs: $this->lockMs,
+            ociosoMs: $this->ociosoMs,
+            tamanhoMaximo: $this->tamanhoMaximo,
+            comandosMaximos: $this->comandosMaximos,
+            linhasMaximas: $r->sqlLinhas($this->linhasMaximas),
+            conexoes: $this->conexoes,
+            tamanhoMaximoEsquema: $this->tamanhoMaximoEsquema,
+            idadeLimpezaS: $this->idadeLimpezaS,
+        );
+    }
 }

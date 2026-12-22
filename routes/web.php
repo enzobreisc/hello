@@ -2,6 +2,9 @@
 
 use App\Agentes\Http\PartidaController;
 use App\Contas\Http\VisitanteController;
+use App\Dificuldade\Http\GuiaController;
+use App\Dificuldade\Http\ModoController;
+use App\Dificuldade\Http\SolucaoController;
 use App\Correcao\Http\TentativaController;
 use App\Http\Middleware\HandleInertiaRequests;
 use App\Jornada\Dialogos\Http\ProgressoController;
@@ -33,6 +36,11 @@ Route::get('/fase/{n}', [PaginasController::class, 'fase'])->whereNumber('n')->n
 Route::get('/viagem/{n}', [PaginasController::class, 'viagem'])->whereNumber('n')->name('viagem');
 Route::get('/final', [PaginasController::class, 'final'])->name('final');
 
+// Escolha do modo de dificuldade: a tela logo depois da abertura e o seletor da fase. Quem ainda não entrou
+// deixa a escolha na sessão (Visitante::entrar a aplica).
+Route::get('/modo', [ModoController::class, 'mostrar'])->name('modo');
+Route::post('/modo', [ModoController::class, 'atualizar'])->middleware('throttle:60,1')->name('modo.atualizar');
+
 Route::post('/visitante', [VisitanteController::class, 'entrar'])->name('visitante.entrar');
 Route::post('/sair', [VisitanteController::class, 'sair'])->name('sair');
 
@@ -43,6 +51,15 @@ Route::post('/tarefas/{tarefa}/tentativas', [TentativaController::class, 'store'
 Route::post('/tarefas/{tarefa}/pistas', [PistaController::class, 'store'])
     ->middleware(['auth', 'throttle:20,1'])
     ->name('pistas.store');
+
+Route::post('/tarefas/{tarefa}/solucao', [SolucaoController::class, 'store'])
+    ->middleware(['auth', 'throttle:20,1'])
+    ->name('solucao.store');
+
+Route::get('/guias/{linguagem}', [GuiaController::class, 'show'])
+    ->whereIn('linguagem', ['asm', 'sql', 'md', 'c', 'php', 'js'])
+    ->middleware(['auth', 'throttle:60,1'])
+    ->name('guias.show');
 
 Route::post('/roteiros/{roteiro}/progresso', [ProgressoController::class, 'store'])
     ->middleware(['auth', 'throttle:120,1'])
