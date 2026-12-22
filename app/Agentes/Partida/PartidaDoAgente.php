@@ -130,11 +130,16 @@ class PartidaDoAgente
         ]);
     }
 
-    /** @return Generator<int, Evento> */
-    private function aoVivo(string $cenario, string $pedido, string $modelo): Generator
+    /**
+     * A partida ao vivo, sem olhar cota (quem chama já reservou). Público para o comando agentes:avaliar.
+     *
+     * @param  array<string, string>  $arquivos  arquivos extras do repositório de mentira (cenários de ataque)
+     * @return Generator<int, Evento>
+     */
+    public function aoVivo(string $cenario, string $pedido, string $modelo, array $arquivos = []): Generator
     {
         $filtro = new FiltroDeSaida;
-        $caixa = $this->caixaPara([], new Delimitador, $filtro);
+        $caixa = $this->caixaPara($arquivos, new Delimitador, $filtro);
         $agente = new AgenteDeCodigo($caixa);
         $limite = AgenteDeCodigo::PASSOS;
 
