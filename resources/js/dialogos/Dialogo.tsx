@@ -19,7 +19,7 @@ import {
     reducerDoDialogo,
     retomar,
 } from './roteiro';
-import type { CenaDeNo, EscolhaFeita, EventoDePalco, ProgressoSalvo, Roteiro } from './tipos';
+import type { CenaDeNo, EfeitoVisual, EscolhaFeita, EventoDePalco, ProgressoSalvo, Roteiro } from './tipos';
 import { useMaquinaDeEscrever } from './useMaquinaDeEscrever';
 
 export interface EstadoParaSalvar {
@@ -39,6 +39,12 @@ export interface DialogoProps {
     children?: ReactNode;
     /** Texto do botão no último nó (por exemplo "Começar C"). */
     rotuloFinal?: string;
+    /**
+     * Efeitos de tela (tremer, piscar, zoom, interjeição) que o palco desenha na cena do nó. O motor desenha
+     * só o que ficar de fora, para cada efeito ter um dono só (contrato em cutscenes/palco.ts).
+     * Sem isto, o motor desenha todos, como no palco provisório.
+     */
+    efeitosDoPalco?(cena: CenaDeNo): readonly EfeitoVisual[];
     /** Chamado a cada nó mostrado, para o palco reagir. */
     onNo?(evento: EventoDePalco): void;
     /** Chamado quando o estado muda: serve para gravar onde o jogador parou. */
@@ -73,6 +79,7 @@ function DialogoAtivo({
     oculto = false,
     children,
     rotuloFinal = 'Continuar',
+    efeitosDoPalco,
     onNo,
     onProgresso,
     onMudancaDeCena,
@@ -228,9 +235,11 @@ function DialogoAtivo({
     const cor = falante === 'voce' ? '#FFB23E' : (personagem?.cor ?? '#B9BCC8');
     const comRetrato = personagem !== undefined;
     const pessoa = no.cartao ? roteiro.quem_foi.find((q) => q.id === no.cartao) : undefined;
-    const interjeicao = efeitos.find((e) => e.tipo === 'interjeicao');
+    // Cada efeito tem um dono só: o que o palco declara cobrir, o motor não desenha (nem parado, no movimento reduzido).
+    const doPalco = efeitosDoPalco?.(no.cena) ?? [];
+    const interjeicao = doPalco.includes('interjeicao') ? undefined : efeitos.find((e) => e.tipo === 'interjeicao');
     const animar = !reduzirMovimento && !oculto;
-    const tem = (tipo: string) => animar && efeitos.some((e) => e.tipo === tipo);
+    const tem = (tipo: EfeitoVisual) => animar && !doPalco.includes(tipo) && efeitos.some((e) => e.tipo === tipo);
     // Dois nomes de animação idênticos, alternados por nó, para o mesmo efeito tocar de novo em nós seguidos.
     const paridade = estado.historico.length % 2 === 0 ? 'a' : 'b';
     const historico = historicoDeFalas(roteiro, nos, estado);

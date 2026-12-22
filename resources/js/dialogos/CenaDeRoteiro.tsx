@@ -1,5 +1,6 @@
 import { useCallback, useMemo, useState } from 'react';
 
+import { efeitosDoPalco } from '../cutscenes/palco';
 import type { CenaDoRoteiro, EventoDePalco, Palco } from '../cutscenes/palco';
 import Dialogo from './Dialogo';
 import type { EstadoParaSalvar } from './Dialogo';
@@ -66,6 +67,9 @@ export default function CenaDeRoteiro({
     // Idempotente: um palco que chame onIdaFim duas vezes não faz nada na segunda.
     const aoTerminarIda = useCallback(() => setIda(false), []);
 
+    // Quem desenha tremer, piscar, zoom e interjeição: o palco que os declara; o motor, o resto.
+    const efeitosDoPalcoNaCena = useCallback((c: CenaDeNo) => efeitosDoPalco(Palco, c), [Palco]);
+
     const aoMudarEstado = useCallback((estado: EstadoParaSalvar) => salvar(estado), [salvar]);
 
     const aoTerminar = useCallback(() => {
@@ -85,6 +89,7 @@ export default function CenaDeRoteiro({
                 inicial={retomar}
                 oculto={ida}
                 rotuloFinal={rotuloFinal}
+                efeitosDoPalco={efeitosDoPalcoNaCena}
                 onNo={setEvento}
                 onProgresso={aoMudarEstado}
                 onMudancaDeCena={aoMudarDeCena}
