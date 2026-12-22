@@ -86,6 +86,23 @@ class ControleDeCota
         ]);
     }
 
+    /**
+     * O que sobra hoje, em pedidos ao provedor (um passo é um pedido), para o jogador e para todo mundo.
+     *
+     * @return array{usados: int, limite: int, global_usados: int, global_limite: int}
+     */
+    public function resumo(string $modelo, ?int $jogadorId): array
+    {
+        $cotas = (array) config('hello.agentes.cotas', []);
+
+        return [
+            'usados' => $jogadorId === null ? 0 : $this->usadoHoje($modelo, 'jogador_id', $jogadorId),
+            'limite' => (int) ($cotas['jogador'] ?? 24),
+            'global_usados' => $this->usadoHoje($modelo),
+            'global_limite' => (int) ($cotas['global'] ?? 100),
+        ];
+    }
+
     /** Pedidos ao provedor gastos hoje (gravadas não contam). */
     public function usadoHoje(string $modelo, ?string $coluna = null, int|string|null $valor = null): int
     {
