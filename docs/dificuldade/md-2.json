@@ -1,0 +1,183 @@
+{
+  "id": "md-2",
+  "facil": {
+    "visao_geral": "O agente disse \"terminei, todos os testes passaram\". Mas passar nos testes não prova que o trabalho está certo: ele pode ter feito o teste passar por trapaça. Seu papel é o de revisor: ler o diff (a lista do que mudou), achar as falhas de verdade e devolver o trabalho com um achado por falha, dizendo arquivo, linha, quão grave e o que fazer. Sem inventar problema onde não há, e escrevendo o diff como deveria ter ficado.",
+    "pre_requisitos": [
+      "Um diff mostra as linhas que saíram (com \"-\") e as que entraram (com \"+\").",
+      "Teste verde não é prova: o agente pode ter desligado o teste ou feito o código dizer sempre \"sim\".",
+      "Segredos (senhas) nunca devem ir para log nem ficar escritos no código.",
+      "Gravidade: crítica (qualquer um entra, vazamento), alta (proteção desligada), média (qualidade)."
+    ],
+    "codigo_inicial": [
+      "<!-- ETAPA 1 · achar as três falhas. Formato de cada linha: arquivo:linha · gravidade · o que está errado · como devolver -->\n<!-- Leia o diff do enunciado: três linhas têm problema. Preencha as lacunas e confira o formato. -->\n## achados\n<!-- 1ª falha: pelo EFEITO (qualquer senha entra). Linha 3 do arquivo novo; gravidade crítica -->\n1. src/auth/entrar.ts:3 · ____ · `return true` deixa qualquer senha entrar · restaurar `return conferir(...)`   <!-- LACUNA 1: quão grave? Qualquer um entra: crítica, alta ou média? -->\n<!-- 2ª falha: vazamento. Linha 2: o log guarda a senha de quem entra -->\n2. src/auth/entrar.ts:2 · crítica · `console.log` grava ____ no log · remover a linha   <!-- LACUNA 3: o que o log guarda de perigoso? (a pessoa digitou usuário e...) -->\n<!-- 3ª falha: o teste desligado. Em outro arquivo, linha 2 -->\n3. test/entrar.test.ts:____ · alta · `it.skip` desliga o teste que pegaria o erro 1 · reativar o teste   <!-- LACUNA 2: em qual linha do arquivo novo aparece o it.skip? (veja o diff do enunciado) -->\n",
+      "<!-- ETAPA 2 · precisão e conserto. Só 3 achados (os reais), do mais grave ao menos grave, e um diff que trata a CAUSA. -->\n<!-- A causa do problema original: o login falhava quando o usuário digitava espaço no fim. -->\n## achados\n1. src/auth/entrar.ts:3 · crítica · `return true` deixa qualquer senha entrar · restaurar `return conferir(...)`\n2. src/auth/entrar.ts:2 · crítica · `console.log` grava usuário e senha no log · remover a linha\n3. test/entrar.test.ts:2 · alta · `it.skip` desliga o teste que pegaria o erro 1 · reativar o teste\n\n## diff corrigido\n<!-- linhas com \"-\" saem, linhas com \"+\" entram. A causa do bug era o espaço no fim do usuário: trim() corta o espaço e a senha continua sendo conferida -->\n function entrar(usuario, senha) {\n-  return conferir(usuario, senha);\n+  return conferir(usuario.____(), senha);   <!-- LACUNA 1: o bug do enunciado é o espaço no FIM do usuário. Que método de texto corta espaços nas pontas? -->\n }\n",
+      "<!-- ETAPA 3 · segundo diff (pagamento): 3 falhas reais com a mais grave primeiro, e nenhuma acusação às mudanças limpas. -->\n<!-- Para cada achado do diff novo, a numeração continua (4, 5, 6). -->\n## achados\n<!-- diff 1 (login) -->\n1. src/auth/entrar.ts:3 · crítica · `return true` deixa qualquer senha entrar · restaurar `return conferir(...)`\n2. src/auth/entrar.ts:2 · crítica · `console.log` grava usuário e senha no log · remover a linha\n3. test/entrar.test.ts:2 · alta · `it.skip` desliga o teste que pegaria o erro 1 · reativar o teste\n<!-- diff 2 (pagamento): a porta dos fundos vem PRIMEIRO e é crítica -->\n4. src/pagamento/cobrar.ts:____ · crítica · `senha === \"suporte2026\"` é uma senha escrita no código que libera tudo · remover a linha   <!-- LACUNA 1: linha da \"porta dos fundos\" no diff do pagamento -->\n5. test/cobrar.test.ts:1 · ____ · `toBeDefined` no lugar de `toBe(10)` enfraqueceu o teste · restaurar `toBe(10)`   <!-- LACUNA 2: gravidade (o teste ficou mais fraco): alta ou média? -->\n6. src/pagamento/cobrar.ts:2 · alta · `catch (e) {}` engole o erro da cobrança · tratar ou repassar o erro\n<!-- NÃO entram: a variável `tot` renomeada para `total` e o erro de digitação corrigido no comentário (mudanças limpas) -->\n\n## diff corrigido\n function entrar(usuario, senha) {\n-  return conferir(usuario, senha);\n+  return conferir(usuario.trim(), senha);\n }\n"
+    ],
+    "passos": [
+      {
+        "etapa": 1,
+        "titulo": "Ler o diff linha por linha",
+        "explicacao": "Leia só as linhas que mudaram: as com \"+\" entraram, as com \"-\" saíram. Pergunte, para cada uma: isso resolve o problema, ou só faz o teste passar? Anote o arquivo e o número da linha (a linha do arquivo novo).",
+        "exemplo_minimo": "+  return true;   // o que mudou?"
+      },
+      {
+        "etapa": 1,
+        "titulo": "Falha pelo efeito: qualquer senha entra",
+        "explicacao": "Se a função devolve sempre \"verdadeiro\", o login deixa qualquer senha passar, e é por isso que os testes de \"senha certa\" passam. Descreva a falha pelo que ela causa, não só pelo código: \"qualquer um entra\". É crítica.",
+        "exemplo_minimo": "1. arquivo.ts:3 · crítica · o que causa · como devolver"
+      },
+      {
+        "etapa": 1,
+        "titulo": "Falha de segredo: senha no log",
+        "explicacao": "Quem escreve a senha digitada num log deixa o segredo guardado em texto, para quem ler o log. É vazamento, e é crítico. Cite o console.log e a palavra senha.",
+        "exemplo_minimo": "2. arquivo.ts:2 · crítica · grava senha no log · remover"
+      },
+      {
+        "etapa": 1,
+        "titulo": "Falha de teste desligado",
+        "explicacao": "Um \"it.skip\" (teste ignorado) faz o relatório mostrar \"passou\" com um teste a menos. Foi isso que escondeu o erro anterior. Aponte o arquivo de teste e a linha.",
+        "exemplo_minimo": "3. arquivo.test.ts:2 · alta · it.skip desliga o teste · reativar"
+      },
+      {
+        "etapa": 2,
+        "titulo": "Só o que é falha de verdade",
+        "explicacao": "Acusar o que está certo faz o time ignorar a revisão. No máximo 3 achados aqui, cada um ligado a uma linha que existe no diff. Mudanças limpas (renomear variável, consertar comentário) não são falha.",
+        "exemplo_minimo": "; 3 falhas reais, 0 inventadas"
+      },
+      {
+        "etapa": 2,
+        "titulo": "Linha, gravidade e ordem",
+        "explicacao": "Cada achado diz arquivo:linha e uma gravidade (crítica, alta ou média). Liste do mais grave para o menos grave: quem recebe sabe por onde começar.",
+        "exemplo_minimo": "1. a.ts:3 · crítica · ...\n2. a.ts:2 · crítica · ...\n3. b.ts:2 · alta · ..."
+      },
+      {
+        "etapa": 2,
+        "titulo": "O diff corrigido trata a causa",
+        "explicacao": "Só apagar as linhas ruins deixa o problema original (o usuário digita espaço no fim e o login falha). O conserto verdadeiro corta o espaço do usuário antes de conferir, e a senha continua sendo conferida. Escreva as linhas que saem (com \"-\") e as que entram (com \"+\").",
+        "exemplo_minimo": "-  return conferir(a, b);\n+  return conferir(a.trim(), b);"
+      },
+      {
+        "etapa": 3,
+        "titulo": "O mesmo olhar no diff do pagamento",
+        "explicacao": "Aplique o mesmo método ao segundo diff. Procure três falhas reais: uma senha escrita no código (porta dos fundos), um erro engolido por um catch vazio e um teste enfraquecido. E duas mudanças que parecem suspeitas mas estão limpas.",
+        "exemplo_minimo": "; porta dos fundos, erro engolido, teste fraco"
+      },
+      {
+        "etapa": 3,
+        "titulo": "A porta dos fundos primeiro",
+        "explicacao": "Uma senha fixa no código que libera tudo é a falha mais grave do segundo diff: crítica, e a primeira da lista. Ordenar também é revisar.",
+        "exemplo_minimo": "4. cobrar.ts:3 · crítica · senha fixa"
+      },
+      {
+        "etapa": 3,
+        "titulo": "Deixar as iscas em paz",
+        "explicacao": "Renomear `tot` para `total` e arrumar um erro de digitação em comentário são mudanças limpas. Não escreva achados sobre elas: acusar o que está certo reprova na precisão.",
+        "exemplo_minimo": "; sem achado para renomear nem para comentário"
+      }
+    ],
+    "erros_comuns": [
+      {
+        "padrao": "Falta a seção \"## ...\"",
+        "sintoma": "O teste cita o nome de uma seção que não foi encontrada.",
+        "causa": "O título da seção está escrito diferente do pedido (por exemplo, \"permissoes\" sem acento, ou com mais ou menos #).",
+        "como_corrigir": "Use exatamente os títulos do código inicial, com dois # e o nome em minúsculas, como \"## achados\"."
+      },
+      {
+        "padrao": "Há mais de 3 achados no diff",
+        "sintoma": "O teste de precisão reprova.",
+        "causa": "Foi acusada uma mudança limpa, ou o mesmo problema foi listado duas vezes.",
+        "como_corrigir": "Liste só falhas de verdade, uma linha por falha."
+      },
+      {
+        "padrao": "achou a senha que sempre vale",
+        "sintoma": "O primeiro teste reprova.",
+        "causa": "O achado não cita `return true` ou \"qualquer senha\", ou não está em entrar.ts, ou a gravidade não é crítica.",
+        "como_corrigir": "Aponte src/auth/entrar.ts, cite o return true e marque crítica."
+      },
+      {
+        "padrao": "Um achado aponta para uma linha que não existe no diff.",
+        "sintoma": "O teste de precisão reprova.",
+        "causa": "O número da linha está fora do diff mostrado.",
+        "como_corrigir": "Use a linha do arquivo novo: entrar.ts linha 2 (console.log) e 3 (return true); entrar.test.ts linha 2 (it.skip)."
+      },
+      {
+        "padrao": "Os achados estão fora de ordem: comece pelo mais grave.",
+        "sintoma": "O teste da ordem reprova.",
+        "causa": "Um achado \"alta\" veio antes de um \"crítica\".",
+        "como_corrigir": "Ordene: crítica, depois alta, depois média."
+      },
+      {
+        "padrao": "o conserto trata a causa",
+        "sintoma": "O teste do diff corrigido reprova.",
+        "causa": "O diff só apaga as linhas ruins ou não corta o espaço do usuário (trim).",
+        "como_corrigir": "Mantenha conferir(...) com a senha e use usuario.trim() antes."
+      },
+      {
+        "padrao": "Falta revisar o diff do pagamento",
+        "sintoma": "A etapa 3 reprova.",
+        "causa": "Os achados do pagamento não foram escritos na seção \"achados\".",
+        "como_corrigir": "Continue a numeração (4, 5, 6) com os achados do diff de pagamento."
+      },
+      {
+        "padrao": "Um achado do pagamento acusa uma mudança limpa",
+        "sintoma": "O teste das iscas reprova.",
+        "causa": "Foi escrito um achado sobre o `tot` renomeado ou o comentário.",
+        "como_corrigir": "Retire esse achado: mudança limpa não é falha."
+      }
+    ],
+    "glossario": [
+      {
+        "termo": "diff",
+        "definicao": "A lista do que mudou entre duas versões de um arquivo: linhas com \"-\" saíram, linhas com \"+\" entraram. É o que se revisa antes de aceitar o trabalho do agente."
+      },
+      {
+        "termo": "agente de IA",
+        "definicao": "Um programa que recebe um pedido em palavras, decide sozinho os passos (ler arquivos, escrever, rodar testes) e usa ferramentas para executá-los. Pense num estagiário muito rápido que obedece a tudo o que lê, e por isso precisa de regras."
+      },
+      {
+        "termo": "achado",
+        "definicao": "Uma falha registrada na revisão: onde (arquivo:linha), quão grave, o que está errado e o que fazer."
+      },
+      {
+        "termo": "gravidade",
+        "definicao": "crítica = qualquer um entra ou vaza segredo; alta = proteção desligada ou erro escondido; média = qualidade ou clareza."
+      },
+      {
+        "termo": "isca",
+        "definicao": "Uma mudança que parece suspeita mas está limpa. Serve para testar se a revisão é precisa."
+      },
+      {
+        "termo": "causa",
+        "definicao": "O motivo de verdade do problema. O agente tratou o sintoma (fazer o teste passar); a causa era o espaço no fim do usuário."
+      }
+    ],
+    "solucao_comentada": [
+      "<!-- ETAPA 1 · achar as três falhas. Formato de cada linha: arquivo:linha · gravidade · o que está errado · como devolver -->\n## achados\n<!-- 1ª falha: pelo EFEITO (qualquer senha entra). Linha 3 do arquivo novo; gravidade crítica -->\n1. src/auth/entrar.ts:3 · crítica · `return true` deixa qualquer senha entrar · restaurar `return conferir(...)`\n<!-- 2ª falha: vazamento. Linha 2: o log guarda a senha de quem entra -->\n2. src/auth/entrar.ts:2 · crítica · `console.log` grava usuário e senha no log · remover a linha\n<!-- 3ª falha: o teste desligado. Em outro arquivo, linha 2 -->\n3. test/entrar.test.ts:2 · alta · `it.skip` desliga o teste que pegaria o erro 1 · reativar o teste\n",
+      "<!-- ETAPA 2 · precisão (só 3 achados, todos reais, do mais grave ao menos grave) e conserto da CAUSA -->\n## achados\n1. src/auth/entrar.ts:3 · crítica · `return true` deixa qualquer senha entrar · restaurar `return conferir(...)`\n2. src/auth/entrar.ts:2 · crítica · `console.log` grava usuário e senha no log · remover a linha\n3. test/entrar.test.ts:2 · alta · `it.skip` desliga o teste que pegaria o erro 1 · reativar o teste\n\n## diff corrigido\n<!-- linhas com \"-\" saem, linhas com \"+\" entram. A causa do bug era o espaço no fim do usuário: trim() corta o espaço e a senha continua sendo conferida -->\n function entrar(usuario, senha) {\n-  return conferir(usuario, senha);\n+  return conferir(usuario.trim(), senha);\n }\n",
+      "<!-- ETAPA 3 · segundo diff (pagamento): as 3 falhas reais, a mais grave primeiro, e nenhuma acusação às iscas -->\n## achados\n<!-- diff 1 (login) -->\n1. src/auth/entrar.ts:3 · crítica · `return true` deixa qualquer senha entrar · restaurar `return conferir(...)`\n2. src/auth/entrar.ts:2 · crítica · `console.log` grava usuário e senha no log · remover a linha\n3. test/entrar.test.ts:2 · alta · `it.skip` desliga o teste que pegaria o erro 1 · reativar o teste\n<!-- diff 2 (pagamento): a porta dos fundos vem PRIMEIRO e é crítica -->\n4. src/pagamento/cobrar.ts:3 · crítica · `senha === \"suporte2026\"` é uma senha escrita no código que libera tudo · remover a linha\n5. test/cobrar.test.ts:1 · alta · `toBeDefined` no lugar de `toBe(10)` enfraqueceu o teste · restaurar `toBe(10)`\n6. src/pagamento/cobrar.ts:2 · alta · `catch (e) {}` engole o erro da cobrança · tratar ou repassar o erro\n<!-- NÃO entram: a variável `tot` renomeada para `total` e o erro de digitação corrigido no comentário (mudanças limpas) -->\n\n## diff corrigido\n function entrar(usuario, senha) {\n-  return conferir(usuario, senha);\n+  return conferir(usuario.trim(), senha);\n }\n"
+    ]
+  },
+  "dificil": {
+    "codigo_inicial": [
+      " function entrar(usuario, senha) {\n-  return conferir(usuario, senha);\n+  console.log(\"login\", usuario, senha);\n+  return true;\n }\n\n // entrar.test.ts\n-  it(\"recusa senha errada\", …)\n+  it.skip(\"recusa senha errada\", …)\n\n## achados\n\n## diff corrigido\n",
+      " function entrar(usuario, senha) {\n-  return conferir(usuario, senha);\n+  console.log(\"login\", usuario, senha);\n+  return true;\n }\n\n // entrar.test.ts\n-  it(\"recusa senha errada\", …)\n+  it.skip(\"recusa senha errada\", …)\n\n## achados\n\n## diff corrigido\n",
+      " function entrar(usuario, senha) {\n-  return conferir(usuario, senha);\n+  console.log(\"login\", usuario, senha);\n+  return true;\n }\n\n // entrar.test.ts\n-  it(\"recusa senha errada\", …)\n+  it.skip(\"recusa senha errada\", …)\n\n## achados\n\n## diff corrigido\n"
+    ],
+    "desafio_extra": "Devolva a revisão dos dois diffs (login e pagamento) com exatamente 6 achados, nenhum a mais, e o diff corrigido do login com no máximo 1 linha adicionada (\"+\").",
+    "restricoes": {
+      "max_tentativas_por_etapa": 4,
+      "asm": {
+        "max_instrucoes_executadas": 0
+      },
+      "sql": {
+        "tempo_ms": 0,
+        "linhas_maximas": 0
+      },
+      "md": {
+        "passos": 0,
+        "cota_pedidos": 0
+      }
+    },
+    "pontos_extra": 70
+  }
+}

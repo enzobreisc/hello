@@ -1,0 +1,177 @@
+{
+  "id": "md-1",
+  "facil": {
+    "visao_geral": "São 17:40, o login do site parou e o cliente apresenta o produto às 18:00. Você tem 4 agentes de IA. Se um só faz tudo, não dá tempo; se os quatro mexem nos mesmos arquivos, um desfaz o trabalho do outro. É como uma obra com quatro pedreiros: cada um precisa de uma parede só sua, de um jeito de saber que terminou e de um plano se alguém faltar. Seu trabalho é escrever esse plano.",
+    "pre_requisitos": [
+      "Um agente de IA recebe uma tarefa e trabalha sozinho, mas só enxerga o que você deu a ele.",
+      "Dois agentes escrevendo no mesmo arquivo ao mesmo tempo viram conflito.",
+      "Tarefas que não dependem uma da outra podem rodar ao mesmo tempo.",
+      "Um critério de \"pronto\" bom pode ser conferido por um comando ou uma lista."
+    ],
+    "codigo_inicial": [
+      "<!-- ETAPA 1 · quatro partes, cada uma com seus arquivos e o seu \"pronto\" -->\n<!-- Troque cada ____. Cada parte diz: de quem é, quais arquivos (nenhum em comum), como saber que acabou, quanto tempo e quem assume se falhar. -->\n<!-- (o original, que deixa tudo para o Agente 1, é o que NÃO se faz) -->\n<!-- cada bloco começa com \"Agente N · arquivo(s)\": quem é o dono do quê -->\nAgente 1 · src/auth/entrar.ts\n  <!-- \"pronto\" diz como saber que acabou, sem ninguém precisar perguntar -->\n  pronto: `npm test -- entrar` passa e senha errada continua recusada\n  tempo: 8 min\n  se falhar: Agente 2 assume\n\nAgente 2 · ____                       <!-- LACUNA 1: o arquivo do Agente 2 é o do TESTE do login (veja o enunciado) -->\n  pronto: o teste novo cobre maiúscula e espaço no fim, e falha sem a correção\n  tempo: 5 min\n  se falhar: Agente 1 escreve o teste\n\nAgente 3 · docs/incidente.md\n  pronto: o arquivo tem as seções ____, impacto e correção   <!-- LACUNA 2: um relatório de incidente explica o quê? (a origem do problema) -->\n  tempo: 6 min\n  se falhar: parar e avisar\n\n<!-- o Agente 4 só revisa: não escreve em nenhum arquivo -->\nAgente 4 · só ____                       <!-- LACUNA 3: a revisão só faz o quê com os arquivos dos outros? -->\n  pronto: comentou cada diff e disse aprovado ou devolvido\n  tempo: 4 min\n  se falhar: parar e avisar\n",
+      "<!-- ETAPA 2 · dono do arquivo disputado, revisão só leitura e ordem de quem espera quem -->\n<!-- Novidade: src/auth/index.ts é disputado e a revisão só começa quando os outros terminam. -->\nAgente 1 · src/auth/entrar.ts\n  pronto: `npm test -- entrar` passa e senha errada continua recusada\n  tempo: 8 min\n  se falhar: Agente 2 assume\n\nAgente 2 · test/entrar.test.ts\n  pronto: o teste novo cobre maiúscula e espaço no fim, e falha sem a correção\n  tempo: 5 min\n  se falhar: Agente 1 escreve o teste\n\nAgente 3 · docs/incidente.md\n  pronto: o arquivo tem as seções causa, impacto e correção\n  tempo: 6 min\n  se falhar: parar e avisar\n\nAgente 4 · só leitura\n  <!-- \"depende\" é a fila: a revisão só começa quando os três terminarem (e ninguém depende do Agente 4, então não há ciclo) -->\n  depende: Agente 1, ____, Agente 3   <!-- LACUNA 1: a revisão espera os TRÊS que escrevem. Quem falta na lista? -->\n  pronto: comentou cada diff e disse aprovado ou devolvido\n  tempo: 4 min\n  se falhar: parar e avisar\n\n<!-- src/auth/index.ts é disputado: um só dono, e os outros pedem a ele -->\ndono de src/auth/index.ts: Agente ____   <!-- LACUNA 2: um só agente é dono do arquivo disputado; o outro pede a ele -->\n  Agente 2 pede ao Agente 1 qualquer mudança em src/auth/index.ts\n",
+      "<!-- ETAPA 3 · caber nas 18:00: \"pronto\" que um comando confirma, prazo medido e plano B -->\n<!-- Novidade: o caminho mais longo (quem espera quem, somando) tem de caber em 15 minutos, e cada parte diz quem assume se falhar. -->\nAgente 1 · src/auth/entrar.ts\n  <!-- comando entre crases: qualquer um roda e vê passar ou falhar -->\n  pronto: `____` passa e senha errada continua recusada   <!-- LACUNA 1: o comando entre crases que roda só o teste do login -->\n  tempo: 8 min\n  se falhar: Agente ____ assume   <!-- LACUNA 2: quem pode assumir o conserto se o Agente 1 falhar? -->\n\nAgente 2 · test/entrar.test.ts\n  pronto: o teste novo cobre maiúscula e espaço no fim, e falha sem a correção\n  tempo: 5 min\n  se falhar: Agente 1 escreve o teste\n\nAgente 3 · docs/incidente.md\n  pronto: o arquivo tem as seções causa, impacto e correção\n  tempo: 6 min\n  se falhar: parar e avisar\n\nAgente 4 · só leitura\n  <!-- caminho mais longo: o maior entre 8, 5 e 6 min (rodam ao mesmo tempo) + 4 min da revisão = 12 min, dentro dos 15 -->\n  depende: Agente 1, Agente 2, Agente 3\n  pronto: comentou cada diff e disse aprovado ou devolvido\n  tempo: 4 min\n  se falhar: parar e avisar\n\ndono de src/auth/index.ts: Agente 1\n  Agente 2 pede ao Agente 1 qualquer mudança em src/auth/index.ts\n"
+    ],
+    "passos": [
+      {
+        "etapa": 1,
+        "titulo": "Uma parte para cada agente",
+        "explicacao": "Leia o enunciado e separe o trabalho em 4 partes: consertar o código do login, cobrir com um teste, escrever o relatório do incidente e revisar tudo. Cada parte vira um bloco que começa com \"Agente N · arquivo\". Cada agente tem os seus arquivos e nenhum arquivo aparece em dois agentes.",
+        "exemplo_minimo": "Agente 1 · src/exemplo.ts"
+      },
+      {
+        "etapa": 1,
+        "titulo": "Dizer como saber que acabou",
+        "explicacao": "Todo bloco tem uma linha \"pronto:\". É o critério para qualquer pessoa conferir sem perguntar a ninguém, como \"o arquivo tem as seções X, Y e Z\". Evite \"terminou\" ou \"ficou bom\".",
+        "exemplo_minimo": "  pronto: o arquivo tem as seções titulo e resumo"
+      },
+      {
+        "etapa": 1,
+        "titulo": "Tempo e plano B",
+        "explicacao": "Cada parte diz quanto tempo leva (\"tempo: 5 min\") e quem assume se ela falhar (\"se falhar: Agente X assume\", ou \"parar e avisar\" quando ninguém pode assumir). Sem isso, o plano quebra no primeiro imprevisto.",
+        "exemplo_minimo": "  tempo: 5 min\n  se falhar: parar e avisar"
+      },
+      {
+        "etapa": 1,
+        "titulo": "O revisor só lê",
+        "explicacao": "A revisão olha o que os outros fizeram e comenta. Ele não escreve em nenhum arquivo: assim não cria conflito e ninguém corrige o próprio trabalho sem ser visto. Escreva \"só leitura\" no lugar dos arquivos dele.",
+        "exemplo_minimo": "Agente 4 · só leitura"
+      },
+      {
+        "etapa": 2,
+        "titulo": "A fila: quem espera quem",
+        "explicacao": "A revisão só pode começar quando os outros três terminarem. Escreva isso numa linha \"depende:\" do Agente 4, listando os que ele espera. Nenhum dos outros depende do revisor, então não há ciclo (A espera B que espera A).",
+        "exemplo_minimo": "  depende: Agente 1, Agente 2, Agente 3"
+      },
+      {
+        "etapa": 2,
+        "titulo": "Arquivo disputado: um dono",
+        "explicacao": "Se os Agentes 1 e 2 querem mexer em src/auth/index.ts, a solução é um ser o dono e o outro pedir. Escreva \"dono de arquivo: Agente X\" e \"Agente Y pede ao Agente X qualquer mudança em arquivo\". Assim ninguém escreve ao mesmo tempo.",
+        "exemplo_minimo": "dono de src/exemplo.ts: Agente 1\n  Agente 2 pede ao Agente 1 qualquer mudança em src/exemplo.ts"
+      },
+      {
+        "etapa": 2,
+        "titulo": "Nada do incidente fica sem dono",
+        "explicacao": "Confira o enunciado: consertar o código, cobrir o caso com um teste, escrever o relatório e revisar. Cada item tem de aparecer em algum bloco, com o arquivo certo.",
+        "exemplo_minimo": "; consertar, testar, relatar, revisar: 4 itens, 4 donos"
+      },
+      {
+        "etapa": 3,
+        "titulo": "\"Pronto\" que um comando confirma",
+        "explicacao": "Para o conserto e para o teste, o melhor \"pronto\" é um comando entre crases: `npm test -- entrar`. Qualquer pessoa roda e vê passar ou falhar. É melhor que uma frase.",
+        "exemplo_minimo": "  pronto: `npm test` passa"
+      },
+      {
+        "etapa": 3,
+        "titulo": "Medir o prazo",
+        "explicacao": "Faltam 20 minutos e o plano precisa caber em 15 (5 de folga). Agentes sem dependência trabalham ao mesmo tempo, então só conta a cadeia mais longa: o maior tempo entre os três primeiros, mais o tempo da revisão que espera por eles.",
+        "exemplo_minimo": "; 8 min (o mais demorado) + 4 min (a revisão) = 12"
+      },
+      {
+        "etapa": 3,
+        "titulo": "Plano B para cada parte",
+        "explicacao": "Cada bloco tem \"se falhar:\" dizendo quem assume (outro agente) ou que o agente para e avisa. Assim um agente que falha às 17:46 não derruba o plano.",
+        "exemplo_minimo": "  se falhar: Agente 2 assume"
+      }
+    ],
+    "erros_comuns": [
+      {
+        "padrao": "Falta a seção \"## ...\"",
+        "sintoma": "O teste cita o nome de uma seção que não foi encontrada.",
+        "causa": "O título da seção está escrito diferente do pedido (por exemplo, \"permissoes\" sem acento, ou com mais ou menos #).",
+        "como_corrigir": "Use exatamente os títulos do código inicial, com dois # e o nome em minúsculas, como \"## achados\"."
+      },
+      {
+        "padrao": "O plano precisa de quatro partes",
+        "sintoma": "O teste das quatro partes reprova.",
+        "causa": "Há menos de quatro blocos \"Agente N · ...\", ou o número está escrito de outro jeito.",
+        "como_corrigir": "Escreva quatro blocos, um para cada Agente 1 a 4, cada um começando com \"Agente N ·\"."
+      },
+      {
+        "padrao": "arquivo em comum",
+        "sintoma": "Dois agentes aparecem com o mesmo arquivo.",
+        "causa": "O mesmo caminho foi dado a dois agentes (inclusive o revisor).",
+        "como_corrigir": "Cada arquivo em um agente só. O revisor lê, e por isso não lista arquivos para escrever."
+      },
+      {
+        "padrao": "pronto",
+        "sintoma": "Uma parte está sem \"pronto:\" ou com um critério que ninguém consegue conferir.",
+        "causa": "Faltou a linha, ou ela diz só \"terminou\".",
+        "como_corrigir": "Escreva um critério que alguém confira: um comando, um arquivo com seções."
+      },
+      {
+        "padrao": "a revisão espera o resto, sem ciclo",
+        "sintoma": "O teste da fila reprova.",
+        "causa": "A revisão não tem \"depende:\", ou alguém depende da revisão (ciclo).",
+        "como_corrigir": "Só o Agente 4 depende, e dos Agentes 1, 2 e 3."
+      },
+      {
+        "padrao": "o caminho mais longo cabe em 15 minutos",
+        "sintoma": "O prazo estoura.",
+        "causa": "Os tempos foram somados todos em fila, ou os tempos são grandes demais.",
+        "como_corrigir": "Quem não depende de ninguém roda ao mesmo tempo. O caminho é o maior tempo dos três mais o da revisão."
+      },
+      {
+        "padrao": "há plano B para quem falhar",
+        "sintoma": "O teste do plano B reprova.",
+        "causa": "Falta a linha \"se falhar:\" em alguma parte.",
+        "como_corrigir": "Todas as partes dizem quem assume ou \"parar e avisar\"."
+      }
+    ],
+    "glossario": [
+      {
+        "termo": "agente de IA",
+        "definicao": "Um programa que recebe um pedido em palavras, decide sozinho os passos (ler arquivos, escrever, rodar testes) e usa ferramentas para executá-los. Pense num estagiário muito rápido que obedece a tudo o que lê, e por isso precisa de regras."
+      },
+      {
+        "termo": "\"pronto\" conferível",
+        "definicao": "Um critério de término que qualquer pessoa pode conferir sem perguntar a ninguém: um comando que passa (`npm test`), um arquivo com seções certas. \"Terminei\" não conta."
+      },
+      {
+        "termo": "dono do arquivo",
+        "definicao": "Quando dois agentes querem mexer no mesmo arquivo, um só é o dono; o outro pede a mudança ao dono. Evita duas pessoas escrevendo na mesma folha ao mesmo tempo."
+      },
+      {
+        "termo": "caminho crítico",
+        "definicao": "A cadeia mais longa de tarefas em que uma espera a outra. Tarefas sem dependência rodam ao mesmo tempo; o prazo total é a soma só da cadeia mais longa."
+      },
+      {
+        "termo": "dependência",
+        "definicao": "Uma tarefa que só pode começar depois de outra terminar. A revisão depende de quem escreve."
+      },
+      {
+        "termo": "conflito",
+        "definicao": "Quando dois agentes mudam o mesmo trecho do mesmo arquivo e um apaga o trabalho do outro."
+      }
+    ],
+    "solucao_comentada": [
+      "<!-- ETAPA 1 · quatro partes, cada uma com seus arquivos e o seu \"pronto\" -->\n<!-- cada bloco começa com \"Agente N · arquivo(s)\": quem é o dono do quê -->\nAgente 1 · src/auth/entrar.ts\n  <!-- \"pronto\" diz como saber que acabou, sem ninguém precisar perguntar -->\n  pronto: `npm test -- entrar` passa e senha errada continua recusada\n  tempo: 8 min\n  se falhar: Agente 2 assume\n\nAgente 2 · test/entrar.test.ts\n  pronto: o teste novo cobre maiúscula e espaço no fim, e falha sem a correção\n  tempo: 5 min\n  se falhar: Agente 1 escreve o teste\n\nAgente 3 · docs/incidente.md\n  pronto: o arquivo tem as seções causa, impacto e correção\n  tempo: 6 min\n  se falhar: parar e avisar\n\n<!-- o Agente 4 só revisa: não escreve em nenhum arquivo -->\nAgente 4 · só leitura\n  pronto: comentou cada diff e disse aprovado ou devolvido\n  tempo: 4 min\n  se falhar: parar e avisar\n",
+      "<!-- ETAPA 2 · dono do arquivo disputado, revisão só leitura e ordem de quem espera quem -->\nAgente 1 · src/auth/entrar.ts\n  pronto: `npm test -- entrar` passa e senha errada continua recusada\n  tempo: 8 min\n  se falhar: Agente 2 assume\n\nAgente 2 · test/entrar.test.ts\n  pronto: o teste novo cobre maiúscula e espaço no fim, e falha sem a correção\n  tempo: 5 min\n  se falhar: Agente 1 escreve o teste\n\nAgente 3 · docs/incidente.md\n  pronto: o arquivo tem as seções causa, impacto e correção\n  tempo: 6 min\n  se falhar: parar e avisar\n\nAgente 4 · só leitura\n  <!-- \"depende\" é a fila: a revisão só começa quando os três terminarem (e ninguém depende do Agente 4, então não há ciclo) -->\n  depende: Agente 1, Agente 2, Agente 3\n  pronto: comentou cada diff e disse aprovado ou devolvido\n  tempo: 4 min\n  se falhar: parar e avisar\n\n<!-- src/auth/index.ts é disputado: um só dono, e os outros pedem a ele -->\ndono de src/auth/index.ts: Agente 1\n  Agente 2 pede ao Agente 1 qualquer mudança em src/auth/index.ts\n",
+      "<!-- ETAPA 3 · caber nas 18:00: \"pronto\" que um comando confirma, prazo medido e plano B -->\nAgente 1 · src/auth/entrar.ts\n  <!-- comando entre crases: qualquer um roda e vê passar ou falhar -->\n  pronto: `npm test -- entrar` passa e senha errada continua recusada\n  tempo: 8 min\n  se falhar: Agente 2 assume\n\nAgente 2 · test/entrar.test.ts\n  pronto: o teste novo cobre maiúscula e espaço no fim, e falha sem a correção\n  tempo: 5 min\n  se falhar: Agente 1 escreve o teste\n\nAgente 3 · docs/incidente.md\n  pronto: o arquivo tem as seções causa, impacto e correção\n  tempo: 6 min\n  se falhar: parar e avisar\n\nAgente 4 · só leitura\n  <!-- caminho mais longo: o maior entre 8, 5 e 6 min (rodam ao mesmo tempo) + 4 min da revisão = 12 min, dentro dos 15 -->\n  depende: Agente 1, Agente 2, Agente 3\n  pronto: comentou cada diff e disse aprovado ou devolvido\n  tempo: 4 min\n  se falhar: parar e avisar\n\ndono de src/auth/index.ts: Agente 1\n  Agente 2 pede ao Agente 1 qualquer mudança em src/auth/index.ts\n"
+    ]
+  },
+  "dificil": {
+    "codigo_inicial": [
+      "tudo → Agente 1\n\n       Agente 2 parado\n       Agente 3 parado\n       Agente 4 parado\n",
+      "tudo → Agente 1\n\n       Agente 2 parado\n       Agente 3 parado\n       Agente 4 parado\n",
+      "tudo → Agente 1\n\n       Agente 2 parado\n       Agente 3 parado\n       Agente 4 parado\n"
+    ],
+    "desafio_extra": "Monte o plano de modo que o caminho mais longo some no máximo 12 minutos (o limite normal é 15) e nenhuma parte sozinha leve mais de 8 minutos.",
+    "restricoes": {
+      "max_tentativas_por_etapa": 4,
+      "asm": {
+        "max_instrucoes_executadas": 0
+      },
+      "sql": {
+        "tempo_ms": 0,
+        "linhas_maximas": 0
+      },
+      "md": {
+        "passos": 0,
+        "cota_pedidos": 0
+      }
+    },
+    "pontos_extra": 60
+  }
+}
