@@ -1,0 +1,18 @@
+/* Pacotes correndo dentro do cano da banda larga (ida da viagem 3). */
+.v3-pacote {
+    animation: v3-pacote 1.4s linear infinite;
+}
+
+@keyframes v3-pacote {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(1420px);
+    }
+}
+
+[data-reduzir] .v3-pacote {
+    animation: none;
+    transform: translateX(640px);
+}

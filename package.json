@@ -31,5 +31,10 @@
     },
     "optionalDependencies": {
         "@laravel/multiplex": "^0.4.1"
+    },
+    "dependencies": {
+        "@codemirror/commands": "^6.11.2",
+        "@codemirror/state": "^6.7.6",
+        "@codemirror/view": "^6.44.4"
     }
 }

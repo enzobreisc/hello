@@ -24,14 +24,16 @@ it('exige jogador para enviar tentativa', function () {
     $this->postJson('/tarefas/asm-1/tentativas', envio())->assertUnauthorized();
 });
 
-it('sem corretor registrado a tentativa termina em erro, sem quebrar', function () {
+it('sem corretor registrado devolve 503 "indisponível" e não grava tentativa', function () {
     config(['hello.corretores' => []]);
     $this->post('/visitante');
 
     $this->postJson('/tarefas/asm-1/tentativas', envio())
-        ->assertCreated()
-        ->assertJsonPath('situacao', 'erro')
-        ->assertJsonPath('resultados.0.passou', false);
+        ->assertStatus(503)
+        ->assertJsonPath('situacao', 'indisponivel')
+        ->assertJsonStructure(['mensagem']);
+
+    expect(Tentativa::count())->toBe(0);
 });
 
 it('corrige de forma síncrona, grava resultados e progresso', function () {
