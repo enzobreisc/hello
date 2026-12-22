@@ -3,7 +3,7 @@ import { Link } from '@inertiajs/react';
 import { EditorDeCodigo } from '../editor';
 import simbolo from '../../../design/svg/hello-simbolo.svg';
 import type { ExecucaoDoAgente as Execucao } from '../tipos';
-import { Acoes, Acompanhamento, Enunciado, marcaDaTarefa, nomeDaTarefa } from './Comum';
+import { Acoes, Acompanhamento, Aviso, Enunciado, marcaDaTarefa, nomeDaTarefa } from './Comum';
 import type { PropsDoLayout } from './Comum';
 import DocDeAjuda from './DocDeAjuda';
 import ExecucaoDoAgente, { ehExecucao } from './ExecucaoDoAgente';
@@ -33,7 +33,7 @@ export default function LayoutIa({ fase, jogo, config, proxima, logado }: PropsD
                     {fase.tarefas.map((t, i) => (
                         <li key={t.id}>
                             <button type="button" className="tarefa" aria-current={i === jogo.indice ? 'true' : undefined} onClick={() => jogo.irPara(i)}>
-                                <span className="marca" aria-hidden="true">
+                                <span className="tarefa-marca" aria-hidden="true">
                                     {marcaDaTarefa(jogo, t, i)}
                                 </span>
                                 <span>{nomeDaTarefa(t)}</span>
@@ -83,7 +83,8 @@ export default function LayoutIa({ fase, jogo, config, proxima, logado }: PropsD
                     </div>
                     <div className="ia-rodape">
                         <div className="rolagem ia-rodape-texto">
-                            <Enunciado tarefa={tarefa} />
+                            <Aviso jogo={jogo} logado={logado} />
+                    <Enunciado tarefa={tarefa} />
                             <Acompanhamento jogo={jogo} logado={logado} />
                         </div>
                         <Acoes jogo={jogo} config={{ ...config, rotuloExecutar: acao }} proxima={proxima} logado={logado} classe="botao-era">

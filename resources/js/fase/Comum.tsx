@@ -75,7 +75,6 @@ export function Acompanhamento({ jogo, logado, mostrarEtapas = true }: { jogo: J
     const progresso = jogo.progressoDe(tarefa.id);
     return (
         <>
-            <AvisoDeEnvio envio={jogo.envio} espera={jogo.espera} semJogador={!logado} />
             {mostrarEtapas && (
                 <Etapas tarefa={tarefa} indice={jogo.indice} total={jogo.totalDeTarefas} concluidas={progresso.etapas} tarefaConcluida={progresso.concluida} />
             )}
@@ -96,6 +95,15 @@ export function Enunciado({ tarefa }: { tarefa: TarefaDoJogo }) {
                     <p>{tarefa.historia}</p>
                 </details>
             )}
+        </div>
+    );
+}
+
+/** O aviso do envio (corrigindo, erro, limite, indisponível): fica no alto da área que rola, à vista. */
+export function Aviso({ jogo, logado }: { jogo: Jogo; logado: boolean }) {
+    return (
+        <div className="aviso-topo">
+            <AvisoDeEnvio envio={jogo.envio} espera={jogo.espera} semJogador={!logado} />
         </div>
     );
 }

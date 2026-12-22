@@ -2,7 +2,7 @@ import { Link } from '@inertiajs/react';
 import { useEffect, useState } from 'react';
 
 import { EditorDeCodigo } from '../editor';
-import { Acoes, Acompanhamento, Enunciado, marcaDaTarefa, nomeDaTarefa, tracoDa } from './Comum';
+import { Acoes, Acompanhamento, Aviso, Enunciado, marcaDaTarefa, nomeDaTarefa, tracoDa } from './Comum';
 import type { PropsDoLayout } from './Comum';
 import DocDeAjuda from './DocDeAjuda';
 import Traco from './Traco';
@@ -75,7 +75,7 @@ export default function LayoutAssembly({ fase, jogo, config, proxima, logado }: 
                     {fase.tarefas.map((t, i) => (
                         <li key={t.id}>
                             <button type="button" className="tarefa" aria-current={i === jogo.indice ? 'true' : undefined} onClick={() => jogo.irPara(i)}>
-                                <span className="marca" aria-hidden="true">
+                                <span className="tarefa-marca" aria-hidden="true">
                                     {marcaDaTarefa(jogo, t, i)}
                                 </span>
                                 <span>{nomeDaTarefa(t)}</span>
@@ -84,6 +84,7 @@ export default function LayoutAssembly({ fase, jogo, config, proxima, logado }: 
                     ))}
                 </ol>
                 <div className="caderno-meio">
+                    <Aviso jogo={jogo} logado={logado} />
                     <Enunciado tarefa={tarefa} />
                     <Acompanhamento jogo={jogo} logado={logado} />
                 </div>

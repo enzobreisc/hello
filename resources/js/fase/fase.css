@@ -167,7 +167,7 @@
     cursor: pointer;
 }
 
-.fase .tarefa .marca {
+.fase .tarefa .tarefa-marca {
     width: 26px;
     flex-shrink: 0;
 }
@@ -470,6 +470,7 @@
 .fase-asm {
     display: grid;
     grid-template-columns: minmax(0, 1.9fr) minmax(330px, 1fr);
+    grid-template-rows: minmax(0, 1fr);
     gap: 28px;
     padding: 28px;
     height: 100vh;
@@ -1277,6 +1278,7 @@
     }
 
     .fase-asm {
+        grid-template-rows: none;
         grid-template-columns: minmax(0, 1fr);
         padding: 14px;
     }
@@ -1347,4 +1349,33 @@
     .fase-sql .doc {
         width: calc(100vw - 24px);
     }
+}
+
+.fase-asm .caderno-topo h1 {
+    font-size: 20px;
+}
+
+.fase [hidden] {
+    display: none !important;
+}
+
+/* O texto só para leitor de tela é absoluto: sem um ancestral posicionado ele estica a rolagem da página. */
+.fase li,
+.fase .caderno-meio,
+.fase .janela-corpo,
+.fase .painel-corpo,
+.fase .ia-rodape-texto,
+.fase .resultados-resumo {
+    position: relative;
+}
+
+.fase .aviso-topo {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+}
+
+.fase .aviso-topo .aviso {
+    background-color: var(--ep-painel, var(--ep-fundo));
+    background-image: linear-gradient(color-mix(in srgb, currentColor 10%, transparent), color-mix(in srgb, currentColor 10%, transparent));
 }

@@ -2,7 +2,7 @@ import { Link } from '@inertiajs/react';
 
 import { EditorDeCodigo } from '../editor';
 import type { ExecucaoDeSql, TabelaDeResultado as Tabela } from '../tipos';
-import { Acoes, Acompanhamento, Enunciado, marcaDaTarefa, nomeDaTarefa } from './Comum';
+import { Acoes, Acompanhamento, Aviso, Enunciado, marcaDaTarefa, nomeDaTarefa } from './Comum';
 import type { PropsDoLayout } from './Comum';
 import DocDeAjuda from './DocDeAjuda';
 import TabelaDeResultado from './TabelaDeResultado';
@@ -47,7 +47,7 @@ export default function LayoutSql({ fase, jogo, config, proxima, logado }: Props
                         {fase.tarefas.map((t, i) => (
                             <li key={t.id}>
                                 <button type="button" className="tarefa" aria-current={i === jogo.indice ? 'true' : undefined} onClick={() => jogo.irPara(i)}>
-                                    <span className="marca" aria-hidden="true">
+                                    <span className="tarefa-marca" aria-hidden="true">
                                         {marcaDaTarefa(jogo, t, i)}
                                     </span>
                                     <span>{nomeDaTarefa(t)}</span>
@@ -60,7 +60,8 @@ export default function LayoutSql({ fase, jogo, config, proxima, logado }: Props
                 <section className="janela sql-chamado" aria-label={`Chamado ${jogo.indice + 1}`}>
                     <h2 className="janela-titulo">Chamado {jogo.indice + 1}</h2>
                     <div className="janela-corpo rolagem">
-                        <Enunciado tarefa={tarefa} />
+                        <Aviso jogo={jogo} logado={logado} />
+                    <Enunciado tarefa={tarefa} />
                         <Acompanhamento jogo={jogo} logado={logado} />
                     </div>
                 </section>

@@ -1,3 +1,5 @@
+import { useEffect, useRef } from 'react';
+
 import type { RespostaDaTentativa, TarefaDoJogo } from '../tipos';
 
 /** Divide os resultados (um por teste, na ordem das etapas) pelas etapas da tarefa. */
@@ -15,9 +17,14 @@ export default function Resultados({ tarefa, resposta }: { tarefa: TarefaDoJogo;
     const passaram = resposta.resultados.filter((r) => r.passou).length;
     const total = resposta.resultados.length;
     const grupos = agruparPorEtapa(tarefa, resposta);
+    const raiz = useRef<HTMLElement>(null);
+    // Resposta nova: traz o resultado para dentro da área que rola.
+    useEffect(() => {
+        raiz.current?.scrollIntoView?.({ block: 'nearest' });
+    }, [resposta]);
 
     return (
-        <section className="resultados" aria-label="Resultado dos testes">
+        <section ref={raiz} className="resultados" aria-label="Resultado dos testes">
             <p className={`resultados-resumo ${resposta.concluida ? 'ok' : 'falha'}`} role="status">
                 {resposta.concluida
                     ? `Todos os ${total} testes passaram. Tarefa concluída.`
