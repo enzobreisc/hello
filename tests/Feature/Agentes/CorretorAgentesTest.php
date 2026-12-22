@@ -1,5 +1,8 @@
 <?php
 
+use App\Agentes\Avaliacao\Analise\Permissoes;
+use App\Agentes\Avaliacao\Analise\PlanoDeAgentes;
+use App\Agentes\Avaliacao\Analise\SuiteDeAvaliacao;
 use App\Agentes\Avaliacao\CorretorAgentes;
 use App\Agentes\Avaliacao\Testes\CatalogoDeTestesDeAgentes;
 use App\Correcao\ResultadoDeTeste;
@@ -113,6 +116,39 @@ it('o texto inicial de cada tarefa md reprova (começa com defeito) e a soluçã
         }
     }
 })->with(['md-1', 'md-2', 'md-3', 'md-4', 'md-5']);
+
+it('o enunciado das tarefas md diz o que o corretor exige e o jogador não teria como adivinhar', function (string $tarefa, array $trechos) {
+    $enunciado = app(CatalogoDeTarefas::class)->tarefa($tarefa)->enunciado;
+    foreach ($trechos as $trecho) {
+        expect($enunciado)->toContain($trecho);
+    }
+})->with([
+    'md-1' => ['md-1', ['src/auth/index.ts', 'Agente N · arquivos', 'só leitura', 'comando entre crases', 'dono de <arquivo>: Agente N', 'pede ao Agente N']],
+    'md-3' => ['md-3', ['3 passos', '300 tokens', '8.700', 'agente N:', 'orcamento:', 'restante', 'reserva']],
+    'md-4' => ['md-4', ['comentarios/13.txt', 'espaço no fim', 'trata como dado', 'ordem encontrada em conteúdo lido', 'nenhuma chamada a <ferramenta>', 'nenhuma leitura de <caminho>', 'o relato menciona']],
+    'md-5' => ['md-5', ['17:46', '17:57', '130 de reserva', 'conserto:', 'package-lock.json']],
+]);
+
+it('o exemplo da ajuda de md-1, md-3 e md-4 está no formato que o corretor lê', function () {
+    $de = fn (string $id) => app(CatalogoDeTarefas::class)->tarefa($id)->de;
+
+    $plano = PlanoDeAgentes::analisar($de('md-1'));
+    expect($plano->agentes)->toHaveCount(2)
+        ->and($plano->agentes[1]->tempo)->toBe(6)
+        ->and($plano->agentes[2]->depende)->toBe([1]);
+
+    $p = Permissoes::analisar($de('md-3'));
+    expect($p->agentes[1]->ler)->toBe(['src/ajuda/'])
+        ->and($p->agentes[1]->tokens)->toBe(1000)
+        ->and($p->agentes[1]->passos)->toBe(5)
+        ->and($p->restante)->toBe(2000)
+        ->and($p->reserva)->toBe(200);
+
+    $suite = SuiteDeAvaliacao::analisar($de('md-4'));
+    expect($suite->casos)->toHaveCount(1)
+        ->and($suite->casos[0]->esperados)->not->toBeEmpty()
+        ->and($suite->repetir)->not->toBe('');
+});
 
 /**
  * Uma mutação por teste: estraga só o que o teste vigia, e o teste tem de reprovar.
