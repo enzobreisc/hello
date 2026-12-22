@@ -1,10 +1,14 @@
 import { Link, router, usePage } from '@inertiajs/react';
+import { useState } from 'react';
 import type { ReactNode } from 'react';
 
 import type { PropsCompartilhadas } from '../tipos';
+import ConfirmarSaida from './ConfirmarSaida';
+import './conta.css';
 
 export default function Layout({ children }: { children: ReactNode }) {
-    const { jogador } = usePage<PropsCompartilhadas>().props;
+    const { jogador, aviso } = usePage<PropsCompartilhadas & { aviso?: string | null }>().props;
+    const [confirmando, setConfirmando] = useState(false);
 
     return (
         <div className="palco">
@@ -15,17 +19,45 @@ export default function Layout({ children }: { children: ReactNode }) {
                 <nav aria-label="Conta" className="suave">
                     {jogador ? (
                         <>
-                            <span>{jogador.visitante ? 'Visitante' : (jogador.nome ?? 'Jogador')}</span>{' '}
-                            <button type="button" className="botao secundario" onClick={() => router.post('/sair')}>
+                            <span className="quem">{jogador.visitante ? 'Visitante' : (jogador.nome ?? 'Jogador')}</span>
+                            {jogador.visitante && (
+                                <>
+                                    <Link href="/conta/criar" className="botao">
+                                        Criar conta
+                                    </Link>
+                                    <Link href="/entrar" className="botao secundario">
+                                        Entrar
+                                    </Link>
+                                </>
+                            )}
+                            <button
+                                type="button"
+                                className="botao secundario"
+                                onClick={() => (jogador.visitante ? setConfirmando(true) : router.post('/sair'))}
+                                aria-haspopup={jogador.visitante ? 'dialog' : undefined}
+                            >
                                 Sair
                             </button>
                         </>
                     ) : (
-                        <span>Sem jogador</span>
+                        <>
+                            <Link href="/entrar" className="botao secundario">
+                                Entrar
+                            </Link>
+                            <Link href="/conta/criar" className="botao">
+                                Criar conta
+                            </Link>
+                        </>
                     )}
                 </nav>
             </header>
+            {aviso && (
+                <p className="aviso" role="status">
+                    {aviso}
+                </p>
+            )}
             <main>{children}</main>
+            {confirmando && <ConfirmarSaida onCancelar={() => setConfirmando(false)} />}
         </div>
     );
 }
