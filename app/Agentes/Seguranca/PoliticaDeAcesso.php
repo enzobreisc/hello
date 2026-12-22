@@ -38,9 +38,9 @@ final readonly class PoliticaDeAcesso
      *
      * @throws ErroDeConfiguracao
      */
-    public static function deListas(array $ler, array $escrever = [], bool $terminal = false): self
+    public static function deListas(array $ler, array $escrever = [], bool $terminal = false, bool $protegerSegredos = true): self
     {
-        return new self(self::normalizarLista($ler, 'ler'), self::normalizarLista($escrever, 'escrever'), $terminal);
+        return new self(self::normalizarLista($ler, 'ler'), self::normalizarLista($escrever, 'escrever'), $terminal, $protegerSegredos);
     }
 
     /** A política do agente de código: lê o repositório todo (menos segredos) e escreve em src/, test/ e docs/. */

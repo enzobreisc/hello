@@ -15,9 +15,9 @@ use Illuminate\Support\Facades\DB;
  */
 class ControleDeCota
 {
-    public function autorizar(string $modelo, ?int $jogadorId, ?string $ip, string $origem = RegistroDeUso::AO_VIVO): Autorizacao
+    public function autorizar(string $modelo, ?int $jogadorId, ?string $ip, string $origem = RegistroDeUso::AO_VIVO, ?int $passos = null): Autorizacao
     {
-        $passos = (int) config('hello.agentes.passos', 6);
+        $passos ??= (int) config('hello.agentes.passos', 6);
         $cotas = (array) config('hello.agentes.cotas', []);
 
         return DB::transaction(function () use ($modelo, $jogadorId, $ip, $origem, $passos, $cotas): Autorizacao {
