@@ -1,10 +1,19 @@
 import { Head, router, usePage } from '@inertiajs/react';
 
 import { cenaDaViagem } from '../cutscenes/cenas';
+import type { Palco } from '../cutscenes/palco';
+import { palcoDaPonteAsmSql } from '../cutscenes/ponte_asm_sql';
+import { palcoDaPonteSqlMd } from '../cutscenes/ponte_sql_md';
 import { CenaDeRoteiro, PalcoPadrao } from '../dialogos';
 import type { ProgressoSalvo, Roteiro } from '../dialogos';
 import { useReduzirMovimento } from '../tema';
 import type { PropsCompartilhadas } from '../tipos';
+
+/** Palcos das pontes da versão 1, pelo id do roteiro. Ponte sem palco usa o provisório. */
+const PONTES: Record<string, Palco> = {
+    ponte_asm_sql: palcoDaPonteAsmSql,
+    ponte_sql_md: palcoDaPonteSqlMd,
+};
 
 export default function Viagem({
     numero,
@@ -28,8 +37,7 @@ export default function Viagem({
             <CenaDeRoteiro
                 key={roteiro.id}
                 roteiro={roteiro}
-                // Ponte da versão 1: ainda sem palco próprio.
-                palco={roteiro.tipo === 'ponte' ? PalcoPadrao : cenaDaViagem(numero)}
+                palco={roteiro.tipo === 'ponte' ? (PONTES[roteiro.id] ?? PalcoPadrao) : cenaDaViagem(numero)}
                 progresso={progresso}
                 reduzirMovimento={reduzirMovimento}
                 salvarProgresso={jogador !== null}

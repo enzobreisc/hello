@@ -1,0 +1,29 @@
+/* Viagem 4: notas de música vazando do fone (coworking de 2015). */
+.cw-nota {
+    opacity: 0;
+    animation: cw-nota 3.9s ease-out infinite;
+}
+
+@keyframes cw-nota {
+    0% {
+        opacity: 0;
+        transform: translate(0, 0);
+    }
+    20% {
+        opacity: 0.8;
+    }
+    100% {
+        opacity: 0;
+        transform: translate(22px, -46px);
+    }
+}
+
+[data-reduzir] .cw-nota {
+    animation: none;
+    opacity: 0.5;
+}
+
+/* toques no celular da ida */
+.v4-pacote-x {
+    stroke: #8c1d1d;
+}

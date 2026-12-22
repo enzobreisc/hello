@@ -1,0 +1,504 @@
+/* Estrutura comum dos palcos das viagens 3, 4, 5 e do Final. Cores e fontes: design/tokens.css. */
+.pp-palco {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 240px;
+    overflow: hidden;
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    color: #f2f0e8;
+    isolation: isolate;
+}
+
+.pp-quadro {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1280px;
+    height: 800px;
+    transform-origin: 0 0;
+    overflow: hidden;
+}
+
+.pp-camera {
+    position: absolute;
+    inset: 0;
+    transform-origin: 0 0;
+    transition: transform 1.2s cubic-bezier(0.42, 0, 0.58, 1);
+}
+
+.pp-cena {
+    display: block;
+    width: 1280px;
+    height: 800px;
+    overflow: hidden;
+}
+
+.pp-cena .o,
+.pp-gira,
+.pp-gira-lento,
+.pp-oscila,
+.pp-vapor,
+.pp-flutua,
+.pp-vibra,
+.pp-pulsa,
+.pp-balanca {
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+.pp-luz,
+.pp-vinheta,
+.pp-apagar {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    transition:
+        opacity 1.1s ease,
+        background-color 1.1s ease;
+}
+
+.pp-luz {
+    mix-blend-mode: soft-light;
+}
+
+.pp-vinheta {
+    background: radial-gradient(ellipse 62% 58% at 50% 46%, rgba(7, 9, 13, 0) 40%, rgba(7, 9, 13, 0.92) 100%);
+}
+
+.pp-apagar {
+    transition-duration: 1.6s;
+}
+
+.pp-alerta {
+    animation: pp-alerta 1.1s ease-in-out infinite;
+}
+
+@keyframes pp-alerta {
+    0%,
+    100% {
+        filter: brightness(1);
+    }
+    50% {
+        filter: brightness(1.9);
+    }
+}
+
+/* ---------- fundo calmo dos cartões "Quem foi" ---------- */
+.pp-normal,
+.pp-calmo {
+    position: absolute;
+    inset: 0;
+    transition: filter 1.6s ease;
+}
+
+.pp-calmo {
+    filter: saturate(0.55) brightness(0.5);
+    will-change: transform;
+    animation: pp-deriva 40s ease-in-out infinite alternate;
+}
+
+@keyframes pp-deriva {
+    from {
+        transform: scale(1.04) translate(0, 0);
+    }
+    to {
+        transform: scale(1.1) translate(-26px, -10px);
+    }
+}
+
+[data-reduzir] .pp-calmo {
+    animation: none;
+    transform: scale(1.04);
+}
+
+/* ---------- close de objeto ---------- */
+.pp-close {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: rgba(7, 9, 13, 0);
+    transition: background 0.6s ease;
+}
+
+.pp-close-ativo {
+    background: rgba(7, 9, 13, 0.55);
+}
+
+.pp-close-objeto {
+    position: absolute;
+    left: 50%;
+    top: 46%;
+    transform: translate(-50%, -50%);
+    animation: pp-close-entra 0.9s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+
+[data-reduzir] .pp-close-objeto {
+    animation: pp-fade-entra 0.6s ease both;
+}
+
+@keyframes pp-close-entra {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -12%) scale(0.6) rotate(-10deg);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1) rotate(-2deg);
+    }
+}
+
+@keyframes pp-fade-entra {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* ---------- interjeição (texto grande: !!, ..., !?) ---------- */
+.pp-interjeicao {
+    position: absolute;
+    left: 640px;
+    top: 86px;
+    transform: translate(-50%, 0);
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    font-weight: 700;
+    font-size: 150px;
+    line-height: 1;
+    letter-spacing: -6px;
+    color: #ffb23e;
+    -webkit-text-stroke: 6px #101218;
+    paint-order: stroke fill;
+    opacity: 0;
+    pointer-events: none;
+    white-space: nowrap;
+}
+
+/* ---------- botões (px reais, fora da escala) ---------- */
+.pp-botao {
+    font: inherit;
+    font-size: 16px;
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 6px;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid #6b7080;
+    background: rgba(7, 9, 13, 0.72);
+    color: #f2f0e8;
+    cursor: pointer;
+}
+
+.pp-botao:hover {
+    border-color: #f2f0e8;
+}
+
+.pp-botao:focus-visible {
+    outline: 3px solid #ffb23e;
+    outline-offset: 2px;
+}
+
+.pp-som {
+    position: absolute;
+    right: 12px;
+    top: 12px;
+    z-index: 3;
+}
+
+.pp-som[aria-pressed='true'] {
+    border-color: #ffb23e;
+}
+
+.pp-pular {
+    position: absolute;
+    right: 24px;
+    bottom: 24px;
+    z-index: 3;
+    min-height: 48px;
+    font-size: 18px;
+    padding: 0 22px;
+}
+
+/* ---------- faixas da 'ida' (mesma estrutura da abertura: 48 em cima, 112 embaixo) ---------- */
+.pp-faixa-topo,
+.pp-faixa-base {
+    position: absolute;
+    left: 0;
+    width: 1280px;
+    background: #07090d;
+}
+
+.pp-faixa-topo {
+    top: 0;
+    height: 48px;
+}
+
+.pp-faixa-base {
+    bottom: 0;
+    height: 112px;
+    box-sizing: border-box;
+    padding: 0 48px;
+    display: flex;
+    align-items: center;
+    gap: 36px;
+}
+
+.pp-ano {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-weight: 600;
+    font-size: 60px;
+    line-height: 1;
+    width: 170px;
+    font-variant-numeric: tabular-nums;
+}
+
+.pp-marca {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-weight: 600;
+    font-size: 24px;
+}
+
+.pp-frase {
+    font-size: 19px;
+    color: #d5d2e2;
+    min-height: 26px;
+    transition: opacity 0.5s ease;
+}
+
+.pp-progresso {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 3px;
+    width: 1280px;
+    transform-origin: 0 0;
+    background: #ffb23e;
+    opacity: 0.8;
+}
+
+/* ---------- micro-animações de fundo (usadas pelas cenas) ---------- */
+.pp-gira {
+    transform-origin: center;
+    animation: pp-gira 1.4s linear infinite;
+}
+
+.pp-gira-lento {
+    transform-origin: center;
+    animation: pp-gira 9s linear infinite;
+}
+
+@keyframes pp-gira {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.pp-pisca {
+    animation: pp-pisca 1.06s steps(1) infinite;
+}
+
+@keyframes pp-pisca {
+    50% {
+        opacity: 0;
+    }
+}
+
+.pp-oscila {
+    transform-origin: 50% 0%;
+    animation: pp-oscila 5s ease-in-out infinite;
+}
+
+@keyframes pp-oscila {
+    0%,
+    100% {
+        transform: rotate(-2deg);
+    }
+    50% {
+        transform: rotate(2deg);
+    }
+}
+
+.pp-vapor {
+    transform-origin: 50% 100%;
+    animation: pp-vapor 3.2s ease-out infinite;
+    opacity: 0;
+}
+
+@keyframes pp-vapor {
+    0% {
+        opacity: 0;
+        transform: translateY(0) scaleY(0.6);
+    }
+    30% {
+        opacity: 0.55;
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-34px) scaleY(1.2);
+    }
+}
+
+.pp-respira {
+    animation: pp-respira 4s ease-in-out infinite;
+}
+
+@keyframes pp-respira {
+    0%,
+    100% {
+        opacity: 0.55;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+
+.pp-flutua {
+    animation: pp-flutua 6s ease-in-out infinite;
+}
+
+@keyframes pp-flutua {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-6px);
+    }
+}
+
+.pp-digita {
+    animation: pp-digita 0.36s ease-in-out infinite alternate;
+}
+
+@keyframes pp-digita {
+    from {
+        transform: translateY(0);
+    }
+    to {
+        transform: translateY(1.6px);
+    }
+}
+
+.pp-lampada {
+    animation: pp-lampada 7s steps(1) infinite;
+}
+
+@keyframes pp-lampada {
+    0%,
+    100% {
+        opacity: 1;
+    }
+    61% {
+        opacity: 0.35;
+    }
+    62% {
+        opacity: 1;
+    }
+    64% {
+        opacity: 0.2;
+    }
+    66% {
+        opacity: 1;
+    }
+    88% {
+        opacity: 0.6;
+    }
+    89% {
+        opacity: 1;
+    }
+}
+
+.pp-vibra {
+    animation: pp-vibra 2.8s linear infinite;
+}
+
+@keyframes pp-vibra {
+    0%,
+    30%,
+    100% {
+        transform: translate(0, 0);
+    }
+    2%,
+    10%,
+    18%,
+    26% {
+        transform: translate(-2px, 0) rotate(-2deg);
+    }
+    6%,
+    14%,
+    22% {
+        transform: translate(2px, 0) rotate(2deg);
+    }
+}
+
+.pp-sobe-desce {
+    animation: pp-sobe-desce 2.4s ease-in-out infinite;
+}
+
+@keyframes pp-sobe-desce {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-3px);
+    }
+}
+
+.pp-pulsa {
+    transform-origin: center;
+    animation: pp-pulsa 1.6s ease-in-out infinite;
+}
+
+@keyframes pp-pulsa {
+    0%,
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.35);
+        opacity: 0.6;
+    }
+}
+
+.pp-balanca {
+    transform-origin: 50% 0%;
+    animation: pp-balanca 1.3s ease-in-out infinite alternate;
+}
+
+@keyframes pp-balanca {
+    from {
+        transform: rotate(-14deg);
+    }
+    to {
+        transform: rotate(16deg);
+    }
+}
+
+/* Movimento reduzido: as micro-animações param; ficam só os fades. */
+[data-reduzir] .pp-gira,
+[data-reduzir] .pp-gira-lento,
+[data-reduzir] .pp-oscila,
+[data-reduzir] .pp-vapor,
+[data-reduzir] .pp-flutua,
+[data-reduzir] .pp-digita,
+[data-reduzir] .pp-lampada,
+[data-reduzir] .pp-vibra,
+[data-reduzir] .pp-sobe-desce,
+[data-reduzir] .pp-pulsa,
+[data-reduzir] .pp-balanca {
+    animation: none;
+}
+
+[data-reduzir] .pp-vapor {
+    opacity: 0.35;
+}
+
+[data-reduzir] .pp-pisca {
+    animation-duration: 2.4s;
+}
