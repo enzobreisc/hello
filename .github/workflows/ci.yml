@@ -9,8 +9,31 @@ jobs:
   php:
     name: Pint, Larastan e Pest
     runs-on: ubuntu-latest
+    # PostgreSQL do banco descartável (SQL do jogador). O usuário do serviço é superusuário só para
+    # montar o ambiente: o passo abaixo cria o dono sem superpoderes, como no Neon.
+    services:
+      descartavel:
+        image: postgres:17
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: hello_descartavel
+        ports:
+          - 5433:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
     steps:
       - uses: actions/checkout@v4
+
+      - name: Criar o dono do banco descartável (sem superusuário)
+        run: |
+          PGPASSWORD=postgres psql -h 127.0.0.1 -p 5433 -U postgres -v ON_ERROR_STOP=1 <<'SQL'
+          CREATE ROLE hello_descartavel LOGIN PASSWORD 'descartavel' CREATEROLE NOSUPERUSER NOCREATEDB;
+          ALTER DATABASE hello_descartavel OWNER TO hello_descartavel;
+          SQL
 
       - uses: shivammathur/setup-php@v2
         with:
@@ -33,6 +56,9 @@ jobs:
         run: vendor/bin/phpstan analyse --memory-limit=1G --no-progress
 
       - name: Pest
+        # Com o banco descartável de pé, os ataques de SQL rodam de verdade; sem ele, falham.
+        env:
+          HELLO_EXIGIR_DESCARTAVEL: '1'
         run: composer test
 
   front:
