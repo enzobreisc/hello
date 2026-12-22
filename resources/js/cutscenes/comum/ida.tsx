@@ -1,5 +1,6 @@
 import { useEffect, useRef, useSyncExternalStore, type RefObject } from 'react';
 
+import { RITMO_DA_IDA } from './ritmo';
 import { som, type Deixa } from './somFinal';
 
 /**
@@ -60,8 +61,7 @@ function montarKeyframes(passos: Passo[], duracao: number): Keyframe[] {
     return kfs;
 }
 
-const SLIDE = 2.6;
-const FADE = 0.5;
+const FADE = 0.4;
 
 export function useIda(
     raiz: RefObject<HTMLElement | null>,
@@ -94,6 +94,8 @@ export function useIda(
                 anims.push(a);
             });
         }
+        // movimento reduzido: um quadro por marco, a ida inteira em cerca de 10 s
+        const SLIDE = Math.max(1.1, Math.min(2.6, 10 / roteiro.marcos.length));
         let raf = 0;
         const t0 = performance.now();
         let anterior = -1;
@@ -106,13 +108,14 @@ export function useIda(
         const passo = (agora: number) => {
             const fixo = controleDev.tempo;
             // o carimbo do primeiro quadro pode ser anterior a t0: nunca deixe o tempo negativo
-            const decorrido = Math.max(0, (agora - t0) / 1000);
+            const real = Math.max(0, (agora - t0) / 1000);
+            const decorrido = real * RITMO_DA_IDA;
             if (fixo !== null) {
                 mostrar(fixo);
                 if (cortina.current) cortina.current.style.opacity = '0';
             } else if (reduzir) {
-                const i = Math.floor(decorrido / SLIDE);
-                const local = decorrido - i * SLIDE;
+                const i = Math.floor(real / SLIDE);
+                const local = real - i * SLIDE;
                 const ultimo = i >= roteiro.marcos.length - 1;
                 if (i >= roteiro.marcos.length) {
                     pular();

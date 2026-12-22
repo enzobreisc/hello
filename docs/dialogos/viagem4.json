@@ -90,7 +90,7 @@
       "cena": "saida",
       "falante": "narracao",
       "emocao": "neutro",
-      "texto": "Véspera de Natal de 2005. A loja vendeu a última panela de pressão duas vezes. A mesma panela, para duas pessoas.",
+      "texto": "Véspera de Natal de 2005. A loja vendeu a última panela de pressão duas vezes, para duas pessoas.",
       "efeito": {
         "tipo": "som",
         "valor": "impressora matricial cuspindo duas notas iguais"
@@ -115,7 +115,7 @@
       "cena": "saida",
       "falante": "hello",
       "emocao": "animado",
-      "texto": "achei: as duas vendas liam estoque 1 ao mesmo tempo e as duas tiravam 1. a saída é trancar a linha: SELECT ... FOR UPDATE, dentro de uma transação.",
+      "texto": "achei: as duas vendas liam estoque 1 ao mesmo tempo e as duas tiravam 1. a saída é trancar a linha: SELECT ... FOR UPDATE, numa transação.",
       "efeito": {
         "tipo": "interjeicao",
         "valor": "!"
@@ -130,85 +130,6 @@
       "emocao": "animado",
       "texto": "Em Linux isso era um comando. Em SQL é uma cláusula. Evoluí!",
       "acao": "Ergue o copo de café como troféu.",
-      "vai_para": "s05"
-    },
-    {
-      "id": "s05",
-      "cena": "saida",
-      "falante": "marlene",
-      "emocao": "serio",
-      "texto": "Quem pediu depois esperou a vez e viu que não tinha mais estoque. Mandei um mimo de desculpas e uma receita de feijão.",
-      "vai_para": "s06"
-    },
-    {
-      "id": "s06",
-      "cena": "saida",
-      "falante": "marlene",
-      "emocao": "sincero",
-      "texto": "Venda em dobro eu só aprendo uma vez, meu bem. Mas o senhor me ensinou o porquê.",
-      "acao": "Larga as panelas com cuidado.",
-      "vai_para": "esc1"
-    },
-    {
-      "id": "esc1",
-      "cena": "saida",
-      "falante": "marlene",
-      "emocao": "curioso",
-      "texto": "Vou escrever no caderno de recomendação da loja. O que o senhor quer que eu ponha?",
-      "escolhas": [
-        {
-          "texto": "Que eu aprendi a ouvir o cliente antes de codar.",
-          "efeito": {
-            "tipo": "tom",
-            "valor": "humilde"
-          },
-          "vai_para": "s08a"
-        },
-        {
-          "texto": "Que o estoque agora é trancado e eu sou imparável.",
-          "efeito": {
-            "tipo": "tom",
-            "valor": "confiante"
-          },
-          "vai_para": "s08b"
-        },
-        {
-          "texto": "Que o Gustavo precisa de um aumento. De ânimo.",
-          "efeito": {
-            "tipo": "tom",
-            "valor": "brincalhao"
-          },
-          "vai_para": "s08c"
-        }
-      ]
-    },
-    {
-      "id": "s08a",
-      "cena": "saida",
-      "falante": "marlene",
-      "emocao": "sincero",
-      "texto": "Ouvir antes de codar. Anotado em letra grande.",
-      "acao": "Escreve devagar, com língua de fora.",
-      "vai_para": "s09"
-    },
-    {
-      "id": "s08b",
-      "cena": "saida",
-      "falante": "marlene",
-      "emocao": "debochado",
-      "texto": "Imparável. Depois a gente conversa sobre a conta de luz.",
-      "vai_para": "s09"
-    },
-    {
-      "id": "s08c",
-      "cena": "saida",
-      "falante": "gustavo",
-      "emocao": "surpreso",
-      "texto": "Aumento de ânimo? Eu já tenho! É o café!",
-      "efeito": {
-        "tipo": "interjeicao",
-        "valor": "!"
-      },
       "vai_para": "s09"
     },
     {
@@ -216,29 +137,12 @@
       "cena": "saida",
       "falante": "marlene",
       "emocao": "orgulhoso",
-      "texto": "Leve esta panela. A do litígio, a que foi vendida duas vezes. Eu mandei gravar o seu nome na tampa.",
+      "texto": "Leve esta panela, a que foi vendida duas vezes. Mandei gravar o seu nome na tampa.",
       "acao": "Entrega a panela com as duas mãos.",
       "efeito": {
         "tipo": "objeto",
         "valor": "panela de pressão com o nome gravado na tampa"
       },
-      "vai_para": "s10"
-    },
-    {
-      "id": "s10",
-      "cena": "saida",
-      "falante": "hello",
-      "emocao": "alegre",
-      "texto": "memória: 512 mega e uma panela de pressão. impressionante, né?",
-      "vai_para": "s11"
-    },
-    {
-      "id": "s11",
-      "cena": "saida",
-      "falante": "gustavo",
-      "emocao": "sincero",
-      "texto": "Quando eu sair daqui, vou instalar Linux no forno.",
-      "acao": "Olha a panela com carinho.",
       "vai_para": "s12"
     },
     {
@@ -246,7 +150,7 @@
       "cena": "saida",
       "falante": "narracao",
       "emocao": "neutro",
-      "texto": "Dez anos passam em uma tampa de panela: o celular de teclinha vira tela de vidro, a loja vira aplicativo, o balcão vira mesa de coworking.",
+      "texto": "Dez anos passam numa tampa de panela: o celular de teclinha vira tela de vidro, a loja vira aplicativo, o balcão vira mesa de coworking.",
       "efeito": {
         "tipo": "tela",
         "valor": "fusão: panela vira caneca de café"
@@ -258,7 +162,7 @@
       "cena": "chegada",
       "falante": "narracao",
       "emocao": "neutro",
-      "texto": "Fim de junho de 2015. Coworking com mesas compridas e pufes. Vinte abas abertas em cada monitor. No quadro, 'DEBOUNCE?' escrito e riscado três vezes.",
+      "texto": "Fim de junho de 2015. Coworking de mesas compridas e vinte abas abertas. No quadro, \"DEBOUNCE?\" riscado três vezes.",
       "efeito": {
         "tipo": "som",
         "valor": "teclado mecânico, máquina de café, fone vazando música"
@@ -275,27 +179,6 @@
         "tipo": "piscar",
         "valor": "tela"
       },
-      "vai_para": "c03"
-    },
-    {
-      "id": "c03",
-      "cena": "chegada",
-      "falante": "bia",
-      "emocao": "debochado",
-      "texto": "Oito giga! O meu navegador come isso no café da manhã e ainda pede repeteco.",
-      "acao": "Gira a cadeira com um sorriso no canto da boca.",
-      "vai_para": "c04"
-    },
-    {
-      "id": "c04",
-      "cena": "chegada",
-      "falante": "hello",
-      "emocao": "envergonhado",
-      "texto": "...",
-      "efeito": {
-        "tipo": "interjeicao",
-        "valor": "..."
-      },
       "vai_para": "c05"
     },
     {
@@ -303,41 +186,8 @@
       "cena": "chegada",
       "falante": "leo",
       "emocao": "animado",
-      "texto": "Já viu esse framework novo? Saiu ontem. Já está velho.",
+      "texto": "Sou o Leo, troco de framework como troco de cadeira. Esse saiu ontem e já está velho. Ela é a Bia, tech lead: aqui tudo é PR pequeno, com café.",
       "acao": "Mostra a tela com uma página de documentação aberta.",
-      "vai_para": "c06"
-    },
-    {
-      "id": "c06",
-      "cena": "chegada",
-      "falante": "bia",
-      "emocao": "cansado",
-      "texto": "O Leo troca de framework como troca de cadeira.",
-      "vai_para": "c07"
-    },
-    {
-      "id": "c07",
-      "cena": "chegada",
-      "falante": "leo",
-      "emocao": "brincalhao",
-      "texto": "A cadeira é ergonômica.",
-      "vai_para": "c08"
-    },
-    {
-      "id": "c08",
-      "cena": "chegada",
-      "falante": "bia",
-      "emocao": "serio",
-      "texto": "Bia, tech lead. Aqui tudo se resolve em PR pequeno, com revisão e café.",
-      "acao": "Bate o dedo na caneca.",
-      "vai_para": "c09"
-    },
-    {
-      "id": "c09",
-      "cena": "chegada",
-      "falante": "hello",
-      "emocao": "curioso",
-      "texto": "o que é javascript?",
       "vai_para": "c10"
     },
     {
@@ -345,32 +195,7 @@
       "cena": "chegada",
       "falante": "leo",
       "emocao": "serio",
-      "texto": "Brendan Eich fez a primeira versão em maio de 1995, no Netscape. O protótipo saiu em dez dias.",
-      "vai_para": "c11"
-    },
-    {
-      "id": "c11",
-      "cena": "chegada",
-      "falante": "bia",
-      "emocao": "debochado",
-      "texto": "Dez dias. Imagina o que a gente faz em dez dias. Um PR.",
-      "vai_para": "c12"
-    },
-    {
-      "id": "c12",
-      "cena": "chegada",
-      "falante": "leo",
-      "emocao": "animado",
-      "texto": "Primeiro chamou Mocha, depois LiveScript, e em dezembro de 1995 virou JavaScript.",
-      "acao": "Conta nos dedos os nomes.",
-      "vai_para": "c13"
-    },
-    {
-      "id": "c13",
-      "cena": "chegada",
-      "falante": "bia",
-      "emocao": "pensativo",
-      "texto": "Depois veio o jQuery. John Resig apresentou num BarCamp em Nova York, em janeiro de 2006.",
+      "texto": "Brendan Eich fez o JavaScript em maio de 1995, no Netscape, em dez dias. Em 2006 veio o jQuery, do John Resig.",
       "vai_para": "c14"
     },
     {
@@ -378,88 +203,10 @@
       "cena": "chegada",
       "falante": "leo",
       "emocao": "empolgado",
-      "texto": "E este mês, no dia 17, o ES6 virou padrão: ECMAScript 2015! Eu já usava desde março, com transpilador.",
+      "texto": "E este mês o ES6 virou padrão: ECMAScript 2015! Eu uso desde março, com transpilador.",
       "efeito": {
         "tipo": "interjeicao",
         "valor": "!!"
-      },
-      "vai_para": "c15"
-    },
-    {
-      "id": "c15",
-      "cena": "chegada",
-      "falante": "bia",
-      "emocao": "brincalhao",
-      "texto": "O Orkut fechou ano passado, mas a comunidade 'Eu uso var por hábito' continua no meu coração.",
-      "vai_para": "c16"
-    },
-    {
-      "id": "c16",
-      "cena": "chegada",
-      "falante": "bia",
-      "emocao": "debochado",
-      "texto": "E o Marco Civil virou lei em abril do ano passado. Agora todo mundo aqui é especialista em neutralidade de rede.",
-      "vai_para": "esc2"
-    },
-    {
-      "id": "esc2",
-      "cena": "chegada",
-      "falante": "bia",
-      "emocao": "desconfiado",
-      "texto": "Você acha que dá para ser dev sem decorar framework?",
-      "escolhas": [
-        {
-          "texto": "Dá. Fundamento vence moda.",
-          "efeito": {
-            "tipo": "tom",
-            "valor": "confiante"
-          },
-          "vai_para": "c18a"
-        },
-        {
-          "texto": "Eu decoro tudo. Vai ver que dá.",
-          "efeito": {
-            "tipo": "tom",
-            "valor": "humilde"
-          },
-          "vai_para": "c18b"
-        },
-        {
-          "texto": "Só se o Leo me emprestar a cadeira ergonômica.",
-          "efeito": {
-            "tipo": "tom",
-            "valor": "brincalhao"
-          },
-          "vai_para": "c18c"
-        }
-      ]
-    },
-    {
-      "id": "c18a",
-      "cena": "chegada",
-      "falante": "bia",
-      "emocao": "orgulhoso",
-      "texto": "Fundamento vence moda. Vou colar isso no quadro.",
-      "acao": "Pega o marcador.",
-      "vai_para": "c19"
-    },
-    {
-      "id": "c18b",
-      "cena": "chegada",
-      "falante": "bia",
-      "emocao": "sincero",
-      "texto": "Decorar tudo é bom até o framework mudar. Aí você aprende de novo. Todo mundo aprende.",
-      "vai_para": "c19"
-    },
-    {
-      "id": "c18c",
-      "cena": "chegada",
-      "falante": "leo",
-      "emocao": "surpreso",
-      "texto": "A minha cadeira?! Ela é ergonômica, não é emprestável!",
-      "efeito": {
-        "tipo": "tremer",
-        "valor": "a cadeira"
       },
       "vai_para": "c19"
     },
@@ -468,7 +215,7 @@
       "cena": "chegada",
       "falante": "bia",
       "emocao": "serio",
-      "texto": "Missão: a busca do site dispara a cada letra. O servidor está chorando. Faça disparar só quando a pessoa parar de digitar.",
+      "texto": "Missão: a busca do site dispara a cada letra e o servidor está chorando. Faça disparar só quando a pessoa parar de digitar.",
       "acao": "Aponta para o 'DEBOUNCE?' riscado.",
       "ref_tarefa": "js-1",
       "vai_para": "c20"
@@ -490,27 +237,11 @@
       "cena": "chegada",
       "falante": "bia",
       "emocao": "serio",
-      "texto": "É o debounce. Uma closure guarda o timer, clearTimeout limpa o anterior, setTimeout dispara no fim. Anota aí.",
+      "texto": "É o debounce: uma closure guarda o timer, clearTimeout limpa o anterior, setTimeout dispara no fim.",
       "efeito": {
         "tipo": "zoom",
         "valor": "no quadro"
       },
-      "vai_para": "c22"
-    },
-    {
-      "id": "c22",
-      "cena": "chegada",
-      "falante": "leo",
-      "emocao": "brincalhao",
-      "texto": "No meu framework isso é um plugin de uma linha.",
-      "vai_para": "c23"
-    },
-    {
-      "id": "c23",
-      "cena": "chegada",
-      "falante": "bia",
-      "emocao": "cansado",
-      "texto": "No seu framework tudo é plugin de uma linha. E o servidor continua chorando.",
       "vai_para": "esc3"
     },
     {
@@ -535,14 +266,6 @@
             "valor": "brincalhao"
           },
           "vai_para": "c25b"
-        },
-        {
-          "texto": "Do zero, mas só se eu escrever o teste junto.",
-          "efeito": {
-            "tipo": "tom",
-            "valor": "humilde"
-          },
-          "vai_para": "c25c"
         }
       ]
     },
@@ -564,14 +287,6 @@
       "vai_para": "c26"
     },
     {
-      "id": "c25c",
-      "cena": "chegada",
-      "falante": "bia",
-      "emocao": "orgulhoso",
-      "texto": "Teste junto. Já gostei de você.",
-      "vai_para": "c26"
-    },
-    {
       "id": "c26",
       "cena": "chegada",
       "falante": "hello",
@@ -581,15 +296,6 @@
         "tipo": "piscar",
         "valor": "cursor"
       },
-      "vai_para": "c27"
-    },
-    {
-      "id": "c27",
-      "cena": "chegada",
-      "falante": "bia",
-      "emocao": "sincero",
-      "texto": "Quando eu comecei, ninguém explicava o porquê. Hoje eu explico. É o meu PR de todo dia.",
-      "acao": "Olha para o quadro, sem rir.",
       "vai_para": "q1"
     },
     {
@@ -597,7 +303,7 @@
       "cena": "cartoes",
       "falante": "narracao",
       "emocao": "neutro",
-      "texto": "Quem foi: Brendan Eich (JavaScript, 1995). Escreveu o primeiro protótipo do JavaScript em cerca de dez dias, em maio de 1995, no Netscape. A linguagem se chamou Mocha, depois LiveScript e, em dezembro de 1995, JavaScript.",
+      "texto": "Quem foi: Brendan Eich (JavaScript, 1995). Escreveu o primeiro protótipo em cerca de dez dias, em maio de 1995, no Netscape. Era Mocha, depois LiveScript e, em dezembro, JavaScript.",
       "cartao": "eich",
       "midia": "silhueta",
       "vai_para": "q2"
@@ -607,7 +313,7 @@
       "cena": "cartoes",
       "falante": "narracao",
       "emocao": "neutro",
-      "texto": "Quem foi: John Resig (jQuery, 2006). Apresentou a biblioteca jQuery no BarCamp de Nova York, em janeiro de 2006. A versão 1.0 saiu em agosto do mesmo ano.",
+      "texto": "Quem foi: John Resig (jQuery, 2006). Apresentou a biblioteca no BarCamp de Nova York, em janeiro de 2006.",
       "cartao": "resig",
       "midia": "logo",
       "vai_para": "fim"
@@ -659,7 +365,7 @@
       "fonte": "https://www.webdesignmuseum.org/gallery/jquery-2006",
       "vivo": null,
       "nos": [
-        "c13",
+        "c10",
         "q2"
       ]
     }
@@ -676,34 +382,13 @@
       ]
     },
     {
-      "id": "a2",
-      "tipo": "evento",
-      "ano": 2014,
-      "fato": "O Marco Civil da Internet (Lei 12.965) é de 23 de abril de 2014 e fixa princípios como neutralidade da rede, privacidade e liberdade de expressão.",
-      "fonte": "https://planalto.gov.br/ccivil_03/_Ato2011-2014/2014/Lei/L12965.htm",
-      "nos": [
-        "c16"
-      ]
-    },
-    {
-      "id": "a3",
-      "tipo": "cultura",
-      "ano": 2014,
-      "fato": "O Google encerrou o Orkut em 30 de setembro de 2014.",
-      "fonte": "https://martech.org/google-closing-down-orkut/",
-      "nos": [
-        "c15"
-      ]
-    },
-    {
       "id": "a4",
       "tipo": "fato",
       "ano": 1995,
       "fato": "O primeiro protótipo do JavaScript foi escrito em cerca de dez dias, em maio de 1995; o nome JavaScript veio em dezembro de 1995.",
       "fonte": "https://www.oreilly.com/library/view/speaking-javascript/9781449365028/ch04.html",
       "nos": [
-        "c10",
-        "c12"
+        "c10"
       ]
     },
     {
@@ -713,7 +398,7 @@
       "fato": "John Resig apresentou o jQuery no BarCamp de Nova York em janeiro de 2006; a versão 1.0 saiu em agosto de 2006.",
       "fonte": "https://www.webdesignmuseum.org/gallery/jquery-2006",
       "nos": [
-        "c13"
+        "c10"
       ]
     },
     {

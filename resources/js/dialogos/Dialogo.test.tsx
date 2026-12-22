@@ -186,7 +186,7 @@ describe('escolhas', () => {
     it('a resposta escolhida entra no histórico', () => {
         ateAEscolha();
         apertar('2');
-        fireEvent.click(screen.getByRole('button', { name: 'Histórico' }));
+        fireEvent.click(screen.getByRole('button', { name: 'Histórico das falas' }));
 
         const historico = screen.getByRole('region', { name: 'Histórico das falas' });
         expect(historico).toHaveTextContent('Dezembro de 1985.');
@@ -198,7 +198,7 @@ describe('escolhas', () => {
 
     it('com o histórico aberto, Enter não avança o diálogo', () => {
         montar();
-        fireEvent.click(screen.getByRole('button', { name: 'Histórico' }));
+        fireEvent.click(screen.getByRole('button', { name: 'Histórico das falas' }));
         apertar('Enter');
         expect(texto()).toBe(''); // continua no começo: nada foi completado
     });
@@ -333,6 +333,17 @@ describe('dono único dos efeitos de tela', () => {
         expect(container.querySelector('.dialogo-tela')).toHaveAttribute('data-tremer');
     });
 
+    it('H abre e fecha o histórico, e Esc pula tudo', () => {
+        const { onFim } = montar();
+        fireEvent.keyDown(window, { key: 'h' });
+        expect(screen.getByRole('region', { name: 'Histórico das falas' })).toBeInTheDocument();
+        fireEvent.keyDown(window, { key: 'Escape' });
+        expect(screen.queryByRole('region', { name: 'Histórico das falas' })).not.toBeInTheDocument();
+        expect(onFim).not.toHaveBeenCalled();
+        fireEvent.keyDown(window, { key: 'Escape' });
+        expect(onFim).toHaveBeenCalledTimes(1);
+    });
+
     it('a cobertura vale por cena do nó', () => {
         const { container } = montar({ efeitosDoPalco: (cena) => (cena === 'saida' ? TODOS() : []) });
         passar();
@@ -343,10 +354,10 @@ describe('dono único dos efeitos de tela', () => {
         expect(cenas).toContain('saida');
     });
 
-    it('há um só botão de som, na barra, que também fica visível durante a ida', () => {
+    it('há um só botão de som, nos controles do canto, que também fica visível durante a ida', () => {
         const { container, rerender } = montar();
         expect(screen.getAllByRole('button', { name: /^Som:/ })).toHaveLength(1);
-        expect(container.querySelector('.dialogo-barra')).toContainElement(screen.getByRole('button', { name: /^Som:/ }));
+        expect(container.querySelector('.dialogo-controles')).toContainElement(screen.getByRole('button', { name: /^Som:/ }));
 
         rerender(
             <Dialogo roteiro={roteiroDeExemplo()} reduzirMovimento={false} oculto onFim={vi.fn()}>

@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 import { depuracao } from './depuracao';
+import { RITMO_DA_IDA } from './ritmo';
 
 export interface Ida {
-    /** Segundos desde o começo da ida. */
+    /** Segundos da linha do tempo da ida (a ida real dura `duracao / RITMO_DA_IDA`). */
     t: number;
     terminou: boolean;
     pular(): void;
@@ -37,7 +38,7 @@ export function useIda(duracao: number, reduzir: boolean, onFim: () => void): Id
             // dt limitado: aba escondida não faz a cena pular adiante.
             const dt = Math.min(0.1, (agora - anterior) / 1000);
             anterior = agora;
-            if (!depuracao.congelar) atual += dt * depuracao.velocidade;
+            if (!depuracao.congelar) atual += dt * depuracao.velocidade * RITMO_DA_IDA;
             if (atual >= duracao) {
                 setT(duracao);
                 terminar();

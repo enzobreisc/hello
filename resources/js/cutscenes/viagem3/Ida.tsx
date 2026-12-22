@@ -9,7 +9,7 @@ import Agencia2000 from './Agencia2000';
 import Loja2005 from './Loja2005';
 
 /**
- * Ida da viagem 3 (2000 -> 2005), 32 s. Roteiro visual:
+ * Ida da viagem 3 (2000 -> 2005), linha do tempo de 32 s (dura 10.7 s com RITMO_DA_IDA). Roteiro visual:
  * 0-4,5  a agência de noite; a câmera entra no CRT.
  * 4,5-10 o discador de 2000: "Discando...", o aperto de mão do modem desenhado
  *        como uma onda, e o contador de pulsos.

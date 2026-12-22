@@ -229,8 +229,8 @@ def validar(nome, d, meta, r):
     if len(set(ids)) != len(ids):
         r.erro(A, "ids de nós duplicados: " + ", ".join(sorted({i for i in ids if ids.count(i) > 1})))
     por_id = {n.get("id"): n for n in nos}
-    if not 25 <= len(nos) <= 70:
-        r.erro(A, f"quantidade de nós {len(nos)} fora de 25-70")
+    if not 12 <= len(nos) <= 30:
+        r.erro(A, f"quantidade de nós {len(nos)} fora de 12-30")
     if d["inicio"] not in por_id:
         r.erro(A, f"inicio '{d['inicio']}' não existe")
 
@@ -338,17 +338,17 @@ def validar(nome, d, meta, r):
 
     if n_acao < len(nos) * 0.25:
         r.erro(A, f"poucas didascálias: {n_acao}/{len(nos)} nós com acao (mínimo 25%)")
-    if n_efeito < 8:
-        r.erro(A, f"poucos efeitos de cena: {n_efeito} (mínimo 8)")
-    if n_hello < 5:
-        r.erro(A, f"Hello fala em só {n_hello} nós (mínimo 5)")
+    if n_efeito < 5:
+        r.erro(A, f"poucos efeitos de cena: {n_efeito} (mínimo 5)")
+    if n_hello < 4:
+        r.erro(A, f"Hello fala em só {n_hello} nós (mínimo 4)")
     for qid in quem:
         if cartoes.get(qid, 0) != 1:
             r.erro(A, f"quem_foi '{qid}' precisa de exatamente 1 nó-cartão (achei {cartoes.get(qid, 0)})")
-    if meta["tipo"] in ("viagem", "ponte") and not 2 <= n_escolhas <= 3:
-        r.erro(A, f"pontos de escolha: {n_escolhas} (esperado 2 a 3)")
-    if meta["tipo"] not in ("viagem", "ponte") and not 1 <= n_escolhas <= 3:
-        r.erro(A, f"pontos de escolha: {n_escolhas} (esperado 1 a 3)")
+    if meta["tipo"] in ("viagem", "ponte") and not 1 <= n_escolhas <= 2:
+        r.erro(A, f"pontos de escolha: {n_escolhas} (esperado 1 a 2)")
+    if meta["tipo"] not in ("viagem", "ponte") and not 1 <= n_escolhas <= 2:
+        r.erro(A, f"pontos de escolha: {n_escolhas} (esperado 1 a 2)")
     if len(terminais) != 1:
         r.erro(A, f"deve haver exatamente 1 nó final (vai_para: null); achei {len(terminais)}: {terminais}")
 
@@ -436,8 +436,8 @@ def validar(nome, d, meta, r):
 
     # anotações históricas (só com fonte)
     anot = d["anotacoes_historicas"]
-    if len(anot) < 5:
-        r.erro(A, f"anotacoes_historicas: mínimo 5, achei {len(anot)}")
+    if len(anot) < 2:
+        r.erro(A, f"anotacoes_historicas: mínimo 2, achei {len(anot)}")
     aids = set()
     for a in anot:
         for k in ("id", "fato", "fonte", "tipo"):

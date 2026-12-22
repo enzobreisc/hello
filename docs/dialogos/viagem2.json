@@ -80,7 +80,7 @@
       "cena": "saida",
       "falante": "narracao",
       "emocao": "neutro",
-      "texto": "Fim de 1989. O laboratório está vazio, o ventilador de teto gira sozinho. O último erro de memória acabou de ser achado.",
+      "texto": "Fim de 1989. O laboratório está vazio e o ventilador de teto gira sozinho. O último erro de memória acabou de ser achado.",
       "efeito": {
         "tipo": "som",
         "valor": "ventilador, disquete girando"
@@ -92,7 +92,7 @@
       "cena": "saida",
       "falante": "hello",
       "emocao": "animado",
-      "texto": "achei os dois: o código lia p->prox depois do free(p), e ninguém dava free no nome. por isso travava às vezes e vazava sempre.",
+      "texto": "achei os dois: lia p->prox depois do free(p), e ninguém dava free no nome. por isso travava às vezes e vazava sempre.",
       "acao": "Letras minúsculas, apressadas.",
       "efeito": {
         "tipo": "interjeicao",
@@ -106,25 +106,8 @@
       "cena": "saida",
       "falante": "vania",
       "emocao": "debochado",
-      "texto": "Dois erros, uma lição: quem aloca, libera. Quem libera, não lê depois. Anota... não, essa frase é da professora.",
+      "texto": "Dois erros, uma lição: quem aloca, libera, e quem libera não lê depois. Eu vou programar em C no banco do Seu Orestes, de gravata.",
       "acao": "Estala os dedos e fecha o compilador.",
-      "vai_para": "s04"
-    },
-    {
-      "id": "s04",
-      "cena": "saida",
-      "falante": "hello",
-      "emocao": "orgulhoso",
-      "texto": "memória: 640k e nenhum byte perdido. impressionante, né?",
-      "vai_para": "s05"
-    },
-    {
-      "id": "s05",
-      "cena": "saida",
-      "falante": "vania",
-      "emocao": "sincero",
-      "texto": "Eu vou para o banco do Seu Orestes. Programar em C, de gravata. A vida adulta tem um defeito: é sem disquete emprestado.",
-      "acao": "Guarda os disquetes na pasta, um por um.",
       "vai_para": "esc1"
     },
     {
@@ -141,14 +124,6 @@
             "valor": "curioso"
           },
           "vai_para": "s07a"
-        },
-        {
-          "texto": "Obrigado por compilar antes de opinar.",
-          "efeito": {
-            "tipo": "tom",
-            "valor": "caloroso"
-          },
-          "vai_para": "s07b"
         },
         {
           "texto": "Quem vai me monitorar agora, o Seu Orestes?",
@@ -170,15 +145,6 @@
       "vai_para": "s08"
     },
     {
-      "id": "s07b",
-      "cena": "saida",
-      "falante": "vania",
-      "emocao": "envergonhado",
-      "texto": "Opinei mesmo assim. Foi de coração.",
-      "acao": "Desvia o olhar para a janela.",
-      "vai_para": "s08"
-    },
-    {
       "id": "s07c",
       "cena": "saida",
       "falante": "vania",
@@ -195,29 +161,12 @@
       "cena": "saida",
       "falante": "vania",
       "emocao": "orgulhoso",
-      "texto": "Leva isto. Disquete de 5¼, etiqueta à mão: 'hello.c, NÃO FORMATAR'. Nunca dei isso a ninguém.",
+      "texto": "Leva isto: um disquete de 5¼, etiqueta à mão, \"hello.c, NÃO FORMATAR\". Nunca dei isso a ninguém.",
       "acao": "Estende o disquete com as duas mãos.",
       "efeito": {
         "tipo": "objeto",
         "valor": "disquete com etiqueta escrita à caneta"
       },
-      "vai_para": "s09"
-    },
-    {
-      "id": "s09",
-      "cena": "saida",
-      "falante": "hello",
-      "emocao": "preocupado",
-      "texto": "mas isso é só 360 quilobytes...",
-      "vai_para": "s10"
-    },
-    {
-      "id": "s10",
-      "cena": "saida",
-      "falante": "vania",
-      "emocao": "serio",
-      "texto": "É tudo o que você precisa. Inclusive o final do hello.",
-      "acao": "Fecha a porta do laboratório.",
       "vai_para": "s11"
     },
     {
@@ -225,7 +174,7 @@
       "cena": "saida",
       "falante": "narracao",
       "emocao": "neutro",
-      "texto": "Os anos passam depressa. O disquete vira CD, o CD vira modem de cinquenta e seis mil. A luz do ventilador vira janela de agência.",
+      "texto": "Os anos passam: o disquete vira CD, o CD vira modem de 56 mil, a luz do ventilador vira janela de agência.",
       "efeito": {
         "tipo": "tela",
         "valor": "fusão: mesa do laboratório vira mesa de escritório"
@@ -237,7 +186,7 @@
       "cena": "chegada",
       "falante": "narracao",
       "emocao": "neutro",
-      "texto": "Agosto de 2000. Agência de sites em uma casa velha de São Paulo. Pizza fria, monitor de tubo, telefone fixo ligado ao modem.",
+      "texto": "Agosto de 2000. Agência de sites numa casa velha de São Paulo: pizza fria, monitor de tubo, modem no telefone fixo.",
       "efeito": {
         "tipo": "som",
         "valor": "teclado, telefone ocupado, ventilador de servidor"
@@ -261,29 +210,8 @@
       "cena": "chegada",
       "falante": "kelly",
       "emocao": "debochado",
-      "texto": "Sessenta e quatro mega! O meu notebook tem cento e vinte e oito e eu ainda travo para abrir o Photoshop.",
+      "texto": "Sessenta e quatro mega! O meu notebook tem cento e vinte e oito e ainda trava no Photoshop. Sou a Kelly, aqui tudo é pra ontem.",
       "acao": "Gira a cadeira sem tirar os olhos da tela.",
-      "vai_para": "c04"
-    },
-    {
-      "id": "c04",
-      "cena": "chegada",
-      "falante": "hello",
-      "emocao": "envergonhado",
-      "texto": "...",
-      "efeito": {
-        "tipo": "interjeicao",
-        "valor": "..."
-      },
-      "vai_para": "c05"
-    },
-    {
-      "id": "c05",
-      "cena": "chegada",
-      "falante": "kelly",
-      "emocao": "animado",
-      "texto": "Kelly. Desenvolvedora. Aqui tudo é pra ontem. Todo cliente quer virar ponto-com: pizzaria com carrinho, dentista com chat.",
-      "acao": "Bate o relógio de pulso na mesa.",
       "vai_para": "c06"
     },
     {
@@ -291,28 +219,12 @@
       "cena": "chegada",
       "falante": "rubao",
       "emocao": "empolgado",
-      "texto": "FALA, MADRUGADA! AQUI É O RUBÃO, DIRETO DA SALA 7!",
+      "texto": "FALA, MADRUGADA! AQUI É O RUBÃO, DIRETO DA SALA 7! O provedor agora é comigo, mas o grito eu mantive.",
       "acao": "Entra com um microfone imaginário.",
       "efeito": {
         "tipo": "interjeicao",
         "valor": "!!"
       },
-      "vai_para": "c07"
-    },
-    {
-      "id": "c07",
-      "cena": "chegada",
-      "falante": "kelly",
-      "emocao": "cansado",
-      "texto": "Rubão fechou a BBS e agora cuida do provedor. Ele só fala assim. Sempre.",
-      "vai_para": "c08"
-    },
-    {
-      "id": "c08",
-      "cena": "chegada",
-      "falante": "rubao",
-      "emocao": "sincero",
-      "texto": "Fechei a Sala 7 ano passado. Mas o hábito de anunciar cada visitante que entra, esse eu mantive.",
       "vai_para": "c09"
     },
     {
@@ -320,7 +232,7 @@
       "cena": "chegada",
       "falante": "rubao",
       "emocao": "empolgado",
-      "texto": "SABE QUEM INVENTOU A BBS? DOIS COLEGAS DE UM CLUBE DE COMPUTAÇÃO DE CHICAGO. WARD CHRISTENSEN E RANDY SUESS! NO COMEÇO DE 1978, NUMA NEVASCA!",
+      "texto": "SABE QUEM INVENTOU A BBS? O WARD CHRISTENSEN, NO COMEÇO DE 1978, NUMA NEVASCA DE CHICAGO!",
       "acao": "Aponta para um pôster emoldurado na parede.",
       "vai_para": "c10"
     },
@@ -334,132 +246,6 @@
         "tipo": "objeto",
         "valor": "pôster na parede"
       },
-      "vai_para": "c11"
-    },
-    {
-      "id": "c11",
-      "cena": "chegada",
-      "falante": "kelly",
-      "emocao": "debochado",
-      "texto": "Ele conta isso toda terça. Eu já sei o fim.",
-      "vai_para": "c12"
-    },
-    {
-      "id": "c12",
-      "cena": "chegada",
-      "falante": "rubao",
-      "emocao": "animado",
-      "texto": "E AQUI NO BRASIL? O IBASE DO BETINHO LIGOU UM SERVIDOR EM JULHO DE 1989 E ABRIU O ALTERNEX PARA AS ONGS! FOI O COMEÇO!",
-      "vai_para": "c13"
-    },
-    {
-      "id": "c13",
-      "cena": "chegada",
-      "falante": "kelly",
-      "emocao": "animado",
-      "texto": "Depois a Embratel abriu de vez em 95, em 96 vieram o UOL e o BOL, em 98 a Locaweb. E agora o cliente pergunta se dá para ter site até sexta.",
-      "vai_para": "c14"
-    },
-    {
-      "id": "c14",
-      "cena": "chegada",
-      "falante": "rubao",
-      "emocao": "brincalhao",
-      "texto": "E O PULSO, KELLY? DEPOIS DA MEIA-NOITE É UM PULSO SÓ!",
-      "efeito": {
-        "tipo": "interjeicao",
-        "valor": "!"
-      },
-      "vai_para": "c15"
-    },
-    {
-      "id": "c15",
-      "cena": "chegada",
-      "falante": "kelly",
-      "emocao": "cansado",
-      "texto": "Por isso a gente sobe site de madrugada. A conta de telefone do Rubão é metade do orçamento da empresa.",
-      "vai_para": "c16"
-    },
-    {
-      "id": "c16",
-      "cena": "chegada",
-      "falante": "hello",
-      "emocao": "curioso",
-      "texto": "o que é um pulso?",
-      "vai_para": "c17"
-    },
-    {
-      "id": "c17",
-      "cena": "chegada",
-      "falante": "rubao",
-      "emocao": "serio",
-      "texto": "Unidade da conta de telefone. Cada ligação discada gasta pulsos. De madrugada, cobra um só, não importa se você fica até o dia clarear.",
-      "vai_para": "esc2"
-    },
-    {
-      "id": "esc2",
-      "cena": "chegada",
-      "falante": "rubao",
-      "emocao": "empolgado",
-      "texto": "AGORA ME DIZ, JOGADOR: BBS OU WEB? QUEM VENCE?",
-      "escolhas": [
-        {
-          "texto": "Web. Não tem nem comparação.",
-          "efeito": {
-            "tipo": "tom",
-            "valor": "confiante"
-          },
-          "vai_para": "c19a"
-        },
-        {
-          "texto": "Os dois. Muita gente aprendeu na BBS.",
-          "efeito": {
-            "tipo": "tom",
-            "valor": "caloroso"
-          },
-          "vai_para": "c19b"
-        },
-        {
-          "texto": "Vence quem gastar menos pulso.",
-          "efeito": {
-            "tipo": "tom",
-            "valor": "brincalhao"
-          },
-          "vai_para": "c19c"
-        }
-      ]
-    },
-    {
-      "id": "c19a",
-      "cena": "chegada",
-      "falante": "rubao",
-      "emocao": "triste",
-      "texto": "...A SALA 7 AINDA ESTÁ NO MEU CORAÇÃO.",
-      "efeito": {
-        "tipo": "interjeicao",
-        "valor": "..."
-      },
-      "vai_para": "c20"
-    },
-    {
-      "id": "c19b",
-      "cena": "chegada",
-      "falante": "rubao",
-      "emocao": "animado",
-      "texto": "ISSO! UMA FRASE DIGNA DE VINHETA!",
-      "acao": "Aponta o dedo, vitorioso.",
-      "vai_para": "c20"
-    },
-    {
-      "id": "c19c",
-      "cena": "chegada",
-      "falante": "rubao",
-      "emocao": "surpreso",
-      "texto": "O GAROTO É PERIGOSO!",
-      "efeito": {
-        "tipo": "zoom",
-        "valor": "no rosto dele"
-      },
       "vai_para": "c20"
     },
     {
@@ -467,23 +253,7 @@
       "cena": "chegada",
       "falante": "kelly",
       "emocao": "serio",
-      "texto": "Chega de história. Cliente novo precisa de um formulário 'Fale conosco'. Em PHP.",
-      "vai_para": "c21"
-    },
-    {
-      "id": "c21",
-      "cena": "chegada",
-      "falante": "kelly",
-      "emocao": "debochado",
-      "texto": "A versão 4 saiu em maio. Todo mundo está migrando. Eu migrei na segunda e me arrependi na terça.",
-      "vai_para": "c22"
-    },
-    {
-      "id": "c22",
-      "cena": "chegada",
-      "falante": "hello",
-      "emocao": "curioso",
-      "texto": "php?",
+      "texto": "Chega de história. O cliente novo quer um \"Fale conosco\" em PHP. A versão 4 saiu em maio e eu migrei na segunda e me arrependi na terça.",
       "vai_para": "c23"
     },
     {
@@ -491,7 +261,7 @@
       "cena": "chegada",
       "falante": "rubao",
       "emocao": "serio",
-      "texto": "Começou em 1995, com uns scripts de Rasmus Lerdorf para contar quem visitava o currículo dele na rede. Virou linguagem.",
+      "texto": "O PHP nasceu em 1995, de uns scripts do Rasmus Lerdorf para contar quem visitava o currículo dele na rede.",
       "vai_para": "c24"
     },
     {
@@ -499,7 +269,7 @@
       "cena": "chegada",
       "falante": "kelly",
       "emocao": "serio",
-      "texto": "Missão: um formulário. Recebe o nome e cumprimenta. Vazio não vale. E o nome não pode virar HTML, senão o cliente leva um script na cara.",
+      "texto": "Missão: um formulário que recebe o nome e cumprimenta. O nome não pode virar HTML, senão o cliente leva um script na cara.",
       "acao": "Escreve htmlspecialchars em um post-it amarelo.",
       "ref_tarefa": "php-1",
       "vai_para": "c25"
@@ -513,75 +283,6 @@
       "efeito": {
         "tipo": "tremer",
         "valor": "a tela inteira"
-      },
-      "vai_para": "c26"
-    },
-    {
-      "id": "c26",
-      "cena": "chegada",
-      "falante": "kelly",
-      "emocao": "serio",
-      "texto": "Por isso o htmlspecialchars(). Anota aí.",
-      "vai_para": "esc3"
-    },
-    {
-      "id": "esc3",
-      "cena": "chegada",
-      "falante": "kelly",
-      "emocao": "serio",
-      "texto": "É pra ontem. Dá?",
-      "escolhas": [
-        {
-          "texto": "Antes da pizza esfriar de novo.",
-          "efeito": {
-            "tipo": "tom",
-            "valor": "confiante"
-          },
-          "vai_para": "c28a"
-        },
-        {
-          "texto": "Dá, se alguém revisar depois.",
-          "efeito": {
-            "tipo": "tom",
-            "valor": "humilde"
-          },
-          "vai_para": "c28b"
-        },
-        {
-          "texto": "Pra ontem como? Qual é o prazo real?",
-          "efeito": {
-            "tipo": "tom",
-            "valor": "curioso"
-          },
-          "vai_para": "c28c"
-        }
-      ]
-    },
-    {
-      "id": "c28a",
-      "cena": "chegada",
-      "falante": "kelly",
-      "emocao": "animado",
-      "texto": "Gostei. Você já tem cara de quem trabalha aqui.",
-      "vai_para": "c29"
-    },
-    {
-      "id": "c28b",
-      "cena": "chegada",
-      "falante": "kelly",
-      "emocao": "sincero",
-      "texto": "Eu reviso. Eu sempre revisei o primeiro de todo mundo.",
-      "vai_para": "c29"
-    },
-    {
-      "id": "c28c",
-      "cena": "chegada",
-      "falante": "kelly",
-      "emocao": "debochado",
-      "texto": "Prazo real? Hoje às seis. O cliente achou que era brincadeira.",
-      "efeito": {
-        "tipo": "tremer",
-        "valor": "a agência"
       },
       "vai_para": "c29"
     },
@@ -602,7 +303,7 @@
       "cena": "chegada",
       "falante": "rubao",
       "emocao": "sincero",
-      "texto": "O SEGREDO DA BBS ERA O ANÚNCIO: 'ENTROU ALGUÉM!'. NA WEB NINGUÉM AVISA. MAS EU ESTOU AQUI. ENTROU ALGUÉM!",
+      "texto": "O SEGREDO DA BBS ERA O ANÚNCIO: \"ENTROU ALGUÉM!\". NA WEB NINGUÉM AVISA. MAS EU ESTOU AQUI. ENTROU ALGUÉM!",
       "acao": "Fala baixo, só dessa vez.",
       "vai_para": "q1"
     },
@@ -611,29 +312,9 @@
       "cena": "cartoes",
       "falante": "narracao",
       "emocao": "neutro",
-      "texto": "Quem foi: Ward Christensen (CBBS, 1978). Cuidou do software do CBBS, a primeira BBS por discagem, posta no ar em Chicago em 16 de fevereiro de 1978, com Randy Suess. Também criou o protocolo XMODEM.",
+      "texto": "Quem foi: Ward Christensen (CBBS, 1978). Cuidou do software da primeira BBS por discagem, no ar em Chicago em 16 de fevereiro de 1978. Também criou o XMODEM.",
       "cartao": "christensen",
       "midia": "silhueta",
-      "vai_para": "q2"
-    },
-    {
-      "id": "q2",
-      "cena": "cartoes",
-      "falante": "narracao",
-      "emocao": "neutro",
-      "texto": "Quem foi: Randy Suess (1945–2019). Cuidou do hardware do CBBS, a primeira BBS por discagem, em Chicago, em 1978. Os dois eram do clube de computação CACHE.",
-      "cartao": "suess",
-      "midia": "silhueta",
-      "vai_para": "q3"
-    },
-    {
-      "id": "q3",
-      "cena": "cartoes",
-      "falante": "narracao",
-      "emocao": "neutro",
-      "texto": "Quem foi: Herbert de Souza, o Betinho (Ibase, 1989). Cofundador do Ibase com Carlos Afonso. Em julho de 1989 o Ibase ligou um servidor Unix e abriu o AlterNex, com acesso por discagem para entidades da sociedade civil.",
-      "cartao": "betinho",
-      "midia": "logo",
       "vai_para": "q4"
     },
     {
@@ -641,7 +322,7 @@
       "cena": "cartoes",
       "falante": "narracao",
       "emocao": "neutro",
-      "texto": "Quem foi: Rasmus Lerdorf (PHP/FI, 1995). Criou o PHP/FI em 1995, a princípio como scripts em Perl para contar as visitas ao seu currículo online. A equipe lançou o PHP 3 em junho de 1998 e o PHP 4 em maio de 2000.",
+      "texto": "Quem foi: Rasmus Lerdorf (PHP/FI, 1995). Criou o PHP/FI em 1995, a princípio como scripts para contar as visitas ao seu currículo online.",
       "cartao": "lerdorf",
       "midia": "silhueta",
       "vai_para": "fim"
@@ -682,38 +363,6 @@
       ]
     },
     {
-      "id": "suess",
-      "nome": "Randy Suess",
-      "aliases": [
-        "Randy Suess",
-        "Suess"
-      ],
-      "anos": "1945–2019",
-      "contribuicao": "Cuidou do hardware do CBBS, a primeira BBS por discagem, em Chicago, em 1978. Os dois eram do clube de computação CACHE.",
-      "fonte": "https://en.wikipedia.org/wiki/Randy_Suess",
-      "vivo": false,
-      "nos": [
-        "c09",
-        "q2"
-      ]
-    },
-    {
-      "id": "betinho",
-      "nome": "Herbert de Souza, o Betinho",
-      "aliases": [
-        "Betinho",
-        "Herbert de Souza"
-      ],
-      "anos": "Ibase, 1989",
-      "contribuicao": "Cofundador do Ibase com Carlos Afonso. Em julho de 1989 o Ibase ligou um servidor Unix e abriu o AlterNex, com acesso por discagem para entidades da sociedade civil.",
-      "fonte": "https://www2.senado.leg.br/jspui/bitstream/id/390130/1/noticia.htm",
-      "vivo": false,
-      "nos": [
-        "c12",
-        "q3"
-      ]
-    },
-    {
       "id": "lerdorf",
       "nome": "Rasmus Lerdorf",
       "aliases": [
@@ -749,7 +398,7 @@
       "fato": "Em 18 de julho de 1989 o Ibase ligou um servidor Unix com acesso por discagem a entidades da sociedade civil, o AlterNex, considerado um marco inicial da internet no Brasil.",
       "fonte": "https://www2.senado.leg.br/jspui/bitstream/id/390130/1/noticia.htm",
       "nos": [
-        "c12"
+        "c09"
       ]
     },
     {
@@ -759,7 +408,7 @@
       "fato": "O serviço comercial de internet da Embratel passou a operar de forma definitiva em maio de 1995; o CGI.br foi criado por portaria interministerial em 31 de maio de 1995.",
       "fonte": "https://www.minhaconexao.com.br/blog/internet/historia-da-internet",
       "nos": [
-        "c13"
+        "c09"
       ]
     },
     {
@@ -769,7 +418,7 @@
       "fato": "O BOL (Grupo Abril) foi lançado em 25 de abril de 1996 e o UOL (Grupo Folha) em 28 de abril de 1996.",
       "fonte": "https://exame.com/tecnologia/bol-vs-uol-a-disputa-que-moldou-a-internet-brasileira-nos-anos-2000/",
       "nos": [
-        "c13"
+        "c09"
       ]
     },
     {
@@ -779,7 +428,7 @@
       "fato": "A Locaweb começou em 1998, com um servidor em uma sala e investimento inicial de R$ 30 mil.",
       "fonte": "https://ri.lwsa.tech/en/company/history/",
       "nos": [
-        "c13"
+        "c09"
       ]
     },
     {
@@ -789,19 +438,8 @@
       "fato": "O PHP 3 foi anunciado em junho de 1998 e o PHP 4 foi lançado oficialmente em maio de 2000.",
       "fonte": "https://www.php.net/manual/pt_BR/history.php.php",
       "nos": [
-        "c21",
+        "c20",
         "c23"
-      ]
-    },
-    {
-      "id": "a7",
-      "tipo": "cultura",
-      "ano": 2000,
-      "fato": "Na discada, o horário reduzido (0h às 6h) cobrava apenas um pulso por ligação, qualquer que fosse a duração, segundo o Idec.",
-      "fonte": "https://www.congressoemfoco.com.br/noticia/91375/o-que-muda-na-cobranca-do-telefone",
-      "nos": [
-        "c14",
-        "c17"
       ]
     }
   ]

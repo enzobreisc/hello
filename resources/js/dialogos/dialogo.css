@@ -7,19 +7,17 @@
     --d-suave: var(--hello-cor-texto-suave, #b9bcc8);
     --d-ambar: var(--hello-cor-ambar, #ffb23e);
     position: relative;
-    display: flex;
-    flex-direction: column;
     height: 100%;
     min-height: 0;
+    overflow: hidden;
     color: var(--d-texto);
     font-family: var(--fonte-ui, 'Space Grotesk', system-ui, sans-serif);
     background: var(--d-fundo-cena);
 }
 
 .dialogo-tela {
-    position: relative;
-    flex: 1;
-    min-height: 420px;
+    position: absolute;
+    inset: 0;
     overflow: hidden;
     transform-origin: 50% 70%;
 }
@@ -32,10 +30,15 @@
     place-items: center;
 }
 
-/* Palcos de proporção fixa (o Quadro de 16:10 da abertura e das viagens 1 e 2) cabem inteiros no espaço do palco:
-   sem isto o quadro passa da altura e a faixa da ida, com o botão "Pular", fica cortada atrás da barra. */
-.dialogo-palco > :is(.hp-entra, .hp-quadro) {
-    width: min(100cqw, 160cqh);
+/* Tela cheia: o palco ocupa toda a janela. O Quadro (abertura e viagens 1 e 2) e o Estagio (as outras)
+   cobrem o espaço e cortam as sobras do cenário, sem barras nas laterais. */
+.dialogo-palco > :is(.hp-entra, .hp-quadro, .pp-palco) {
+    width: 100%;
+    height: 100%;
+}
+
+.dialogo-palco > .hp-entra > .hp-quadro {
+    height: 100%;
 }
 
 /* --- Efeitos de nó (só com movimento permitido; o React nem marca os atributos se reduzido) --- */
@@ -95,18 +98,19 @@
     display: flex;
     flex-direction: column;
     gap: 12px;
-    max-width: 1040px;
+    max-width: 1440px;
     margin: 0 auto;
-    padding: 16px;
+    padding: 0 clamp(16px, 3vw, 48px) clamp(14px, 2.4vh, 28px);
 }
+
 
 .dialogo-caixa {
     position: relative;
     display: flex;
     align-items: flex-end;
     gap: 16px;
-    min-height: 150px;
-    padding: 20px 20px 16px;
+    min-height: 120px;
+    padding: 18px 20px 14px;
     border: 3px solid var(--cor-falante, var(--d-suave));
     border-radius: 14px;
     background: var(--d-superficie);
@@ -268,41 +272,75 @@
     color: var(--d-texto);
 }
 
-/* --- Barra de ferramentas e histórico --- */
-.dialogo-barra {
+/* --- Controles mínimos no canto da tela e histórico --- */
+.dialogo-controles {
+    position: absolute;
+    top: clamp(8px, 1.6vh, 18px);
+    right: clamp(8px, 1.6vw, 20px);
+    z-index: 5;
     display: flex;
-    justify-content: flex-end;
-    gap: 8px;
-    padding: 8px 16px;
-    border-top: 1px solid var(--d-linha);
-    background: #101218;
+    align-items: center;
+    gap: 6px;
 }
 
 .dialogo-ferramenta {
+    display: inline-grid;
+    place-items: center;
+    min-width: 44px;
     min-height: 44px;
-    padding: 0 16px;
-    border: 1px solid var(--hello-cor-contorno-fantasma, #6b7080);
-    border-radius: 6px;
-    background: transparent;
+    padding: 0 12px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    background: rgb(7 9 13 / 0.45);
     color: var(--d-texto);
-    font: 600 15px var(--fonte-ui, system-ui, sans-serif);
+    font: 600 14px var(--fonte-ui, system-ui, sans-serif);
+    opacity: 0.55;
     cursor: pointer;
+    transition: opacity 0.2s, background 0.2s, border-color 0.2s;
+}
+
+.dialogo-ferramenta svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentcolor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.dialogo-controles:hover .dialogo-ferramenta,
+.dialogo-ferramenta:focus-visible,
+.dialogo-ferramenta[aria-expanded='true'] {
+    opacity: 1;
+    background: rgb(7 9 13 / 0.8);
+    border-color: var(--hello-cor-contorno-fantasma, #6b7080);
+}
+
+/* O histórico só aparece quando o mouse passa pelo canto (ou com o foco); o atalho é a tecla H. */
+.dialogo-ferramenta--historico {
+    opacity: 0;
 }
 
 .dialogo-ferramenta:disabled {
-    opacity: 0.5;
+    opacity: 0.3;
     cursor: default;
+}
+
+.dialogo-historico .dialogo-ferramenta {
+    opacity: 1;
+    border-color: var(--hello-cor-contorno-fantasma, #6b7080);
 }
 
 .dialogo-historico {
     position: absolute;
     top: 0;
     right: 0;
-    bottom: 56px;
+    bottom: 0;
     z-index: 3;
     width: min(440px, 100%);
     overflow-y: auto;
-    padding: 16px;
+    padding: 72px 16px 16px;
     border-left: 2px solid var(--d-linha);
     background: #101218;
 }
@@ -439,6 +477,6 @@
 /* Páginas de diálogo ocupam a janela inteira, sem o cabeçalho do Layout. */
 .cena-tela {
     height: 100dvh;
-    min-height: 560px;
+    min-height: 420px;
     background: #07090d;
 }

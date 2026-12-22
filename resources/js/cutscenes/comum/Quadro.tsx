@@ -108,7 +108,7 @@ export default function Quadro({
 
     return (
         <div className={`hp-quadro${reduzir ? ' hp-reduzir' : ''}`}>
-            <svg viewBox="0 0 1280 800" preserveAspectRatio="xMidYMid slice" role="img" aria-label={rotulo}>
+            <svg viewBox="0 0 1280 800" preserveAspectRatio="xMidYMin slice" role="img" aria-label={rotulo}>
                 <g className="hp-camera" style={{ transform: transformDaCamera(reduzir && !cameraDireta ? GERAL : camera), transition: cameraDireta ? 'none' : undefined }}>
                     <g ref={tremorRef}>{children}</g>
                 </g>

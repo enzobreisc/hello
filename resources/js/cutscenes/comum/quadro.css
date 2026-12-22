@@ -14,7 +14,9 @@
     --hp-retro: 'VT323', 'IBM Plex Mono', ui-monospace, monospace;
     position: relative;
     width: 100%;
-    aspect-ratio: 16 / 10;
+    /* Preenche o espaço do palco; o desenho (SVG 1280 × 800, slice) cobre tudo e corta as sobras. */
+    height: 100%;
+    min-height: 240px;
     overflow: hidden;
     background: var(--hp-fundo-cena);
     color: var(--hp-papel);

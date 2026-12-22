@@ -76,7 +76,7 @@ function SaidaLoja({ evento, reduzir }: { evento: PalcoProps['evento']; reduzir:
                 <Loja
                     falante={r.falante}
                     dalvaEntrou={passou(no, 's09')}
-                    dalvaNoBalcao={passou(no, 's10')}
+                    dalvaNoBalcao={passou(no, 's12')}
                     sinoKey={sino}
                     radioTocando={no === null || no === 's01' || r.falante === 'tadeu'}
                     cadernoFechado={passou(no, 's19')}
