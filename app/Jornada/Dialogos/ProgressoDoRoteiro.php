@@ -6,6 +6,7 @@ use App\Contas\Jogador;
 use App\Support\TimestampsEmPortugues;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Carbon;
 
 /**
  * Onde o jogador parou em um roteiro de diálogo e quais opções escolheu.
@@ -17,7 +18,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property string $no
  * @property list<array{no: string, indice: int}> $escolhas
  * @property string|null $ultimo_tom
- * @property \Illuminate\Support\Carbon|null $concluido_em
+ * @property Carbon|null $concluido_em
  */
 class ProgressoDoRoteiro extends Model
 {

@@ -38,6 +38,7 @@ function segredosDe($tarefa): array
 }
 
 it('nenhuma página de fase manda solução, fim, terminal, pistas ou arquivo de testes ao navegador', function (int $fase) {
+    config(['hello.fases_ativas' => [1, 2, 3, 4, 5, 6]]); // a regra vale para todas as fases, inclusive as da versão 2
     $pagina = $this->get("/fase/{$fase}")->assertOk()->viewData('page');
     $chaves = [];
     $textos = [];

@@ -90,25 +90,63 @@ it('rejeita roteiro fora do esquema', function (string $motivo, Closure $estraga
 
     expect(fn () => repositorioCom($roteiro)->carregar('viagem1'))->toThrow(RoteiroInvalido::class, $motivo);
 })->with([
-    'versão antiga' => ['versao_esquema', function (&$r) { $r['versao_esquema'] = 1; }],
-    'id diferente do arquivo' => ['id deve ser', function (&$r) { $r['id'] = 'viagem2'; }],
-    'início inexistente' => ['não existe', function (&$r) { $r['inicio'] = 'nao_existe'; }],
-    'vai_para quebrado' => ['vai_para quebrado', function (&$r) { $r['nos'][2]['vai_para'] = 'nada'; }],
-    'nó duplicado' => ['duplicado', function (&$r) { $r['nos'][3]['id'] = 'ra'; }],
-    'falante inexistente' => ['falante inexistente', function (&$r) { $r['nos'][0]['falante'] = 'pessoa_real'; }],
-    'emoção inválida' => ['emocao inválida', function (&$r) { $r['nos'][0]['emocao'] = 'furioso'; }],
-    'texto longo demais' => ['280', function (&$r) { $r['nos'][0]['texto'] = str_repeat('a', 281); }],
-    'efeito inválido' => ['efeito inválido', function (&$r) { $r['nos'][0]['efeito'] = ['tipo' => 'explodir', 'valor' => 'x']; }],
-    'só uma opção' => ['2 ou 3', function (&$r) { array_pop($r['nos'][1]['escolhas']); }],
-    'tons repetidos' => ['tons diferentes', function (&$r) { $r['nos'][1]['escolhas'][1]['efeito']['valor'] = 'caloroso'; }],
-    'escolhas e vai_para juntos' => ['e não dos dois', function (&$r) { $r['nos'][1]['vai_para'] = 'ra'; }],
-    'dois nós finais' => ['exatamente 1', function (&$r) { $r['nos'][2]['vai_para'] = null; }],
-    'nó inalcançável' => ['inalcançáveis', function (&$r) { $r['nos'][] = ['id' => 'ilha', 'cena' => 'chegada', 'falante' => 'hello', 'emocao' => 'neutro', 'texto' => 'x', 'vai_para' => 'c1']; }],
-    'ciclo' => ['ciclo', function (&$r) { $r['nos'][4]['vai_para'] = 's1'; }],
-    'cartão sem pessoa' => ['cartao não existe', function (&$r) { $r['nos'][5]['cartao'] = 'ninguem'; }],
-    'mídia inválida' => ['midia', function (&$r) { $r['nos'][5]['midia'] = 'retrato'; }],
-    'fonte com javascript:' => ['URL http', function (&$r) { $r['quem_foi'][0]['fonte'] = 'javascript:alert(1)'; }],
-    'cor inválida' => ['#RRGGBB', function (&$r) { $r['personagens'][0]['cor'] = 'red'; }],
+    'versão antiga' => ['versao_esquema', function (&$r) {
+        $r['versao_esquema'] = 1;
+    }],
+    'id diferente do arquivo' => ['id deve ser', function (&$r) {
+        $r['id'] = 'viagem2';
+    }],
+    'início inexistente' => ['não existe', function (&$r) {
+        $r['inicio'] = 'nao_existe';
+    }],
+    'vai_para quebrado' => ['vai_para quebrado', function (&$r) {
+        $r['nos'][2]['vai_para'] = 'nada';
+    }],
+    'nó duplicado' => ['duplicado', function (&$r) {
+        $r['nos'][3]['id'] = 'ra';
+    }],
+    'falante inexistente' => ['falante inexistente', function (&$r) {
+        $r['nos'][0]['falante'] = 'pessoa_real';
+    }],
+    'emoção inválida' => ['emocao inválida', function (&$r) {
+        $r['nos'][0]['emocao'] = 'furioso';
+    }],
+    'texto longo demais' => ['280', function (&$r) {
+        $r['nos'][0]['texto'] = str_repeat('a', 281);
+    }],
+    'efeito inválido' => ['efeito inválido', function (&$r) {
+        $r['nos'][0]['efeito'] = ['tipo' => 'explodir', 'valor' => 'x'];
+    }],
+    'só uma opção' => ['2 ou 3', function (&$r) {
+        array_pop($r['nos'][1]['escolhas']);
+    }],
+    'tons repetidos' => ['tons diferentes', function (&$r) {
+        $r['nos'][1]['escolhas'][1]['efeito']['valor'] = 'caloroso';
+    }],
+    'escolhas e vai_para juntos' => ['e não dos dois', function (&$r) {
+        $r['nos'][1]['vai_para'] = 'ra';
+    }],
+    'dois nós finais' => ['exatamente 1', function (&$r) {
+        $r['nos'][2]['vai_para'] = null;
+    }],
+    'nó inalcançável' => ['inalcançáveis', function (&$r) {
+        $r['nos'][] = ['id' => 'ilha', 'cena' => 'chegada', 'falante' => 'hello', 'emocao' => 'neutro', 'texto' => 'x', 'vai_para' => 'c1'];
+    }],
+    'ciclo' => ['ciclo', function (&$r) {
+        $r['nos'][4]['vai_para'] = 's1';
+    }],
+    'cartão sem pessoa' => ['cartao não existe', function (&$r) {
+        $r['nos'][5]['cartao'] = 'ninguem';
+    }],
+    'mídia inválida' => ['midia', function (&$r) {
+        $r['nos'][5]['midia'] = 'retrato';
+    }],
+    'fonte com javascript:' => ['URL http', function (&$r) {
+        $r['quem_foi'][0]['fonte'] = 'javascript:alert(1)';
+    }],
+    'cor inválida' => ['#RRGGBB', function (&$r) {
+        $r['personagens'][0]['cor'] = 'red';
+    }],
 ]);
 
 it('rejeita JSON quebrado e arquivo ausente', function () {
