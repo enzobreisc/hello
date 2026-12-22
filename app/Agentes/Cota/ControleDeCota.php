@@ -1,0 +1,94 @@
+<?php
+
+namespace App\Agentes\Cota;
+
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\DB;
+
+/**
+ * Cota diária de pedidos ao modelo: global (por modelo), por jogador e por IP.
+ *
+ * Uma partida só começa ao vivo se couberem todos os passos dela (`hello.agentes.passos`),
+ * e a cota é reservada antes de chamar o provedor: a linha de `usos_ia` nasce com o pior caso
+ * e é corrigida quando a partida termina. Assim, duas partidas ao mesmo tempo não furam o teto.
+ * O dia vira à meia-noite UTC, que é quando o Groq zera a cota dele.
+ */
+class ControleDeCota
+{
+    public function autorizar(string $modelo, ?int $jogadorId, ?string $ip, string $origem = RegistroDeUso::AO_VIVO): Autorizacao
+    {
+        $passos = (int) config('hello.agentes.passos', 6);
+        $cotas = (array) config('hello.agentes.cotas', []);
+
+        return DB::transaction(function () use ($modelo, $jogadorId, $ip, $origem, $passos, $cotas): Autorizacao {
+            $global = (int) ($cotas['global'] ?? 100);
+            if ($this->usadoHoje($modelo) + $passos > $global) {
+                return Autorizacao::negada('A cota diária do agente ao vivo acabou para todo mundo.');
+            }
+
+            if ($jogadorId !== null && $this->usadoHoje($modelo, 'jogador_id', $jogadorId) + $passos > (int) ($cotas['jogador'] ?? 24)) {
+                return Autorizacao::negada('Você já usou sua cota diária do agente ao vivo.');
+            }
+
+            if ($ip !== null && $this->usadoHoje($modelo, 'ip', $ip) + $passos > (int) ($cotas['ip'] ?? 36)) {
+                return Autorizacao::negada('Esta rede já usou a cota diária do agente ao vivo.');
+            }
+
+            $reserva = RegistroDeUso::create([
+                'jogador_id' => $jogadorId,
+                'ip' => $ip,
+                'origem' => $origem,
+                'modelo' => $modelo,
+                'passos' => $passos,
+                'custo' => 0,
+            ]);
+
+            return Autorizacao::liberada($reserva);
+        });
+    }
+
+    /** Fecha a reserva com o que a partida gastou de verdade (libera o que sobrou). */
+    public function concluir(RegistroDeUso $reserva, int $passos, int $tokensEntrada, int $tokensSaida, ?int $tentativaId = null): void
+    {
+        $reserva->update([
+            'passos' => min($passos, (int) config('hello.agentes.passos', 6)),
+            'tokens_entrada' => $tokensEntrada,
+            'tokens_saida' => $tokensSaida,
+            'tentativa_id' => $tentativaId,
+        ]);
+    }
+
+    /** Registra uma partida reproduzida de gravação: aparece no histórico, mas não gasta cota. */
+    public function registrarGravada(string $modelo, ?int $jogadorId, ?string $ip, int $passos, ?int $tentativaId = null): void
+    {
+        RegistroDeUso::create([
+            'tentativa_id' => $tentativaId,
+            'jogador_id' => $jogadorId,
+            'ip' => $ip,
+            'origem' => RegistroDeUso::GRAVADA,
+            'modelo' => $modelo,
+            'passos' => $passos,
+            'custo' => 0,
+        ]);
+    }
+
+    /** Pedidos ao provedor gastos hoje (gravadas não contam). */
+    public function usadoHoje(string $modelo, ?string $coluna = null, int|string|null $valor = null): int
+    {
+        $consulta = RegistroDeUso::query()
+            ->where('modelo', $modelo)
+            ->where('origem', '!=', RegistroDeUso::GRAVADA)
+            ->where('criado_em', '>=', $this->inicioDoDia());
+
+        if ($coluna !== null) {
+            $consulta->where($coluna, $valor);
+        }
+
+        return (int) $consulta->sum('passos');
+    }
+
+    private function inicioDoDia(): Carbon
+    {
+        return Carbon::now('UTC')->startOfDay()->setTimezone((string) config('app.timezone', 'UTC'));
+    }
+}
