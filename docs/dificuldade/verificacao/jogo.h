@@ -25,14 +25,14 @@ typedef struct jogo_bloco { unsigned long marca; size_t tam; } jogo_bloco;
 #define JOGO_MORTO 0xDEADF4EEUL
 
 static long j_vivos = 0, j_malloc = 0, j_realloc = 0, j_free = 0;
-static long j_free_duplo = 0, j_free_invalido = 0;
+static long j_free_duplo = 0, j_free_invalido = 0, j_lido_depois_free = 0;
 static long j_falha_malloc_em = 0;  /* a N-ésima chamada a malloc devolve NULL (0 = nunca) */
 static long j_falha_realloc_em = 0; /* idem para realloc */
 
 static __attribute__((unused)) void jogo_zerar(void)
 {
     j_vivos = j_malloc = j_realloc = j_free = 0;
-    j_free_duplo = j_free_invalido = 0;
+    j_free_duplo = j_free_invalido = j_lido_depois_free = 0;
     j_falha_malloc_em = j_falha_realloc_em = 0;
 }
 
@@ -53,6 +53,7 @@ static void jogo_free(void *p)
 {
     jogo_bloco *b;
     if (p == NULL) return;
+    if ((size_t)p == ((size_t)-1 / 255) * 0xDD) { j_lido_depois_free++; return; }  /* endereço lido de bloco já liberado */
     b = (jogo_bloco *)p - 1;
     j_free++;
     if (b->marca == JOGO_MORTO) { j_free_duplo++; return; }
