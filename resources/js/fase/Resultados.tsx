@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 
-import type { RespostaDaTentativa, TarefaDoJogo } from '../tipos';
+import type { ErroDidatico, RespostaDaTentativa, TarefaDoJogo } from '../tipos';
 
 /** Divide os resultados (um por teste, na ordem das etapas) pelas etapas da tarefa. */
 export function agruparPorEtapa(tarefa: TarefaDoJogo, resposta: RespostaDaTentativa) {
@@ -10,6 +10,26 @@ export function agruparPorEtapa(tarefa: TarefaDoJogo, resposta: RespostaDaTentat
         i += e.testes.length;
         return { etapa: e, itens };
     });
+}
+
+/** O erro explicado em três frases curtas: o que se vê, por que acontece e como arrumar. */
+export function ErroExplicado({ erro }: { erro: ErroDidatico }) {
+    return (
+        <dl className="erro-didatico">
+            <div>
+                <dt>O que você vê</dt>
+                <dd>{erro.sintoma}</dd>
+            </div>
+            <div>
+                <dt>Por que acontece</dt>
+                <dd>{erro.causa}</dd>
+            </div>
+            <div>
+                <dt>Como arrumar</dt>
+                <dd>{erro.como_corrigir}</dd>
+            </div>
+        </dl>
+    );
 }
 
 /** Resultado por teste: nome, se passou e a mensagem curta. Nunca entrada nem saída esperada. */
@@ -31,6 +51,7 @@ export default function Resultados({ tarefa, resposta }: { tarefa: TarefaDoJogo;
                     : `${passaram} de ${total} testes passaram.`}
                 {resposta.duracao_ms !== null && <span className="suave"> ({resposta.duracao_ms} ms)</span>}
             </p>
+            {!resposta.concluida && resposta.didatico_geral && <ErroExplicado erro={resposta.didatico_geral} />}
             {grupos.map(({ etapa, itens }) => (
                 <div key={etapa.n} className="resultados-etapa">
                     <h4>
@@ -48,7 +69,9 @@ export default function Resultados({ tarefa, resposta }: { tarefa: TarefaDoJogo;
                                     <span>
                                         <span className="teste-nome">{r.nome}</span>
                                         <span className="visualmente-oculto">{r.passou ? ': passou' : ': não passou'}</span>
+                                        {r.explicacao && <span className="teste-explicacao">{r.explicacao}</span>}
                                         {r.mensagem && <span className="teste-mensagem">{r.mensagem}</span>}
+                                        {!r.passou && r.didatico && <ErroExplicado erro={r.didatico} />}
                                     </span>
                                 </li>
                             ))}

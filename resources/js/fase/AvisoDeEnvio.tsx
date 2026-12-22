@@ -36,6 +36,13 @@ export default function AvisoDeEnvio({ envio, espera, semJogador }: { envio: Sit
             </p>
         );
     }
+    if (falha.tipo === 'sem_tentativas') {
+        return (
+            <p className="aviso aviso-alerta" role="alert">
+                <strong>Acabaram as tentativas desta etapa.</strong> {falha.message}
+            </p>
+        );
+    }
     if (falha.tipo === 'limite') {
         return (
             <p className="aviso aviso-alerta" role="alert">

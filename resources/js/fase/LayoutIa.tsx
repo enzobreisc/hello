@@ -84,7 +84,7 @@ export default function LayoutIa({ fase, jogo, config, proxima, logado }: PropsD
                     <div className="ia-rodape">
                         <div className="rolagem ia-rodape-texto">
                             <Aviso jogo={jogo} logado={logado} />
-                    <Enunciado tarefa={tarefa} />
+                    <Enunciado tarefa={tarefa} jogo={jogo} />
                             <Acompanhamento jogo={jogo} logado={logado} />
                         </div>
                         <Acoes jogo={jogo} config={{ ...config, rotuloExecutar: acao }} proxima={proxima} logado={logado} classe="botao-era">

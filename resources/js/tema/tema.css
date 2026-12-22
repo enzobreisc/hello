@@ -109,3 +109,64 @@ a:focus-visible {
 .suave {
     color: var(--texto-suave);
 }
+
+/* Tela de escolha do modo (depois da abertura). Mesmos tokens do resto do site. */
+.cartoes-modo {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.cartao-modo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px;
+    border: 1px solid var(--linha);
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.cartao-modo.escolhido {
+    border-color: var(--destaque);
+    box-shadow: 0 0 0 2px var(--destaque);
+}
+
+.cartao-modo:focus-within {
+    outline: 2px solid var(--destaque);
+    outline-offset: 2px;
+}
+
+.cartao-modo input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.cartao-modo-nome {
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.cartao-modo-para {
+    color: var(--texto-suave);
+}
+
+.cartao-modo ul {
+    margin: 0;
+    padding-left: 18px;
+}
+
+.cartao-modo li {
+    margin: 4px 0;
+}
+
+.aviso-erro {
+    color: #ff8a80;
+}
+
+@media (max-width: 800px) {
+    .cartoes-modo {
+        grid-template-columns: 1fr;
+    }
+}
