@@ -41,6 +41,6 @@ O CI (`.github/workflows/ci.yml`) roda as mesmas checagens em cada pull request.
 
 - `app/Jornada`: fases, tarefas (carregadas de `docs/tarefas.json`) e progresso. O arquivo é um só e vem de `HELLO_TAREFAS_ARQUIVO` (ou `config/hello.php`).
 - `app/Correcao`: tentativa, interface `Corretor` e o job `CorrigirTentativa`, que roda na própria requisição.
-- `app/Contas`: `Jogador`, que começa visitante e vira conta no mesmo registro.
+- `app/Contas`: `Jogador`, que começa visitante e vira conta no mesmo registro, mais criar conta, entrar e sair (`docs/contas.md`).
 - `app/Montador`, `app/BancoDescartavel`, `app/Agentes`: esqueletos vazios das próximas etapas.
 - `resources/js`: `paginas`, `componentes`, `cutscenes`, `dialogos`, `editor` e `tema`. Para trocar a cena de uma viagem, edite `resources/js/cutscenes/cenas.ts`.
