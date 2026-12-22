@@ -26,8 +26,8 @@ function render(id: string, cor: string, emocao: string, falando: boolean) {
 }
 
 describe('roteiros', () => {
-    it('encontra os sete arquivos de diálogo', () => {
-        expect(roteiros).toHaveLength(7);
+    it('encontra todos os arquivos de diálogo (7 viagens e 2 pontes)', () => {
+        expect(roteiros).toHaveLength(9);
         expect(pessoas.length).toBeGreaterThan(10);
     });
 

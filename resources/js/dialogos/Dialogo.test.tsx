@@ -84,12 +84,12 @@ describe('máquina de escrever e avanço', () => {
 
     it('mostra o nome do falante, a didascália em itálico e o retrato só de personagem', () => {
         montar();
-        expect(screen.queryByRole('img', { name: 'Hello' })).not.toBeInTheDocument(); // narração
+        expect(screen.queryByRole('img', { name: /^Hello,/ })).not.toBeInTheDocument(); // narração
 
         passar();
         const acao = screen.getByText('O cursor dá um pulinho.');
         expect(acao.tagName).toBe('EM');
-        expect(screen.getByRole('img', { name: 'Hello' })).toBeInTheDocument();
+        expect(screen.getByRole('img', { name: /^Hello,/ })).toBeInTheDocument();
         expect(screen.getAllByText('Hello').length).toBeGreaterThan(0);
     });
 
