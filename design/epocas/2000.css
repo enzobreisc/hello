@@ -1,0 +1,36 @@
+/* Época 2000 (hello.php). Escopo: <div data-epoca="2000">. Valores extraídos da tela da fase no protótipo. */
+[data-epoca="2000"] {
+  --ep-ano: "2000";
+  --ep-extensao: ".php";
+  --ep-cor-extensao: var(--hello-ext-php);
+  --ep-fundo: #2C7A7B;
+  --ep-texto: #101218;
+  --ep-janela: #D2D2CB;
+  --ep-bisel-claro: #FFFFFF;
+  --ep-bisel-escuro: #77776F;
+  --ep-titulo-bg: #7A2E5D;
+  --ep-titulo-fg: #FFFFFF;
+  --ep-campo: #FFFFFF;
+  --ep-campo-borda: #A8A8A0;
+  --ep-codigo: #101218;
+  --ep-destaque-bg: #FFE9A8;
+  --ep-destaque-fg: #101218;
+  --ep-selecao-bg: #7A2E5D;
+  --ep-selecao-fg: #FFFFFF;
+  --ep-acao-bg: #FFE08A;
+  --ep-acao-fg: #101218;
+  --ep-erro-bg: #8C1D1D;
+  --ep-ok-bg: #1E5C3A;
+  --ep-aviso-fg: #FFFFFF;
+  --ep-doc-fundo: #FFFFCC;
+  --ep-doc-titulo: #7A2E5D;
+  --ep-doc-regua: #C9A0B8;
+  --ep-doc-exemplo-bg: #FFFFFF;
+  --ep-sulco: #D2D2CB;
+  --ep-fonte-ui: Verdana, Arial, sans-serif;
+  --ep-fonte-codigo: "Courier New", monospace;
+  --ep-fonte-pagina: "Times New Roman", Times, serif;
+  --ep-tam-ui: 14px;
+  --ep-tam-codigo: 15px;
+  --ep-alt-linha-codigo: 1.5;
+}

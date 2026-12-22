@@ -1,0 +1,38 @@
+/* Época 2005 (hello.sql). Escopo: <div data-epoca="2005">. Valores extraídos da tela da fase no protótipo. */
+[data-epoca="2005"] {
+  --ep-ano: "2005";
+  --ep-extensao: ".sql";
+  --ep-cor-extensao: var(--hello-ext-sql);
+  --ep-fundo: #7E96AA;
+  --ep-texto: #16202B;
+  --ep-painel: #F1EFE8;
+  --ep-painel-borda: #1F4B73;
+  --ep-titulo-bg: #2D6CA2;
+  --ep-titulo-fg: #FFFFFF;
+  --ep-campo: #FFFFFF;
+  --ep-campo-borda: #A9AEB7;
+  --ep-cabecalho-tabela: #D9E4EE;
+  --ep-linha-tabela: #D0D3D8;
+  --ep-numero-linha: #6B6F78;
+  --ep-codigo: #16202B;
+  --ep-destaque-bg: #FFEBD9;
+  --ep-destaque-fg: #16202B;
+  --ep-selecao-bg: #2D6CA2;
+  --ep-selecao-fg: #FFFFFF;
+  --ep-acao-bg: #FF9A5C;
+  --ep-acao-fg: #16202B;
+  --ep-acao-borda: #1F4B73;
+  --ep-botao-secundario-bg: #FFFFFF;
+  --ep-doc-titulo: #1F4B73;
+  --ep-doc-exemplo-bg: #F1EFE8;
+  --ep-sintaxe-comentario: #4F6B4F;
+  --ep-sintaxe-texto: #8C1D1D;
+  --ep-sintaxe-palavra: #1F4FA8;
+  --ep-sintaxe-numero: #8A4B00;
+  --ep-sintaxe-funcao: #6B2C8A;
+  --ep-fonte-ui: Tahoma, Verdana, Arial, sans-serif;
+  --ep-fonte-codigo: "Courier New", monospace;
+  --ep-tam-ui: 15px;
+  --ep-tam-codigo: 16px;
+  --ep-alt-linha-codigo: 1.45;
+}

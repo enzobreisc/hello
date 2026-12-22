@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="400 316 480 296" width="480" height="296" role="img">
+  <title>Caixa do primeiro PC, com a etiqueta FRÁGIL</title>
+  <rect x="452" y="356" width="376" height="244" fill="#C08F56" rx="3" />
+  <rect x="452" y="356" width="376" height="16" fill="#A87843" />
+  <rect x="622" y="356" width="36" height="244" fill="#D8B27C" />
+  <path d="M452 356L412 326H600L640 356zM828 356L868 326H680L640 356z" fill="#D3A369" />
+  <text x="476" y="462" font-family="monospace" font-size="26" font-weight="700" fill="#6B4322">FRÁGIL</text>
+  <text x="476" y="492" font-family="monospace" font-size="19" font-weight="700" fill="#6B4322">INDÚSTRIA</text>
+  <text x="476" y="514" font-family="monospace" font-size="19" font-weight="700" fill="#6B4322">BRASILEIRA</text>
+  <path d="M724 500V430M708 446L724 428L740 446M772 500V430M756 446L772 428L788 446" fill="none" stroke="#6B4322" stroke-width="7" />
+  <rect x="700" y="508" width="96" height="6" fill="#6B4322" />
+</svg>

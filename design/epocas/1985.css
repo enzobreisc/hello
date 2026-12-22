@@ -1,0 +1,33 @@
+/* Época 1985 (hello.asm). Escopo: <div data-epoca="1985">. Valores extraídos da tela da fase no protótipo. */
+[data-epoca="1985"] {
+  --ep-ano: "1985";
+  --ep-extensao: ".asm";
+  --ep-cor-extensao: var(--hello-ext-asm);
+  --ep-fundo: #6B4A32;
+  --ep-texto: #22334F;
+  --ep-painel: #FBF7EA;
+  --ep-painel-linha: #A9BEDD;
+  --ep-painel-margem: #E08A7A;
+  --ep-moldura: #DCCFA8;
+  --ep-aro: #2B2A25;
+  --ep-tela: #07130B;
+  --ep-codigo: #4FD977;
+  --ep-destaque-bg: transparent;
+  --ep-destaque-fg: #D8FFE3;
+  --ep-selecao-bg: #DCE6F5;
+  --ep-selecao-fg: #22334F;
+  --ep-acao-bg: #2F4A7D;
+  --ep-acao-fg: #FFFFFF;
+  --ep-acao-borda: #2F4A7D;
+  --ep-doc-fundo: #EFE8D2;
+  --ep-doc-texto: #2A2620;
+  --ep-doc-furo: #07130B;
+  --ep-piso: #8A5A34;
+  --ep-rodape-parede: #5E3B20;
+  --ep-tabua: #573A26;
+  --ep-fonte-ui: "IBM Plex Mono", monospace;
+  --ep-fonte-codigo: "VT323", monospace;
+  --ep-tam-ui: 16px;
+  --ep-tam-codigo: 22px;
+  --ep-alt-linha-codigo: 24px;
+}

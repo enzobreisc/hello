@@ -1,0 +1,35 @@
+/* Época 1989 (hello.c). Escopo: <div data-epoca="1989">. Valores extraídos da tela da fase no protótipo. */
+[data-epoca="1989"] {
+  --ep-ano: "1989";
+  --ep-extensao: ".c";
+  --ep-cor-extensao: var(--hello-ext-c);
+  --ep-fundo: #0000A8;
+  --ep-texto: #E8E8E8;
+  --ep-barra-bg: #A8A8A8;
+  --ep-barra-fg: #000000;
+  --ep-borda: #E8E8E8;
+  --ep-codigo: #FFFF55;
+  --ep-destaque-bg: #00A8A8;
+  --ep-destaque-fg: #000000;
+  --ep-selecao-bg: #00A8A8;
+  --ep-selecao-fg: #000000;
+  --ep-enunciado: #55FF55;
+  --ep-rotulo: #FFFF55;
+  --ep-saida-bg: #000000;
+  --ep-acao-bg: #FFFF55;
+  --ep-acao-fg: #000000;
+  --ep-tecla: #8C0000;
+  --ep-celula-borda: #E8E8E8;
+  --ep-celula-fg: #FFFFFF;
+  --ep-doc-fundo: #00A8A8;
+  --ep-doc-texto: #000000;
+  --ep-doc-titulo: #FFFFFF;
+  --ep-doc-exemplo-bg: #0000A8;
+  --ep-doc-exemplo-fg: #FFFF55;
+  --ep-doc-fechar-bg: #A8A8A8;
+  --ep-fonte-ui: "VT323", monospace;
+  --ep-fonte-codigo: "VT323", monospace;
+  --ep-tam-ui: 24px;
+  --ep-tam-codigo: 22px;
+  --ep-alt-linha-codigo: 24px;
+}

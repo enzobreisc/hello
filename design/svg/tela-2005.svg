@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="470 232 340 256" width="340" height="256" role="img">
+  <title>Tela do PC de 2005 ao fim da fase</title>
+  <rect x="470" y="232" width="340" height="256" fill="#0C0F14" />
+  <rect x="470" y="232" width="340" height="16" fill="#2D6CA2" />
+  <text x="482" y="270" font-family="monospace" font-size="14" font-weight="400" fill="#FF9A5C">sql&gt; SELECT ...</text>
+  <rect x="482" y="284" width="316" height="1" fill="#59606E" />
+  <rect x="488" y="289" width="70" height="7" fill="#D7DAE0" />
+  <rect x="600" y="289" width="40" height="7" fill="#D7DAE0" />
+  <rect x="700" y="289" width="56" height="7" fill="#FF9A5C" />
+  <rect x="482" y="302" width="316" height="1" fill="#59606E" />
+  <rect x="488" y="307" width="70" height="7" fill="#D7DAE0" />
+  <rect x="600" y="307" width="49" height="7" fill="#D7DAE0" />
+  <rect x="700" y="307" width="56" height="7" fill="#FF9A5C" />
+  <rect x="482" y="320" width="316" height="1" fill="#59606E" />
+  <rect x="488" y="325" width="70" height="7" fill="#D7DAE0" />
+  <rect x="600" y="325" width="58" height="7" fill="#D7DAE0" />
+  <rect x="700" y="325" width="56" height="7" fill="#FF9A5C" />
+  <rect x="482" y="338" width="316" height="1" fill="#59606E" />
+  <rect x="488" y="343" width="70" height="7" fill="#D7DAE0" />
+  <rect x="600" y="343" width="67" height="7" fill="#D7DAE0" />
+  <rect x="700" y="343" width="56" height="7" fill="#FF9A5C" />
+  <rect x="482" y="356" width="316" height="1" fill="#59606E" />
+  <rect x="488" y="361" width="70" height="7" fill="#D7DAE0" />
+  <rect x="600" y="361" width="76" height="7" fill="#D7DAE0" />
+  <rect x="700" y="361" width="56" height="7" fill="#FF9A5C" />
+  <rect x="482" y="374" width="316" height="1" fill="#59606E" />
+  <rect x="488" y="379" width="70" height="7" fill="#D7DAE0" />
+  <rect x="600" y="379" width="85" height="7" fill="#D7DAE0" />
+  <rect x="700" y="379" width="56" height="7" fill="#FF9A5C" />
+  <text x="482" y="424" font-family="monospace" font-size="13" font-weight="400" fill="#9AA0B0">6 linhas em 0,01 s</text>
+  <text x="482" y="464" font-family="monospace" font-size="18" font-weight="700" fill="#F2F0E8">tarefas 4/4 ok</text>
+</svg>

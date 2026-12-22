@@ -1,0 +1,176 @@
+/* hello.* — tokens de identidade visual. Extraídos de docs/prototipo/*.dc.html; não é identidade nova.
+   Uso: importar este arquivo e, numa tela de época, aplicar data-epoca="1985" (etc.) com design/epocas/<ano>.css. */
+:root {
+  /* cores globais */
+  --hello-cor-tinta: #101218;
+  --hello-cor-papel: #F2F0E8;
+  --hello-cor-papel-dobra: #A9A79F;
+  --hello-cor-ambar: #FFB23E;
+  --hello-cor-superficie: #1C1F28;
+  --hello-cor-linha: #343846;
+  --hello-cor-texto-suave: #B9BCC8;
+  --hello-cor-texto-claro: #D5D2E2;
+  --hello-cor-fundo-cena: #07090D;
+  --hello-cor-noite-cena: #070A1C;
+  --hello-cor-final-fundo: #2B2740;
+  --hello-cor-contorno-fantasma: #6B7080;
+  --hello-cor-contorno-fantasma-final: #8E88A8;
+
+  /* extensão de cada época: texto sobre fundo escuro / barra do símbolo / cartão do mapa */
+  --hello-ext-asm: #5CFF8F;
+  --hello-ext-asm-barra: #5CFF8F;
+  --hello-ext-asm-cartao-bg: #07130B;
+  --hello-ext-asm-cartao-fg: #8FF0AC;
+  --hello-ext-c: #C9C6BC;
+  --hello-ext-c-barra: #C9C6BC;
+  --hello-ext-c-cartao-bg: #0000A8;
+  --hello-ext-c-cartao-fg: #FFFFFF;
+  --hello-ext-php: #8AA6FF;
+  --hello-ext-php-barra: #4F74E8;
+  --hello-ext-php-cartao-bg: #7A2E5D;
+  --hello-ext-php-cartao-fg: #FFFFFF;
+  --hello-ext-sql: #FF9A5C;
+  --hello-ext-sql-barra: #FF8A4C;
+  --hello-ext-sql-cartao-bg: #2D6CA2;
+  --hello-ext-sql-cartao-fg: #FFFFFF;
+  --hello-ext-js: #FFD84A;
+  --hello-ext-js-barra: #FFD84A;
+  --hello-ext-js-cartao-bg: #FFD84A;
+  --hello-ext-js-cartao-fg: #101218;
+  --hello-ext-md: #B79CFF;
+  --hello-ext-md-barra: #B79CFF;
+  --hello-ext-md-cartao-bg: #B79CFF;
+  --hello-ext-md-cartao-fg: #101218;
+
+  /* tipografia */
+  --hello-fonte-ui: "Space Grotesk", system-ui, sans-serif;
+  --hello-fonte-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --hello-fonte-retro: "VT323", monospace;
+  --hello-fonte-windows: Verdana, Arial, sans-serif;
+  --hello-fonte-tahoma: Tahoma, Verdana, Arial, sans-serif;
+  --hello-fonte-courier: "Courier New", monospace;
+  --hello-fonte-serif: "Times New Roman", Times, serif;
+  --hello-peso-medio: 500;
+  --hello-peso-normal: 400;
+  --hello-peso-semibold: 600;
+  --hello-peso-negrito: 700;
+  --hello-tam-xs: 13px;
+  --hello-tam-sm: 14px;
+  --hello-tam-base: 15px;
+  --hello-tam-md: 16px;
+  --hello-tam-lg: 17px;
+  --hello-tam-xl: 18px;
+  --hello-tam-2xl: 20px;
+  --hello-tam-3xl: 22px;
+  --hello-tam-4xl: 24px;
+  --hello-tam-5xl: 28px;
+  --hello-tam-6xl: 36px;
+  --hello-tam-7xl: 44px;
+  --hello-tam-8xl: 64px;
+  --hello-tam-marca-tela: 76px;
+  --hello-tam-marca-capa: 170px;
+  --hello-entrelinha-justo: 1;
+  --hello-entrelinha-titulo: 1.05;
+  --hello-entrelinha-ui: 1.4;
+  --hello-entrelinha-texto: 1.45;
+  --hello-entrelinha-leitura: 1.5;
+  --hello-entrelinha-doc: 1.6;
+  --hello-tracking-marca-capa: -6.8px;
+  --hello-tracking-marca-tela: -3px;
+  --hello-tracking-marca-lista: -1.4px;
+  --hello-tracking-titulo: -1px;
+  --hello-tracking-titulo-final: -1.5px;
+
+  /* espaçamento (escala em px) */
+  --hello-esp-2: 2px;
+  --hello-esp-4: 4px;
+  --hello-esp-6: 6px;
+  --hello-esp-8: 8px;
+  --hello-esp-10: 10px;
+  --hello-esp-12: 12px;
+  --hello-esp-14: 14px;
+  --hello-esp-16: 16px;
+  --hello-esp-18: 18px;
+  --hello-esp-20: 20px;
+  --hello-esp-22: 22px;
+  --hello-esp-24: 24px;
+  --hello-esp-26: 26px;
+  --hello-esp-28: 28px;
+  --hello-esp-32: 32px;
+  --hello-esp-36: 36px;
+  --hello-esp-40: 40px;
+  --hello-esp-44: 44px;
+  --hello-esp-48: 48px;
+  --hello-esp-56: 56px;
+  --hello-esp-64: 64px;
+  --hello-esp-72: 72px;
+
+  /* raios */
+  --hello-raio-nenhum: 0px;
+  --hello-raio-bisel: 3px;
+  --hello-raio-botao: 4px;
+  --hello-raio-cta: 6px;
+  --hello-raio-cartao: 8px;
+  --hello-raio-objeto: 10px;
+  --hello-raio-modal: 14px;
+  --hello-raio-monitor: 18px;
+  --hello-raio-icone: 24px;
+  --hello-raio-redondo: 50%;
+
+  /* sombras e aros (o protótipo quase não usa sombra difusa) */
+  --hello-sombra-aro-monitor: 0 0 0 10px #2B2A25;
+
+  /* layout */
+  --hello-tela-largura: 1280px;
+  --hello-tela-altura: 800px;
+  --hello-alvo-toque: 44px;
+  --hello-botao-caderno: 46px;
+  --hello-botao-cena: 48px;
+  --hello-botao-cta: 68px;
+  --hello-cena-barra-topo: 48px;
+  --hello-cena-barra-base: 112px;
+
+  /* movimento */
+  --hello-dur-cena: 12400ms;
+  --hello-dur-boot: 4300ms;
+  --hello-ease-smoothstep: cubic-bezier(0.42, 0, 0.58, 1); /* aproxima t*t*(3-2t) */
+  --hello-ease-linear: linear;
+  --hello-camera-origem: 640px 360px;
+
+  /* cenas de viagem: céu (R,G,B), luz do quarto 0–1 e brilho do monitor */
+  --hello-cena-1984-ceu: rgb(20,26,60);
+  --hello-cena-1984-escuridao: 0.46;
+  --hello-cena-1985-ceu: rgb(20,26,60);
+  --hello-cena-1985-escuridao: 0.5;
+  --hello-cena-1985-boot-bg: #07130B;
+  --hello-cena-1985-boot-fg: #5CFF8F;
+  --hello-cena-1989-ceu: rgb(236,146,88);
+  --hello-cena-1989-escuridao: 0.16;
+  --hello-cena-1989-boot-bg: #0B0D12;
+  --hello-cena-1989-boot-fg: #C9C6BC;
+  --hello-cena-1989-brilho: rgba(255,150,80,.85);
+  --hello-cena-2000-ceu: rgb(12,18,48);
+  --hello-cena-2000-escuridao: 0.62;
+  --hello-cena-2000-boot-bg: #10243A;
+  --hello-cena-2000-boot-fg: #8AA6FF;
+  --hello-cena-2000-brilho: rgba(110,160,255,.85);
+  --hello-cena-2005-ceu: rgb(232,170,150);
+  --hello-cena-2005-escuridao: 0.26;
+  --hello-cena-2005-boot-bg: #0C0F14;
+  --hello-cena-2005-boot-fg: #FF9A5C;
+  --hello-cena-2005-brilho: rgba(255,190,160,.85);
+  --hello-cena-2015-ceu: rgb(156,204,236);
+  --hello-cena-2015-escuridao: 0.04;
+  --hello-cena-2015-boot-bg: #16191F;
+  --hello-cena-2015-boot-fg: #FFD84A;
+  --hello-cena-2015-brilho: rgba(255,250,235,.85);
+  --hello-cena-2026-ceu: rgb(112,78,150);
+  --hello-cena-2026-escuridao: 0.34;
+  --hello-cena-2026-boot-bg: #14161D;
+  --hello-cena-2026-boot-fg: #B79CFF;
+  --hello-cena-2026-brilho: rgba(255,214,160,.85);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --hello-dur-cena: 0ms; --hello-dur-boot: 0ms; }
+}

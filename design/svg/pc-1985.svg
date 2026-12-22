@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="420 220 440 480" width="440" height="480" role="img">
+  <title>PC de 1985</title>
+  <rect x="430" y="512" width="420" height="88" fill="#CDBF98" rx="4" />
+  <rect x="660" y="530" width="170" height="14" fill="#4B4433" />
+  <rect x="660" y="558" width="170" height="14" fill="#4B4433" />
+  <rect x="452" y="560" width="22" height="12" fill="#5CFF8F" />
+  <rect x="560" y="494" width="160" height="18" fill="#A89B76" />
+  <rect x="480" y="236" width="320" height="258" fill="#DCCFA8" rx="10" />
+  <rect x="515" y="260" width="250" height="200" fill="#2B2A25" rx="12" />
+  <rect x="455" y="632" width="370" height="46" fill="#CDBF98" rx="5" />
+  <rect x="465.0" y="640" width="22.0" height="8" fill="#F0E7C8" rx="1" />
+  <rect x="490.0" y="640" width="22.0" height="8" fill="#F0E7C8" rx="1" />
+  <rect x="515.0" y="640" width="22.0" height="8" fill="#F0E7C8" rx="1" />
+  <rect x="540.0" y="640" width="22.0" height="8" fill="#F0E7C8" rx="1" />
+  <rect x="565.0" y="640" width="22.0" height="8" fill="#F0E7C8" rx="1" />
+  <rect x="590.0" y="640" width="22.0" height="8" fill="#F0E7C8" rx="1" />
+  <rect x="615.0" y="640" width="22.0" height="8" fill="#F0E7C8" rx="1" />
+  <rect x="640.0" y="640" width="22.0" height="8" fill="#F0E7C8" rx="1" />
+  <rect x="665.0" y="640" width="22.0" height="8" fill="#F0E7C8" rx="1" />
+  <rect x="690.0" y="640" width="22.0" height="8" fill="#F0E7C8" rx="1" />
+  <rect x="715.0" y="640" width="22.0" height="8" fill="#F0E7C8" rx="1" />
+  <rect x="740.0" y="640" width="22.0" height="8" fill="#F0E7C8" rx="1" />
+  <rect x="765.0" y="640" width="22.0" height="8" fill="#F0E7C8" rx="1" />
+  <rect x="790.0" y="640" width="22.0" height="8" fill="#F0E7C8" rx="1" />
+  <rect x="465.0" y="651" width="22.0" height="8" fill="#F0E7C8" rx="1" />
+  <rect x="490.0" y="651" width="22.0" height="8" fill="#F0E7C8" rx="1" />
+  <rect x="515.0" y="651" width="22.0" height="8" fill="#F0E7C8" rx="1" />
+  <rect x="540.0" y="651" width="22.0" height="8" fill="#F0E7C8" rx="1" />
+  <rect x="565.0" y="651" width="22.0" height="8" fill="#F0E7C8" rx="1" />
+  <rect x="590.0" y="651" width="22.0" height="8" fill="#F0E7C8" rx="1" />
+  <rect x="615.0" y="651" width="22.0" height="8" fill="#F0E7C8" rx="1" />
+  <rect x="640.0" y="651" width="22.0" height="8" fill="#F0E7C8" rx="1" />
+  <rect x="665.0" y="651" width="22.0" height="8" fill="#F0E7C8" rx="1" />
+  <rect x="690.0" y="651" width="22.0" height="8" fill="#F0E7C8" rx="1" />
+  <rect x="715.0" y="651" width="22.0" height="8" fill="#F0E7C8" rx="1" />
+  <rect x="740.0" y="651" width="22.0" height="8" fill="#F0E7C8" rx="1" />
+  <rect x="765.0" y="651" width="22.0" height="8" fill="#F0E7C8" rx="1" />
+  <rect x="790.0" y="651" width="22.0" height="8" fill="#F0E7C8" rx="1" />
+  <rect x="465.0" y="662" width="22.0" height="8" fill="#F0E7C8" rx="1" />
+  <rect x="490.0" y="662" width="22.0" height="8" fill="#F0E7C8" rx="1" />
+  <rect x="515.0" y="662" width="22.0" height="8" fill="#F0E7C8" rx="1" />
+  <rect x="540.0" y="662" width="22.0" height="8" fill="#F0E7C8" rx="1" />
+  <rect x="565.0" y="662" width="22.0" height="8" fill="#F0E7C8" rx="1" />
+  <rect x="590.0" y="662" width="22.0" height="8" fill="#F0E7C8" rx="1" />
+  <rect x="615.0" y="662" width="22.0" height="8" fill="#F0E7C8" rx="1" />
+  <rect x="640.0" y="662" width="22.0" height="8" fill="#F0E7C8" rx="1" />
+  <rect x="665.0" y="662" width="22.0" height="8" fill="#F0E7C8" rx="1" />
+  <rect x="690.0" y="662" width="22.0" height="8" fill="#F0E7C8" rx="1" />
+  <rect x="715.0" y="662" width="22.0" height="8" fill="#F0E7C8" rx="1" />
+  <rect x="740.0" y="662" width="22.0" height="8" fill="#F0E7C8" rx="1" />
+  <rect x="765.0" y="662" width="22.0" height="8" fill="#F0E7C8" rx="1" />
+  <rect x="790.0" y="662" width="22.0" height="8" fill="#F0E7C8" rx="1" />
+  <rect x="530" y="275" width="220" height="170" fill="#07130B" />
+  <text x="542" y="301" font-family="monospace" font-size="14" font-weight="400" fill="#4FD977">A&gt;EDLIN HELLO.ASM</text>
+  <rect x="560" y="313" width="110" height="5" fill="#3AA65B" />
+  <rect x="560" y="326" width="130" height="5" fill="#3AA65B" />
+  <rect x="560" y="339" width="96" height="5" fill="#3AA65B" />
+  <rect x="560" y="352" width="140" height="5" fill="#3AA65B" />
+  <rect x="560" y="365" width="84" height="5" fill="#3AA65B" />
+  <text x="542" y="397" font-family="monospace" font-size="14" font-weight="400" fill="#4FD977">A&gt;HELLO</text>
+  <text x="542" y="423" font-family="monospace" font-size="15" font-weight="700" fill="#D8FFE3">TAREFAS 4/4 OK</text>
+</svg>

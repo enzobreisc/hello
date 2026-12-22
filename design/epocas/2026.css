@@ -1,0 +1,35 @@
+/* Época 2026 (hello.md). Escopo: <div data-epoca="2026">. Valores extraídos da tela da fase no protótipo. */
+[data-epoca="2026"] {
+  --ep-ano: "2026";
+  --ep-extensao: ".md";
+  --ep-cor-extensao: var(--hello-ext-md);
+  --ep-fundo: #14161D;
+  --ep-texto: #E6E8EF;
+  --ep-linha: #2C303C;
+  --ep-terminal: #0D0F14;
+  --ep-texto-suave: #B0B5C3;
+  --ep-codigo: #E6E8EF;
+  --ep-destaque-bg: #3A2F1C;
+  --ep-destaque-fg: #FFD08A;
+  --ep-adicao-bg: #1D3B2C;
+  --ep-remocao-bg: #43222A;
+  --ep-selecao-bg: #262A38;
+  --ep-selecao-fg: #FFFFFF;
+  --ep-acao-bg: #FFB23E;
+  --ep-acao-fg: #14161D;
+  --ep-contorno: #596072;
+  --ep-doc-fundo: #F4F2FA;
+  --ep-doc-texto: #17181C;
+  --ep-doc-exemplo-bg: #14161D;
+  --ep-doc-exemplo-fg: #E6E8EF;
+  --ep-agente-ocioso: #9AA0B0;
+  --ep-agente-trabalhando: #6AA8FF;
+  --ep-agente-pronto: #FFB23E;
+  --ep-agente-aprovado: #5CD68A;
+  --ep-agente-problema: #FF8A7A;
+  --ep-fonte-ui: "Space Grotesk", sans-serif;
+  --ep-fonte-codigo: "IBM Plex Mono", monospace;
+  --ep-tam-ui: 15px;
+  --ep-tam-codigo: 15px;
+  --ep-alt-linha-codigo: 2;
+}

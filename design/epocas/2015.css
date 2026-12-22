@@ -1,0 +1,41 @@
+/* Época 2015 (hello.js). Escopo: <div data-epoca="2015">. Valores extraídos da tela da fase no protótipo. */
+[data-epoca="2015"] {
+  --ep-ano: "2015";
+  --ep-extensao: ".js";
+  --ep-cor-extensao: var(--hello-ext-js);
+  --ep-fundo: #23272F;
+  --ep-texto: #D7DAE0;
+  --ep-lateral: #1B1E25;
+  --ep-barra-inferior: #14161B;
+  --ep-linha: #3A404C;
+  --ep-texto-suave: #A4AAB6;
+  --ep-numero-linha: #868D9B;
+  --ep-aba-destaque: #FFD84A;
+  --ep-codigo: #D7DAE0;
+  --ep-destaque-bg: #343A33;
+  --ep-destaque-fg: #FFE68A;
+  --ep-selecao-bg: #343A46;
+  --ep-selecao-fg: #FFFFFF;
+  --ep-tarefa-fg: #B9BECA;
+  --ep-acao-bg: #FFD84A;
+  --ep-acao-fg: #16191F;
+  --ep-contorno: #59606E;
+  --ep-navegador-bg: #F7F7F5;
+  --ep-navegador-fg: #16191F;
+  --ep-navegador-barra: #E3E3DF;
+  --ep-navegador-borda: #A9AEB7;
+  --ep-doc-fundo: #FFFFFF;
+  --ep-doc-lateral: #F0F1F3;
+  --ep-doc-exemplo-bg: #23272F;
+  --ep-doc-exemplo-fg: #F2F0E8;
+  --ep-sintaxe-comentario: #8F98A8;
+  --ep-sintaxe-texto: #A5D67B;
+  --ep-sintaxe-palavra: #D79BEA;
+  --ep-sintaxe-numero: #F2A56B;
+  --ep-sintaxe-funcao: #7FB8F5;
+  --ep-fonte-ui: "Space Grotesk", sans-serif;
+  --ep-fonte-codigo: "IBM Plex Mono", monospace;
+  --ep-tam-ui: 15px;
+  --ep-tam-codigo: 15px;
+  --ep-alt-linha-codigo: 1.62;
+}
