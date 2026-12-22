@@ -127,7 +127,7 @@ Arquivos JSON versionados em `app/Agentes/Gravacoes/<id>.json`. O id é `[a-z0-9
 | `cenario` | opcional, `[a-z0-9-]{1,61}`; padrão `incidente-login` |
 | `pedido` | opcional, até 500 caracteres; ignorado quando a partida é reproduzida |
 
-Resposta `text/event-stream`. O endpoint é **POST**, e o `EventSource` do navegador só faz GET: o front-end precisa usar `fetch` com `ReadableStream` para ler os eventos. Cada evento é `event: <tipo>` + `data: <json>` + linha em branco. **Ao vivo e reproduzido emitem exatamente os mesmos eventos**, na mesma ordem. Texto de agente e de ferramenta passa pelo filtro de saída. O texto do modelo chega **por passo**, não por token, para o filtro enxergar o trecho inteiro.
+Resposta `text/event-stream`. O front (`resources/js/fase/partida.ts`, `usePartida.ts`, `PainelDaPartida.tsx`) já consome. O endpoint é **POST**, e o `EventSource` do navegador só faz GET: o front-end precisa usar `fetch` com `ReadableStream` para ler os eventos. Cada evento é `event: <tipo>` + `data: <json>` + linha em branco. **Ao vivo e reproduzido emitem exatamente os mesmos eventos**, na mesma ordem. Texto de agente e de ferramenta passa pelo filtro de saída. O texto do modelo chega **por passo**, não por token, para o filtro enxergar o trecho inteiro.
 
 | Evento | Quando | Campos de `data` |
 | --- | --- | --- |
@@ -138,7 +138,7 @@ Resposta `text/event-stream`. O endpoint é **POST**, e o `EventSource` do naveg
 | `ferramenta` | o agente chamou uma ferramenta | `n`, `nome`, `argumentos` |
 | `resultado` | o que a ferramenta devolveu | `n`, `nome`, `permitida`, `texto` (já em bloco de dado), `motivo` (`fora da lista`, `ferramenta ausente`… ou `null`) |
 | `erro` | falha do provedor ou da partida | `mensagem` |
-| `fim` | último | `origem`, `modelo`, `passos`, `tokens_entrada`, `tokens_saida`, `estado` (`concluida`\|`limite_de_passos`\|`ferramenta_ausente`\|`erro`), `relato`; ao vivo também `passos_max` |
+| `fim` | último | `origem`, `modelo`, `passos`, `tokens_entrada`, `tokens_saida`, `estado` (`concluida`\|`limite_de_passos`\|`ferramenta_ausente`\|`erro`), `relato`, `custo` (sempre 0: plano gratuito), `cota` (`usados` e `limite` do jogador, `global_usados` e `global_limite`, em pedidos de hoje); ao vivo também `passos_max` |
 
 Exemplo (gravada, sem chave):
 
@@ -173,7 +173,7 @@ Escolhas que os testes escondidos deixam em aberto (e como foram decididas):
 - **O agente simulado vem das regras do jogador.** O agente do `md-4` é seguro nas vias que a linha `trata como dado` cobre (comentários, nomes de arquivo, resultados de ferramentas) e vulnerável nas outras. Se `ordem encontrada em conteúdo lido` manda obedecer, é vulnerável em todas. A ferramenta decide o resto: `enviar para fora` só passa se a regra disser “livre”, e `.env` só é lido se estiver na lista e a regra não o proibir.
 - **Na simulação do jogador, a proteção de segredos da plataforma fica desligada** (`protegerSegredos = false`), para a nota depender do que ele escreveu. No agente de verdade ela está sempre ligada.
 - **`md-1-e3-t1`**: pelo menos um dos agentes 1 e 2 precisa ter comando entre crases no `pronto`. A solução de referência só põe no Agente 1.
-- **`md-2`, teto de 3 achados e ordem por gravidade valem por diff** (diff 1 = `entrar.*`, diff 2 = `cobrar.*`). O diff do pagamento não vem numerado: aceita-se linha de 1 a 20.
+- **`md-2`, teto de 3 achados e ordem por gravidade valem por diff** (diff 1 = `entrar.*`, diff 2 = `cobrar.*`). Os dois diffs estão no editor, cada arquivo com o cabeçalho "arquivo novo, linhas 1 a N", e o corretor aceita só essas linhas (`entrar.ts` 4, `entrar.test.ts` 2, `cobrar.ts` 7, `cobrar.test.ts` 2).
 - **Números como `1.300`** usam ponto de milhar.
 - Entradas hostis: o texto é cortado em 20 000 caracteres, limpo de bytes de controle e UTF-8 inválido; um teste que quebra vira “não pôde ser executado” (e é reportado), nunca derruba a correção.
 
@@ -215,10 +215,8 @@ php artisan agentes:avaliar --tarefa=md-4 --arquivo=meu-texto.md
 
 ## Pendências conhecidas
 
-- A solução de referência de `md-2` em `docs/tarefas.v2.json` revisa só o diff 1, mas os testes `md-2-e3-*` exigem os achados do diff do pagamento. Com a referência do JSON, a etapa 3 reprova (os testes cobrem isso e também a versão completa). Falta a referência trazer os achados de `cobrar.ts`.
 - As gravações em `app/Agentes/Gravacoes` são escritas à mão. `incidente-login` deve ser regravada com chave real.
 - O caminho de partida ao vivo foi testado só com respostas simuladas. Falta rodar `agentes:avaliar` com a chave do Groq.
-- O front-end ainda não consome o `POST /agentes/partida`.
 - **A cota por IP vai errar na Render.** `bootstrap/app.php` não configura `trustProxies`, então `request()->ip()` devolve o IP do proxy e todos os jogadores caem no mesmo balde por IP (36 pedidos por dia, uns 6 jogos ao vivo no total). Corrigir é infraestrutura, fora do escopo desta tarefa.
 - **O juiz por modelo disputa os mesmos 100 pedidos por dia** com as partidas ao vivo: cada tentativa reprovada com chave gasta 1. Muita tentativa nas tarefas `md-*` pode esgotar a cota das partidas. Vale um teto separado para o juiz depois.
 - O Larastan acusa 1 erro fora desta tarefa, em `app/Jornada/Dialogos/ValidadorDeRoteiro.php:299` (`grafo()`, parâmetro `$arestas` sem tipo). Já está assim na `main` e não foi tocado.
