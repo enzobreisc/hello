@@ -105,7 +105,8 @@ export function useIda(
         };
         const passo = (agora: number) => {
             const fixo = controleDev.tempo;
-            const decorrido = (agora - t0) / 1000;
+            // o carimbo do primeiro quadro pode ser anterior a t0: nunca deixe o tempo negativo
+            const decorrido = Math.max(0, (agora - t0) / 1000);
             if (fixo !== null) {
                 mostrar(fixo);
                 if (cortina.current) cortina.current.style.opacity = '0';

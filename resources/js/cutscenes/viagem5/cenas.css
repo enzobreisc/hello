@@ -10,7 +10,7 @@
 }
 
 [data-reduzir] .e26-segundos {
-    animation-timing-function: steps(12);
+    animation: none;
 }
 
 /* aviso de mensagem que sobe no canto do monitor */
