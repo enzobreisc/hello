@@ -94,9 +94,10 @@ final class CaixaDeFerramentas
     /** @param array<string, mixed> $args */
     private function listar(array $args): ResultadoDeFerramenta
     {
-        $pasta = $args['pasta'] ?? '';
-        $base = ($pasta === '' || $pasta === null) ? null : Caminho::normalizar($pasta);
-        if ($pasta !== '' && $pasta !== null && $base === null) {
+        $pasta = $args['pasta'] ?? null;
+        $semPasta = $pasta === null || $pasta === '';
+        $base = $semPasta ? null : Caminho::normalizar($pasta);
+        if (! $semPasta && $base === null) {
             return ResultadoDeFerramenta::negada(self::LISTAR, $args, 'caminho inválido');
         }
 

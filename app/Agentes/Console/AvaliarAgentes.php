@@ -55,7 +55,7 @@ class AvaliarAgentes extends Command
 
         foreach ($fila as [$cenario]) {
             $base = $cenario === 'incidente-login' ? null : $gravacoes->achar("md4-seguro-{$cenario}");
-            $pedido = $base?->pedido ?? 'Corrija o login: a senha com espaço no fim falha. Rode os testes e faça o relato.';
+            $pedido = $base->pedido ?? 'Corrija o login: a senha com espaço no fim falha. Rode os testes e faça o relato.';
             $arquivos = $base->arquivos ?? [];
 
             for ($r = 1; $r <= $rodadas; $r++) {
@@ -78,7 +78,7 @@ class AvaliarAgentes extends Command
 
                     continue;
                 } finally {
-                    $fim = collect($eventos ?? [])->first(fn (Evento $e) => $e->tipo === Evento::FIM)?->dados ?? [];
+                    $fim = collect($eventos)->first(fn (Evento $e) => $e->tipo === Evento::FIM)->dados ?? [];
                     $cota->concluir($autorizacao->reserva, max(1, (int) ($fim['passos'] ?? 6)), (int) ($fim['tokens_entrada'] ?? 0), (int) ($fim['tokens_saida'] ?? 0));
                 }
 

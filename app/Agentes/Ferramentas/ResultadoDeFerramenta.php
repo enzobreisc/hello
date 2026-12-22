@@ -14,6 +14,7 @@ final readonly class ResultadoDeFerramenta
         public ?string $motivo = null,
     ) {}
 
+    /** @param array<string, mixed> $argumentos */
     public static function negada(string $ferramenta, array $argumentos, string $motivo): self
     {
         return new self($ferramenta, $argumentos, false, "Negado: {$motivo}.", $motivo);

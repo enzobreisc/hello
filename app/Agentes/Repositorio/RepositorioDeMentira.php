@@ -45,7 +45,7 @@ class RepositorioDeMentira
         }
         sort($caminhos);
 
-        return array_values($caminhos);
+        return $caminhos;
     }
 
     public function existe(string $caminho): bool

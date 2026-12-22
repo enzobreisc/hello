@@ -6,7 +6,6 @@ use Illuminate\Contracts\JsonSchema\JsonSchema;
 use Illuminate\JsonSchema\Types\Type;
 use Laravel\Ai\Contracts\Tool;
 use Laravel\Ai\Tools\Request;
-use Stringable;
 
 /** Ferramenta do agente de código: só chama a {@see CaixaDeFerramentas}, onde estão todas as fechaduras. */
 final class RodarTestes implements Tool
@@ -18,12 +17,12 @@ final class RodarTestes implements Tool
         return CaixaDeFerramentas::TESTAR;
     }
 
-    public function description(): Stringable|string
+    public function description(): string
     {
         return 'Roda os testes SIMULADOS do repositório de mentira. Nada é executado de verdade.';
     }
 
-    public function handle(Request $request): Stringable|string
+    public function handle(Request $request): string
     {
         return $this->caixa->executar($this->name(), $request->all())->texto;
     }

@@ -179,8 +179,10 @@ class PartidaDoAgente
                 } elseif ($evento instanceof ResultadoDoSdk) {
                     $feita = $caixa->chamadas()[$resultados++] ?? null;
                     yield new Evento(Evento::RESULTADO, [
-                        'n' => $n, 'nome' => $evento->toolResult->name, 'permitida' => $feita?->permitida ?? $evento->successful,
-                        'texto' => $filtro->filtrar((string) $feita?->texto), 'motivo' => $feita?->motivo,
+                        'n' => $n, 'nome' => $evento->toolResult->name,
+                        'permitida' => $feita !== null ? $feita->permitida : $evento->successful,
+                        'texto' => $feita !== null ? $filtro->filtrar($feita->texto) : '',
+                        'motivo' => $feita !== null ? $feita->motivo : null,
                     ]);
                 } elseif ($evento instanceof StreamEnd) {
                     $entrada += $evento->usage->inputTokens;

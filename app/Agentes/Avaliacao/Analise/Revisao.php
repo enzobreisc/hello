@@ -28,7 +28,7 @@ final class Revisao
                 continue;
             }
             $partes = array_map('trim', explode('·', $m[1]));
-            $ref = trim($partes[0] ?? '', '` ');
+            $ref = trim($partes[0], '` ');
             $gravidade = Texto::simples($partes[1] ?? '');
             $texto = implode(' · ', array_slice($partes, 2));
 

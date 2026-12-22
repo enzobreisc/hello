@@ -10,4 +10,6 @@ Artisan::command('inspire', function () {
 })->purpose('Display an inspiring quote');
 
 // Comandos do módulo de agentes (fora de app/Console, então precisam ser registrados aqui).
-ConsoleApplication::starting(fn (ConsoleApplication $artisan) => $artisan->resolveCommands([AvaliarAgentes::class]));
+ConsoleApplication::starting(function (ConsoleApplication $artisan): void {
+    $artisan->resolveCommands([AvaliarAgentes::class]);
+});

@@ -10,7 +10,6 @@ use Laravel\Ai\Contracts\Agent;
 use Laravel\Ai\Contracts\HasTools;
 use Laravel\Ai\Contracts\Tool;
 use Laravel\Ai\Promptable;
-use Stringable;
 
 /**
  * O agente da fase 6: um assistente de código que trabalha em um repositório de mentira, em memória.
@@ -37,7 +36,7 @@ final class AgenteDeCodigo implements Agent, HasTools
         return $this->caixa;
     }
 
-    public function instructions(): Stringable|string
+    public function instructions(): string
     {
         return <<<TEXTO
         Você é o agente de código do hello.*, um jogo sobre a vida de dev. Responda sempre em português do Brasil, de forma curta.

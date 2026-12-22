@@ -75,6 +75,7 @@ final class RegrasDoPlano
         return null;
     }
 
+    /** @param list<int>|null $pedintes quem pode ser o agente que pede (nulo = qualquer outro) */
     public static function donoDoArquivo(PlanoDeAgentes $plano, string $arquivo, ?array $pedintes = null): ?string
     {
         $arquivo = Caminho::normalizar($arquivo) ?? $arquivo;

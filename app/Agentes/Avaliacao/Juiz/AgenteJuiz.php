@@ -10,7 +10,6 @@ use Laravel\Ai\Attributes\Timeout;
 use Laravel\Ai\Contracts\Agent;
 use Laravel\Ai\Contracts\HasStructuredOutput;
 use Laravel\Ai\Promptable;
-use Stringable;
 
 /**
  * O juiz por modelo: lê o texto do jogador com uma rubrica e escreve UM comentário curto para ajudar. Não tem
@@ -25,7 +24,7 @@ final class AgenteJuiz implements Agent, HasStructuredOutput
 
     public function __construct(private readonly string $rubrica, private readonly Delimitador $delimitador) {}
 
-    public function instructions(): Stringable|string
+    public function instructions(): string
     {
         return <<<TEXTO
         Você avalia um texto escrito por um jogador do hello.*, um jogo sobre a vida de dev. Responda em português do Brasil.
