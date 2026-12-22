@@ -40,4 +40,24 @@ return [
         '1-4' => 'ponte_asm_sql',
         '4-6' => 'ponte_sql_md',
     ],
+
+    /*
+    | Limites da fase de SQL (módulo BancoDescartavel). O tempo por comando é imposto por uma
+    | segunda conexão (o jogador pode mudar o próprio statement_timeout com SET); os demais valem
+    | também como padrão do role de cada tentativa. Detalhes em docs/sql.md.
+    */
+    'sql' => [
+        'tempo_ms' => (int) env('HELLO_SQL_TEMPO_MS', 5000),
+        'tempo_total_ms' => (int) env('HELLO_SQL_TEMPO_TOTAL_MS', 60000),
+        'lock_ms' => 2000,
+        'ocioso_ms' => 10000,
+        'tamanho_maximo' => 20000,
+        'comandos_maximos' => 100,
+        'linhas_maximas' => 200,
+        'conexoes' => 5,
+        'tamanho_maximo_esquema' => 256 * 1024 * 1024,
+        'idade_limpeza_s' => 600,
+        // Em CI, banco descartável fora do ar é falha, e não "teste pulado".
+        'exigir' => (bool) env('HELLO_EXIGIR_DESCARTAVEL', false),
+    ],
 ];
