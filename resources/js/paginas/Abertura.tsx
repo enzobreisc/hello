@@ -1,6 +1,6 @@
 import { Head, router, usePage } from '@inertiajs/react';
 
-import { palcoDaAbertura } from '../cutscenes/abertura';
+import { EsperaPorDemora, palcoDaAbertura } from '../cutscenes/abertura';
 import { CenaDeRoteiro } from '../dialogos';
 import type { ProgressoSalvo, Roteiro } from '../dialogos';
 import { useReduzirMovimento } from '../tema';
@@ -31,6 +31,8 @@ export default function Abertura({
                 rotuloFinal="Começar Assembly"
                 onFim={() => router.visit(`/fase/${primeiraFase}`)}
             />
+            {/* O servidor do plano gratuito dorme: se a próxima página demorar, o PC de 1985 conta a memória até ela chegar. */}
+            <EsperaPorDemora reduzirMovimento={reduzirMovimento} />
         </div>
     );
 }

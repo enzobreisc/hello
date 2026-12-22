@@ -420,3 +420,17 @@
 .hp-reduzir .hp-entra {
     animation-duration: 0.5s !important;
 }
+
+/* Tela de espera do servidor (cutscenes/abertura/EsperaPorDemora.tsx): cobre a página inteira. */
+.espera-servidor {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: grid;
+    place-items: center;
+    background: #07090d;
+}
+
+.espera-servidor__quadro {
+    width: min(100vw, 160dvh);
+}

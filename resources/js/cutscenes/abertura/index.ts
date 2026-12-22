@@ -8,4 +8,6 @@ import PalcoAbertura from './PalcoAbertura';
 
 export const palcoDaAbertura: Palco = comCobertura(PalcoAbertura, COBERTURA_DO_QUADRO);
 export { default as EsperaDoServidor } from './EsperaDoServidor';
+export { default as EsperaPorDemora } from './EsperaPorDemora';
+export { useEsperaDoServidor } from './useEsperaDoServidor';
 export { DURACAO_IDA_ABERTURA } from './IdaAbertura';
