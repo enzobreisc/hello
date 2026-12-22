@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import { FalhaDeApi, enviarTentativa, novaChave, pedirPista } from './api';
-import type { FaseDoJogo, ProgressoDaTarefa, ProgressoDoJogador, RespostaDaTentativa, ResumoDePistas, TarefaDoJogo } from '../tipos';
+import type { FaseDoJogo, PassoDoAgente, ProgressoDaTarefa, ProgressoDoJogador, RespostaDaTentativa, ResumoDePistas, TarefaDoJogo } from '../tipos';
 
 export type SituacaoDoEnvio =
     | { tipo: 'ocioso' }
@@ -47,10 +47,14 @@ export interface Jogo {
     irPara: (i: number) => void;
     proximaTarefa: () => void;
     progressoDe: (id: string) => ProgressoDaTarefa;
+    /** Quantas tarefas a fase tem (5: quatro mais o desafio). */
+    totalDeTarefas: number;
     concluidas: number;
     faseConcluida: boolean;
     /** Resposta mais recente da tarefa atual (ou null). */
     resposta: RespostaDaTentativa | null;
+    /** Passos do agente que chegaram enquanto o envio ainda corre (streaming). */
+    passosAoVivo: PassoDoAgente[];
     envio: SituacaoDoEnvio;
     enviando: boolean;
     /** Segundos até o limite de envios liberar; 0 quando livre. */
@@ -73,6 +77,7 @@ export function useJogo(fase: FaseDoJogo, inicial: ProgressoDoJogador | null): J
     const [espera, setEspera] = useState(0);
     const [pistaErro, setPistaErro] = useState<string | null>(null);
     const [docAberto, setDocAberto] = useState(false);
+    const [passosAoVivo, setPassosAoVivo] = useState<PassoDoAgente[]>([]);
     // A mesma chave volta a ser usada se o envio falhou por rede com o mesmo código: sem tentativa dobrada.
     const pendente = useRef<{ tarefa: string; codigo: string; chave: string } | null>(null);
     const ocupado = useRef(false);
@@ -114,11 +119,12 @@ export function useJogo(fase: FaseDoJogo, inicial: ProgressoDoJogador | null): J
         setDocAberto(false);
         setPistaErro(null);
         setEnvio({ tipo: 'enviando' });
+        setPassosAoVivo([]);
         const reaproveita = pendente.current && pendente.current.tarefa === tarefa.id && pendente.current.codigo === codigo;
         const chave = reaproveita && pendente.current ? pendente.current.chave : novaChave();
         pendente.current = { tarefa: tarefa.id, codigo, chave };
         try {
-            const r = await enviarTentativa(tarefa.id, codigo, chave);
+            const r = await enviarTentativa(tarefa.id, codigo, chave, fase.numero === 6 ? (p) => setPassosAoVivo((a) => [...a, p]) : undefined);
             pendente.current = null;
             setRespostas((a) => ({ ...a, [tarefa.id]: r }));
             setProgresso((a) => {
@@ -143,7 +149,7 @@ export function useJogo(fase: FaseDoJogo, inicial: ProgressoDoJogador | null): J
         } finally {
             ocupado.current = false;
         }
-    }, [codigo, espera, tarefa.id]);
+    }, [codigo, espera, fase.numero, tarefa.id]);
 
     const liberarPista = useCallback(async () => {
         setPistaErro(null);
@@ -172,9 +178,11 @@ export function useJogo(fase: FaseDoJogo, inicial: ProgressoDoJogador | null): J
         irPara,
         proximaTarefa: () => irPara(indice + 1),
         progressoDe,
+        totalDeTarefas: fase.tarefas.length,
         concluidas,
         faseConcluida: concluidas === fase.tarefas.length,
         resposta: respostas[tarefa.id] ?? null,
+        passosAoVivo,
         envio,
         enviando: envio.tipo === 'enviando',
         espera,

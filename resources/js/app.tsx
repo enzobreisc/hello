@@ -3,6 +3,7 @@ import type { ComponentType } from 'react';
 import { createRoot } from 'react-dom/client';
 
 import './tema/tema.css';
+import './fase/fase.css';
 
 const paginas = import.meta.glob<{ default: ComponentType }>('./paginas/**/*.tsx');
 

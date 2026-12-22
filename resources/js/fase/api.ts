@@ -1,4 +1,4 @@
-import type { RespostaDaTentativa, ResumoDePistas } from '../tipos';
+import type { PassoDoAgente, RespostaDaTentativa, ResumoDePistas } from '../tipos';
 
 /** Falhas que a tela trata de jeito diferente. */
 export type TipoDeFalha = 'rede' | 'limite' | 'indisponivel' | 'sessao' | 'invalido' | 'servidor';
@@ -34,14 +34,14 @@ export function novaChave(): string {
     return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}-${Math.random().toString(36).slice(2)}`;
 }
 
-async function post(url: string, corpo: unknown): Promise<{ status: number; dados: Record<string, unknown>; cabecalhos: Headers }> {
+async function post(url: string, corpo: unknown, aceitaStream = false): Promise<{ status: number; dados: Record<string, unknown>; cabecalhos: Headers; corpo: ReadableStream<Uint8Array> | null }> {
     let resposta: Response;
     try {
         resposta = await fetch(url, {
             method: 'POST',
             credentials: 'same-origin',
             headers: {
-                Accept: 'application/json',
+                Accept: aceitaStream ? 'application/x-ndjson, application/json' : 'application/json',
                 'Content-Type': 'application/json',
                 'X-Requested-With': 'XMLHttpRequest',
                 'X-XSRF-TOKEN': cookie('XSRF-TOKEN') ?? '',
@@ -51,13 +51,16 @@ async function post(url: string, corpo: unknown): Promise<{ status: number; dado
     } catch {
         throw new FalhaDeApi('rede', 'Sem conexão com o servidor. Seu código continua aqui; tente de novo.');
     }
+    if ((resposta.headers.get('Content-Type') ?? '').includes('application/x-ndjson') && resposta.body) {
+        return { status: resposta.status, dados: {}, cabecalhos: resposta.headers, corpo: resposta.body };
+    }
     let dados: Record<string, unknown> = {};
     try {
         dados = (await resposta.json()) as Record<string, unknown>;
     } catch {
         // Corpo vazio ou que não é JSON: o status basta.
     }
-    return { status: resposta.status, dados, cabecalhos: resposta.headers };
+    return { status: resposta.status, dados, cabecalhos: resposta.headers, corpo: null };
 }
 
 function mensagemDe(dados: Record<string, unknown>, padrao: string): string {
@@ -80,11 +83,50 @@ function falhaComum(status: number, dados: Record<string, unknown>, cabecalhos: 
     return new FalhaDeApi('servidor', mensagemDe(dados, 'O servidor falhou ao corrigir. Tente de novo em instantes.'));
 }
 
-/** Envia o código e devolve a correção: resultado por teste e o exemplo da fase. */
-export async function enviarTentativa(tarefa: string, codigo: string, chave: string): Promise<RespostaDaTentativa> {
-    const { status, dados, cabecalhos } = await post(`/tarefas/${encodeURIComponent(tarefa)}/tentativas`, { codigo, chave });
+/** Um bloco do streaming (NDJSON): um passo do agente chegando, ou a resposta final. */
+export type BlocoDeStream = { tipo: 'passo'; passo: PassoDoAgente } | { tipo: 'fim'; resposta: RespostaDaTentativa };
+
+/** Lê o corpo em linhas JSON, entregando cada bloco assim que chega. Linhas quebradas são ignoradas. */
+export async function lerStream(corpo: ReadableStream<Uint8Array>, aoChegar: (b: BlocoDeStream) => void): Promise<void> {
+    const leitor = corpo.getReader();
+    const decodificador = new TextDecoder();
+    let resto = '';
+    const processar = (linha: string) => {
+        if (linha.trim() === '') return;
+        try {
+            aoChegar(JSON.parse(linha) as BlocoDeStream);
+        } catch {
+            // Linha incompleta ou corrompida: o próximo bloco segue normalmente.
+        }
+    };
+    for (;;) {
+        const { done, value } = await leitor.read();
+        if (done) break;
+        resto += decodificador.decode(value, { stream: true });
+        const linhas = resto.split('\n');
+        resto = linhas.pop() ?? '';
+        linhas.forEach(processar);
+    }
+    processar(resto + decodificador.decode());
+}
+
+/**
+ * Envia o código e devolve a correção: resultado por teste e o exemplo da fase. Se o servidor responder
+ * em streaming (`application/x-ndjson`, como fará a fase de IA), `aoPasso` recebe cada passo do agente.
+ */
+export async function enviarTentativa(tarefa: string, codigo: string, chave: string, aoPasso?: (p: PassoDoAgente) => void): Promise<RespostaDaTentativa> {
+    const { status, dados, cabecalhos, corpo } = await post(`/tarefas/${encodeURIComponent(tarefa)}/tentativas`, { codigo, chave }, aoPasso !== undefined);
     if (status === 503) {
         throw new FalhaDeApi('indisponivel', mensagemDe(dados, 'A correção desta fase não está disponível agora.'));
+    }
+    if ((status === 200 || status === 201) && corpo) {
+        let final: RespostaDaTentativa | null = null;
+        await lerStream(corpo, (b) => {
+            if (b.tipo === 'passo') aoPasso?.(b.passo);
+            else final = b.resposta;
+        });
+        if (final) return final;
+        throw new FalhaDeApi('servidor', 'A resposta chegou incompleta. Tente de novo.');
     }
     if (status === 200 || status === 201) {
         return dados as unknown as RespostaDaTentativa;
