@@ -1,0 +1,180 @@
+{
+  "id": "php-1",
+  "facil": {
+    "visao_geral": "Você vai fazer o hello.php do ano 2000 conversar com quem visita: o visitante digita o nome, clica em Enviar e a página responde \"hello, NOME\". É como o balcão de uma loja: o cliente entrega uma ficha com o nome, e você precisa conferir se a ficha veio preenchida antes de ler em voz alta. O cuidado principal é tratar tudo que vem do formulário como texto de um desconhecido: ele pode vir vazio, enorme ou com etiquetas HTML escondidas. No fim, a página mostra só o que deve mostrar.",
+    "pre_requisitos": [
+      "PHP fica dentro de <?php ... ?>; o que está fora disso é HTML e vai direto para o navegador.",
+      "echo escreve um texto na página.",
+      "Em 2000, os campos de um formulário enviado por POST ficam no vetor $HTTP_POST_VARS (hoje é $_POST).",
+      "Aspas duplas \"...$nome...\" trocam a variável pelo valor; aspas simples '...' escrevem o texto como está.",
+      "trim() tira espaços do começo e do fim; isset() diz se algo existe."
+    ],
+    "codigo_inicial": [
+      "<?php\n  /* Etapa 1 · Responder um formulário.\n     Quando o visitante clica em \"Enviar\", o navegador manda o que ele digitou. O PHP guarda isso numa\n     \"gaveta\" chamada $HTTP_POST_VARS, com uma etiqueta para cada campo: o campo name=\"nome\" fica em\n     $HTTP_POST_VARS['nome']. Troque cada ____. */\n\n  /* 1) Pegue o que foi digitado em \"nome\" e tire os espaços das pontas com trim(). */\n  $nome = ____($HTTP_POST_VARS['nome']);\n\n  /* 2) Com aspas duplas, o PHP troca $nome pelo valor da variável dentro do texto. */\n  echo \"<h1>hello, ____</h1>\";\n?>\n<!-- O formulário fica DEPOIS do PHP: o visitante pode digitar outro nome sem recarregar nada. -->\n<form action=\"hello.php\" method=\"post\">\n  Nome: <input name=\"____\">\n  <input type=\"submit\" value=\"Enviar\">\n</form>\n",
+      "<?php\n  /* Etapa 2 · Nome vazio, campo ausente e acento.\n     Na PRIMEIRA visita ninguém enviou nada, então $HTTP_POST_VARS['nome'] nem existe: ler uma etiqueta que\n     não existe gera um aviso (Notice/Warning). isset() pergunta \"isto existe?\" antes de ler. Troque cada ____. */\n\n  /* 1) O formulário foi enviado? (a etiqueta \"nome\" existe na gaveta?) */\n  $enviou = ____($HTTP_POST_VARS['nome']);\n  /* 2) Se enviou, limpe os espaços; se não, use um texto vazio. (?: escolhe entre dois valores) */\n  $nome = $enviou ? trim($HTTP_POST_VARS['nome']) : '';\n\n  if ($enviou) {\n    /* 3) Vazio depois do trim (inclusive \"   \")? Peça o nome. */\n    if ($nome ____ '') {\n      echo '<p>Escreva o seu nome.</p>';\n    } else {\n      echo \"<h1>hello, $nome</h1>\";\n    }\n  }\n  /* Primeira visita: nenhum if roda, e só o formulário aparece. */\n?>\n<form action=\"hello.php\" method=\"post\">\n  Nome: <input name=\"nome\">\n  <input type=\"submit\" value=\"Enviar\">\n</form>\n",
+      "<?php\n  /* Etapa 3 · Nome hostil.\n     O visitante pode digitar qualquer coisa, até <script>. Tudo que vem de fora é DADO: tem de aparecer\n     como texto, nunca ser entendido como HTML. Troque cada ____. */\n  $nome = isset($HTTP_POST_VARS['nome']) ? trim($HTTP_POST_VARS['nome']) : '';\n\n  /* 1) Corte em 50 caracteres ANTES de escrever na página. strlen() conta, substr(texto, início, tamanho) corta. */\n  if (strlen($nome) > ____) {\n    $nome = substr($nome, 0, 50);\n  }\n  /* 2) htmlspecialchars troca < > & \" ' por códigos (&lt; &gt; ...). Diga o conjunto de caracteres da página:\n        em 2000, ISO-8859-1. ENT_QUOTES faz as duas aspas também serem trocadas. */\n  $seguro = ____($nome, ENT_QUOTES, 'ISO-8859-1');\n\n  if (isset($HTTP_POST_VARS['nome'])) {\n    if ($nome == '') {\n      echo '<p>Escreva o seu nome.</p>';\n    } else {\n      echo \"<h1>hello, ____</h1>\";     /* escreva a versão SEGURA do nome */\n    }\n  }\n?>\n<form action=\"hello.php\" method=\"post\">\n  <!-- O nome volta ao campo: o atributo value=\"...\" também é lugar de ataque, por isso usa a versão segura. -->\n  Nome: <input name=\"nome\" value=\"<?php echo ____; ?>\">\n  <input type=\"submit\" value=\"Enviar\">\n</form>\n"
+    ],
+    "passos": [
+      {
+        "etapa": 1,
+        "titulo": "A gaveta do formulário: $HTTP_POST_VARS",
+        "explicacao": "Quando o formulário é enviado por POST, o PHP guarda cada campo em $HTTP_POST_VARS, usando como etiqueta o name do campo. Um campo <input name=\"nome\"> vira $HTTP_POST_VARS['nome']. (Em PHP moderno o nome da gaveta é $_POST, mas no ano 2000 era este.)",
+        "exemplo_minimo": "/* <input name=\"cidade\"> enviado com \"Recife\" */\n$cidade = $HTTP_POST_VARS['cidade'];   /* 'Recife' */"
+      },
+      {
+        "etapa": 1,
+        "titulo": "trim: tirar os espaços sem querer",
+        "explicacao": "Quem digita costuma deixar espaços antes ou depois do nome, sem perceber. trim(texto) devolve o texto sem esses espaços das pontas (os do meio ficam). Ele não altera a variável original: você guarda o resultado.",
+        "exemplo_minimo": "$limpo = trim('  Bia  ');   /* 'Bia' */"
+      },
+      {
+        "etapa": 1,
+        "titulo": "Escrever a variável dentro do texto",
+        "explicacao": "Entre aspas duplas o PHP procura o cifrão e troca pelo valor da variável. Entre aspas simples, não: o cifrão sai literalmente. Use aspas duplas para montar a linha <h1>hello, ...</h1>.",
+        "exemplo_minimo": "$bicho = 'gato';\necho \"<p>Meu $bicho</p>\";   /* <p>Meu gato</p> */"
+      },
+      {
+        "etapa": 1,
+        "titulo": "O formulário volta junto com a resposta",
+        "explicacao": "Depois do bloco PHP, escreva o formulário em HTML puro, com o campo name=\"nome\" e o botão. Assim a página inteira (resposta e formulário) é entregue de uma vez, e o visitante pode tentar outro nome.",
+        "exemplo_minimo": "<form action=\"hello.php\" method=\"post\">\n  <input name=\"nome\">\n</form>"
+      },
+      {
+        "etapa": 2,
+        "titulo": "isset: esse campo existe?",
+        "explicacao": "Na primeira visita, ninguém enviou nada, e $HTTP_POST_VARS['nome'] não existe. Ler uma etiqueta que não existe gera um aviso do PHP (Notice ou Warning), que ainda pode revelar o caminho do arquivo no servidor. isset(...) responde sim ou não sem reclamar.",
+        "exemplo_minimo": "if (isset($HTTP_POST_VARS['idade'])) {\n  /* só aqui é seguro ler */\n}"
+      },
+      {
+        "etapa": 2,
+        "titulo": "Vazio depois do trim também é vazio",
+        "explicacao": "Quem digita só espaços envia \"   \". Depois do trim, sobra um texto vazio (''). Compare com == '' (ou use strlen) depois de limpar, e nunca antes. Então decida: vazio mostra o aviso, e só o preenchido mostra o cumprimento.",
+        "exemplo_minimo": "$t = trim('   ');\nif ($t == '') {\n  echo 'vazio';\n}"
+      },
+      {
+        "etapa": 2,
+        "titulo": "Primeira visita, envio sem campo e acentos",
+        "explicacao": "Três situações precisam ser diferentes: visitar a página (só o formulário), enviar vazio (o aviso) e enviar um nome com acento, como José, que precisa sair inteiro. Organize os if para cada uma. Funções simples como trim() não estragam acentos; cuidado com as que mexem em caracteres, como a que você usará na etapa 3.",
+        "exemplo_minimo": "if ($enviou) {\n  /* decide entre aviso e cumprimento */\n}"
+      },
+      {
+        "etapa": 3,
+        "titulo": "O visitante é um desconhecido: dado não é código",
+        "explicacao": "Se alguém digitar <b>Ana</b> ou <script>...</script> e você escrever isso direto na página, o navegador vai entender como HTML de verdade, e é assim que páginas são sequestradas (XSS). A regra: antes de colocar texto de fora na página, converta os símbolos especiais para códigos que aparecem como texto.",
+        "exemplo_minimo": "/* digitado: <b>oi</b>  → na tela deve aparecer o texto <b>oi</b>, e não oi em negrito */"
+      },
+      {
+        "etapa": 3,
+        "titulo": "htmlspecialchars e o conjunto de caracteres",
+        "explicacao": "htmlspecialchars(texto, ENT_QUOTES, 'ISO-8859-1') troca < > & \" ' por &lt; &gt; &amp; &quot; &#039;. O ENT_QUOTES inclui as aspas, e o terceiro argumento diz como os bytes do texto devem ser lidos: as páginas de 2000 são ISO-8859-1. Se o conjunto estiver errado, um \"é\" pode virar \"�\" ou sumir.",
+        "exemplo_minimo": "echo htmlspecialchars('5 < 6 & \"ok\"', ENT_QUOTES, 'ISO-8859-1');\n/* 5 &lt; 6 &amp; &quot;ok&quot; */"
+      },
+      {
+        "etapa": 3,
+        "titulo": "Aspas no atributo também são perigosas",
+        "explicacao": "Ao devolver o nome para dentro do campo (value=\"...\"), uma aspa digitada fecha o atributo e deixa o visitante inserir outros atributos, como onfocus. A mesma versão escapada deve ser usada ali, e ENT_QUOTES é o que garante que a aspa também seja trocada.",
+        "exemplo_minimo": "<input name=\"nome\" value=\"<?php echo $seguro; ?>\">"
+      },
+      {
+        "etapa": 3,
+        "titulo": "Limitar o tamanho antes de escrever",
+        "explicacao": "strlen(texto) conta os caracteres, e substr(texto, 0, 50) devolve só os 50 primeiros. Corte antes de escapar, para que um código como &lt; não seja partido ao meio. Assim um nome de 5.000 letras não cria uma página gigante.",
+        "exemplo_minimo": "if (strlen($t) > 10) {\n  $t = substr($t, 0, 10);\n}"
+      }
+    ],
+    "erros_comuns": [
+      {
+        "padrao": "Warning: Undefined array key \"nome\"",
+        "sintoma": "Um aviso aparece no topo da página na primeira visita. (Em PHP antigo a mensagem é \"Notice: Undefined index: nome\".)",
+        "causa": "O código leu $HTTP_POST_VARS['nome'] sem conferir se o formulário foi enviado.",
+        "como_corrigir": "Envolva a leitura em isset($HTTP_POST_VARS['nome']) ou use isset(...) ? ... : ''."
+      },
+      {
+        "padrao": "Parse error: syntax error, unexpected token",
+        "sintoma": "A página inteira some e só aparece o erro.",
+        "causa": "Faltou ponto e vírgula, aspas ou parêntese. O PHP aponta a linha onde percebeu, que costuma ser a seguinte à do erro.",
+        "como_corrigir": "Olhe a linha indicada e a anterior: todo comando termina em ; e toda aspa aberta fecha."
+      },
+      {
+        "padrao": "Deprecated: trim(): Passing null to parameter #1 ($string) of type string is deprecated",
+        "sintoma": "Aviso de \"Deprecated\" na GET (primeira visita).",
+        "causa": "trim recebeu algo que não existe: o campo não veio e nenhum isset protegeu.",
+        "como_corrigir": "Só chame trim depois de isset, ou dê um '' como valor padrão."
+      },
+      {
+        "padrao": "hello, Jos",
+        "sintoma": "O nome \"José\" aparece cortado, como \"Jos\" ou com um símbolo estranho (\"Jos�\").",
+        "causa": "htmlspecialchars foi chamado sem o conjunto de caracteres, e o PHP moderno entende o texto como UTF-8, em que o byte do \"é\" em ISO-8859-1 é inválido.",
+        "como_corrigir": "Passe o terceiro argumento: htmlspecialchars($nome, ENT_QUOTES, 'ISO-8859-1')."
+      },
+      {
+        "padrao": "&lt;b&gt;Ana&lt;/b&gt; esperado, apareceu <b>Ana",
+        "sintoma": "O teste de etiqueta falha: o nome aparece em negrito.",
+        "causa": "O nome foi escrito direto, sem htmlspecialchars.",
+        "como_corrigir": "Guarde $seguro = htmlspecialchars(...) e use $seguro no echo e no value do campo."
+      },
+      {
+        "padrao": "o <h1> mostra 5000 letras, esperado 50",
+        "sintoma": "O teste do nome gigante falha.",
+        "causa": "Faltou cortar o nome ou o corte vem depois do echo.",
+        "como_corrigir": "Aplique substr($nome, 0, 50) antes de escrever na página."
+      }
+    ],
+    "glossario": [
+      {
+        "termo": "formulário (form)",
+        "definicao": "Conjunto de campos que o visitante preenche e envia para uma página PHP."
+      },
+      {
+        "termo": "POST",
+        "definicao": "Jeito de enviar o formulário em que os dados vão escondidos dentro do pedido, e não no endereço."
+      },
+      {
+        "termo": "$HTTP_POST_VARS",
+        "definicao": "Gaveta do PHP de 2000 com os campos enviados por POST, um para cada name."
+      },
+      {
+        "termo": "isset",
+        "definicao": "Pergunta se uma variável ou campo existe e não é nulo."
+      },
+      {
+        "termo": "trim",
+        "definicao": "Tira os espaços do começo e do fim de um texto."
+      },
+      {
+        "termo": "XSS",
+        "definicao": "Ataque em que um texto digitado vira código na página de outras pessoas."
+      },
+      {
+        "termo": "htmlspecialchars",
+        "definicao": "Troca os símbolos especiais do HTML por códigos, para o texto aparecer como texto."
+      },
+      {
+        "termo": "ISO-8859-1",
+        "definicao": "Conjunto de caracteres das páginas brasileiras de 2000: um byte por letra, com acentos como o é no byte E9."
+      }
+    ],
+    "solucao_comentada": [
+      "<?php\n  /* Etapa 1: cumprimentar. $HTTP_POST_VARS é a \"gaveta\" com o que o formulário enviou. */\n  /* Pega o campo \"nome\" e tira os espaços das pontas com trim(). */\n  $nome = trim($HTTP_POST_VARS['nome']);\n  /* Aspas duplas deixam o PHP trocar $nome pelo conteúdo da variável. */\n  echo \"<h1>hello, $nome</h1>\";\n?>\n<!-- O formulário vem depois do PHP, para o visitante poder digitar outro nome. -->\n<form action=\"hello.php\" method=\"post\">\n  Nome: <input name=\"nome\">\n  <input type=\"submit\" value=\"Enviar\">\n</form>\n",
+      "<?php\n  /* Etapa 2: nome vazio, ausente e com acento. */\n  /* isset() pergunta \"esse campo existe?\". Sem ele, a primeira visita (sem formulário enviado) dá erro. */\n  $enviou = isset($HTTP_POST_VARS['nome']);\n  $nome = $enviou ? trim($HTTP_POST_VARS['nome']) : '';\n\n  if ($enviou) {\n    if ($nome == '') {\n      /* Vazio (ou só espaços, que o trim já tirou): pede o nome. */\n      echo '<p>Escreva o seu nome.</p>';\n    } else {\n      /* Acentos passam direto: nenhuma função aqui mexe nos bytes do nome. */\n      echo \"<h1>hello, $nome</h1>\";\n    }\n  }\n  /* Primeira visita (GET): não entra em nenhum if, só mostra o formulário abaixo. */\n?>\n<form action=\"hello.php\" method=\"post\">\n  Nome: <input name=\"nome\">\n  <input type=\"submit\" value=\"Enviar\">\n</form>\n",
+      "<?php\n  /* Etapa 3: nome hostil. Tudo que o visitante digita é DADO: vira texto na página, nunca etiqueta. */\n  $nome = isset($HTTP_POST_VARS['nome']) ? trim($HTTP_POST_VARS['nome']) : '';\n  /* Corta em 50 caracteres ANTES de escrever (um nome de 5.000 letras não pode inchar a página). */\n  if (strlen($nome) > 50) {\n    $nome = substr($nome, 0, 50);\n  }\n  /* htmlspecialchars troca < > & \" ' por códigos (&lt; &gt;...). O 3º argumento diz que o texto é ISO-8859-1,\n     o conjunto de caracteres da página; sem ele, nomes com acento podem sumir. */\n  $seguro = htmlspecialchars($nome, ENT_QUOTES, 'ISO-8859-1');\n\n  if (isset($HTTP_POST_VARS['nome'])) {\n    if ($nome == '') {\n      echo '<p>Escreva o seu nome.</p>';\n    } else {\n      echo \"<h1>hello, $seguro</h1>\";\n    }\n  }\n?>\n<form action=\"hello.php\" method=\"post\">\n  <!-- O nome volta para dentro do campo: o atributo value=\"...\" também é lugar de XSS, por isso usa $seguro. -->\n  Nome: <input name=\"nome\" value=\"<?php echo $seguro; ?>\">\n  <input type=\"submit\" value=\"Enviar\">\n</form>\n"
+    ]
+  },
+  "dificil": {
+    "codigo_inicial": [
+      "<?php\n\n?>\n",
+      "<?php\n\n?>\n",
+      "<?php\n\n?>\n"
+    ],
+    "desafio_extra": "Escreva o hello.php com no máximo 20 linhas de código PHP (sem comentários nem linhas em branco), sem nenhum aviso do PHP em qualquer pedido e fazendo uma única chamada a htmlspecialchars por requisição.",
+    "restricoes": {
+      "max_tentativas_por_etapa": 6,
+      "php": {
+        "max_linhas_codigo": 20,
+        "max_chamadas_htmlspecialchars": 1,
+        "tempo_ms": 2000
+      }
+    },
+    "pontos_extra": 100
+  }
+}

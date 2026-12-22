@@ -4,7 +4,15 @@
  * Este arquivo vem ANTES do código do jogador. */
 #ifndef JOGO_H
 #define JOGO_H
+#define _DEFAULT_SOURCE
+#define _DARWIN_C_SOURCE
 #include <stdio.h>
+#include <stdarg.h>
+#include <setjmp.h>
+#include <signal.h>
+#include <time.h>
+#include <sys/mman.h>
+#include <unistd.h>
 #include <stdlib.h>
 #include <string.h>
 #include <limits.h>
@@ -19,7 +27,7 @@ static long j_free_duplo = 0, j_free_invalido = 0;
 static long j_falha_malloc_em = 0;  /* a N-ésima chamada a malloc devolve NULL (0 = nunca) */
 static long j_falha_realloc_em = 0; /* idem para realloc */
 
-static void jogo_zerar(void)
+static __attribute__((unused)) void jogo_zerar(void)
 {
     j_vivos = j_malloc = j_realloc = j_free = 0;
     j_free_duplo = j_free_invalido = 0;
@@ -74,6 +82,41 @@ static void *jogo_realloc(void *p, size_t n)
     return novo;
 }
 
+/* printf do jogo: a saída é guardada para ser comparada linha por linha. */
+static char j_saida[1 << 23];
+static size_t j_saida_n = 0;
+static __attribute__((unused)) int jogo_printf(const char *fmt, ...)
+{
+    va_list ap;
+    int n;
+    va_start(ap, fmt);
+    n = vsprintf(j_saida + j_saida_n, fmt, ap);
+    va_end(ap);
+    if (n > 0) j_saida_n += (size_t)n;
+    return n;
+}
+/* Leitura fora da lista: o vetor de teste termina exatamente no fim de uma página de memória, e a página
+ * seguinte é proibida; qualquer leitura de v[n] derruba o programa, e o teste captura o sinal. */
+static jmp_buf j_salto;
+static int j_vigiando = 0;
+static __attribute__((unused)) void jogo_segv(int s) { (void)s; if (j_vigiando) longjmp(j_salto, 1); _exit(2); }
+static __attribute__((unused)) int *jogo_vetor_vigiado(const int *src, int n)
+{
+    long pg = sysconf(_SC_PAGESIZE);
+    size_t bytes = (size_t)(n > 0 ? n : 0) * sizeof(int);
+    size_t paginas = (bytes + (size_t)pg - 1) / (size_t)pg;
+    char *base = (char *)mmap(NULL, (paginas + 1) * (size_t)pg, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANON, -1, 0);
+    int *v;
+    mprotect(base + paginas * pg, (size_t)pg, PROT_NONE);
+    v = (int *)(base + paginas * pg - bytes);
+    if (n > 0) memcpy(v, src, bytes);
+    signal(SIGSEGV, jogo_segv);
+    signal(SIGBUS, jogo_segv);
+    return v;
+}
+static __attribute__((unused)) void jogo_zerar_saida(void) { j_saida_n = 0; j_saida[0] = '\0'; }
+
+#define printf jogo_printf
 #define malloc(n) jogo_malloc(n)
 #define realloc(p, n) jogo_realloc((p), (n))
 #define free(p) jogo_free(p)
@@ -90,9 +133,10 @@ static int jogo_rodar(const jogo_teste *ts, int ate)
     for (i = 0; ts[i].id != NULL; i++) {
         if (ts[i].etapa > ate) continue;
         jogo_zerar();
+        jogo_zerar_saida();
         j_msg[0] = '\0';
-        if (ts[i].fn() == 0) printf("OK %s\n", ts[i].id);
-        else { printf("FALHOU %s: %s\n", ts[i].id, j_msg); falhas++; }
+        if (ts[i].fn() == 0) fprintf(stdout, "OK %s\n", ts[i].id);
+        else { fprintf(stdout, "FALHOU %s: %s\n", ts[i].id, j_msg); falhas++; }
     }
     return falhas;
 }

@@ -1,0 +1,184 @@
+{
+  "id": "js-1",
+  "facil": {
+    "visao_geral": "Você vai escrever o debounce, a função que faz a caixa de busca esperar a pessoa parar de digitar antes de ir ao servidor. Pense no elevador: a porta só fecha depois de alguns segundos sem ninguém entrando, e cada pessoa nova faz a contagem recomeçar. Em 2015, cada tecla virando um pedido derrubava servidores; o debounce transforma muitas chamadas seguidas em uma só, a última. No fim, a sua função também aprende a cancelar a espera, a disparar na hora e a não deixar timers esquecidos.",
+    "pre_requisitos": [
+      "setTimeout(funcao, ms) manda executar a função daqui a ms milissegundos e devolve um número de identificação do timer.",
+      "clearTimeout(numero) cancela um timer que ainda não disparou.",
+      "Uma função pode devolver outra função, e a de dentro lembra as variáveis da de fora (closure).",
+      "...args junta os argumentos de uma chamada em uma lista; fn(...args) espalha a lista de volta.",
+      "A seta (x) => ... é uma função curta que não cria um this novo."
+    ],
+    "codigo_inicial": [
+      "/* Etapa 1 · Debounce: só a última chamada vale.\n   Pense no elevador: a porta só fecha depois de ms milissegundos SEM ninguém novo entrando.\n   Cada pessoa que chega faz a contagem recomeçar. Troque cada ____. */\nfunction debounce(fn, ms) {\n  /* \"espera\" guarda o número do timer que está contando agora. Fica aqui fora, de propósito:\n     a função devolvida lá embaixo enxerga esta variável a cada chamada (isso se chama closure). */\n  let espera;\n\n  return function (...args) {          /* ...args junta tudo o que veio na chamada numa lista */\n    /* 1) Chegou chamada nova: desligue o timer anterior. */\n    ____(espera);\n    /* 2) Agende fn para daqui a ms milissegundos, com os mesmos argumentos desta chamada. */\n    espera = setTimeout(() => fn(____), ms);\n  };\n}\n",
+      "/* Etapa 2 · O this e os argumentos continuam valendo.\n   Quando alguém chama obj.somar(2, 3), dentro da função o \"this\" é o obj. O debounce precisa\n   entregar o mesmo this e os mesmos argumentos para fn. Troque cada ____. */\nfunction debounce(fn, ms) {\n  let espera;\n\n  /* Aqui tem de ser \"function\" (e não seta): só ela ganha um this próprio a cada chamada. */\n  return ____ (...args) {\n    clearTimeout(espera);\n    /* A seta () => dentro do setTimeout não cria this novo: ela usa o da função de fora.\n       fn.apply(isto, lista) chama fn com \"isto\" como this e os itens da lista como argumentos. */\n    espera = setTimeout(() => fn.apply(____, args), ms);\n  };\n}\n",
+      "/* Etapa 3 · cancelar(), agora() e nenhum timer sobrando.\n   Funções também são objetos: dá para pendurar métodos nelas (debounced.cancelar = ...). Troque cada ____. */\nfunction debounce(fn, ms) {\n  let espera, ultimo = null;           /* ultimo: o this e os argumentos da última chamada */\n\n  function disparar() {\n    const u = ultimo;\n    /* Limpe o estado ANTES de chamar fn: se fn lançar um erro, as próximas chamadas começam do zero. */\n    espera = undefined;\n    ultimo = null;\n    if (u) fn.apply(u.ctx, u.args);\n  }\n\n  function debounced(...args) {\n    ultimo = { ctx: this, args };\n    clearTimeout(espera);\n    espera = setTimeout(disparar, ms);\n  }\n\n  /* cancelar(): desliga o timer e esquece a chamada pendente. */\n  debounced.cancelar = function () {\n    clearTimeout(____);\n    espera = undefined;\n    ultimo = ____;\n  };\n\n  /* agora(): desliga o timer e dispara já (se não houver nada pendente, disparar não faz nada). */\n  debounced.agora = function () {\n    clearTimeout(espera);\n    ____();\n  };\n\n  return debounced;\n}\n"
+    ],
+    "passos": [
+      {
+        "etapa": 1,
+        "titulo": "setTimeout e clearTimeout: agendar e desagendar",
+        "explicacao": "setTimeout deixa um recado para o navegador: \"daqui a 300 ms, rode esta função\". Ele devolve o número do recado. Com clearTimeout(numero), o recado é rasgado se ainda não chegou a hora. Chamar clearTimeout com algo que não existe é seguro: não faz nada.",
+        "exemplo_minimo": "const recado = setTimeout(() => console.log('oi'), 300);\nclearTimeout(recado);   /* o 'oi' nunca aparece */"
+      },
+      {
+        "etapa": 1,
+        "titulo": "Closure: a função que lembra",
+        "explicacao": "Uma função pode devolver outra, e a de dentro continua enxergando as variáveis da de fora mesmo depois que a de fora terminou. É como um caderninho preso à função: o que você anota nele sobrevive entre uma chamada e outra. O debounce precisa desse caderninho para lembrar qual timer está contando.",
+        "exemplo_minimo": "function contador() {\n  let total = 0;\n  return () => ++total;\n}\nconst c = contador();\nc(); c();   /* devolve 1 e depois 2 */"
+      },
+      {
+        "etapa": 1,
+        "titulo": "Reiniciar a contagem a cada chamada",
+        "explicacao": "A regra do debounce é: toda chamada nova rasga o recado anterior e deixa um recado novo. Assim, só o último recado chega a ser executado, e só quando passam ms milissegundos sem nada novo. O número do recado atual precisa ficar numa variável de fora, para a próxima chamada poder rasgá-lo.",
+        "exemplo_minimo": "let temporizador;\nfunction aviso() {\n  clearTimeout(temporizador);\n  temporizador = setTimeout(() => console.log('quieto!'), 100);\n}"
+      },
+      {
+        "etapa": 1,
+        "titulo": "Repassar os argumentos",
+        "explicacao": "A função devolvida pode receber qualquer quantidade de argumentos. Com ...args eles viram uma lista, e fn(...args) os espalha de novo na hora de chamar fn. Cada chamada tem a sua própria lista, e a que vale é a da última chamada.",
+        "exemplo_minimo": "function tanto(...itens) { return itens.length; }\ntanto('a', 'b', 'c');   /* 3 */"
+      },
+      {
+        "etapa": 2,
+        "titulo": "O this: quem chamou a função",
+        "explicacao": "Em obj.somar(2, 3), o this lá dentro é o obj; é assim que um método enxerga os outros dados do objeto. Se o debounce chamar fn(...args) \"solto\", esse this se perde e fn quebra com um erro de leitura de propriedade. Para a função devolvida guardar o this da chamada, ela precisa ser function (a seta não tem this próprio).",
+        "exemplo_minimo": "const pessoa = { nome: 'Ana', dizer() { return 'oi, ' + this.nome; } };\npessoa.dizer();   /* 'oi, Ana' */"
+      },
+      {
+        "etapa": 2,
+        "titulo": "fn.apply: chamar com o this que eu escolher",
+        "explicacao": "fn.apply(isto, lista) chama fn com isto no lugar do this e os itens da lista como argumentos. Dentro do setTimeout use uma seta: ela não cria this novo e usa o da função de fora, que é o da chamada que você quer lembrar.",
+        "exemplo_minimo": "function apresentar(a, b) { return this.nome + a + b; }\napresentar.apply({ nome: 'Rui' }, ['-', '!']);   /* 'Rui-!' */"
+      },
+      {
+        "etapa": 2,
+        "titulo": "Casos de borda: espera zero e rajadas separadas",
+        "explicacao": "Com ms igual a 0 o setTimeout ainda espera o próximo \"turno\" do navegador, então três chamadas seguidas continuam virando uma só. E depois que uma rajada termina, o timer acabou; a próxima chamada começa tudo de novo, sem herdar nada. Se o seu código só guarda o número do timer, isso já funciona.",
+        "exemplo_minimo": "setTimeout(() => console.log('depois'), 0);\nconsole.log('antes');   /* aparece primeiro */"
+      },
+      {
+        "etapa": 3,
+        "titulo": "Guardar a última chamada inteira",
+        "explicacao": "Para disparar \"agora\" você precisa saber o que a última chamada trouxe: o this e os argumentos. Guarde os dois juntos em um objeto pequeno e esvazie-o quando a chamada for cumprida ou cancelada. Assim, agora() sem nada pendente simplesmente não faz nada.",
+        "exemplo_minimo": "let guardado = null;\nguardado = { ctx: this, args: [1, 2] };\nguardado = null;   /* esquecido */"
+      },
+      {
+        "etapa": 3,
+        "titulo": "Funções também são objetos: pendurar cancelar e agora",
+        "explicacao": "Em JavaScript uma função aceita propriedades como qualquer objeto. Por isso dá para escrever debounced.cancelar = function () {...} e devolver debounced: quem receber a função recebe junto os dois métodos. Cada método mexe nas mesmas variáveis de fora, pelo mesmo motivo do closure da etapa 1.",
+        "exemplo_minimo": "function ola() {}\nola.volume = 3;\nola.dobrar = function () { return this.volume * 2; };"
+      },
+      {
+        "etapa": 3,
+        "titulo": "Um erro em fn não pode travar a próxima chamada",
+        "explicacao": "Se fn lança um erro, a execução da sua função para ali, e o que estava depois não roda. Por isso limpe o estado (timer e última chamada) antes de chamar fn, e não depois. Aí, mesmo com o erro, a rajada seguinte começa limpa e dispara normalmente.",
+        "exemplo_minimo": "const u = ultimo;\nultimo = null;     /* primeiro limpa... */\nif (u) fn.apply(u.ctx, u.args);   /* ...depois chama */"
+      },
+      {
+        "etapa": 3,
+        "titulo": "Nenhum timer sobrando",
+        "explicacao": "Todo caminho que encerra a espera (cancelar, agora, disparar) precisa terminar com o timer desligado: ou ele já disparou, ou você chamou clearTimeout. Timer esquecido mantém código vivo, e o corretor conta quantos sobraram no fim.",
+        "exemplo_minimo": "clearTimeout(espera);\nespera = undefined;"
+      }
+    ],
+    "erros_comuns": [
+      {
+        "padrao": "ReferenceError: espera is not defined",
+        "sintoma": "Erro assim que a função devolvida é chamada pela primeira vez.",
+        "causa": "A variável que guarda o timer não foi declarada com let na função de fora, ou foi declarada dentro da função devolvida (aí ela nasce de novo a cada chamada).",
+        "como_corrigir": "Declare let espera; logo no começo de debounce, antes do return."
+      },
+      {
+        "padrao": "TypeError: Cannot read properties of undefined (reading 'x')",
+        "sintoma": "O teste do método (obj.somar) falha ao ler this.x dentro de fn.",
+        "causa": "fn foi chamada solta, fn(...args), e o this se perdeu (ou a função devolvida é uma seta, que não guarda this).",
+        "como_corrigir": "Devolva function (...args) e chame fn.apply(this, args) dentro de uma seta."
+      },
+      {
+        "padrao": "TypeError: fn is not a function",
+        "sintoma": "Erro ao disparar a espera.",
+        "causa": "Chamou debounce sem a função (por exemplo, debounce(300)) ou trocou a ordem dos parâmetros.",
+        "como_corrigir": "A função vem primeiro, o tempo em ms depois: debounce(minhaFuncao, 300)."
+      },
+      {
+        "padrao": "fn chamada 3 vezes, esperado 1",
+        "sintoma": "O teste da rajada mostra uma chamada para cada tecla.",
+        "causa": "O timer anterior não foi cancelado: cada chamada deixou o seu recado valendo.",
+        "como_corrigir": "Chame clearTimeout(espera) antes de agendar o novo setTimeout."
+      },
+      {
+        "padrao": "timers pendentes = 1",
+        "sintoma": "O teste de limpeza falha dizendo que sobrou timer.",
+        "causa": "cancelar() ou agora() não desligou o timer com clearTimeout.",
+        "como_corrigir": "Comece os dois métodos com clearTimeout(espera)."
+      },
+      {
+        "padrao": "SyntaxError: Unexpected token ')'",
+        "sintoma": "Nada roda, o corretor acusa erro de sintaxe.",
+        "causa": "Parêntese, chave ou vírgula sobrando ou faltando, geralmente perto do setTimeout com seta.",
+        "como_corrigir": "Conte os parênteses: setTimeout( () => fn(...args), ms ); — o ms fica fora da seta."
+      }
+    ],
+    "glossario": [
+      {
+        "termo": "debounce",
+        "definicao": "Técnica que junta várias chamadas seguidas em uma só, feita depois que as chamadas param por um tempo."
+      },
+      {
+        "termo": "timer",
+        "definicao": "Um recado agendado: \"rode isto daqui a tantos milissegundos\"."
+      },
+      {
+        "termo": "closure",
+        "definicao": "Uma função que lembra as variáveis do lugar onde nasceu, mesmo depois que esse lugar terminou."
+      },
+      {
+        "termo": "this",
+        "definicao": "Dentro de uma função, é o objeto que fez a chamada (em obj.f(), é o obj)."
+      },
+      {
+        "termo": "função seta",
+        "definicao": "Escrita curta (x) => x + 1. Não cria um this novo: usa o do lugar onde foi escrita."
+      },
+      {
+        "termo": "rest (...args)",
+        "definicao": "Junta todos os argumentos de uma chamada em uma lista."
+      },
+      {
+        "termo": "apply",
+        "definicao": "Método das funções que chama a função escolhendo o this e passando os argumentos em uma lista."
+      },
+      {
+        "termo": "rajada",
+        "definicao": "Várias chamadas muito próximas, uma atrás da outra."
+      }
+    ],
+    "solucao_comentada": [
+      "/* Etapa 1: só a última chamada vale, depois de esperar. */\nfunction debounce(fn, ms) {\n  /* \"espera\" guarda o número do timer que está contando agora (ou nada). */\n  let espera;\n\n  /* Esta é a função que o resto do programa vai chamar no lugar de fn. */\n  return function (...args) {\n    /* Chegou chamada nova: apaga o timer anterior, a espera recomeça do zero. */\n    clearTimeout(espera);\n    /* Agenda fn para daqui a ms milissegundos, com os argumentos desta chamada. */\n    espera = setTimeout(() => fn(...args), ms);\n  };\n}\n",
+      "/* Etapa 2: mantém o this e os argumentos da última chamada. */\nfunction debounce(fn, ms) {\n  let espera;\n\n  /* function (e não seta) para ter o próprio \"this\": quem chama como obj.f() deixa obj aqui. */\n  return function (...args) {\n    clearTimeout(espera);\n    /* A seta () => dentro do setTimeout herda o this de cima, e apply entrega ele a fn. */\n    espera = setTimeout(() => fn.apply(this, args), ms);\n  };\n}\n",
+      "/* Etapa 3: cancelar, agora e nada de timer sobrando. */\nfunction debounce(fn, ms) {\n  /* espera: timer em andamento; ultimo: o que a última chamada trouxe (this e argumentos). */\n  let espera, ultimo = null;\n\n  function disparar() {\n    const u = ultimo;\n    /* Limpa o estado ANTES de chamar fn: se fn lançar erro, as próximas chamadas começam do zero. */\n    espera = undefined;\n    ultimo = null;\n    if (u) fn.apply(u.ctx, u.args);\n  }\n\n  function debounced(...args) {\n    /* Guarda o this e os argumentos desta chamada, e reinicia a contagem. */\n    ultimo = { ctx: this, args };\n    clearTimeout(espera);\n    espera = setTimeout(disparar, ms);\n  }\n\n  /* cancelar(): esquece a chamada pendente e desliga o timer. */\n  debounced.cancelar = function () {\n    clearTimeout(espera);\n    espera = undefined;\n    ultimo = null;\n  };\n\n  /* agora(): desliga o timer e dispara já. Sem pendência, disparar() não faz nada. */\n  debounced.agora = function () {\n    clearTimeout(espera);\n    disparar();\n  };\n\n  return debounced;\n}\n"
+    ]
+  },
+  "dificil": {
+    "codigo_inicial": [
+      "function debounce(fn, ms) {\n}\n",
+      "function debounce(fn, ms) {\n}\n",
+      "function debounce(fn, ms) {\n}\n"
+    ],
+    "desafio_extra": "Debounce enxuto e limpo: no máximo 25 linhas de código (sem comentários nem linhas em branco), nunca mais de um timer pendente em nenhum instante, sem setInterval, e nenhum timer sobrando depois de cancelar, disparar ou chamar agora().",
+    "restricoes": {
+      "max_tentativas_por_etapa": 6,
+      "js": {
+        "max_timers_simultaneos": 1,
+        "timers_pendentes_final": 0,
+        "max_linhas_codigo": 25,
+        "funcoes_proibidas": [
+          "setInterval"
+        ],
+        "tempo_ms": 2000
+      }
+    },
+    "pontos_extra": 120
+  }
+}
