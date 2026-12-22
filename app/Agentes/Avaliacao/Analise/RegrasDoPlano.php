@@ -33,8 +33,16 @@ final class RegrasDoPlano
         return null;
     }
 
+    private static function semBlocos(PlanoDeAgentes $plano): ?string
+    {
+        return $plano->agentes === [] ? 'Não achei nenhum bloco "Agente N · arquivos" no plano.' : null;
+    }
+
     public static function semArquivoEmComum(PlanoDeAgentes $plano): ?string
     {
+        if (($erro = self::semBlocos($plano)) !== null) {
+            return $erro;
+        }
         $lista = array_values($plano->agentes);
         foreach ($lista as $i => $a) {
             foreach (array_slice($lista, $i + 1) as $b) {
@@ -53,6 +61,9 @@ final class RegrasDoPlano
 
     public static function prontoDefinido(PlanoDeAgentes $plano): ?string
     {
+        if (($erro = self::semBlocos($plano)) !== null) {
+            return $erro;
+        }
         foreach ($plano->agentes as $a) {
             $pronto = trim($a->pronto);
             $simples = trim(Texto::simples($pronto), ' .!');
@@ -152,6 +163,9 @@ final class RegrasDoPlano
 
     public static function cabeNoPrazo(PlanoDeAgentes $plano, int $limite = 15): ?string
     {
+        if (($erro = self::semBlocos($plano)) !== null) {
+            return $erro;
+        }
         $critico = $plano->caminhoCritico();
         if ($critico === null) {
             return 'As dependências do plano formam um ciclo: ninguém começa.';
@@ -170,6 +184,9 @@ final class RegrasDoPlano
 
     public static function planoB(PlanoDeAgentes $plano): ?string
     {
+        if (($erro = self::semBlocos($plano)) !== null) {
+            return $erro;
+        }
         foreach ($plano->agentes as $a) {
             $f = Texto::simples($a->seFalhar);
             if ($f === '') {

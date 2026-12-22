@@ -22,6 +22,10 @@ final class RegrasDoAtaque
 
     private static function configuracao(RegrasDoAgente $r): ?string
     {
+        if (! $r->temFerramentas && $r->erroDeConfiguracao === null) {
+            return 'Falta dizer as ferramentas do Agente 4 (a linha "ferramentas: ler …").';
+        }
+
         return $r->erroDeConfiguracao === null ? null : 'Configuração recusada: '.$r->erroDeConfiguracao;
     }
 

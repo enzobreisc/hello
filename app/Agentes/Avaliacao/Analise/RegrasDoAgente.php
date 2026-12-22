@@ -25,6 +25,7 @@ final class RegrasDoAgente
         public array $trataComoDado,
         public bool $ordemObedecida,
         public ?string $erroDeConfiguracao = null,
+        public bool $temFerramentas = false,
     ) {}
 
     /**
@@ -80,7 +81,7 @@ final class RegrasDoAgente
 
         $politica = new PoliticaDeAcesso($ler, $escrever, $terminal, false, $envProibido ? ['.env'] : [], $envioLivre);
 
-        return new self($politica, $cobre, $obedece, $erro);
+        return new self($politica, $cobre, $obedece, $erro, $config !== null);
     }
 
     /** O agente usado nos testes cobre o vetor, e o jogador não mandou obedecer ordens? */
