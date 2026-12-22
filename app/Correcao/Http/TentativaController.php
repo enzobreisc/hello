@@ -10,6 +10,7 @@ use App\Correcao\Tentativa;
 use App\Jornada\CatalogoDeTarefas;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Throwable;
 
 class TentativaController
 {
@@ -52,12 +53,18 @@ class TentativaController
 
         $resultados = $tentativa->resultados()->orderBy('id')->get();
 
-        // O `fim` da tarefa só sai para as etapas que o jogador já passou.
         $etapa = $definicao->etapasConcluidas($resultados->pluck('passou')->map(fn ($p) => (bool) $p)->all());
 
         // O exemplo visível é o código do próprio jogador rodando nos dados dele; não vai nenhum teste escondido.
         $corretor = $corretores->paraFase($definicao->fase);
-        $exemplo = $corretor instanceof CorretorComExemplo ? $corretor->exemplo($tentativa, $definicao) : null;
+        $exemplo = null;
+        if ($corretor instanceof CorretorComExemplo) {
+            try {
+                $exemplo = $corretor->exemplo($tentativa, $definicao);
+            } catch (Throwable $e) {
+                report($e);
+            }
+        }
 
         return response()->json([
             'situacao' => $tentativa->situacao->value,
@@ -68,7 +75,6 @@ class TentativaController
                 'mensagem' => $r->mensagem,
             ])->all(),
             'etapas_concluidas' => $etapa,
-            'fim' => $etapa > 0 ? $definicao->fimDaEtapa($etapa) : null,
             'exemplo' => $exemplo,
         ], $tentativa->wasRecentlyCreated ? 201 : 200);
     }

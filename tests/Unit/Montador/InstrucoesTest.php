@@ -46,15 +46,26 @@ it('ADD aceita constante negativa e soma na memória', function () {
     expect($e->reg('AX'))->toBe(7)->and($e->palavra(0))->toBe(105);
 });
 
-it('INC e DEC não mexem em CF', function () {
-    $e = asm("MOV AX, 0FFFFH\nADD AX, 1\nINC BX\nDEC CX");
-    expect($e->flags['CF'])->toBe(1)->and($e->reg('BX'))->toBe(1)->and($e->reg('CX'))->toBe(0xFFFF);
+it('INC soma 1 sem mexer em CF', function () {
+    $e = asm("MOV AX, 0FFFFH\nADD AX, 1\nINC BX\nINC CX");
+    expect($e->flags['CF'])->toBe(1)->and($e->reg('BX'))->toBe(1)->and($e->reg('CX'))->toBe(1);
 
     $e = asm("MOV AX, 0FFFFH\nINC AX");
     expect($e->reg('AX'))->toBe(0)->and($e->flags['ZF'])->toBe(1)->and($e->flags['CF'])->toBe(0);
 
-    $e = asm("MOV BYTE PTR V, 0\nDEC BYTE PTR V", 'V DB 0');
+    $e = asm('INC BYTE PTR V', 'V DB 127');
+    expect($e->byte(0))->toBe(128)->and($e->flags['OF'])->toBe(1);
+});
+
+it('DEC tira 1 sem mexer em CF', function () {
+    $e = asm("MOV AX, 0FFFFH\nADD AX, 1\nDEC CX");
+    expect($e->flags['CF'])->toBe(1)->and($e->reg('CX'))->toBe(0xFFFF);
+
+    $e = asm('DEC BYTE PTR V', 'V DB 0');
     expect($e->byte(0))->toBe(0xFF)->and($e->flags['SF'])->toBe(1);
+
+    $e = asm("MOV AX, 1\nDEC AX");
+    expect($e->reg('AX'))->toBe(0)->and($e->flags['ZF'])->toBe(1);
 });
 
 it('MUL de 16 bits preenche DX:AX e CF', function () {
@@ -167,16 +178,26 @@ it('LOOP repete CX vezes sem mexer nas flags e CX zero vira 65536 voltas', funct
     expect($e->status)->toBe('interrompido');
 });
 
-it('PUSH e POP seguem a ordem da pilha e mexem em SP', function () {
-    $e = asm("MOV AX, 1\nMOV BX, 2\nPUSH AX\nPUSH BX\nPOP AX\nPOP BX");
+it('PUSH empilha de 2 em 2 bytes a partir do topo', function () {
+    $e = asm("MOV AX, 7\nPUSH AX\nPUSH AX");
 
-    expect($e->reg('AX'))->toBe(2)->and($e->reg('BX'))->toBe(1)->and($e->reg('SP'))->toBe(0)->and($e->profundidadeDaPilha)->toBe(4);
-
-    $e = asm("MOV AX, 7\nPUSH AX");
-    expect($e->reg('SP'))->toBe(0xFFFE)->and($e->palavra(0xFFFE))->toBe(7);
+    expect($e->reg('SP'))->toBe(0xFFFC)->and($e->palavra(0xFFFE))->toBe(7)->and($e->profundidadeDaPilha)->toBe(4);
 });
 
-it('CALL empilha o retorno e RET volta', function () {
+it('POP desempilha na ordem inversa e devolve SP', function () {
+    $e = asm("MOV AX, 1\nMOV BX, 2\nPUSH AX\nPUSH BX\nPOP AX\nPOP BX");
+
+    expect($e->reg('AX'))->toBe(2)->and($e->reg('BX'))->toBe(1)->and($e->reg('SP'))->toBe(0);
+});
+
+it('CALL empilha o índice da próxima instrução e salta', function () {
+    $e = asm("CALL LA\nMOV AX, 1\nJMP FIM\nLA: MOV BX, 2\nFIM: NOP");
+
+    expect($e->reg('BX'))->toBe(2)->and($e->reg('AX'))->toBe(0)->and($e->reg('SP'))->toBe(0xFFFE)->and($e->palavra(0xFFFE))->toBe(1)
+        ->and($e->chamadas)->toBe(['LA']);
+});
+
+it('RET volta para quem chamou e devolve SP', function () {
     $e = asm("MOV AX, 1\nCALL DOBRA\nCALL DOBRA\nJMP FIM\nDOBRA: ADD AX, AX\nRET\nFIM: NOP");
 
     expect($e->reg('AX'))->toBe(4)->and($e->reg('SP'))->toBe(0)->and($e->chamadas)->toBe(['DOBRA', 'DOBRA']);
@@ -207,16 +228,23 @@ it('PROC e ENDP são rótulos de rotina', function () {
     expect($e->reg('AX'))->toBe(1)->and($e->instrucoes)->toBe(3);
 });
 
-it('DB aceita números, textos, ? e DUP; DW aceita palavras e endereços', function () {
-    $e = asm('NOP', "A DB 1, 'ab', 0FFH, ?\nB DB 3 DUP (7)\nC DW 1000, -1\nD DW A\nE DB 2 DUP (1, 2 DUP (9))");
+it('DB aceita números, textos, ? e DUP', function () {
+    $e = asm('NOP', "A DB 1, 'ab', 0FFH, ?\nB DB 3 DUP (7)\nE DB 2 DUP (1, 2 DUP (9))");
 
     expect($e->bytes(0, 5))->toBe("\x01ab\xFF\x00")
         ->and($e->enderecoDe('B'))->toBe(5)
         ->and($e->bytes(5, 3))->toBe("\x07\x07\x07")
-        ->and($e->palavra($e->enderecoDe('C')))->toBe(1000)
+        ->and($e->bytes($e->enderecoDe('E'), 6))->toBe("\x01\x09\x09\x01\x09\x09");
+});
+
+it('DW aceita palavras, negativos e endereços', function () {
+    $e = asm('NOP', "A DB 1\nC DW 1000, -1\nD DW A, OFFSET C\nF DW ?");
+
+    expect($e->palavra($e->enderecoDe('C')))->toBe(1000)
         ->and($e->palavra($e->enderecoDe('C') + 2))->toBe(0xFFFF)
         ->and($e->palavra($e->enderecoDe('D')))->toBe(0)
-        ->and($e->bytes($e->enderecoDe('E'), 6))->toBe("\x01\x09\x09\x01\x09\x09");
+        ->and($e->palavra($e->enderecoDe('D') + 2))->toBe(1)
+        ->and($e->palavra($e->enderecoDe('F')))->toBe(0);
 });
 
 it('EQU guarda constantes e calcula com $ (posição atual)', function () {

@@ -23,8 +23,7 @@ it('aprova a solução de referência de cada tarefa, com todos os testes e etap
         ->and($r->json('resultados'))->toHaveCount($testes)
         ->and(collect($r->json('resultados'))->every(fn ($x) => $x['passou'] === true))->toBeTrue()
         ->and($r->json('etapas_concluidas'))->toBe(3)
-        ->and($r->json('fim.n'))->toBe(3)
-        ->and($r->json('fim.code'))->toBeString()
+        ->and($r->json())->not->toHaveKey('fim')
         ->and($r->json('exemplo.status'))->toBe('concluido')
         ->and(Progresso::where('tarefa', $id)->count())->toBe(1);
 })->with([['asm-1', 9], ['asm-2', 10], ['asm-3', 10], ['asm-4', 10], ['asm-5', 10]]);
@@ -41,7 +40,7 @@ it('cada resultado leva só o nome do teste, se passou e uma mensagem', function
             collect($tarefa->etapasParaNavegador())->pluck('testes')->flatten(1)->pluck('nome')->all(),
         )
         ->and($r->json('etapas_concluidas'))->toBe(0)
-        ->and($r->json('fim'))->toBeNull();
+        ->and($r->json())->not->toHaveKey('fim');
 });
 
 it('devolve o traço do exemplo visível, que roda no navegador sem falar com o servidor', function () {
@@ -65,7 +64,6 @@ it('uma etapa conta quando os testes dela e os das anteriores passam', function 
 
     expect($r->json('situacao'))->toBe('reprovada')
         ->and($r->json('etapas_concluidas'))->toBe(2)
-        ->and($r->json('fim.n'))->toBe(2)
         ->and(collect($r->json('resultados'))->pluck('passou')->all())->toBe([true, true, true, true, true, true, false, true, false])
         ->and(Progresso::count())->toBe(0);
 });
@@ -130,5 +128,21 @@ it('código hostil (UTF-8 inválido, bytes nulos, texto gigante) vira resultado,
     'bytes nulos' => ["DADOS SEGMENT\0\0\nDADOS ENDS\n END"],
     'símbolos soltos' => ['!@#$%^&*()'],
     'só comentário' => ['; nada aqui'],
+    'multiplicação que estoura o inteiro do PHP' => [asmFonte('MOV AX, 0FFFFFFFFH*0FFFFFFFFH')],
+    'número gigante' => [asmFonte('MOV AX, '.str_repeat('9', 40))],
     'unicode' => ["DADOS SEGMENT\nX DB 'çãõ😀'\nDADOS ENDS\nCODIGO SEGMENT\nI: NOP\nCODIGO ENDS\n END I"],
 ]);
+
+it('um erro de montagem só com os dados de um teste não revela esses dados', function () {
+    $this->post('/visitante');
+    // O programa monta (DB com números pequenos), mas os testes escondidos trocam NUMS por valores que não cabem em um byte.
+    $codigo = str_replace('NUMS    DW', 'NUMS    DB', solucao('asm-1'));
+
+    $r = enviar($this, 'asm-1', $codigo)->assertCreated();
+    $corpo = collect($r->json('resultados'))->pluck('mensagem')->implode(' | ');
+
+    expect($r->json('situacao'))->toBe('reprovada')
+        ->and($corpo)->toContain('não monta com os dados deste teste')
+        ->and($corpo)->not->toMatch('/\d{3,}/')
+        ->and($corpo)->not->toContain('40000');
+});

@@ -6,6 +6,7 @@ use App\Correcao\CorretorComExemplo;
 use App\Correcao\ResultadoDeTeste;
 use App\Correcao\Tentativa;
 use App\Jornada\Tarefa;
+use Throwable;
 
 /**
  * Corretor da fase 1 (Assembly). Roda o código do jogador no interpretador contra os testes
@@ -44,8 +45,12 @@ final class CorretorAssembly implements CorretorComExemplo
                 $resultados[] = new ResultadoDeTeste($teste['nome'], true);
             } catch (TesteFalhou $f) {
                 $resultados[] = new ResultadoDeTeste($teste['nome'], false, $f->getMessage());
-            } catch (ErroDoMontador $e) {
-                $resultados[] = new ResultadoDeTeste($teste['nome'], false, $e->textoParaJogador());
+            } catch (ErroDoMontador) {
+                // Mensagens do montador podem citar os dados que o teste trocou: aqui só uma frase genérica.
+                $resultados[] = new ResultadoDeTeste($teste['nome'], false, 'O programa não pôde ser testado com os dados deste teste.');
+            } catch (Throwable $e) {
+                report($e);
+                $resultados[] = new ResultadoDeTeste($teste['nome'], false, 'O teste não pôde ser executado.');
             }
         }
 
@@ -61,6 +66,10 @@ final class CorretorAssembly implements CorretorComExemplo
             return (new Maquina($imagem))->executar()->traco->paraArray();
         } catch (ErroDoMontador $e) {
             return Traco::deErroDeMontagem($e);
+        } catch (Throwable $e) {
+            report($e);
+
+            return Traco::deErroDeMontagem(new ErroDeMontagem('Não foi possível rodar o programa.'));
         }
     }
 

@@ -133,14 +133,13 @@ O traço de um programa que roda 10.000 instruções tem 10.000 passos (cerca de
   "duracao_ms": 12,
   "resultados": [{"nome": "soma da lista de exemplo", "passou": true, "mensagem": null}],
   "etapas_concluidas": 1,
-  "fim": {"n": 1, "code": "...", "desc": "..."},
   "exemplo": {"versao": 1, "status": "concluido", "...": "..."}
 }
 ```
 
 - `resultados`: um por teste escondido, na ordem das etapas, **só com o nome do teste, se passou e uma mensagem curta**. A mensagem diz o que deu errado ("AX não terminou com o valor esperado.", "O programa passou do limite de 10.000 instruções...", "Linha 12: ...") e nunca traz entrada, saída esperada nem valor sujo.
 - `etapas_concluidas`: quantas etapas, em ordem, tiveram todos os testes aprovados. Uma etapa só conta se as anteriores passaram.
-- `fim`: o `fim.etapas[]` **da última etapa concluída** (`n`, `code` com o terminal, `desc`), ou `null` se nenhuma foi. É o único jeito de o navegador receber o `fim`.
+- Não há `fim` na resposta: o `fim` das tarefas (terminal esperado, solução em várias fases) fica só no servidor. Se a tela precisar do terminal de fim de etapa, o servidor pode entregar o `fim.etapas[n]` só da etapa já concluída (uma mudança pequena em `TentativaController`), mas isso não foi feito.
 - `exemplo`: o traço do código do jogador nos dados dele (registradores em 0), ou o traço de erro de montagem. Não é recalculado do banco: a resposta repetida (200, mesma `chave`) recalcula o traço a partir do código gravado, então o resultado é o mesmo.
 - Se o código não monta, **todos** os testes reprovam com a mensagem `O programa não foi montado. Linha N: ...`.
 
@@ -148,7 +147,7 @@ O traço de um programa que roda 10.000 instruções tem 10.000 passos (cerca de
 
 `Tarefa::paraNavegador()` é uma lista fixa. O jogador recebe: `id`, `fase`, `versao`, `nome`, `desc`, `historia`, `enunciado`, `code`, `hl`, `dt`, `db`, `de` e `etapas` (`n`, `tipo`, `titulo`, `objetivo` e `testes[{id, nome}]`).
 
-Ficam no servidor, mesmo que o arquivo ganhe campos novos: `solucao`, `fim` (todo, inclusive `fim.etapas[].code`), `etapas[].terminal`, `testes_arquivo`, `pistas` e qualquer dado de testes escondidos. Os testes `NadaEscondidoVaiAoNavegadorTest` percorrem as 6 fases e conferem que nenhuma chave nem texto desses campos aparece nas props do Inertia, e que a resposta de uma tentativa reprovada também não os traz.
+Ficam no servidor, mesmo que o arquivo ganhe campos novos, e **nem a resposta de `POST /tarefas/{tarefa}/tentativas` os devolve**: `solucao`, `fim` (todo, inclusive `fim.etapas[].code`), `etapas[].terminal`, `testes_arquivo`, `pistas` e qualquer dado de testes escondidos. Os testes `NadaEscondidoVaiAoNavegadorTest` percorrem as 6 fases e conferem que nenhuma chave nem texto desses campos aparece nas props do Inertia, e que a resposta de uma tentativa reprovada também não os traz.
 
 `pistas` ficou de fora de propósito: a ideia do jogo é liberar um nível por tentativa falha, e mandar as três de uma vez entrega a resposta (`quase`). Quando a tela de pistas existir, o certo é um endpoint que libere uma por vez.
 
@@ -165,6 +164,8 @@ O código do jogador é hostil. O módulo `Montador` só interpreta texto: não 
 | Saída enorme | 64 KB |
 | Bytes inválidos (UTF-8) | `mb_scrub` na entrada do corretor, e caractere não ASCII fora de texto é erro |
 | Texto que tenta virar código PHP ou caminho de arquivo | É só dado: vira erro de montagem |
+| Conta que estoura o inteiro do PHP (`0FFFFFFFFH*0FFFFFFFFH`) | A multiplicação confere o tamanho antes; qualquer exceção inesperada no exemplo vira um traço de erro, e no teste vira "não pôde ser executado" |
+| Mensagem de erro que revela dados escondidos | Erro de montagem com os dados trocados por um teste vira uma frase genérica (nunca "40000 não cabe em um byte") |
 
 ## Decisões e limites conhecidos
 

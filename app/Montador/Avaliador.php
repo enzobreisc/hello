@@ -51,6 +51,9 @@ final class Avaliador
                     throw new ErroDeMontagem('Só dá para multiplicar ou dividir constantes, não endereços.', $this->linha);
                 }
                 if ($t->ehOp('*')) {
+                    if ($a->v !== 0 && abs($b->v) > intdiv(0xFFFFFFFF, abs($a->v))) {
+                        throw new ErroDeMontagem('A constante ficou grande demais.', $this->linha);
+                    }
                     $a = new Valor($this->limitar($a->v * $b->v));
                 } else {
                     if ($b->v === 0) {

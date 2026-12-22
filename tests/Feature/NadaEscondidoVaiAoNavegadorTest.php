@@ -75,11 +75,27 @@ it('a tentativa reprovada não devolve solução, terminal esperado nem dados do
     $resposta = $this->postJson('/tarefas/asm-5/tentativas', ['codigo' => $tarefa->code, 'chave' => 'k1'])->assertCreated();
     $corpo = $resposta->getContent();
 
-    expect($resposta->json('situacao'))->toBe('reprovada')->and($resposta->json('fim'))->toBeNull()->and($resposta->json('etapas_concluidas'))->toBe(0);
+    expect($resposta->json('situacao'))->toBe('reprovada')->and($resposta->json())->not->toHaveKey('fim')->and($resposta->json('etapas_concluidas'))->toBe(0);
     foreach (segredosDe($tarefa) as $segredo) {
         expect($corpo)->not->toContain(trim(json_encode($segredo, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), '"'));
     }
     foreach (['A5A5', '42405', 'solucao', 'testes_arquivo', 'asm-5-e1-t1'] as $proibido) {
+        expect($corpo)->not->toContain($proibido);
+    }
+});
+
+it('a tentativa aprovada também não devolve fim, solução nem terminal esperado', function () {
+    $this->post('/visitante');
+    $tarefa = app(CatalogoDeTarefas::class)->tarefa('asm-1');
+
+    $r = $this->postJson('/tarefas/asm-1/tentativas', ['codigo' => solucao('asm-1'), 'chave' => 'k2'])->assertCreated();
+    $corpo = $r->getContent();
+
+    expect($r->json('situacao'))->toBe('aprovada')->and($r->json())->not->toHaveKey('fim');
+    foreach (segredosDe($tarefa) as $segredo) {
+        expect($corpo)->not->toContain(trim(json_encode($segredo, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), '"'));
+    }
+    foreach (['solucao', 'testes_arquivo', 'pistas', 'terminal', 'A5A5'] as $proibido) {
         expect($corpo)->not->toContain($proibido);
     }
 });

@@ -32,7 +32,14 @@ final class Bancada
 
         $sujos = array_fill_keys(['AX', 'BX', 'CX', 'DX', 'SI', 'DI', 'BP'], self::SUJO);
 
-        return new Maquina(Montador::montar($programa), $registradores + $sujos);
+        try {
+            $imagem = Montador::montar($programa);
+        } catch (ErroDeMontagem) {
+            // A mensagem do montador poderia citar o valor que o teste colocou (ex.: "40000 não cabe em um byte").
+            throw new TesteFalhou('O programa não monta com os dados deste teste. Confira se as variáveis usam DB ou DW como no enunciado.');
+        }
+
+        return new Maquina($imagem, $registradores + $sujos);
     }
 
     /**

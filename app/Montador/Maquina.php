@@ -613,7 +613,7 @@ final class Maquina
 
                 return;
             default:
-                throw new ErroDeExecucao(sprintf('A função AH=%02XH da INT 21H não é suportada. Use 02H (imprimir uma letra), 09H (imprimir texto) ou 4CH (encerrar).', $funcao));
+                throw new ErroDeExecucao('Essa função da INT 21H não é suportada. Defina AH com 02H (imprimir uma letra), 09H (imprimir texto) ou 4CH (encerrar).');
         }
     }
 

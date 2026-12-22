@@ -48,6 +48,9 @@ it('entradas hostis viram erro em português, nunca exceção solta nem laço se
     expect(microtime(true) - $inicio)->toBeLessThan(5.0);
 })->with([
     'parênteses sem fim' => [asmFonte('MOV AX, '.str_repeat('(', 5000).'1'.str_repeat(')', 5000))],
+    'multiplicação que estoura o inteiro do PHP' => [asmFonte('MOV AX, 0FFFFFFFFH*0FFFFFFFFH')],
+    'número gigante' => [asmFonte('MOV AX, '.str_repeat('9', 40))],
+    'hex gigante' => [asmFonte('MOV AX, 0'.str_repeat('F', 40).'H')],
     'expressão enorme' => [asmFonte('MOV AX, '.implode('+', array_fill(0, 3000, '1')))],
     'DUP em cascata' => [asmFonte('NOP', 'X DB 255 DUP (255 DUP (255 DUP (1)))')],
     'bytes inválidos' => ["A SEGMENT\n\xFF\xFE\nA ENDS\n END"],
