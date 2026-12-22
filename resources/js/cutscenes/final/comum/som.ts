@@ -21,7 +21,7 @@ export type Deixa =
     | 'bip'
     | 'gaveta';
 
-export type Ambiente = 'ventilador' | 'ar' | 'cafe' | null;
+export type Ambiente = 'ventilador' | 'ar' | 'cafe' | 'chuva' | null;
 
 class Som {
     private ctx: AudioContext | null = null;
@@ -176,7 +176,7 @@ class Som {
         this.amb = null;
     }
 
-    /** Ruído de fundo contínuo (ventilador, ar-condicionado). null para parar. */
+    /** Ruído de fundo contínuo (ventilador, ar-condicionado, chuva). null para parar. */
     ambiente(nome: Ambiente) {
         if (nome === this.ambNome && (this.amb || !this.ligado)) return;
         this.ambNome = nome;
@@ -187,11 +187,13 @@ class Som {
         fonte.buffer = this.ruido;
         fonte.loop = true;
         const filtro = this.ctx.createBiquadFilter();
-        filtro.type = 'lowpass';
-        filtro.frequency.value = nome === 'ventilador' ? 380 : nome === 'ar' ? 900 : 1400;
+        // chuva no vidro: chiado mais agudo, sem o ronco grave do ventilador
+        filtro.type = nome === 'chuva' ? 'bandpass' : 'lowpass';
+        filtro.frequency.value = nome === 'ventilador' ? 380 : nome === 'ar' ? 900 : nome === 'chuva' ? 2600 : 1400;
+        if (nome === 'chuva') filtro.Q.value = 0.5;
         const ganho = this.ctx.createGain();
         ganho.gain.value = 0.0001;
-        ganho.gain.setTargetAtTime(nome === 'cafe' ? 0.03 : 0.06, this.ctx.currentTime, 0.5);
+        ganho.gain.setTargetAtTime(nome === 'cafe' ? 0.03 : nome === 'chuva' ? 0.08 : 0.06, this.ctx.currentTime, 0.5);
         fonte.connect(filtro).connect(ganho).connect(this.mestre!);
         fonte.start();
         this.amb = { fonte, ganho };
@@ -225,6 +227,7 @@ export function ambienteDoTexto(valor: string): Ambiente {
     if (/ventilador/.test(v)) return 'ventilador';
     if (/ar-condicionado|ar condicionado/.test(v)) return 'ar';
     if (/cafe/.test(v)) return 'cafe';
+    if (/chuva/.test(v)) return 'chuva';
     return null;
 }
 
