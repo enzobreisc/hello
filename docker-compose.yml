@@ -1,0 +1,60 @@
+# SOMENTE para desenvolvimento local. Não há Dockerfile de produção aqui.
+# Sobe o Laravel (servidor de desenvolvimento) e dois PostgreSQL separados:
+# o do jogo e o descartável, com portas, usuários e senhas diferentes.
+name: hello
+
+services:
+  app:
+    image: php:8.4-cli
+    working_dir: /app
+    command: sh -c "php artisan serve --host=0.0.0.0 --port=8000"
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app
+    environment:
+      DB_HOST: banco
+      DB_PORT: 5432
+      DB_DESCARTAVEL_HOST: banco-descartavel
+      DB_DESCARTAVEL_PORT: 5432
+    depends_on:
+      banco:
+        condition: service_healthy
+      banco-descartavel:
+        condition: service_healthy
+
+  banco:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: hello
+      POSTGRES_USER: hello
+      POSTGRES_PASSWORD: hello
+    ports:
+      - "5432:5432"
+    volumes:
+      - banco-jogo:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hello -d hello"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  banco-descartavel:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: hello_descartavel
+      POSTGRES_USER: hello_descartavel
+      POSTGRES_PASSWORD: descartavel
+    ports:
+      - "5433:5432"
+    volumes:
+      - banco-descartavel:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hello_descartavel -d hello_descartavel"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  banco-jogo:
+  banco-descartavel:

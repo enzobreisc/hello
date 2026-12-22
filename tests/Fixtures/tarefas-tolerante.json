@@ -1,0 +1,20 @@
+{
+  "fases": [
+    {
+      "fase": 1,
+      "ano": 1985,
+      "linguagem": "Assembly",
+      "arquivo": "hello.asm",
+      "campo_novo_da_fase": "ignorado",
+      "tarefas": [
+        {
+          "id": "asm-1",
+          "nome": "Somar",
+          "testes_escondidos": [{"entrada": "segredo", "saida": "42"}],
+          "dificuldade": 3
+        },
+        { "id": "asm-2" }
+      ]
+    }
+  ]
+}

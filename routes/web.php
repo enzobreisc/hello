@@ -1,0 +1,19 @@
+<?php
+
+use App\Contas\Http\VisitanteController;
+use App\Correcao\Http\TentativaController;
+use App\Jornada\Http\PaginasController;
+use Illuminate\Support\Facades\Route;
+
+Route::get('/', [PaginasController::class, 'inicio'])->name('inicio');
+Route::get('/abertura', [PaginasController::class, 'abertura'])->name('abertura');
+Route::get('/fase/{n}', [PaginasController::class, 'fase'])->whereNumber('n')->name('fase');
+Route::get('/viagem/{n}', [PaginasController::class, 'viagem'])->whereNumber('n')->name('viagem');
+Route::get('/final', [PaginasController::class, 'final'])->name('final');
+
+Route::post('/visitante', [VisitanteController::class, 'entrar'])->name('visitante.entrar');
+Route::post('/sair', [VisitanteController::class, 'sair'])->name('sair');
+
+Route::post('/tarefas/{tarefa}/tentativas', [TentativaController::class, 'store'])
+    ->middleware(['auth', 'throttle:30,1'])
+    ->name('tentativas.store');

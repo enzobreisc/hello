@@ -1,0 +1,53 @@
+<?php
+
+use App\Contas\Jogador;
+
+it('cria um visitante e entra no jogo', function () {
+    $this->assertGuest();
+
+    $this->post('/visitante')->assertRedirect('/abertura');
+
+    $this->assertAuthenticated();
+    expect(Jogador::count())->toBe(1);
+
+    $jogador = Jogador::first();
+    expect($jogador->ehVisitante())->toBeTrue()
+        ->and($jogador->email)->toBeNull()
+        ->and($jogador->password)->toBeNull();
+});
+
+it('reaproveita o visitante que já está logado', function () {
+    $this->post('/visitante');
+    $this->post('/visitante');
+
+    expect(Jogador::count())->toBe(1);
+});
+
+it('compartilha o jogador com as páginas', function () {
+    $this->post('/visitante');
+
+    $this->get('/')->assertInertia(fn ($page) => $page
+        ->component('Inicio')
+        ->where('jogador.visitante', true));
+});
+
+it('o visitante vira conta no mesmo registro', function () {
+    $this->post('/visitante');
+    $jogador = Jogador::first();
+
+    $jogador->virarConta('Ana', 'ana@exemplo.com.br', 'segredo-forte');
+
+    $jogador->refresh();
+    expect(Jogador::count())->toBe(1)
+        ->and($jogador->ehVisitante())->toBeFalse()
+        ->and($jogador->email)->toBe('ana@exemplo.com.br')
+        ->and($jogador->password)->not->toBe('segredo-forte');
+});
+
+it('sai do jogo', function () {
+    $this->post('/visitante');
+
+    $this->post('/sair')->assertRedirect('/');
+
+    $this->assertGuest();
+});
