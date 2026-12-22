@@ -1,0 +1,782 @@
+{
+  "id": "viagem5",
+  "tipo": "viagem",
+  "versao_esquema": 2,
+  "de_ano": 2015,
+  "para_ano": 2026,
+  "local": "Escritório de um time de produto, sexta-feira, dezembro de 2026",
+  "ambientacao": {
+    "visual": "Escritório claro com luz de LED, mesas com monitores largos, tela de reunião mostrando um alerta de login, caneca de café e relógio na parede marcando 17h20.",
+    "sonora": "Ar-condicionado, teclado macio, notificação de mensagem, voz sintética baixa saindo de um monitor."
+  },
+  "saida": {
+    "local": "Coworking, fim de tarde de 2015",
+    "ambientacao": {
+      "visual": "Coworking de tijolo aparente, pufes, quadro branco com 'DEBOUNCE?' riscado, luz dourada do fim de tarde.",
+      "sonora": "Máquina de café terminando, clique de botão no teste, fone vazando música."
+    }
+  },
+  "fase_origem": 5,
+  "referencia_tarefa": [
+    "js-4"
+  ],
+  "missao": {
+    "titulo": "Dividir o pedido entre agentes antes das 18h",
+    "briefing_no": "c20",
+    "recompensa": {
+      "texto": "O adesivo 'Isso é um PR pequeno', para colar no notebook do futuro.",
+      "no": "s10"
+    }
+  },
+  "gag_da_epoca": "Hello agora oferece explicação sem ninguém pedir ('quer que eu explique?') e mostra a janela de contexto de duzentos mil tokens; a líder compara com o próprio esquecimento das chaves.",
+  "aviso_ficcional": "Todos os personagens falantes são fictícios. Pessoas reais aparecem só como assunto, com cartão 'Quem foi', sem fala atribuída.",
+  "personagens": [
+    {
+      "id": "hello",
+      "nome": "Hello",
+      "papel": "O PC que atravessa as seis épocas; agora um agente que conversa",
+      "cor": "#B79CFF",
+      "humor_padrao": "animado",
+      "voz": "Fluente, fala em frases completas. Oferece explicação sem ninguém pedir.",
+      "bordao": "pronto: hello, world. quer que eu explique?",
+      "recorrente": true,
+      "inspiracao": "O arquivo hello do jogo; não é pessoa real."
+    },
+    {
+      "id": "bia",
+      "nome": "Bia",
+      "papel": "Tech lead de 2015, aparece na despedida",
+      "cor": "#F28E8E",
+      "humor_padrao": "debochado",
+      "voz": "Rápida, irônica, direta. Fala em PR pequeno, revisão e café.",
+      "bordao": "Isso é um PR pequeno.",
+      "inspiracao": "Tech leads de startups brasileiras de meados dos anos 2010."
+    },
+    {
+      "id": "leo",
+      "nome": "Leo",
+      "papel": "Dev front-end que só fala em framework novo; aparece na despedida",
+      "cor": "#7AD0E0",
+      "humor_padrao": "empolgado",
+      "voz": "Entusiasmado, vive do que saiu ontem.",
+      "bordao": "Já viu esse framework novo?",
+      "inspiracao": "O dev front-end que troca de ferramenta a cada seis meses."
+    },
+    {
+      "id": "tania",
+      "nome": "Tânia",
+      "papel": "Líder de time que só confia no diff",
+      "cor": "#E8A0D8",
+      "humor_padrao": "serio",
+      "voz": "Seca e prática, com humor de sexta à tarde. Pede para ler antes de aceitar.",
+      "bordao": "Mostra o diff.",
+      "inspiracao": "Líderes técnicas de times que usam agentes de IA em 2026."
+    },
+    {
+      "id": "caio",
+      "nome": "Caio",
+      "papel": "Dev júnior que aceita tudo que o agente sugere",
+      "cor": "#9BD07A",
+      "humor_padrao": "empolgado",
+      "voz": "Animado, confiante demais. Todo 'deu certo' vem com um 'acho' no fim.",
+      "bordao": "Aceitei tudo e deu certo! Acho.",
+      "inspiracao": "O dev júnior que descobriu o botão de aceitar tudo."
+    }
+  ],
+  "inicio": "s01",
+  "nos": [
+    {
+      "id": "s01",
+      "cena": "saida",
+      "falante": "narracao",
+      "emocao": "neutro",
+      "texto": "Fim de tarde de 2015. O botão agora conta. Clica, muda o estado, redesenha. O teste confirma: hello, 2.",
+      "efeito": {
+        "tipo": "som",
+        "valor": "clique de botão, máquina de café terminando"
+      },
+      "vai_para": "s02"
+    },
+    {
+      "id": "s02",
+      "cena": "saida",
+      "falante": "hello",
+      "emocao": "alegre",
+      "texto": "achei: ninguém mexe no texto direto. muda o estado, manda desenhar. e dois contadores não se misturam!",
+      "efeito": {
+        "tipo": "interjeicao",
+        "valor": "!"
+      },
+      "ref_tarefa": "js-4",
+      "vai_para": "s03"
+    },
+    {
+      "id": "s03",
+      "cena": "saida",
+      "falante": "bia",
+      "emocao": "orgulhoso",
+      "texto": "Estado novo, objeto novo, estado antigo intacto. Isso passa em revisão. PR pequeno, lindo.",
+      "acao": "Dá um joinha tímido com o polegar.",
+      "vai_para": "s04"
+    },
+    {
+      "id": "s04",
+      "cena": "saida",
+      "falante": "leo",
+      "emocao": "empolgado",
+      "texto": "No meu framework isso é um componente de cinco linhas!",
+      "acao": "Já abrindo a documentação.",
+      "vai_para": "s05"
+    },
+    {
+      "id": "s05",
+      "cena": "saida",
+      "falante": "bia",
+      "emocao": "debochado",
+      "texto": "Leo, o contador do Hello tem teste. O seu tem um 'já viu?'.",
+      "vai_para": "s06"
+    },
+    {
+      "id": "s06",
+      "cena": "saida",
+      "falante": "hello",
+      "emocao": "curioso",
+      "texto": "o que acontece daqui pra frente?",
+      "vai_para": "s07"
+    },
+    {
+      "id": "s07",
+      "cena": "saida",
+      "falante": "bia",
+      "emocao": "sincero",
+      "texto": "Você vai digitar menos, ler mais e decidir o que fica. Os próximos anos são assim.",
+      "acao": "Olha para o quadro, devagar.",
+      "vai_para": "esc1"
+    },
+    {
+      "id": "esc1",
+      "cena": "saida",
+      "falante": "bia",
+      "emocao": "curioso",
+      "texto": "Última pergunta do coworking: do que você vai sentir mais falta?",
+      "escolhas": [
+        {
+          "texto": "De vocês. Sinceramente.",
+          "efeito": {
+            "tipo": "tom",
+            "valor": "caloroso"
+          },
+          "vai_para": "s09a"
+        },
+        {
+          "texto": "De nada. Vou em frente.",
+          "efeito": {
+            "tipo": "tom",
+            "valor": "seco"
+          },
+          "vai_para": "s09b"
+        },
+        {
+          "texto": "Das vinte abas abertas.",
+          "efeito": {
+            "tipo": "tom",
+            "valor": "brincalhao"
+          },
+          "vai_para": "s09c"
+        }
+      ]
+    },
+    {
+      "id": "s09a",
+      "cena": "saida",
+      "falante": "bia",
+      "emocao": "sincero",
+      "texto": "Então mantém contato. Sem PR, só mensagem.",
+      "acao": "Desvia o olhar, sem graça.",
+      "vai_para": "s10"
+    },
+    {
+      "id": "s09b",
+      "cena": "saida",
+      "falante": "bia",
+      "emocao": "debochado",
+      "texto": "Ótimo. Mas guarda um lugar na memória para o café.",
+      "vai_para": "s10"
+    },
+    {
+      "id": "s09c",
+      "cena": "saida",
+      "falante": "leo",
+      "emocao": "empolgado",
+      "texto": "Vinte? Eu estou em trinta e duas! Uma delas é sobre cadeiras!",
+      "efeito": {
+        "tipo": "interjeicao",
+        "valor": "!"
+      },
+      "vai_para": "s10"
+    },
+    {
+      "id": "s10",
+      "cena": "saida",
+      "falante": "bia",
+      "emocao": "orgulhoso",
+      "texto": "Toma. Adesivo 'Isso é um PR pequeno'. Cola no notebook do futuro.",
+      "acao": "Entrega o adesivo, ainda com a película.",
+      "efeito": {
+        "tipo": "objeto",
+        "valor": "adesivo retangular com letra branca em fundo preto"
+      },
+      "vai_para": "s11"
+    },
+    {
+      "id": "s11",
+      "cena": "saida",
+      "falante": "hello",
+      "emocao": "alegre",
+      "texto": "memória: 8 giga e um adesivo. impressionante, né?",
+      "vai_para": "s12"
+    },
+    {
+      "id": "s12",
+      "cena": "saida",
+      "falante": "leo",
+      "emocao": "brincalhao",
+      "texto": "Já viu esse framework novo? ...Ah, você já foi.",
+      "acao": "Acena de longe.",
+      "vai_para": "s13"
+    },
+    {
+      "id": "s13",
+      "cena": "saida",
+      "falante": "narracao",
+      "emocao": "neutro",
+      "texto": "Onze anos passam em um adesivo: o tablet vira tela dobrável, o código vira conversa, o coworking vira reunião em tela.",
+      "efeito": {
+        "tipo": "tela",
+        "valor": "fusão: mesa de coworking vira mesa de escritório com tela grande"
+      },
+      "vai_para": "c01"
+    },
+    {
+      "id": "c01",
+      "cena": "chegada",
+      "falante": "narracao",
+      "emocao": "neutro",
+      "texto": "Dezembro de 2026. Sexta, 17h20. Escritório com luz de LED e uma tela de reunião mostrando 'login parou'. O cliente apresenta às 18h.",
+      "efeito": {
+        "tipo": "som",
+        "valor": "ar-condicionado, notificação de mensagem, teclado macio"
+      },
+      "vai_para": "c02"
+    },
+    {
+      "id": "c02",
+      "cena": "chegada",
+      "falante": "hello",
+      "emocao": "animado",
+      "texto": "pronto: hello, world. quer que eu explique?",
+      "acao": "Sem que ninguém tenha perguntado nada.",
+      "efeito": {
+        "tipo": "piscar",
+        "valor": "cursor"
+      },
+      "vai_para": "c03"
+    },
+    {
+      "id": "c03",
+      "cena": "chegada",
+      "falante": "tania",
+      "emocao": "cansado",
+      "texto": "Eu não perguntei, Hello. Eu pedi que você ficasse quieto até eu terminar o café.",
+      "acao": "Segura a caneca com as duas mãos.",
+      "vai_para": "c04"
+    },
+    {
+      "id": "c04",
+      "cena": "chegada",
+      "falante": "hello",
+      "emocao": "envergonhado",
+      "texto": "ok. janela de contexto: duzentos mil tokens. impressionante, né?",
+      "vai_para": "c05"
+    },
+    {
+      "id": "c05",
+      "cena": "chegada",
+      "falante": "tania",
+      "emocao": "debochado",
+      "texto": "Eu esqueço onde deixo as chaves, e você lembra um romance inteiro. Impressionante.",
+      "acao": "Levanta uma sobrancelha.",
+      "vai_para": "c06"
+    },
+    {
+      "id": "c06",
+      "cena": "chegada",
+      "falante": "caio",
+      "emocao": "empolgado",
+      "texto": "Gente, aceitei tudo e deu certo! ...Acho.",
+      "acao": "Mostra a tela com um botão verde enorme.",
+      "vai_para": "c07"
+    },
+    {
+      "id": "c07",
+      "cena": "chegada",
+      "falante": "tania",
+      "emocao": "irritado",
+      "texto": "Caio, o que significa 'acho'? Aceitar tudo é o novo 'funciona na minha máquina'.",
+      "efeito": {
+        "tipo": "tremer",
+        "valor": "a caneca"
+      },
+      "vai_para": "c08"
+    },
+    {
+      "id": "c08",
+      "cena": "chegada",
+      "falante": "tania",
+      "emocao": "serio",
+      "texto": "Tânia, líder do time. Aqui você lê mais do que digita, e decide o que fica.",
+      "vai_para": "c09"
+    },
+    {
+      "id": "c09",
+      "cena": "chegada",
+      "falante": "caio",
+      "emocao": "sincero",
+      "texto": "Aprendi a ler diff. Dói, mas dá.",
+      "vai_para": "c10"
+    },
+    {
+      "id": "c10",
+      "cena": "chegada",
+      "falante": "tania",
+      "emocao": "pensativo",
+      "texto": "Em 1950, Alan Turing publicou 'Computing Machinery and Intelligence', que abre perguntando se máquinas podem pensar. Hoje a pergunta do cliente é outra: dá para confiar?",
+      "vai_para": "c11"
+    },
+    {
+      "id": "c11",
+      "cena": "chegada",
+      "falante": "caio",
+      "emocao": "animado",
+      "texto": "E a Eliza? O robô de 1966, do Joseph Weizenbaum, no MIT. As pessoas continuavam conversando com ela mesmo sabendo como funcionava!",
+      "vai_para": "c12"
+    },
+    {
+      "id": "c12",
+      "cena": "chegada",
+      "falante": "tania",
+      "emocao": "serio",
+      "texto": "E em 1843, Ada Lovelace anexou notas a um artigo traduzido sobre uma máquina de calcular, com um dos primeiros programas. Turing discutiu esse ponto em 1950 como a objeção de Lady Lovelace.",
+      "vai_para": "c13"
+    },
+    {
+      "id": "c13",
+      "cena": "chegada",
+      "falante": "hello",
+      "emocao": "curioso",
+      "texto": "e eu? eu só faço o que mandam?",
+      "vai_para": "c14"
+    },
+    {
+      "id": "c14",
+      "cena": "chegada",
+      "falante": "tania",
+      "emocao": "sincero",
+      "texto": "Você faz o que a gente escreveu, até quando a gente escreve sem querer. Por isso a gente lê.",
+      "efeito": {
+        "tipo": "pausa",
+        "valor": "um segundo de silêncio"
+      },
+      "vai_para": "c15"
+    },
+    {
+      "id": "c15",
+      "cena": "chegada",
+      "falante": "caio",
+      "emocao": "preocupado",
+      "texto": "E a lei? O projeto da IA passou no Senado em dezembro de 2024 e foi para a Câmara...",
+      "vai_para": "c16"
+    },
+    {
+      "id": "c16",
+      "cena": "chegada",
+      "falante": "tania",
+      "emocao": "serio",
+      "texto": "E a LGPD já vale desde setembro de 2020. Senha vazando no log é problema nosso hoje, sem esperar lei nova.",
+      "vai_para": "c17"
+    },
+    {
+      "id": "c17",
+      "cena": "chegada",
+      "falante": "caio",
+      "emocao": "preocupado",
+      "texto": "E o cliente cobra tudo por Pix. Sem login, não cobra nada.",
+      "efeito": {
+        "tipo": "zoom",
+        "valor": "no relógio da parede"
+      },
+      "vai_para": "esc2"
+    },
+    {
+      "id": "esc2",
+      "cena": "chegada",
+      "falante": "tania",
+      "emocao": "desconfiado",
+      "texto": "Pergunta rápida, antes que eu perca a paciência: confiar no agente ou ler o diff dele?",
+      "escolhas": [
+        {
+          "texto": "Ler o diff. Sempre.",
+          "efeito": {
+            "tipo": "tom",
+            "valor": "confiante"
+          },
+          "vai_para": "c19a"
+        },
+        {
+          "texto": "Confiar, se ele me mostrar o porquê.",
+          "efeito": {
+            "tipo": "tom",
+            "valor": "humilde"
+          },
+          "vai_para": "c19b"
+        },
+        {
+          "texto": "Pedir pro Hello explicar. Ele adora.",
+          "efeito": {
+            "tipo": "tom",
+            "valor": "brincalhao"
+          },
+          "vai_para": "c19c"
+        }
+      ]
+    },
+    {
+      "id": "c19a",
+      "cena": "chegada",
+      "falante": "tania",
+      "emocao": "orgulhoso",
+      "texto": "Resposta certa. Eu ia dar o aumento, mas é sexta.",
+      "vai_para": "c20"
+    },
+    {
+      "id": "c19b",
+      "cena": "chegada",
+      "falante": "tania",
+      "emocao": "sincero",
+      "texto": "O porquê é o que eu leio primeiro. Gostei.",
+      "vai_para": "c20"
+    },
+    {
+      "id": "c19c",
+      "cena": "chegada",
+      "falante": "hello",
+      "emocao": "empolgado",
+      "texto": "posso?? eu explico!! tenho um slide!!",
+      "efeito": {
+        "tipo": "interjeicao",
+        "valor": "!!"
+      },
+      "vai_para": "c20"
+    },
+    {
+      "id": "c20",
+      "cena": "chegada",
+      "falante": "tania",
+      "emocao": "serio",
+      "texto": "Missão: o login parou e o cliente apresenta às 18h. Quebre o pedido em quatro partes que não se atropelam. Cada uma precisa dizer quando está pronta.",
+      "acao": "Aponta para a tela de reunião, com o relógio contando.",
+      "ref_tarefa": "md-1",
+      "vai_para": "c21"
+    },
+    {
+      "id": "c21",
+      "cena": "chegada",
+      "falante": "hello",
+      "emocao": "panico",
+      "texto": "quatro agentes no mesmo arquivo vira conflito!!",
+      "efeito": {
+        "tipo": "tremer",
+        "valor": "a tela"
+      },
+      "vai_para": "c22"
+    },
+    {
+      "id": "c22",
+      "cena": "chegada",
+      "falante": "tania",
+      "emocao": "serio",
+      "texto": "Dê a cada um começo, fim e arquivos próprios. E um jeito de saber que terminou.",
+      "vai_para": "c23"
+    },
+    {
+      "id": "c23",
+      "cena": "chegada",
+      "falante": "caio",
+      "emocao": "brincalhao",
+      "texto": "Posso ser o agente cinco?",
+      "vai_para": "c24"
+    },
+    {
+      "id": "c24",
+      "cena": "chegada",
+      "falante": "tania",
+      "emocao": "debochado",
+      "texto": "Você é o humano um. Leia.",
+      "acao": "Aponta para a cadeira.",
+      "vai_para": "esc3"
+    },
+    {
+      "id": "esc3",
+      "cena": "chegada",
+      "falante": "tania",
+      "emocao": "serio",
+      "texto": "São 17h25. Topa?",
+      "escolhas": [
+        {
+          "texto": "Topo. Quatro partes, quatro testes.",
+          "efeito": {
+            "tipo": "tom",
+            "valor": "confiante"
+          },
+          "vai_para": "c26a"
+        },
+        {
+          "texto": "Topo, mas me fala o que vem de risco.",
+          "efeito": {
+            "tipo": "tom",
+            "valor": "humilde"
+          },
+          "vai_para": "c26b"
+        },
+        {
+          "texto": "Topo. Só que o café é por sua conta.",
+          "efeito": {
+            "tipo": "tom",
+            "valor": "brincalhao"
+          },
+          "vai_para": "c26c"
+        }
+      ]
+    },
+    {
+      "id": "c26a",
+      "cena": "chegada",
+      "falante": "tania",
+      "emocao": "orgulhoso",
+      "texto": "Quatro testes. Eu gosto de quem mede.",
+      "vai_para": "c27"
+    },
+    {
+      "id": "c26b",
+      "cena": "chegada",
+      "falante": "tania",
+      "emocao": "sincero",
+      "texto": "Risco: agente que escreve onde não devia. É por isso que você divide.",
+      "vai_para": "c27"
+    },
+    {
+      "id": "c26c",
+      "cena": "chegada",
+      "falante": "caio",
+      "emocao": "surpreso",
+      "texto": "O café é por conta dela? Isso é histórico!",
+      "efeito": {
+        "tipo": "interjeicao",
+        "valor": "!"
+      },
+      "vai_para": "c27"
+    },
+    {
+      "id": "c27",
+      "cena": "chegada",
+      "falante": "hello",
+      "emocao": "sincero",
+      "texto": "pronto. quer que eu explique?",
+      "efeito": {
+        "tipo": "piscar",
+        "valor": "cursor"
+      },
+      "vai_para": "c28"
+    },
+    {
+      "id": "c28",
+      "cena": "chegada",
+      "falante": "tania",
+      "emocao": "sincero",
+      "texto": "Quando eu comecei, eu digitava tudo. Agora eu decido o que fica. É o mesmo trabalho, com outra mão.",
+      "acao": "Sorri pela primeira vez no dia.",
+      "vai_para": "q1"
+    },
+    {
+      "id": "q1",
+      "cena": "cartoes",
+      "falante": "narracao",
+      "emocao": "neutro",
+      "texto": "Quem foi: Alan Turing (artigo de 1950). Publicou em 1950, na revista Mind, 'Computing Machinery and Intelligence', que abre com a pergunta 'as máquinas podem pensar?' e propõe o que ficou conhecido como teste de Turing.",
+      "cartao": "turing",
+      "midia": "pagina",
+      "vai_para": "q2"
+    },
+    {
+      "id": "q2",
+      "cena": "cartoes",
+      "falante": "narracao",
+      "emocao": "neutro",
+      "texto": "Quem foi: Joseph Weizenbaum (ELIZA, 1966). Cientista da computação do MIT que criou a ELIZA, programa que imitava um terapeuta. Ele se surpreendeu com o quanto as pessoas continuavam conversando mesmo sabendo como ela funcionava.",
+      "cartao": "weizenbaum",
+      "midia": "silhueta",
+      "vai_para": "q3"
+    },
+    {
+      "id": "q3",
+      "cena": "cartoes",
+      "falante": "narracao",
+      "emocao": "neutro",
+      "texto": "Quem foi: Ada Lovelace (notas de 1843). Traduziu um artigo de Menabrea sobre a Máquina Analítica e acrescentou notas próprias, com um dos primeiros programas de computador. Turing discutiu a sua ideia em 1950.",
+      "cartao": "lovelace",
+      "midia": "pagina",
+      "vai_para": "fim"
+    },
+    {
+      "id": "fim",
+      "cena": "cartoes",
+      "falante": "narracao",
+      "emocao": "neutro",
+      "texto": "O cursor pisca. Dessa vez, ele espera uma ordem.",
+      "efeito": {
+        "tipo": "pausa",
+        "valor": "fade para o editor"
+      },
+      "vai_para": null
+    }
+  ],
+  "gancho_proxima_fase": {
+    "tarefa": "md-1",
+    "no": "c20",
+    "texto": "O login parou, o cliente apresenta às 18h e quatro agentes precisam de partes que não se atropelam."
+  },
+  "quem_foi": [
+    {
+      "id": "turing",
+      "nome": "Alan Turing",
+      "aliases": [
+        "Alan Turing",
+        "Turing"
+      ],
+      "anos": "artigo de 1950",
+      "contribuicao": "Publicou em 1950, na revista Mind, 'Computing Machinery and Intelligence', que abre com a pergunta 'as máquinas podem pensar?' e propõe o que ficou conhecido como teste de Turing.",
+      "fonte": "https://www.wikipedia.com/wiki/Computing_Machinery_and_Intelligence",
+      "vivo": false,
+      "nos": [
+        "c10",
+        "c12",
+        "q1"
+      ]
+    },
+    {
+      "id": "weizenbaum",
+      "nome": "Joseph Weizenbaum",
+      "aliases": [
+        "Joseph Weizenbaum",
+        "Weizenbaum"
+      ],
+      "anos": "ELIZA, 1966",
+      "contribuicao": "Cientista da computação do MIT que criou a ELIZA, programa que imitava um terapeuta. Ele se surpreendeu com o quanto as pessoas continuavam conversando mesmo sabendo como ela funcionava.",
+      "fonte": "https://spectrum.ieee.org/why-people-demanded-privacy-to-confide-in-the-worlds-first-chatbot",
+      "vivo": null,
+      "nos": [
+        "c11",
+        "q2"
+      ]
+    },
+    {
+      "id": "lovelace",
+      "nome": "Ada Lovelace",
+      "aliases": [
+        "Ada Lovelace",
+        "Lovelace"
+      ],
+      "anos": "notas de 1843",
+      "contribuicao": "Traduziu um artigo de Menabrea sobre a Máquina Analítica e acrescentou notas próprias, com um dos primeiros programas de computador. Turing discutiu a sua ideia em 1950.",
+      "fonte": "https://www.arxiv.org/pdf/2406.17650",
+      "vivo": false,
+      "nos": [
+        "c12",
+        "q3"
+      ]
+    }
+  ],
+  "anotacoes_historicas": [
+    {
+      "id": "a1",
+      "tipo": "fato",
+      "ano": 1950,
+      "fato": "O artigo 'Computing Machinery and Intelligence', de Turing, saiu na revista Mind em 1950 e abre com a pergunta se as máquinas podem pensar.",
+      "fonte": "https://www.wikipedia.com/wiki/Computing_Machinery_and_Intelligence",
+      "nos": [
+        "c10"
+      ]
+    },
+    {
+      "id": "a2",
+      "tipo": "fato",
+      "ano": 1966,
+      "fato": "A ELIZA, de Weizenbaum, no MIT, é considerada o primeiro chatbot; o artigo saiu na Communications of the ACM em 1966.",
+      "fonte": "https://spectrum.ieee.org/why-people-demanded-privacy-to-confide-in-the-worlds-first-chatbot",
+      "nos": [
+        "c11"
+      ]
+    },
+    {
+      "id": "a3",
+      "tipo": "fato",
+      "ano": 1843,
+      "fato": "Em 1843 Ada Lovelace traduziu um artigo sobre a Máquina Analítica e acrescentou notas com um dos primeiros programas; Turing citou a 'objeção de Lady Lovelace' em 1950.",
+      "fonte": "https://www.arxiv.org/pdf/2406.17650",
+      "nos": [
+        "c12"
+      ]
+    },
+    {
+      "id": "a4",
+      "tipo": "evento",
+      "ano": 2020,
+      "fato": "A LGPD entrou em vigor em 18 de setembro de 2020; as sanções administrativas só começaram em 1º de agosto de 2021.",
+      "fonte": "https://www12.senado.leg.br/noticias/materias/2020/09/18/lei-geral-de-protecao-de-dados-entra-em-vigor",
+      "nos": [
+        "c16"
+      ]
+    },
+    {
+      "id": "a5",
+      "tipo": "evento",
+      "ano": 2020,
+      "fato": "O Pix, sistema de pagamentos instantâneos do Banco Central, foi lançado em novembro de 2020.",
+      "fonte": "https://normativos.bcb.gov.br/Votos/BCB/202519/Voto_do_BC_19_2025.pdf",
+      "nos": [
+        "c17"
+      ]
+    },
+    {
+      "id": "a6",
+      "tipo": "evento",
+      "ano": 2024,
+      "fato": "O PL 2338/2023, marco legal da IA, foi aprovado no plenário do Senado em 10 de dezembro de 2024 e seguiu para a Câmara.",
+      "fonte": "https://www12.senado.leg.br/radio/1/noticia/2024/12/10/senado-envia-a-camara-proposta-que-regulamenta-uso-da-ia-no-brasil",
+      "nos": [
+        "c15"
+      ]
+    },
+    {
+      "id": "a7",
+      "tipo": "ferramenta",
+      "ano": 2026,
+      "fato": "A tarefa md-1 do jogo: o login parou, o cliente apresenta às 18:00 e o trabalho é dividido entre quatro agentes.",
+      "fonte": "docs/tarefas.json",
+      "nos": [
+        "c01",
+        "c20"
+      ]
+    }
+  ]
+}
