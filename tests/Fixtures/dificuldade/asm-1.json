@@ -1,0 +1,73 @@
+{
+  "id": "asm-1",
+  "facil": {
+    "visao_geral": "VISAO-FACIL: somar uma lista é como somar a conta do mercado.",
+    "pre_requisitos": [
+      "Saber o que é um registrador"
+    ],
+    "codigo_inicial": [
+      "; FACIL etapa 1 ____",
+      "; FACIL etapa 2 ____",
+      "; FACIL etapa 3 ____"
+    ],
+    "passos": [
+      {
+        "etapa": 1,
+        "titulo": "Zerar o acumulador",
+        "explicacao": "Comece do zero.",
+        "exemplo_minimo": "XOR AX, AX"
+      },
+      {
+        "etapa": 2,
+        "titulo": "Andar pela lista",
+        "explicacao": "Some um a um.",
+        "exemplo_minimo": "ADD AX, [SI]"
+      }
+    ],
+    "erros_comuns": [
+      {
+        "padrao": "AX não terminou",
+        "sintoma": "AX veio com outro valor",
+        "causa": "A soma não começou do zero",
+        "como_corrigir": "Zere AX antes do laço"
+      }
+    ],
+    "glossario": [
+      {
+        "termo": "registrador",
+        "definicao": "Uma gaveta pequena dentro do processador."
+      }
+    ],
+    "solucao_comentada": [
+      "SEGREDO-SOL-1 ; etapa um comentada",
+      "SEGREDO-SOL-2 ; etapa dois comentada",
+      "SEGREDO-SOL-3 ; etapa três comentada"
+    ],
+    "testes_explicados": {
+      "asm-1-e1-t1": "EXPLICA-T1: confere a soma da lista de exemplo."
+    }
+  },
+  "dificil": {
+    "codigo_inicial": [
+      "",
+      "; DIFICIL etapa 2",
+      "; DIFICIL etapa 3"
+    ],
+    "desafio_extra": "DESAFIO-EXTRA: faça com poucas instruções.",
+    "restricoes": {
+      "max_tentativas_por_etapa": 3,
+      "asm": {
+        "max_instrucoes_executadas": 73317
+      },
+      "sql": {
+        "tempo_ms": 4242,
+        "linhas_maximas": 9191
+      },
+      "md": {
+        "passos": 3,
+        "cota_pedidos": 2717
+      }
+    },
+    "pontos_extra": 20
+  }
+}
