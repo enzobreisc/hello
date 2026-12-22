@@ -1,5 +1,7 @@
 <?php
 
+use Illuminate\Support\Facades\Route;
+
 it('abre as páginas do jogo', function (string $url, string $componente) {
     $this->get($url)->assertOk()->assertInertia(fn ($page) => $page->component($componente));
 })->with([
@@ -30,4 +32,22 @@ it('manda para a página só o que o jogador pode ver', function () {
             ->hasAll(['id', 'fase', 'versao', 'nome', 'desc', 'historia', 'enunciado', 'code', 'hl', 'dt', 'db', 'de', 'etapas', 'chefe', 'tela'])
             ->has('etapas', 3)
             ->has('etapas.0', fn ($e) => $e->hasAll(['n', 'tipo', 'titulo', 'objetivo', 'testes'])->has('testes', 3)->has('testes.0', fn ($x) => $x->hasAll(['id', 'nome'])))));
+});
+
+it('mostra uma tela amigável em português para página que não existe', function (string $url) {
+    $this->get($url)->assertNotFound()->assertInertia(fn ($page) => $page->component('Erro')->where('status', 404));
+})->with(['/nada', '/fase/2', '/fase/99', '/viagem/9']);
+
+it('não troca a resposta de quem pede JSON', function () {
+    $this->getJson('/nada')->assertNotFound()->assertHeader('Content-Type', 'application/json');
+});
+
+it('com o debug desligado o erro 500 também vira a tela amigável, sem vazar o erro', function () {
+    config(['app.debug' => false]);
+    Route::get('/quebra-de-teste', fn () => throw new RuntimeException('segredo-interno'));
+
+    $this->get('/quebra-de-teste')
+        ->assertStatus(500)
+        ->assertInertia(fn ($page) => $page->component('Erro')->where('status', 500))
+        ->assertDontSee('segredo-interno');
 });
