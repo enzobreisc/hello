@@ -521,7 +521,7 @@
       "cena": "chegada",
       "falante": "dalva",
       "emocao": "pensativo",
-      "texto": "Esta máquina também não veio do nada. Em 1972, uns alunos da Poli montaram o Patinho Feio. Um deles, Edson Fregni, abriu depois a Scopus.",
+      "texto": "Esta máquina também não veio do nada. Em 1972, uns alunos da Poli montaram o Patinho Feio, um computador feito inteiro aqui.",
       "vai_para": "c19c"
     },
     {
@@ -760,16 +760,6 @@
       "texto": "Quem foi: Grace Murray Hopper (1906–1992). Matemática e oficial da Marinha dos EUA. Sua equipe criou o sistema A-0, de 1952, que traduzia notação matemática em código de máquina.",
       "cartao": "hopper",
       "midia": "silhueta",
-      "vai_para": "q3"
-    },
-    {
-      "id": "q3",
-      "cena": "cartoes",
-      "falante": "narracao",
-      "emocao": "neutro",
-      "texto": "Quem foi: Edson Fregni (Patinho Feio, 1972). Um dos estudantes da Escola Politécnica da USP que construíram o Patinho Feio, inaugurado em 24 de julho de 1972. Depois cofundou a Scopus, dos micros Nexus.",
-      "cartao": "fregni",
-      "midia": "logo",
       "vai_para": "fim"
     },
     {
@@ -821,21 +811,6 @@
       "nos": [
         "c11c",
         "q2"
-      ]
-    },
-    {
-      "id": "fregni",
-      "nome": "Edson Fregni",
-      "aliases": [
-        "Fregni"
-      ],
-      "anos": "Patinho Feio, 1972",
-      "contribuicao": "Um dos estudantes da Escola Politécnica da USP que construíram o Patinho Feio, inaugurado em 24 de julho de 1972. Depois cofundou a Scopus, dos micros Nexus.",
-      "fonte": "https://en.wikipedia.org/wiki/Patinho_Feio",
-      "vivo": null,
-      "nos": [
-        "c19b",
-        "q3"
       ]
     }
   ],
@@ -896,8 +871,8 @@
       "id": "a5",
       "tipo": "fato",
       "ano": 1972,
-      "fato": "O Patinho Feio, minicomputador de 8 bits, foi inaugurado na Escola Politécnica da USP em 24 de julho de 1972.",
-      "fonte": "https://en.wikipedia.org/wiki/Patinho_Feio",
+      "fato": "O Patinho Feio, minicomputador de 8 bits feito por alunos da Escola Politécnica da USP, foi inaugurado em 24 de julho de 1972 (a Wikipédia e a Poli-USP concordam).",
+      "fonte": "https://pcs.usp.br/blog/2022/09/26/poli-usp-comemora-os-50-anos-do-patinho-feio-primeiro-computador-brasileiro",
       "nos": [
         "c19b"
       ]

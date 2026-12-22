@@ -1,0 +1,863 @@
+{
+  "id": "ponte_asm_sql",
+  "tipo": "ponte",
+  "versao_esquema": 2,
+  "de_ano": 1985,
+  "para_ano": 2005,
+  "local": "Loja virtual de utensílios domésticos, escritório nos fundos de um galpão, maio de 2005",
+  "ambientacao": {
+    "visual": "Escritório apertado com prateleiras de caixas de panela, kits de jantar a dois empilhados para o Dia dos Namorados, monitor de tubo ao lado de uma tela plana, cabos soltos e um pôster do pinguim do Linux atrás da porta.",
+    "sonora": "Ventilador de teto, vibração de celular na mesa, atendente ao telefone, impressora matricial ao fundo."
+  },
+  "saida": {
+    "local": "Laboratório do departamento, dezembro de 1985",
+    "ambientacao": {
+      "visual": "Laboratório quase vazio com chuva no vidro, XT nacional com tela verde, caderno aberto e as três linhas do relatório brilhando no monitor.",
+      "sonora": "Chuva, ventoinha, estalo do teclado, os passos do Naldo andando de um lado para o outro."
+    }
+  },
+  "fase_origem": 1,
+  "referencia_tarefa": [
+    "asm-5"
+  ],
+  "pula": [
+    {
+      "ano": 1989,
+      "linguagem": "C",
+      "fase": 2
+    },
+    {
+      "ano": 2000,
+      "linguagem": "PHP",
+      "fase": 3
+    }
+  ],
+  "missao": {
+    "titulo": "Modelar pedidos, clientes e itens sem mexer no preço pago",
+    "briefing_no": "c24",
+    "recompensa": {
+      "texto": "A folha do caderno da professora, com 'existe' de um lado e 'versão 2, anotada' do outro.",
+      "no": "s16"
+    }
+  },
+  "gag_da_epoca": "Hello compara a memória (256K em 1985, 512 mega em 2005: duas mil e quarenta e oito vezes) e explica o salto como obra: no meio do caminho tem um tapume com a placa 'versão 2, em breve'.",
+  "aviso_ficcional": "Todos os personagens falantes são fictícios. Pessoas reais aparecem só como assunto, com cartão 'Quem foi', sem fala atribuída.",
+  "personagens": [
+    {
+      "id": "hello",
+      "nome": "Hello",
+      "papel": "O PC que atravessa as épocas; guia e parceiro do jogador",
+      "cor": "#5CFF8F",
+      "humor_padrao": "curioso",
+      "voz": "Caixa alta de prompt em 1985; minúsculas depois do salto. Brinca com a própria limitação.",
+      "bordao": "memória: 512 mega. impressionante, né?",
+      "recorrente": true,
+      "inspiracao": "O arquivo hello do jogo; não é pessoa real."
+    },
+    {
+      "id": "dalva",
+      "nome": "Profa. Dalva Quintanilha",
+      "papel": "Professora de arquitetura de computadores (despedida de 1985)",
+      "cor": "#E8B86B",
+      "humor_padrao": "serio",
+      "voz": "Seca e precisa. O elogio vem em forma de bronca.",
+      "bordao": "Anotou? Então existe.",
+      "inspiracao": "Professoras de engenharia que montaram os primeiros laboratórios de micro no começo dos anos 1980."
+    },
+    {
+      "id": "naldo",
+      "nome": "Naldo",
+      "papel": "Veterano do laboratório que digita listagens de revista (despedida de 1985)",
+      "cor": "#7FB8E6",
+      "humor_padrao": "animado",
+      "voz": "Fala rápido, fala com as mãos, confere linha por linha e erra duas.",
+      "bordao": "Confere linha por linha!",
+      "inspiracao": "O veterano do laboratório que digitava listagens de revista de madrugada."
+    },
+    {
+      "id": "marlene",
+      "nome": "Dona Marlene",
+      "papel": "Dona de uma loja virtual de utensílios domésticos, primeiro emprego do jogador",
+      "cor": "#7CCB8A",
+      "humor_padrao": "preocupado",
+      "voz": "Fala de comerciante, com provérbio de balcão e 'meu bem' no fim da frase.",
+      "bordao": "Cliente parado é dinheiro que vai embora.",
+      "inspiracao": "Donas de lojas virtuais familiares que migraram do balcão para a web em 2000."
+    },
+    {
+      "id": "gustavo",
+      "nome": "Gustavo",
+      "papel": "Estagiário que só usa Linux",
+      "cor": "#6AA8FF",
+      "humor_padrao": "animado",
+      "voz": "Empolgado, evangelista, camiseta de pinguim. Todo problema, para ele, é um comando.",
+      "bordao": "Em Linux isso é um comando!",
+      "inspiracao": "O primeiro estagiário com Linux que cada empresa teve nos anos 2000."
+    }
+  ],
+  "inicio": "s01",
+  "nos": [
+    {
+      "id": "s01",
+      "cena": "saida",
+      "falante": "narracao",
+      "emocao": "neutro",
+      "texto": "Dezembro de 1985. Uma produtora pediu ao laboratório para fechar as contas do festival de rock que parou o Rio em janeiro: cinco bandas, cinco vendas, uma nota só.",
+      "efeito": {
+        "tipo": "som",
+        "valor": "chuva no vidro, o XT zumbindo"
+      },
+      "vai_para": "s02"
+    },
+    {
+      "id": "s02",
+      "cena": "saida",
+      "falante": "naldo",
+      "emocao": "animado",
+      "texto": "Cinco bandas, ordem de palco, fatorial! A professora falou que a gente ia usar recursão pra alguma coisa!",
+      "acao": "Bate palmas sozinho.",
+      "vai_para": "s03"
+    },
+    {
+      "id": "s03",
+      "cena": "saida",
+      "falante": "hello",
+      "emocao": "orgulhoso",
+      "texto": "ROCK IN RIO 85. TOTAL: 65000. ORDENS: 120. AS TRÊS LINHAS SAÍRAM, TODAS AS ROTINAS JUNTAS!",
+      "acao": "As três linhas aparecem verdes, uma sob a outra.",
+      "efeito": {
+        "tipo": "interjeicao",
+        "valor": "!!"
+      },
+      "ref_tarefa": "asm-5",
+      "vai_para": "s04"
+    },
+    {
+      "id": "s04",
+      "cena": "saida",
+      "falante": "hello",
+      "emocao": "animado",
+      "texto": "CINCO BANDAS, CINCO FATORIAL: CENTO E VINTE ORDENS POSSÍVEIS NO PALCO. E O TÍTULO ESTAVA DE TRÁS PRA FRENTE NA MEMÓRIA. A ROTINA INVERTE ARRUMOU!",
+      "vai_para": "s05"
+    },
+    {
+      "id": "s05",
+      "cena": "saida",
+      "falante": "dalva",
+      "emocao": "serio",
+      "texto": "Cada rotina guardou na pilha o que usou e devolveu na ordem inversa. Por isso elas funcionam juntas. Anote.",
+      "acao": "Aponta o caderno para o monitor.",
+      "vai_para": "s06"
+    },
+    {
+      "id": "s06",
+      "cena": "saida",
+      "falante": "naldo",
+      "emocao": "surpreso",
+      "texto": "Quatro tarefas viraram uma. Que susto.",
+      "vai_para": "s07"
+    },
+    {
+      "id": "s07",
+      "cena": "saida",
+      "falante": "dalva",
+      "emocao": "sincero",
+      "texto": "Programa e equipe têm a mesma regra: as partes só trabalham juntas quando combinam quem guarda o quê.",
+      "acao": "Fecha o caderno devagar.",
+      "vai_para": "s08"
+    },
+    {
+      "id": "s08",
+      "cena": "saida",
+      "falante": "hello",
+      "emocao": "curioso",
+      "texto": "E AGORA?",
+      "vai_para": "s09"
+    },
+    {
+      "id": "s09",
+      "cena": "saida",
+      "falante": "dalva",
+      "emocao": "serio",
+      "texto": "Agora a viagem. Hello, conta você. Você é quem sabe.",
+      "acao": "Cruza os braços, esperando.",
+      "vai_para": "s10"
+    },
+    {
+      "id": "s10",
+      "cena": "saida",
+      "falante": "hello",
+      "emocao": "envergonhado",
+      "texto": "A VIAGEM TEM UM DETALHE. EU SÓ FICO ESTÁVEL EM TRÊS ÉPOCAS: A MÁQUINA NUA, EM 1985. OS DADOS, EM 2005. E O QUE VEM DEPOIS, EM 2026.",
+      "vai_para": "s11"
+    },
+    {
+      "id": "s11",
+      "cena": "saida",
+      "falante": "naldo",
+      "emocao": "surpreso",
+      "texto": "E as outras?",
+      "vai_para": "s12"
+    },
+    {
+      "id": "s12",
+      "cena": "saida",
+      "falante": "hello",
+      "emocao": "brincalhao",
+      "texto": "AS OUTRAS ESTÃO EM OBRAS. TEM UM TAPUME LÁ, COM UMA PLACA: 'VERSÃO 2, EM BREVE'.",
+      "efeito": {
+        "tipo": "objeto",
+        "valor": "placa de obra: VERSÃO 2, EM BREVE"
+      },
+      "vai_para": "s13"
+    },
+    {
+      "id": "s13",
+      "cena": "saida",
+      "falante": "dalva",
+      "emocao": "debochado",
+      "texto": "Placa de obra para os anos do meio. Respeito quem fiscaliza.",
+      "acao": "Anota no caderno: 'obras'.",
+      "vai_para": "esc1"
+    },
+    {
+      "id": "esc1",
+      "cena": "saida",
+      "falante": "naldo",
+      "emocao": "curioso",
+      "texto": "Vai sentir falta de uma época que nem conheceu?",
+      "escolhas": [
+        {
+          "texto": "Vou voltar quando a obra abrir.",
+          "efeito": {
+            "tipo": "tom",
+            "valor": "confiante"
+          },
+          "vai_para": "s15a"
+        },
+        {
+          "texto": "Vou sentir falta do que eu ainda nem vi.",
+          "efeito": {
+            "tipo": "tom",
+            "valor": "humilde"
+          },
+          "vai_para": "s15b"
+        },
+        {
+          "texto": "Mando um cartão-postal do tapume.",
+          "efeito": {
+            "tipo": "tom",
+            "valor": "brincalhao"
+          },
+          "vai_para": "s15c"
+        }
+      ]
+    },
+    {
+      "id": "s15a",
+      "cena": "saida",
+      "falante": "naldo",
+      "emocao": "animado",
+      "texto": "Combinado! Eu seguro a fila!",
+      "vai_para": "s16"
+    },
+    {
+      "id": "s15b",
+      "cena": "saida",
+      "falante": "dalva",
+      "emocao": "sincero",
+      "texto": "Isso é a melhor definição de saudade que eu já ouvi. Anotei.",
+      "vai_para": "s16"
+    },
+    {
+      "id": "s15c",
+      "cena": "saida",
+      "falante": "naldo",
+      "emocao": "brincalhao",
+      "texto": "Manda com selo! O correio gosta de selo!",
+      "vai_para": "s16"
+    },
+    {
+      "id": "s16",
+      "cena": "saida",
+      "falante": "dalva",
+      "emocao": "orgulhoso",
+      "texto": "Toma. Uma folha do meu caderno. De um lado, 'existe'. Do outro, 'versão 2, anotada'.",
+      "acao": "Entrega a folha, com um riso discreto.",
+      "efeito": {
+        "tipo": "objeto",
+        "valor": "folha de caderno, pauta azul, escrita dos dois lados"
+      },
+      "vai_para": "s17"
+    },
+    {
+      "id": "s17",
+      "cena": "saida",
+      "falante": "narracao",
+      "emocao": "neutro",
+      "texto": "Vinte anos num só salto. Pelo caminho, dois tapumes com placa de obra, um com um C pintado à mão, outro com um ponto de interrogação. Hello pisca para cada um e segue.",
+      "acao": "As letras de Hello ficam minúsculas, de repente.",
+      "efeito": {
+        "tipo": "camera",
+        "valor": "passa por cima de dois tapumes iluminados"
+      },
+      "vai_para": "c01"
+    },
+    {
+      "id": "c01",
+      "cena": "chegada",
+      "falante": "narracao",
+      "emocao": "neutro",
+      "texto": "Maio de 2005. Primeiro emprego, numa loja virtual de utensílios domésticos. O celular vibra: um torpedo escrito todo em maiúsculas.",
+      "efeito": {
+        "tipo": "som",
+        "valor": "vibração de celular na mesa, ventilador de teto"
+      },
+      "vai_para": "c02"
+    },
+    {
+      "id": "c02",
+      "cena": "chegada",
+      "falante": "narracao",
+      "emocao": "neutro",
+      "texto": "Torpedo da Dona Marlene: 'SISTEMA PARADO. CLIENTE LIGANDO. DIA DOS NAMORADOS QUINTA. VENHA.'",
+      "efeito": {
+        "tipo": "objeto",
+        "valor": "tela monocromática do celular"
+      },
+      "vai_para": "c03"
+    },
+    {
+      "id": "c03",
+      "cena": "chegada",
+      "falante": "marlene",
+      "emocao": "preocupado",
+      "texto": "Ainda bem que o senhor chegou. Cliente parado é dinheiro que vai embora, meu bem.",
+      "acao": "Aponta para um monitor cheio de janelas abertas.",
+      "vai_para": "c04"
+    },
+    {
+      "id": "c04",
+      "cena": "chegada",
+      "falante": "hello",
+      "emocao": "animado",
+      "texto": "memória: 512 mega. duas mil e quarenta e oito vezes o que eu tinha em 1985, e eu continuo imprimindo hello.",
+      "acao": "As letras estão minúsculas desde o salto.",
+      "vai_para": "c05"
+    },
+    {
+      "id": "c05",
+      "cena": "chegada",
+      "falante": "marlene",
+      "emocao": "debochado",
+      "texto": "Meu micro-ondas tem memória de receita. Duas mil vezes isso, meu bem, é muito micro-ondas.",
+      "vai_para": "c06"
+    },
+    {
+      "id": "c06",
+      "cena": "chegada",
+      "falante": "gustavo",
+      "emocao": "animado",
+      "texto": "Gustavo, estagiário! Em Linux isso é um comando! Qualquer coisa!",
+      "acao": "Camiseta de pinguim, café na mão errada.",
+      "vai_para": "c07"
+    },
+    {
+      "id": "c07",
+      "cena": "chegada",
+      "falante": "marlene",
+      "emocao": "irritado",
+      "texto": "Então por que o sistema ainda está parado, Gustavo?",
+      "efeito": {
+        "tipo": "tremer",
+        "valor": "a sala"
+      },
+      "vai_para": "c08"
+    },
+    {
+      "id": "c08",
+      "cena": "chegada",
+      "falante": "gustavo",
+      "emocao": "envergonhado",
+      "texto": "Porque... o comando ainda não existe.",
+      "vai_para": "c09"
+    },
+    {
+      "id": "c09",
+      "cena": "chegada",
+      "falante": "gustavo",
+      "emocao": "curioso",
+      "texto": "Hello, por que o seu relógio de época tem buraco? Você foi de 1985 direto para 2005.",
+      "vai_para": "c10"
+    },
+    {
+      "id": "c10",
+      "cena": "chegada",
+      "falante": "hello",
+      "emocao": "brincalhao",
+      "texto": "não tem buraco. tem tapume. no meio do caminho, uma obra com a placa 'versão 2, em breve'.",
+      "vai_para": "c11"
+    },
+    {
+      "id": "c11",
+      "cena": "chegada",
+      "falante": "marlene",
+      "emocao": "surpreso",
+      "texto": "Computador em obras? Meu bem, nem a minha cozinha fica em obras no Dia dos Namorados!",
+      "efeito": {
+        "tipo": "interjeicao",
+        "valor": "!?"
+      },
+      "vai_para": "c12"
+    },
+    {
+      "id": "c12",
+      "cena": "chegada",
+      "falante": "hello",
+      "emocao": "curioso",
+      "texto": "em 1989 teria o C, que dennis ritchie criou no Bell Labs no começo dos anos 70. em 2000, o PHP, que rasmus lerdorf começou em 1995 para contar visitas ao currículo dele.",
+      "vai_para": "c13"
+    },
+    {
+      "id": "c13",
+      "cena": "chegada",
+      "falante": "gustavo",
+      "emocao": "sincero",
+      "texto": "Eu instalaria os dois num fim de semana. Mas aceito que a obra não é minha.",
+      "acao": "Abaixa o copo, pela primeira vez.",
+      "vai_para": "c14"
+    },
+    {
+      "id": "c14",
+      "cena": "chegada",
+      "falante": "marlene",
+      "emocao": "serio",
+      "texto": "Pois então. O problema é o seguinte: cada pedido é uma linha de planilha com 'produto1' até 'produto5'. Hoje apareceu uma freguesa com seis panelas.",
+      "vai_para": "c15"
+    },
+    {
+      "id": "c15",
+      "cena": "chegada",
+      "falante": "gustavo",
+      "emocao": "surpreso",
+      "texto": "Seis! O sexto sumiu. E o preço do pedido antigo mudou sozinho quando a gente reajustou a panela.",
+      "efeito": {
+        "tipo": "interjeicao",
+        "valor": "!?"
+      },
+      "vai_para": "c16"
+    },
+    {
+      "id": "c16",
+      "cena": "chegada",
+      "falante": "hello",
+      "emocao": "panico",
+      "texto": "o preço mudou sozinho??? isso é um bug de design!!",
+      "efeito": {
+        "tipo": "tremer",
+        "valor": "a tela"
+      },
+      "vai_para": "c17"
+    },
+    {
+      "id": "c17",
+      "cena": "chegada",
+      "falante": "gustavo",
+      "emocao": "curioso",
+      "texto": "Hello, você já ouviu falar do Codd? Edgar Codd, da IBM. Em 1970 ele publicou um artigo que mudou o jeito de guardar dados.",
+      "acao": "Tira uma cópia xerox grampeada da mochila.",
+      "vai_para": "c18"
+    },
+    {
+      "id": "c18",
+      "cena": "chegada",
+      "falante": "narracao",
+      "emocao": "neutro",
+      "texto": "Primeira página da xerox: 'A Relational Model of Data for Large Shared Data Banks', Communications of the ACM, 1970.",
+      "efeito": {
+        "tipo": "objeto",
+        "valor": "xerox grampeada, título em inglês"
+      },
+      "vai_para": "c19"
+    },
+    {
+      "id": "c19",
+      "cena": "chegada",
+      "falante": "gustavo",
+      "emocao": "animado",
+      "texto": "E o PostgreSQL 8.0 saiu em janeiro e já roda no Windows sem truque!",
+      "acao": "Conta nos dedos as novidades.",
+      "vai_para": "c20"
+    },
+    {
+      "id": "c20",
+      "cena": "chegada",
+      "falante": "marlene",
+      "emocao": "debochado",
+      "texto": "Meu bem, eu só sei que o Orkut tem comunidade para tudo e o meu sistema não tem nem uma.",
+      "vai_para": "c21"
+    },
+    {
+      "id": "c21",
+      "cena": "chegada",
+      "falante": "gustavo",
+      "emocao": "brincalhao",
+      "texto": "O Orkut nasceu em janeiro do ano passado e o Brasil virou maioria em poucos meses. A gente só precisa de uma: 'Eu amo pedido com chave estrangeira'.",
+      "efeito": {
+        "tipo": "tremer",
+        "valor": "gargalhada do estagiário"
+      },
+      "vai_para": "esc2"
+    },
+    {
+      "id": "esc2",
+      "cena": "chegada",
+      "falante": "marlene",
+      "emocao": "desconfiado",
+      "texto": "O senhor é meu primeiro programador de verdade. Como vai cuidar do meu sistema?",
+      "escolhas": [
+        {
+          "texto": "Com carinho. Vou aprender o que a loja precisa.",
+          "efeito": {
+            "tipo": "tom",
+            "valor": "caloroso"
+          },
+          "vai_para": "c23a"
+        },
+        {
+          "texto": "Com método. Modelo os dados e só depois codifico.",
+          "efeito": {
+            "tipo": "tom",
+            "valor": "confiante"
+          },
+          "vai_para": "c23b"
+        },
+        {
+          "texto": "Se eu quebrar, culpo o Gustavo.",
+          "efeito": {
+            "tipo": "tom",
+            "valor": "brincalhao"
+          },
+          "vai_para": "c23c"
+        }
+      ]
+    },
+    {
+      "id": "c23a",
+      "cena": "chegada",
+      "falante": "marlene",
+      "emocao": "sincero",
+      "texto": "Carinho eu tenho de sobra. O que falta é método.",
+      "acao": "Segura o crachá com as duas mãos.",
+      "vai_para": "c24"
+    },
+    {
+      "id": "c23b",
+      "cena": "chegada",
+      "falante": "marlene",
+      "emocao": "orgulhoso",
+      "texto": "Método! Meu pai dizia isso do caderno de contas.",
+      "vai_para": "c24"
+    },
+    {
+      "id": "c23c",
+      "cena": "chegada",
+      "falante": "gustavo",
+      "emocao": "panico",
+      "texto": "Por que eu?! Eu nem tenho acesso de escrita!",
+      "efeito": {
+        "tipo": "interjeicao",
+        "valor": "!!"
+      },
+      "vai_para": "c24"
+    },
+    {
+      "id": "c24",
+      "cena": "chegada",
+      "falante": "gustavo",
+      "emocao": "serio",
+      "texto": "Então é isto. Um pedido é de um cliente e tem vários produtos. O preço pago não pode mudar se o produto encarecer depois.",
+      "acao": "Desenha três caixinhas no quadro: clientes, pedidos, itens.",
+      "ref_tarefa": "sql-1",
+      "vai_para": "c25"
+    },
+    {
+      "id": "c25",
+      "cena": "chegada",
+      "falante": "gustavo",
+      "emocao": "animado",
+      "texto": "Pedidos ligam em clientes. Itens ligam pedidos com produtos e guardam o preço pago. Muitos para muitos vira tabela própria!",
+      "vai_para": "c26"
+    },
+    {
+      "id": "c26",
+      "cena": "chegada",
+      "falante": "hello",
+      "emocao": "curioso",
+      "texto": "e dinheiro?",
+      "vai_para": "c27"
+    },
+    {
+      "id": "c27",
+      "cena": "chegada",
+      "falante": "gustavo",
+      "emocao": "serio",
+      "texto": "Dinheiro é DECIMAL. Nunca FLOAT. Nunca.",
+      "efeito": {
+        "tipo": "zoom",
+        "valor": "no quadro"
+      },
+      "vai_para": "esc3"
+    },
+    {
+      "id": "esc3",
+      "cena": "chegada",
+      "falante": "gustavo",
+      "emocao": "curioso",
+      "texto": "Pergunta de estagiário: quando eu sei que o modelo ficou bom?",
+      "escolhas": [
+        {
+          "texto": "Quando eu mudar o preço e o pedido antigo não mexer.",
+          "efeito": {
+            "tipo": "tom",
+            "valor": "confiante"
+          },
+          "vai_para": "c29a"
+        },
+        {
+          "texto": "Quando ninguém reclamar. Ou reclamar bem baixinho.",
+          "efeito": {
+            "tipo": "tom",
+            "valor": "brincalhao"
+          },
+          "vai_para": "c29b"
+        },
+        {
+          "texto": "Boa pergunta. Como você testaria?",
+          "efeito": {
+            "tipo": "tom",
+            "valor": "curioso"
+          },
+          "vai_para": "c29c"
+        }
+      ]
+    },
+    {
+      "id": "c29a",
+      "cena": "chegada",
+      "falante": "gustavo",
+      "emocao": "orgulhoso",
+      "texto": "Esse é o teste de verdade. Anota isso.",
+      "vai_para": "c30"
+    },
+    {
+      "id": "c29b",
+      "cena": "chegada",
+      "falante": "marlene",
+      "emocao": "debochado",
+      "texto": "Meu bem, eu reclamo alto. Tem que ser pelo número.",
+      "vai_para": "c30"
+    },
+    {
+      "id": "c29c",
+      "cena": "chegada",
+      "falante": "gustavo",
+      "emocao": "animado",
+      "texto": "Eu apagaria um cliente e veria se o pedido some. E tentaria um pedido sem cliente. Deve recusar!",
+      "vai_para": "c30"
+    },
+    {
+      "id": "c30",
+      "cena": "chegada",
+      "falante": "hello",
+      "emocao": "sincero",
+      "texto": "pronto. quando você quiser.",
+      "efeito": {
+        "tipo": "piscar",
+        "valor": "cursor"
+      },
+      "vai_para": "c31"
+    },
+    {
+      "id": "c31",
+      "cena": "chegada",
+      "falante": "marlene",
+      "emocao": "sincero",
+      "texto": "Meu bem, desde 1998 eu vendo panela. Primeira vez que alguém me explica o porquê do sistema.",
+      "acao": "Cruza as mãos sobre o balcão.",
+      "vai_para": "q1"
+    },
+    {
+      "id": "q1",
+      "cena": "cartoes",
+      "falante": "narracao",
+      "emocao": "neutro",
+      "texto": "Quem foi: Dennis M. Ritchie (1941–2011). Criou a linguagem C no Bell Labs, no começo dos anos 1970, a partir do B de Ken Thompson. Escreveu o manual de referência do livro 'The C Programming Language'.",
+      "cartao": "ritchie",
+      "midia": "pagina",
+      "vai_para": "q2"
+    },
+    {
+      "id": "q2",
+      "cena": "cartoes",
+      "falante": "narracao",
+      "emocao": "neutro",
+      "texto": "Quem foi: Rasmus Lerdorf (PHP/FI, 1995). Criou o PHP/FI em 1995, a princípio como scripts em Perl para contar as visitas ao seu currículo online. A equipe lançou o PHP 3 em junho de 1998 e o PHP 4 em maio de 2000.",
+      "cartao": "lerdorf",
+      "midia": "silhueta",
+      "vai_para": "q3"
+    },
+    {
+      "id": "q3",
+      "cena": "cartoes",
+      "falante": "narracao",
+      "emocao": "neutro",
+      "texto": "Quem foi: Edgar F. Codd (1923–2003). Matemático da IBM que publicou em 1970 o modelo relacional de dados, base dos bancos SQL. Recebeu o Prêmio Turing em 1981.",
+      "cartao": "codd",
+      "midia": "pagina",
+      "vai_para": "fim"
+    },
+    {
+      "id": "fim",
+      "cena": "cartoes",
+      "falante": "narracao",
+      "emocao": "neutro",
+      "texto": "O cursor pisca. O primeiro comando é CREATE TABLE.",
+      "efeito": {
+        "tipo": "pausa",
+        "valor": "fade para o editor"
+      },
+      "vai_para": null
+    }
+  ],
+  "gancho_proxima_fase": {
+    "tarefa": "sql-1",
+    "no": "c24",
+    "texto": "Pedido de um cliente, com vários produtos, e o preço pago que não muda se o produto encarecer."
+  },
+  "quem_foi": [
+    {
+      "id": "ritchie",
+      "nome": "Dennis M. Ritchie",
+      "aliases": [
+        "Ritchie"
+      ],
+      "anos": "1941–2011",
+      "contribuicao": "Criou a linguagem C no Bell Labs, no começo dos anos 1970, a partir do B de Ken Thompson. Escreveu o manual de referência do livro 'The C Programming Language'.",
+      "fonte": "https://www.nokia.com/bell-labs/about/dennis-m-ritchie/chist.html",
+      "vivo": false,
+      "nos": [
+        "c12",
+        "q1"
+      ]
+    },
+    {
+      "id": "lerdorf",
+      "nome": "Rasmus Lerdorf",
+      "aliases": [
+        "Rasmus Lerdorf",
+        "Lerdorf"
+      ],
+      "anos": "PHP/FI, 1995",
+      "contribuicao": "Criou o PHP/FI em 1995, a princípio como scripts em Perl para contar as visitas ao seu currículo online. A equipe lançou o PHP 3 em junho de 1998 e o PHP 4 em maio de 2000.",
+      "fonte": "https://www.php.net/manual/pt_BR/history.php.php",
+      "vivo": null,
+      "nos": [
+        "c12",
+        "q2"
+      ]
+    },
+    {
+      "id": "codd",
+      "nome": "Edgar F. Codd",
+      "aliases": [
+        "Codd"
+      ],
+      "anos": "1923–2003",
+      "contribuicao": "Matemático da IBM que publicou em 1970 o modelo relacional de dados, base dos bancos SQL. Recebeu o Prêmio Turing em 1981.",
+      "fonte": "https://amturing.acm.org/award_winners/codd_1000892.cfm",
+      "vivo": false,
+      "nos": [
+        "c17",
+        "q3"
+      ]
+    }
+  ],
+  "anotacoes_historicas": [
+    {
+      "id": "a1",
+      "tipo": "evento",
+      "ano": 1985,
+      "fato": "O Rock in Rio aconteceu de 11 a 20 de janeiro de 1985, no Rio de Janeiro.",
+      "fonte": "https://en.wikipedia.org/wiki/1985_in_Brazil",
+      "nos": [
+        "s01",
+        "s03"
+      ]
+    },
+    {
+      "id": "a2",
+      "tipo": "ferramenta",
+      "ano": 1985,
+      "fato": "O relatório do chefe asm-5 junta SOMA, INVERTE, decimal e fatorial: total de 65000 nas cinco vendas e 120 ordens de palco (5!), com as rotinas guardando registradores na pilha.",
+      "fonte": "docs/tarefas.v2.json",
+      "nos": [
+        "s03",
+        "s04",
+        "s05"
+      ]
+    },
+    {
+      "id": "a3",
+      "tipo": "evento",
+      "ano": 2005,
+      "fato": "O PostgreSQL 8.0, lançado em 19 de janeiro de 2005, trouxe a versão nativa para Windows.",
+      "fonte": "https://www.postgresql.org/docs/8.0/release.html",
+      "nos": [
+        "c19"
+      ]
+    },
+    {
+      "id": "a4",
+      "tipo": "cultura",
+      "ano": 2004,
+      "fato": "O Orkut foi lançado em janeiro de 2004 (dia 22 ou 24, conforme a fonte) e, já no segundo semestre daquele ano, o Brasil tinha 700 mil cadastrados, 51% do total.",
+      "fonte": "https://canaltech.com.br/redes-sociais/15-anos-do-orkut-a-rede-social-que-ensinou-a-uma-geracao-o-que-e-a-internet-131441/",
+      "nos": [
+        "c20",
+        "c21"
+      ]
+    },
+    {
+      "id": "a5",
+      "tipo": "fato",
+      "ano": 1970,
+      "fato": "Edgar F. Codd publicou em 1970 o artigo 'A Relational Model of Data for Large Shared Data Banks' e recebeu o Prêmio Turing em 1981.",
+      "fonte": "https://amturing.acm.org/award_winners/codd_1000892.cfm",
+      "nos": [
+        "c17",
+        "c18"
+      ]
+    },
+    {
+      "id": "a6",
+      "tipo": "ferramenta",
+      "ano": 2000,
+      "fato": "O PHP/FI nasceu em 1995, o PHP 3 foi anunciado em junho de 1998 e o PHP 4 foi lançado em maio de 2000.",
+      "fonte": "https://www.php.net/manual/pt_BR/history.php.php",
+      "nos": [
+        "c12"
+      ]
+    },
+    {
+      "id": "a7",
+      "tipo": "fato",
+      "ano": 1972,
+      "fato": "Dennis Ritchie criou a linguagem C no Bell Labs, no começo dos anos 1970, a partir do B de Ken Thompson.",
+      "fonte": "https://www.nokia.com/bell-labs/about/dennis-m-ritchie/chist.html",
+      "nos": [
+        "c12"
+      ]
+    }
+  ]
+}

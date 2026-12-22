@@ -9,7 +9,9 @@ inalcançáveis, ciclos, convergência das escolhas (tom muda, resultado não), 
 de anos, ids de tarefa, missão (briefing e recompensa), personagem recorrente (Hello),
 anacronismos por termo e ano da cena, e a regra das pessoas reais: só como assunto,
 nunca falante, sempre com cartão "Quem foi" e fonte.
-Não depende de docs/tarefas.json (os ids estão aqui), mas confere com ele se existir.
+Não depende de docs/tarefas.v2.json (os ids estão aqui), mas confere com ele se existir.
+As pontes da versão 1 (ponte_asm_sql, ponte_sql_md) seguem as mesmas regras das viagens e ainda
+precisam declarar `pula` (as épocas em obras) e explicar o salto em fala ("versão 2").
 """
 import json
 import re
@@ -27,9 +29,17 @@ ARQUIVOS = {
     "viagem4": dict(tipo="viagem", de=2005, para=2015, ref=["sql-4"], gancho="js-1", fase_origem=4),
     "viagem5": dict(tipo="viagem", de=2015, para=2026, ref=["js-4"], gancho="md-1", fase_origem=5),
     "final": dict(tipo="final", de=2026, para=2026, ref=["md-4"], gancho=None, fase_origem=6),
+    # Pontes da versão 1 (Assembly, SQL e Agentes de IA): pulam as épocas em obras (C, PHP, JavaScript).
+    "ponte_asm_sql": dict(tipo="ponte", de=1985, para=2005, ref=["asm-5"], gancho="sql-1", fase_origem=1,
+                          pula=[(1989, "C", 2), (2000, "PHP", 3)]),
+    "ponte_sql_md": dict(tipo="ponte", de=2005, para=2026, ref=["sql-5"], gancho="md-1", fase_origem=4,
+                         pula=[(2015, "JavaScript", 5)]),
 }
+CADEIA = ["abertura", "viagem1", "viagem2", "viagem3", "viagem4", "viagem5", "final"]
+FASE_DE_ANO = {1985: 1, 1989: 2, 2000: 3, 2005: 4, 2015: 5, 2026: 6}
+LINGUAGEM_DA_FASE = {2: "C", 3: "PHP", 5: "JavaScript"}
 FASES = {1: "asm", 2: "c", 3: "php", 4: "sql", 5: "js", 6: "md"}
-TAREFAS = {f"{p}-{i}" for p in FASES.values() for i in range(1, 5)}
+TAREFAS = {f"{p}-{i}" for p in FASES.values() for i in range(1, 6)}  # 1 a 4 e o chefe (-5)
 
 EMOCOES = {"neutro", "alegre", "animado", "curioso", "preocupado", "irritado", "orgulhoso",
            "nostalgico", "surpreso", "serio", "brincalhao", "cansado", "envergonhado",
@@ -335,9 +345,9 @@ def validar(nome, d, meta, r):
     for qid in quem:
         if cartoes.get(qid, 0) != 1:
             r.erro(A, f"quem_foi '{qid}' precisa de exatamente 1 nó-cartão (achei {cartoes.get(qid, 0)})")
-    if meta["tipo"] == "viagem" and not 2 <= n_escolhas <= 3:
+    if meta["tipo"] in ("viagem", "ponte") and not 2 <= n_escolhas <= 3:
         r.erro(A, f"pontos de escolha: {n_escolhas} (esperado 2 a 3)")
-    if meta["tipo"] != "viagem" and not 1 <= n_escolhas <= 3:
+    if meta["tipo"] not in ("viagem", "ponte") and not 1 <= n_escolhas <= 3:
         r.erro(A, f"pontos de escolha: {n_escolhas} (esperado 1 a 3)")
     if len(terminais) != 1:
         r.erro(A, f"deve haver exatamente 1 nó final (vai_para: null); achei {len(terminais)}: {terminais}")
@@ -402,6 +412,28 @@ def validar(nome, d, meta, r):
                     or por_id[rc["no"]].get("cena") != "saida":
                 r.erro(A, "missao.recompensa precisa de texto e no (nó da cena 'saida')")
 
+    # pontes: declaram as épocas puladas e explicam o salto em fala
+    if meta["tipo"] == "ponte":
+        esperado = [{"ano": a, "linguagem": l, "fase": f} for a, l, f in meta["pula"]]
+        if d.get("pula") != esperado:
+            r.erro(A, f"pula deve ser {esperado}")
+        for p_ in esperado:
+            if not meta["de"] < p_["ano"] < meta["para"]:
+                r.erro(A, f"pula {p_['ano']} fora do intervalo da ponte")
+            ditos = [n_["id"] for n_ in nos if n_.get("cena") in ("saida", "chegada") and n_.get("falante") in pers
+                     and termo_no_texto(p_["linguagem"], n_.get("texto", ""))]
+            if not ditos and p_["linguagem"] != "PHP" and p_["linguagem"] != "C":
+                r.erro(A, f"nenhuma fala cita a época pulada ({p_['linguagem']})")
+        falas_versao2 = [n_["id"] for n_ in nos if n_.get("falante") == "hello" and re.search(r"versão 2", n_.get("texto", ""), re.I)]
+        if not falas_versao2:
+            r.erro(A, "Hello precisa explicar o salto em fala (uma fala dele com 'versão 2')")
+        if "C" in [p_["linguagem"] for p_ in esperado] and not any(
+                re.search(r"\bC\b", n_.get("texto", "")) and n_.get("falante") in pers for n_ in nos):
+            r.erro(A, "nenhuma fala cita a época pulada (C)")
+        if "PHP" in [p_["linguagem"] for p_ in esperado] and not any(
+                termo_no_texto("PHP", n_.get("texto", "")) for n_ in nos if n_.get("falante") in pers):
+            r.erro(A, "nenhuma fala cita a época pulada (PHP)")
+
     # anotações históricas (só com fonte)
     anot = d["anotacoes_historicas"]
     if len(anot) < 5:
@@ -465,17 +497,21 @@ def main():
         res = validar(nome, dados[nome], meta, r)
         if res:
             resumo[nome] = res
-    ordem = list(ARQUIVOS)
-    for a, b in zip(ordem, ordem[1:]):
+    for a, b in zip(CADEIA, CADEIA[1:]):
         if a in dados and b in dados and dados[a].get("para_ano") != dados[b].get("de_ano"):
             r.erro(b, f"de_ano {dados[b].get('de_ano')} não continua o para_ano {dados[a].get('para_ano')} de {a}")
-    tj = PASTA.parent / "tarefas.json"
+    # as pontes começam e terminam nas mesmas épocas das viagens que substituem
+    for nome_p, a, b in (("ponte_asm_sql", "viagem1", "viagem3"), ("ponte_sql_md", "viagem4", "viagem5")):
+        if nome_p in dados and a in dados and b in dados:
+            if dados[nome_p].get("de_ano") != dados[a].get("de_ano") or dados[nome_p].get("para_ano") != dados[b].get("para_ano"):
+                r.erro(nome_p, f"anos da ponte não casam com {a} e {b}")
+    tj = PASTA.parent / "tarefas.v2.json"
     if tj.exists():
         reais = {t["id"] for f in carregar(tj) for t in f["tarefas"]}
         if reais != TAREFAS:
-            r.erro("tarefas.json", f"ids divergem do validador: {sorted(reais ^ TAREFAS)}")
+            r.erro("tarefas.v2.json", f"ids divergem do validador: {sorted(reais ^ TAREFAS)}")
     else:
-        r.aviso("tarefas.json", "docs/tarefas.json não está neste checkout; ids conferidos só contra a lista interna")
+        r.aviso("tarefas.v2.json", "docs/tarefas.v2.json não está neste checkout; ids conferidos só contra a lista interna")
 
     print("hello.* · validação dos diálogos")
     for nome, s in resumo.items():
