@@ -283,6 +283,21 @@ it('ataque: vários comandos juntos não escapam do role, e o script é uma tran
     expect(atacar($e, 'SELECT current_setting(\'statement_timeout\')')->comandos[0]->linhas[0][0])->toBe('5s');
 });
 
+it('ataque: identificador com cifrão (x$$$) tentando esconder um COMMIT do divisor', function () {
+    $e = novoEsquema();
+
+    // O divisor enxerga os quatro comandos (três rodam), o COMMIT solto é ignorado e a transação segue sendo do corretor.
+    $r = atacar($e, 'CREATE TABLE antes (i int); SELECT 1 AS x$$$; COMMIT; SELECT 1 AS y$$');
+    expect($r->ok())->toBeTrue()->and($r->comandos)->toHaveCount(3);
+
+    // Se alguma divergência escapar um dia, o servidor recusa mais de um comando por texto (falha fechada),
+    // e o script inteiro é desfeito: nada fica pela metade.
+    $falha = atacar($e, 'CREATE TABLE depois (i int); SELECT 1/0 AS x$$$; COMMIT');
+    expect($falha->ok())->toBeFalse();
+    expect(atacar($e, 'SELECT count(*) FROM pg_class WHERE relname = \'depois\' AND relnamespace = current_schema()::regnamespace')->comandos[0]->linhas[0][0])->toBe('0');
+    expect(fn () => $e->pdo()->query('SELECT 1; CREATE TABLE z (i int)'))->toThrow(PDOException::class);
+});
+
 it('ataque: relatório com comando extra (SELECT ...; DROP TABLE) é recusado e nada é apagado', function () {
     $antes = restosNoBanco();
     $r = (new CorretorSql)->corrigir(tentativaDeSql('SELECT 1 AS nome; DROP TABLE clientes'), app(CatalogoDeTarefas::class)->tarefa('sql-2'));

@@ -174,7 +174,8 @@ if ($modo === 'compras') {
                         break;
                     }
                 } else {
-                    $afetadas = $pdo->exec($comando);
+                    $stmt = $pdo->query($comando); // query(): o servidor recusa mais de um comando por texto
+                    $afetadas = $stmt === false ? 0 : $stmt->rowCount();
                     $guarda = $cfg['guarda'] === 'todas' ? $palavra === 'UPDATE' : $k === 0;
                     if ($guarda && $afetadas === 0) {
                         $estado = 'recusada';

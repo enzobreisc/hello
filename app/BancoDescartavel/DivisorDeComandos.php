@@ -156,7 +156,8 @@ final class DivisorDeComandos
 
     private static function ehIdentificador(string $c): bool
     {
-        return $c !== '' && (ctype_alnum($c) || $c === '_' || ord($c) >= 128);
+        // O `$` também vale dentro de identificador no PostgreSQL (`x$$$`): não é abertura de texto entre cifrões.
+        return $c !== '' && (ctype_alnum($c) || $c === '_' || $c === '$' || ord($c) >= 128);
     }
 
     /** Posição logo depois do fecho do texto que começa em $i (ou o fim do SQL, se não fechar). */

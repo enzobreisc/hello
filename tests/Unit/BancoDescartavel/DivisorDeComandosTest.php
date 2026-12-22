@@ -57,3 +57,8 @@ it('separa o código em blocos pelas marcas', function () {
         ->and(trim($b['relatorio']))->toBe('SELECT 2;')
         ->and(D::blocos('SELECT 1'))->toBe(['' => 'SELECT 1']);
 });
+
+it('cifrão dentro de identificador (x$$$) não abre texto entre cifrões', function () {
+    expect(D::dividir('SELECT 1 AS x$$$; COMMIT; SELECT 1 AS y$$'))->toBe(['SELECT 1 AS x$$$', 'COMMIT', 'SELECT 1 AS y$$'])
+        ->and(D::dividir('SELECT $$a;b$$ AS x$y; SELECT 2'))->toBe(['SELECT $$a;b$$ AS x$y', 'SELECT 2']);
+});

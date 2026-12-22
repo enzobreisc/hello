@@ -43,9 +43,14 @@ it('o clique duplo (mesma chave) devolve a mesma tentativa sem corrigir de novo'
     $corpo = ['codigo' => 'SELECT 1', 'chave' => 'sql-2-dobro'];
 
     $this->postJson('/tarefas/sql-2/tentativas', $corpo)->assertCreated();
-    $this->postJson('/tarefas/sql-2/tentativas', $corpo)->assertOk();
+    $antes = restosNoBanco();
+    $inicio = microtime(true);
+    $this->postJson('/tarefas/sql-2/tentativas', $corpo)->assertOk()->assertJsonPath('exemplo', null);
 
-    expect(Tentativa::count())->toBe(1);
+    // Nenhum esquema foi criado (nem apagado) no segundo envio, e ele não gastou tempo de correção.
+    expect(Tentativa::count())->toBe(1)
+        ->and(restosNoBanco())->toBe($antes)
+        ->and(microtime(true) - $inicio)->toBeLessThan(1.0);
 });
 
 it('banco descartável fora do ar vira erro da correção, e não aprova nem trava', function () {

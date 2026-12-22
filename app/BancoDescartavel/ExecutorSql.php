@@ -84,7 +84,9 @@ final class ExecutorSql
         if (DivisorDeComandos::ehConsulta($comando)) {
             $pdo->exec('SAVEPOINT hello_cursor');
             try {
-                $pdo->exec("DECLARE hello_c NO SCROLL CURSOR FOR {$comando}");
+                // query(), e não exec(): com preparo no servidor o PostgreSQL recusa mais de um comando no mesmo texto,
+                // então um erro do divisor nunca vira vários comandos (e não solta a transação).
+                $pdo->query("DECLARE hello_c NO SCROLL CURSOR FOR {$comando}");
             } catch (PDOException $e) {
                 if ($e->getCode() !== '0A000' && $e->getCode() !== '42601') {
                     throw $e;

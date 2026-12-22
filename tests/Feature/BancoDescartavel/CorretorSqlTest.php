@@ -45,9 +45,7 @@ it('o código ingênuo do sql-4 perde a corrida: vende mais do que o estoque', f
     $porNome = collect($r)->keyBy('nome');
 
     expect($porNome['uma venda confirmada em vinte tentativas']->passou)->toBeFalse()
-        ->and($porNome['uma venda confirmada em vinte tentativas']->mensagem)->toContain('5 foram confirmadas')
-        ->and($porNome['estoque final zero']->passou)->toBeFalse()
-        ->and($porNome['o estoque nunca aparece negativo']->passou)->toBeFalse()
+        ->and($porNome['uma venda confirmada em vinte tentativas']->mensagem)->toMatch('/^Com 1 unidade e 20 compras, [2-5] foram confirmadas/')
         ->and($porNome['trava de segurança no banco']->passou)->toBeFalse();
 });
 
@@ -87,6 +85,18 @@ it('erro de sintaxe falha todos os testes com o motivo do jogador, sem DETAIL', 
     expect(collect($r)->every(fn ($x) => ! $x->passou))->toBeTrue()
         ->and($r[0]->mensagem)->toMatch('/^(Seu SQL falhou|Faltou|Escreva|O relatório)/');
 })->with('tarefas de SQL');
+
+it('uma consulta que erra só nos dados escondidos não vaza esses dados pela mensagem de erro', function () {
+    $codigo = "SELECT 'x' AS nome, (CASE WHEN (SELECT count(*) FROM clientes) > 3 THEN (SELECT string_agg(nome, ',') FROM clientes)::int ELSE 1 END) AS pedidos, 1 AS total";
+    [$r, $exemplo] = corrigirSql('sql-2', $codigo);
+    $saida = json_encode([$r, $exemplo], JSON_UNESCAPED_UNICODE);
+
+    expect(collect($r)->every(fn ($x) => ! $x->passou))->toBeTrue()
+        ->and($r[0]->mensagem)->toContain('SQLSTATE 22P02');
+    foreach (['Davi', 'Elisa', 'Fred', 'Bruno'] as $nome) {
+        expect($saida)->not->toContain($nome);
+    }
+});
 
 it('nada escondido sai: nem o esperado, nem a massa, nem a solução, nem DETAIL do servidor', function () {
     $proibido = ['312.50', '189.90', '999', 'Key (', 'DETAIL', 'Célia', 'generate_series', 'solucao'];

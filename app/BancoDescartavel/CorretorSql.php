@@ -41,6 +41,10 @@ final class CorretorSql implements CorretorComExemplo
             return array_map(fn (array $t) => new ResultadoDeTeste($t['nome'], false, $msg), $testes);
         }
 
+        // Uma correção pode levar até o tempo total; sem isso, o limite do PHP no servidor web mataria a requisição
+        // no meio e o `finally` abaixo não rodaria.
+        @set_time_limit(intdiv($limites->tempoTotalMs, 1000) + 30);
+
         $esquema = Esquema::criar(Servidor::daConfig(), $limites);
         try {
             $esquema->vigiar();
@@ -61,11 +65,8 @@ final class CorretorSql implements CorretorComExemplo
      */
     public function exemplo(Tentativa $tentativa, Tarefa $tarefa): ?array
     {
+        // Reenvio (mesma chave) de uma tentativa já corrigida: não corrige de novo, só deixa a tela como está.
         $chave = (int) $tentativa->id;
-        if (! array_key_exists($chave, self::$exemplos)) {
-            // Reenvio de uma tentativa já corrigida: corrige de novo só para montar a tela.
-            $this->corrigir($tentativa, $tarefa);
-        }
         $exemplo = self::$exemplos[$chave] ?? null;
         unset(self::$exemplos[$chave]);
 

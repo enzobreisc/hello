@@ -30,7 +30,14 @@ final class TestesSql2 extends SuiteSql
         Massas::d2($a);
 
         $inicio = hrtime(true);
-        $r = $a->executor->consultar($comando);
+        try {
+            $r = $a->executor->consultar($comando);
+        } catch (ErroDoBanco $e) {
+            // Com os dados escondidos no banco, o texto do servidor pode ecoar o que o jogador não viu: só o código.
+            $estado = $e->sqlstate !== null ? " (SQLSTATE {$e->sqlstate})" : '';
+
+            return "O relatório falhou ao rodar com outros dados{$estado}. Confira se ele não depende dos dados que você viu.";
+        }
         $this->exemplo['msg'] = count($visivel->linhas).' linhas em '.self::msTexto((int) ((hrtime(true) - $inicio) / 1_000_000)).' s';
         if (array_slice($r->colunas ?? [], 0, 3) !== ['nome', 'pedidos', 'total'] || count($r->colunas ?? []) !== 3) {
             return 'As colunas do relatório devem ser nome, pedidos e total, nessa ordem.';
