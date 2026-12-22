@@ -1,0 +1,199 @@
+{
+  "id": "asm-1",
+  "facil": {
+    "visao_geral": "Imagine uma calculadora de bolso com um visor só. Seu programa vai somar uma lista de números (as vendas de ingressos da semana) e deixar o total no visor, que no 8086 é o registrador AX. Dois cuidados: a lista pode ter qualquer tamanho, até vazia, e o visor só mostra até 65.535. Se a conta passar disso, em vez de mostrar um número errado, o visor trava em 65.535.",
+    "pre_requisitos": [
+      "Registrador: uma gaveta dentro do processador. AX, CX e SI cabem números de 0 a 65.535.",
+      "MOV copia um valor para um registrador; ADD soma um valor no registrador.",
+      "DW guarda cada número da lista em 2 bytes. Por isso o próximo número está 2 posições à frente.",
+      "LOOP rótulo tira 1 de CX e volta ao rótulo enquanto CX não chegar a zero."
+    ],
+    "codigo_inicial": [
+      "; ETAPA 1 · somar a lista, palavra por palavra\n; Plano: AX é a calculadora (começa em 0), SI é o dedo apontando o número da vez, CX conta as voltas.\nDADOS   SEGMENT                    ; abre o bloco onde ficam os dados\nNUMS    DW   12, 7, 30, 1, 5       ; a lista: DW guarda cada número em 2 bytes (uma \"palavra\")\nN       EQU  ($-NUMS)/2            ; N = quantos números há: bytes da lista divididos por 2\nDADOS   ENDS                       ; fecha o bloco de dados\nCODIGO  SEGMENT                    ; abre o bloco do programa\n        ASSUME CS:CODIGO, DS:DADOS ; avisa o montador qual bloco é código e qual é dado\nINICIO: MOV  AX, DADOS             ; AX recebe o endereço do bloco de dados...\n        MOV  DS, AX                ; ...e DS passa a apontar para ele (não dá para copiar direto)\n        ____  AX, AX               ; LACUNA 1: AX chega com lixo e o total tem de começar em 0. Que instrução zera um registrador?\n        MOV  SI, OFFSET NUMS       ; SI aponta para o primeiro número da lista\n        MOV  CX, N                 ; CX = quantas voltas o laço vai dar\nSOMA:   ADD  AX, [SI]              ; soma em AX o número que está no endereço SI\n        ADD  SI, ____              ; LACUNA 2: cada número ocupa quantos bytes? (veja o DW lá em cima) Esse é o tamanho do passo do SI\n        LOOP SOMA                  ; tira 1 de CX e, se CX não zerou, volta para SOMA\nFIM:    NOP                        ; fim do programa (NOP não faz nada)\nCODIGO  ENDS                       ; fecha o bloco do programa\n        END  INICIO                ; fim do arquivo; o programa começa em INICIO\n",
+      "; ETAPA 2 · lista vazia e lista de um item\n; Novidade desta etapa: o programa agora tem de aguentar uma lista com ZERO itens.\nDADOS   SEGMENT                    ; abre o bloco onde ficam os dados\nNUMS    DW   12, 7, 30, 1, 5       ; a lista (o teste troca por listas de 0, 1, 3... itens)\nN       EQU  ($-NUMS)/2            ; N = quantos números há\nDADOS   ENDS                       ; fecha o bloco de dados\nCODIGO  SEGMENT                    ; abre o bloco do programa\n        ASSUME CS:CODIGO, DS:DADOS ; avisa o montador qual bloco é código e qual é dado\nINICIO: MOV  AX, DADOS             ; AX recebe o endereço do bloco de dados...\n        MOV  DS, AX                ; ...e DS passa a apontar para ele\n        XOR  AX, AX                ; zera AX: o total começa em 0\n        MOV  SI, OFFSET NUMS       ; SI aponta para o primeiro número\n        MOV  CX, N                 ; CX = quantas voltas\n        ____ FIM                   ; LACUNA: lista vazia (CX = 0) não pode entrar no laço. Qual instrução pula se CX for zero?\nSOMA:   ADD  AX, [SI]              ; soma o número apontado por SI\n        ADD  SI, 2                 ; vai para o próximo número (2 bytes à frente)\n        LOOP SOMA                  ; tira 1 de CX; se não zerou, repete\nFIM:    NOP                        ; fim do programa\nCODIGO  ENDS                       ; fecha o bloco do programa\n        END  INICIO                ; o programa começa em INICIO\n",
+      "; ETAPA 3 · estouro de 16 bits: o total trava em 65.535\n; Novidade: se a soma passar do que cabe em 16 bits, o total fica travado no máximo.\nDADOS   SEGMENT                    ; abre o bloco onde ficam os dados\nNUMS    DW   12, 7, 30, 1, 5       ; a lista de números (cada um com 2 bytes)\nN       EQU  ($-NUMS)/2            ; N = quantos números há\nDADOS   ENDS                       ; fecha o bloco de dados\nCODIGO  SEGMENT                    ; abre o bloco do programa\n        ASSUME CS:CODIGO, DS:DADOS ; avisa o montador qual bloco é código e qual é dado\nINICIO: MOV  AX, DADOS             ; AX recebe o endereço do bloco de dados...\n        MOV  DS, AX                ; ...e DS passa a apontar para ele\n        XOR  AX, AX                ; zera AX: o total começa em 0\n        MOV  SI, OFFSET NUMS       ; SI aponta para o primeiro número\n        MOV  CX, N                 ; CX = quantas voltas\n        JCXZ FIM                   ; lista vazia: vai direto para o fim\nSOMA:   ADD  AX, [SI]              ; soma o número da vez; se passar de 65.535, a flag CF acende\n        ____ TRAVA                 ; LACUNA 1: depois do ADD, desvie se a flag CF acendeu (a soma passou de 65.535)\n        ADD  SI, 2                 ; vai para o próximo número\n        LOOP SOMA                  ; tira 1 de CX; se não zerou, repete\n        JMP  FIM                   ; terminou a lista sem estourar: pula o TRAVA\nTRAVA:  MOV  AX, ____          ; LACUNA 2: o maior número de 16 bits, em hexadecimal (começa com 0 porque começa com letra)\nFIM:    NOP                        ; fim do programa\nCODIGO  ENDS                       ; fecha o bloco do programa\n        END  INICIO                ; o programa começa em INICIO\n"
+    ],
+    "passos": [
+      {
+        "etapa": 1,
+        "titulo": "Zerar o visor",
+        "explicacao": "Quando o programa começa, AX tem lixo de uma conta anterior (nos testes, até o endereço do bloco de dados). Se você somar em cima do lixo, o total sai errado. Antes de somar, ponha 0 em AX. O jeito mais curto: um registrador \"XOR\" ele mesmo vira zero.",
+        "exemplo_minimo": "XOR BX, BX   ; BX vira 0"
+      },
+      {
+        "etapa": 1,
+        "titulo": "Pôr o dedo no primeiro número",
+        "explicacao": "SI é o \"dedo\" que aponta para o número da vez. OFFSET NOME dá o endereço onde a lista NOME começa. Os colchetes [SI] significam \"o número que está onde o dedo aponta\".",
+        "exemplo_minimo": "MOV DI, OFFSET LISTA   ; DI passa a apontar o começo de LISTA"
+      },
+      {
+        "etapa": 1,
+        "titulo": "Andar de número em número",
+        "explicacao": "Os números foram declarados com DW, e cada DW ocupa 2 bytes. Para o dedo ir de um número ao seguinte ele precisa andar a quantidade de bytes de cada número. Uma lista de DB (1 byte cada) andaria de 1 em 1.",
+        "exemplo_minimo": "ADD DI, 1   ; ando 1 byte (vale para uma lista de DB)"
+      },
+      {
+        "etapa": 1,
+        "titulo": "Repetir com LOOP",
+        "explicacao": "CX diz quantas voltas faltam. LOOP rótulo tira 1 de CX e, se CX ainda não é zero, volta ao rótulo. O N lá do início do programa já vale o tamanho da lista.",
+        "exemplo_minimo": "MOV CX, 3\nREPETE: INC BX\n        LOOP REPETE   ; BX sobe 3 vezes"
+      },
+      {
+        "etapa": 2,
+        "titulo": "O perigo do zero",
+        "explicacao": "LOOP primeiro tira 1 de CX e só depois olha. Se CX já começa em 0, vira 65.535 e o laço dá 65.536 voltas lendo memória que não é da lista. Uma lista vazia tem N = 0, então é exatamente esse caso.",
+        "exemplo_minimo": "; CX = 0 → LOOP dá 65.536 voltas!"
+      },
+      {
+        "etapa": 2,
+        "titulo": "Pular o laço quando não há o que somar",
+        "explicacao": "JCXZ rótulo (\"jump if CX is zero\") pula para o rótulo só se CX for zero. Ponha logo depois de carregar CX e antes do laço, e uma lista vazia vai direto para o fim com AX ainda em 0.",
+        "exemplo_minimo": "MOV CX, TOTAL\nJCXZ PRONTO   ; se TOTAL for 0, vai direto para PRONTO"
+      },
+      {
+        "etapa": 2,
+        "titulo": "Confira com listas diferentes",
+        "explicacao": "Depois de escrever, imagine três listas: vazia, de um item e de três itens com valor zero. O programa decide sair olhando CX (quantos itens há), nunca o valor do total: um total 0 pode ser uma lista cheia de zeros.",
+        "exemplo_minimo": "; lista (0, 0, 0): total 0 mas SI andou 6 bytes"
+      },
+      {
+        "etapa": 3,
+        "titulo": "A conta que não cabe",
+        "explicacao": "Em 16 bits só cabem números até 65.535. Se você soma 40.000 + 30.000 o processador guarda o que sobra depois de dar a volta (4.464) e avisa o problema acendendo a flag CF logo após o ADD. Flag é uma luzinha do processador.",
+        "exemplo_minimo": "; 40000 + 30000 = 70000 → AX fica 4464 e CF = 1"
+      },
+      {
+        "etapa": 3,
+        "titulo": "Olhar a luzinha com JC",
+        "explicacao": "JC rótulo (\"jump if carry\") desvia se CF acendeu. Deve vir logo depois do ADD, antes de qualquer outra instrução que mude as flags.",
+        "exemplo_minimo": "ADD BX, [DI]\nJC  ESTOUROU   ; se a soma deu a volta, vai para ESTOUROU"
+      },
+      {
+        "etapa": 3,
+        "titulo": "Travar no máximo e não passar por cima",
+        "explicacao": "Quando estourar, ponha em AX o maior número de 16 bits: 65.535, que em hexadecimal é FFFF (escreva 0FFFFH, com 0 na frente). Atenção ao caminho normal: o programa não pode \"cair\" por cima desse trecho, então um JMP leva direto ao fim.",
+        "exemplo_minimo": "        JMP PRONTO\nESTOUROU: MOV BX, 0FFFFH\nPRONTO: NOP"
+      }
+    ],
+    "erros_comuns": [
+      {
+        "padrao": "A instrução SUB não é suportada por este montador",
+        "sintoma": "O programa nem começa: aparece a lista das instruções aceitas.",
+        "causa": "Este montador conhece só um conjunto pequeno de instruções, de propósito. SUB, NEG e AND não existem aqui.",
+        "como_corrigir": "Troque por uma instrução da lista (para somar, ADD; para diminuir 1, DEC; para trocar o sinal, XOR com 0FFFFH e depois INC)."
+      },
+      {
+        "padrao": "Falta a diretiva END no fim do programa",
+        "sintoma": "O programa não monta.",
+        "causa": "A última linha do arquivo precisa dizer onde o programa começa.",
+        "como_corrigir": "Termine com \"END INICIO\" (e o rótulo INICIO precisa existir)."
+      },
+      {
+        "padrao": "O rótulo ... não foi definido",
+        "sintoma": "O programa não monta e a mensagem cita o nome que faltou.",
+        "causa": "Um salto ou LOOP aponta para um nome que não existe, geralmente por erro de digitação.",
+        "como_corrigir": "Compare o nome do salto com o rótulo declarado: as letras têm de ser idênticas (maiúsculas e minúsculas valem o mesmo)."
+      },
+      {
+        "padrao": "O registrador DS não aceita constante",
+        "sintoma": "O programa não monta.",
+        "causa": "O 8086 não deixa copiar um valor direto para DS.",
+        "como_corrigir": "Passe por AX: MOV AX, DADOS e depois MOV DS, AX."
+      },
+      {
+        "padrao": "não aceita duas posições de memória ao mesmo tempo",
+        "sintoma": "O programa não monta (a mensagem cita ADD, XCHG, MOV...).",
+        "causa": "Uma instrução só pode mexer em uma posição da memória por vez.",
+        "como_corrigir": "Passe por um registrador: leia a memória para AL/AX e depois escreva dele."
+      },
+      {
+        "padrao": "O programa passou do limite de 10.000 instruções e foi interrompido",
+        "sintoma": "O teste trava e reprova.",
+        "causa": "Há um laço que não termina ou que repete demais (LOOP com CX = 0 repete 65.536 vezes).",
+        "como_corrigir": "Confira o que acontece quando CX começa em zero e se todo laço tem uma saída."
+      },
+      {
+        "padrao": "AX não terminou com o valor esperado.",
+        "sintoma": "O resultado da soma está errado em todos os testes da etapa 1.",
+        "causa": "Quase sempre uma destas duas: AX não foi zerado antes do laço (o total começa somado ao lixo), ou o dedo SI anda de 1 em 1 em vez de 2 em 2 e lê \"metades\" de números.",
+        "como_corrigir": "Zere AX antes do laço e confira o passo do SI: o número ocupa 2 bytes."
+      },
+      {
+        "padrao": "SI não terminou com o valor esperado.",
+        "sintoma": "O resultado pode até estar certo, mas o dedo parou no lugar errado.",
+        "causa": "O dedo anda um número errado de bytes por volta, ou o laço roda mais ou menos vezes que o tamanho da lista.",
+        "como_corrigir": "SI deve avançar 2 bytes por número e CX deve começar com N (o tamanho da lista)."
+      }
+    ],
+    "glossario": [
+      {
+        "termo": "registrador",
+        "definicao": "Uma gaveta minúscula dentro do processador, onde ele guarda o número com que está trabalhando agora. AX, BX, CX, DX, SI e DI guardam 16 bits (de 0 a 65.535)."
+      },
+      {
+        "termo": "DW",
+        "definicao": "\"Define Word\": reserva 2 bytes (uma palavra) para cada número da lista. É por isso que o próximo número está 2 posições à frente, e não 1."
+      },
+      {
+        "termo": "[SI]",
+        "definicao": "Os colchetes significam \"o que está guardado no endereço que SI mostra\". SI é o dedo; [SI] é o número para onde o dedo aponta."
+      },
+      {
+        "termo": "OFFSET",
+        "definicao": "Dá o endereço (a posição) de uma variável. MOV SI, OFFSET NUMS coloca em SI o lugar onde NUMS começa."
+      },
+      {
+        "termo": "rótulo",
+        "definicao": "Um nome seguido de dois-pontos (SOMA:) que marca um lugar do programa. Os saltos e o LOOP usam o nome para saber para onde ir."
+      },
+      {
+        "termo": "laço (loop)",
+        "definicao": "Um trecho que se repete. LOOP rótulo tira 1 de CX e volta ao rótulo enquanto CX não chegar a zero."
+      },
+      {
+        "termo": "flag",
+        "definicao": "Uma luzinha do processador que acende ou apaga conforme o resultado da última conta (deu zero, passou do limite, deu negativo...). Os saltos condicionais (JC, JE, JA...) olham essas luzinhas."
+      },
+      {
+        "termo": "CF (carry, \"vai um\")",
+        "definicao": "A flag que acende quando uma soma passa do que cabe no registrador (acima de 65.535 em 16 bits) ou uma conta pede emprestado."
+      },
+      {
+        "termo": "hexadecimal",
+        "definicao": "Jeito de escrever números em base 16, com o sufixo H. 0FFFFH é 65.535. Número hexadecimal que começa com letra precisa de um 0 na frente (0FFFFH, e não FFFFH)."
+      },
+      {
+        "termo": "XOR",
+        "definicao": "Compara bit a bit e deixa 1 só onde os dois são diferentes. Um registrador XOR ele mesmo vira 0, o jeito mais curto de zerar."
+      }
+    ],
+    "solucao_comentada": [
+      "; ETAPA 1 · somar a lista, palavra por palavra\nDADOS   SEGMENT                    ; abre o bloco onde ficam os dados\nNUMS    DW   12, 7, 30, 1, 5       ; a lista: DW guarda cada número em 2 bytes (uma \"palavra\")\nN       EQU  ($-NUMS)/2            ; N = quantos números há: bytes da lista divididos por 2\nDADOS   ENDS                       ; fecha o bloco de dados\nCODIGO  SEGMENT                    ; abre o bloco do programa\n        ASSUME CS:CODIGO, DS:DADOS ; avisa o montador qual bloco é código e qual é dado\nINICIO: MOV  AX, DADOS             ; AX recebe o endereço do bloco de dados...\n        MOV  DS, AX                ; ...e DS passa a apontar para ele (não dá para copiar direto)\n        XOR  AX, AX                ; zera AX: XOR de um registrador com ele mesmo dá 0 (AX tinha lixo)\n        MOV  SI, OFFSET NUMS       ; SI aponta para o primeiro número da lista\n        MOV  CX, N                 ; CX = quantas voltas o laço vai dar\nSOMA:   ADD  AX, [SI]              ; soma em AX o número que está no endereço SI\n        ADD  SI, 2                 ; anda 2 bytes: cada número ocupa 2 bytes\n        LOOP SOMA                  ; tira 1 de CX e, se CX não zerou, volta para SOMA\nFIM:    NOP                        ; fim do programa (NOP não faz nada)\nCODIGO  ENDS                       ; fecha o bloco do programa\n        END  INICIO                ; fim do arquivo; o programa começa em INICIO\n",
+      "; ETAPA 2 · lista vazia e lista de um item\nDADOS   SEGMENT                    ; abre o bloco onde ficam os dados\nNUMS    DW   12, 7, 30, 1, 5       ; a lista (o teste troca por listas de 0, 1, 3... itens)\nN       EQU  ($-NUMS)/2            ; N = quantos números há\nDADOS   ENDS                       ; fecha o bloco de dados\nCODIGO  SEGMENT                    ; abre o bloco do programa\n        ASSUME CS:CODIGO, DS:DADOS ; avisa o montador qual bloco é código e qual é dado\nINICIO: MOV  AX, DADOS             ; AX recebe o endereço do bloco de dados...\n        MOV  DS, AX                ; ...e DS passa a apontar para ele\n        XOR  AX, AX                ; zera AX: o total começa em 0\n        MOV  SI, OFFSET NUMS       ; SI aponta para o primeiro número\n        MOV  CX, N                 ; CX = quantas voltas\n        JCXZ FIM                   ; se CX já é 0 (lista vazia), pula direto para FIM, sem laço\nSOMA:   ADD  AX, [SI]              ; soma o número apontado por SI\n        ADD  SI, 2                 ; vai para o próximo número (2 bytes à frente)\n        LOOP SOMA                  ; tira 1 de CX; se não zerou, repete\nFIM:    NOP                        ; fim do programa\nCODIGO  ENDS                       ; fecha o bloco do programa\n        END  INICIO                ; o programa começa em INICIO\n",
+      "; ETAPA 3 · estouro de 16 bits: o total trava em 65.535\nDADOS   SEGMENT                    ; abre o bloco onde ficam os dados\nNUMS    DW   12, 7, 30, 1, 5       ; a lista de números (cada um com 2 bytes)\nN       EQU  ($-NUMS)/2            ; N = quantos números há\nDADOS   ENDS                       ; fecha o bloco de dados\nCODIGO  SEGMENT                    ; abre o bloco do programa\n        ASSUME CS:CODIGO, DS:DADOS ; avisa o montador qual bloco é código e qual é dado\nINICIO: MOV  AX, DADOS             ; AX recebe o endereço do bloco de dados...\n        MOV  DS, AX                ; ...e DS passa a apontar para ele\n        XOR  AX, AX                ; zera AX: o total começa em 0\n        MOV  SI, OFFSET NUMS       ; SI aponta para o primeiro número\n        MOV  CX, N                 ; CX = quantas voltas\n        JCXZ FIM                   ; lista vazia: vai direto para o fim\nSOMA:   ADD  AX, [SI]              ; soma o número da vez; se passar de 65.535, a flag CF acende\n        JC   TRAVA                 ; se CF acendeu (a soma deu a volta), desvia para TRAVA\n        ADD  SI, 2                 ; vai para o próximo número\n        LOOP SOMA                  ; tira 1 de CX; se não zerou, repete\n        JMP  FIM                   ; terminou a lista sem estourar: pula o TRAVA\nTRAVA:  MOV  AX, 0FFFFH            ; estourou: trava o total em 65.535 (FFFF em hexadecimal)\nFIM:    NOP                        ; fim do programa\nCODIGO  ENDS                       ; fecha o bloco do programa\n        END  INICIO                ; o programa começa em INICIO\n"
+    ]
+  },
+  "dificil": {
+    "codigo_inicial": [
+      "DADOS   SEGMENT\nNUMS    DW   12, 7, 30, 1, 5\nN       EQU  ($-NUMS)/2\nDADOS   ENDS\nCODIGO  SEGMENT\n        ASSUME CS:CODIGO, DS:DADOS\nINICIO:\nFIM:    NOP\nCODIGO  ENDS\n        END  INICIO\n",
+      "DADOS   SEGMENT\nNUMS    DW   12, 7, 30, 1, 5\nN       EQU  ($-NUMS)/2\nDADOS   ENDS\nCODIGO  SEGMENT\n        ASSUME CS:CODIGO, DS:DADOS\nINICIO:\nFIM:    NOP\nCODIGO  ENDS\n        END  INICIO\n",
+      "DADOS   SEGMENT\nNUMS    DW   12, 7, 30, 1, 5\nN       EQU  ($-NUMS)/2\nDADOS   ENDS\nCODIGO  SEGMENT\n        ASSUME CS:CODIGO, DS:DADOS\nINICIO:\nFIM:    NOP\nCODIGO  ENDS\n        END  INICIO\n"
+    ],
+    "desafio_extra": "Some a lista com no máximo 4.500 instruções executadas em qualquer teste, inclusive no de mil itens. Isso dá, no máximo, 4 instruções por item: a soma, o teste de estouro, o passo do ponteiro e a volta do laço.",
+    "restricoes": {
+      "max_tentativas_por_etapa": 6,
+      "asm": {
+        "max_instrucoes_executadas": 4500
+      },
+      "sql": {
+        "tempo_ms": 0,
+        "linhas_maximas": 0
+      },
+      "md": {
+        "passos": 0,
+        "cota_pedidos": 0
+      }
+    },
+    "pontos_extra": 60
+  }
+}

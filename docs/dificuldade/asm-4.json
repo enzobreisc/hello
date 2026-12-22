@@ -1,0 +1,183 @@
+{
+  "id": "asm-4",
+  "facil": {
+    "visao_geral": "Fatorial de 5 é 5 x 4 x 3 x 2 x 1 = 120. Há uma forma bonita de contar isso: \"5! é 5 vezes o fatorial de 4\", e o fatorial de 4 é \"4 vezes o de 3\", e assim por diante, até 1! que vale 1. Uma rotina que chama a si mesma faz exatamente isso: é como uma pilha de pratos em que você vai empilhando pedidos pendentes e só os resolve na volta. No 8086, a \"pilha de pendências\" é a própria pilha do processador. No fim, o programa recusa números cujo fatorial não cabe em 16 bits.",
+    "pre_requisitos": [
+      "CALL chama uma rotina e guarda na pilha o lugar para onde voltar; RET volta.",
+      "PUSH e POP guardam e devolvem valores; o último que entra é o primeiro que sai.",
+      "MUL BX multiplica AX por BX e deixa o resultado em DX:AX (o par de registradores).",
+      "CMP compara dois valores e JA/JBE desviam conforme a comparação (sem sinal)."
+    ],
+    "codigo_inicial": [
+      "DADOS   SEGMENT                    ; abre o bloco de dados\nN       DW   5                     ; o número cujo fatorial queremos (5! = 5x4x3x2x1 = 120)\nDADOS   ENDS                       ; fecha o bloco de dados\nCODIGO  SEGMENT                    ; abre o bloco do programa\n        ASSUME CS:CODIGO, DS:DADOS ; avisa o montador quem é código e quem é dado\nFAT     PROC NEAR                  ; rotina recursiva: entra com N em AX, sai com N! em AX\n        CMP  AX, 1                 ; N é 1 ou menor? (0! e 1! valem 1)\n        JBE  BASE                  ; sim: é o caso mais simples, pula para BASE\n        ____ AX                    ; LACUNA 1: guarde o N atual na pilha, porque a chamada seguinte vai mexer em AX\n        DEC  AX                    ; AX = N - 1\n        CALL FAT                   ; a rotina chama a si mesma: AX volta com (N-1)!\n        ____ BX                    ; LACUNA 2: recupere o N guardado (ele volta para BX)\n        ____ BX                    ; LACUNA 3: multiplica AX por BX (resultado em DX:AX)\n        RET                        ; volta para quem chamou\nBASE:   MOV  AX, 1                 ; caso simples: o resultado é 1\n        RET                        ; volta para quem chamou\nFAT     ENDP                       ; fim da rotina\n; ETAPA 1 · fatorial de 5\n; Plano: N! = N x (N-1)!. A rotina chama a si mesma até chegar em 1, e na volta vai multiplicando.\nINICIO: MOV  AX, DADOS             ; AX recebe o endereço do bloco de dados...\n        MOV  DS, AX                ; ...e DS aponta para ele\n        MOV  AX, N                 ; AX = o número\n        CALL FAT                   ; AX volta com o fatorial\nFIM:    NOP                        ; fim do programa\nCODIGO  ENDS                       ; fecha o bloco do programa\n        END  INICIO                ; o programa começa em INICIO\n",
+      "DADOS   SEGMENT                    ; abre o bloco de dados\nN       DW   5                     ; o número cujo fatorial queremos (5! = 5x4x3x2x1 = 120)\nDADOS   ENDS                       ; fecha o bloco de dados\nCODIGO  SEGMENT                    ; abre o bloco do programa\n        ASSUME CS:CODIGO, DS:DADOS ; avisa o montador quem é código e quem é dado\nFAT     PROC NEAR                  ; rotina recursiva: entra com N em AX, sai com N! em AX\n        CMP  AX, 1                 ; N é 1 ou menor? (0! e 1! valem 1)\n        JBE  BASE                  ; sim: é o caso mais simples, pula para BASE\n        PUSH AX                    ; não: guarda N na pilha (a chamada seguinte vai mexer em AX)\n        DEC  AX                    ; AX = N - 1\n        CALL FAT                   ; a rotina chama a si mesma: AX volta com (N-1)!\n        POP  BX                    ; BX = o N que estava guardado\n        MUL  BX                    ; DX:AX = AX x BX, ou seja, (N-1)! x N = N!\n        RET                        ; volta para quem chamou\nBASE:   MOV  AX, 1                 ; caso simples: o resultado é 1\n        RET                        ; volta para quem chamou\nFAT     ENDP                       ; fim da rotina\n; ETAPA 2 · casos-base e o maior valor que cabe\n; Novidade: 0! e 1! valem 1, e 8! = 40.320 ainda cabe em 16 bits. DX precisa terminar em 0.\nINICIO: MOV  AX, DADOS             ; AX recebe o endereço do bloco de dados...\n        MOV  DS, AX                ; ...e DS aponta para ele\n        MOV  AX, N                 ; AX = o número\n        ____ DX, DX                ; LACUNA: DX deve terminar em 0 quando dá certo. Que instrução zera um registrador de forma curta?\n        CALL FAT                   ; AX volta com o fatorial\nFIM:    NOP                        ; fim do programa\nCODIGO  ENDS                       ; fecha o bloco do programa\n        END  INICIO                ; o programa começa em INICIO\n",
+      "DADOS   SEGMENT                    ; abre o bloco de dados\nN       DW   5                     ; o número cujo fatorial queremos (5! = 5x4x3x2x1 = 120)\nDADOS   ENDS                       ; fecha o bloco de dados\nCODIGO  SEGMENT                    ; abre o bloco do programa\n        ASSUME CS:CODIGO, DS:DADOS ; avisa o montador quem é código e quem é dado\nFAT     PROC NEAR                  ; rotina recursiva: entra com N em AX, sai com N! em AX\n        CMP  AX, 1                 ; N é 1 ou menor? (0! e 1! valem 1)\n        JBE  BASE                  ; sim: é o caso mais simples, pula para BASE\n        PUSH AX                    ; não: guarda N na pilha (a chamada seguinte vai mexer em AX)\n        DEC  AX                    ; AX = N - 1\n        CALL FAT                   ; a rotina chama a si mesma: AX volta com (N-1)!\n        POP  BX                    ; BX = o N que estava guardado\n        MUL  BX                    ; DX:AX = AX x BX, ou seja, (N-1)! x N = N!\n        RET                        ; volta para quem chamou\nBASE:   MOV  AX, 1                 ; caso simples: o resultado é 1\n        RET                        ; volta para quem chamou\nFAT     ENDP                       ; fim da rotina\n; ETAPA 3 · recusar o que não cabe\n; Novidade: para N maior que o limite, AX = 0, DX = marca de erro, e FAT nem é chamada.\nINICIO: MOV  AX, DADOS             ; AX recebe o endereço do bloco de dados...\n        MOV  DS, AX                ; ...e DS aponta para ele\n        MOV  AX, N                 ; AX = o número\n        CMP  AX, ____             ; LACUNA 1: qual é o maior N cujo fatorial ainda cabe em 16 bits (até 65.535)?\n        ____ ERRO                  ; LACUNA 2: se AX for MAIOR que o limite (números sem sinal), vá para ERRO sem chamar FAT\n        XOR  DX, DX                ; sucesso: DX termina em 0\n        CALL FAT                   ; calcula\n        JMP  FIM                   ; pula o bloco de erro\nERRO:   XOR  AX, AX                ; erro: AX = 0...\n        MOV  DX, ____              ; LACUNA 3: a marca de erro pedida no enunciado (todos os bits ligados, em hexadecimal)\nFIM:    NOP                        ; fim do programa\nCODIGO  ENDS                       ; fecha o bloco do programa\n        END  INICIO                ; o programa começa em INICIO\n"
+    ],
+    "passos": [
+      {
+        "etapa": 1,
+        "titulo": "O caso mais simples (a parada)",
+        "explicacao": "Toda rotina recursiva precisa de uma parada, senão chama a si mesma para sempre. Aqui: se N é 0 ou 1, o resultado é 1 e acabou. CMP AX, 1 e JBE (\"menor ou igual\") separam esse caso.",
+        "exemplo_minimo": "CMP AX, 1\nJBE FIM   ; se AX <= 1, pule"
+      },
+      {
+        "etapa": 1,
+        "titulo": "Guardar o que a chamada seguinte vai apagar",
+        "explicacao": "Quando FAT chama FAT, o AX muda (vira N-1, N-2...). Mas você ainda precisa do N original para multiplicar na volta. Guarde-o com PUSH antes de diminuir, e recupere com POP depois da chamada.",
+        "exemplo_minimo": "PUSH AX\n; ... mexe em AX ...\nPOP BX   ; BX recebe o que foi guardado"
+      },
+      {
+        "etapa": 1,
+        "titulo": "Chamar a si mesma com um problema menor",
+        "explicacao": "Depois de guardar N, diminua AX em 1 (DEC) e chame FAT de novo. Quando a chamada volta, AX já tem o fatorial de N-1.",
+        "exemplo_minimo": "DEC AX\nCALL FAT"
+      },
+      {
+        "etapa": 1,
+        "titulo": "Multiplicar na volta",
+        "explicacao": "Na volta, AX = (N-1)! e BX = N. MUL BX multiplica AX por BX; o resultado vai para AX (e a parte alta, quase sempre 0, para DX). Cada nível da recursão faz uma multiplicação e devolve o resultado ao nível de cima.",
+        "exemplo_minimo": "MUL CX   ; AX = AX x CX"
+      },
+      {
+        "etapa": 2,
+        "titulo": "Zero e um valem um",
+        "explicacao": "O caso base cobre 0! e 1! porque os dois valem 1. E 8! = 40.320 é o maior fatorial que cabe em 16 bits (9! = 362.880 não cabe).",
+        "exemplo_minimo": "; 0! = 1, 1! = 1, 8! = 40320"
+      },
+      {
+        "etapa": 2,
+        "titulo": "DX deve voltar a zero",
+        "explicacao": "MUL deixa a parte alta do resultado em DX, e o enunciado pede DX = 0 no sucesso. Zere DX antes de chamar FAT e confira que, nas contas que cabem, ele continua em 0 no fim.",
+        "exemplo_minimo": "XOR DX, DX"
+      },
+      {
+        "etapa": 3,
+        "titulo": "Recusar o que não cabe",
+        "explicacao": "Para N maior que 8, o fatorial passa de 65.535 e daria um resultado errado. Compare N com o limite ANTES de chamar a rotina. Usar JA (\"acima\", sem sinal) é o certo: com JG (com sinal), um N enorme como 0FFFFH viraria \"menos um\" e passaria.",
+        "exemplo_minimo": "CMP AX, 20\nJA TEXTO_ERRO"
+      },
+      {
+        "etapa": 3,
+        "titulo": "A marca de erro e o caminho de sucesso",
+        "explicacao": "No erro, AX = 0 e DX = FFFF (todos os bits ligados). No sucesso, o programa NÃO pode cair por cima do bloco de erro: depois de FAT, um JMP leva ao fim. Assim o erro de uma conta não suja a conta seguinte.",
+        "exemplo_minimo": "JMP FIM\nERRO: MOV DX, 0FFFFH\nFIM: NOP"
+      }
+    ],
+    "erros_comuns": [
+      {
+        "padrao": "O rótulo ... não foi definido",
+        "sintoma": "O programa não monta e a mensagem cita o nome que faltou.",
+        "causa": "Um salto ou LOOP aponta para um nome que não existe, geralmente por erro de digitação.",
+        "como_corrigir": "Compare o nome do salto com o rótulo declarado: as letras têm de ser idênticas (maiúsculas e minúsculas valem o mesmo)."
+      },
+      {
+        "padrao": "O programa passou do limite de 10.000 instruções e foi interrompido",
+        "sintoma": "O teste trava e reprova.",
+        "causa": "Há um laço que não termina ou que repete demais (LOOP com CX = 0 repete 65.536 vezes).",
+        "como_corrigir": "Confira o que acontece quando CX começa em zero e se todo laço tem uma saída."
+      },
+      {
+        "padrao": "A pilha está vazia: há um POP ou RET sem o PUSH ou CALL correspondente",
+        "sintoma": "O programa para com erro na linha do POP ou do RET.",
+        "causa": "Há mais POP do que PUSH (ou um RET sem ter sido chamado com CALL).",
+        "como_corrigir": "Conte: cada PUSH precisa de um POP, na ordem inversa. Em laço, o PUSH também precisa estar dentro do laço."
+      },
+      {
+        "padrao": "Falta ENDP para fechar a rotina FAT",
+        "sintoma": "O programa não monta.",
+        "causa": "Toda PROC precisa de um ENDP com o mesmo nome.",
+        "como_corrigir": "Feche com \"FAT ENDP\" antes do código principal."
+      },
+      {
+        "padrao": "AX não terminou com o valor esperado.",
+        "sintoma": "O fatorial sai errado (por exemplo 5 em vez de 120).",
+        "causa": "Faltou PUSH/POP do N, ou faltou o RET depois do MUL, ou o MUL usou o registrador errado.",
+        "como_corrigir": "Siga a receita: PUSH AX, DEC AX, CALL FAT, POP BX, MUL BX, RET."
+      },
+      {
+        "padrao": "A pilha cresceu mais do que o necessário.",
+        "sintoma": "O teste de profundidade reprova.",
+        "causa": "A parada foi escrita com JB (menor) em vez de JBE (menor ou igual): para N = 1, a rotina chama FAT mais uma vez, até o 0.",
+        "como_corrigir": "Use CMP AX, 1 com JBE."
+      },
+      {
+        "padrao": "DX não terminou com o valor esperado.",
+        "sintoma": "Um teste com registradores sujos reprova.",
+        "causa": "O DX chegou com lixo e ninguém zerou.",
+        "como_corrigir": "Zere DX (XOR DX, DX) antes de chamar FAT."
+      },
+      {
+        "padrao": "AX não terminou com o valor esperado. (etapa 3, N grande)",
+        "sintoma": "Com N = 9 ou mais, o resultado não é 0 / DX = FFFF.",
+        "causa": "Faltou comparar N com 8 antes da chamada, ou o desvio usa JG (com sinal) em vez de JA.",
+        "como_corrigir": "CMP AX, 8 e JA ERRO, antes de CALL FAT."
+      }
+    ],
+    "glossario": [
+      {
+        "termo": "registrador",
+        "definicao": "Uma gaveta minúscula dentro do processador, onde ele guarda o número com que está trabalhando agora. AX, BX, CX, DX, SI e DI guardam 16 bits (de 0 a 65.535)."
+      },
+      {
+        "termo": "pilha",
+        "definicao": "Uma pilha de pratos: PUSH coloca um valor no topo e POP tira o do topo. O último que entrou é o primeiro que sai. CALL e RET também usam a pilha para lembrar para onde voltar."
+      },
+      {
+        "termo": "CALL e RET",
+        "definicao": "CALL chama uma rotina (guarda na pilha o lugar para onde voltar); RET volta para esse lugar."
+      },
+      {
+        "termo": "PROC / ENDP",
+        "definicao": "Abrem e fecham uma rotina (um pedaço de programa com nome, que se usa com CALL e termina com RET)."
+      },
+      {
+        "termo": "flag",
+        "definicao": "Uma luzinha do processador que acende ou apaga conforme o resultado da última conta (deu zero, passou do limite, deu negativo...). Os saltos condicionais (JC, JE, JA...) olham essas luzinhas."
+      },
+      {
+        "termo": "recursão",
+        "definicao": "Uma rotina que chama a si mesma, sempre com um problema menor, até chegar a um caso simples (a parada). Na volta, cada chamada termina o seu pedaço."
+      },
+      {
+        "termo": "fatorial (N!)",
+        "definicao": "O produto de N por todos os números menores até 1. 5! = 5 x 4 x 3 x 2 x 1 = 120. 0! e 1! valem 1."
+      },
+      {
+        "termo": "DX:AX",
+        "definicao": "O par de registradores usado por MUL e DIV: DX guarda a parte alta e AX a parte baixa do número de 32 bits."
+      },
+      {
+        "termo": "sem sinal (JA, JB)",
+        "definicao": "Os saltos JA, JB, JAE, JBE tratam os números como positivos (0 a 65.535). Os saltos JG, JL, JGE, JLE tratam como números com sinal (de -32.768 a 32.767)."
+      }
+    ],
+    "solucao_comentada": [
+      "DADOS   SEGMENT                    ; abre o bloco de dados\nN       DW   5                     ; o número cujo fatorial queremos (5! = 5x4x3x2x1 = 120)\nDADOS   ENDS                       ; fecha o bloco de dados\nCODIGO  SEGMENT                    ; abre o bloco do programa\n        ASSUME CS:CODIGO, DS:DADOS ; avisa o montador quem é código e quem é dado\nFAT     PROC NEAR                  ; rotina recursiva: entra com N em AX, sai com N! em AX\n        CMP  AX, 1                 ; N é 1 ou menor? (0! e 1! valem 1)\n        JBE  BASE                  ; sim: é o caso mais simples, pula para BASE\n        PUSH AX                    ; não: guarda N na pilha (a chamada seguinte vai mexer em AX)\n        DEC  AX                    ; AX = N - 1\n        CALL FAT                   ; a rotina chama a si mesma: AX volta com (N-1)!\n        POP  BX                    ; BX = o N que estava guardado\n        MUL  BX                    ; DX:AX = AX x BX, ou seja, (N-1)! x N = N!\n        RET                        ; volta para quem chamou\nBASE:   MOV  AX, 1                 ; caso simples: o resultado é 1\n        RET                        ; volta para quem chamou\nFAT     ENDP                       ; fim da rotina\n; ETAPA 1 · fatorial de 5\nINICIO: MOV  AX, DADOS             ; AX recebe o endereço do bloco de dados...\n        MOV  DS, AX                ; ...e DS aponta para ele\n        MOV  AX, N                 ; AX = o número\n        CALL FAT                   ; AX volta com o fatorial\nFIM:    NOP                        ; fim do programa\nCODIGO  ENDS                       ; fecha o bloco do programa\n        END  INICIO                ; o programa começa em INICIO\n",
+      "DADOS   SEGMENT                    ; abre o bloco de dados\nN       DW   5                     ; o número cujo fatorial queremos (5! = 5x4x3x2x1 = 120)\nDADOS   ENDS                       ; fecha o bloco de dados\nCODIGO  SEGMENT                    ; abre o bloco do programa\n        ASSUME CS:CODIGO, DS:DADOS ; avisa o montador quem é código e quem é dado\nFAT     PROC NEAR                  ; rotina recursiva: entra com N em AX, sai com N! em AX\n        CMP  AX, 1                 ; N é 1 ou menor? (0! e 1! valem 1)\n        JBE  BASE                  ; sim: é o caso mais simples, pula para BASE\n        PUSH AX                    ; não: guarda N na pilha (a chamada seguinte vai mexer em AX)\n        DEC  AX                    ; AX = N - 1\n        CALL FAT                   ; a rotina chama a si mesma: AX volta com (N-1)!\n        POP  BX                    ; BX = o N que estava guardado\n        MUL  BX                    ; DX:AX = AX x BX, ou seja, (N-1)! x N = N!\n        RET                        ; volta para quem chamou\nBASE:   MOV  AX, 1                 ; caso simples: o resultado é 1\n        RET                        ; volta para quem chamou\nFAT     ENDP                       ; fim da rotina\n; ETAPA 2 · casos-base e o maior valor que cabe (8! = 40320)\nINICIO: MOV  AX, DADOS             ; AX recebe o endereço do bloco de dados...\n        MOV  DS, AX                ; ...e DS aponta para ele\n        MOV  AX, N                 ; AX = o número\n        XOR  DX, DX                ; zera DX: ele deve terminar em 0 quando tudo dá certo\n        CALL FAT                   ; AX volta com o fatorial\nFIM:    NOP                        ; fim do programa\nCODIGO  ENDS                       ; fecha o bloco do programa\n        END  INICIO                ; o programa começa em INICIO\n",
+      "DADOS   SEGMENT                    ; abre o bloco de dados\nN       DW   5                     ; o número cujo fatorial queremos (5! = 5x4x3x2x1 = 120)\nDADOS   ENDS                       ; fecha o bloco de dados\nCODIGO  SEGMENT                    ; abre o bloco do programa\n        ASSUME CS:CODIGO, DS:DADOS ; avisa o montador quem é código e quem é dado\nFAT     PROC NEAR                  ; rotina recursiva: entra com N em AX, sai com N! em AX\n        CMP  AX, 1                 ; N é 1 ou menor? (0! e 1! valem 1)\n        JBE  BASE                  ; sim: é o caso mais simples, pula para BASE\n        PUSH AX                    ; não: guarda N na pilha (a chamada seguinte vai mexer em AX)\n        DEC  AX                    ; AX = N - 1\n        CALL FAT                   ; a rotina chama a si mesma: AX volta com (N-1)!\n        POP  BX                    ; BX = o N que estava guardado\n        MUL  BX                    ; DX:AX = AX x BX, ou seja, (N-1)! x N = N!\n        RET                        ; volta para quem chamou\nBASE:   MOV  AX, 1                 ; caso simples: o resultado é 1\n        RET                        ; volta para quem chamou\nFAT     ENDP                       ; fim da rotina\n; ETAPA 3 · recusar o que não cabe em 16 bits\nINICIO: MOV  AX, DADOS             ; AX recebe o endereço do bloco de dados...\n        MOV  DS, AX                ; ...e DS aponta para ele\n        MOV  AX, N                 ; AX = o número\n        CMP  AX, 8                 ; compara com 8: 9! já não cabe em 16 bits\n        JA   ERRO                  ; se for maior que 8 (sem sinal), nem chama FAT\n        XOR  DX, DX                ; sucesso: DX termina em 0\n        CALL FAT                   ; calcula\n        JMP  FIM                   ; pula o bloco de erro\nERRO:   XOR  AX, AX                ; erro: AX = 0...\n        MOV  DX, 0FFFFH            ; ...e DX = FFFF é a marca de erro\nFIM:    NOP                        ; fim do programa\nCODIGO  ENDS                       ; fecha o bloco do programa\n        END  INICIO                ; o programa começa em INICIO\n"
+    ]
+  },
+  "dificil": {
+    "codigo_inicial": [
+      "DADOS   SEGMENT\nN       DW   5\nDADOS   ENDS\nCODIGO  SEGMENT\n        ASSUME CS:CODIGO, DS:DADOS\nFAT     PROC NEAR\n        RET\nFAT     ENDP\nINICIO:\nFIM:    NOP\nCODIGO  ENDS\n        END  INICIO\n",
+      "DADOS   SEGMENT\nN       DW   5\nDADOS   ENDS\nCODIGO  SEGMENT\n        ASSUME CS:CODIGO, DS:DADOS\nFAT     PROC NEAR\n        RET\nFAT     ENDP\nINICIO:\nFIM:    NOP\nCODIGO  ENDS\n        END  INICIO\n",
+      "DADOS   SEGMENT\nN       DW   5\nDADOS   ENDS\nCODIGO  SEGMENT\n        ASSUME CS:CODIGO, DS:DADOS\nFAT     PROC NEAR\n        RET\nFAT     ENDP\nINICIO:\nFIM:    NOP\nCODIGO  ENDS\n        END  INICIO\n"
+    ],
+    "desafio_extra": "Calcule o fatorial, inclusive a recusa de N maior que 8, em no máximo 80 instruções executadas em qualquer teste, sem deixar lixo na pilha.",
+    "restricoes": {
+      "max_tentativas_por_etapa": 5,
+      "asm": {
+        "max_instrucoes_executadas": 80
+      },
+      "sql": {
+        "tempo_ms": 0,
+        "linhas_maximas": 0
+      },
+      "md": {
+        "passos": 0,
+        "cota_pedidos": 0
+      }
+    },
+    "pontos_extra": 100
+  }
+}
