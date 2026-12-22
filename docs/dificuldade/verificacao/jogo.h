@@ -4,6 +4,8 @@
  * Este arquivo vem ANTES do código do jogador. */
 #ifndef JOGO_H
 #define JOGO_H
+#pragma GCC diagnostic ignored "-Wunused-function"
+#pragma GCC diagnostic ignored "-Wunused-variable"
 #define _DEFAULT_SOURCE
 #define _DARWIN_C_SOURCE
 #include <stdio.h>
