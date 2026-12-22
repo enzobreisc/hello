@@ -5,6 +5,7 @@ namespace App\Jornada\Http;
 use App\Jornada\CatalogoDeTarefas;
 use App\Jornada\Dialogos\ProgressoDoRoteiro;
 use App\Jornada\Dialogos\RepositorioDeRoteiros;
+use App\Jornada\ProgressoDaFase;
 use App\Jornada\RotaDaJornada;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
@@ -25,13 +26,18 @@ class PaginasController
         ]);
     }
 
-    public function fase(int $n, CatalogoDeTarefas $catalogo, RotaDaJornada $rota): Response
+    public function fase(Request $request, int $n, CatalogoDeTarefas $catalogo, RotaDaJornada $rota, ProgressoDaFase $progresso): Response
     {
         $fase = $catalogo->fase($n);
         abort_if($fase === null || ! $rota->ativa($n), 404);
 
+        $jogador = $request->user();
+
         return Inertia::render('Fase', [
             'fase' => $fase->paraNavegador(),
+            // Sem jogador, a tela deixa jogar como visitante antes do primeiro envio.
+            'progresso' => $jogador === null ? null : $progresso->de((int) $jogador->getAuthIdentifier(), $fase),
+            'limites' => ['tentativas_por_minuto' => 30],
             // Para onde "Fechar a fase" leva: a viagem (ou ponte) desta fase, ou o final.
             'proxima' => $rota->proximaDe($n) === null ? '/final' : "/viagem/{$n}",
         ]);
