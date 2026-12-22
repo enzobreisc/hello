@@ -1,5 +1,6 @@
 import { Head, router, usePage } from '@inertiajs/react';
 
+import { palcoDaAbertura } from '../cutscenes/abertura';
 import { CenaDeRoteiro } from '../dialogos';
 import type { ProgressoSalvo, Roteiro } from '../dialogos';
 import { useReduzirMovimento } from '../tema';
@@ -23,6 +24,7 @@ export default function Abertura({
             <CenaDeRoteiro
                 key={roteiro.id}
                 roteiro={roteiro}
+                palco={palcoDaAbertura}
                 progresso={progresso}
                 reduzirMovimento={reduzirMovimento}
                 salvarProgresso={jogador !== null}
