@@ -55,6 +55,8 @@ function eventoDoNo(no: No): EventoDePalco {
 }
 
 const params = new URLSearchParams(location.search);
+/** ?so=1: só o palco, sem a barra lateral, para capturas (docs/cenas). */
+const SO_O_PALCO = params.get('so') === '1';
 
 function App() {
     const [palco, setPalco] = useState(params.get('palco') ?? 'viagem3');
@@ -103,9 +105,9 @@ function App() {
     const nomes = Object.fromEntries(info.roteiro.personagens.map((p) => [p.id, p]));
 
     return (
-        <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) 380px', gap: 16, padding: 16, color: '#F2F0E8', font: '15px "Space Grotesk", system-ui' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: SO_O_PALCO ? 'minmax(0, 1fr)' : 'minmax(0, 1fr) 380px', gap: SO_O_PALCO ? 0 : 16, padding: SO_O_PALCO ? 0 : 16, color: '#F2F0E8', font: '15px "Space Grotesk", system-ui' }}>
             <div>
-                <div id="palco" style={{ position: 'relative', width: '100%', aspectRatio: '1280 / 800', background: '#07090D', outline: '1px solid #343846' }}>
+                <div id="palco" style={{ position: 'relative', width: '100%', aspectRatio: '1280 / 800', background: '#07090D', outline: SO_O_PALCO ? 'none' : '1px solid #343846' }}>
                     <Palco
                         key={`${palco}-${cena}-${execucao}`}
                         cena={cena}
@@ -114,7 +116,7 @@ function App() {
                         onIdaFim={() => setIdaFim(new Date().toLocaleTimeString('pt-BR'))}
                     />
                 </div>
-                {evento && cena !== 'ida' && (
+                {!SO_O_PALCO && evento && cena !== 'ida' && (
                     <p style={{ margin: '10px 0 0', color: '#D5D2E2' }}>
                         <strong style={{ color: nomes[evento.falante ?? '']?.cor ?? '#B9BCC8' }}>{nomes[evento.falante ?? '']?.nome ?? evento.falante}</strong> ({evento.emocao}){' '}
                         {nos[indice]?.texto}
@@ -122,7 +124,7 @@ function App() {
                     </p>
                 )}
             </div>
-            <aside style={{ display: 'flex', flexDirection: 'column', gap: 12, maxHeight: 'calc(100vh - 32px)', overflow: 'auto' }}>
+            {!SO_O_PALCO && (<aside style={{ display: 'flex', flexDirection: 'column', gap: 12, maxHeight: 'calc(100vh - 32px)', overflow: 'auto' }}>
                 <label>
                     Palco{' '}
                     <select value={palco} onChange={(e) => setPalco(e.target.value)}>
@@ -238,7 +240,7 @@ function App() {
                         </ol>
                     </>
                 )}
-            </aside>
+            </aside>)}
         </div>
     );
 }

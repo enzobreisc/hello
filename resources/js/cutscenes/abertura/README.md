@@ -21,12 +21,20 @@ Cada palco implementa `PalcoProps` (`../palco.ts`) e cobre os quatro momentos: `
 ## Ida
 
 - `../comum/useIda.ts`: relógio por `requestAnimationFrame`, com `dt` limitado (aba escondida não pula a cena). Chama `onIdaFim` uma única vez: no fim, no botão "Pular" ou com Esc.
-- Faixas de 48 e 112 px em `#07090D` com ano, `hello.ext`, frase de época, "Som" e "Pular" (`../comum/Faixas.tsx`, `design/componentes.md` §8–9).
+- Faixas de 48 e 112 px em `#07090D` com ano, `hello.ext`, frase de época e "Pular" (`../comum/Faixas.tsx`, `design/componentes.md` §8–9).
 - **Movimento reduzido**: a ida mostra direto o quadro final, parado, com "Continuar" (que chama `onIdaFim`). Nas outras cenas, a câmera fica parada, as micro-animações param e o resto vira fade.
 
 ## Som
 
-Opcional e desligado por padrão. O botão "Som" é o gesto do jogador que cria o `AudioContext`; tudo é sintetizado em `../comum/som.ts` (bipe, teclas, sininho, DTMF, sinal de ocupado, negociação do modem, chuva e ventoinha em laço). Não há arquivo de áudio.
+Opcional e desligado por padrão, e igual em todas as cenas do jogo (abertura, viagens, pontes e final). Há um único botão, na barra do diálogo (`dialogos/Dialogo.tsx`, `comum/BotaoSom.tsx`), e um único interruptor em `../comum/som.ts`, com um só `AudioContext`. A escolha fica em `localStorage` (`hello.som`); se estava ligado, o botão já volta ligado e o áudio começa no primeiro clique ou tecla da visita. Os timbres são sintetizados em `../comum/somAbertura.ts` (bipe, teclas, sininho, DTMF, modem, chuva e ventoinha em laço) e `../comum/somFinal.ts`. Não há arquivo de áudio.
+
+## Quem desenha os efeitos
+
+`tremer`, `piscar`, `zoom` e `interjeicao` têm um dono só: o palco que declara `cobre` (`../palco.ts`). Os palcos desta pasta usam `COBERTURA_DO_QUADRO`, que devolve os efeitos ao motor nos cartões, onde o fundo calmo não tem quadro.
+
+## Espera do servidor
+
+`EsperaPorDemora` (usada em `paginas/Inicio.tsx` e `paginas/Abertura.tsx`) mostra o `EsperaDoServidor` quando uma visita do Inertia ou o ping em `/saude` passa de 1,2 s, em laço, até a resposta chegar.
 
 ## Registro
 
