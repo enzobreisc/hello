@@ -65,7 +65,8 @@ it('serve o roteiro como prop nas três páginas', function (string $url, string
         ->where('progresso', null));
 })->with([
     ['/abertura', 'Abertura', 'abertura'],
-    ['/viagem/3', 'Viagem', 'viagem3'],
+    ['/viagem/1', 'Viagem', 'ponte_asm_sql'],
+    ['/viagem/4', 'Viagem', 'ponte_sql_md'],
     ['/final', 'Final', 'final'],
 ]);
 
@@ -169,6 +170,7 @@ it('recusa nó, escolha ou roteiro que não existem', function (string $url, arr
 ]);
 
 it('um jogador não enxerga o progresso de outro', function () {
+    config(['hello.fases_ativas' => [1, 2, 3, 4, 5, 6]]); // viagem1 existe na versão 2
     $a = Jogador::create();
     $b = Jogador::create();
     ProgressoDoRoteiro::create(['jogador_id' => $a->id, 'roteiro' => 'viagem1', 'no' => 's12', 'escolhas' => [['no' => 'esc1', 'indice' => 0]], 'ultimo_tom' => 'caloroso']);

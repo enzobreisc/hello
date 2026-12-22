@@ -10,7 +10,7 @@ use JsonException;
  */
 class RepositorioDeRoteiros
 {
-    public const IDS = ['abertura', 'viagem1', 'viagem2', 'viagem3', 'viagem4', 'viagem5', 'final'];
+    public const IDS = ['abertura', 'viagem1', 'viagem2', 'viagem3', 'viagem4', 'viagem5', 'ponte_asm_sql', 'ponte_sql_md', 'final'];
 
     /** @var array<string, array<string, mixed>> */
     private array $cache = [];

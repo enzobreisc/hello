@@ -88,7 +88,7 @@ export interface Ambientacao {
 
 export interface Roteiro {
     id: string;
-    tipo: 'abertura' | 'viagem' | 'final';
+    tipo: 'abertura' | 'viagem' | 'ponte' | 'final';
     versao_esquema: 2;
     de_ano: number;
     para_ano: number;
@@ -96,6 +96,8 @@ export interface Roteiro {
     ambientacao?: Ambientacao;
     saida: { local: string; ambientacao?: Ambientacao };
     fase_origem?: number;
+    /** Só nas pontes da versão 1: as épocas puladas. */
+    pula?: Array<{ ano: number; linguagem: string; fase: number }>;
     referencia_tarefa?: string[];
     missao: { titulo: string; briefing_no: string; recompensa: { texto: string; no: string } } | null;
     gancho_proxima_fase: { tarefa: string; no: string; texto: string } | null;

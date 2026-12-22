@@ -26,7 +26,7 @@ class ValidadorDeRoteiro
 
     public const MIDIAS = ['silhueta', 'capa_de_livro', 'logo', 'pagina', 'poster', 'tela'];
 
-    public const TIPOS = ['abertura', 'viagem', 'final'];
+    public const TIPOS = ['abertura', 'viagem', 'ponte', 'final'];
 
     public const FALANTES_ESPECIAIS = ['narracao', 'voce'];
 
