@@ -1,0 +1,134 @@
+/*
+ * Movimento dos retratos. Tudo é sutil e tudo some com prefers-reduced-motion
+ * (ou com a classe .ret-sem-movimento num ancestral, para a opção do jogo).
+ * As transformações usam a origem local de cada peça (o <g transform> do pai).
+ */
+.retrato {
+    display: inline-block;
+    vertical-align: middle;
+    overflow: hidden;
+}
+
+/* transição entre poses: sobrancelhas, pupilas, cabeça e corpo deslizam com um leve exagero */
+.retrato .ret-sobrancelha,
+.retrato .ret-pupila,
+.retrato .ret-cabeca,
+.retrato .ret-corpo {
+    transition: transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* peça trocada (olho, boca, gesto, extra) entra com um "pop" */
+.retrato .ret-surge {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: ret-surge 200ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes ret-surge {
+    from { opacity: 0; transform: scale(0.55); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* piscar: os olhos estão desenhados em volta da origem local */
+.retrato .ret-pisca {
+    animation: ret-pisca 4.6s infinite;
+    animation-delay: var(--ret-pisca-atraso, 0ms);
+}
+.retrato .ret-pisca-bloco {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: ret-pisca 4.6s steps(1, end) infinite;
+    animation-delay: var(--ret-pisca-atraso, 0ms);
+}
+
+@keyframes ret-pisca {
+    0%, 93%, 100% { transform: scaleY(1); }
+    96% { transform: scaleY(0.12); }
+}
+
+/* respiração */
+.retrato .ret-respira {
+    animation: ret-respira 3.8s ease-in-out infinite;
+}
+
+@keyframes ret-respira {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-0.9px); }
+}
+
+/* fala: a boca da pose alterna com a boca aberta correspondente */
+.retrato .ret-boca-b { opacity: 0; }
+.retrato.ret-falando .ret-boca-a { animation: ret-fala-a 300ms steps(1, end) infinite; }
+.retrato.ret-falando .ret-boca-b { animation: ret-fala-b 300ms steps(1, end) infinite; }
+
+@keyframes ret-fala-a {
+    0% { opacity: 1; }
+    50% { opacity: 0; }
+}
+@keyframes ret-fala-b {
+    0% { opacity: 0; }
+    50% { opacity: 1; }
+}
+
+/* cursor das telas de texto do Hello */
+.retrato .ret-cursor { animation: ret-cursor 1s steps(1, end) infinite; }
+@keyframes ret-cursor {
+    0% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+/* gestos */
+.retrato .ret-aceno {
+    transform-origin: 0 6px;
+    animation: ret-aceno 420ms ease-in-out 4 alternate;
+}
+@keyframes ret-aceno {
+    from { transform: rotate(-16deg); }
+    to { transform: rotate(16deg); }
+}
+.retrato .ret-sacode { animation: ret-sacode 110ms linear 8 alternate; }
+@keyframes ret-sacode {
+    from { transform: translateY(0); }
+    to { transform: translateY(-2px); }
+}
+
+/*
+ * Movimento de corpo inteiro ao entrar na pose. Cada um tem duas cópias (-0 e -1):
+ * o Retrato alterna entre elas a cada troca de emoção, e isso reinicia a animação.
+ */
+.retrato .ret-mov { transform-origin: 60px 112px; }
+
+.retrato .ret-mov-pulo-0 { animation: ret-pulo-0 560ms ease-out 1; }
+.retrato .ret-mov-pulo-1 { animation: ret-pulo-1 560ms ease-out 1; }
+@keyframes ret-pulo-0 { 0%, 100% { transform: translateY(0); } 30% { transform: translateY(-5px); } 55% { transform: translateY(0); } 75% { transform: translateY(-1.5px); } }
+@keyframes ret-pulo-1 { 0%, 100% { transform: translateY(0); } 30% { transform: translateY(-5px); } 55% { transform: translateY(0); } 75% { transform: translateY(-1.5px); } }
+
+.retrato .ret-mov-tremor-0 { animation: ret-tremor-0 70ms linear 10; }
+.retrato .ret-mov-tremor-1 { animation: ret-tremor-1 70ms linear 10; }
+@keyframes ret-tremor-0 { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-1.2px); } 75% { transform: translateX(1.2px); } }
+@keyframes ret-tremor-1 { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-1.2px); } 75% { transform: translateX(1.2px); } }
+
+.retrato .ret-mov-balanco-0 { animation: ret-balanco-0 1.1s ease-in-out 2; }
+.retrato .ret-mov-balanco-1 { animation: ret-balanco-1 1.1s ease-in-out 2; }
+@keyframes ret-balanco-0 { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-2.5deg); } 75% { transform: rotate(2.5deg); } }
+@keyframes ret-balanco-1 { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-2.5deg); } 75% { transform: rotate(2.5deg); } }
+
+.retrato .ret-mov-cochilo-0,
+.retrato .ret-mov-cochilo-1 { animation: ret-cochilo 3.4s ease-in-out infinite; }
+@keyframes ret-cochilo { 0%, 100% { transform: rotate(0) translateY(0); } 50% { transform: rotate(2.5deg) translateY(1.2px); } }
+
+/* sem movimento: tudo parado, boca da pose fixa */
+@media (prefers-reduced-motion: reduce) {
+    .retrato,
+    .retrato * {
+        animation: none !important;
+        transition: none !important;
+    }
+    .retrato .ret-boca-b { opacity: 0 !important; }
+}
+.ret-sem-movimento .retrato,
+.ret-sem-movimento .retrato * {
+    animation: none !important;
+    transition: none !important;
+}
+.ret-sem-movimento .retrato .ret-boca-b { opacity: 0 !important; }
