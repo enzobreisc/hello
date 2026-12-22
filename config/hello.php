@@ -1,5 +1,6 @@
 <?php
 
+use App\Agentes\Avaliacao\CorretorAgentes;
 use App\Montador\CorretorAssembly;
 
 return [
@@ -21,6 +22,7 @@ return [
     */
     'corretores' => [
         1 => CorretorAssembly::class,
+        6 => CorretorAgentes::class,
     ],
 
     /* Quantidade de viagens entre épocas (a viagem N leva da fase N à N+1). */
@@ -40,4 +42,33 @@ return [
         '1-4' => 'ponte_asm_sql',
         '4-6' => 'ponte_sql_md',
     ],
+
+    /*
+    | Fase de Agentes de IA (docs/agentes.md). A chave e o provedor ficam em
+    | config/ai.php (GROQ_API_KEY, AI_PROVIDER); aqui ficam o modelo e os limites.
+    */
+    'agentes' => [
+        // Modelo do provedor. Vazio = o padrão do provedor (no Groq, openai/gpt-oss-120b).
+        'modelo' => env('AGENTES_MODELO') ?: null,
+
+        // Limite de passos por partida. Nenhuma configuração do jogador passa disto.
+        'passos' => 6,
+
+        // Cotas por dia, em pedidos ao modelo (um passo = um pedido). O Groq gratuito dá 100 por modelo.
+        'cotas' => [
+            'global' => (int) env('AGENTES_COTA_GLOBAL', 100),
+            'jogador' => (int) env('AGENTES_COTA_JOGADOR', 24),
+            'ip' => (int) env('AGENTES_COTA_IP', 36),
+        ],
+
+        // Juiz por modelo: só acrescenta um comentário às mensagens; nunca muda aprovado/reprovado.
+        'juiz_ativo' => (bool) env('AGENTES_JUIZ_ATIVO', true),
+
+        // Segundos que uma partida espera pela vez de reservar cota, antes de cair na gravação.
+        'espera_do_lock' => 5,
+
+        // Pasta das execuções gravadas (JSON, versionadas).
+        'gravacoes' => app_path('Agentes/Gravacoes'),
+    ],
+
 ];

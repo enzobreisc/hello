@@ -7,6 +7,7 @@ use App\Montador\Maquina;
 use App\Montador\Montador;
 use App\Montador\Parser;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Http;
 use Tests\TestCase;
 
 pest()->extend(TestCase::class)
@@ -14,6 +15,9 @@ pest()->extend(TestCase::class)
     ->in('Feature');
 
 pest()->extend(TestCase::class)->in('Unit');
+
+// Nenhum teste fala com a rede: um pedido HTTP sem simulação explode em vez de chegar ao Groq.
+pest()->beforeEach(fn () => Http::preventStrayRequests())->in('Feature', 'Unit');
 
 /**
  * Monta e roda um programa pequeno. `$corpo` vai depois de `INICIO:`; `$dados` dentro de DADOS.

@@ -1,5 +1,6 @@
 <?php
 
+use App\Agentes\Http\PartidaController;
 use App\Contas\Http\VisitanteController;
 use App\Correcao\Http\TentativaController;
 use App\Jornada\Dialogos\Http\ProgressoController;
@@ -27,3 +28,8 @@ Route::post('/tarefas/{tarefa}/pistas', [PistaController::class, 'store'])
 Route::post('/roteiros/{roteiro}/progresso', [ProgressoController::class, 'store'])
     ->middleware(['auth', 'throttle:120,1'])
     ->name('roteiros.progresso');
+
+// Partida do agente de IA (fase 6) em streaming. Cada partida ao vivo gasta cota do provedor: limite curto por minuto.
+Route::post('/agentes/partida', [PartidaController::class, 'store'])
+    ->middleware(['auth', 'throttle:6,1'])
+    ->name('agentes.partida');
