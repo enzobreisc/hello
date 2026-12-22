@@ -1,16 +1,26 @@
-import { Head, Link } from '@inertiajs/react';
+import { Head, router, usePage } from '@inertiajs/react';
 
-import Layout from '../componentes/Layout';
+import { CenaDeRoteiro } from '../dialogos';
+import type { ProgressoSalvo, Roteiro } from '../dialogos';
+import { useReduzirMovimento } from '../tema';
+import type { PropsCompartilhadas } from '../tipos';
 
-export default function Abertura() {
+export default function Abertura({ roteiro, progresso }: { roteiro: Roteiro; progresso: ProgressoSalvo | null }) {
+    const reduzirMovimento = useReduzirMovimento();
+    const { jogador } = usePage<PropsCompartilhadas>().props;
+
     return (
-        <Layout>
+        <div className="cena-tela">
             <Head title="Abertura" />
-            <h1>1984</h1>
-            <p className="suave">A abertura do jogo entra aqui. Por enquanto, siga para a primeira época.</p>
-            <Link href="/fase/1" className="botao">
-                Ir para 1985
-            </Link>
-        </Layout>
+            <CenaDeRoteiro
+                key={roteiro.id}
+                roteiro={roteiro}
+                progresso={progresso}
+                reduzirMovimento={reduzirMovimento}
+                salvarProgresso={jogador !== null}
+                rotuloFinal="Começar Assembly"
+                onFim={() => router.visit('/fase/1')}
+            />
+        </div>
     );
 }

@@ -1,0 +1,435 @@
+/* Motor de diálogo. Cores e fontes vêm do tema (resources/js/tema/tema.css) e de design/tokens.css. */
+.dialogo {
+    --d-fundo-cena: var(--hello-cor-fundo-cena, #07090d);
+    --d-superficie: var(--hello-cor-superficie, #1c1f28);
+    --d-linha: var(--hello-cor-linha, #343846);
+    --d-texto: var(--hello-cor-papel, #f2f0e8);
+    --d-suave: var(--hello-cor-texto-suave, #b9bcc8);
+    --d-ambar: var(--hello-cor-ambar, #ffb23e);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+    color: var(--d-texto);
+    font-family: var(--fonte-ui, 'Space Grotesk', system-ui, sans-serif);
+    background: var(--d-fundo-cena);
+}
+
+.dialogo-tela {
+    position: relative;
+    flex: 1;
+    min-height: 420px;
+    overflow: hidden;
+    transform-origin: 50% 70%;
+}
+
+.dialogo-palco {
+    position: absolute;
+    inset: 0;
+}
+
+/* --- Efeitos de nó (só com movimento permitido; o React nem marca os atributos se reduzido) --- */
+.dialogo-tela[data-tremer='a'] { animation: dialogo-tremer-a 0.55s linear; }
+.dialogo-tela[data-tremer='b'] { animation: dialogo-tremer-b 0.55s linear; }
+.dialogo-tela[data-zoom='a'] { animation: dialogo-zoom-a 0.9s ease-out; }
+.dialogo-tela[data-zoom='b'] { animation: dialogo-zoom-b 0.9s ease-out; }
+
+@keyframes dialogo-tremer-a { 0%, 100% { transform: translate(0); } 20% { transform: translate(-7px, 3px); } 40% { transform: translate(6px, -4px); } 60% { transform: translate(-5px, -2px); } 80% { transform: translate(4px, 3px); } }
+@keyframes dialogo-tremer-b { 0%, 100% { transform: translate(0); } 20% { transform: translate(-7px, 3px); } 40% { transform: translate(6px, -4px); } 60% { transform: translate(-5px, -2px); } 80% { transform: translate(4px, 3px); } }
+@keyframes dialogo-zoom-a { 0% { transform: scale(1); } 35% { transform: scale(1.07); } 100% { transform: scale(1); } }
+@keyframes dialogo-zoom-b { 0% { transform: scale(1); } 35% { transform: scale(1.07); } 100% { transform: scale(1); } }
+
+.dialogo-piscar {
+    position: absolute;
+    inset: 0;
+    background: #fff;
+    pointer-events: none;
+    opacity: 0;
+    animation: dialogo-piscar 0.5s ease-out;
+}
+@keyframes dialogo-piscar { 0% { opacity: 0.85; } 100% { opacity: 0; } }
+
+.dialogo-interjeicao {
+    position: absolute;
+    top: 14%;
+    left: 50%;
+    transform: translateX(-50%);
+    max-width: 90%;
+    font: 700 clamp(64px, 14vw, 160px) / 1 var(--fonte-ui, system-ui, sans-serif);
+    color: var(--d-ambar);
+    text-shadow: 0 6px 0 #101218;
+    pointer-events: none;
+    opacity: 0;
+    animation: dialogo-interjeicao 1.4s ease-out;
+}
+@keyframes dialogo-interjeicao {
+    0% { opacity: 0; transform: translateX(-50%) scale(0.4); }
+    18% { opacity: 1; transform: translateX(-50%) scale(1.15); }
+    30% { transform: translateX(-50%) scale(1); }
+    80% { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+.dialogo-interjeicao-fixa {
+    margin: 0 0 4px;
+    font: 700 36px / 1 var(--fonte-ui, system-ui, sans-serif);
+    color: var(--d-ambar);
+}
+
+/* --- Frente: cartão, escolhas e caixa de fala --- */
+.dialogo-frente {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 16px;
+}
+
+.dialogo-caixa {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    gap: 16px;
+    min-height: 150px;
+    padding: 20px 20px 16px;
+    border: 3px solid var(--cor-falante, var(--d-suave));
+    border-radius: 14px;
+    background: var(--d-superficie);
+    box-shadow: 0 10px 0 rgb(0 0 0 / 0.35);
+    cursor: pointer;
+}
+
+.dialogo-retrato {
+    flex: none;
+    align-self: flex-end;
+    margin: -56px 0 -4px;
+}
+
+.dialogo-corpo {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    padding-top: 14px;
+}
+
+.dialogo-nome {
+    position: absolute;
+    top: -34px;
+    left: 0;
+    padding: 4px 14px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 17px;
+    line-height: 1.4;
+}
+
+.dialogo-acao {
+    margin: 0 0 6px;
+    color: var(--d-suave);
+    font-size: 15px;
+}
+
+.dialogo-acao em {
+    font-style: italic;
+}
+
+.dialogo-texto {
+    margin: 0;
+    min-height: 3em;
+    font-size: clamp(18px, 2.2vw, 24px);
+    line-height: 1.4;
+    white-space: pre-wrap;
+}
+
+.dialogo-caixa[data-falante='narracao'] {
+    border-style: dashed;
+    border-color: var(--d-linha);
+}
+
+.dialogo-caixa[data-falante='narracao'] .dialogo-texto {
+    color: var(--d-suave);
+}
+
+.dialogo-avancar {
+    flex: none;
+    min-height: 44px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 6px;
+    background: var(--d-ambar);
+    color: #101218;
+    font: 700 16px var(--fonte-ui, system-ui, sans-serif);
+    cursor: pointer;
+}
+
+.dialogo-avancar:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+/* --- Escolhas --- */
+.dialogo-escolhas {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-self: flex-end;
+    width: min(560px, 100%);
+}
+
+.dialogo-escolha {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 48px;
+    padding: 8px 16px;
+    border: 2px solid var(--d-ambar);
+    border-radius: 10px;
+    background: var(--d-superficie);
+    color: var(--d-texto);
+    font: 600 18px / 1.3 var(--fonte-ui, system-ui, sans-serif);
+    text-align: left;
+    cursor: pointer;
+}
+
+.dialogo-escolha:hover,
+.dialogo-escolha:focus-visible {
+    background: var(--d-ambar);
+    color: #101218;
+}
+
+.dialogo-escolha__numero {
+    flex: none;
+    display: inline-grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 2px solid currentcolor;
+    font: 700 14px var(--fonte-codigo, monospace);
+}
+
+/* --- Cartão "Quem foi" --- */
+.cartao-quem-foi {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    align-self: flex-start;
+    max-width: 480px;
+    padding: 12px 18px 12px 12px;
+    border: 2px solid var(--d-ambar);
+    border-radius: 12px;
+    background: var(--d-superficie);
+}
+
+.cartao-quem-foi__midia {
+    flex: none;
+    border-radius: 6px;
+}
+
+.cartao-quem-foi h3 {
+    margin: 0;
+    font-size: 22px;
+}
+
+.cartao-quem-foi p {
+    margin: 0;
+}
+
+.cartao-quem-foi__rotulo {
+    color: var(--d-ambar);
+    font: 600 13px var(--fonte-codigo, monospace);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.cartao-quem-foi__anos {
+    color: var(--d-suave);
+}
+
+.cartao-quem-foi a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--d-texto);
+}
+
+/* --- Barra de ferramentas e histórico --- */
+.dialogo-barra {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 8px 16px;
+    border-top: 1px solid var(--d-linha);
+    background: #101218;
+}
+
+.dialogo-ferramenta {
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid var(--hello-cor-contorno-fantasma, #6b7080);
+    border-radius: 6px;
+    background: transparent;
+    color: var(--d-texto);
+    font: 600 15px var(--fonte-ui, system-ui, sans-serif);
+    cursor: pointer;
+}
+
+.dialogo-ferramenta:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.dialogo-historico {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 56px;
+    z-index: 3;
+    width: min(440px, 100%);
+    overflow-y: auto;
+    padding: 16px;
+    border-left: 2px solid var(--d-linha);
+    background: #101218;
+}
+
+.dialogo-historico ol {
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.dialogo-historico li {
+    line-height: 1.4;
+}
+
+.dialogo-historico li[data-voce] {
+    color: var(--d-ambar);
+}
+
+.dialogo-historico__vazio,
+.dialogo-erro {
+    color: var(--d-suave);
+}
+
+.dialogo :focus-visible {
+    outline: 3px solid var(--d-ambar);
+    outline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+    .dialogo-retrato {
+        display: none;
+    }
+    .dialogo-caixa {
+        flex-wrap: wrap;
+    }
+    .dialogo-avancar {
+        width: 100%;
+    }
+}
+
+/* Cinto e suspensório: mesmo que algo marque um efeito, o sistema pediu menos movimento. */
+@media (prefers-reduced-motion: reduce) {
+    .dialogo-tela,
+    .dialogo-piscar,
+    .dialogo-interjeicao {
+        animation: none !important;
+    }
+}
+
+/* --- Palco provisório --- */
+.palco-padrao {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+    padding: 32px 24px;
+    background: radial-gradient(ellipse at 50% 30%, #1c1f28, #07090d 70%);
+    text-align: center;
+}
+
+.palco-padrao__ano {
+    margin: 0;
+    font: 400 clamp(48px, 9vw, 96px) / 1 var(--fonte-retro, 'VT323', monospace);
+    color: var(--hello-cor-ambar, #ffb23e);
+}
+
+.palco-padrao__local,
+.palco-padrao__objeto {
+    margin: 0;
+    max-width: 640px;
+    color: var(--hello-cor-texto-suave, #b9bcc8);
+    font-size: 17px;
+}
+
+.palco-padrao__objeto {
+    padding: 4px 12px;
+    border: 1px dashed var(--hello-cor-linha, #343846);
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.palco-padrao__ida {
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.palco-padrao__anos {
+    margin: 0;
+    font: 400 clamp(48px, 10vw, 110px) / 1 var(--fonte-retro, 'VT323', monospace);
+    color: var(--hello-cor-ambar, #ffb23e);
+}
+
+.palco-padrao__trilho {
+    width: min(420px, 80vw);
+    height: 8px;
+    border-radius: 4px;
+    background: var(--hello-cor-linha, #343846);
+    overflow: hidden;
+}
+
+.palco-padrao__barra {
+    height: 100%;
+    width: 100%;
+    background: var(--hello-cor-ambar, #ffb23e);
+    transform-origin: left;
+    animation: palco-padrao-ida 3.2s linear forwards;
+}
+
+@keyframes palco-padrao-ida {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+}
+
+.palco-padrao__pular {
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid var(--hello-cor-contorno-fantasma, #6b7080);
+    border-radius: 6px;
+    background: transparent;
+    color: var(--hello-cor-papel, #f2f0e8);
+    font: 600 15px var(--fonte-ui, system-ui, sans-serif);
+    cursor: pointer;
+}
+
+/* Páginas de diálogo ocupam a janela inteira, sem o cabeçalho do Layout. */
+.cena-tela {
+    height: 100dvh;
+    min-height: 560px;
+    background: #07090d;
+}
