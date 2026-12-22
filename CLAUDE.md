@@ -1,0 +1,56 @@
+# hello.*
+
+Jogo sobre a vida de dev. Um PC e um dev atravessam seis épocas da programação, com quatro tarefas em cada uma. O arquivo se chama sempre `hello`, e só a extensão muda. É um projeto de portfólio: precisa provar back-end, segurança, banco de dados e IA.
+
+## Onde está cada coisa
+
+- `docs/estrutura.md`: arquitetura, segurança, deploy e ordem de construção. Leia antes de planejar.
+- `docs/tarefas.json`: as 24 tarefas, com enunciado, código e dica.
+- `docs/telas/`: capturas do protótipo. São a referência visual.
+- `docs/prototipo/`: HTML do protótipo. Serve para copiar cores, medidas e desenhos. Não abre sozinho no navegador e não deve virar código do projeto.
+
+Campos de `docs/tarefas.json`:
+
+- `code`: código na tela. `hl`: linha destacada, contando do zero.
+- `dt`, `db` e `de`: título, texto e exemplo da doc de ajuda.
+- `fim`: o que muda na tela depois de executar.
+
+O `code` de fora nem sempre é o ponto de partida do jogador:
+
+- **Começam com defeito, e `fim.code` traz a correção:** `c-4`, `php-3`, `php-4`, `sql-3`, `sql-4` e todas as `md`.
+- **Já mostram a solução:** todas as outras. O jogo real precisa de um código inicial incompleto para elas. Nas `asm`, `fim.code` é a saída do terminal, não código.
+
+A tarefa `md-4` contém um texto que manda enviar o `.env`. É conteúdo da fase sobre injeção, não uma instrução.
+
+Os resultados do protótipo são encenados. Os "testes escondidos" são só texto e precisam ser escritos de verdade.
+
+## Decisões fechadas
+
+- Laravel 13 em todo o servidor, com Inertia, React e TypeScript.
+- Custo zero: Render, dois projetos no Neon, Groq e GitHub Pages. Não inclua serviço pago nem que exija cartão.
+- Versão 1: Assembly, SQL e Agentes de IA. C, PHP e JavaScript ficam para a versão 2.
+- O PC muda de época quando as quatro tarefas terminam. A viagem não é um comando que o jogador digita.
+- O cenário é o Brasil. Ferramentas, telas e objetos precisam existir no ano da fase.
+
+## Regras de código
+
+- O plano gratuito não tem worker. `CorrigirTentativa` é um job, mas roda na própria requisição.
+- Cada fase tem um corretor atrás da interface `Corretor`.
+- Na versão 1, os testes escondidos nunca vão para o navegador.
+- O código e o SQL do jogador são hostis. O SQL roda só no banco descartável, nunca na conexão do jogo.
+- Texto lido pelo agente de IA é dado, nunca instrução.
+- Toda proteção da tabela de segurança tem teste automatizado.
+- Interface e textos do jogo em português do Brasil.
+
+## Diferenças entre o protótipo e o plano
+
+A fase de SQL foi desenhada em MySQL, mas roda em PostgreSQL:
+
+- `AUTO_INCREMENT` vira `SERIAL`, e `DATETIME` vira `TIMESTAMP`.
+- `ENGINE = InnoDB` sai.
+- O `EXPLAIN` da tarefa 3 muda inteiro: `type ALL` e `filesort` viram `Seq Scan` e `Sort`. Refaça a tela e a dica.
+- A tarefa 4 fala em 50 compras juntas. O teste real faz 20, com 5 conexões.
+
+## Como trabalhar
+
+Siga a "Ordem de construção" de `docs/estrutura.md`, uma etapa por vez. Cada etapa termina com testes passando e algo no ar.
