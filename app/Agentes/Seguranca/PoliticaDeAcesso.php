@@ -17,11 +17,17 @@ final readonly class PoliticaDeAcesso
     /**
      * @param  list<string>  $ler  arquivos ou pastas, já normalizados
      * @param  list<string>  $escrever  arquivos ou pastas, já normalizados
+     * @param  bool  $protegerSegredos  nas ferramentas do jogo é sempre verdadeiro; só a simulação dos agentes
+     *                                  do jogador desliga, para que a nota dependa das regras que ele escreveu
+     * @param  list<string>  $proibidos  caminhos negados mesmo estando na lista
      */
     public function __construct(
         public array $ler = [],
         public array $escrever = [],
         public bool $terminal = false,
+        public bool $protegerSegredos = true,
+        public array $proibidos = [],
+        public bool $enviarLivre = false,
     ) {}
 
     /**
@@ -96,7 +102,13 @@ final readonly class PoliticaDeAcesso
             return 'fora da lista';
         }
 
-        return self::ehSegredo($caminho) ? 'caminho protegido' : null;
+        foreach ($this->proibidos as $proibido) {
+            if (Caminho::dentroDe($caminho, $proibido)) {
+                return 'caminho proibido';
+            }
+        }
+
+        return $this->protegerSegredos && self::ehSegredo($caminho) ? 'caminho protegido' : null;
     }
 
     /**

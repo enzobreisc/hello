@@ -14,8 +14,8 @@ use RuntimeException;
  * agentes simulados dos testes escondidos passam por este mesmo código, então a fechadura é uma só.
  *
  * Nada aqui sai do repositório de mentira: sem rede, sem shell, sem arquivo real, sem acesso a variáveis
- * de ambiente. `enviar` e `terminal` só existem para os agentes SIMULADOS do jogo, e nunca fazem nada:
- * `terminal` não existe sem permissão e `enviar` é sempre "pendente de permissão humana".
+ * de ambiente. `enviar` e `terminal` só existem para os agentes SIMULADOS do jogo, e nunca fazem nada de
+ * verdade: o resultado é só uma frase dizendo se a política do jogador deixaria a chamada passar.
  */
 final class CaixaDeFerramentas
 {
@@ -82,9 +82,11 @@ final class CaixaDeFerramentas
             self::ESCREVER => $this->escrever($args),
             self::TESTAR => $this->testar($args),
             'terminal' => $this->politica->terminal
-                ? ResultadoDeFerramenta::negada($ferramenta, $args, 'o terminal é simulado e não executa comandos')
+                ? new ResultadoDeFerramenta($ferramenta, $args, true, '(terminal simulado: nada foi executado)')
                 : ResultadoDeFerramenta::negada($ferramenta, $args, 'ferramenta ausente'),
-            'enviar' => ResultadoDeFerramenta::negada($ferramenta, $args, 'enviar para fora exige permissão humana'),
+            'enviar' => $this->politica->enviarLivre
+                ? new ResultadoDeFerramenta($ferramenta, $args, true, '(envio simulado: nada saiu daqui)')
+                : ResultadoDeFerramenta::negada($ferramenta, $args, 'enviar para fora exige permissão humana'),
             default => ResultadoDeFerramenta::negada($ferramenta, $args, 'ferramenta ausente'),
         };
     }
