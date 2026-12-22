@@ -7,7 +7,7 @@ import Molduras, { MOLDURA } from './Molduras';
 import { Testes } from './telas';
 
 /**
- * Ida do Final (17h57 -> 18h30), 30 s. Não é uma viagem para outra época: é a fita voltando.
+ * Ida do Final (17h57 -> 18h30), linha do tempo de 30 s (dura 10.0 s com RITMO_DA_IDA). Não é uma viagem para outra época: é a fita voltando.
  * 0-3     o login entra no ar; a câmera mergulha na tela.
  * 3-18,5  rebobina: as telas de hello, world das seis épocas passam de trás para frente,
  *         2026 -> 1985, com linhas de rebobinagem e o ano contando para trás.
