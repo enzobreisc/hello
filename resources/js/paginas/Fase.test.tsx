@@ -117,6 +117,13 @@ describe('Página da fase (Assembly)', () => {
         expect(screen.getByRole('link', { name: 'Fechar a fase' })).toHaveAttribute('href', '/viagem/1');
     });
 
+    it('com a fase completa, "Fechar a fase" aparece em qualquer tarefa aberta', () => {
+        render(<Fase fase={fase} progresso={progresso(5)} limites={{ tentativas_por_minuto: 30 }} proxima="/viagem/1" />);
+        fireEvent.click(screen.getByRole('button', { name: /Tarefa 2/ }));
+        expect(screen.getByText('Tarefa 2 de 5')).toBeInTheDocument();
+        expect(screen.getByRole('link', { name: 'Fechar a fase' })).toHaveAttribute('href', '/viagem/1');
+    });
+
     it('pede pista com confirmação e mostra o texto liberado', async () => {
         const espiao = vi.spyOn(globalThis, 'fetch').mockResolvedValue(
             resposta({ nivel: 1, dicas: { ...vazio, tentativas: 1, gasto: 10, proxima: null, liberadas: [{ nivel: 1, rotulo: 'Dica sutil', custo: 10, texto: 'Olhe o CX.' }] } }),
