@@ -1,5 +1,3 @@
-import { BotaoSom } from './Quadro';
-
 export interface FaixasProps {
     ano: number;
     extensao: string;
@@ -29,7 +27,6 @@ export default function Faixas({ ano, extensao, corExtensao, frase, mostrarFrase
                     </div>
                 </div>
                 <div className="hp-acoes">
-                    <BotaoSom />
                     <button type="button" className={`hp-botao${rotuloPular === 'Pular' ? '' : ' principal'}`} onClick={onPular} autoFocus={rotuloPular !== 'Pular'}>
                         {rotuloPular}
                     </button>

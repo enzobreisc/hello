@@ -11,6 +11,7 @@ import v4Json from '../../../../../docs/dialogos/viagem4.json?raw';
 import v5Json from '../../../../../docs/dialogos/viagem5.json?raw';
 import pasJson from '../../../../../docs/dialogos/ponte_asm_sql.json?raw';
 import psmJson from '../../../../../docs/dialogos/ponte_sql_md.json?raw';
+import BotaoSom from '../../comum/BotaoSom';
 import type { CenaDoRoteiro, EfeitoDeNo, EventoDePalco, PalcoProps } from '../../palco';
 import { Palco as PalcoV3 } from '../../viagem3';
 import { Palco as PalcoV4 } from '../../viagem4';
@@ -142,6 +143,7 @@ function App() {
                 <label>
                     <input type="checkbox" checked={reduzir} onChange={(e) => setReduzir(e.target.checked)} /> reduzirMovimento
                 </label>
+                <BotaoSom className="" />
                 {cena === 'ida' && (
                     <fieldset>
                         <legend>Ida</legend>

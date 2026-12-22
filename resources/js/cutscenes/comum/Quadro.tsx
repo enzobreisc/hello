@@ -1,9 +1,8 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import type { ReactNode } from 'react';
 
 import '../../tema/fontes.css';
 import './quadro.css';
-import { alternarSom, aoMudarSom, somLigado } from './somAbertura';
 import type { Alvo, Luz } from './reacao';
 import { GERAL } from './reacao';
 
@@ -40,25 +39,8 @@ export interface QuadroProps {
     interjeicao?: { texto: string; chave: string } | null;
     /** Camadas HTML por cima do desenho (objetos, faixas, botões). */
     sobre?: ReactNode;
-    /** Mostrar o botão de som no canto. */
-    botaoSom?: boolean;
     /** Câmera sem transição CSS (a ida calcula a câmera quadro a quadro). */
     cameraDireta?: boolean;
-}
-
-export function useSom(): [boolean, () => void] {
-    const [ligado, setLigado] = useState(somLigado());
-    useEffect(() => aoMudarSom(setLigado), []);
-    return [ligado, alternarSom];
-}
-
-export function BotaoSom() {
-    const [ligado, alternar] = useSom();
-    return (
-        <button type="button" className="hp-botao" aria-pressed={ligado} onClick={alternar}>
-            {ligado ? 'Som: ligado' : 'Som: desligado'}
-        </button>
-    );
 }
 
 /** Moldura comum dos palcos: SVG 1280×800, câmera, tremor, luz por emoção, flash e interjeição. */
@@ -74,7 +56,6 @@ export default function Quadro({
     fusao = null,
     interjeicao = null,
     sobre,
-    botaoSom = true,
     cameraDireta = false,
 }: QuadroProps) {
     const tremorRef = useRef<SVGGElement>(null);
@@ -142,11 +123,6 @@ export default function Quadro({
                 </div>
             )}
             {sobre}
-            {botaoSom && (
-                <div className="hp-som">
-                    <BotaoSom />
-                </div>
-            )}
         </div>
     );
 }

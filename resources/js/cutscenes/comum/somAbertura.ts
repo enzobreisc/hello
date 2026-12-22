@@ -1,54 +1,11 @@
-/**
- * Som sintetizado com WebAudio. Nada de arquivo de áudio: cada efeito é gerado aqui.
- * O contexto só nasce depois de um gesto do jogador (botão de som), e o padrão é mudo.
- */
+/** Som sintetizado com WebAudio. Nada de arquivo de áudio: cada efeito é gerado aqui. */
 
-type Ouvinte = (ligado: boolean) => void;
+import { audio, aoMudarSom } from './som';
 
-let contexto: AudioContext | null = null;
-let mestre: GainNode | null = null;
-let ligado = false;
-const ouvintes = new Set<Ouvinte>();
-const laços = new Map<string, { parar(): void }>();
-
-export function somLigado() {
-    return ligado;
-}
-
-export function aoMudarSom(f: Ouvinte) {
-    ouvintes.add(f);
-    return () => {
-        ouvintes.delete(f);
-    };
-}
-
-/** Chamar só dentro de um clique do jogador. */
-export function alternarSom() {
-    if (!contexto) {
-        const Ctor = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
-        if (!Ctor) {
-            return;
-        }
-        contexto = new Ctor();
-        mestre = contexto.createGain();
-        mestre.gain.value = 0.5;
-        mestre.connect(contexto.destination);
-    }
-    ligado = !ligado;
-    if (ligado) {
-        void contexto.resume();
-    } else {
-        laços.forEach((l) => l.parar());
-        laços.clear();
-    }
-    ouvintes.forEach((f) => f(ligado));
-}
-
+/** Timbres da abertura e das viagens 1 e 2. O contexto, o volume e o mudo vêm de ./som.ts. */
 function pronto(): [AudioContext, GainNode] | null {
-    if (!ligado || !contexto || !mestre) {
-        return null;
-    }
-    return [contexto, mestre];
+    const a = audio();
+    return a ? [a.ctx, a.mestre] : null;
 }
 
 function tom(freq: number, dur: number, tipo: OscillatorType = 'square', vol = 0.15, atraso = 0) {
@@ -138,15 +95,19 @@ export const sons = {
     },
 };
 
-/** Sons contínuos (chuva, ventoinha). Param quando o som desliga ou a cena sai. */
-export function laço(nome: 'chuva' | 'ventoinha' | 'ventilador', ativo: boolean) {
-    const atual = laços.get(nome);
-    if (!ativo) {
-        atual?.parar();
-        laços.delete(nome);
-        return;
-    }
-    if (atual || !pronto()) return;
+type NomeDoLaço = 'chuva' | 'ventoinha' | 'ventilador';
+
+const laços = new Map<NomeDoLaço, { parar(): void }>();
+/** O que as cenas pediram, mesmo que o áudio ainda não esteja liberado: começa quando ele ficar pronto. */
+const pedidos = new Set<NomeDoLaço>();
+
+function pararLaço(nome: NomeDoLaço) {
+    laços.get(nome)?.parar();
+    laços.delete(nome);
+}
+
+function iniciarLaço(nome: NomeDoLaço) {
+    if (laços.has(nome) || !pronto()) return;
     const cfg = { chuva: [0.05, 1800, 'lowpass'], ventoinha: [0.035, 220, 'lowpass'], ventilador: [0.03, 380, 'lowpass'] } as const;
     const [vol, f, tipo] = cfg[nome];
     const src = ruido(3600, vol, f, 0, tipo);
@@ -161,6 +122,26 @@ export function laço(nome: 'chuva' | 'ventoinha' | 'ventilador', ativo: boolean
             },
         });
     }
+}
+
+// Mudo para tudo: os laços calam na hora. Áudio liberado (ou som ligado): os pedidos pendentes começam.
+aoMudarSom(() => {
+    if (!audio()) {
+        [...laços.keys()].forEach(pararLaço);
+        return;
+    }
+    pedidos.forEach(iniciarLaço);
+});
+
+/** Sons contínuos (chuva, ventoinha). Param quando o som desliga ou a cena sai. */
+export function laço(nome: NomeDoLaço, ativo: boolean) {
+    if (!ativo) {
+        pedidos.delete(nome);
+        pararLaço(nome);
+        return;
+    }
+    pedidos.add(nome);
+    iniciarLaço(nome);
 }
 
 /** Som pedido por um efeito de nó ({tipo: 'som', valor}): escolhe pelo texto. */

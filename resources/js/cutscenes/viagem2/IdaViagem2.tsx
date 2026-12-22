@@ -78,7 +78,7 @@ export default function IdaViagem2({ reduzir, onIdaFim }: { reduzir: boolean; on
 
     if (reduzir || terminou) {
         return (
-            <Quadro rotulo="Agência de sites em agosto de 2000, de madrugada, com o modem conectado" reduzir botaoSom={false} sobre={<Faixas ano={2000} extensao="php" corExtensao="#8AA6FF" frase={FRASE} mostrarFrase onPular={pular} rotuloPular="Continuar" />}>
+            <Quadro rotulo="Agência de sites em agosto de 2000, de madrugada, com o modem conectado" reduzir sobre={<Faixas ano={2000} extensao="php" corExtensao="#8AA6FF" frase={FRASE} mostrarFrase onPular={pular} rotuloPular="Continuar" />}>
                 <Agencia modemAtivo={false} conectado tela={<JanelaHello linhas={['memória: 64 mega', 'conectado a 56.000 bps']} tremendo={false} />} />
             </Quadro>
         );
@@ -90,7 +90,6 @@ export default function IdaViagem2({ reduzir, onIdaFim }: { reduzir: boolean; on
             reduzir={false}
             camera={noTunel || noFim ? { x: 640, y: 400, s: 1 } : camera}
             cameraDireta
-            botaoSom={false}
             sobre={<Faixas ano={ano} extensao={extensao} corExtensao={extensao === 'c' ? '#C9C6BC' : '#8AA6FF'} frase={FRASE} mostrarFrase={t > 11.8} onPular={pular} />}
         >
             {/* A: as mídias passando de mão em mão */}

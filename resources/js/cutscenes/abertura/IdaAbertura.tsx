@@ -79,7 +79,7 @@ export default function IdaAbertura({ reduzir, onIdaFim }: { reduzir: boolean; o
 
     if (reduzir || terminou) {
         return (
-            <Quadro rotulo="Laboratório do departamento em 1985, com o XT nacional ligado" reduzir botaoSom={false} sobre={<Faixas ano={1985} extensao="asm" corExtensao="#5CFF8F" frase="O PC é nacional. O código vem da revista, digitado linha por linha." mostrarFrase onPular={pular} rotuloPular="Continuar" />}>
+            <Quadro rotulo="Laboratório do departamento em 1985, com o XT nacional ligado" reduzir sobre={<Faixas ano={1985} extensao="asm" corExtensao="#5CFF8F" frase="O PC é nacional. O código vem da revista, digitado linha por linha." mostrarFrase onPular={pular} rotuloPular="Continuar" />}>
                 <Laboratorio ano={1985} luz="manha" hora={[8, 0]} mes="JAN" plastico tela={<Tela id="ida-fim" {...TELA_LAB[1985]} fundo="#07130B" cor="#4FD977" linhas={['A>']} tamanho={28} />} />
             </Quadro>
         );
@@ -91,7 +91,6 @@ export default function IdaAbertura({ reduzir, onIdaFim }: { reduzir: boolean; o
             reduzir={false}
             camera={noTunel || noLab ? { x: 640, y: 400, s: 1 } : camera}
             cameraDireta
-            botaoSom={false}
             sobre={<Faixas ano={ano} extensao="asm" corExtensao="#5CFF8F" frase={frase} mostrarFrase={fraseVisivel} onPular={pular} />}
         >
             {!noTunel && !noLab && (

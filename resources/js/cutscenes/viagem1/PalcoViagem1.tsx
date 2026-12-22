@@ -5,7 +5,8 @@ import FundoCalmo from '../comum/FundoCalmo';
 import { telaDoHello } from '../comum/hello';
 import Laboratorio, { TELA_LAB } from '../comum/Laboratorio';
 import Objeto from '../comum/Objeto';
-import Quadro, { useSom } from '../comum/Quadro';
+import Quadro from '../comum/Quadro';
+import { useSomLigado } from '../comum/som';
 import type { MapaDoPalco } from '../comum/reacao';
 import { useReacao } from '../comum/reacao';
 import { laço } from '../comum/somAbertura';
@@ -63,7 +64,7 @@ export default function PalcoViagem1({ cena, evento, reduzirMovimento, onIdaFim 
 }
 
 function useLaco(nome: 'chuva' | 'ventilador' | 'ventoinha') {
-    const [ligado] = useSom();
+    const ligado = useSomLigado();
     useEffect(() => {
         laço(nome, ligado);
         return () => laço(nome, false);

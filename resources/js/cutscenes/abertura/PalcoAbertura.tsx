@@ -10,7 +10,7 @@ import type { MapaDoPalco } from '../comum/reacao';
 import { useReacao } from '../comum/reacao';
 import { laço } from '../comum/somAbertura';
 import Tela from '../comum/Tela';
-import { useSom } from '../comum/Quadro';
+import { useSomLigado } from '../comum/som';
 import IdaAbertura from './IdaAbertura';
 import Loja from './Loja';
 import { passou } from './ordem';
@@ -89,7 +89,7 @@ function SaidaLoja({ evento, reduzir }: { evento: PalcoProps['evento']; reduzir:
 
 function ChegadaLab({ evento, reduzir }: { evento: PalcoProps['evento']; reduzir: boolean }) {
     const r = useReacao(evento, MAPA_LAB);
-    const [somLigado] = useSom();
+    const somLigado = useSomLigado();
     const no = r.no;
     const ligou = passou(no, 'c12');
     useEffect(() => {

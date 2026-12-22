@@ -3,7 +3,8 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNo
 import '../../tema/fontes.css';
 import './estagio.css';
 import { casar, luzDaEmocao, type Reacoes } from './reacoes';
-import { ambienteDoTexto, deixaDoTexto, som, useSomLigado, type Ambiente, type Deixa } from './somFinal';
+import { useSomLigado } from './som';
+import { ambienteDoTexto, deixaDoTexto, som, type Ambiente, type Deixa } from './somFinal';
 
 export const LARGURA = 1280;
 export const ALTURA = 800;
@@ -222,30 +223,7 @@ export default function Estagio({
                 />
             </div>
             {fora}
-            <BotaoSom />
         </div>
     );
 }
 
-export function BotaoSom() {
-    const ligado = useSomLigado();
-    return (
-        <button
-            type="button"
-            className="pp-botao pp-som"
-            aria-pressed={ligado}
-            onClick={som.alternar}
-            title={ligado ? 'Desligar o som' : 'Ligar o som'}
-        >
-            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-                <path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor" />
-                {ligado ? (
-                    <path d="M16 8.5q2.5 3.5 0 7M18.5 6q4.5 6 0 12" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-                ) : (
-                    <path d="M16 9l6 6M22 9l-6 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-                )}
-            </svg>
-            <span>{ligado ? 'Som ligado' : 'Sem som'}</span>
-        </button>
-    );
-}

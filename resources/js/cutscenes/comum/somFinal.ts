@@ -1,8 +1,10 @@
-import { useSyncExternalStore } from 'react';
+import { alternarSom, aoMudarSom, audio, normalizar, somLigado } from './som';
+
+export { normalizar, useSomLigado } from './som';
 
 /**
- * Som sintetizado com WebAudio, sem arquivo de áudio. Começa desligado e só liga
- * com um gesto do jogador (o botão de som). Desligar silencia tudo na hora.
+ * Timbres do final, das pontes e das viagens 3 a 5, sem arquivo de áudio. O contexto, o volume e o mudo
+ * vêm de ./som.ts (um só para o jogo todo): desligar silencia tudo na hora.
  */
 export type Deixa =
     | 'tremor'
@@ -24,55 +26,30 @@ export type Deixa =
 export type Ambiente = 'ventilador' | 'ar' | 'cafe' | 'chuva' | null;
 
 class Som {
-    private ctx: AudioContext | null = null;
-    private mestre: GainNode | null = null;
-    private ruido: AudioBuffer | null = null;
     private amb: { fonte: AudioBufferSourceNode; ganho: GainNode } | null = null;
     private ambNome: Ambiente = null;
-    private ouvintes = new Set<() => void>();
-    ligado = false;
 
-    assinar = (fn: () => void) => {
-        this.ouvintes.add(fn);
-        return () => this.ouvintes.delete(fn);
-    };
-
-    private avisar() {
-        this.ouvintes.forEach((fn) => fn());
+    constructor() {
+        // Som desligado: o ruído de fundo cala. Áudio liberado ou ligado: volta o que a cena pediu.
+        aoMudarSom(() => {
+            if (!audio()) {
+                this.pararAmbiente();
+                return;
+            }
+            const pedido = this.ambNome;
+            this.ambNome = null;
+            this.ambiente(pedido);
+        });
     }
 
-    /** Só chame a partir de um clique ou tecla do jogador. */
-    ligar() {
-        if (typeof window === 'undefined' || !('AudioContext' in window)) return;
-        if (!this.ctx) {
-            this.ctx = new AudioContext();
-            this.mestre = this.ctx.createGain();
-            this.mestre.gain.value = 0.5;
-            this.mestre.connect(this.ctx.destination);
-            const n = this.ctx.sampleRate * 2;
-            this.ruido = this.ctx.createBuffer(1, n, this.ctx.sampleRate);
-            const d = this.ruido.getChannelData(0);
-            for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
-        }
-        void this.ctx.resume();
-        this.ligado = true;
-        const pedido = this.ambNome;
-        this.ambNome = null;
-        this.ambiente(pedido);
-        this.avisar();
+    get ligado() {
+        return somLigado();
     }
 
-    desligar() {
-        this.ligado = false;
-        this.pararAmbiente();
-        void this.ctx?.suspend();
-        this.avisar();
-    }
-
-    alternar = () => (this.ligado ? this.desligar() : this.ligar());
+    alternar = () => alternarSom();
 
     private tom(freq: number, inicio: number, dur: number, tipo: OscillatorType = 'sine', vol = 0.2, freqFim?: number) {
-        const ctx = this.ctx!;
+        const { ctx, mestre } = audio()!;
         const o = ctx.createOscillator();
         const g = ctx.createGain();
         o.type = tipo;
@@ -81,15 +58,15 @@ class Som {
         g.gain.setValueAtTime(0.0001, inicio);
         g.gain.exponentialRampToValueAtTime(vol, inicio + Math.min(0.02, dur / 4));
         g.gain.exponentialRampToValueAtTime(0.0001, inicio + dur);
-        o.connect(g).connect(this.mestre!);
+        o.connect(g).connect(mestre);
         o.start(inicio);
         o.stop(inicio + dur + 0.05);
     }
 
     private chiado(inicio: number, dur: number, freq: number, q = 1, vol = 0.2, tipo: BiquadFilterType = 'bandpass') {
-        const ctx = this.ctx!;
+        const { ctx, mestre, ruido } = audio()!;
         const f = ctx.createBufferSource();
-        f.buffer = this.ruido;
+        f.buffer = ruido;
         const filtro = ctx.createBiquadFilter();
         filtro.type = tipo;
         filtro.frequency.value = freq;
@@ -98,14 +75,15 @@ class Som {
         g.gain.setValueAtTime(0.0001, inicio);
         g.gain.exponentialRampToValueAtTime(vol, inicio + Math.min(0.03, dur / 3));
         g.gain.exponentialRampToValueAtTime(0.0001, inicio + dur);
-        f.connect(filtro).connect(g).connect(this.mestre!);
+        f.connect(filtro).connect(g).connect(mestre);
         f.start(inicio, Math.random());
         f.stop(inicio + dur + 0.05);
     }
 
     tocar(deixa: Deixa) {
-        if (!this.ligado || !this.ctx || this.ctx.state !== 'running') return;
-        const t = this.ctx.currentTime + 0.01;
+        const a = audio();
+        if (!a) return;
+        const t = a.ctx.currentTime + 0.01;
         switch (deixa) {
             case 'tremor':
                 this.tom(70, t, 0.45, 'sine', 0.5, 38);
@@ -169,46 +147,41 @@ class Som {
     }
 
     private pararAmbiente() {
-        if (!this.amb || !this.ctx) return;
+        if (!this.amb) return;
         const { fonte, ganho } = this.amb;
-        ganho.gain.setTargetAtTime(0.0001, this.ctx.currentTime, 0.2);
-        fonte.stop(this.ctx.currentTime + 0.8);
+        const ctx = ganho.context as AudioContext;
+        ganho.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.2);
+        fonte.stop(ctx.currentTime + 0.8);
         this.amb = null;
     }
 
     /** Ruído de fundo contínuo (ventilador, ar-condicionado, chuva). null para parar. */
     ambiente(nome: Ambiente) {
-        if (nome === this.ambNome && (this.amb || !this.ligado)) return;
+        const a = audio();
+        if (nome === this.ambNome && (this.amb || !a)) return;
         this.ambNome = nome;
-        if (!this.ligado || !this.ctx || !this.ruido) return;
+        if (!a) return;
         this.pararAmbiente();
         if (!nome) return;
-        const fonte = this.ctx.createBufferSource();
-        fonte.buffer = this.ruido;
+        const { ctx, mestre, ruido } = a;
+        const fonte = ctx.createBufferSource();
+        fonte.buffer = ruido;
         fonte.loop = true;
-        const filtro = this.ctx.createBiquadFilter();
+        const filtro = ctx.createBiquadFilter();
         // chuva no vidro: chiado mais agudo, sem o ronco grave do ventilador
         filtro.type = nome === 'chuva' ? 'bandpass' : 'lowpass';
         filtro.frequency.value = nome === 'ventilador' ? 380 : nome === 'ar' ? 900 : nome === 'chuva' ? 2600 : 1400;
         if (nome === 'chuva') filtro.Q.value = 0.5;
-        const ganho = this.ctx.createGain();
+        const ganho = ctx.createGain();
         ganho.gain.value = 0.0001;
-        ganho.gain.setTargetAtTime(nome === 'cafe' ? 0.03 : nome === 'chuva' ? 0.08 : 0.06, this.ctx.currentTime, 0.5);
-        fonte.connect(filtro).connect(ganho).connect(this.mestre!);
+        ganho.gain.setTargetAtTime(nome === 'cafe' ? 0.03 : nome === 'chuva' ? 0.08 : 0.06, ctx.currentTime, 0.5);
+        fonte.connect(filtro).connect(ganho).connect(mestre);
         fonte.start();
         this.amb = { fonte, ganho };
     }
 }
 
 export const som = new Som();
-
-export function useSomLigado(): boolean {
-    return useSyncExternalStore(
-        som.assinar,
-        () => som.ligado,
-        () => false,
-    );
-}
 
 /** Escolhe a deixa de um efeito {tipo: 'som'} pelo texto do roteiro. */
 export function deixaDoTexto(valor: string): Deixa | null {
@@ -231,9 +204,3 @@ export function ambienteDoTexto(valor: string): Ambiente {
     return null;
 }
 
-export function normalizar(s: string): string {
-    return s
-        .normalize('NFD')
-        .replace(/[̀-ͯ]/g, '')
-        .toLowerCase();
-}

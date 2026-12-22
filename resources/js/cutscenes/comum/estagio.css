@@ -202,17 +202,6 @@
     outline-offset: 2px;
 }
 
-.pp-som {
-    position: absolute;
-    right: 12px;
-    top: 12px;
-    z-index: 3;
-}
-
-.pp-som[aria-pressed='true'] {
-    border-color: #ffb23e;
-}
-
 .pp-pular {
     position: absolute;
     right: 24px;

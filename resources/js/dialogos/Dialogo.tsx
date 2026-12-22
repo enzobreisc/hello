@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'r
 import type { CSSProperties, KeyboardEvent as TeclaDoReact, ReactNode } from 'react';
 
 import { VisualmenteOculto } from '../componentes';
+import BotaoSom from '../cutscenes/comum/BotaoSom';
 import CartaoQuemFoi from './CartaoQuemFoi';
 import './dialogo.css';
 import Retrato from './retratos/Retrato';
@@ -337,6 +338,8 @@ function DialogoAtivo({
             </div>
 
             <div className="dialogo-barra">
+                {/* O único botão de som do jogo: vale para todas as cenas e fica aqui também durante a ida. */}
+                <BotaoSom />
                 <button
                     type="button"
                     className="dialogo-ferramenta"
