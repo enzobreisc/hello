@@ -19,7 +19,7 @@ import { Palco as PalcoFinal } from '..';
 import { Palco as PalcoPonteAsmSql } from '../../ponte_asm_sql';
 import { Palco as PalcoPonteSqlMd } from '../../ponte_sql_md';
 import { controleDev, useTempoDev } from '../comum/ida';
-import '../comum/fontes.css';
+import '../../../tema/fontes.css';
 
 interface No {
     id: string;

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 
-import './fontes.css';
+import '../../../tema/fontes.css';
 import './palco.css';
 import { casar, luzDaEmocao, type Reacoes } from './reacoes';
 import { ambienteDoTexto, deixaDoTexto, som, useSomLigado, type Ambiente, type Deixa } from './som';
