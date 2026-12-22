@@ -5,7 +5,15 @@ import type { ProgressoSalvo, Roteiro } from '../dialogos';
 import { useReduzirMovimento } from '../tema';
 import type { PropsCompartilhadas } from '../tipos';
 
-export default function Abertura({ roteiro, progresso }: { roteiro: Roteiro; progresso: ProgressoSalvo | null }) {
+export default function Abertura({
+    roteiro,
+    progresso,
+    primeiraFase,
+}: {
+    roteiro: Roteiro;
+    progresso: ProgressoSalvo | null;
+    primeiraFase: number;
+}) {
     const reduzirMovimento = useReduzirMovimento();
     const { jogador } = usePage<PropsCompartilhadas>().props;
 
@@ -19,7 +27,7 @@ export default function Abertura({ roteiro, progresso }: { roteiro: Roteiro; pro
                 reduzirMovimento={reduzirMovimento}
                 salvarProgresso={jogador !== null}
                 rotuloFinal="Começar Assembly"
-                onFim={() => router.visit('/fase/1')}
+                onFim={() => router.visit(`/fase/${primeiraFase}`)}
             />
         </div>
     );

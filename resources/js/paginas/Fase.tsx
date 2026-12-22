@@ -5,12 +5,11 @@ import type { FaseDoJogo } from '../tipos';
 
 interface Props {
     fase: FaseDoJogo;
-    total: number;
+    /** '/viagem/N' (viagem ou ponte) ou '/final'. */
+    proxima: string;
 }
 
-export default function Fase({ fase, total }: Props) {
-    const proxima = fase.numero < total ? `/viagem/${fase.numero}` : '/final';
-
+export default function Fase({ fase, proxima }: Props) {
     return (
         <Layout>
             <Head title={`Fase ${fase.numero}`} />
@@ -26,7 +25,7 @@ export default function Fase({ fase, total }: Props) {
                 ))}
             </ol>
             <Link href={proxima} className="botao secundario">
-                {fase.numero < total ? 'Viajar para a próxima época' : 'Ver o final'}
+                {proxima === '/final' ? 'Ver o final' : 'Viajar para a próxima época'}
             </Link>
         </Layout>
     );
