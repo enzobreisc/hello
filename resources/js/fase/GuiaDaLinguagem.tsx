@@ -19,13 +19,17 @@ export default function GuiaDaLinguagem({ linguagem, tarefa, abertoPorPadrao, gl
     const [aberto, setAberto] = useState(abertoPorPadrao);
     const [guia, setGuia] = useState<Guia | null>(null);
     const [estado, setEstado] = useState<'ocioso' | 'carregando' | 'falhou'>('ocioso');
+    // Sobe a cada "Tentar de novo": é o que faz a busca rodar outra vez.
+    const [rodada, setRodada] = useState(0);
 
     useEffect(() => {
         setAberto(abertoPorPadrao);
-    }, [abertoPorPadrao, tarefa]);
+        setGuia(null);
+        setEstado('ocioso');
+    }, [abertoPorPadrao, tarefa, linguagem]);
 
     useEffect(() => {
-        if (!aberto || guia !== null || estado !== 'ocioso') return;
+        if (!aberto || guia !== null) return;
         let vivo = true;
         setEstado('carregando');
         void buscar(linguagem, tarefa).then((g) => {
@@ -36,7 +40,7 @@ export default function GuiaDaLinguagem({ linguagem, tarefa, abertoPorPadrao, gl
         return () => {
             vivo = false;
         };
-    }, [aberto, guia, estado, buscar, linguagem, tarefa]);
+    }, [aberto, guia, buscar, linguagem, tarefa, rodada]);
 
     const glossario = [...glossarioDaTarefa, ...(guia?.glossario ?? [])].filter((t, i, a) => a.findIndex((x) => x.termo === t.termo) === i);
 
@@ -51,7 +55,7 @@ export default function GuiaDaLinguagem({ linguagem, tarefa, abertoPorPadrao, gl
             {estado === 'falhou' && (
                 <p className="aviso aviso-info" role="status">
                     O guia não abriu agora.{' '}
-                    <button type="button" className="aviso-acao" onClick={() => setEstado('ocioso')}>
+                    <button type="button" className="aviso-acao" onClick={() => setRodada((r) => r + 1)}>
                         Tentar de novo
                     </button>
                 </p>
