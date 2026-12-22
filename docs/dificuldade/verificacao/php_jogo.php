@@ -85,9 +85,10 @@ function mysql_query($sql) {
     if (!empty($ESTADO['db_falha'])) return false;
     $s = para_sqlite($sql);
     if ($s === false) return false;
+    $res = new Resultado();
+    if (!preg_match('/^\s*SELECT\b/i', $s)) { return @$BANCO->exec($s) ? $res : false; }   /* INSERT/UPDATE/DROP: só executa */
     $r = @$BANCO->query($s);
     if ($r === false) return false;
-    $res = new Resultado();
     while ($l = $r->fetchArray(SQLITE3_ASSOC)) {
         $linha = array(); $i = 0;
         foreach ($l as $k => $v) { $v = $v === null ? null : (string)$v; $linha[$k] = $v; $linha[$i++] = $v; }
