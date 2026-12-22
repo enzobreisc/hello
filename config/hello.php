@@ -1,5 +1,6 @@
 <?php
 
+use App\BancoDescartavel\CorretorSql;
 use App\Montador\CorretorAssembly;
 
 return [
@@ -21,6 +22,7 @@ return [
     */
     'corretores' => [
         1 => CorretorAssembly::class,
+        4 => CorretorSql::class,
     ],
 
     /* Quantidade de viagens entre épocas (a viagem N leva da fase N à N+1). */

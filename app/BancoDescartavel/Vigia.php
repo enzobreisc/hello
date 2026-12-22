@@ -3,9 +3,7 @@
 namespace App\BancoDescartavel;
 
 use RuntimeException;
-use Symfony\Component\Process\InputStream;
 use Symfony\Component\Process\PhpExecutableFinder;
-use Symfony\Component\Process\Process;
 
 /**
  * A segunda conexão. O jogador pode mudar o próprio statement_timeout com SET (até para 0), então
@@ -20,7 +18,14 @@ final class Vigia
 
     private string $sobra = '';
 
-    private function __construct(private readonly Process $processo, private readonly InputStream $entrada) {}
+    /**
+     * @param  resource  $processo
+     * @param  resource  $entrada
+     * @param  resource  $saida
+     */
+    private function __construct(private $processo, private $entrada, private $saida) {}
+
+    private bool $entradaFechada = false;
 
     public static function iniciar(Servidor $servidor, Esquema $esquema, int $totalMs): self
     {
@@ -47,20 +52,25 @@ final class Vigia
         if ($php === false) {
             throw new RuntimeException('Não achei o executável do PHP para o processo auxiliar.');
         }
-        $entrada = new InputStream;
-        $processo = new Process([$php, __DIR__.'/trabalhador.php', $modo]);
-        $processo->setInput($entrada);
-        $processo->setTimeout(null);
-        $entrada->write(json_encode($config, JSON_THROW_ON_ERROR)."\n");
-        $processo->start();
+        // proc_open direto: a largada de cada conexão precisa chegar na hora, sem depender de quem consulta o processo.
+        $processo = proc_open([$php, __DIR__.'/trabalhador.php', $modo], [0 => ['pipe', 'r'], 1 => ['pipe', 'w'], 2 => ['file', '/dev/null', 'w']], $pipes);
+        if (! is_resource($processo)) {
+            throw new RuntimeException('Não consegui abrir o processo auxiliar do banco descartável.');
+        }
+        fwrite($pipes[0], json_encode($config, JSON_THROW_ON_ERROR)."\n");
+        fflush($pipes[0]);
+        stream_set_blocking($pipes[1], false);
+        $entrada = $pipes[0];
+        $saida = $pipes[1];
 
-        return new self($processo, $entrada);
+        return new self($processo, $entrada, $saida);
     }
 
     public function enviar(string $linha): void
     {
-        if (! $this->entrada->isClosed()) {
-            $this->entrada->write($linha."\n");
+        if (! $this->entradaFechada) {
+            @fwrite($this->entrada, $linha."\n");
+            @fflush($this->entrada);
         }
     }
 
@@ -76,7 +86,7 @@ final class Vigia
                     return false;
                 }
             }
-            if (! $this->processo->isRunning()) {
+            if (! $this->rodando()) {
                 return false;
             }
             usleep(10_000);
@@ -102,7 +112,7 @@ final class Vigia
                 }
             }
             usleep(10_000);
-        } while (microtime(true) < $limite && $this->processo->isRunning());
+        } while (microtime(true) < $limite && $this->rodando());
         $this->novasLinhas();
         foreach ($this->eventos as $dado) {
             if (array_key_exists($chave, $dado)) {
@@ -136,27 +146,37 @@ final class Vigia
 
     public function parar(): void
     {
-        if (! $this->entrada->isClosed()) {
-            $this->entrada->close();
+        if (! $this->entradaFechada) {
+            $this->entradaFechada = true;
+            @fclose($this->entrada);
         }
         $limite = microtime(true) + 1.0;
-        while ($this->processo->isRunning() && microtime(true) < $limite) {
+        while ($this->rodando() && microtime(true) < $limite) {
             usleep(10_000);
         }
-        if ($this->processo->isRunning()) {
-            $this->processo->stop(0);
+        if ($this->rodando()) {
+            proc_terminate($this->processo, 9);
         }
+        $this->novasLinhas();
+        @fclose($this->saida);
+        proc_close($this->processo);
     }
 
     public function terminou(): bool
     {
-        return ! $this->processo->isRunning();
+        return ! $this->rodando();
+    }
+
+    private function rodando(): bool
+    {
+        return (bool) (proc_get_status($this->processo)['running'] ?? false);
     }
 
     /** @return list<array<string, mixed>> */
     private function novasLinhas(): array
     {
-        $this->sobra .= $this->processo->getIncrementalOutput();
+        $lido = @stream_get_contents($this->saida);
+        $this->sobra .= $lido === false ? '' : $lido;
         $novas = [];
         while (($pos = strpos($this->sobra, "\n")) !== false) {
             $texto = substr($this->sobra, 0, $pos);

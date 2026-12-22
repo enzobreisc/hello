@@ -149,6 +149,7 @@ if ($modo === 'compras') {
     $resultados = [];
     foreach ($cfg['compras'] as $compra) {
         $estado = 'confirmada';
+        $comecou = microtime(true);
         $sqlstate = null;
         $lido = null;
         try {
@@ -189,7 +190,7 @@ if ($modo === 'compras') {
                 // conexão perdida: o pai vê pelos resultados que faltam
             }
         }
-        $resultados[] = ['rotulo' => $compra['rotulo'], 'estado' => $estado, 'sqlstate' => $sqlstate, 'lido' => $lido];
+        $resultados[] = ['rotulo' => $compra['rotulo'], 'estado' => $estado, 'sqlstate' => $sqlstate, 'lido' => $lido, 'inicio' => $comecou];
     }
     dizer(['resultados' => $resultados]);
     exit(0);
