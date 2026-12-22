@@ -16,7 +16,7 @@ export class FalhaDeApi extends Error {
     }
 }
 
-function cookie(nome: string): string | null {
+export function cookie(nome: string): string | null {
     for (const parte of document.cookie.split('; ')) {
         const [chave, ...resto] = parte.split('=');
         if (chave === nome) {
@@ -63,12 +63,12 @@ async function post(url: string, corpo: unknown, aceitaStream = false): Promise<
     return { status: resposta.status, dados, cabecalhos: resposta.headers, corpo: null };
 }
 
-function mensagemDe(dados: Record<string, unknown>, padrao: string): string {
+export function mensagemDe(dados: Record<string, unknown>, padrao: string): string {
     const m = dados.mensagem ?? dados.message;
     return typeof m === 'string' && m !== '' ? m : padrao;
 }
 
-function falhaComum(status: number, dados: Record<string, unknown>, cabecalhos: Headers): FalhaDeApi {
+export function falhaComum(status: number, dados: Record<string, unknown>, cabecalhos: Headers): FalhaDeApi {
     if (status === 429) {
         const espera = Number.parseInt(cabecalhos.get('Retry-After') ?? '', 10);
         const segundos = Number.isFinite(espera) && espera > 0 ? espera : 30;

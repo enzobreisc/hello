@@ -128,6 +128,8 @@ export interface ProximaEtapa {
 /** Um passo do agente de IA: pensamento, chamada de ferramenta ou resposta. */
 export interface PassoDoAgente {
     n: number;
+    /** Qual pedido ao modelo (1 a 6) gerou este item; vários itens podem ser da mesma rodada. */
+    rodada?: number;
     tipo: 'pensamento' | 'ferramenta' | 'resposta';
     texto?: string;
     ferramenta?: string;
@@ -142,9 +144,17 @@ export interface ExecucaoDoAgente {
     tokens?: { entrada: number; saida: number };
     /** Custo em dólares; 0 no plano gratuito. */
     custo?: number;
-    /** Execução gravada (cota do dia esgotada). */
+    /** Execução gravada (sem chave no servidor ou cota do dia esgotada). */
     gravada?: boolean;
     concluida?: boolean;
+    /** Aviso do servidor sobre a gravação (`sem_chave`, `sem_cota`), em português. */
+    aviso?: string;
+    modelo?: string;
+    passosMax?: number;
+    /** Pedidos ao provedor que o jogador e todo mundo já gastaram hoje. */
+    cota?: { usados: number; limite: number; globalUsados: number; globalLimite: number };
+    /** `concluida`, `limite_de_passos`, `ferramenta_ausente` ou `erro`. */
+    estado?: string;
 }
 
 /** Resultado do SQL: tabela do jogador, plano do EXPLAIN e a mensagem de tempo. */

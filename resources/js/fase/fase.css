@@ -1387,3 +1387,41 @@
         max-height: none;
     }
 }
+
+/* ---------- partida do agente (fase de IA) ---------- */
+
+.fase-ia .partida {
+    margin-top: 14px;
+    border-top: 1px solid var(--ep-linha);
+    padding-top: 12px;
+}
+
+.fase-ia .partida-controles {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.fase-ia .partida-rotulo {
+    font-size: 14px;
+}
+
+.fase-ia .partida-pedido {
+    min-height: 44px;
+    padding: 0 12px;
+    border-radius: 8px;
+    border: 1px solid var(--ep-linha);
+    background: transparent;
+    color: inherit;
+    font: 400 14px var(--ep-fonte-codigo);
+}
+
+.fase-ia .partida-botoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.fase-ia .execucao-cota {
+    margin: 0 0 8px;
+}
