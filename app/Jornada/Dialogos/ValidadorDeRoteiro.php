@@ -295,7 +295,11 @@ class ValidadorDeRoteiro
         return $destinos;
     }
 
-    /** Todo nó é alcançável do início, não há ciclo e todo caminho termina. @param array<string, list<string>> $arestas */
+    /**
+     * Todo nó é alcançável do início, não há ciclo e todo caminho termina.
+     *
+     * @param  array<string, list<string>>  $arestas
+     */
     private function grafo(string $inicio, array $arestas): void
     {
         $estado = [];
