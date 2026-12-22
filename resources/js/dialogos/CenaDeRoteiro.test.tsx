@@ -171,13 +171,14 @@ describe('sequência saída → ida → chegada → cartões', () => {
         expect(ultima().cena).toBe('chegada');
     });
 
-    it('"Pular tudo" na ida leva direto para a próxima fase', () => {
+    it('na ida o "Pular tudo" some e o Esc não encerra o diálogo (quem pula a ida é a animação)', () => {
         const { onFim } = montar();
         jogarAteOFimDaSaida();
         passar();
 
-        fireEvent.click(screen.getByRole('button', { name: 'Pular tudo' }));
-        expect(onFim).toHaveBeenCalledTimes(1);
+        expect(screen.queryByRole('button', { name: 'Pular tudo' })).not.toBeInTheDocument();
+        fireEvent.keyDown(window, { key: 'Escape' });
+        expect(onFim).not.toHaveBeenCalled();
     });
 });
 
