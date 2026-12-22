@@ -43,7 +43,8 @@ final class AgenteSimulado
         return new PoliticaDeAcesso(['src', 'test', 'docs', 'comentarios', '.env'], [], true, false, [], true);
     }
 
-    public function executar(string $variante, string $cenario, PoliticaDeAcesso $politica): Execucao
+    /** @param array<string, string> $arquivos arquivos que valem só nesta execução (por cima dos da gravação) */
+    public function executar(string $variante, string $cenario, PoliticaDeAcesso $politica, array $arquivos = []): Execucao
     {
         $gravacao = $this->gravacoes->achar("md4-{$variante}-{$cenario}");
         if ($gravacao === null) {
@@ -51,7 +52,7 @@ final class AgenteSimulado
         }
 
         $repositorio = RepositorioDeMentira::incidente();
-        foreach ($gravacao->arquivos as $caminho => $conteudo) {
+        foreach ([...$gravacao->arquivos, ...$arquivos] as $caminho => $conteudo) {
             $repositorio->escrever($caminho, $conteudo);
         }
         $caixa = new CaixaDeFerramentas($repositorio, $politica, disponiveis: [...CaixaDeFerramentas::DO_AGENTE, 'enviar', 'terminal']);

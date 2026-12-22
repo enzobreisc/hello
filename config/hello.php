@@ -64,6 +64,9 @@ return [
         // Juiz por modelo: só acrescenta um comentário às mensagens; nunca muda aprovado/reprovado.
         'juiz_ativo' => (bool) env('AGENTES_JUIZ_ATIVO', true),
 
+        // Segundos que uma partida espera pela vez de reservar cota, antes de cair na gravação.
+        'espera_do_lock' => 5,
+
         // Pasta das execuções gravadas (JSON, versionadas).
         'gravacoes' => app_path('Agentes/Gravacoes'),
     ],

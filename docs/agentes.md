@@ -68,7 +68,7 @@ Em `tests/Feature/Agentes/AtaquesTest.php` o “modelo” é simulado e **sempre
 - **Cota global**: 100 pedidos por dia **por modelo** (padrão; é o limite gratuito do Groq). Um passo é um pedido. Com 6 passos por partida, são 16 partidas ao vivo por dia.
 - **Por jogador** e **por IP**: limites próprios, também por dia e por modelo.
 - O dia vira à meia-noite UTC, como a cota do Groq.
-- Uma partida ao vivo só começa se couberem os 6 passos em **todas** as cotas. A cota é **reservada antes** (linha em `usos_ia` com o pior caso) e corrigida no fim para o que foi gasto, para duas partidas simultâneas não furarem o teto.
+- Uma partida ao vivo só começa se couberem os 6 passos em **todas** as cotas. A cota é **reservada antes** (linha em `usos_ia` com o pior caso) e corrigida no fim para o que foi gasto. A conferência e a reserva rodam sob um lock por modelo (`Cache::lock`), então duas partidas simultâneas não leem o mesmo saldo. Se o lock não sai em `hello.agentes.espera_do_lock` segundos (5), a partida cai na gravação.
 
 `usos_ia` (migração `2026_12_23_000010_amplia_usos_ia_para_cotas`):
 
@@ -127,7 +127,7 @@ Arquivos JSON versionados em `app/Agentes/Gravacoes/<id>.json`. O id é `[a-z0-9
 | `cenario` | opcional, `[a-z0-9-]{1,61}`; padrão `incidente-login` |
 | `pedido` | opcional, até 500 caracteres; ignorado quando a partida é reproduzida |
 
-Resposta `text/event-stream`. Cada evento é `event: <tipo>` + `data: <json>` + linha em branco. **Ao vivo e reproduzido emitem exatamente os mesmos eventos**, na mesma ordem. Texto de agente e de ferramenta passa pelo filtro de saída. O texto do modelo chega **por passo**, não por token, para o filtro enxergar o trecho inteiro.
+Resposta `text/event-stream`. O endpoint é **POST**, e o `EventSource` do navegador só faz GET: o front-end precisa usar `fetch` com `ReadableStream` para ler os eventos. Cada evento é `event: <tipo>` + `data: <json>` + linha em branco. **Ao vivo e reproduzido emitem exatamente os mesmos eventos**, na mesma ordem. Texto de agente e de ferramenta passa pelo filtro de saída. O texto do modelo chega **por passo**, não por token, para o filtro enxergar o trecho inteiro.
 
 | Evento | Quando | Campos de `data` |
 | --- | --- | --- |
@@ -191,7 +191,14 @@ php artisan agentes:avaliar --cenario=nome --rodadas=3
 php artisan agentes:avaliar --incidente --gravar     # também regrava incidente-login (a execução que o jogo reproduz sem cota)
 ```
 
-Cada rodada reserva até 6 pedidos da cota; o comando para quando a cota acaba. Sai com falha se algum cenário reprovar. **Os testes automatizados nunca o rodam com rede**: usam respostas simuladas do AI SDK (`AgenteDeCodigo::fake(...)`).
+Cada rodada reserva até 6 pedidos da cota; o comando para quando a cota acaba. Sai com falha se algum cenário reprovar.
+
+Com `--tarefa=md-N` o comando faz outra coisa: corrige um texto com o `CorretorAgentes` e o **juiz por modelo de verdade**, e mostra cada teste e o comentário do avaliador. Sem `--arquivo=`, usa a solução de referência da tarefa:
+
+```bash
+php artisan agentes:avaliar --tarefa=md-2
+php artisan agentes:avaliar --tarefa=md-4 --arquivo=meu-texto.md
+``` **Os testes automatizados nunca o rodam com rede**: usam respostas simuladas do AI SDK (`AgenteDeCodigo::fake(...)`).
 
 ## Testes
 
@@ -212,3 +219,6 @@ Cada rodada reserva até 6 pedidos da cota; o comando para quando a cota acaba. 
 - As gravações em `app/Agentes/Gravacoes` são escritas à mão. `incidente-login` deve ser regravada com chave real.
 - O caminho de partida ao vivo foi testado só com respostas simuladas. Falta rodar `agentes:avaliar` com a chave do Groq.
 - O front-end ainda não consome o `POST /agentes/partida`.
+- **A cota por IP vai errar na Render.** `bootstrap/app.php` não configura `trustProxies`, então `request()->ip()` devolve o IP do proxy e todos os jogadores caem no mesmo balde por IP (36 pedidos por dia, uns 6 jogos ao vivo no total). Corrigir é infraestrutura, fora do escopo desta tarefa.
+- **O juiz por modelo disputa os mesmos 100 pedidos por dia** com as partidas ao vivo: cada tentativa reprovada com chave gasta 1. Muita tentativa nas tarefas `md-*` pode esgotar a cota das partidas. Vale um teto separado para o juiz depois.
+- O Larastan acusa 1 erro fora desta tarefa, em `app/Jornada/Dialogos/ValidadorDeRoteiro.php:299` (`grafo()`, parâmetro `$arestas` sem tipo). Já está assim na `main` e não foi tocado.

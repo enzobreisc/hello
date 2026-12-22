@@ -152,3 +152,27 @@ it('o comando para quando a cota acaba', function () {
     $this->artisan('agentes:avaliar')->expectsOutputToContain('Parei')->assertSuccessful();
     AgenteDeCodigo::assertNeverPrompted();
 });
+
+it('agentes:avaliar --tarefa corrige com o corretor e o juiz reais e mostra cada teste', function () {
+    config(['ai.providers.groq.key' => 'chave-de-teste-12345678', 'hello.agentes.modelo' => 'modelo-x']);
+    AgenteJuiz::fake([['comentario' => 'Revise o diff do pagamento.']])->preventStrayPrompts();
+
+    // A referência do md-2 não traz o diff do pagamento: três testes da etapa 3 falham e o juiz comenta.
+    $this->artisan('agentes:avaliar', ['--tarefa' => 'md-2'])
+        ->expectsOutputToContain('falhou')
+        ->expectsOutputToContain('Avaliador (IA): Revise o diff do pagamento.')
+        ->assertFailed();
+
+    expect(RegistroDeUso::first()->passos)->toBe(1);
+});
+
+it('agentes:avaliar --tarefa aceita um arquivo do jogador e recusa tarefa de outra fase', function () {
+    config(['ai.providers.groq.key' => 'chave-de-teste-12345678']);
+    AgenteJuiz::fake()->preventStrayPrompts();
+    $arquivo = tempnam(sys_get_temp_dir(), 'md');
+    file_put_contents($arquivo, (string) app(CatalogoDeTarefas::class)->tarefa('md-1')->extras['solucao']);
+
+    $this->artisan('agentes:avaliar', ['--tarefa' => 'md-1', '--arquivo' => $arquivo])->expectsOutputToContain('passou')->assertSuccessful();
+    $this->artisan('agentes:avaliar', ['--tarefa' => 'asm-1'])->expectsOutputToContain('Tarefa desconhecida')->assertFailed();
+    AgenteJuiz::assertNeverPrompted();
+});

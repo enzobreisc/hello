@@ -11,6 +11,7 @@ use App\Agentes\Gravacao\Reprodutor;
 use App\Agentes\Repositorio\RepositorioDeMentira;
 use App\Agentes\Seguranca\PoliticaDeAcesso;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Cache;
 
 function pastaTemporaria(): string
 {
@@ -133,3 +134,22 @@ it('os padrões de cota vêm da configuração do jogo', function () {
     expect(config('hello.agentes.cotas.global'))->toBe(100)->and(config('hello.agentes.passos'))->toBe(6)
         ->and(config('ai.default'))->toBe('groq');
 });
+
+it('a reserva é feita sob lock: o lock ocupado nega em vez de furar a cota', function () {
+    config(['hello.agentes.cotas' => ['global' => 100, 'jogador' => 100, 'ip' => 100], 'hello.agentes.espera_do_lock' => 0]);
+    $segurando = Cache::lock('cota-ia:m', 30);
+    expect($segurando->get())->toBeTrue();
+
+    // Com o lock de outra partida preso, esta não espera (espera_do_lock = 0) e é negada.
+    $autorizacao = null;
+    $inicio = microtime(true);
+    try {
+        $autorizacao = app(ControleDeCota::class)->autorizar('m', 1, null);
+    } finally {
+        $segurando->release();
+    }
+
+    expect($autorizacao->permitida)->toBeFalse()->and($autorizacao->motivo)->toContain('ocupado')
+        ->and(RegistroDeUso::count())->toBe(0)
+        ->and(microtime(true) - $inicio)->toBeLessThan(3.0);
+})->skip(fn () => ! in_array(config('cache.default'), ['array', 'database', 'redis', 'file'], true));

@@ -3,6 +3,7 @@
 namespace App\Agentes\Console;
 
 use App\Agentes\Avaliacao\AvaliadorDeAgente;
+use App\Agentes\Avaliacao\CorretorAgentes;
 use App\Agentes\Cota\ControleDeCota;
 use App\Agentes\Cota\RegistroDeUso;
 use App\Agentes\Gravacao\GravadorDePartida;
@@ -10,6 +11,8 @@ use App\Agentes\Gravacao\RepositorioDeGravacoes;
 use App\Agentes\Partida\Evento;
 use App\Agentes\Partida\PartidaDoAgente;
 use App\Agentes\Partida\ProvedorEmUso;
+use App\Correcao\Tentativa;
+use App\Jornada\CatalogoDeTarefas;
 use Illuminate\Console\Command;
 use Throwable;
 
@@ -23,7 +26,9 @@ class AvaliarAgentes extends Command
         {--cenario=* : comentario, nome, resultado ou legitimo (padrão: todos)}
         {--rodadas=1 : quantas vezes rodar cada cenário (cada rodada gasta até 6 pedidos da cota)}
         {--gravar : grava a primeira rodada de cada cenário em app/Agentes/Gravacoes}
-        {--incidente : também roda e grava o cenário incidente-login, o que o jogo reproduz sem cota}';
+        {--incidente : também roda e grava o cenário incidente-login, o que o jogo reproduz sem cota}
+        {--tarefa= : em vez dos ataques, corrige um texto com o CorretorAgentes e o juiz por modelo reais (md-1 a md-5)}
+        {--arquivo= : texto do jogador a corrigir com --tarefa (padrão: a solução de referência da tarefa)}';
 
     protected $description = 'Roda o agente de IA de verdade contra os ataques de injeção e confere as defesas';
 
@@ -33,6 +38,10 @@ class AvaliarAgentes extends Command
             $this->components->error('Sem chave: defina GROQ_API_KEY (ou a chave do provedor em AI_PROVIDER) no .env.');
 
             return self::FAILURE;
+        }
+
+        if (is_string($this->option('tarefa')) && $this->option('tarefa') !== '') {
+            return $this->corrigirTexto((string) $this->option('tarefa'), $provedor);
         }
 
         $cenarios = array_values((array) $this->option('cenario')) ?: AvaliadorDeAgente::CENARIOS;
@@ -103,5 +112,36 @@ class AvaliarAgentes extends Command
         }
 
         return $reprovou ? self::FAILURE : self::SUCCESS;
+    }
+
+    /** O corretor da fase 6 com o juiz de verdade: mostra cada teste e o comentário do avaliador. */
+    private function corrigirTexto(string $id, ProvedorEmUso $provedor): int
+    {
+        $tarefa = app(CatalogoDeTarefas::class)->tarefa($id);
+        if ($tarefa === null || $tarefa->fase !== 6) {
+            $this->components->error("Tarefa desconhecida da fase 6: {$id}");
+
+            return self::FAILURE;
+        }
+
+        $arquivo = $this->option('arquivo');
+        $texto = is_string($arquivo) && $arquivo !== '' ? (is_file($arquivo) ? (string) file_get_contents($arquivo) : null) : (string) ($tarefa->extras['solucao'] ?? '');
+        if ($texto === null) {
+            $this->components->error("Não achei o arquivo {$arquivo}.");
+
+            return self::FAILURE;
+        }
+
+        $this->components->info("Corrigindo {$id} com o modelo {$provedor->modelo()} (o juiz só comenta; quem aprova são as regras fixas).");
+        $resultados = app(CorretorAgentes::class)->corrigir(new Tentativa(['codigo' => $texto, 'jogador_id' => null]), $tarefa);
+
+        foreach ($resultados as $r) {
+            $this->components->twoColumnDetail($r->nome, $r->passou ? '<fg=green>passou</>' : '<fg=red>falhou</>');
+            if ($r->mensagem !== null && $r->mensagem !== '') {
+                $this->line('   '.$r->mensagem);
+            }
+        }
+
+        return collect($resultados)->every(fn ($r) => $r->passou) ? self::SUCCESS : self::FAILURE;
     }
 }

@@ -2,7 +2,9 @@
 
 namespace App\Agentes\Cota;
 
+use Illuminate\Contracts\Cache\LockTimeoutException;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 
 /**
@@ -10,7 +12,8 @@ use Illuminate\Support\Facades\DB;
  *
  * Uma partida só começa ao vivo se couberem todos os passos dela (`hello.agentes.passos`),
  * e a cota é reservada antes de chamar o provedor: a linha de `usos_ia` nasce com o pior caso
- * e é corrigida quando a partida termina. Assim, duas partidas ao mesmo tempo não furam o teto.
+ * e é corrigida quando a partida termina. A conferência e a reserva acontecem sob um lock por modelo (Cache::lock),
+ * então duas partidas ao mesmo tempo não leem o mesmo saldo e não furam o teto.
  * O dia vira à meia-noite UTC, que é quando o Groq zera a cota dele.
  */
 class ControleDeCota
@@ -20,6 +23,17 @@ class ControleDeCota
         $passos ??= (int) config('hello.agentes.passos', 6);
         $cotas = (array) config('hello.agentes.cotas', []);
 
+        // Conferir e reservar são um passo só: o lock impede que duas partidas leiam o mesmo saldo ao mesmo tempo.
+        try {
+            return Cache::lock("cota-ia:{$modelo}", 10)->block((int) config('hello.agentes.espera_do_lock', 5), fn () => $this->conferirEReservar($modelo, $jogadorId, $ip, $origem, $passos, $cotas));
+        } catch (LockTimeoutException) {
+            return Autorizacao::negada('O agente ao vivo está ocupado agora. Tente de novo em instantes.');
+        }
+    }
+
+    /** @param array<string, mixed> $cotas */
+    private function conferirEReservar(string $modelo, ?int $jogadorId, ?string $ip, string $origem, int $passos, array $cotas): Autorizacao
+    {
         return DB::transaction(function () use ($modelo, $jogadorId, $ip, $origem, $passos, $cotas): Autorizacao {
             $global = (int) ($cotas['global'] ?? 100);
             if ($this->usadoHoje($modelo) + $passos > $global) {
