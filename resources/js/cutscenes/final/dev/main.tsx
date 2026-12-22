@@ -1,5 +1,5 @@
 /**
- * Página de dev para rever cada palco isolado (viagens 3, 4, 5 e Final) e simular
+ * Página de dev para rever cada palco isolado (viagens 3, 4, 5, Final e as duas pontes) e simular
  * os eventos de nó do motor de diálogo. Não entra no jogo nem no build.
  */
 import { StrictMode, useEffect, useMemo, useState, type ComponentType } from 'react';
@@ -9,11 +9,15 @@ import finalJson from '../../../../../docs/dialogos/final.json?raw';
 import v3Json from '../../../../../docs/dialogos/viagem3.json?raw';
 import v4Json from '../../../../../docs/dialogos/viagem4.json?raw';
 import v5Json from '../../../../../docs/dialogos/viagem5.json?raw';
+import pasJson from '../../../../../docs/dialogos/ponte_asm_sql.json?raw';
+import psmJson from '../../../../../docs/dialogos/ponte_sql_md.json?raw';
 import type { CenaDoRoteiro, EfeitoDeNo, EventoDePalco, PalcoProps } from '../../palco';
 import { Palco as PalcoV3 } from '../../viagem3';
 import { Palco as PalcoV4 } from '../../viagem4';
 import { Palco as PalcoV5 } from '../../viagem5';
 import { Palco as PalcoFinal } from '..';
+import { Palco as PalcoPonteAsmSql } from '../../ponte_asm_sql';
+import { Palco as PalcoPonteSqlMd } from '../../ponte_sql_md';
 import { controleDev, useTempoDev } from '../comum/ida';
 import '../comum/fontes.css';
 
@@ -36,6 +40,8 @@ const PALCOS: Record<string, { nome: string; Palco: ComponentType<PalcoProps>; r
     viagem4: { nome: 'Viagem 4 · 2005 → 2015', Palco: PalcoV4, roteiro: JSON.parse(v4Json), duracao: 32 },
     viagem5: { nome: 'Viagem 5 · 2015 → 2026', Palco: PalcoV5, roteiro: JSON.parse(v5Json), duracao: 34 },
     final: { nome: 'Final · 2026', Palco: PalcoFinal, roteiro: JSON.parse(finalJson), duracao: 30 },
+    ponte_asm_sql: { nome: 'Ponte 1 · 1985 → 2005', Palco: PalcoPonteAsmSql, roteiro: JSON.parse(pasJson), duracao: 30 },
+    ponte_sql_md: { nome: 'Ponte 2 · 2005 → 2026', Palco: PalcoPonteSqlMd, roteiro: JSON.parse(psmJson), duracao: 32 },
 };
 
 const CENAS: CenaDoRoteiro[] = ['saida', 'ida', 'chegada', 'cartoes'];
