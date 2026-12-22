@@ -1,0 +1,38 @@
+/* Viagem 5 e Final: ponteiro de segundos do relógio de parede (pula de segundo em segundo). */
+.e26-segundos {
+    animation: e26-segundos 60s steps(60) infinite;
+}
+
+@keyframes e26-segundos {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+[data-reduzir] .e26-segundos {
+    animation-timing-function: steps(12);
+}
+
+/* aviso de mensagem que sobe no canto do monitor */
+.e26-aviso {
+    animation: e26-aviso 9s ease-in-out infinite;
+    opacity: 0;
+}
+
+@keyframes e26-aviso {
+    0%,
+    62%,
+    100% {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    68%,
+    90% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+[data-reduzir] .e26-aviso {
+    animation: none;
+}
