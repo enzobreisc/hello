@@ -1,11 +1,11 @@
-import Faixas from '../abertura/comum/Faixas';
-import Quadro from '../abertura/comum/Quadro';
-import Tunel from '../abertura/comum/Tunel';
-import { Disquete525, Relogio } from '../abertura/comum/objetos';
-import { sons } from '../abertura/comum/som';
-import { janela, janelaSuave, misturar } from '../abertura/comum/tempo';
-import { useIda } from '../abertura/comum/useIda';
-import { useMarcos } from '../abertura/comum/useMarcos';
+import Faixas from '../comum/Faixas';
+import Quadro from '../comum/Quadro';
+import Tunel from '../comum/Tunel';
+import { Disquete525, Relogio } from '../comum/objetos';
+import { sons } from '../comum/somAbertura';
+import { janela, janelaSuave, misturar } from '../comum/tempo';
+import { useIda } from '../comum/useIda';
+import { useMarcos } from '../comum/useMarcos';
 import Agencia, { JanelaHello, TELA_AGENCIA } from './Agencia';
 import { CD, Disquete35, JanelaBisel } from './objetos2000';
 

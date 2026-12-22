@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 
-import Quadro from './comum/Quadro';
-import Tela from './comum/Tela';
-import { PC1985, Teclado } from './comum/objetos';
+import Quadro from '../comum/Quadro';
+import Tela from '../comum/Tela';
+import { PC1985, Teclado } from '../comum/objetos';
 
 /**
  * Tela de espera enquanto o servidor acorda (docs/estrutura.md: "um PC antigo ligando e contando

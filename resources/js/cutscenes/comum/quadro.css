@@ -1,13 +1,6 @@
 /* Palcos da abertura e das viagens 1 e 2. Cores e medidas de design/tokens.css (sem identidade nova). */
 
-/* VT323 (SIL OFL 1.1, ver fontes/OFL.txt), hospedada no projeto e recortada para latim: terminais de 1985 e 1989. */
-@font-face {
-    font-family: 'VT323';
-    src: url('./fontes/VT323-Regular.woff2') format('woff2');
-    font-weight: 400;
-    font-style: normal;
-    font-display: swap;
-}
+/* A VT323 vem de tema/fontes.css (hospedada em public/fontes, licença em public/fontes/OFL.txt). */
 
 .hp-quadro {
     --hp-tinta: #101218;

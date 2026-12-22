@@ -1,4 +1,4 @@
-import { criarCena } from '../final/comum/adaptador';
+import { criarCena } from '../comum/adaptador';
 import type { Palco as TipoPalco } from '../palco';
 import Palco from './Palco';
 

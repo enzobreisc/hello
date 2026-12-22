@@ -1,13 +1,13 @@
-import '../abertura/comum/palco.css';
+import '../comum/quadro.css';
 
-import Figura from '../abertura/comum/Figura';
-import Laboratorio, { TELA_LAB } from '../abertura/comum/Laboratorio';
-import Tela from '../abertura/comum/Tela';
-import { Caderno } from '../abertura/comum/objetos';
-import Estagio, { useAlvos, type Foco } from '../final/comum/Estagio';
-import { useNumeroDoNo } from '../final/comum/ordem';
-import { PlacaDeObra } from '../final/comum/Tapume';
-import { comDirecao, useReacoes, type Direcao } from '../final/comum/reacoes';
+import Figura from '../comum/Figura';
+import Laboratorio, { TELA_LAB } from '../comum/Laboratorio';
+import Tela from '../comum/Tela';
+import { Caderno } from '../comum/objetos';
+import Estagio, { useAlvos, type Foco } from '../comum/Estagio';
+import { useNumeroDoNo } from '../comum/useNumeroDoNo';
+import { PlacaDeObra } from '../comum/Tapume';
+import { comDirecao, useReacoes, type Direcao } from '../comum/reacoes';
 import type { PalcoProps } from '../palco';
 import Loja2005, { type TelaDaLoja } from '../viagem3/Loja2005';
 import { Xerox } from '../viagem3/objetos';

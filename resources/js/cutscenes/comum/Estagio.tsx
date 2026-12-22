@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 
-import '../../../tema/fontes.css';
-import './palco.css';
+import '../../tema/fontes.css';
+import './estagio.css';
 import { casar, luzDaEmocao, type Reacoes } from './reacoes';
-import { ambienteDoTexto, deixaDoTexto, som, useSomLigado, type Ambiente, type Deixa } from './som';
+import { ambienteDoTexto, deixaDoTexto, som, useSomLigado, type Ambiente, type Deixa } from './somFinal';
 
 export const LARGURA = 1280;
 export const ALTURA = 800;

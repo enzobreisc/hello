@@ -1,10 +1,10 @@
 import { useRef } from 'react';
 
-import { cam } from '../final/comum/camera';
-import CenaDeIda, { type Legenda } from '../final/comum/CenaDeIda';
-import Estrada from '../final/comum/Estrada';
-import { entre, escrever, type Passo, type RoteiroDaIda } from '../final/comum/ida';
-import Tapume from '../final/comum/Tapume';
+import { cam } from '../comum/camera';
+import CenaDeIda, { type Legenda } from '../comum/CenaDeIda';
+import Estrada from '../comum/Estrada';
+import { entre, escrever, type Passo, type RoteiroDaIda } from '../comum/ida';
+import Tapume from '../comum/Tapume';
 import Loja2005 from '../viagem3/Loja2005';
 import Escritorio2026 from '../viagem5/Escritorio2026';
 import { Conversa } from '../viagem5/telas';

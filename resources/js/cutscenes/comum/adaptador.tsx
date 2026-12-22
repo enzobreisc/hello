@@ -1,7 +1,7 @@
 import type { ComponentType } from 'react';
 
-import type { CenaProps } from '../../CenaProps';
-import type { PalcoProps } from '../../palco';
+import type { CenaProps } from '../CenaProps';
+import type { PalcoProps } from '../palco';
 
 /**
  * Enquanto o motor de diálogo não monta o palco inteiro, a página de viagem usa

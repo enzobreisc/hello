@@ -1,9 +1,17 @@
-Copyright 2011, The VT323 Project Authors (peter.hull@oikoi.com)
+Fontes hospedadas em public/fontes, todas sob a SIL Open Font License, Version 1.1.
+O texto da licença está copiado abaixo uma vez só; os avisos de cada fonte vêm antes dele.
+Os arquivos LICENSE-*.txt ao lado são as cópias de cada pacote de origem.
 
-This Font Software is licensed under the SIL Open Font License, Version 1.1.
-This license is copied below, and is also available with a FAQ at:
-http://scripts.sil.org/OFL
+Space Grotesk (space-grotesk-*.woff2)
+    Copyright 2020 The Space Grotesk Project Authors (https://github.com/floriankarsten/space-grotesk)
 
+IBM Plex Mono (ibm-plex-mono-*.woff2)
+    Copyright 2017 IBM Corp. All rights reserved.
+
+VT323 (vt323-*.woff2)
+    Copyright 2011, The VT323 Project Authors (peter.hull@oikoi.com)
+
+Os arquivos .woff2 foram recortados para o alfabeto latino (pacotes @fontsource); o Font Software não foi alterado além disso.
 
 -----------------------------------------------------------
 SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007

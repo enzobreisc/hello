@@ -1,8 +1,8 @@
 import { useRef } from 'react';
 
-import { cam } from '../final/comum/camera';
-import CenaDeIda, { type Legenda } from '../final/comum/CenaDeIda';
-import { entre, escrever, type Passo, type RoteiroDaIda } from '../final/comum/ida';
+import { cam } from '../comum/camera';
+import CenaDeIda, { type Legenda } from '../comum/CenaDeIda';
+import { entre, escrever, type Passo, type RoteiroDaIda } from '../comum/ida';
 import Loja2005 from '../viagem3/Loja2005';
 import Coworking2015 from './Coworking2015';
 

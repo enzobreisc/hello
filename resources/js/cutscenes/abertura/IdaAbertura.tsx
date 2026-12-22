@@ -1,13 +1,13 @@
-import Faixas from './comum/Faixas';
-import Laboratorio, { TELA_LAB } from './comum/Laboratorio';
-import Quadro from './comum/Quadro';
-import Tela from './comum/Tela';
-import Tunel from './comum/Tunel';
-import { Caderno, CaixaFragil, Calendario, Caneca, Janela, PC1985, Planta, Relogio, Teclado } from './comum/objetos';
-import { sons } from './comum/som';
-import { digitado, janela, janelaSuave, limitar, misturar, misturarCor } from './comum/tempo';
-import { useIda } from './comum/useIda';
-import { useMarcos } from './comum/useMarcos';
+import Faixas from '../comum/Faixas';
+import Laboratorio, { TELA_LAB } from '../comum/Laboratorio';
+import Quadro from '../comum/Quadro';
+import Tela from '../comum/Tela';
+import Tunel from '../comum/Tunel';
+import { Caderno, CaixaFragil, Calendario, Caneca, Janela, PC1985, Planta, Relogio, Teclado } from '../comum/objetos';
+import { sons } from '../comum/somAbertura';
+import { digitado, janela, janelaSuave, limitar, misturar, misturarCor } from '../comum/tempo';
+import { useIda } from '../comum/useIda';
+import { useMarcos } from '../comum/useMarcos';
 
 /** Duração da ida da abertura, em segundos. */
 export const DURACAO_IDA_ABERTURA = 30;

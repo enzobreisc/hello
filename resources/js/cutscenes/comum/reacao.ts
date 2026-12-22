@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 
-import type { EfeitoDeNo, EventoDePalco } from '../../palco';
-import { somDoEfeito } from './som';
+import type { EfeitoDeNo, EventoDePalco } from '../palco';
+import { somDoEfeito } from './somAbertura';
 
 /** Ponto para onde a câmera olha (centro x, y no quadro 1280×800) e o zoom. */
 export interface Alvo {

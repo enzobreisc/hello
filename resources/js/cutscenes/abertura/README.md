@@ -10,23 +10,23 @@ Cada palco implementa `PalcoProps` (`../palco.ts`) e cobre os quatro momentos: `
 
 ## Como o palco reage ao diálogo
 
-`comum/reacao.ts` transforma o `EventoDePalco` em estado visual, uma vez por nó:
+`../comum/reacao.ts` transforma o `EventoDePalco` em estado visual, uma vez por nó:
 
 - **emoção** muda a luz da sala (`quente`, `fria`, `tensa` pulsando, `escura`, `suave`);
-- **falante** puxa a câmera um pouco na direção dele; personagens em cena "falam" (balanço curto); quando quem fala é o Hello, a tela brilha e reage à emoção sem repetir a fala (`comum/hello.ts`: `!!`, `???` tremendo, o cursor que encolhe, a memória);
+- **falante** puxa a câmera um pouco na direção dele; personagens em cena "falam" (balanço curto); quando quem fala é o Hello, a tela brilha e reage à emoção sem repetir a fala (`../comum/hello.ts`: `!!`, `???` tremendo, o cursor que encolhe, a memória);
 - **zoom** e **camera**: o texto livre do `valor` ("na margem do caderno", "no rosto dela", "enquadra os dois lado a lado") é casado por palavra-chave com os alvos de cada palco (`MapaDoPalco`);
 - **tremer**: tremor do quadro (Web Animations API); **piscar**: flash curto; **interjeicao**: texto grande que salta; **tela**: fusão de dia e noite; **objeto**: o objeto em destaque (folha do caderno, página do livro, disquete, pôster); **som**: efeito sintetizado, se o som estiver ligado;
 - marcos do roteiro (`ordem.ts`, gerado de `docs/dialogos/*.json`): o PC liga em `c12`, a Dalva entra em `s09`, a luz apaga em `s14`, a missão aparece no quadro em `c22` e assim por diante.
 
 ## Ida
 
-- `comum/useIda.ts`: relógio por `requestAnimationFrame`, com `dt` limitado (aba escondida não pula a cena). Chama `onIdaFim` uma única vez: no fim, no botão "Pular" ou com Esc.
-- Faixas de 48 e 112 px em `#07090D` com ano, `hello.ext`, frase de época, "Som" e "Pular" (`comum/Faixas.tsx`, `design/componentes.md` §8–9).
+- `../comum/useIda.ts`: relógio por `requestAnimationFrame`, com `dt` limitado (aba escondida não pula a cena). Chama `onIdaFim` uma única vez: no fim, no botão "Pular" ou com Esc.
+- Faixas de 48 e 112 px em `#07090D` com ano, `hello.ext`, frase de época, "Som" e "Pular" (`../comum/Faixas.tsx`, `design/componentes.md` §8–9).
 - **Movimento reduzido**: a ida mostra direto o quadro final, parado, com "Continuar" (que chama `onIdaFim`). Nas outras cenas, a câmera fica parada, as micro-animações param e o resto vira fade.
 
 ## Som
 
-Opcional e desligado por padrão. O botão "Som" é o gesto do jogador que cria o `AudioContext`; tudo é sintetizado em `comum/som.ts` (bipe, teclas, sininho, DTMF, sinal de ocupado, negociação do modem, chuva e ventoinha em laço). Não há arquivo de áudio.
+Opcional e desligado por padrão. O botão "Som" é o gesto do jogador que cria o `AudioContext`; tudo é sintetizado em `../comum/som.ts` (bipe, teclas, sininho, DTMF, sinal de ocupado, negociação do modem, chuva e ventoinha em laço). Não há arquivo de áudio.
 
 ## Registro
 
@@ -41,4 +41,4 @@ Capturas de cada momento: `docs/cenas/<palco>/`.
 
 ## Fonte
 
-`comum/fontes/VT323-Regular.woff2` (SIL OFL 1.1, `comum/fontes/OFL.txt`), recortada para latim, para os terminais de 1985 e 1989. Space Grotesk e IBM Plex Mono ainda não estão hospedadas no projeto: os palcos usam as pilhas de fallback dos tokens.
+A VT323 (SIL OFL 1.1) dos terminais de 1985 e 1989 vem de `tema/fontes.css`, hospedada em `public/fontes` com a licença em `public/fontes/OFL.txt`. Não há cópia da fonte dentro dos palcos.

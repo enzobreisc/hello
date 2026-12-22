@@ -1,5 +1,5 @@
 import type { Palco } from '../palco';
-import { comoCena } from '../abertura/comum/comoCena';
+import { comoCena } from '../comum/comoCena';
 import PalcoViagem1 from './PalcoViagem1';
 
 /** Palco completo da viagem 1 (contrato de ../palco.ts), usado pelo motor de diálogo. */

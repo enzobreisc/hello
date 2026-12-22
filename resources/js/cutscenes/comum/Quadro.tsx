@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 
-import './palco.css';
-import { alternarSom, aoMudarSom, somLigado } from './som';
+import '../../tema/fontes.css';
+import './quadro.css';
+import { alternarSom, aoMudarSom, somLigado } from './somAbertura';
 import type { Alvo, Luz } from './reacao';
 import { GERAL } from './reacao';
 

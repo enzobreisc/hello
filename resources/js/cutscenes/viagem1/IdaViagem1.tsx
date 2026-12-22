@@ -1,14 +1,14 @@
-import Faixas from '../abertura/comum/Faixas';
-import Laboratorio, { TELA_LAB } from '../abertura/comum/Laboratorio';
-import Quadro from '../abertura/comum/Quadro';
-import Tela from '../abertura/comum/Tela';
-import TelaTurbo from '../abertura/comum/TelaTurbo';
-import Tunel from '../abertura/comum/Tunel';
-import { Disquete525, PC1985, PC1989 } from '../abertura/comum/objetos';
-import { sons } from '../abertura/comum/som';
-import { janela, janelaSuave, misturar, misturarCor } from '../abertura/comum/tempo';
-import { useIda } from '../abertura/comum/useIda';
-import { useMarcos } from '../abertura/comum/useMarcos';
+import Faixas from '../comum/Faixas';
+import Laboratorio, { TELA_LAB } from '../comum/Laboratorio';
+import Quadro from '../comum/Quadro';
+import Tela from '../comum/Tela';
+import TelaTurbo from '../comum/TelaTurbo';
+import Tunel from '../comum/Tunel';
+import { Disquete525, PC1985, PC1989 } from '../comum/objetos';
+import { sons } from '../comum/somAbertura';
+import { janela, janelaSuave, misturar, misturarCor } from '../comum/tempo';
+import { useIda } from '../comum/useIda';
+import { useMarcos } from '../comum/useMarcos';
 
 export const DURACAO_IDA_VIAGEM1 = 32;
 

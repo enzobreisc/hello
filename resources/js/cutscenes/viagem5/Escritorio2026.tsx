@@ -2,8 +2,8 @@ import { useLayoutEffect, useRef, type ReactNode } from 'react';
 
 import devBruto from '../../../../design/svg/dev-2026.svg?raw';
 import quartoBruto from '../../../../design/svg/quarto-2026.svg?raw';
-import type { Alvos } from '../final/comum/Estagio';
-import { acertarRelogio, Camada, interiorDoSvg, pintarCeu, prepararQuarto } from '../final/comum/svg';
+import type { Alvos } from '../comum/Estagio';
+import { acertarRelogio, Camada, interiorDoSvg, pintarCeu, prepararQuarto } from '../comum/svg';
 import './cenas.css';
 
 const QUARTO = prepararQuarto(quartoBruto);

@@ -1,7 +1,7 @@
 import { useMemo, useRef } from 'react';
 
-import type { EfeitoDeNo, EventoDePalco } from '../../palco';
-import { normalizar } from './som';
+import type { EfeitoDeNo, EventoDePalco } from '../palco';
+import { normalizar } from './somFinal';
 
 /** O que o palco precisa saber do nó atual, já mastigado. */
 export interface Reacoes {

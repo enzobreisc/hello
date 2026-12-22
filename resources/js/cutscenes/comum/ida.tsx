@@ -1,6 +1,6 @@
 import { useEffect, useRef, useSyncExternalStore, type RefObject } from 'react';
 
-import { som, type Deixa } from './som';
+import { som, type Deixa } from './somFinal';
 
 /**
  * Motor das animações de 'ida'. A cena inteira é descrita em segundos, como

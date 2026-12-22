@@ -2,9 +2,9 @@ import { useRef } from 'react';
 
 import './ida.css';
 
-import { cam } from '../final/comum/camera';
-import CenaDeIda, { type Legenda } from '../final/comum/CenaDeIda';
-import { entre, escrever, type RoteiroDaIda } from '../final/comum/ida';
+import { cam } from '../comum/camera';
+import CenaDeIda, { type Legenda } from '../comum/CenaDeIda';
+import { entre, escrever, type RoteiroDaIda } from '../comum/ida';
 import Agencia2000 from './Agencia2000';
 import Loja2005 from './Loja2005';
 

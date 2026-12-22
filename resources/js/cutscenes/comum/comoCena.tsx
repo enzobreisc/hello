@@ -1,7 +1,7 @@
 import type { ComponentType } from 'react';
 
-import type { CenaProps } from '../../CenaProps';
-import type { Palco } from '../../palco';
+import type { CenaProps } from '../CenaProps';
+import type { Palco } from '../palco';
 
 /**
  * Adaptador para o contrato antigo de `cenas.ts` (CenaProps): mostra só a animação de 'ida'

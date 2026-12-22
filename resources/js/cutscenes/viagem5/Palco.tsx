@@ -1,7 +1,7 @@
 import type { PalcoProps } from '../palco';
-import Estagio, { useAlvos, type Foco } from '../final/comum/Estagio';
-import { useNumeroDoNo } from '../final/comum/ordem';
-import { useReacoes } from '../final/comum/reacoes';
+import Estagio, { useAlvos, type Foco } from '../comum/Estagio';
+import { useNumeroDoNo } from '../comum/useNumeroDoNo';
+import { useReacoes } from '../comum/reacoes';
 import Coworking2015 from '../viagem4/Coworking2015';
 import Escritorio2026, { type EstadoDeAgente } from './Escritorio2026';
 import Ida from './Ida';

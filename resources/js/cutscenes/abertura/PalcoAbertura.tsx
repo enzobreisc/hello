@@ -1,16 +1,16 @@
 import { useEffect } from 'react';
 
 import type { PalcoProps } from '../palco';
-import Figura from './comum/Figura';
-import FundoCalmo from './comum/FundoCalmo';
-import { telaDoHello } from './comum/hello';
-import Laboratorio, { TELA_LAB } from './comum/Laboratorio';
-import Quadro from './comum/Quadro';
-import type { MapaDoPalco } from './comum/reacao';
-import { useReacao } from './comum/reacao';
-import { laço } from './comum/som';
-import Tela from './comum/Tela';
-import { useSom } from './comum/Quadro';
+import Figura from '../comum/Figura';
+import FundoCalmo from '../comum/FundoCalmo';
+import { telaDoHello } from '../comum/hello';
+import Laboratorio, { TELA_LAB } from '../comum/Laboratorio';
+import Quadro from '../comum/Quadro';
+import type { MapaDoPalco } from '../comum/reacao';
+import { useReacao } from '../comum/reacao';
+import { laço } from '../comum/somAbertura';
+import Tela from '../comum/Tela';
+import { useSom } from '../comum/Quadro';
 import IdaAbertura from './IdaAbertura';
 import Loja from './Loja';
 import { passou } from './ordem';

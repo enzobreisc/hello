@@ -14,7 +14,7 @@ import viagem2Json from '../../../../../docs/dialogos/viagem2.json?raw';
 import type { CenaDoRoteiro, EfeitoDeNo, EventoDePalco, PalcoProps } from '../../palco';
 import { palcoDaViagem1 } from '../../viagem1';
 import { palcoDaViagem2 } from '../../viagem2';
-import { depuracao } from '../comum/depuracao';
+import { depuracao } from '../../comum/depuracao';
 import { palcoDaAbertura, EsperaDoServidor } from '../index';
 
 interface No {
