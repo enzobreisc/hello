@@ -1,7 +1,7 @@
 import type { ComponentType } from 'react';
 
-/** Épocas com canal próprio. As da versão 2 que faltam (2000, 2015) entram depois com o mesmo contrato. */
-export type EraDoCanal = 1985 | 1989 | 2005 | 2026;
+/** Épocas com canal próprio. As da versão 2 entram com o mesmo contrato: 1989 e 2000 já têm; 2015 vem depois. */
+export type EraDoCanal = 1985 | 1989 | 2000 | 2005 | 2026;
 
 export type TipoDeMensagem = 'demanda' | 'cobranca' | 'resposta' | 'elogio' | 'urgencia' | 'conversa';
 
@@ -25,7 +25,7 @@ export interface MensagemDeTarefa {
     tarefa: string; // "asm-1"
     etapa: 1 | 2 | 3 | null; // null: vale para a tarefa toda (abertura da conversa, resposta final)
     tipo: TipoDeMensagem;
-    canal: string; // "memorando", "bilhete", "telefone", "fax", "bbs", "listagem", "email", "mensageiro", "chat", "celular", "alerta"
+    canal: string; // "memorando", "bilhete", "telefone", "fax", "bbs", "listagem", "email", "mensageiro", "irc", "chat", "celular", "alerta"
     de: Remetente | { id: 'voce'; nome: string };
     assunto?: string;
     corpo: string; // texto simples; **negrito**, `código` e quebras de linha

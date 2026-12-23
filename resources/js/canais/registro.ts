@@ -2,6 +2,7 @@ import type { ComponentType } from 'react';
 
 import { Canal1985, Notificacao1985 } from './1985';
 import { Canal1989, Notificacao1989 } from './1989';
+import { Canal2000, Notificacao2000 } from './2000';
 import { Canal2005, Notificacao as Balao2005 } from './2005';
 import { programaDe } from './2005/conversa';
 import { Canal2026, Notificacao as Aviso2026 } from './2026';
@@ -37,11 +38,12 @@ export interface CanalDaEra {
 
 /**
  * Um canal por época. Cada um cumpre o contrato `Canal` de tipos.ts e exporta a própria Notificacao. Época sem linha
- * aqui (as da versão 2, por enquanto) usa o canal geral, que lê as mesmas mensagens com as cores e a fonte dela.
+ * aqui (1989 e 2015, por enquanto) usa o canal geral, que lê as mesmas mensagens com as cores e a fonte dela.
  */
 const CANAIS: Partial<Record<EraDoCanal, { Canal: Canal; Notificacao: ComponentType<NotificacaoProps> }>> = {
     1985: { Canal: Canal1985, Notificacao: Notificacao1985 },
     1989: { Canal: Canal1989, Notificacao: Notificacao1989 },
+    2000: { Canal: Canal2000, Notificacao: Notificacao2000 },
     2005: { Canal: Canal2005, Notificacao: Notificacao2005 },
     2026: { Canal: Canal2026, Notificacao: Notificacao2026 },
 };

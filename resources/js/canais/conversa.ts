@@ -53,5 +53,5 @@ export function comRespostasDoJogador(mensagens: readonly MensagemDeTarefa[], re
 }
 
 export function ehEraDoCanal(era: number): era is EraDoCanal {
-    return era === 1985 || era === 1989 || era === 2005 || era === 2026;
+    return era === 1985 || era === 1989 || era === 2000 || era === 2005 || era === 2026;
 }
