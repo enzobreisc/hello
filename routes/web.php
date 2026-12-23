@@ -11,14 +11,23 @@ use App\Dificuldade\Http\ModoController;
 use App\Dificuldade\Http\SolucaoController;
 use App\Http\Middleware\HandleInertiaRequests;
 use App\Jornada\Dialogos\Http\ProgressoController;
+use App\Jornada\Http\CabecalhosDeSeguranca;
+use App\Jornada\Http\LimitesDeUso;
 use App\Jornada\Http\PaginasController;
 use App\Jornada\Http\PistaController;
+use Illuminate\Contracts\Http\Kernel;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
 use Illuminate\Session\Middleware\StartSession;
 use Illuminate\Support\Facades\Route;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
+
+LimitesDeUso::registrar();
+
+// Cabeçalhos de segurança em TODA resposta, até a de um endereço que não existe, a de "não autenticado" (401),
+// a de limite (429) e a de CSRF (419): por isso o middleware é global, e não de grupo de rotas.
+app(Kernel::class)->pushMiddleware(CabecalhosDeSeguranca::class);
 
 // Ping leve do front-end (a tela de espera do servidor, em cutscenes/abertura): sem sessão, cookie, Inertia
 // nem banco. Só prova que o Laravel acordou e responde. Fica em /saude; o /up do framework é o do deploy.
@@ -44,7 +53,7 @@ Route::get('/final', [PaginasController::class, 'final'])->name('final');
 Route::get('/modo', [ModoController::class, 'mostrar'])->name('modo');
 Route::post('/modo', [ModoController::class, 'atualizar'])->middleware('throttle:60,1')->name('modo.atualizar');
 
-Route::post('/visitante', [VisitanteController::class, 'entrar'])->middleware('throttle:20,1')->name('visitante.entrar');
+Route::post('/visitante', [VisitanteController::class, 'entrar'])->middleware('throttle:visitantes')->name('visitante.entrar');
 Route::post('/sair', [VisitanteController::class, 'sair'])->name('sair');
 
 // Contas. O limite por minuto é da rota; o de erros de senha (por e-mail e IP) é da classe Entrada.
@@ -56,11 +65,11 @@ Route::get('/entrar/escolher', [EntradaController::class, 'escolha'])->name('ent
 Route::post('/entrar/escolher', [EntradaController::class, 'decidir'])->middleware('throttle:20,1')->name('entrar.decidir');
 
 Route::post('/tarefas/{tarefa}/tentativas', [TentativaController::class, 'store'])
-    ->middleware(['auth', 'throttle:30,1'])
+    ->middleware(['auth', 'throttle:tentativas'])
     ->name('tentativas.store');
 
 Route::post('/tarefas/{tarefa}/pistas', [PistaController::class, 'store'])
-    ->middleware(['auth', 'throttle:20,1'])
+    ->middleware(['auth', 'throttle:pistas'])
     ->name('pistas.store');
 
 Route::post('/tarefas/{tarefa}/solucao', [SolucaoController::class, 'store'])
@@ -78,7 +87,7 @@ Route::post('/roteiros/{roteiro}/progresso', [ProgressoController::class, 'store
 
 // Partida do agente de IA (fase 6) em streaming. Cada partida ao vivo gasta cota do provedor: limite curto por minuto.
 Route::post('/agentes/partida', [PartidaController::class, 'store'])
-    ->middleware(['auth', 'throttle:6,1'])
+    ->middleware(['auth', 'throttle:agentes'])
     ->name('agentes.partida');
 
 // Ranking e perfis. A leitura é aberta a todos (só apelido e números); mudar o próprio perfil exige jogador.
