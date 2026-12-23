@@ -36,9 +36,10 @@ export function endurecer(escopo: Escopo): void {
     const semCodigoDinamico = function () {
         throw new EvalError('Código dinâmico (eval, new Function) está bloqueado neste executor.');
     };
+    // Lidos antes de trocar o global Function (senão seria o protótipo do bloqueio).
+    const protos = [Function.prototype, Object.getPrototypeOf(async function () {}), Object.getPrototypeOf(function* () {}), Object.getPrototypeOf(async function* () {})];
     definir(escopo, 'eval', semCodigoDinamico);
     definir(escopo, 'Function', semCodigoDinamico);
-    const protos = [Function.prototype, Object.getPrototypeOf(async function () {}), Object.getPrototypeOf(function* () {}), Object.getPrototypeOf(async function* () {})];
     for (const proto of protos) {
         try {
             Object.defineProperty(proto, 'constructor', { value: semCodigoDinamico, writable: false, configurable: false });
