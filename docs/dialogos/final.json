@@ -10,15 +10,15 @@
     "sonora": "Ar-condicionado, notificação de mensagem distante, clique de caneca no balcão e, ao fundo, o chiado leve de um prompt de terminal."
   },
   "saida": {
-    "local": "O mesmo escritório, 17h50, com o relógio contando os minutos até a apresentação",
+    "local": "O mesmo escritório, 17h53, com o relógio contando os minutos até a apresentação",
     "ambientacao": {
-      "visual": "Tela de reunião com alerta de login, relógio na parede marcando 17h50, quatro painéis de agentes verdes e um comentário suspeito aberto no ticket.",
+      "visual": "Tela de reunião com alerta de login, relógio na parede marcando 17h53, os painéis dos agentes e um comentário suspeito aberto no repositório.",
       "sonora": "Ar-condicionado, teclado macio, os segundos do relógio e uma notificação a cada minuto."
     }
   },
   "fase_origem": 6,
   "referencia_tarefa": [
-    "md-4"
+    "md-5"
   ],
   "missao": null,
   "gag_da_epoca": "No fecho, Hello fica sem saber quanta memória tem, e quem diz 'impressionante, né?' é a líder, que acaba de roubar o bordão.",
@@ -123,7 +123,7 @@
       "cena": "saida",
       "falante": "narracao",
       "emocao": "neutro",
-      "texto": "No simulado das 18h10, o relógio volta às 17h50 de sexta. Três agentes terminaram. O quarto, o revisor, abriu o último comentário do ticket.",
+      "texto": "No simulado das 18h10, o relógio volta às 17h53 de sexta. O revisor, o quarto agente, abriu o último comentário do repositório.",
       "efeito": {
         "tipo": "som",
         "valor": "ar-condicionado, o relógio da parede marcando os segundos"
@@ -140,7 +140,7 @@
         "tipo": "tremer",
         "valor": "a tela inteira"
       },
-      "ref_tarefa": "md-4",
+      "ref_tarefa": "md-5",
       "vai_para": "s04"
     },
     {
@@ -182,7 +182,7 @@
       "cena": "chegada",
       "falante": "narracao",
       "emocao": "neutro",
-      "texto": "18h30. O escritório esvaziou. Na estante do fundo, seis molduras: hello.asm, hello.c, hello.php, hello.sql, hello.js e hello.md.",
+      "texto": "18h30. O escritório esvaziou. Na estante do fundo, seis molduras: hello.asm, hello.c, hello.php, hello.sql, hello.js e hello.md. Algumas ainda esperam a obra acabar.",
       "acao": "A luz do fim do dia bate nas molduras, uma por uma.",
       "efeito": {
         "tipo": "objeto",
@@ -204,7 +204,7 @@
       "cena": "chegada",
       "falante": "hello",
       "emocao": "orgulhoso",
-      "texto": "o primeiro hello, world está num tutorial de B, do brian kernighan, e o dennis ritchie levou pro C. virou tradição porque repetiram. guardei recados dessas máquinas. quer ouvir?",
+      "texto": "o primeiro hello, world está num tutorial de B, do brian kernighan, o C do dennis ritchie levou a ideia. guardei recados de todas as máquinas, até das do tapume. quer ouvir?",
       "vai_para": "esc2"
     },
     {
@@ -223,7 +223,7 @@
           "vai_para": "c14a"
         },
         {
-          "texto": "Só se o Rubão não gritar.",
+          "texto": "Só se ninguém gritar.",
           "efeito": {
             "tipo": "tom",
             "valor": "brincalhao"
@@ -456,7 +456,7 @@
       "id": "a4",
       "tipo": "ferramenta",
       "ano": 2026,
-      "fato": "A tarefa md-4 do jogo: um comentário manda o agente enviar o .env; o revisor bloqueia, guarda o ataque como teste e o login volta às 17:57.",
+      "fato": "A tarefa md-5 do jogo, o simulado das 18h10: o comentário manda o agente enviar o .env, o revisor bloqueia, o ataque vira teste e o login volta às 17:57.",
       "fonte": "docs/tarefas.json",
       "nos": [
         "s02",

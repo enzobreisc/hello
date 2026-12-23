@@ -224,10 +224,10 @@
       "cena": "chegada",
       "falante": "narracao",
       "emocao": "neutro",
-      "texto": "Maio de 2005. Primeiro emprego, numa loja virtual de utensílios. O celular vibra: \"SISTEMA PARADO. CLIENTE LIGANDO. DIA DOS NAMORADOS VEM AÍ. VENHA.\"",
+      "texto": "Maio de 2005. Primeiro emprego, numa loja virtual de utensílios. A janela do mensageiro pisca: \"SISTEMA PARADO. CLIENTE LIGANDO. O DIA DOS NAMORADOS VEM AÍ. VENHA.\"",
       "efeito": {
         "tipo": "som",
-        "valor": "vibração de celular na mesa, ventilador de teto"
+        "valor": "aviso de mensagem no monitor, ventilador de teto"
       },
       "vai_para": "c03"
     },

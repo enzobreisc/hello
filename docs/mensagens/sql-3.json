@@ -11,7 +11,7 @@
       "papel": "dona da loja, chefe",
       "cor": "#7CCB8A"
     },
-    "corpo": "Marlene diz:\nmeu bem! a tela de PEDIDOS ABERTOS está **lenta**\no atendimento usa o dia inteiro e hoje começou a semana do Dia dos Namorados\nele lê a tabela INTEIRA pra mostrar 20 linhas, o Gustavo falou\nconserta antes que o telefone toque!!",
+    "corpo": "Marlene diz:\nmeu bem! a tela de PEDIDOS ABERTOS está **lenta**\no atendimento usa o dia inteiro e hoje começou a semana do Dia dos Namorados\nele lê a tabela INTEIRA pra mostrar 20 linhas, o Gustavo falou\no Gustavo já apostou um café que a saída é pôr índice em TODAS as colunas\nconserta antes que o telefone toque!!",
     "anexos": [
       {
         "tipo": "log",
@@ -52,7 +52,7 @@
       "papel": "DBA aposentado, mentor",
       "cor": "#B49CE8"
     },
-    "corpo": "Anselmo diz:\nPlano antes de índice. Leia o **EXPLAIN**: ele conta o que o banco pretende fazer.\nSe aparece Seq Scan, ele vai ler tudo. Se aparece Sort, ele ordena à parte.\nO gerente só acredita quando vê o plano mudar. Eu também.",
+    "corpo": "Anselmo diz:\nPlano antes de índice. Leia o **EXPLAIN**: ele conta o que o banco pretende fazer.\nSe aparece Seq Scan, ele vai ler tudo. Se aparece Sort, ele ordena à parte.\nA dona da loja só acredita quando vê o plano mudar. Eu também.",
     "hora": "09:20",
     "pedido": "Faça o plano da lista de abertos deixar de ter Seq Scan e Sort, com o mesmo resultado.",
     "respostas": [
@@ -80,7 +80,7 @@
       "papel": "dona da loja, chefe",
       "cor": "#7CCB8A"
     },
-    "assunto": "A tela ganhou mais duas coisas",
+    "assunto": "A tela ganhou mais três coisas",
     "corpo": "Meu bem, o atendimento adorou, mas agora quer **mais**. Querem a lista dos mais recentes primeiro, a terceira página e os pedidos de um cliente só.\n\nSe cada uma ficar lenta, é a mesma reclamação de novo.\n\nMarlene",
     "anexos": [
       {
