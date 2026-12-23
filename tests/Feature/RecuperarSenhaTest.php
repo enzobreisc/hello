@@ -163,4 +163,11 @@ describe('esqueci a senha', function () {
         $m = new EmailDeRecuperacao('Bia', 'http://localhost/senha/nova/abc', 30);
         $m->assertSeeInText('Olá, Bia.')->assertSeeInText('http://localhost/senha/nova/abc')->assertSeeInText('30 minutos')->assertSeeInText('vale uma vez só');
     });
+
+    it('produção: o envio por API HTTP (Resend) monta só com variáveis de ambiente', function () {
+        // O Render gratuito bloqueia SMTP de saída (25, 465 e 587); a API HTTP sai pela 443.
+        config(['mail.default' => 'resend', 'services.resend.key' => 're_chave_de_mentira']);
+
+        expect(get_class(app('mail.manager')->mailer('resend')->getSymfonyTransport()))->toContain('Resend');
+    });
 });

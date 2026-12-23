@@ -28,7 +28,7 @@ A escolha pendente fica na sessão (conta e visitante, nunca vindos do pedido), 
 
 ## Esqueci a senha
 
-1. A pessoa digita o e-mail em `/senha/esqueci`. A tela responde sempre "Se houver uma conta com este e-mail, mandamos um link…", com o mesmo status e o mesmo redirecionamento. O trabalho (procurar a conta, gravar o token, mandar o e-mail) roda **depois** da resposta (`defer`), então o tempo também não denuncia se a conta existe.
+1. A pessoa digita o e-mail em `/senha/esqueci`. A tela responde sempre "Se houver uma conta com este e-mail, mandamos um link…", com o mesmo status e o mesmo redirecionamento. O trabalho (procurar a conta, gravar o token, mandar o e-mail) roda depois de a resposta ser montada (`defer`). Com PHP-FPM, que fecha a conexão antes, o tempo também não denuncia se a conta existe; com o `artisan serve` do desenvolvimento a conexão só fecha no fim, e o tempo pode variar. Ainda não há `Dockerfile`: quando houver, usar PHP-FPM (ou equivalente que feche a conexão cedo).
 2. Se a conta existe, nasce um token de 64 caracteres aleatórios. O banco guarda só o SHA-256 dele em `recuperacoes_de_senha` (com essa entropia um hash rápido basta e deixa buscar pelo índice). Um pedido novo apaga os anteriores: só o último link vale.
 3. O link `/senha/nova/{token}` vale **30 minutos** e serve **uma vez**. Trocar a senha apaga o token, troca o `remember_token` e apaga as sessões abertas da conta em qualquer navegador; a pessoa entra de novo com a senha nova. Erro de digitação na senha nova não gasta o link.
 4. Limites: 5 pedidos por IP a cada 15 minutos (depois, 429, que não depende de a conta existir) e 3 e-mails por endereço por hora (depois, a mesma resposta, mas nada é enviado). As rotas também têm 10 por minuto.
@@ -38,19 +38,17 @@ Código em `app/Contas/RecuperacaoDeSenha.php`, `EmailDeRecuperacao.php` e `Http
 ### Envio de e-mail
 
 - **Desenvolvimento e testes:** `MAIL_MAILER=log`. O e-mail vai para `storage/logs/laravel.log`, com o link. Nada sai da máquina.
-- **Produção, custo zero:** qualquer serviço com SMTP grátis e sem cartão. O testado na documentação é o **Brevo** (300 e-mails por dia no plano gratuito, cadastro sem cartão). Basta configurar as variáveis no Render:
+- **Produção, custo zero: API HTTP, não SMTP.** O plano gratuito do Render bloqueia SMTP de saída nas portas 25, 465 e 587 desde setembro de 2025 ([aviso do Render](https://render.com/changelog/free-web-services-will-no-longer-allow-outbound-traffic-to-smtp-ports), [conexões de saída](https://render.com/docs/outbound-connections)). A conexão não falha na hora: fica esperando até estourar o tempo. Por isso o jogo já vem com o transporte `resend` do Laravel (pacote `resend/resend-php`), que manda pela API HTTP na porta 443. O plano gratuito do Resend é **sugerido, não testado**: nenhum e-mail de verdade foi enviado nesta etapa. Confira no site dele, antes de criar a conta, que o plano grátis continua sem cartão. No painel do Render:
 
   ```
-  MAIL_MAILER=smtp
-  MAIL_HOST=smtp-relay.brevo.com
-  MAIL_PORT=587
-  MAIL_USERNAME=<login SMTP do Brevo>
-  MAIL_PASSWORD=<chave SMTP do Brevo>
-  MAIL_FROM_ADDRESS=<remetente verificado no Brevo>
+  MAIL_MAILER=resend
+  RESEND_API_KEY=<chave da API do Resend>
+  MAIL_FROM_ADDRESS=<remetente de um domínio verificado no Resend>
   MAIL_FROM_NAME="hello.*"
   ```
 
-  O remetente precisa ser verificado no painel do serviço. A chave SMTP é segredo: só no painel do Render, nunca no repositório.
+  O remetente precisa ser de um domínio verificado. Sem domínio próprio, o Resend só entrega para o e-mail do dono da conta, o que serve para testar e não serve para os jogadores. A chave é segredo: só no painel do Render, nunca no repositório.
+- Se o jogo sair do Render, qualquer SMTP grátis serve só mudando as variáveis (`MAIL_MAILER=smtp`, `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD`).
 - O e-mail sai na própria requisição (o plano gratuito não tem worker), depois da resposta. Se o serviço estiver fora do ar, o erro vai para o log e a pessoa pode pedir de novo.
 
 ## Segurança
@@ -63,7 +61,7 @@ Código em `app/Contas/RecuperacaoDeSenha.php`, `EmailDeRecuperacao.php` e `Http
 | CSRF | Middleware do Laravel nas rotas de conta. O teste liga a verificação de verdade (o Laravel a pula em testes) e confere o 419 | › CSRF |
 | Contas duplicadas | E-mail em minúsculas e sem espaços antes de validar e de buscar (o índice único do PostgreSQL diferencia maiúsculas). O índice único segura duas criações simultâneas | `ContasTest` |
 | Senha | Hash bcrypt (cast `hashed`), de 8 a 72 caracteres (o bcrypt ignora o que passa de 72), nunca volta nas props nem nas respostas. Ao virar conta, o cookie "lembrar" do visitante é trocado |  |
-| Recuperar senha | Resposta idêntica com e sem conta (e trabalho depois da resposta); token de uso único guardado só como SHA-256; validade de 30 minutos; pedido novo invalida o anterior; senha nova derruba sessões e "lembrar"; 5 pedidos por IP em 15 min e 3 e-mails por endereço por hora | `RecuperarSenhaTest` |
+| Recuperar senha | Resposta idêntica com e sem conta; token de uso único guardado só como SHA-256; validade de 30 minutos; pedido novo invalida o anterior; senha nova derruba sessões e "lembrar"; 5 pedidos por IP em 15 min e 3 e-mails por endereço por hora | `RecuperarSenhaTest` |
 | Apagar sem querer | `POST /sair` de visitante sem `apagar` é recusado no servidor, não só no botão | `ContasTest` › sair |
 
 ## Limitações conhecidas
