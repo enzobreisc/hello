@@ -163,7 +163,9 @@ describe('Canal de 2005: Papo (mensageiro)', () => {
         expect(conversa()).toHaveTextContent('VC VIU O E-MAIL');
         expect(conversa()).not.toHaveTextContent('está digitando');
         expect(conversa()).toHaveClass('c5-sacode');
-        expect(screen.getByRole('status', { name: '' })).toHaveTextContent('Mensagem de Dona Marlene');
+        // A conversa vem para a frente; o balão da bandeja fica para e-mail e torpedo.
+        expect(screen.queryByText('Mensagem de Dona Marlene')).toBeNull();
+        expect(screen.getByRole('button', { name: 'Papo (1)' })).toHaveAttribute('aria-pressed', 'true');
 
         act(() => vi.advanceTimersByTime(TEMPO_SACUDIDA));
         expect(conversa()).not.toHaveClass('c5-sacode');
@@ -175,7 +177,6 @@ describe('Canal de 2005: Papo (mensageiro)', () => {
         act(() => vi.advanceTimersByTime(TEMPO_DIGITANDO));
         expect(conversa()).toHaveClass('c5-pisca');
         expect(conversa()).not.toHaveClass('c5-sacode');
-        expect(document.querySelector('.c5-balao')).toHaveClass('c5-balao--fade');
         expect(screen.getByTestId('canal-2005')).toHaveClass('c5--reduzido');
     });
 

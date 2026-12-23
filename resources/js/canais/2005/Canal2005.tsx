@@ -100,7 +100,7 @@ export default function Canal2005(props: CanalProps) {
         }
     }, [ativaId, programaDoId, contatoDe, mensagens]);
 
-    // Chegada: no mensageiro a pessoa digita antes; o aviso da bandeja sobe quando a mensagem aparece.
+    // Chegada: e-mail e torpedo sobem o aviso da bandeja; no mensageiro a pessoa digita antes e a conversa vem para a frente.
     useEffect(() => {
         const nova = novaId ? mensagens.find((m) => m.id === novaId) : undefined;
         if (!nova || ehDoJogador(nova)) {
@@ -114,7 +114,7 @@ export default function Canal2005(props: CanalProps) {
             timers.push(
                 window.setTimeout(() => {
                     setDigitandoId(null);
-                    setAviso(nova.id);
+                    // Sem balão: a conversa já está aberta na frente, e o balão cobriria as respostas.
                     if (chamaAtencao(nova)) {
                         setSacudir((n) => n + 1);
                         setJanela('conversa');
