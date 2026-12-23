@@ -1,0 +1,58 @@
+html,
+body {
+    margin: 0;
+    background: #07090d;
+    color: #f2f0e8;
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+}
+
+.bancada {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    height: 100vh;
+}
+
+.bancada-barra {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 14px;
+    padding: 8px 14px;
+    font-size: 13px;
+    border-bottom: 1px solid #343846;
+    background: #101218;
+}
+
+.bancada-barra button,
+.bancada-barra select,
+.bancada-barra input {
+    font: inherit;
+    color: inherit;
+    background: #1c1f28;
+    border: 1px solid #343846;
+    border-radius: 4px;
+    padding: 4px 8px;
+}
+
+.bancada-barra label {
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+}
+
+.bancada-origem,
+.bancada-registro {
+    font-family: 'IBM Plex Mono', monospace;
+    color: #b9bcc8;
+}
+
+.bancada-registro {
+    margin-left: auto;
+}
+
+.bancada-palco {
+    min-height: 0;
+    overflow: auto;
+    margin: 0 auto;
+    width: 100%;
+}
