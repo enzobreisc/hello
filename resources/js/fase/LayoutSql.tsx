@@ -23,7 +23,12 @@ export default function LayoutSql({ fase, jogo, config, proxima, logado }: Props
         <div className="fase fase-sql" data-epoca={config.epoca}>
             <div className="sql-grade">
                 <section className="janela sql-consulta" aria-label="Consulta">
-                    <h2 className="janela-titulo">Consulta: {config.arquivo}</h2>
+                    <div className="janela-titulo sql-titulo">
+                        <h2>Consulta: {config.arquivo}</h2>
+                        <button type="button" className="sql-restaurar" onClick={jogo.voltarAoInicial} disabled={jogo.codigo === tarefa.code}>
+                            Consulta inicial
+                        </button>
+                    </div>
                     <div className="janela-corpo campo-editor">
                         <EditorDeCodigo
                             chave={tarefa.id}
@@ -61,8 +66,19 @@ export default function LayoutSql({ fase, jogo, config, proxima, logado }: Props
                     <h2 className="janela-titulo">Chamado {jogo.indice + 1}</h2>
                     <div className="janela-corpo rolagem">
                         <Aviso jogo={jogo} logado={logado} />
-                    <Enunciado tarefa={tarefa} jogo={jogo} />
+                        <Enunciado tarefa={tarefa} jogo={jogo} />
                         <Acompanhamento jogo={jogo} logado={logado} />
+                    </div>
+                    {/* As ações ficam no pé do chamado, como os botões de uma janela de 2005: nada de barra fixa na tela. */}
+                    <div className="sql-rodape">
+                        <Acoes jogo={jogo} config={config} proxima={proxima} logado={logado} classe="botao-era">
+                            <button type="button" className="botao-era vazado" onClick={() => jogo.setDocAberto(true)} aria-haspopup="dialog">
+                                {config.rotuloDoc}
+                            </button>
+                            <Link href="/" className="link-inicio">
+                                {config.rotuloInicio}
+                            </Link>
+                        </Acoes>
                     </div>
                 </section>
                 </div>
@@ -75,19 +91,6 @@ export default function LayoutSql({ fase, jogo, config, proxima, logado }: Props
                     </div>
                 </section>
             </div>
-
-            <footer className="barra-acoes">
-                <Link href="/" className="botao-era vazado">
-                    {config.rotuloInicio}
-                </Link>
-                <button type="button" className="botao-era vazado" onClick={() => jogo.setDocAberto(true)} aria-haspopup="dialog">
-                    {config.rotuloDoc}
-                </button>
-                <button type="button" className="botao-era vazado" onClick={jogo.voltarAoInicial} disabled={jogo.codigo === tarefa.code}>
-                    Consulta inicial
-                </button>
-                <Acoes jogo={jogo} config={config} proxima={proxima} logado={logado} classe="botao-era" />
-            </footer>
 
             {jogo.docAberto && (
                 <DocDeAjuda titulo={tarefa.dt} texto={tarefa.db} exemplo={tarefa.de} cabecalho="Manual do banco" rotuloFechar={config.rotuloFecharDoc} onFechar={() => jogo.setDocAberto(false)} />

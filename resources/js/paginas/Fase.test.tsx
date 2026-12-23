@@ -185,3 +185,24 @@ describe('Página da fase (IA): a partida do agente', () => {
         vi.unstubAllGlobals();
     });
 });
+
+describe('Página da fase (SQL): sem barra de controles no pé', () => {
+    const faseSql: FaseDoJogo = {
+        numero: 4,
+        ano: 2005,
+        linguagem: 'SQL',
+        arquivo: 'hello.sql',
+        versao: 1,
+        tarefas: [1, 2, 3, 4, 5].map((n) => tarefa(n, { id: `sql-${n}`, fase: 4, code: 'SELECT 1;' })),
+    };
+
+    it('executar, o manual, a consulta inicial e o início ficam dentro das janelas, não numa barra fixa', () => {
+        const { container } = render(<Fase fase={faseSql} progresso={progresso(0)} limites={{ tentativas_por_minuto: 30 }} proxima="/viagem/4" />);
+        expect(container.querySelector('footer')).toBeNull();
+        const chamado = screen.getByRole('region', { name: 'Chamado 1' });
+        expect(chamado).toContainElement(screen.getByRole('button', { name: /Executar/ }));
+        expect(chamado).toContainElement(screen.getByRole('button', { name: 'Manual do banco' }));
+        expect(chamado).toContainElement(screen.getByRole('link', { name: 'Início' }));
+        expect(screen.getByRole('region', { name: 'Consulta' })).toContainElement(screen.getByRole('button', { name: 'Consulta inicial' }));
+    });
+});
