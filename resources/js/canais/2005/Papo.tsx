@@ -90,6 +90,7 @@ export function Papo(props: PapoProps) {
                                     type="button"
                                     className={`c5-contato${c.id === contatoId ? ' c5-contato--aberto' : ''}${novas ? ' c5-contato--nova' : ''}`}
                                     aria-current={c.id === contatoId ? 'true' : undefined}
+                                    aria-label={`${c.nome}, ${NOME_DO_STATUS[status]}.${novas ? ` ${novas === 1 ? '1 mensagem nova' : `${novas} mensagens novas`}.` : ''} ${fraseDe(c)}`}
                                     onClick={() => props.onAbrirContato(c.id)}
                                 >
                                     <IconeStatus status={status} />

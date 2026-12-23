@@ -40,6 +40,19 @@ interface CorreioProps {
     onAbrirAnexo(anexo: Anexo, origem: HTMLElement): void;
 }
 
+/** O que o leitor de tela fala de cada linha da lista, com as pausas certas. */
+function rotuloDaLinha(m: MensagemDeTarefa, lida: boolean, mensagens: MensagemDeTarefa[]): string {
+    const partes = [
+        lida ? '' : 'Não lida.',
+        m.urgencia === 'alta' ? 'Prioridade alta.' : m.urgencia === 'baixa' ? 'Prioridade baixa.' : '',
+        m.anexos?.length ? 'Com anexo.' : '',
+        ehDoJogador(m) ? `Para ${copiaDe(m, mensagens)[0]?.nome ?? ''}.` : `De ${m.de.nome}.`,
+        `${m.assunto ?? textoPuro(m.corpo).slice(0, 60)}.`,
+        `Recebido às ${m.hora}.`,
+    ];
+    return partes.filter(Boolean).join(' ');
+}
+
 const nomeDe = (m: MensagemDeTarefa, jogador: string) => (ehDoJogador(m) ? jogador : m.de.nome);
 
 function Prioridade({ m }: { m: MensagemDeTarefa }) {
@@ -99,6 +112,7 @@ export function Correio(props: CorreioProps) {
                         className="c5-pasta"
                         aria-current={pasta === 'entrada' ? 'true' : undefined}
                         onClick={() => props.onPasta('entrada')}
+                        aria-label={naoLidos ? `Caixa de entrada, ${naoLidos} ${naoLidos === 1 ? 'não lida' : 'não lidas'}` : 'Caixa de entrada'}
                     >
                         <IconeEntrada />
                         <span className={naoLidos ? 'c5-negrito' : undefined}>
@@ -150,6 +164,7 @@ export function Correio(props: CorreioProps) {
                                         <button
                                             type="button"
                                             className={classes}
+                                            aria-label={rotuloDaLinha(m, lida, mensagens)}
                                             aria-current={m.id === abertaId ? 'true' : undefined}
                                             onClick={() => props.onAbrir(m.id)}
                                         >

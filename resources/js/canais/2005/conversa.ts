@@ -62,11 +62,13 @@ export function apelido(nome: string): string {
 
 const semRe = (assunto = '') => assunto.replace(/^((re|res|enc|fw|fwd):\s*)+/i, '').trim().toLowerCase();
 
-/** Cópia (cc) de um e-mail: as outras pessoas da conversa que já escreveram, sem o remetente. Até três. */
+/** Cópia (cc) de um e-mail: as outras pessoas que já escreveram na conversa até ele, sem o remetente. Até três. */
 export function copiaDe(m: MensagemDeTarefa, mensagens: MensagemDeTarefa[]): Remetente[] {
     const de = remetente(m);
     const vistos = new Map<string, Remetente>();
-    for (const outra of mensagens) {
+    // Só quem já tinha aparecido até este e-mail: ninguém é copiado antes de entrar na conversa.
+    const ate = mensagens.findIndex((x) => x.id === m.id);
+    for (const outra of ate >= 0 ? mensagens.slice(0, ate + 1) : mensagens) {
         const r = remetente(outra);
         if (r && r.id !== de?.id && !vistos.has(r.id)) {
             vistos.set(r.id, r);
