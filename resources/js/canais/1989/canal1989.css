@@ -1,0 +1,1674 @@
+/* Canal de 1989: a mesa do laboratório. As cores vêm de design/svg/quarto-1989.svg e pc-1989.svg (mesa e papéis)
+   e de design/epocas/1989.css (as telas: o editor de C e o terminal da BBS). As variáveis --c89-* puxam os tokens
+   --ep-* quando a página os carrega; o valor de reserva é o mesmo hex.
+   Em 1989 os cantos são retos (docs/identidade.md). Profundidade por contorno e sombra chapada, nunca difusa. */
+
+.c89,
+.c89-aviso {
+    --c89-parede: #b9b39a;
+    --c89-parede-faixa: #c4bea6;
+    --c89-piso: #a7865e;
+    --c89-tampo: #7d6140;
+    --c89-papel: var(--hello-cor-papel, #f2f0e8);
+    --c89-termico: #f5f0e0;
+    --c89-bege: #e6e0cd;
+    --c89-bege-2: #d8d2be;
+    --c89-bege-3: #b5ae97;
+    --c89-cinza: #8b8470;
+    --c89-grafite: #6b6656;
+    --c89-tinta: #2b2a25;
+    --c89-caneta: #2f4a7d;
+    --c89-vermelho: var(--ep-tecla, #8c0000);
+    --c89-laranja: #c2410c;
+    --c89-verde: #3e7d4a;
+    --c89-tc-azul: var(--ep-fundo, #0000a8);
+    --c89-tc-cinza: var(--ep-barra-bg, #a8a8a8);
+    --c89-tc-branco: var(--ep-texto, #e8e8e8);
+    --c89-tc-amarelo: var(--ep-codigo, #ffff55);
+    --c89-tc-ciano: var(--ep-destaque-bg, #00a8a8);
+    --c89-tc-verde: var(--ep-enunciado, #55ff55);
+    --c89-ambar: var(--hello-cor-ambar, #ffb23e);
+    --c89-sombra: 4px 5px 0 rgba(43, 42, 37, 0.38);
+}
+
+.c89 {
+    container-type: inline-size;
+    position: relative;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    height: 100%;
+    min-height: 560px;
+    overflow: hidden;
+    background-color: var(--c89-tampo);
+    background-image: repeating-linear-gradient(180deg, transparent 0 58px, rgba(43, 42, 37, 0.22) 58px 61px);
+    color: var(--c89-tinta);
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.c89 *,
+.c89-aviso * {
+    box-sizing: border-box;
+}
+
+.c89 strong,
+.c89-aviso strong {
+    font-weight: 600;
+}
+
+.c89 button,
+.c89-aviso button {
+    font: inherit;
+    cursor: pointer;
+}
+
+.c89 :focus-visible,
+.c89-aviso :focus-visible {
+    outline: 3px solid var(--c89-ambar);
+    outline-offset: 3px;
+}
+
+/* ---------- fundo: parede, tampo de trás e aparelhos ---------- */
+
+.c89-fundo {
+    position: relative;
+    height: 230px;
+    border-bottom: 8px solid var(--c89-tinta);
+}
+
+.c89-parede {
+    position: absolute;
+    inset: 0 0 30% 0;
+    background-color: var(--c89-parede);
+    background-image: repeating-linear-gradient(90deg, var(--c89-parede-faixa) 0 18px, transparent 18px 64px);
+}
+
+.c89-tampo-fundo {
+    position: absolute;
+    inset: 70% 0 0 0;
+    background: var(--c89-piso);
+    border-top: 6px solid var(--c89-tampo);
+}
+
+.c89-folhinha-lugar {
+    position: absolute;
+    left: 3%;
+    top: 7%;
+    height: 56%;
+}
+
+.c89-obj {
+    display: block;
+    height: 100%;
+    width: auto;
+}
+
+.c89-objetos {
+    position: absolute;
+    inset: 0 0 5% 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 2.2%;
+    padding-left: 10%;
+}
+
+.c89-telefone-lugar {
+    height: 32%;
+}
+
+.c89-estacao {
+    display: flex;
+    align-items: flex-end;
+    gap: 6px;
+    height: 98%;
+}
+
+.c89-pc-lugar {
+    height: 100%;
+}
+
+.c89-modem-lugar {
+    height: 15%;
+    margin-bottom: 14%;
+}
+
+.c89-fax-lugar {
+    height: 44%;
+}
+
+.c89-impressora-lugar {
+    height: 46%;
+}
+
+.c89-objeto-botao {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0;
+    background: none;
+    border: 0;
+}
+
+.c89-objeto-botao .c89-obj {
+    height: 100%;
+}
+
+.c89-etiqueta {
+    position: absolute;
+    top: -36px;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    padding: 3px 12px;
+    background: var(--c89-ambar);
+    color: var(--c89-tinta);
+    border: 2px solid var(--c89-tinta);
+    font-weight: 600;
+    font-size: 15px;
+    box-shadow: 3px 3px 0 rgba(43, 42, 37, 0.38);
+}
+
+.c89-pc-lugar .c89-etiqueta {
+    top: 4%;
+}
+
+.c89-objeto-botao:hover .c89-etiqueta {
+    background: var(--c89-papel);
+}
+
+/* a tela do PC: o cursor pisca */
+.c89-cursor,
+.c89-bbs-cursor {
+    animation: c89-pisca 1.06s steps(1) infinite;
+}
+
+@keyframes c89-pisca {
+    50% {
+        opacity: 0;
+    }
+}
+
+/* modem recebendo: os LEDs de dados piscam fora de ritmo */
+.c89-modem[data-recebendo] .c89-led-2 {
+    animation: c89-pisca 0.22s steps(1) infinite;
+}
+.c89-modem[data-recebendo] .c89-led-3 {
+    animation: c89-pisca 0.3s steps(1) infinite 0.08s;
+}
+.c89-modem[data-recebendo] .c89-led-4 {
+    animation: c89-pisca 0.18s steps(1) infinite 0.05s;
+}
+.c89-modem[data-recebendo] .c89-led-5 {
+    animation: c89-pisca 0.4s steps(1) infinite;
+}
+
+/* fax recebendo: o papel sobe da fenda, aos trancos, e a luz pisca */
+.c89-fax[data-recebendo] .c89-fax-papel {
+    animation: c89-fax-sobe 3.6s steps(24) both;
+}
+
+.c89-fax[data-recebendo] .c89-fax-luz {
+    animation: c89-pisca 0.5s steps(1) infinite;
+}
+
+@keyframes c89-fax-sobe {
+    from {
+        transform: translateY(96px);
+    }
+    to {
+        transform: translateY(0);
+    }
+}
+
+/* impressora trabalhando: o carro vai e volta, o papel sobe */
+.c89-impressora[data-imprimindo] .c89-impressora-cabeca {
+    animation: c89-carro 380ms steps(9) infinite alternate;
+}
+
+.c89-impressora[data-imprimindo] .c89-impressora-papel {
+    animation: c89-avanca 3.6s steps(36) both;
+}
+
+@keyframes c89-carro {
+    to {
+        transform: translateX(190px);
+    }
+}
+
+@keyframes c89-avanca {
+    from {
+        transform: translateY(40px);
+    }
+    to {
+        transform: translateY(0);
+    }
+}
+
+/* telefone tocando: dois trancos e uma pausa */
+.c89-telefone[data-tocando] .c89-telefone-corpo,
+.c89-telefone[data-tocando] .c89-telefone-fone {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: c89-trrim 1.4s steps(1) infinite;
+}
+
+.c89-telefone[data-tocando] .c89-telefone-fone {
+    transform-origin: 50% 50%;
+    animation-name: c89-trrim-fone;
+}
+
+.c89-telefone-tremor {
+    animation: c89-pisca 0.35s steps(1) infinite;
+}
+
+@keyframes c89-trrim {
+    0%, 10%, 20%, 30% { transform: rotate(-4deg); }
+    5%, 15%, 25%, 35% { transform: rotate(4deg); }
+    40%, 100% { transform: rotate(0); }
+}
+
+@keyframes c89-trrim-fone {
+    0%, 10%, 20%, 30% { transform: translateY(-5px) rotate(-5deg); }
+    5%, 15%, 25%, 35% { transform: translateY(-5px) rotate(5deg); }
+    40%, 100% { transform: none; }
+}
+
+/* ---------- a mesa: pilha à esquerda, o que está aberto no centro ---------- */
+
+.c89-mesa {
+    display: grid;
+    grid-template-columns: minmax(250px, 310px) minmax(0, 1fr);
+    gap: 32px;
+    min-height: 0;
+    padding: 24px 28px 0;
+}
+
+.c89-pilha,
+.c89-leitura {
+    min-height: 0;
+    overflow: auto;
+    scrollbar-color: var(--c89-tinta) transparent;
+}
+
+.c89-pilha {
+    padding: 0 10px 24px 0;
+}
+
+.c89-pilha-titulo {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    margin: 0 0 14px;
+    color: var(--c89-termico);
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.c89-pilha-titulo span {
+    font-family: 'VT323', monospace;
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--c89-bege);
+}
+
+.c89-pilha-vazia {
+    color: var(--c89-termico);
+    margin: 0;
+}
+
+.c89-pilha-lista {
+    list-style: none;
+    margin: 0;
+    padding: 0 12px 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.c89-item button {
+    position: relative;
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 10px;
+    width: 100%;
+    min-height: 64px;
+    padding: 10px 12px;
+    text-align: left;
+    color: var(--c89-tinta);
+    background: var(--c89-papel);
+    border: 0;
+    border-left: 5px solid var(--c89-caneta);
+    border-radius: 0;
+    box-shadow: var(--c89-sombra);
+    transition: transform 160ms ease;
+}
+
+.c89-item-fax button {
+    background: var(--c89-termico);
+    border-left-color: var(--c89-cinza);
+}
+
+.c89-item-telefone button {
+    background: var(--c89-bege);
+    border-left-color: var(--c89-laranja);
+}
+
+.c89-item-bilhete button {
+    background: var(--c89-termico);
+    border-left-color: var(--c89-bege-3);
+}
+
+.c89-item-listagem button {
+    border-left-color: var(--c89-vermelho);
+}
+
+.c89-item-bbs button {
+    background: var(--c89-tinta);
+    color: var(--c89-tc-branco);
+    border-left-color: var(--c89-tc-ciano);
+}
+
+.c89-item-bbs .c89-item-de {
+    color: var(--c89-tc-amarelo);
+}
+
+.c89-item-bbs .c89-item-hora {
+    color: var(--c89-tc-cinza);
+}
+
+.c89-item button:hover {
+    transform: translate(4px, -2px);
+}
+
+.c89-item button:active {
+    transform: translate(4px, 0);
+    box-shadow: 2px 2px 0 rgba(43, 42, 37, 0.38);
+}
+
+.c89-item button[aria-current='true'] {
+    transform: translateX(12px);
+    outline: 3px solid var(--c89-caneta);
+    outline-offset: -3px;
+}
+
+.c89-item-bbs button[aria-current='true'] {
+    outline-color: var(--c89-tc-amarelo);
+}
+
+.c89-icone {
+    width: 28px;
+    height: 28px;
+    margin-top: 2px;
+}
+
+.c89-item-texto {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.c89-item-de {
+    font-weight: 600;
+    font-size: 15px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.c89-item-hora {
+    font-size: 13px;
+    color: var(--c89-grafite);
+}
+
+.c89-item-assunto {
+    font-size: 14px;
+    line-height: 1.35;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+}
+
+.c89-item-marcas {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+}
+
+.c89-item-selo {
+    font-family: 'VT323', monospace;
+    font-size: 17px;
+    line-height: 1;
+    padding: 3px 6px 2px;
+    border: 2px solid currentColor;
+    letter-spacing: 1px;
+}
+
+.c89-item-selo-novo {
+    color: #ffffff;
+    background: var(--c89-vermelho);
+    border-color: var(--c89-vermelho);
+}
+
+.c89-item-selo-lido {
+    color: var(--c89-caneta);
+}
+
+.c89-item-bbs .c89-item-selo-lido {
+    color: var(--c89-tc-ciano);
+}
+
+.c89-item-selo-seu {
+    color: var(--c89-grafite);
+}
+
+.c89-item-bbs .c89-item-selo-seu {
+    color: var(--c89-tc-cinza);
+}
+
+.c89-item-carimbo {
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 1px;
+    padding: 0 5px;
+    border: 3px double currentColor;
+    transform: rotate(-7deg);
+}
+
+.c89-item-bbs .c89-item-carimbo {
+    transform: none;
+    border-style: solid;
+    border-width: 2px;
+    font-family: 'VT323', monospace;
+    font-size: 17px;
+    font-weight: 400;
+}
+
+.c89-item-bbs .c89-carimbo-urgente {
+    color: var(--c89-tc-amarelo);
+    background: var(--c89-vermelho);
+    border-color: var(--c89-vermelho);
+}
+
+.c89-item-bbs .c89-carimbo-cobranca {
+    color: var(--c89-tc-ciano);
+}
+
+.c89-item-bbs .c89-carimbo-elogio {
+    color: var(--c89-tc-verde);
+}
+
+/* ---------- área de leitura ---------- */
+
+.c89-leitura {
+    padding: 4px 20px 40px 8px;
+}
+
+.c89-aberto {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+}
+
+.c89-nada-aberto {
+    display: grid;
+    place-items: center;
+    min-height: 260px;
+    border: 3px dashed var(--c89-bege-3);
+    color: var(--c89-termico);
+    font-size: 17px;
+    text-align: center;
+    padding: 24px;
+}
+
+.c89-nada-aberto p {
+    margin: 0;
+}
+
+.c89-papel {
+    position: relative;
+    box-shadow: var(--c89-sombra);
+}
+
+.c89-papel p {
+    margin: 0 0 1em;
+}
+
+.c89-marcas {
+    position: absolute;
+    top: 18px;
+    right: 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 14px;
+    pointer-events: none;
+}
+
+.c89-selo {
+    font-family: 'VT323', monospace;
+    font-size: 19px;
+    line-height: 1;
+    padding: 4px 8px 3px;
+    border: 2px solid currentColor;
+    letter-spacing: 1px;
+    background: var(--c89-papel);
+}
+
+.c89-selo-novo {
+    color: var(--c89-vermelho);
+}
+
+.c89-selo-lido {
+    color: var(--c89-caneta);
+}
+
+.c89-carimbo {
+    display: inline-block;
+    font-weight: 600;
+    font-size: 21px;
+    letter-spacing: 3px;
+    line-height: 1.1;
+    padding: 4px 12px;
+    border: 5px double currentColor;
+    transform: rotate(-8deg);
+    mix-blend-mode: multiply;
+    opacity: 0.88;
+}
+
+.c89-carimbo-urgente {
+    color: var(--c89-vermelho);
+}
+
+.c89-carimbo-cobranca {
+    color: var(--c89-caneta);
+}
+
+.c89-carimbo-elogio {
+    color: var(--c89-verde);
+}
+
+.c89 code {
+    font-family: inherit;
+    font-size: inherit;
+    border-bottom: 2px dotted currentColor;
+}
+
+.c89-campos {
+    margin: 0 0 1.4em;
+}
+
+.c89-campos div {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+}
+
+.c89-campos dt {
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--c89-grafite);
+}
+
+.c89-campos dt::after {
+    content: ':';
+}
+
+.c89-campos dd {
+    margin: 0;
+}
+
+.c89-pedido {
+    border: 2px solid var(--c89-tinta);
+    padding: 8px 12px;
+    background: var(--c89-papel);
+}
+
+.c89-pedido span {
+    display: inline-block;
+    margin-right: 8px;
+    padding: 0 8px;
+    background: var(--c89-tinta);
+    color: var(--c89-papel);
+    font-family: 'VT323', monospace;
+    font-size: 19px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.c89-rodape {
+    text-align: center;
+    color: var(--c89-grafite);
+    margin-bottom: 0 !important;
+}
+
+/* anexos no papel */
+.c89-anexos {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-bottom: 1em;
+}
+
+.c89-anexo {
+    margin: 0;
+}
+
+.c89-anexo-titulo {
+    font-weight: 600;
+    margin-bottom: 4px !important;
+}
+
+.c89-listagem-texto {
+    margin: 0;
+    padding: 10px 12px;
+    overflow-x: auto;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 14px;
+    line-height: 1.45;
+    background: var(--c89-termico);
+    border-left: 3px solid var(--c89-bege-3);
+}
+
+.c89-num {
+    color: var(--c89-cinza);
+    user-select: none;
+}
+
+.c89-tabela {
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.c89-tabela th,
+.c89-tabela td {
+    padding: 3px 12px 3px 0;
+    text-align: left;
+    border-bottom: 1px dashed var(--c89-cinza);
+}
+
+.c89-anexo-imagem img {
+    display: block;
+    max-width: 320px;
+    background: var(--c89-papel);
+}
+
+.c89-anexo-arquivo {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.c89-disquete {
+    width: 92px;
+    height: 92px;
+    flex: none;
+    transform: rotate(-4deg);
+    filter: drop-shadow(3px 3px 0 rgba(43, 42, 37, 0.38));
+}
+
+.c89-anexo-arquivo figcaption {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.c89-disquete-rotulo {
+    font-weight: 600;
+    color: var(--c89-caneta);
+}
+
+/* ---------- comunicação interna, datilografada ---------- */
+
+.c89-memo {
+    width: min(780px, 100%);
+    padding: 34px 44px 30px;
+    background: var(--c89-papel);
+    color: var(--c89-tinta);
+    letter-spacing: 0.15px;
+}
+
+.c89-timbre {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding-bottom: 12px;
+    margin-bottom: 22px;
+    max-width: calc(100% - 150px);
+    border-bottom: 3px solid var(--c89-caneta);
+    box-shadow: 0 5px 0 -3px var(--c89-papel), 0 6px 0 -3px var(--c89-caneta);
+}
+
+.c89-timbre-banco {
+    color: var(--c89-caneta);
+    font-weight: 600;
+    font-size: 23px;
+    letter-spacing: 5px;
+}
+
+.c89-timbre-setor {
+    color: var(--c89-grafite);
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.c89-memo .c89-corpo {
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+/* ---------- fax: papel térmico ---------- */
+
+.c89-fax-folha {
+    width: min(720px, 100%);
+    padding: 14px 40px 34px;
+    background-color: var(--c89-termico);
+    background-image: linear-gradient(180deg, var(--c89-bege) 0, transparent 18px),
+        repeating-linear-gradient(180deg, transparent 0 3px, rgba(139, 132, 112, 0.07) 3px 4px);
+    color: var(--c89-tinta);
+}
+
+/* o corte da lâmina do fax, serrilhado */
+.c89-fax-folha::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -7px;
+    height: 8px;
+    background: linear-gradient(135deg, var(--c89-termico) 4px, transparent 4px) 0 0 / 8px 8px repeat-x,
+        linear-gradient(225deg, var(--c89-termico) 4px, transparent 4px) 0 0 / 8px 8px repeat-x;
+}
+
+.c89-fax-cab {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 6px;
+    margin-bottom: 18px !important;
+    font-family: 'VT323', monospace;
+    font-size: 19px;
+    color: var(--c89-grafite);
+    border-bottom: 2px dashed var(--c89-cinza);
+}
+
+.c89-fax-titulo {
+    font-family: 'VT323', monospace;
+    font-size: 52px;
+    line-height: 1;
+    letter-spacing: 14px;
+    margin-bottom: 14px !important;
+}
+
+/* ---------- correio da BBS: o terminal ---------- */
+
+.c89-bbs {
+    width: min(840px, 100%);
+    padding: 16px;
+    background: var(--c89-bege-2);
+    border: 2px solid var(--c89-bege-3);
+}
+
+.c89-bbs-tela {
+    padding: 0 0 18px;
+    background-color: #000000;
+    background-image: repeating-linear-gradient(180deg, transparent 0 2px, rgba(232, 232, 232, 0.035) 2px 3px);
+    color: var(--c89-tc-branco);
+    font-family: 'VT323', monospace;
+    font-size: 22px;
+    line-height: 24px;
+    border: 10px solid var(--c89-tinta);
+}
+
+.c89-bbs-tela > :not(.c89-bbs-barra) {
+    margin-left: 18px !important;
+    margin-right: 18px !important;
+}
+
+.c89-bbs-barra {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 0 18px;
+    margin-bottom: 12px !important;
+    background: var(--c89-tc-ciano);
+    color: #000000;
+}
+
+.c89-bbs-sua .c89-bbs-barra {
+    background: var(--c89-tc-cinza);
+}
+
+.c89-bbs-cab {
+    margin: 0 0 4px;
+}
+
+.c89-bbs-cab div {
+    display: grid;
+    grid-template-columns: 100px minmax(0, 1fr);
+}
+
+.c89-bbs-cab dt {
+    color: var(--c89-tc-amarelo);
+}
+
+.c89-bbs-cab dt::after {
+    content: ':';
+}
+
+.c89-bbs-cab dd {
+    margin: 0;
+}
+
+.c89-bbs-nova {
+    padding: 0 6px;
+    background: var(--c89-tc-branco);
+    color: #000000;
+}
+
+.c89-bbs-flag-urgente {
+    color: var(--c89-tc-amarelo);
+    background: var(--c89-vermelho);
+    padding: 0 4px;
+}
+
+.c89-bbs-flag-cobranca {
+    color: var(--c89-tc-ciano);
+}
+
+.c89-bbs-flag-elogio {
+    color: var(--c89-tc-verde);
+}
+
+.c89-bbs-regua {
+    overflow: hidden;
+    white-space: nowrap;
+    color: var(--c89-tc-cinza);
+}
+
+.c89-bbs .c89-corpo p {
+    margin: 0 0 24px;
+}
+
+.c89-bbs strong {
+    font-weight: 400;
+    color: var(--c89-tc-amarelo);
+}
+
+.c89-bbs code {
+    color: var(--c89-tc-ciano);
+    border-bottom: 0;
+}
+
+.c89-bbs .c89-pedido {
+    background: transparent;
+    border: 2px solid var(--c89-tc-verde);
+    color: var(--c89-tc-verde);
+    padding: 4px 10px;
+}
+
+.c89-bbs .c89-pedido span {
+    background: var(--c89-tc-verde);
+    color: #000000;
+    font-size: inherit;
+    text-transform: none;
+}
+
+.c89-bbs .c89-listagem-texto {
+    background: transparent;
+    border-left: 2px solid var(--c89-tc-ciano);
+    color: var(--c89-tc-ciano);
+    font-family: 'VT323', monospace;
+    font-size: 20px;
+    line-height: 22px;
+}
+
+.c89-bbs .c89-num {
+    color: var(--c89-tc-cinza);
+}
+
+.c89-bbs .c89-anexo-titulo {
+    font-weight: 400;
+    color: var(--c89-tc-amarelo);
+}
+
+.c89-bbs .c89-tabela th,
+.c89-bbs .c89-tabela td {
+    border-bottom-color: var(--c89-tc-cinza);
+    font-size: 20px;
+}
+
+.c89-bbs .c89-rodape {
+    color: var(--c89-tc-cinza);
+}
+
+.c89-bbs-cursor {
+    display: inline-block;
+    width: 10px;
+    height: 18px;
+    margin-left: 6px;
+    vertical-align: -2px;
+    background: var(--c89-tc-branco);
+}
+
+/* ---------- bilhete no envelope de disquete ---------- */
+
+.c89-envelope {
+    width: min(560px, 100%);
+    min-height: 300px;
+    padding: 50px 36px 54px;
+    background: var(--c89-termico);
+    border: 1px solid var(--c89-bege-3);
+    color: var(--c89-caneta);
+    font-size: 16px;
+    line-height: 1.6;
+    transform: rotate(-0.6deg);
+}
+
+/* o recorte do dedo, na boca do envelope */
+.c89-envelope::before {
+    content: '';
+    position: absolute;
+    top: -34px;
+    left: 50%;
+    width: 68px;
+    height: 68px;
+    margin-left: -34px;
+    background: var(--c89-tampo);
+    border-radius: 50%;
+}
+
+/* o que vem impresso no envelope */
+.c89-envelope::after {
+    content: 'DISQUETE 5¼ · DUPLA FACE · DUPLA DENSIDADE';
+    position: absolute;
+    left: 36px;
+    right: 36px;
+    bottom: 16px;
+    padding-top: 6px;
+    border-top: 1px solid var(--c89-bege-3);
+    color: var(--c89-cinza);
+    font-family: 'VT323', monospace;
+    font-size: 16px;
+    letter-spacing: 1px;
+}
+
+.c89-envelope-cabeca {
+    font-weight: 600;
+    color: var(--c89-tinta);
+}
+
+.c89-envelope-cabeca span {
+    font-weight: 400;
+    color: var(--c89-grafite);
+}
+
+.c89-envelope-cabeca {
+    min-height: 56px;
+    padding-right: 260px;
+}
+
+/* no envelope, o selo e o carimbo ficam lado a lado, no alto, acima do texto */
+.c89-envelope .c89-marcas {
+    top: 46px;
+    right: 28px;
+    flex-direction: row-reverse;
+    align-items: center;
+}
+
+.c89-envelope-pedido {
+    font-weight: 600;
+}
+
+.c89-envelope-seu {
+    color: var(--c89-tinta);
+    transform: rotate(0.5deg);
+}
+
+/* ---------- listagem em formulário contínuo ---------- */
+
+.c89-form {
+    display: grid;
+    grid-template-columns: 34px minmax(0, 1fr) 34px;
+    width: min(800px, 100%);
+    background: var(--c89-termico);
+    color: var(--c89-tinta);
+}
+
+.c89-furos {
+    background-image: radial-gradient(circle at 50% 12px, var(--c89-tampo) 0 5px, transparent 5.6px);
+    background-size: 34px 24px;
+    background-repeat: repeat-y;
+    border-right: 2px dashed var(--c89-bege-3);
+}
+
+.c89-furos-dir {
+    border-right: 0;
+    border-left: 2px dashed var(--c89-bege-3);
+}
+
+.c89-form-miolo {
+    min-width: 0;
+    padding: 24px 30px 30px;
+    font-family: 'VT323', monospace;
+    font-size: 22px;
+    line-height: 24px;
+    background-image: repeating-linear-gradient(180deg, var(--c89-bege) 0 72px, transparent 72px 144px);
+    background-position: 0 24px;
+}
+
+.c89-form-miolo p {
+    margin: 0 0 24px;
+}
+
+.c89-form-miolo strong {
+    font-weight: 400;
+    text-shadow: 0.7px 0 0 currentColor;
+}
+
+.c89-listagem-cab {
+    max-width: calc(100% - 140px);
+}
+
+.c89-form .c89-listagem-texto {
+    background: transparent;
+    border: 0;
+    padding: 0;
+    font-family: 'VT323', monospace;
+    font-size: 22px;
+    line-height: 24px;
+}
+
+.c89-form .c89-pedido {
+    background: transparent;
+    padding: 0 8px;
+}
+
+.c89-form .c89-marcas {
+    right: 56px;
+}
+
+/* ---------- ligação ---------- */
+
+.c89-ligacao {
+    width: min(760px, 100%);
+    background: var(--c89-bege);
+    color: var(--c89-tinta);
+}
+
+.c89-ligacao-cabeca {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 16px;
+    padding: 10px 20px;
+    background: var(--c89-tinta);
+    color: var(--c89-termico);
+}
+
+.c89-ligacao-rotulo {
+    font-family: 'VT323', monospace;
+    font-size: 22px;
+    letter-spacing: 1px;
+    color: var(--c89-ambar);
+}
+
+.c89-ligacao-quem {
+    font-weight: 600;
+}
+
+.c89-ligacao-marcas {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.c89-ligacao-marcas .c89-carimbo {
+    mix-blend-mode: normal;
+    font-size: 16px;
+    padding: 2px 8px;
+    border-width: 4px;
+    background: var(--c89-papel);
+    opacity: 1;
+}
+
+.c89-ligacao-cena {
+    display: grid;
+    grid-template-columns: 120px minmax(0, 1fr);
+    align-items: end;
+    gap: 8px;
+    padding: 24px 24px 8px 12px;
+}
+
+.c89-fio {
+    width: 120px;
+    height: 120px;
+}
+
+.c89-balao {
+    margin: 0;
+    padding: 18px 22px;
+    background: var(--c89-papel);
+    border: 3px solid var(--c89-tinta);
+    font-size: 17px;
+    line-height: 1.55;
+}
+
+.c89-balao p:last-child {
+    margin-bottom: 0;
+}
+
+.c89-ligacao-anotado {
+    margin: 12px 24px 20px 140px !important;
+    padding: 6px 10px;
+    background: var(--c89-termico);
+    border-left: 4px solid var(--c89-caneta);
+    color: var(--c89-caneta);
+    font-weight: 600;
+}
+
+.c89-ligacao > .c89-anexos {
+    margin: 0 24px 20px 140px;
+}
+
+/* ---------- respostas do jogador ---------- */
+
+.c89-respostas {
+    width: min(780px, 100%);
+}
+
+.c89-respostas h3 {
+    margin: 0 0 10px;
+    color: var(--c89-termico);
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.c89-respostas h3 span {
+    font-weight: 400;
+    color: var(--c89-bege);
+}
+
+.c89-respostas ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.c89-resposta {
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 14px;
+    text-align: left;
+    background: var(--c89-termico);
+    color: var(--c89-tinta);
+    border: 2px solid var(--c89-tinta);
+    border-radius: 0;
+    box-shadow: 3px 3px 0 rgba(43, 42, 37, 0.38);
+    transition: transform 150ms ease, background-color 150ms ease;
+}
+
+.c89-resposta:hover {
+    background: var(--c89-bege);
+    transform: translate(2px, -2px);
+}
+
+.c89-resposta:active {
+    transform: translate(2px, 1px);
+    box-shadow: 1px 1px 0 rgba(43, 42, 37, 0.38);
+}
+
+/* na BBS, a resposta é uma linha do terminal: a selecionada fica azul e amarela, como no editor */
+.c89-respostas-bbs .c89-resposta {
+    background: #000000;
+    color: var(--c89-tc-branco);
+    border-color: var(--c89-tc-cinza);
+    font-family: 'VT323', monospace;
+    font-size: 22px;
+    line-height: 24px;
+}
+
+.c89-respostas-bbs .c89-resposta::before {
+    content: '> ';
+    color: var(--c89-tc-ciano);
+}
+
+.c89-respostas-bbs .c89-resposta:hover {
+    background: var(--c89-tc-azul);
+    color: var(--c89-tc-amarelo);
+}
+
+.c89-respondido {
+    margin: 0;
+    padding: 10px 14px;
+    background: var(--c89-termico);
+    border: 2px solid var(--c89-tinta);
+}
+
+.c89-respondido-marca {
+    display: inline-block;
+    margin-right: 10px;
+    padding: 0 8px;
+    background: var(--c89-verde);
+    color: #ffffff;
+    font-family: 'VT323', monospace;
+    font-size: 19px;
+    letter-spacing: 1px;
+}
+
+/* ---------- chegadas ---------- */
+
+.c89-papel[data-chegada='malote'] {
+    animation: c89-malote 520ms cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
+
+@keyframes c89-malote {
+    from {
+        opacity: 0;
+        transform: translate(-70px, 24px) rotate(-3deg);
+    }
+}
+
+.c89-papel[data-chegada='fax'] {
+    animation: c89-sai-do-fax 2.4s steps(24) both;
+}
+
+@keyframes c89-sai-do-fax {
+    from {
+        clip-path: inset(0 0 100% 0);
+        transform: translateY(-60px);
+    }
+    to {
+        clip-path: inset(0 0 -10px 0);
+        transform: none;
+    }
+}
+
+.c89-papel[data-chegada='modem'] .c89-linha {
+    animation: c89-digita 260ms steps(14) both;
+    animation-delay: calc(var(--i) * 150ms);
+}
+
+@keyframes c89-digita {
+    from {
+        clip-path: inset(0 100% 0 0);
+    }
+    to {
+        clip-path: inset(0 0 0 0);
+    }
+}
+
+.c89-papel[data-chegada='impressora'] .c89-linha {
+    animation: c89-aparece 60ms linear both;
+    animation-delay: calc(var(--i) * 90ms);
+}
+
+.c89-papel[data-chegada='cola'] {
+    animation: c89-cai 480ms cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+
+@keyframes c89-cai {
+    from {
+        opacity: 0;
+        transform: translateY(-36px) rotate(4deg) scale(1.04);
+    }
+}
+
+.c89-papel[data-chegada='toque'] .c89-balao {
+    animation: c89-balao 260ms ease-out 300ms both;
+}
+
+.c89-papel[data-chegada='toque'] .c89-palavra {
+    animation: c89-aparece 80ms linear both;
+    animation-delay: calc(var(--i) * 60ms + 500ms);
+}
+
+.c89-papel[data-chegada='toque'] .c89-fio path {
+    stroke-dasharray: 320;
+    animation: c89-fio 700ms steps(10) 100ms both;
+}
+
+@keyframes c89-balao {
+    from {
+        opacity: 0;
+        transform: scale(0.88);
+        transform-origin: 0 100%;
+    }
+}
+
+@keyframes c89-aparece {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes c89-fio {
+    from {
+        stroke-dashoffset: 320;
+    }
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+.c89-papel[data-chegada='fade'] {
+    animation: c89-fade 400ms ease-out both;
+}
+
+@keyframes c89-fade {
+    from {
+        opacity: 0;
+    }
+}
+
+/* menos movimento: nada pisca, nada sacode, nada chega aos trancos */
+.c89[data-reduzir] .c89-cursor,
+.c89[data-reduzir] .c89-bbs-cursor,
+.c89[data-reduzir] .c89-obj *,
+.c89-aviso[data-chegada='fade'] * {
+    animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .c89 *,
+    .c89-aviso * {
+        animation: none !important;
+        transition: none !important;
+    }
+    .c89-papel[data-chegada],
+    .c89-aviso {
+        animation: c89-fade 300ms ease-out both !important;
+    }
+}
+
+/* ---------- aviso de mensagem nova ---------- */
+
+.c89-aviso {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    width: min(620px, 100%);
+    background: var(--c89-papel);
+    color: var(--c89-tinta);
+    border: 2px solid var(--c89-tinta);
+    box-shadow: var(--c89-sombra);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 15px;
+    line-height: 1.45;
+}
+
+.c89-aviso p {
+    margin: 0;
+}
+
+.c89-aviso-titulo {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 2px 14px;
+    font-family: 'VT323', monospace;
+    font-size: 24px;
+    line-height: 28px;
+    letter-spacing: 1px;
+    background: var(--c89-caneta);
+    color: var(--c89-papel);
+}
+
+.c89-aviso-fax .c89-aviso-titulo {
+    background: var(--c89-grafite);
+    color: var(--c89-termico);
+}
+
+.c89-aviso-bbs .c89-aviso-titulo {
+    background: #000000;
+    color: var(--c89-tc-ciano);
+}
+
+.c89-aviso-telefone .c89-aviso-titulo {
+    background: var(--c89-tinta);
+    color: var(--c89-ambar);
+}
+
+.c89-aviso-bilhete .c89-aviso-titulo {
+    background: var(--c89-bege);
+    color: var(--c89-caneta);
+}
+
+.c89-aviso-listagem .c89-aviso-titulo {
+    background: var(--c89-vermelho);
+    color: var(--c89-termico);
+}
+
+.c89-aviso-carimbo {
+    font-size: 19px;
+    padding: 0 6px;
+    background: var(--c89-papel);
+    color: var(--c89-tinta);
+}
+
+.c89-aviso-carimbo-urgente {
+    background: var(--c89-tc-amarelo);
+    color: #000000;
+}
+
+.c89-aviso-miolo {
+    min-width: 0;
+    padding: 10px 14px 12px;
+}
+
+.c89-aviso-de {
+    font-weight: 600;
+}
+
+.c89-aviso-hora {
+    white-space: nowrap;
+    font-weight: 400;
+    color: var(--c89-grafite);
+}
+
+.c89-aviso-resumo {
+    font-size: 14px;
+    color: var(--c89-caneta);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.c89-aviso-acoes {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 10px 14px 12px 0;
+}
+
+.c89-botao {
+    min-height: 44px;
+    padding: 0 16px;
+    background: var(--c89-caneta);
+    color: #ffffff;
+    border: 2px solid var(--c89-caneta);
+    border-radius: 0;
+    font-weight: 600 !important;
+    font-size: 15px;
+    white-space: nowrap;
+}
+
+.c89-botao:hover {
+    background: var(--c89-tinta);
+    border-color: var(--c89-tinta);
+}
+
+.c89-botao:active {
+    transform: translateY(1px);
+}
+
+.c89-botao-vazado {
+    background: transparent;
+    color: var(--c89-caneta);
+}
+
+.c89-botao-vazado:hover {
+    background: var(--c89-bege);
+    color: var(--c89-tinta);
+}
+
+.c89-aviso[data-chegada='malote'] {
+    animation: c89-malote 520ms cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
+
+.c89-aviso[data-chegada='fax'],
+.c89-aviso[data-chegada='impressora'] {
+    animation: c89-tira 700ms steps(10) both;
+}
+
+.c89-aviso[data-chegada='modem'] {
+    animation: c89-digita 500ms steps(20) both;
+}
+
+.c89-aviso[data-chegada='cola'] {
+    animation: c89-cai 480ms cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+
+.c89-aviso[data-chegada='toque'] {
+    animation: c89-trrim-aviso 1.4s steps(1) 2;
+}
+
+.c89-aviso[data-chegada='fade'] {
+    animation: c89-fade 400ms ease-out both;
+}
+
+@keyframes c89-tira {
+    from {
+        clip-path: inset(0 0 100% 0);
+        transform: translateY(-40px);
+    }
+    to {
+        clip-path: inset(0 0 -10px 0);
+        transform: none;
+    }
+}
+
+@keyframes c89-trrim-aviso {
+    0%, 10%, 20%, 30% { transform: translateX(-3px) rotate(-0.6deg); }
+    5%, 15%, 25%, 35% { transform: translateX(3px) rotate(0.6deg); }
+    40%, 100% { transform: none; }
+}
+
+/* ---------- tamanhos ---------- */
+
+.c89-canto {
+    display: none;
+}
+
+@container (min-width: 1500px) {
+    .c89-fundo {
+        height: 300px;
+    }
+    .c89-mesa {
+        grid-template-columns: 330px minmax(0, 1fr) 300px;
+        padding: 28px 40px 0;
+    }
+    .c89-canto {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 36px;
+        padding-top: 20px;
+    }
+    .c89-canto .c89-disquetes {
+        width: 100%;
+        height: auto;
+    }
+    .c89-canto .c89-caneca {
+        width: 120px;
+        height: auto;
+        align-self: flex-end;
+        margin-right: 24px;
+    }
+}
+
+@container (max-width: 980px) {
+    .c89-fundo {
+        height: 190px;
+    }
+    .c89-mesa {
+        grid-template-columns: 250px minmax(0, 1fr);
+        gap: 20px;
+        padding: 20px 16px 0;
+    }
+    .c89-memo {
+        padding: 26px 26px 24px;
+    }
+    .c89-timbre {
+        max-width: calc(100% - 120px);
+    }
+}
+
+@container (max-width: 760px) {
+    .c89-fundo {
+        height: 150px;
+    }
+    .c89-folhinha-lugar {
+        display: none;
+    }
+    .c89-objetos {
+        padding-left: 0;
+    }
+    .c89-mesa {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto minmax(0, 1fr);
+    }
+    .c89-pilha {
+        overflow: visible;
+        padding: 0;
+    }
+    .c89-pilha-lista {
+        flex-direction: row;
+        overflow-x: auto;
+        padding: 4px 4px 14px;
+    }
+    .c89-pilha-lista li {
+        flex: 0 0 230px;
+    }
+    .c89-timbre,
+    .c89-listagem-cab {
+        max-width: 100%;
+        margin-top: 60px;
+    }
+    .c89-envelope-cabeca {
+        padding-right: 0;
+        padding-top: 56px;
+    }
+    .c89-ligacao-cena {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .c89-fio {
+        display: none;
+    }
+    .c89-ligacao-anotado,
+    .c89-ligacao > .c89-anexos {
+        margin-left: 24px !important;
+    }
+    .c89-bbs-cab div {
+        grid-template-columns: 80px minmax(0, 1fr);
+    }
+}
