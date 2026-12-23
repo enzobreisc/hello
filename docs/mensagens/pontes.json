@@ -11,7 +11,7 @@
       "papel": "chefe do CPD",
       "cor": "#C9B27C"
     },
-    "assunto": "Ofício nº 054/85: encerramento do semestre",
+    "assunto": "Ofício nº 054/85: encerramento do ano",
     "corpo": "Fica encerrado o serviço da Sra. Zilda Brandão, **protocolado** em todas as vias. O CPD registra o resultado.\n\nEm razão da obra no prédio, o laboratório trocará de máquina. O protocolo informa o destino como “para o futuro”. Não sei o que isso quer dizer. Sem protocolo, não houve viagem.\n\nA. Bonfim, chefe do CPD",
     "hora": "17:58",
     "urgencia": "normal",
@@ -23,7 +23,7 @@
       },
       {
         "id": "ponte_asm_sql-m1-r2",
-        "texto": "Valeu pelo semestre, chefe.",
+        "texto": "Valeu pelo ano, chefe.",
         "tom": "caloroso"
       }
     ]
@@ -102,7 +102,7 @@
       "cor": "#7CCB8A"
     },
     "corpo": "Marlene deixou uma mensagem enquanto você estava ausente:\nSISTEMA PARADO. CLIENTE LIGANDO. O DIA DOS NAMORADOS VEM AÍ. **VENHA.**",
-    "hora": "08:05",
+    "hora": "ter, 3 de maio",
     "urgencia": "alta",
     "respostas": [
       {
@@ -156,7 +156,7 @@
       "papel": "o PC",
       "cor": "#FF9A5C"
     },
-    "corpo": "hello diz:\nmemória: 512 mega. impressionante, né?\nnão tem buraco no caminho. tem tapume: “versão 2, em breve”.",
+    "corpo": "hello diz:\nmemória: 512 mega. impressionante, né?\nem 1985 eram 256K. fiz a conta de cabeça: duas mil e quarenta e oito vezes mais.",
     "hora": "08:21",
     "respostas": [
       {
@@ -166,7 +166,7 @@
       },
       {
         "id": "ponte_asm_sql-m6-r2",
-        "texto": "Duas mil e quarenta e oito vezes mais. Eu conferi.",
+        "texto": "Duas mil e quarenta e oito? Eu conferi também.",
         "tom": "seco"
       }
     ]
@@ -211,12 +211,12 @@
       "papel": "estagiário",
       "cor": "#6AA8FF"
     },
-    "corpo": "Gustavo diz:\nvinte pagamentos ao mesmo tempo no mesmo boleto e só um passou! os outros dezenove ouviram “já está pago”\nEm Linux isso era um comando. Em SQL é uma transação.",
+    "corpo": "Gustavo diz:\nli o log de domingo duas vezes pra acreditar: vinte avisos do banco, um pagamento só\nfaltou o comando, mas o BEGIN e o COMMIT quebraram o galho\nEm Linux isso era um comando. Em SQL é uma transação.",
     "hora": "09:15",
     "respostas": [
       {
         "id": "ponte_sql_md-m2-r1",
-        "texto": "Dezenove ouviram “já está pago”. Que educação.",
+        "texto": "Vinte avisos, um pagamento. Que educação.",
         "tom": "brincalhao"
       },
       {
@@ -238,8 +238,8 @@
       "papel": "primeira chefe, ainda vende panela",
       "cor": "#7CCB8A"
     },
-    "corpo": "[áudio transcrito · 0:41]\nMeu bem, soube que você mudou de trabalho. Ainda tenho aquele boleto na parede, sabia? Cliente parado é dinheiro que vai embora. Mas gente parada de coração é pior. Liga pra sua mãe.",
-    "hora": "17:12",
+    "corpo": "[áudio transcrito · 0:41]\nMeu bem, soube que você mudou de trabalho. Mandei emoldurar um boleto igual para mim e ele está na parede da loja até hoje, sabia? Cliente parado é dinheiro que vai embora. Mas gente parada de coração é pior. Liga pra sua mãe.",
+    "hora": "sex, 11 de dezembro",
     "respostas": [
       {
         "id": "ponte_sql_md-m3-r1",
@@ -248,7 +248,7 @@
       },
       {
         "id": "ponte_sql_md-m3-r2",
-        "texto": "O boleto ainda está na parede? Que honra.",
+        "texto": "O meu boleto está aqui comigo, dona Marlene.",
         "tom": "brincalhao"
       }
     ]
@@ -265,12 +265,12 @@
       "papel": "líder do time",
       "cor": "#E8A0D8"
     },
-    "corpo": "Boas-vindas ao time. Aqui você lê mais do que digita e decide o que fica.\nAceitar tudo é o novo “funciona na minha máquina”. O café é do Caio, e o diff é de todo mundo.",
+    "corpo": "Seu acesso ao repositório está liberado. O café é do Caio, e o diff é de todo mundo.",
     "hora": "17:30",
     "respostas": [
       {
         "id": "ponte_sql_md-m4-r1",
-        "texto": "Valeu, Tânia. Vou ler antes de aceitar.",
+        "texto": "Valeu, Tânia. Vou olhar o diff.",
         "tom": "humilde"
       },
       {
@@ -292,7 +292,7 @@
       "papel": "agente do time",
       "cor": "#B79CFF"
     },
-    "corpo": "pronto: hello, world. quer que eu explique?\njanela de contexto: duzentos mil tokens. antes eram 512 mega. não sei converter, mas parece mais.\npulei 2015. deixei um recado no tapume: “volto já”.",
+    "corpo": "pronto: hello, world. quer que eu explique?\nacabei de ser instalado no time. ainda estou descobrindo onde a tânia deixa as chaves.",
     "hora": "17:31",
     "respostas": [
       {
@@ -302,7 +302,7 @@
       },
       {
         "id": "ponte_sql_md-m5-r2",
-        "texto": "Pulou 2015? Aviso por escrito, por favor.",
+        "texto": "Calma, Hello. Primeiro o café.",
         "tom": "brincalhao"
       }
     ]
