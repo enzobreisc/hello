@@ -1,0 +1,179 @@
+[
+  {
+    "id": "c-1-demanda",
+    "tarefa": "c-1",
+    "etapa": null,
+    "tipo": "demanda",
+    "canal": "memorando",
+    "de": {
+      "id": "orestes",
+      "nome": "Seu Orestes",
+      "papel": "chefe do CPD do banco",
+      "cor": "#D6A15E"
+    },
+    "assunto": "Comunicação interna nº 112/89: programa dos boletins do cartório",
+    "corpo": "Ao(À) programador(a) {nome}.\n\nO cartório eleitoral da zona pediu o CPD do banco emprestado para a eleição, e o CPD pediu o laboratório.\n\nOs boletins vão chegar por telefone e rádio, um de cada vez, **sem ninguém saber quantos**. O programa tem de guardar todos. No meu tempo era cartão: uma caixa por seção, e ninguém perdia nada.\n\nSegue o começo, que a Vânia diz que está errado.\n\nOrestes, CPD",
+    "anexos": [
+      {
+        "tipo": "codigo",
+        "titulo": "HELLO.C (o começo)",
+        "linguagem": "c",
+        "conteudo": "typedef struct { int *v; int n, cap; } Vetor;\n\nint incluir(Vetor *a, int x)\n{\n    if (a->n == a->cap) {\n        a->cap = a->cap ? a->cap * 2 : 2;\n        a->v = realloc(a->v, a->cap * sizeof(int));\n    }\n    a->v[a->n++] = x;\n    return 1;\n}"
+      }
+    ],
+    "hora": "seg, 6 de novembro",
+    "urgencia": "normal",
+    "pedido": "Escreva incluir(), que põe um número no Vetor e o faz crescer quando enche, sem nunca perder o que já entrou.",
+    "respostas": [
+      {
+        "id": "c-1-demanda-r1",
+        "texto": "Recebido. Começo pelo incluir().",
+        "tom": "seco"
+      },
+      {
+        "id": "c-1-demanda-r2",
+        "texto": "Quantos boletins o senhor calcula que vêm?",
+        "tom": "curioso"
+      },
+      {
+        "id": "c-1-demanda-r3",
+        "texto": "Cartão não trava, Seu Orestes, mas também não cresce.",
+        "tom": "brincalhao"
+      }
+    ]
+  },
+  {
+    "id": "c-1-e1",
+    "tarefa": "c-1",
+    "etapa": 1,
+    "tipo": "conversa",
+    "canal": "bbs",
+    "de": {
+      "id": "vania",
+      "nome": "Vânia",
+      "papel": "monitora do laboratório, mentora",
+      "cor": "#A8D8B9"
+    },
+    "corpo": "Li o teu incluir. A ideia está certa: quando `n` chega em `cap`, dobra. 2, 4, 8.\n\nAntes de mexer em mais nada, inclui 3, 1, 4, 1, 5 e confere se deu **n = 5, cap = 8**. Depois cem. Depois dez mil.\n\nCompila antes de opinar.\n— V.",
+    "hora": "08:52",
+    "pedido": "Faça o vetor dobrar a capacidade quando enche e guardar tudo, de cinco a dez mil itens.",
+    "respostas": [
+      {
+        "id": "c-1-e1-r1",
+        "texto": "Vou testar com os cinco primeiro.",
+        "tom": "humilde"
+      },
+      {
+        "id": "c-1-e1-r2",
+        "texto": "Dez mil cabe. Já fiz a conta.",
+        "tom": "confiante"
+      },
+      {
+        "id": "c-1-e1-r3",
+        "texto": "Por que dobrar, e não somar um de cada vez?",
+        "tom": "curioso"
+      }
+    ]
+  },
+  {
+    "id": "c-1-e2",
+    "tarefa": "c-1",
+    "etapa": 2,
+    "tipo": "cobranca",
+    "canal": "telefone",
+    "de": {
+      "id": "nair",
+      "nome": "Dona Nair",
+      "papel": "dona da padaria, presidente de mesa",
+      "cor": "#E8857A"
+    },
+    "corpo": "Alô, é do laboratório? Aqui é a Nair, da padaria em frente ao cartório. Sou presidente de mesa, sabe? Seção 0147.\n\nO moço do cartório disse que o programa de vocês **some com tudo** se a memória acabar. Tudo, anjo! Os votos da minha seção!\n\nSe acabar, acabou, mas o que já entrou fica lá. Promete? Ah, e aproveita e põe o caderninho do fiado no mesmo disquete.",
+    "hora": "11:20",
+    "pedido": "Quando o realloc falha, devolva 0 e deixe o vetor exatamente como estava, com os itens inteiros.",
+    "respostas": [
+      {
+        "id": "c-1-e2-r1",
+        "texto": "Prometo, Dona Nair. O que entrou não sai.",
+        "tom": "caloroso"
+      },
+      {
+        "id": "c-1-e2-r2",
+        "texto": "O fiado não vai no disquete.",
+        "tom": "seco"
+      },
+      {
+        "id": "c-1-e2-r3",
+        "texto": "Fiado no disquete da eleição? Nem pensar!",
+        "tom": "brincalhao"
+      }
+    ]
+  },
+  {
+    "id": "c-1-e3",
+    "tarefa": "c-1",
+    "etapa": 3,
+    "tipo": "urgencia",
+    "canal": "fax",
+    "de": {
+      "id": "orestes",
+      "nome": "Seu Orestes",
+      "papel": "chefe do CPD do banco",
+      "cor": "#D6A15E"
+    },
+    "corpo": "URGENTE. O cartório rodou a simulação com cem mil boletins. Crescer, cresceu. Mas quando a fila esvazia, **a memória não volta**, e o Beto jurou que dá para pedir um tamanho que estoura a conta e o programa aceita.\n\nQuero memória devolvida quando o vetor esvazia e nenhum tamanho absurdo aceito: o programa recusa antes de pedir.\n\nCartão não pedia espaço.\nOrestes",
+    "anexos": [
+      {
+        "tipo": "log",
+        "titulo": "Relatório da simulação (cartório)",
+        "conteudo": "BOLETINS INCLUIDOS ........ 100000\nBOLETINS RETIRADOS ........  99980\nCAPACIDADE NO FIM ......... 131072  <- nunca encolheu\nPEDIDO DE 1073741824 ITENS  ACEITO  <- ???"
+      }
+    ],
+    "hora": "ter, 7 de novembro",
+    "urgencia": "alta",
+    "pedido": "Escreva liberar() e tirar_ultimo(), encolha pela metade quando sobrar um quarto e recuse tamanho gigante sem chamar o realloc.",
+    "respostas": [
+      {
+        "id": "c-1-e3-r1",
+        "texto": "Amanhã cedo volta pelo fax.",
+        "tom": "confiante"
+      },
+      {
+        "id": "c-1-e3-r2",
+        "texto": "Não tinha pensado em encolher. Vou ver.",
+        "tom": "humilde"
+      },
+      {
+        "id": "c-1-e3-r3",
+        "texto": "Quanto é um tamanho absurdo para o PC do cartório?",
+        "tom": "curioso"
+      }
+    ]
+  },
+  {
+    "id": "c-1-fim",
+    "tarefa": "c-1",
+    "etapa": null,
+    "tipo": "elogio",
+    "canal": "bilhete",
+    "de": {
+      "id": "vania",
+      "nome": "Vânia",
+      "papel": "monitora do laboratório, mentora",
+      "cor": "#A8D8B9"
+    },
+    "corpo": "Rodei o teu vetor com o realloc falhando de propósito na quinta vez. Os quatro números ficaram lá, quietinhos.\n\nO Hello leu o livro do sebo por cima do meu ombro e agora diz “memória: 640k” para todo mundo. Já expliquei que é o teto, não é mérito.\n\nCompilou. Agora pode opinar.\n— V.",
+    "hora": "16:10",
+    "respostas": [
+      {
+        "id": "c-1-fim-r1",
+        "texto": "Vou opinar muito, então.",
+        "tom": "brincalhao"
+      },
+      {
+        "id": "c-1-fim-r2",
+        "texto": "Valeu, Vânia. O “compila antes” pegou.",
+        "tom": "caloroso"
+      }
+    ]
+  }
+]
