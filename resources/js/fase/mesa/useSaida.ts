@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 /** Quanto dura a saída da mesa, em ms (igual à entrada, em mesa.css). */
 export const DURACAO_DA_SAIDA = 200;
@@ -26,4 +26,18 @@ export function useSaida(aberta: boolean, duracao = DURACAO_DA_SAIDA): { montada
     }, [saindo, duracao]);
 
     return { montada: aberta || saindo, saindo: saindo && !aberta };
+}
+
+/**
+ * Quando a mesa termina de sair (montada: verdadeiro → falso), o foco vai para o botão "Abrir a conversa", que é por
+ * onde se volta a ela (o aviso que também a abre some junto). Ao carregar a página com a mesa fechada, nada muda.
+ */
+export function useFocoAoFechar(montada: boolean, seletor = '.pedido-conversa'): void {
+    const estava = useRef(montada);
+
+    useEffect(() => {
+        const fechou = estava.current && !montada;
+        estava.current = montada;
+        if (fechou) document.querySelector<HTMLElement>(seletor)?.focus({ preventScroll: true });
+    }, [montada, seletor]);
 }

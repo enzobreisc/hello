@@ -127,7 +127,7 @@ main > h1 + .suave {
 
 .botao:focus-visible,
 a:focus-visible,
-button:focus-visible {
+.palco button:focus-visible {
     outline: 3px solid var(--destaque);
     outline-offset: 2px;
 }
@@ -359,7 +359,7 @@ main .inicio-marca {
     height: min(640px, calc(100dvh - 160px));
     min-height: 420px;
     object-fit: cover;
-    object-position: 50% 50%;
+    object-position: 58% 50%;
     border: 2px solid var(--linha);
     border-radius: 6px;
 }

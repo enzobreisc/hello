@@ -28,7 +28,7 @@ O build não avisa mais. Para não piscar:
 
 ### 3. Mesa → editor
 
-A mesa entrava com fade e sumia de uma vez. Agora entra e sai em 200 ms, com fade e uma descida de 12 px. Com movimento reduzido, faz só o fade. A saída mostra o último quadro aberto, sem aceitar "Seguir" nem Esc de novo. Depois o foco volta a quem abriu a mesa (ou ao "Abrir a conversa"). A troca de grupo na chegada (de 1985 para 2005) entra em fade sobre a cor da mesa. A faixa preta de 72 px no pé da mesa sumiu: a folga dos controles usa a cor do tampo. Hook `fase/mesa/useSaida.ts`, testado com relógio falso. Captura do meio da saída: `mesa-saida-1440.png`.
+A mesa entrava com fade e sumia de uma vez. Agora entra e sai em 200 ms, com fade e uma descida de 12 px. Com movimento reduzido, faz só o fade. A saída mostra o último quadro aberto, sem aceitar "Seguir" nem Esc de novo. Depois o foco vai para "Abrir a conversa", que é por onde se volta à mesa. Quem abre a página com a mesa já fechada não perde o foco: ele só vai para o botão quando a mesa termina de sair. A troca de grupo na chegada (de 1985 para 2005) entra em fade sobre a cor da mesa. A faixa preta de 72 px no pé da mesa sumiu: a folga dos controles usa a cor do tampo. Hook `fase/mesa/useSaida.ts`, testado com relógio falso. Captura do meio da saída: `mesa-saida-1440.png`.
 
 ### 4. Modos e pistas coerentes com a época
 
@@ -59,7 +59,7 @@ A mesa entrava com fade e sumia de uma vez. Agora entra e sai em 200 ms, com fad
   - lista das épocas;
   - a mesa de 1985 ao lado (`quarto-1985.svg`), com contorno e sem sombra.
 
-  No celular, o botão vem primeiro.
+  No celular, o botão vem primeiro. O título da página passou a ser o logotipo (`h1` "hello.*"). O ano em mono fica só em "Jogar como visitante", que é a jornada nova; "Continuar a jornada" não mostra ano, porque quem está no meio do jogo pode estar em 2026. O texto dizia "quatro tarefas em cada uma", mas a fase tem cinco (quatro mais o desafio). Troquei por "as tarefas de cada uma"; confirmar se é o tom desejado.
 - **Criar conta:** o campo "Nome" não tinha estilo (input sem `type`).
 - **Moldura:**
   - títulos num tamanho só (36 px);
@@ -86,7 +86,6 @@ A mesa entrava com fade e sumia de uma vez. Agora entra e sai em 200 ms, com fad
 - **`ranking.*` em mono.** O título do ranking brinca com a marca (mono, com `.*` âmbar), enquanto as outras telas da moldura usam Space Grotesk. Deixei, porque é uma decisão de marca, mas é a única tela assim.
 - **Painel "Chamado" de 2005.** Depois de uma tentativa, o resultado empurra as pistas para baixo, e o painel rola bastante em 1440 px.
 - **Falso positivo do axe.** O editor (CodeMirror) em 390 px aparece como "região rolável sem foco". O conteúdo é editável e recebe foco, então não mexi.
-- **Texto do início.** O início dizia "quatro tarefas em cada uma", mas a fase tem cinco (quatro mais o desafio). Troquei por "as tarefas de cada uma"; confirmar se é o tom desejado.
 - **Fora do alcance desta passada:**
   - Safari, Firefox e aparelho de verdade;
   - leitor de tela de verdade (conferi só os nomes e as regiões pelo axe e pelos testes);

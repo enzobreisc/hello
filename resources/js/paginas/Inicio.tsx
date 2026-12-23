@@ -34,7 +34,7 @@ export default function Inicio({ fasesAtivas }: { fasesAtivas: number[] }) {
                     <p className="inicio-lede">Um PC, seis épocas da programação. Resolva as tarefas de cada uma e veja a sua mesa mudar de década.</p>
                     {jogador ? (
                         <Link href="/abertura" className="botao inicio-jornada">
-                            Continuar a jornada <span className="mono">1985</span>
+                            Continuar a jornada
                         </Link>
                     ) : (
                         <button type="button" className="botao inicio-jornada" onClick={() => router.post('/visitante')}>

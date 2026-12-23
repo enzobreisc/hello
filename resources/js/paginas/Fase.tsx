@@ -13,7 +13,7 @@ import { ContextoDaMesa } from '../fase/mesa/contexto';
 import MesaDaEra from '../fase/mesa/MesaDaEra';
 import type { MesaDoServidor } from '../fase/mesa/tipos';
 import { useMesa } from '../fase/mesa/useMesa';
-import { useSaida } from '../fase/mesa/useSaida';
+import { useFocoAoFechar, useSaida } from '../fase/mesa/useSaida';
 import { useJogo } from '../fase/useJogo';
 import type { DificuldadeDaFase, FaseDoJogo, LimitesDaFase, ProgressoDoJogador, PropsCompartilhadas } from '../tipos';
 
@@ -64,26 +64,13 @@ function FaseJogavel({ fase, progresso, proxima, Tela, logado, dificuldade, mesa
     // Na saída a mesa mostra o último quadro aberto, e não o estado já fechado.
     const ultimaAberta = useRef(mesa);
     if (mesa.aberta) ultimaAberta.current = mesa;
-    const quemAbriu = useRef<HTMLElement | null>(null);
     const erasDaMesa = mesa.eras.join(',');
+    useFocoAoFechar(montada);
 
     // Os canais das épocas desta fase começam a descer já, antes da mesa pedir.
     useEffect(() => {
         erasDaMesa.split(',').forEach((e) => void carregarCanal(Number(e)));
     }, [erasDaMesa]);
-
-    // O foco volta a quem abriu a mesa (ou ao botão da conversa) quando ela termina de sair.
-    useEffect(() => {
-        if (mesa.aberta) {
-            const ativo = document.activeElement;
-            quemAbriu.current = ativo instanceof HTMLElement && ativo !== document.body && !ativo.closest('.mesa') ? ativo : quemAbriu.current;
-            return;
-        }
-        if (montada) return;
-        const alvo = quemAbriu.current?.isConnected ? quemAbriu.current : document.querySelector<HTMLElement>('.pedido-conversa');
-        quemAbriu.current = null;
-        alvo?.focus({ preventScroll: true });
-    }, [mesa.aberta, montada]);
 
     return (
         <ContextoDaMesa.Provider value={mesa.temConversa ? mesa : null}>
