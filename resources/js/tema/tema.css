@@ -176,6 +176,7 @@ button:focus-visible {
 
 .modo-escolha legend {
     padding: 0;
+    margin-bottom: 12px;
 }
 
 .modo-escolha > p {

@@ -266,6 +266,39 @@
     font-weight: 600;
 }
 
+/* "A história" e "A demanda inteira" são alvos de 44 px em flex, que tira o triângulo do sistema: ele volta aqui,
+   na fonte da época. */
+.fase .historia summary,
+.fase .pedido-demanda summary {
+    list-style: none;
+    gap: 8px;
+}
+
+.fase .historia summary::-webkit-details-marker,
+.fase .pedido-demanda summary::-webkit-details-marker {
+    display: none;
+}
+
+.fase .historia summary::before,
+.fase .pedido-demanda summary::before {
+    content: '▸';
+    display: inline-block;
+    width: 1ch;
+    transition: transform 150ms ease-out;
+}
+
+.fase .historia[open] > summary::before,
+.fase .pedido-demanda[open] > summary::before {
+    transform: rotate(90deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fase .historia summary::before,
+    .fase .pedido-demanda summary::before {
+        transition: none;
+    }
+}
+
 .fase .historia p {
     margin: 6px 0 0;
     opacity: 0.85;
@@ -534,7 +567,12 @@
 }
 
 .fase-asm .crt-abas {
+    flex-wrap: wrap;
     padding-bottom: 8px;
+}
+
+.fase-asm .crt-abas button {
+    white-space: nowrap;
 }
 
 .fase-asm .crt-abas button {

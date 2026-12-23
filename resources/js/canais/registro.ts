@@ -24,14 +24,14 @@ const CARREGAR: Record<EraDoCanal, () => Promise<ModuloDoCanal>> = {
     2026: () => import('./2026/contrato'),
 };
 
-/** Cor de fundo da mesa de cada época, para a espera do pacote não piscar outra cor (tampo ou parede do canal). */
+/** Cor do tampo da mesa de cada época: aparece na folga de baixo (onde ficam os controles) e enquanto o pacote desce. */
 export const FUNDO_DA_MESA: Record<EraDoCanal, string> = {
     1985: '#8a5a34',
     1989: '#7d6140',
     2000: '#8fb3bf',
-    2005: '#c9bd92',
+    2005: '#9c6b45',
     2015: '#d5d8db',
-    2026: '#2b2740',
+    2026: '#4a4360',
 };
 
 const pedidos = new Map<EraDoCanal, Promise<ModuloDoCanal>>();
