@@ -1,0 +1,179 @@
+[
+  {
+    "id": "c-2-demanda",
+    "tarefa": "c-2",
+    "etapa": null,
+    "tipo": "demanda",
+    "canal": "memorando",
+    "de": {
+      "id": "orestes",
+      "nome": "Seu Orestes",
+      "papel": "chefe do CPD do banco",
+      "cor": "#D6A15E"
+    },
+    "assunto": "Comunicação interna nº 131/89: conferência das urnas, segundo turno",
+    "corpo": "Ao(À) programador(a) {nome}.\n\nSegundo turno ontem. Hoje o TRE confere as urnas **duas a duas**: as listas das seções vizinhas chegam em ordem crescente, e o fiscal procura os pares que somam o total do bairro.\n\nSe um par aparece duas vezes no relatório, o fiscal acha que é fraude e para tudo. Cartão repetido a gente via na mão.\n\nOrestes, CPD",
+    "anexos": [
+      {
+        "tipo": "codigo",
+        "titulo": "PARES.C (do estagiário)",
+        "linguagem": "c",
+        "conteudo": "void pares(const int *v, int n, int alvo)\n{\n    int l = 0, r = n - 1;\n\n    while (l < r) {\n        int soma = v[l] + v[r];\n\n        if (soma < alvo) l++;\n        else if (soma > alvo) r--;\n        else {\n            printf(\"%d + %d\\n\", v[l], v[r]);\n            l++;\n            r--;\n        }\n    }\n}"
+      }
+    ],
+    "hora": "seg, 18 de dezembro",
+    "urgencia": "normal",
+    "pedido": "Imprima cada par que soma o alvo uma vez só, no formato a + b, passando pela lista uma vez.",
+    "respostas": [
+      {
+        "id": "c-2-demanda-r1",
+        "texto": "Recebido. Sai hoje.",
+        "tom": "seco"
+      },
+      {
+        "id": "c-2-demanda-r2",
+        "texto": "O alvo muda de bairro para bairro?",
+        "tom": "curioso"
+      },
+      {
+        "id": "c-2-demanda-r3",
+        "texto": "Confiro com a Vânia antes de mandar.",
+        "tom": "humilde"
+      }
+    ]
+  },
+  {
+    "id": "c-2-e1",
+    "tarefa": "c-2",
+    "etapa": 1,
+    "tipo": "conversa",
+    "canal": "bbs",
+    "de": {
+      "id": "beto",
+      "nome": "Beto",
+      "papel": "colega de laboratório",
+      "cor": "#E6A0E0"
+    },
+    "corpo": "Ô, vi o PARES.C no quadro. Em Pascal isso já saía certo, só pra constar.\n\nRoda com `1 1 3 5 5 7 9` e alvo 10. Aqui saiu `1 + 9` **duas vezes**. O fiscal vai achar que é fraude, vai culpar o C, e eu vou rir.\n\nAposta: se sair certo até as seis, eu pago o café.\n— Beto",
+    "hora": "08:05",
+    "pedido": "Imprima os pares certos da lista de exemplo, com os valores repetidos aparecendo uma vez só.",
+    "respostas": [
+      {
+        "id": "c-2-e1-r1",
+        "texto": "Aceito. Café coado, não o da máquina.",
+        "tom": "brincalhao"
+      },
+      {
+        "id": "c-2-e1-r2",
+        "texto": "Às seis? Sai às quatro.",
+        "tom": "confiante"
+      },
+      {
+        "id": "c-2-e1-r3",
+        "texto": "Pascal também repetiria.",
+        "tom": "seco"
+      }
+    ]
+  },
+  {
+    "id": "c-2-e2",
+    "tarefa": "c-2",
+    "etapa": 2,
+    "tipo": "cobranca",
+    "canal": "telefone",
+    "de": {
+      "id": "nair",
+      "nome": "Dona Nair",
+      "papel": "dona da padaria, presidente de mesa",
+      "cor": "#E8857A"
+    },
+    "corpo": "Alô! Nair de novo. Olha, anjo, uma urna lá do bairro veio **sem voto nenhum**, e outra só com um. O pessoal foi todo na escola.\n\nE tem uma que é toda igual, cinco, cinco, cinco... E o fiscal falou que tem número negativo, que é correção de boletim. Negativo, na eleição! O seu programa aguenta? E o fiado, já pôs no disquete?",
+    "hora": "10:40",
+    "pedido": "Faça funcionar com lista vazia, de um item, toda igual e com negativos e zeros.",
+    "respostas": [
+      {
+        "id": "c-2-e2-r1",
+        "texto": "Aguenta, Dona Nair. Urna vazia não dá par.",
+        "tom": "caloroso"
+      },
+      {
+        "id": "c-2-e2-r2",
+        "texto": "O fiado, nem com voto em dobro.",
+        "tom": "brincalhao"
+      },
+      {
+        "id": "c-2-e2-r3",
+        "texto": "Negativo como? O boletim corrigido tira voto?",
+        "tom": "curioso"
+      }
+    ]
+  },
+  {
+    "id": "c-2-e3",
+    "tarefa": "c-2",
+    "etapa": 3,
+    "tipo": "urgencia",
+    "canal": "fax",
+    "de": {
+      "id": "orestes",
+      "nome": "Seu Orestes",
+      "papel": "chefe do CPD do banco",
+      "cor": "#D6A15E"
+    },
+    "corpo": "URGENTE. O TRE juntou as seções da capital: **cem mil** totais numa lista só. O programa precisa passar uma vez por ela, não cem mil vezes cem mil.\n\nE um fiscal esperto pôs um total de dois bilhões e pouco para testar. A soma virou número negativo e o par apareceu no relatório. Isso não acontecia nem em cartão.\n\nOrestes",
+    "anexos": [
+      {
+        "tipo": "log",
+        "titulo": "Saída da conferência (cópia do TRE)",
+        "conteudo": "ALVO: -2147483648\n1 + 2147483647      <- ?\nLISTA DE 100000: 41 MIN"
+      }
+    ],
+    "hora": "14:15",
+    "urgencia": "alta",
+    "pedido": "Some sem o int estourar e passe uma vez só por cem mil itens em menos de 1 segundo.",
+    "respostas": [
+      {
+        "id": "c-2-e3-r1",
+        "texto": "Uma passada e soma larga. Devolvo hoje.",
+        "tom": "confiante"
+      },
+      {
+        "id": "c-2-e3-r2",
+        "texto": "Não sabia que a soma dava a volta. Corrijo.",
+        "tom": "humilde"
+      },
+      {
+        "id": "c-2-e3-r3",
+        "texto": "Fax recebido. Corrigindo.",
+        "tom": "seco"
+      }
+    ]
+  },
+  {
+    "id": "c-2-fim",
+    "tarefa": "c-2",
+    "etapa": null,
+    "tipo": "elogio",
+    "canal": "bbs",
+    "de": {
+      "id": "beto",
+      "nome": "Beto",
+      "papel": "colega de laboratório",
+      "cor": "#E6A0E0"
+    },
+    "corpo": "Tá, tá. Saiu certo às 16:40. Uma passada, sem repetir, e nem o total de dois bilhões te pegou.\n\nPaguei o café. Mas fica registrado aqui na BBS: em Pascal eu teria terminado às 16:39.\n— Beto",
+    "hora": "17:02",
+    "respostas": [
+      {
+        "id": "c-2-fim-r1",
+        "texto": "Registrado. E o troco do café?",
+        "tom": "brincalhao"
+      },
+      {
+        "id": "c-2-fim-r2",
+        "texto": "Valeu, Beto. A lista de teste foi tua.",
+        "tom": "caloroso"
+      }
+    ]
+  }
+]

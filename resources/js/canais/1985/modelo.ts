@@ -32,16 +32,11 @@ export function chegadaDo(papel: Papel, reduzirMovimento: boolean): Chegada {
     return 'impressora';
 }
 
-/** A mensagem já foi respondida: depois dela veio um bilhete do jogador com o texto de um dos rascunhos. */
+/** A mensagem já foi respondida: depois dela veio uma resposta do jogador (`respondeA` aponta para ela). Devolve o id da resposta. */
 export function respondida(m: MensagemDeTarefa, mensagens: readonly MensagemDeTarefa[]): string | null {
     if (!m.respostas?.length) return null;
-    const i = mensagens.findIndex((x) => x.id === m.id);
-    for (const depois of mensagens.slice(i + 1)) {
-        if (!doJogador(depois.de)) continue;
-        const r = m.respostas.find((r) => r.texto.trim() === depois.corpo.trim());
-        if (r) return r.id;
-    }
-    return null;
+    const resposta = mensagens.find((x) => doJogador(x.de) && x.respondeA === m.id && m.respostas!.some((r) => r.id === x.id));
+    return resposta?.id ?? null;
 }
 
 /** Nome curto do papel, para rótulos e leitores de tela. */

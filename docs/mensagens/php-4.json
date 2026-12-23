@@ -1,0 +1,158 @@
+[
+  {
+    "id": "php-4-demanda",
+    "tarefa": "php-4",
+    "etapa": null,
+    "tipo": "urgencia",
+    "canal": "email",
+    "de": {
+      "id": "fausto",
+      "nome": "Dr. Fausto Rodovalho",
+      "papel": "dono de transportadora, cliente",
+      "cor": "#E0D2A8"
+    },
+    "assunto": "URGENTE: a busca mostrou os pedidos de todo mundo",
+    "corpo": "{nome},\n\nUm cliente digitou umas aspas e um OR na busca de \"meus pedidos\" e viu os pedidos de TODOS os clientes da transportadora. Ele me mandou a lista. Por fax.\n\nQuero isso fechado hoje. Cada cliente vê só o que é dele.\n\nDr. Fausto Rodovalho",
+    "anexos": [
+      {
+        "tipo": "codigo",
+        "titulo": "pedidos.php (trecho)",
+        "linguagem": "php",
+        "conteudo": "$cliente = $HTTP_POST_VARS['cliente'];\n$sql = \"SELECT numero, total FROM pedidos\n        WHERE cliente = '$cliente'\";\n$res = mysql_query($sql);"
+      }
+    ],
+    "hora": "seg, 13 de novembro",
+    "urgencia": "alta",
+    "pedido": "Corrija a busca de pedidos por cliente para o texto do cliente ser só um valor, nunca parte do comando SQL.",
+    "respostas": [
+      {
+        "id": "php-4-demanda-r1",
+        "texto": "Fecho hoje, Dr. Fausto.",
+        "tom": "confiante"
+      },
+      {
+        "id": "php-4-demanda-r2",
+        "texto": "Por fax? Ele quis deixar claro.",
+        "tom": "brincalhao"
+      },
+      {
+        "id": "php-4-demanda-r3",
+        "texto": "Ele viu os totais também?",
+        "tom": "curioso"
+      }
+    ]
+  },
+  {
+    "id": "php-4-e1",
+    "tarefa": "php-4",
+    "etapa": 1,
+    "tipo": "conversa",
+    "canal": "irc",
+    "de": {
+      "id": "rubao",
+      "nome": "Rubão",
+      "papel": "dono do provedor, mentor",
+      "cor": "#F2A65A"
+    },
+    "corpo": "AULA DA MADRUGADA, SALA 7!\no curioso digitou ' OR '1'='1 e o banco leu como comando\npro banco, o texto da pessoa e o seu SQL são a mesma coisa. ATÉ VOCÊ SEPARAR.",
+    "hora": "00:40",
+    "pedido": "Faça a busca de um cliente normal funcionar e a injeção ' OR '1'='1 não mostrar nada dos outros clientes.",
+    "respostas": [
+      {
+        "id": "php-4-e1-r1",
+        "texto": "O texto da pessoa vira valor. Entendi.",
+        "tom": "humilde"
+      },
+      {
+        "id": "php-4-e1-r2",
+        "texto": "Aula boa, Rubão.",
+        "tom": "caloroso"
+      }
+    ]
+  },
+  {
+    "id": "php-4-e2",
+    "tarefa": "php-4",
+    "etapa": 2,
+    "tipo": "cobranca",
+    "canal": "email",
+    "de": {
+      "id": "kelly",
+      "nome": "Kelly",
+      "papel": "chefe da agência de sites",
+      "cor": "#E57AC0"
+    },
+    "assunto": "A Dona Iracema não consegue ver os pedidos",
+    "corpo": "{nome},\n\nA Dona Iracema **D'Ávila** ligou: a busca dela dá erro de SQL. O cliente da filial de Belém tem barra invertida no fim do nome (não pergunte). E alguém está mandando cliente vazio e o banco responde de graça.\n\nNome de verdade tem apóstrofo.\nKelly",
+    "hora": "11:20",
+    "pedido": "Faça D'Ávila, a barra invertida e o ponto e vírgula funcionarem sem erro de SQL, e responda 'Informe o cliente.' sem consultar o banco quando o cliente vier vazio ou ausente.",
+    "respostas": [
+      {
+        "id": "php-4-e2-r1",
+        "texto": "A Dona Iracema vai ver os pedidos dela.",
+        "tom": "caloroso"
+      },
+      {
+        "id": "php-4-e2-r2",
+        "texto": "Barra no fim do nome. Anotado sem perguntar.",
+        "tom": "brincalhao"
+      }
+    ]
+  },
+  {
+    "id": "php-4-e3",
+    "tarefa": "php-4",
+    "etapa": 3,
+    "tipo": "cobranca",
+    "canal": "mensageiro",
+    "de": {
+      "id": "tico",
+      "nome": "Tico",
+      "papel": "webdesigner das animações",
+      "cor": "#D7E36A"
+    },
+    "corpo": "olha que eu achei: pedidos.php?numero=1;DROP\ne ordem=senha deu uma mensagem de erro com o SQL inteiro na tela, nome de tabela e tudo\neu ia fazer um GIF disso, mas fiquei com medo",
+    "hora": "15:02",
+    "pedido": "Aceite só números inteiros em numero, só as palavras numero ou total em ordem, e mostre uma mensagem genérica quando o banco falhar, nunca o SQL.",
+    "respostas": [
+      {
+        "id": "php-4-e3-r1",
+        "texto": "Cada campo com a regra dele.",
+        "tom": "confiante"
+      },
+      {
+        "id": "php-4-e3-r2",
+        "texto": "Faz o GIF depois que eu corrigir.",
+        "tom": "brincalhao"
+      }
+    ]
+  },
+  {
+    "id": "php-4-fim",
+    "tarefa": "php-4",
+    "etapa": null,
+    "tipo": "resposta",
+    "canal": "email",
+    "de": {
+      "id": "fausto",
+      "nome": "Dr. Fausto Rodovalho",
+      "papel": "dono de transportadora, cliente",
+      "cor": "#E0D2A8"
+    },
+    "assunto": "Re: URGENTE: a busca mostrou os pedidos de todo mundo",
+    "corpo": "{nome},\n\nPedi para o mesmo cliente tentar de novo. Ele digitou as aspas, o OR, e mais umas coisas que não repito aqui. Viu só os pedidos dele. Mandou outro fax: \"parabéns\".\n\nAgora quero tudo junto antes do Natal. Um portal.\n\nDr. Fausto Rodovalho",
+    "hora": "ter, 14 de novembro",
+    "respostas": [
+      {
+        "id": "php-4-fim-r1",
+        "texto": "Um portal antes do Natal. Topo.",
+        "tom": "confiante"
+      },
+      {
+        "id": "php-4-fim-r2",
+        "texto": "Um fax de parabéns vale emoldurar.",
+        "tom": "brincalhao"
+      }
+    ]
+  }
+]

@@ -1,0 +1,173 @@
+[
+  {
+    "id": "c-3-demanda",
+    "tarefa": "c-3",
+    "etapa": null,
+    "tipo": "demanda",
+    "canal": "fax",
+    "de": {
+      "id": "orestes",
+      "nome": "Seu Orestes",
+      "papel": "chefe do CPD do banco",
+      "cor": "#D6A15E"
+    },
+    "assunto": "Relatório do cartório: mais recente primeiro",
+    "corpo": "Para o laboratório, aos cuidados de {nome}.\n\nOs boletins entram na lista na ordem em que as seções fecharam. O juiz quer o relatório com o **mais recente primeiro**.\n\nO PC do cartório tem 640K e já está cheio. Nada de copiar a lista: a Vânia disse que dá para virar só mexendo nas setas.\n\nOrestes",
+    "anexos": [
+      {
+        "tipo": "codigo",
+        "titulo": "INVERTE.C",
+        "linguagem": "c",
+        "conteudo": "struct no {\n    int val;\n    struct no *prox;\n};\n\nstruct no *inverter(struct no *p)\n{\n    struct no *ant = NULL;\n\n    while (p != NULL) {\n        p->prox = ant;\n        ant = p;\n        p = p->prox;\n    }\n    return ant;\n}"
+      }
+    ],
+    "hora": "ter, 19 de dezembro",
+    "urgencia": "normal",
+    "pedido": "Inverta a lista ligada só trocando ponteiros, sem copiar nenhum nó, e devolva o novo primeiro.",
+    "respostas": [
+      {
+        "id": "c-3-demanda-r1",
+        "texto": "Recebido. Só as setas.",
+        "tom": "seco"
+      },
+      {
+        "id": "c-3-demanda-r2",
+        "texto": "Quantos boletins cabem nos 640K?",
+        "tom": "curioso"
+      },
+      {
+        "id": "c-3-demanda-r3",
+        "texto": "Vou desenhar a lista antes de mexer.",
+        "tom": "humilde"
+      }
+    ]
+  },
+  {
+    "id": "c-3-e1",
+    "tarefa": "c-3",
+    "etapa": 1,
+    "tipo": "conversa",
+    "canal": "bilhete",
+    "de": {
+      "id": "vania",
+      "nome": "Vânia",
+      "papel": "monitora do laboratório, mentora",
+      "cor": "#A8D8B9"
+    },
+    "corpo": "Teu INVERTE perde a lista inteira depois do primeiro nó. Pergunta: quando você troca `p->prox`, **quem ainda sabe onde o resto estava?**\n\nDesenha 1 → 2 → 3 no papel. Tem de virar 3 → 2 → 1 com os mesmos três nós. Nenhum malloc.\n— V.",
+    "hora": "09:30",
+    "pedido": "Faça a lista 1, 2, 3 virar 3, 2, 1 com os mesmos nós, nenhum nó novo, e o 1 apontando para NULL.",
+    "respostas": [
+      {
+        "id": "c-3-e1-r1",
+        "texto": "Ninguém sabe. Vou guardar antes.",
+        "tom": "humilde"
+      },
+      {
+        "id": "c-3-e1-r2",
+        "texto": "Achei. É uma variável a mais.",
+        "tom": "confiante"
+      },
+      {
+        "id": "c-3-e1-r3",
+        "texto": "Desenhei. Ficou parecendo um trem.",
+        "tom": "brincalhao"
+      }
+    ]
+  },
+  {
+    "id": "c-3-e2",
+    "tarefa": "c-3",
+    "etapa": 2,
+    "tipo": "cobranca",
+    "canal": "telefone",
+    "de": {
+      "id": "nair",
+      "nome": "Dona Nair",
+      "papel": "dona da padaria, presidente de mesa",
+      "cor": "#E8857A"
+    },
+    "corpo": "Alô, laboratório? Nair. Olha: a seção do meu cunhado fechou **sozinha**, um boletim só. E a escola do bairro não mandou nenhum, porque faltou luz.\n\nSe o programa recebe nada, ele dá nada, né? Com um só, não inventa outro? E com dois, troca os dois? Eu sou de padaria, anjo, eu conto pão de dois em dois.",
+    "hora": "11:05",
+    "pedido": "Faça funcionar com a lista vazia, com um nó e com dois nós.",
+    "respostas": [
+      {
+        "id": "c-3-e2-r1",
+        "texto": "Nada vira nada, Dona Nair. E um continua um.",
+        "tom": "caloroso"
+      },
+      {
+        "id": "c-3-e2-r2",
+        "texto": "Dois pães trocam de lugar, prometo.",
+        "tom": "brincalhao"
+      },
+      {
+        "id": "c-3-e2-r3",
+        "texto": "Lista vazia devolve NULL. Já testei.",
+        "tom": "seco"
+      }
+    ]
+  },
+  {
+    "id": "c-3-e3",
+    "tarefa": "c-3",
+    "etapa": 3,
+    "tipo": "urgencia",
+    "canal": "bbs",
+    "de": {
+      "id": "vania",
+      "nome": "Vânia",
+      "papel": "monitora do laboratório, mentora",
+      "cor": "#A8D8B9"
+    },
+    "corpo": "Duas coisas, rápidas.\n\n1. O cartório da capital quer rodar com **um milhão** de nós. Se teu inverter for recursivo, a pilha estoura antes da metade.\n\n2. O estagiário do banco montou uma lista com **ciclo**: o último aponta de volta para o terceiro. Teu laço vai rodar até o Natal. Se tiver ciclo, devolve NULL e não toca em nada.\n— V.",
+    "hora": "14:48",
+    "urgencia": "alta",
+    "pedido": "Inverta um milhão de nós sem recursão e, se a lista tiver ciclo, devolva NULL sem mexer em nenhum ponteiro.",
+    "respostas": [
+      {
+        "id": "c-3-e3-r1",
+        "texto": "Como eu sei que tem ciclo sem rodar para sempre?",
+        "tom": "curioso"
+      },
+      {
+        "id": "c-3-e3-r2",
+        "texto": "Dois ponteiros, um lento e um rápido.",
+        "tom": "confiante"
+      },
+      {
+        "id": "c-3-e3-r3",
+        "texto": "Eu ia fazer recursivo. Ainda bem.",
+        "tom": "humilde"
+      }
+    ]
+  },
+  {
+    "id": "c-3-fim",
+    "tarefa": "c-3",
+    "etapa": null,
+    "tipo": "elogio",
+    "canal": "memorando",
+    "de": {
+      "id": "orestes",
+      "nome": "Seu Orestes",
+      "papel": "chefe do CPD do banco",
+      "cor": "#D6A15E"
+    },
+    "assunto": "Comunicação interna nº 134/89: relatório aceito",
+    "corpo": "Ao(À) programador(a) {nome}.\n\nO juiz recebeu o relatório com o mais recente primeiro e não pediu cópia de nada. O PC do cartório nem esquentou.\n\nConfesso: virei a lista no papel, seta por seta, para conferir. Bateu. No meu tempo era cartão, e cartão a gente invertia virando o maço.\n\nOrestes, CPD",
+    "hora": "qua, 20 de dezembro",
+    "respostas": [
+      {
+        "id": "c-3-fim-r1",
+        "texto": "Valeu, Seu Orestes. O maço de cartão era mais bonito.",
+        "tom": "caloroso"
+      },
+      {
+        "id": "c-3-fim-r2",
+        "texto": "Recebido. Arquivado.",
+        "tom": "seco"
+      }
+    ]
+  }
+]

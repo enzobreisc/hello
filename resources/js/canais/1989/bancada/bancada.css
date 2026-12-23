@@ -1,0 +1,64 @@
+html,
+body,
+#bancada {
+    height: 100%;
+    margin: 0;
+    background: #101218;
+}
+
+.bancada {
+    position: relative;
+    height: 100%;
+}
+
+.bancada-controles {
+    position: fixed;
+    right: 12px;
+    bottom: 12px;
+    z-index: 10;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    max-width: calc(100% - 24px);
+    padding: 8px 10px;
+    background: #101218;
+    color: #f2f0e8;
+    border: 2px solid #343846;
+    border-radius: 6px;
+    font: 500 14px 'Space Grotesk', system-ui, sans-serif;
+}
+
+.bancada-controles button,
+.bancada-controles select,
+.bancada-controles input {
+    min-height: 44px;
+    padding: 0 12px;
+    font: inherit;
+    color: #f2f0e8;
+    background: #1c1f28;
+    border: 2px solid #6b7080;
+    border-radius: 4px;
+}
+
+.bancada-controles button:hover {
+    border-color: #ffb23e;
+}
+
+.bancada-controles input[type='text'] {
+    width: 120px;
+}
+
+.bancada-controles label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.bancada-aviso {
+    position: absolute;
+    top: 16px;
+    right: 24px;
+    z-index: 5;
+    width: min(560px, calc(100% - 48px));
+}

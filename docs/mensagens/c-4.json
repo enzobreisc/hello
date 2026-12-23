@@ -1,0 +1,184 @@
+[
+  {
+    "id": "c-4-demanda",
+    "tarefa": "c-4",
+    "etapa": null,
+    "tipo": "demanda",
+    "canal": "fax",
+    "de": {
+      "id": "orestes",
+      "nome": "Seu Orestes",
+      "papel": "chefe do CPD do banco",
+      "cor": "#D6A15E"
+    },
+    "assunto": "O programa do cartório trava de madrugada",
+    "corpo": "Para o laboratório, aos cuidados de {nome}.\n\nTrês dias depois do segundo turno, o programa do cartório trava de madrugada. **Às vezes.** E a memória vai sumindo: a cada boletim lido, uns bytes a menos dos 640K.\n\nNinguém acha o defeito porque ele não aparece sempre. A Vânia diz que são dois. Em cartão, defeito que não aparece sempre não existia.\n\nOrestes",
+    "anexos": [
+      {
+        "tipo": "codigo",
+        "titulo": "LIMPAR.C (o que trava)",
+        "linguagem": "c",
+        "conteudo": "struct no {\n    char *nome;          /* veio de malloc */\n    struct no *prox;\n};\n\nvoid limpar(struct no *p)\n{\n    while (p != NULL) {\n        free(p);\n        p = p->prox;\n    }\n}"
+      }
+    ],
+    "hora": "qua, 20 de dezembro",
+    "urgencia": "normal",
+    "pedido": "Ache os dois erros de limpar, que lê memória depois de liberada e perde a memória dos nomes, e corrija a função.",
+    "respostas": [
+      {
+        "id": "c-4-demanda-r1",
+        "texto": "Trava em que hora, mais ou menos?",
+        "tom": "curioso"
+      },
+      {
+        "id": "c-4-demanda-r2",
+        "texto": "Recebido. Vou atrás dos dois.",
+        "tom": "seco"
+      },
+      {
+        "id": "c-4-demanda-r3",
+        "texto": "Aposto que é o free na ordem errada.",
+        "tom": "confiante"
+      }
+    ]
+  },
+  {
+    "id": "c-4-e1",
+    "tarefa": "c-4",
+    "etapa": 1,
+    "tipo": "conversa",
+    "canal": "listagem",
+    "de": {
+      "id": "vania",
+      "nome": "Vânia",
+      "papel": "monitora do laboratório, mentora",
+      "cor": "#A8D8B9"
+    },
+    "corpo": "Imprimi a saída da madrugada. Repara na terceira linha: o programa leu um ponteiro **depois** do free, e o bloco já estava cheio de `DD`.\n\nDepois de `free(p)`, o que vale `p->prox`? E o nome, que é outro bloco, quem devolveu?\n— V.",
+    "anexos": [
+      {
+        "tipo": "log",
+        "titulo": "Saída da madrugada",
+        "conteudo": "BOLETIM 0147 ........ OK\nBOLETIM 0148 ........ OK\nLIMPAR: p->prox = DDDDDDDD   <- lido depois do free\nBLOCOS VIVOS NO FIM: 3       <- os nomes\nTRAVOU."
+      }
+    ],
+    "hora": "09:12",
+    "pedido": "Corrija limpar para guardar o próximo antes do free e liberar o nome antes do nó, cada bloco uma vez.",
+    "respostas": [
+      {
+        "id": "c-4-e1-r1",
+        "texto": "Não sabia que o free deixava lixo. Anotado.",
+        "tom": "humilde"
+      },
+      {
+        "id": "c-4-e1-r2",
+        "texto": "Por que só trava às vezes?",
+        "tom": "curioso"
+      },
+      {
+        "id": "c-4-e1-r3",
+        "texto": "DDDDDDDD parece o Beto gritando.",
+        "tom": "brincalhao"
+      }
+    ]
+  },
+  {
+    "id": "c-4-e2",
+    "tarefa": "c-4",
+    "etapa": 2,
+    "tipo": "cobranca",
+    "canal": "bbs",
+    "de": {
+      "id": "beto",
+      "nome": "Beto",
+      "papel": "colega de laboratório",
+      "cor": "#E6A0E0"
+    },
+    "corpo": "Fiz teste de borda no teu LIMPAR, de pura maldade.\n\n1. Lista vazia.\n2. Um mesário sem nome: o campo veio **NULL**.\n3. Cem mil nós, porque o cartório da capital manda tudo de uma vez.\n\nEm Pascal o dispose resolvia. Quero ver o C.\n— Beto",
+    "hora": "11:30",
+    "pedido": "Faça limpar aguentar lista vazia, nome NULL e cem mil nós sem recursão.",
+    "respostas": [
+      {
+        "id": "c-4-e2-r1",
+        "texto": "Manda mais. Aguenta os três.",
+        "tom": "confiante"
+      },
+      {
+        "id": "c-4-e2-r2",
+        "texto": "Maldade aceita. Pascal que se cuide.",
+        "tom": "brincalhao"
+      },
+      {
+        "id": "c-4-e2-r3",
+        "texto": "free(NULL) pode. Próximo.",
+        "tom": "seco"
+      }
+    ]
+  },
+  {
+    "id": "c-4-e3",
+    "tarefa": "c-4",
+    "etapa": 3,
+    "tipo": "urgencia",
+    "canal": "telefone",
+    "de": {
+      "id": "nair",
+      "nome": "Dona Nair",
+      "papel": "dona da padaria, presidente de mesa",
+      "cor": "#E8857A"
+    },
+    "corpo": "Alô! Nair! Corre, anjo! O Juvenal, mesário da minha seção, foi parar na seção do lado. Tem de **tirar o nome dele** da lista, só o dele!\n\nE o moço do cartório apertou o limpar **duas vezes**, e o computador apitou e travou. E se eu pedir para tirar alguém que nem está na lista? Hein? Tudo por telefone, que fax eu não tenho!",
+    "hora": "15:20",
+    "urgencia": "alta",
+    "pedido": "Escreva limpar_seguro, que pode ser chamada duas vezes, e remover, que tira o primeiro nó com o nome ou devolve 0, sem vazar.",
+    "respostas": [
+      {
+        "id": "c-4-e3-r1",
+        "texto": "Calma, Dona Nair. O Juvenal sai e mais ninguém.",
+        "tom": "caloroso"
+      },
+      {
+        "id": "c-4-e3-r2",
+        "texto": "E se tiver dois Juvenais na lista?",
+        "tom": "curioso"
+      },
+      {
+        "id": "c-4-e3-r3",
+        "texto": "Duas vezes não trava mais. Pode apertar.",
+        "tom": "seco"
+      }
+    ]
+  },
+  {
+    "id": "c-4-fim",
+    "tarefa": "c-4",
+    "etapa": null,
+    "tipo": "elogio",
+    "canal": "bilhete",
+    "de": {
+      "id": "vania",
+      "nome": "Vânia",
+      "papel": "monitora do laboratório, mentora",
+      "cor": "#A8D8B9"
+    },
+    "corpo": "Rodei a madrugada inteira de novo: zero blocos vivos, nenhum free duplicado, nenhum `DD` lido.\n\nQuem pede é quem devolve. Na ordem certa e uma vez só. Você aprendeu isso mais rápido do que eu.\n\nNão conta pro Beto.\n— V.",
+    "hora": "17:45",
+    "respostas": [
+      {
+        "id": "c-4-fim-r1",
+        "texto": "Já contei. Pela BBS.",
+        "tom": "brincalhao"
+      },
+      {
+        "id": "c-4-fim-r2",
+        "texto": "Valeu, Vânia. Aprendi contigo.",
+        "tom": "caloroso"
+      },
+      {
+        "id": "c-4-fim-r3",
+        "texto": "Mais rápido, não. Mais cedo.",
+        "tom": "humilde"
+      }
+    ]
+  }
+]

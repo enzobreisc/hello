@@ -97,7 +97,7 @@
       "papel": "colega de laboratório",
       "cor": "#7FB8E6"
     },
-    "corpo": "Testei o seu 1985. Lindo! Aí testei **zero**: não imprimiu nada, a Zilda ficaria olhando uma tela vazia. E o cem virou “1”.\n\nDica: o maior número sem sinal é 65.535. Confere!\n\n— Naldo",
+    "corpo": "Testei o seu 1985. Lindo! Aí testei **zero**: não imprimiu nada, a Zilda ficaria olhando uma tela vazia. E o cem virou “1”.\n\nDica: o maior número sem sinal é 65.535. Testa esse também.\n\n— Naldo",
     "anexos": [
       {
         "tipo": "tabela",
@@ -221,7 +221,7 @@
       },
       {
         "id": "asm-3-fim-r2",
-        "texto": "O mês acabou, mas o número saiu.",
+        "texto": "O mês quase acabou, mas o número saiu.",
         "tom": "brincalhao"
       },
       {

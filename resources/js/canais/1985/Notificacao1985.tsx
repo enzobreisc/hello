@@ -1,16 +1,11 @@
 import './canal1985.css';
 
-import type { MensagemDeTarefa } from '../tipos';
+import type { NotificacaoProps } from '../tipos';
 import { chegadaDo, papelDa, remetente } from './modelo';
 import { carimboDa } from './papeis';
 import { resumo } from './texto';
 
-export interface NotificacaoProps {
-    mensagem: MensagemDeTarefa;
-    reduzirMovimento: boolean;
-    onAbrir(id: string): void;
-    onFechar?(): void;
-}
+export type { NotificacaoProps };
 
 const CHAMADA = {
     memorando: { titulo: 'CHEGOU MEMORANDO', acao: 'Ler o memorando' },
