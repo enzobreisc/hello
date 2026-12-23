@@ -12,6 +12,7 @@ import './final.css';
 import Ida from './Ida';
 import Molduras from './Molduras';
 import { Cracha } from './objetos';
+import { BoletoNaParede, CrachaPendurado, FolhaExiste } from '../comum/extras';
 import { Conversa2026, Prompt, Recado, Testes, Ticket } from './telas';
 
 const FOCOS: Record<string, Foco> = {
@@ -70,6 +71,7 @@ function Saida({ evento, reduzir }: { evento: PalcoProps['evento']; reduzir: boo
                 reuniao={noAr ? 'no-ar' : 'parou'}
                 agentes={['aprovado', 'aprovado', 'aprovado', revisor]}
                 monitor={n >= 5 ? <Testes alvo={alvos.alvo} noAr={noAr} /> : <Ticket bloqueado={n >= 4} />}
+                extras={n >= 11 ? <CrachaPendurado x={990} y={200} /> : null}
             />
         </Estagio>
     );
@@ -127,6 +129,14 @@ function Chegada({ evento, reduzir, calmo }: { evento: PalcoProps['evento']; red
                     </g>
                 }
                 monitor={monitor}
+                extras={
+                    /* as três recompensas da versão 1, na parede do fim do dia */
+                    <>
+                        <FolhaExiste x={1066} y={292} />
+                        <BoletoNaParede x={1140} y={300} escala={0.62} />
+                        <CrachaPendurado x={1236} y={286} />
+                    </>
+                }
             />
             <g style={{ opacity: camadasVisiveis ? 1 : 0, transition: `opacity ${reduzir ? 1 : 2.4}s ease` }}>
                 {quantas > 0 && <RotulosDasCamadas quantas={quantas} />}

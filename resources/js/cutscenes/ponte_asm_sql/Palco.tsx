@@ -3,6 +3,7 @@ import '../comum/quadro.css';
 import Laboratorio, { TELA_LAB } from '../comum/Laboratorio';
 import Tela from '../comum/Tela';
 import { Caderno } from '../comum/objetos';
+import { Cacto, Folhinha, PilhaDeFormulario, PostIt } from '../comum/extras';
 import type { Lugares } from '../comum/conversa';
 import Estagio, { useAlvos, type Foco } from '../comum/Estagio';
 import { useNumeroDoNo } from '../comum/useNumeroDoNo';
@@ -29,7 +30,7 @@ const FOCOS_LOJA: Record<string, Foco> = {
 export const LUGARES_LAB_1985: Lugares = {
     esquerda: { x: 430, y: 524 },
     direita: { x: 1100, y: 524 },
-    hello: { x: 762, y: 214, lado: 'esquerda', foco: { x: 820, y: 330, s: 1.25 } },
+    hello: { x: 762, y: 214, lado: 'esquerda', foco: { x: 840, y: 330, s: 1.12 } },
     preferidos: { naldo: 'esquerda', dalva: 'direita' },
 };
 
@@ -37,7 +38,8 @@ export const LUGARES_LAB_1985: Lugares = {
 export const LUGARES_LOJA_2005: Lugares = {
     esquerda: { x: 300, y: 604 },
     direita: { x: 1135, y: 604 },
-    hello: { x: 826, y: 262, lado: 'direita', foco: { x: 700, y: 380, s: 1.2 } },
+    hello: { x: 826, y: 262, lado: 'direita', foco: { x: 700, y: 380, s: 1.12 } },
+    helloAlt: { x: 452, y: 262, lado: 'esquerda' },
     voce: { x: 905, y: 470 },
     preferidos: { marlene: 'esquerda', gustavo: 'direita' },
 };
@@ -119,6 +121,15 @@ function Saida({ evento, reduzir }: { evento: PalcoProps['evento']; reduzir: boo
                         </>
                     }
                     naMesa={
+                        <>
+                        {/* onze meses depois, o cacto do laboratório tem braço e flor */}
+                        <Cacto x={62} y={522} idade={3} />
+                        {/* o relatório do festival, impresso: a pilha cresce com as três linhas */}
+                        <PilhaDeFormulario x={118} y={518} folhas={n >= 3 ? 9 : 4} />
+                        {/* um bilhete por tarefa do ano, colados no gabinete */}
+                        <PostIt x={688} y={440} largura={60} texto={['asm-1', 'ok']} />
+                        <PostIt x={752} y={446} largura={60} giro={4} cor="#F2C94C" texto={['asm-2', 'asm-3']} />
+                        {n >= 3 ? <PostIt x={816} y={438} largura={60} giro={-7} cor="#A8D8B9" texto={['asm-5', 'ok!']} /> : null}
                         <g transform="translate(380 470) rotate(-3)">
                             <Caderno
                                 x={0}
@@ -128,6 +139,7 @@ function Saida({ evento, reduzir }: { evento: PalcoProps['evento']; reduzir: boo
                                 linhas={['asm-1  soma     ok', 'asm-2  maior    ok', 'asm-3  JCXZ     ok', 'asm-4  fatorial ok', n >= 12 ? 'obras: 89, 2000' : 'asm-5  festival ok']}
                             />
                         </g>
+                        </>
                     }
                 />
             </g>
@@ -157,7 +169,22 @@ function Chegada({ evento, reduzir, calmo }: { evento: PalcoProps['evento']; red
             lugares={LUGARES_LOJA_2005}
             frente={<DevDe2005 alvo={alvos.alvo} />}
         >
-            <Loja2005 devNaFrente alvo={alvos.alvo} helloFala={r.falante === 'hello'} tela={tela} quadro={quadro} celularVibra={vibra} namorados imprimindo={n >= 5 && n <= 8} />
+            <Loja2005
+                devNaFrente
+                alvo={alvos.alvo}
+                helloFala={r.falante === 'hello'}
+                tela={tela}
+                quadro={quadro}
+                celularVibra={vibra}
+                namorados
+                imprimindo={n >= 5 && n <= 8}
+                extras={
+                    <>
+                        <Folhinha x={150} y={612} escala={0.62} mes="MAIO" dia={3} ano={2005} cor="#2D6CA2" />
+                        {n >= 27 ? <PostIt x={772} y={424} giro={7} texto={['DECIMAL', 'nunca', 'FLOAT']} /> : null}
+                    </>
+                }
+            />
         </Estagio>
     );
 }

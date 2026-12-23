@@ -5,6 +5,7 @@ import FundoCalmo from '../comum/FundoCalmo';
 import { telaDoHello } from '../comum/hello';
 import Laboratorio, { TELA_LAB } from '../comum/Laboratorio';
 import '../comum/quadro.css';
+import { Cacto, PostIt } from '../comum/extras';
 import type { Lugares } from '../comum/conversa';
 import Estagio, { type Foco } from '../comum/Estagio';
 import { useReacoes, type Reacoes } from '../comum/reacoes';
@@ -157,6 +158,15 @@ function ChegadaLab({ evento, reduzir }: { evento: PalcoProps['evento']; reduzir
                         <g key={religando ? 'religa' : 'tela'} style={religando && !reduzir ? { animation: 'hp-entra 1.4s ease both' } : undefined}>
                             <Tela id="lab85" {...TELA_LAB[1985]} fundo="#07130B" cor="#4FD977" tamanho={ligou ? 34 : 22} linhas={tela.linhas} cursor={tela.cursor} tremendo={tela.tremendo} brilho={tela.brilho} />
                         </g>
+                    }
+                    naMesa={
+                        <>
+                            {/* o cacto sem nome do laboratório: em dezembro (ponte 1985 → 2005) ele terá flor */}
+                            <Cacto x={70} y={522} idade={0} />
+                            {/* a missão vira bilhete colado no gabinete; o JCXZ, outro */}
+                            {passou(no, 'c23') ? <PostIt x={700} y={442} texto={['asm-1', 'somar', 'em AX']} /> : null}
+                            {passou(no, 'c27') ? <PostIt x={782} y={448} giro={5} cor="#F2C94C" texto={['JCXZ!', 'lista', 'vazia']} /> : null}
+                        </>
                     }
                     personagens={
                         /* brilho verde do Hello quando ele fala */
