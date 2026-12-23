@@ -15,6 +15,9 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
  * @property string|null $email
  * @property string|null $password
  * @property Modo $modo
+ * @property string|null $apelido
+ * @property string|null $codigo_publico
+ * @property bool $fora_do_ranking
  */
 class Jogador extends Authenticatable
 {
@@ -23,10 +26,10 @@ class Jogador extends Authenticatable
     protected $table = 'jogadores';
 
     /** @var array<string, mixed> */
-    protected $attributes = ['modo' => 'normal'];
+    protected $attributes = ['modo' => 'normal', 'fora_do_ranking' => false];
 
     /** @var list<string> */
-    protected $fillable = ['nome', 'email', 'password', 'modo'];
+    protected $fillable = ['nome', 'email', 'password', 'modo', 'apelido', 'fora_do_ranking'];
 
     /** @var list<string> */
     protected $hidden = ['password', 'remember_token'];
@@ -34,7 +37,21 @@ class Jogador extends Authenticatable
     /** @return array<string, string> */
     protected function casts(): array
     {
-        return ['password' => 'hashed', 'modo' => Modo::class];
+        return ['password' => 'hashed', 'modo' => Modo::class, 'fora_do_ranking' => 'boolean'];
+    }
+
+    protected static function booted(): void
+    {
+        // Todo jogador nasce com um código público, para aparecer no ranking sem revelar o id.
+        static::creating(function (self $jogador): void {
+            $jogador->codigo_publico ??= Apelido::gerarCodigo();
+        });
+    }
+
+    /** O nome que o ranking mostra: o apelido, ou o código público de quem não escolheu. */
+    public function nomePublico(): string
+    {
+        return $this->apelido ?? (string) $this->codigo_publico;
     }
 
     public function ehVisitante(): bool

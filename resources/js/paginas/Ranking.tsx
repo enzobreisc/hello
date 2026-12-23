@@ -1,0 +1,153 @@
+import { Head, Link } from '@inertiajs/react';
+
+import Layout from '../componentes/Layout';
+import '../componentes/ranking.css';
+
+export interface LinhaDoRanking {
+    posicao: number;
+    jogador: string;
+    pontos: number;
+    tarefas: number;
+}
+
+interface Props {
+    linhas: LinhaDoRanking[];
+    pagina: number;
+    paginas: number;
+    total: number;
+    por_pagina: number;
+    eu: {
+        jogador: string;
+        fora_do_ranking: boolean;
+        situacao: { posicao: number; pontos: number; tarefas: number } | null;
+    } | null;
+}
+
+/** As tarefas da versão 1: cinco por fase, três fases com correção no servidor. */
+const TAREFAS_DA_VERSAO = 15;
+
+export function Fita({ feitas }: { feitas: number }) {
+    return (
+        <span className="fita" role="img" aria-label={`${feitas} de ${TAREFAS_DA_VERSAO} tarefas`}>
+            {Array.from({ length: TAREFAS_DA_VERSAO }, (_, i) => (
+                <i key={i} className={i < feitas ? 'acesa' : undefined} />
+            ))}
+        </span>
+    );
+}
+
+export default function Ranking({ linhas, pagina, paginas, total, eu }: Props) {
+    return (
+        <Layout>
+            <Head title="Ranking" />
+            <div className="placar">
+                <div>
+                    <h1>
+                        <span className="mono">
+                            ranking<span>.*</span>
+                        </span>
+                    </h1>
+                    <p className="suave">
+                        Só conta o que o servidor corrigiu, sem ajuda: pontos por tarefa, com o modo (×0,5, ×1 ou ×1,5) e o desconto das
+                        pistas.
+                    </p>
+                </div>
+
+                {eu?.situacao ? (
+                    <div className="sua-vez">
+                        <div>
+                            <p className="suave">
+                                Você, como <span className="mono">{eu.jogador}</span>
+                            </p>
+                            <p>
+                                {eu.situacao.pontos} pontos · {eu.situacao.tarefas} tarefas
+                            </p>
+                        </div>
+                        <span className="numero-grande" aria-label={`Posição ${eu.situacao.posicao}`}>
+                            #{eu.situacao.posicao}
+                        </span>
+                        <Link href="/perfil" className="botao secundario">
+                            Ver meu perfil
+                        </Link>
+                    </div>
+                ) : eu ? (
+                    <div className="sua-vez">
+                        <p>
+                            {eu.fora_do_ranking
+                                ? 'Você escolheu ficar fora do ranking.'
+                                : 'Conclua uma tarefa sem ajuda para entrar no ranking.'}
+                        </p>
+                        <Link href="/perfil" className="botao secundario">
+                            Meu perfil
+                        </Link>
+                    </div>
+                ) : null}
+
+                {linhas.length === 0 ? (
+                    <p className="vazio">Ninguém pontuou ainda. A primeira tarefa concluída abre o placar.</p>
+                ) : (
+                    <table className="tabela-placar">
+                        <caption className="suave">
+                            {total} {total === 1 ? 'jogador' : 'jogadores'} · página {pagina} de {paginas}
+                        </caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Posição</th>
+                                <th scope="col">Jogador</th>
+                                <th scope="col" className="fita-col">
+                                    Tarefas
+                                </th>
+                                <th scope="col" className="pts">
+                                    Pontos
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {linhas.map((l) => {
+                                const souEu = eu?.jogador === l.jogador;
+
+                                return (
+                                    <tr
+                                        key={l.posicao}
+                                        className={[l.posicao <= 3 ? 'top' : '', souEu ? 'eu' : ''].join(' ').trim() || undefined}
+                                    >
+                                        <td className="pos">#{l.posicao}</td>
+                                        <td>
+                                            <Link href={`/jogador/${l.jogador}`} className="quem">
+                                                {l.jogador}
+                                            </Link>
+                                            {souEu && <span className="voce">você</span>}
+                                        </td>
+                                        <td className="fita-col">
+                                            <Fita feitas={l.tarefas} />
+                                        </td>
+                                        <td className="pts">{l.pontos}</td>
+                                    </tr>
+                                );
+                            })}
+                        </tbody>
+                    </table>
+                )}
+
+                {paginas > 1 && (
+                    <nav className="paginas" aria-label="Páginas do ranking">
+                        {pagina > 1 ? (
+                            <Link href={`/ranking?pagina=${pagina - 1}`} className="botao secundario">
+                                ← Anterior
+                            </Link>
+                        ) : (
+                            <span />
+                        )}
+                        {pagina < paginas ? (
+                            <Link href={`/ranking?pagina=${pagina + 1}`} className="botao secundario">
+                                Próxima →
+                            </Link>
+                        ) : (
+                            <span />
+                        )}
+                    </nav>
+                )}
+            </div>
+        </Layout>
+    );
+}

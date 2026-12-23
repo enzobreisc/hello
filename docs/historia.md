@@ -136,6 +136,17 @@ Todos fictícios. Cada um é inspirado em um **papel** do Brasil da época, nunc
 | Sistema | Painel de alertas; Agentes 1, 3 e 4 | | O relógio e os agentes dão voz seca e sem opinião | | alerta, chat |
 | Recado | Dona Marlene | | Reaparece por áudio transcrito, como no Final | | celular |
 
+### 1989 (versão 2, mensagens em `docs/mensagens/c-*.json`)
+
+O laboratório faz o serviço de programação para o cartório eleitoral da zona, que pediu emprestado o CPD do banco do Seu Orestes para a eleição de 1989 (primeiro turno em 15 de novembro, segundo em 17 de dezembro).
+
+| Papel | Nome | Bordão | Voz e função | Inspiração | Canal |
+| --- | --- | --- | --- | --- | --- |
+| Chefe | Seu Orestes | "No meu tempo era cartão." | Formal, saudoso do cartão perfurado. Comunicação interna numerada e fax do banco; toda mensagem compara com o cartão. | Chefes de CPD de banco que viram o cartão virar disco | memorando, fax |
+| Mentora | Vânia | "Compila antes de opinar." | Monitora do laboratório. Seca, rápida, deboche de canto de boca; pergunta em vez de responder. Fecha a época com o disquete "hello.c, NÃO FORMATAR". | Monitoras que programaram em C antes do departamento | bbs, bilhete, listagem |
+| Rival-amigo | Beto | "Em Pascal isso já saía certo." | Colega que só jura por Pascal. Testa a borda de pura maldade e aposta o café pela BBS. | O colega fiel à linguagem do curso | bbs |
+| Cliente impossível | Dona Nair | "Põe no mesmo disquete." | Dona da padaria em frente ao cartório e presidente de mesa. Liga do balcão, chama todo mundo de "anjo" e quer o caderninho do fiado no disquete da eleição. | Mesárias e comerciantes de bairro convocados para a eleição | telefone |
+
 ### 2000 (versão 2)
 
 A agência de sites numa casa velha de São Paulo, de agosto a dezembro de 2000. O cliente de quase todas as tarefas é a transportadora do Dr. Fausto, que quer "um site com tudo". O trabalho pesado é de madrugada, quando o pulso é um só.

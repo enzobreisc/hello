@@ -20,6 +20,7 @@ class EntregaDeMensagens
     /** Canais que só existem em uma época. `email` existe em duas: ele fica com a época da mensagem anterior. */
     private const ERA_DO_CANAL = [
         'memorando' => 1985, 'bilhete' => 1985, 'telefone' => 1985, 'listagem' => 1985,
+        'fax' => 1989, 'bbs' => 1989,
         'mensageiro' => 2005,
         'chat' => 2026, 'celular' => 2026, 'alerta' => 2026,
     ];

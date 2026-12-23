@@ -29,6 +29,10 @@ class TrocaDeProgresso
 
         DB::transaction(function () use ($visitante, $conta): void {
             $dados = ['nome' => $conta->nome, 'email' => $conta->email, 'password' => $conta->password];
+            // O apelido e a escolha do ranking acompanham a conta (o visitante só os tem se já escolheu algum).
+            if ($conta->apelido !== null || $visitante->apelido === null) {
+                $dados += ['apelido' => $conta->apelido, 'fora_do_ranking' => $conta->fora_do_ranking];
+            }
             $conta->delete();
 
             // Consulta direta: o cast "hashed" não deve refazer o hash de uma senha que já é hash.
