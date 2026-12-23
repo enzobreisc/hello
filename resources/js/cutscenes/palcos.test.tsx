@@ -15,8 +15,8 @@ import { palcoDoFinal } from './final';
 
 const PALCOS: Array<[string, Palco, 'quadro' | 'estagio']> = [
     ['abertura', palcoDaAbertura, 'estagio'],
-    ['viagem 1', palcoDaViagem1, 'quadro'],
-    ['viagem 2', palcoDaViagem2, 'quadro'],
+    ['viagem 1', palcoDaViagem1, 'estagio'],
+    ['viagem 2', palcoDaViagem2, 'estagio'],
     ['viagem 3', palcoDaViagem3, 'estagio'],
     ['viagem 4', palcoDaViagem4, 'estagio'],
     ['viagem 5', palcoDaViagem5, 'estagio'],
@@ -77,13 +77,13 @@ describe.each(PALCOS)('palco %s declara o que desenha', (_nome, Palco, kit) => {
 });
 
 describe('cartões "Quem foi"', () => {
-    it('palco com fundo calmo sem quadro (abertura, viagens 1 e 2) devolve os efeitos ao motor', () => {
-        for (const palco of [palcoDaAbertura, palcoDaViagem1, palcoDaViagem2]) {
+    it('palco com fundo calmo sem quadro (abertura) devolve os efeitos ao motor', () => {
+        for (const palco of [palcoDaAbertura]) {
             expect(efeitosDoPalco(palco, 'cartoes')).toEqual([]);
         }
     });
 
-    it.each([palcoDaAbertura, palcoDaViagem1, palcoDaViagem2])('o fundo calmo não desenha interjeição, e por isso não declara', (Palco) => {
+    it.each([palcoDaAbertura])('o fundo calmo não desenha interjeição, e por isso não declara', (Palco) => {
         const { container } = render(<Palco cena="cartoes" evento={evento('cartoes')} reduzirMovimento={false} onIdaFim={() => {}} />);
         expect(container.querySelector(INTERJEICAO)).toBeNull();
     });

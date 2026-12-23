@@ -4,27 +4,27 @@
   "versao_esquema": 2,
   "de_ano": 1985,
   "para_ano": 1989,
-  "local": "Laboratório do departamento de computação, com PC novo e Turbo C em disquetes, dezembro de 1989",
+  "local": "Laboratório do departamento de computação, com PC novo e Turbo C em disquetes, novembro de 1989",
   "ambientacao": {
-    "visual": "Laboratório com ventilador de teto ligado, mesa cheia de disquetes de 5¼ com etiqueta à mão, monitor novo, quadro-negro com a palavra realloc. Luz amarela de fim de tarde de verão.",
-    "sonora": "Ventilador, estalo de disquete, rádio com jingle de loja e noticiário de preços. Bipe do boot com contagem de memória."
+    "visual": "Laboratório com ventilador de teto ligado, mesa cheia de disquetes de 5¼ com etiqueta à mão, monitor novo, quadro-negro com a palavra realloc. Luz amarela de fim de tarde de primavera.",
+    "sonora": "Ventilador, estalo de disquete, rádio com propaganda eleitoral e noticiário de preços. Bipe do boot com contagem de memória."
   },
   "saida": {
-    "local": "O mesmo laboratório, dezembro de 1985, chuva no vidro",
+    "local": "O mesmo laboratório, segunda, 16 de dezembro de 1985, 17:58, chuva no vidro",
     "ambientacao": {
-      "visual": "Laboratório quase vazio, XT nacional com tela verde, caderno aberto na mesa, luz fria do fim do semestre e chuva escorrendo na janela.",
+      "visual": "Laboratório quase vazio, XT nacional com tela verde e as três linhas do relatório da Zilda, caderno aberto na mesa, chuva escorrendo na janela.",
       "sonora": "Chuva, ventoinha, estalo do teclado. Silêncio logo depois da última tarefa."
     }
   },
   "fase_origem": 1,
   "referencia_tarefa": [
-    "asm-4"
+    "asm-5"
   ],
   "missao": {
     "titulo": "Um vetor que cresce",
     "briefing_no": "c22",
     "recompensa": {
-      "texto": "A folha do caderno da professora, com a palavra 'existe' escrita à mão.",
+      "texto": "A folha do caderno da professora, com 'existe' de um lado e 'versão 2, anotada' do outro.",
       "no": "s12"
     }
   },
@@ -80,7 +80,7 @@
       "cena": "saida",
       "falante": "narracao",
       "emocao": "neutro",
-      "texto": "Dezembro de 1985, último dia de aula. Chove no vidro e a tela acabou de responder a última tarefa.",
+      "texto": "Segunda, 16 de dezembro de 1985, 17:58. Chove no vidro. Na tela, o relatório da Dona Zilda para o patrocinador.",
       "efeito": {
         "tipo": "som",
         "valor": "chuva na janela, ventoinha do XT"
@@ -91,22 +91,22 @@
       "id": "s02",
       "cena": "saida",
       "falante": "hello",
-      "emocao": "animado",
-      "texto": "AX=0078. EM DECIMAL, 120. CINCO FATORIAL!! A ROTINA CHAMOU A SI MESMA E VOLTOU INTEIRA!!",
-      "acao": "O cursor dá um pulinho.",
+      "emocao": "empolgado",
+      "texto": "ROCK IN RIO 85. TOTAL: 65000. ORDENS: 120. TRÊS LINHAS, TODAS AS ROTINAS JUNTAS!!",
+      "acao": "As três linhas acendem, uma sob a outra.",
       "efeito": {
         "tipo": "interjeicao",
         "valor": "!!"
       },
-      "ref_tarefa": "asm-4",
+      "ref_tarefa": "asm-5",
       "vai_para": "s03"
     },
     {
       "id": "s03",
       "cena": "saida",
       "falante": "dalva",
-      "emocao": "serio",
-      "texto": "A pilha voltou ao tamanho de antes: esse é o teste da recursão. Anotei. O departamento troca de máquina e de linguagem, e o Hello vai com você.",
+      "emocao": "orgulhoso",
+      "texto": "A Zilda ligou: chorou na mesa, e a mesa é de vidro. Cada rotina devolveu a pilha como achou. Anotei.",
       "acao": "Confere o SP no caderno, com o dedo.",
       "vai_para": "esc1"
     },
@@ -114,8 +114,8 @@
       "id": "esc1",
       "cena": "saida",
       "falante": "dalva",
-      "emocao": "serio",
-      "texto": "Última anotação do semestre. O que eu escrevo sobre você?",
+      "emocao": "curioso",
+      "texto": "Última anotação do ano. O que eu escrevo sobre você?",
       "escolhas": [
         {
           "texto": "Que a senhora mudou o jeito como eu estudo.",
@@ -160,12 +160,12 @@
       "id": "s12",
       "cena": "saida",
       "falante": "dalva",
-      "emocao": "orgulhoso",
-      "texto": "Toma, uma folha do meu caderno. Está escrito \"existe\". Nunca dei isso a ninguém.",
+      "emocao": "sincero",
+      "texto": "Toma uma folha do meu caderno. De um lado, \"existe\". Do outro, \"versão 2, anotada\". Nunca dei isso a ninguém.",
       "acao": "Arranca a folha com cuidado e entrega.",
       "efeito": {
         "tipo": "objeto",
-        "valor": "folha de caderno, pauta azul"
+        "valor": "folha de caderno, pauta azul, escrita dos dois lados"
       },
       "vai_para": "s13"
     },
@@ -173,8 +173,9 @@
       "id": "s13",
       "cena": "saida",
       "falante": "hello",
-      "emocao": "triste",
+      "emocao": "nostalgico",
       "texto": "EU VOU LEMBRAR DA SENHORA. SE A MEMÓRIA AGUENTAR. 256K, VOCÊ SABE.",
+      "acao": "O cursor pisca mais devagar.",
       "vai_para": "s15"
     },
     {
@@ -182,7 +183,7 @@
       "cena": "saida",
       "falante": "narracao",
       "emocao": "neutro",
-      "texto": "Três dias passam na sala vazia: a luz vai e vem, a revista amarela, o rádio troca de música. O XT sai de cena.",
+      "texto": "Quatro anos num salto: o XT sai da mesa, a revista troca de preço e de moeda, o disquete ganha etiqueta à mão.",
       "efeito": {
         "tipo": "tela",
         "valor": "dia e noite em fusão, a mesa troca de máquina"
@@ -194,11 +195,11 @@
       "cena": "chegada",
       "falante": "narracao",
       "emocao": "neutro",
-      "texto": "Dezembro de 1989. PC novo, disco rígido, Turbo C em disquetes. A inflação trocou o preço do café duas vezes esta semana.",
-      "acao": "Semana do Natal, laboratório com ventilador ligado.",
+      "texto": "Segunda, 6 de novembro de 1989, 17:40. PC novo, disco rígido, Turbo C em disquetes. A eleição para presidente é daqui a nove dias.",
+      "acao": "Laboratório com ventilador ligado e rádio no canto.",
       "efeito": {
         "tipo": "som",
-        "valor": "rádio com noticiário e jingle de loja, o cruzado novo ainda no bolso"
+        "valor": "rádio com propaganda eleitoral, o cruzado novo no noticiário"
       },
       "vai_para": "c02"
     },
@@ -206,7 +207,7 @@
       "id": "c02",
       "cena": "chegada",
       "falante": "hello",
-      "emocao": "animado",
+      "emocao": "orgulhoso",
       "texto": "memória: 640k. impressionante, né?",
       "acao": "Letras minúsculas. Hello mudou de voz junto com a máquina.",
       "efeito": {
@@ -220,7 +221,7 @@
       "cena": "chegada",
       "falante": "vania",
       "emocao": "debochado",
-      "texto": "Seiscentos e quarenta é o teto do DOS, colega. Não é impressionante, é obrigatório. Sou a Vânia, monitora. Compilo antes de opinar.",
+      "texto": "Seiscentos e quarenta é o teto do DOS, colega. Não é impressionante, é obrigatório. Sou a Vânia, monitora.",
       "acao": "Nem tira os olhos do monitor.",
       "vai_para": "c06"
     },
@@ -228,16 +229,28 @@
       "id": "c06",
       "cena": "chegada",
       "falante": "orestes",
-      "emocao": "nostalgico",
-      "texto": "E eu sou o Orestes, do CPD do banco. Vim ver essa tal de linguagem C. No meu tempo era cartão.",
+      "emocao": "serio",
+      "texto": "Orestes, do CPD do banco. O cartório eleitoral pediu o CPD emprestado, e eu vim pedir o laboratório. No meu tempo era cartão.",
       "acao": "Segura o chapéu contra o peito.",
+      "vai_para": "c08"
+    },
+    {
+      "id": "c08",
+      "cena": "chegada",
+      "falante": "orestes",
+      "emocao": "preocupado",
+      "texto": "Os boletins vão chegar por telefone e rádio, um de cada vez. Ninguém sabe quantos.",
+      "efeito": {
+        "tipo": "zoom",
+        "valor": "no chapéu"
+      },
       "vai_para": "c12"
     },
     {
       "id": "c12",
       "cena": "chegada",
       "falante": "vania",
-      "emocao": "serio",
+      "emocao": "neutro",
       "texto": "C é a linguagem do Unix: Dennis Ritchie fez no Bell Labs, nos anos 70. Este é o K&R, de 1978, com o Kernighan. Achei num sebo.",
       "acao": "Puxa um livro de uma pilha de papéis.",
       "vai_para": "c14"
@@ -259,7 +272,7 @@
       "id": "c15",
       "cena": "chegada",
       "falante": "hello",
-      "emocao": "panico",
+      "emocao": "surpreso",
       "texto": "espera. esse é o meu nome. o livro sabe meu nome??",
       "efeito": {
         "tipo": "interjeicao",
@@ -272,7 +285,7 @@
       "cena": "chegada",
       "falante": "vania",
       "emocao": "serio",
-      "texto": "Em C, memória é por sua conta. Pede com malloc, devolve com free.",
+      "texto": "Em C, memória é por sua conta. Pede com malloc, devolve com free. Compila antes de opinar.",
       "vai_para": "c22"
     },
     {
@@ -280,7 +293,7 @@
       "cena": "chegada",
       "falante": "vania",
       "emocao": "serio",
-      "texto": "Missão: um vetor que cresce com realloc. Se faltar memória, não perca os números que já entraram.",
+      "texto": "Missão: um vetor que cresce com realloc. Se faltar memória, não perca os boletins que já entraram.",
       "acao": "Escreve no quadro: realloc.",
       "ref_tarefa": "c-1",
       "vai_para": "c23"
@@ -301,7 +314,7 @@
       "id": "c27",
       "cena": "chegada",
       "falante": "hello",
-      "emocao": "sincero",
+      "emocao": "neutro",
       "texto": "a:\\> _ ... pronto. quando você quiser.",
       "efeito": {
         "tipo": "piscar",
@@ -345,7 +358,7 @@
   "gancho_proxima_fase": {
     "tarefa": "c-1",
     "no": "c22",
-    "texto": "Um vetor que cresce com realloc, sem perder o que já entrou se faltar memória."
+    "texto": "Um vetor que cresce com realloc, sem perder os boletins que já entraram se faltar memória."
   },
   "quem_foi": [
     {
@@ -418,6 +431,16 @@
       "fonte": "https://revistapesquisa.fapesp.br/en/the-internets-early-days/",
       "nos": [
         "c12"
+      ]
+    },
+    {
+      "id": "a8",
+      "tipo": "evento",
+      "ano": 1989,
+      "fato": "A eleição presidencial de 1989, a primeira direta desde 1960, teve o primeiro turno em 15 de novembro e o segundo em 17 de dezembro.",
+      "fonte": "https://en.wikipedia.org/wiki/1989_Brazilian_presidential_election",
+      "nos": [
+        "c01"
       ]
     }
   ]

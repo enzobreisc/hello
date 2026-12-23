@@ -47,11 +47,11 @@ A perspectiva é a da mesa do(a) dev. Nada é narrado de fora: **tudo chega pelo
 
 ### 1989: o disquete que passa de mão em mão (C) · versão 2, esboço
 
-- **Onde:** o mesmo laboratório, agora com PC de disco rígido e Turbo C em disquetes; o CPD de um banco aparece.
-- **Quer / em jogo:** o jogador quer ser dono da própria memória. Em C, quem aloca libera. Em jogo, o vetor que cresce, a lista invertida e o programa que "às vezes trava e sempre perde memória", na eleição do CPD de um banco que ainda pensa em cartão.
+- **Onde:** o mesmo laboratório, agora com PC de disco rígido e Turbo C em disquetes, de 6 de novembro a 21 de dezembro de 1989. O cartório eleitoral da zona pede emprestado o CPD do banco do Seu Orestes, e o CPD pede o laboratório.
+- **Quer / em jogo:** o jogador quer ser dono da própria memória. Em C, quem aloca libera. Em jogo, o vetor que cresce, a lista invertida e o programa que "às vezes trava e sempre perde memória", na apuração de um cartório que roda no CPD de um banco que ainda pensa em cartão.
 - **Muda na mesa:** disquete de 5¼ com etiqueta à mão, K&R achado em sebo, memorando e correio de BBS no fim do ano.
 - **Hello:** 640K ("é obrigatório, não impressionante").
-- **Fim:** a Vânia vai programar em C no banco; deixa um disquete "hello.c, NÃO FORMATAR".
+- **Fim:** na véspera do recesso, a apuração de 15 de novembro é refeita e bate voto por voto. A Vânia vai programar em C no banco e deixa na mesa um disquete "hello.c, NÃO FORMATAR".
 
 ### 2000: o provedor e o site (PHP) · versão 2, esboço
 
@@ -258,17 +258,17 @@ O ritmo é de madrugada: o Dr. Fausto pede por e-mail de manhã, a Kelly cobra n
 
 | Tarefa | Motivo |
 | --- | --- |
-| `c-1` Vetor que cresce | O CPD do banco do Seu Orestes recebe números sem saber quantos; se faltar memória, não pode perder os que entraram. |
+| `c-1` Vetor que cresce | O cartório, no CPD emprestado do banco do Seu Orestes, recebe boletins sem saber quantos; se faltar memória, não pode perder os que entraram. |
 | `c-2` Pares sem repetir | O Beto quer provar que Pascal faz o mesmo; a lista em ordem passa uma vez só. |
-| `c-3` Inverter a lista | A fila de espera do banco sai ao contrário; sem copiar nenhum nó. |
-| `c-4` Dois erros de memória | O programa da monitora às vezes trava e sempre perde memória. |
-| `c-5` A apuração das urnas (desafio) | Boletins de urna chegam por disquete; ordena, ache os pares e mostre do maior para o menor, sem vazar. |
-| `php-1` Responder um formulário | A Kelly: "Fale conosco" que cumprimenta pelo nome, sem deixar o nome virar HTML. |
+| `c-3` Inverter a lista | O juiz quer o relatório com o boletim mais recente primeiro; sem copiar nenhum nó. |
+| `c-4` Dois erros de memória | Três dias depois do segundo turno, o programa do cartório às vezes trava e sempre perde memória. |
+| `c-5` A apuração das urnas (desafio) | Na véspera do recesso, o juiz quer a noite de 15 de novembro refeita: ler as urnas, achar os pares e mostrar do maior para o menor, sem vazar. |
+| `php-1` Responder um formulário | A Kelly: o "Fale conosco" da transportadora, que cumprimenta pelo nome sem deixar o nome virar HTML. |
 | `php-2` Login com sessão | O Dr. Fausto quer área restrita; a senha nunca fica como texto. |
 | `php-3` Livro de visitas seguro | Alguém deixou um recado que troca a página inteira. |
 | `php-4` Corrigir a injeção | A busca mostrou os pedidos de todo mundo. |
 | `php-5` O portal do cliente (desafio) | Cadastro, login, pedidos e livro de visitas, tudo sem brechas. |
-| `js-1` Debounce do zero | A busca dispara a cada letra; a Bia quer disparar só quando parar. |
+| `js-1` Debounce do zero | Na Mão na Roda, a busca dispara a cada letra; a Bia quer disparar só quando parar. |
 | `js-2` Limite de promises | Seis downloads, só dois por vez, na ordem original. |
 | `js-3` API paginada | A API falha às vezes; a Carol exige todas as páginas. |
 | `js-4` Componente com estado | O Leo jura que em framework são cinco linhas; aqui, o teste confere. |
@@ -281,7 +281,7 @@ O ritmo é de madrugada: o Dr. Fausto pede por e-mail de manhã, a Kelly cobra n
 | 1984 → 1985 | A Lei 7.232 (outubro de 1984) criou a política de informática e a reserva de mercado: o XT é nacional. O Rock in Rio (11 a 20 de janeiro) e a eleição no Colégio Eleitoral (15 de janeiro) enchem o rádio. | Dev é quem digita a listagem da revista e entende a máquina. Serviço entra por memorando; o CPD protocola. | Papel, carimbo, DEBUG, caderno. |
 | 1985 → 1989 | O Plano Verão (15 de janeiro de 1989) cria o cruzado novo e congela preços. A conexão do LNCC à Bitnet (1988) dá o primeiro elo com uma rede internacional. | Aparece a linguagem de alto nível portátil; o programa cabe em um disquete e passa de mão em mão. | PC com disco rígido, Turbo C. |
 | 1989 → 2000 | O AlterNex (1989) e a internet comercial da Embratel (maio de 1995); BOL e UOL em 1996; a Locaweb em 1998. | O dev ganha o navegador como cliente e o servidor como casa; segurança de entrada vira assunto. | Modem de 56 mil, janela com relevo. |
-| 2000 → 2005 | O PHP 4 saiu em maio de 2000; o Orkut, em janeiro de 2004. | A loja virtual troca a planilha pelo banco; o dev responde ao dono do negócio, não mais ao CPD. | E-mail com cópia, mensageiro, celular de plantão. |
+| 2000 → 2005 | O PHP 4 saiu em maio de 2000; o Orkut, em 22 de janeiro de 2004. | A loja virtual troca a planilha pelo banco; o dev responde ao dono do negócio, não mais ao CPD. | E-mail com cópia, mensageiro, celular de plantão. |
 | 2005 → 2015 | O Marco Civil da Internet (2014); o fim do Orkut (2014). | O dev trabalha em startup, em coworking, com pull request pequeno e framework novo toda semana. | Chat de equipe, vinte abas. |
 | 2015 → 2026 | A LGPD entra em vigor em setembro de 2020; o Pix, em novembro de 2020; o Senado enviou à Câmara, em dezembro de 2024, o projeto que regula a IA. | O dev lê mais do que digita, decide o que fica e responde pelo que o agente fez. | Agentes, diffs, alertas e uma planta. |
 
@@ -316,6 +316,13 @@ Versão 2 (já escritas):
 
 | Tarefa | Data | Dia da semana |
 | --- | --- | --- |
+| `viagem1` | 16 de dezembro de 1985, 17:58, e 6 de novembro de 1989, 17:40 | segunda, e segunda |
+| `c-1` | 6 de novembro de 1989 | segunda |
+| `c-2` | 18 de dezembro de 1989 (o segundo turno foi no dia 17) | segunda |
+| `c-3` | 19 de dezembro de 1989 | terça |
+| `c-4` | 20 de dezembro de 1989 | quarta |
+| `c-5` | 21 de dezembro de 1989, véspera do recesso (refaz a noite de 15 de novembro) | quinta |
+| `viagem2` | 21 de dezembro de 1989, 19:30, e 14 de agosto de 2000 | quinta, e segunda |
 | `js-1` | 29 de junho de 2015 | segunda |
 | `js-2` | 9 de julho de 2015 | quinta |
 | `js-3` | 4 de agosto de 2015 | terça |
@@ -343,6 +350,7 @@ Só entra fato com fonte. Pessoas reais aparecem apenas como assunto nas cenas d
 | Entre 1984 e 1985 houve XT nacional compatível com o PC (Itautec, entre outros). | `abertura`, 1985 | <https://www.tecmundo.com.br/mercado/138482-historia-itautec-gigante-bancos-pcs-video.htm> |
 | O fluxo EDLIN, MASM, LINK e DEBUG das telas da fase vem das tarefas do jogo. | `asm-1` a `asm-5` | `docs/tarefas.v2.json` |
 | Dijkstra publicou em 1968 uma carta contra o `go to` (assunto da Dalva). | `abertura` | <https://cacm.acm.org/?p=911> |
+| A eleição presidencial de 1989, a primeira direta desde 1960, teve o primeiro turno em 15 de novembro e o segundo em 17 de dezembro. | `c-1` a `c-5`, `viagem1` | <https://en.wikipedia.org/wiki/1989_Brazilian_presidential_election> |
 | O Plano Verão, de 15 de janeiro de 1989, criou o cruzado novo e congelou preços. | 1989, esboço | <https://www.politize.com.br/dicionario/plano-verao/> |
 | O Turbo C 2.0 circulava em 1989. | 1989, esboço | <https://www.edm2.com/index.php/Turbo_C> |
 | A forma `printf` do `hello, world` vem de um livro de 1978; o primeiro conhecido está num tutorial de B. | Final | <https://en.wikipedia.org/wiki/%22Hello,_World!%22_program> |
@@ -352,6 +360,7 @@ Só entra fato com fonte. Pessoas reais aparecem apenas como assunto nas cenas d
 | O serviço comercial da Embratel operou em definitivo em maio de 1995. | 2000, esboço | <https://www.minhaconexao.com.br/blog/internet/historia-da-internet> |
 | BOL (25/4/1996) e UOL (28/4/1996) foram lançados. | 2000, esboço | <https://exame.com/tecnologia/bol-vs-uol-a-disputa-que-moldou-a-internet-brasileira-nos-anos-2000/> |
 | O PHP 4 foi lançado em maio de 2000. | 2000, esboço | <https://www.php.net/manual/pt_BR/history.php.php> |
+| O Orkut foi lançado em 22 de janeiro de 2004 (lançamento discreto; parte da imprensa dá 24 de janeiro, ver a seção 14). | 2000 → 2005 | <https://en.wikipedia.org/wiki/Orkut> |
 | Codd publicou o modelo relacional em 1970 e recebeu o Prêmio Turing em 1981. | `sql-1` (cena) | <https://amturing.acm.org/award_winners/codd_1000892.cfm> |
 | O PostgreSQL 8.0 saiu em janeiro de 2005, com versão para Windows e savepoints. | `sql-1` a `sql-5` | `docs/tarefas.v2.json` e <https://www.postgresql.org/docs/8.0/release.html> |
 | O `SELECT ... FOR UPDATE` trava a linha dentro da transação e impede a venda em dobro. | `sql-4` | `docs/tarefas.json` |
@@ -367,25 +376,41 @@ Só entra fato com fonte. Pessoas reais aparecem apenas como assunto nas cenas d
 
 **O que ficou de fora por falta de fonte conferida.** Preços de época, o início do ADSL, BBS no Brasil antes de 1989, datas de lançamento de Windows 98, Node.js, React e Chrome, e qualquer afirmação sobre quantas pessoas viam o Rock in Rio. As mensagens não os citam.
 
-## 12. Divergências conhecidas (versão 2, não tratadas)
+## 12. Divergências conhecidas (versão 2)
 
-A versão 1 está alinhada. O que segue é da rota da versão 2. `viagem3`, `viagem4` e `viagem5` já foram acertadas (ver "Resolvido" abaixo); o resto fica para quando a rota for escrita, e os validadores ainda fixam `viagem1` e `viagem2` nas tarefas `-4`.
+A versão 1 está alinhada. Na rota da versão 2, as viagens, os campos `historia` e as mensagens de C, PHP e JavaScript também estão (ver "Resolvido" abaixo). Continuam abertas:
 
-- `viagem1` e `viagem2` ainda citam as tarefas `-4` como a última resolvida (`viagem3` a `viagem5`, as pontes e o Final já citam os chefes).
-- `viagem1` dá a Dalva uma folha só com "existe"; a ponte dá "existe" e "versão 2, anotada".
-- `viagem1` narra "três dias" na sala vazia entre 1985 e 1989.
-- `c-1` a `c-5` falam de um cartório eleitoral e datam `c-5` em 15 de novembro, antes de `c-4`; a bíblia põe o CPD do banco do Seu Orestes. `php-1` a `php-5` espalham a história por Porto Alegre, Recife, Curitiba e Salvador e começam em março, enquanto a bíblia e `viagem2` põem a agência da Kelly, em São Paulo, a partir de agosto. Em `js-*`, o campo `historia` põe `js-1` em março de 2015 e cada tarefa numa empresa diferente; as mensagens seguem `viagem4` (fim de junho) e põem as cinco na Mão na Roda, de 29 de junho a 27 de novembro.
 - `docs/testes/md-5.md` e a etapa 2 de `md-5` divergem em um minuto (revisão às 17:58 contra login às 17:57).
 - Na rota da versão 1, o Final traz recados de Vânia, Rubão e Bia, de épocas que o jogador não viveu; o Hello avisa que são das máquinas "atrás do tapume". A fala "Seis PCs depois" do fecho segue poética.
+- A chegada de `viagem3` avisa pelo celular que o sistema parou ("O celular vibra"), e a animação de ida dela é feita em volta desse celular; `ponte_asm_sql` avisa pelo mensageiro. Os dois meios existiam em 2005; fica como está até alguém redesenhar a ida.
 
-**Resolvido nesta revisão (só roteiros em `docs/dialogos/` e validadores):**
-- `viagem3` chega em maio de 2005 (como a ponte), não em novembro; `viagem4` sai no domingo, 12 de junho de 2005 (Dia dos Namorados), com o boleto emoldurado de `sql-5`, e não mais na véspera de Natal com a panela de pressão. As três viagens passam a citar o chefe: `php-5` (o portal e o crachá), `sql-5` e `js-5` (a busca às 18h, o adesivo "Isso é um PR pequeno"). `docs/dialogos/validar.py` e a tabela do README dos diálogos seguem.
-- `viagem5`: o relógio da chegada marca 17h40 (era 17h20 na descrição visual), como a fala de abertura e `ponte_sql_md`. A Tânia não diz mais "Impressionante." em `c05`; o bordão fica para o Final.
-- O Leo tem uma só cor, `#7AD0E0`, também em `viagem4.json`. `DIVERGENCIAS_DE_COR` em `docs/mensagens/validar.py` ficou vazio.
-- O `code` de `md-2` não chama mais o diff do pagamento de "Agente 2" (agora "o pagamento (etapa 3)"), e a etapa 1 de `md-5` se chama "Quatro seções que se encaixam", como o objetivo e os testes.
-- Sem mexer em `docs/mensagens/c-*`, `php-*` e `js-*` (cartório, cidades e datas de `historia` de `tarefas.v2.json`): ficam abertos, com `viagem1` e `viagem2`.
+**Resolvido nesta revisão (viagens 1 e 2, `historia` de C, PHP e JS):**
+- `viagem1` cita o chefe `asm-5`: sai na segunda, 16 de dezembro de 1985, às 17:58 (a mesma hora de `ponte_asm_sql` e de `asm-5-fim`), com as três linhas do relatório da Zilda na tela. A folha da Dalva tem "existe" de um lado e "versão 2, anotada" do outro, como na ponte. Os "três dias" na sala vazia viraram "quatro anos num salto". A chegada é na segunda, 6 de novembro de 1989, às 17:40, o dia do memorando de `c-1` (antes: dezembro, semana do Natal), e o Seu Orestes conta que o cartório pediu o CPD do banco, que pediu o laboratório.
+- `viagem2` cita o chefe `c-5`: sai na quinta, 21 de dezembro de 1989, às 19:30, véspera do recesso, com a apuração refeita na tela (`5 + 5`, `3 + 7`, `1 + 9`, nenhum bloco vivo). Como em `c-5-fim`, a Vânia deixa o disquete "hello.c, NÃO FORMATAR" na mesa em vez de entregá-lo, e o "Nunca dei isso a ninguém" ficou só com a Dalva. A chegada é na segunda, 14 de agosto de 2000, com o "Fale conosco" da Transportadora Rodovalho.
+- `historia` de `c-1` a `c-5`: o cartório eleitoral e o CPD do banco do Seu Orestes são a mesma história (o cartório pede o CPD emprestado, o CPD pede o laboratório), e as datas seguem as mensagens, de 6 de novembro a 21 de dezembro. `c-5` não acontece mais em 15 de novembro, antes de `c-4`: no dia 21 de dezembro, o juiz pede a noite de 15 de novembro refeita.
+- `historia` de `php-1` a `php-5`: tudo na agência da Kelly, em São Paulo, para a Transportadora Rodovalho, nas datas da seção 9 (antes: Porto Alegre, Recife, Curitiba e Salvador, a partir de março).
+- `historia` de `js-1` a `js-5`: as cinco na Mão na Roda, de 29 de junho a 27 de novembro de 2015 (antes: março, uma empresa por tarefa e uma fintech de Belo Horizonte que colidia com a Vintém de 2026).
+- As mensagens de `c-*`, `php-*` e `js-*` já estavam nessa linha e não mudaram.
+- Orkut: fica 22 de janeiro de 2004 (seção 11), com a divergência anotada na seção 14.
+- `docs/dialogos/validar.py` e o README dos diálogos esperam `asm-5` e `c-5` como referência de `viagem1` e `viagem2`.
+
+Da revisão anterior: `viagem3` chega em maio de 2005 e `viagem4` sai no domingo, 12 de junho de 2005, com os chefes `php-5`, `sql-5` e `js-5`; o relógio da chegada de `viagem5` marca 17h40; o Leo tem uma só cor, `#7AD0E0`; o `code` de `md-2` e a etapa 1 de `md-5` foram acertados.
 
 ## 13. O que mudou nesta revisão
+
+**Viagens 1 e 2 (roteiros e palcos).**
+- `docs/dialogos/viagem1.json` e `viagem2.json` foram refeitos como descrito na seção 12, com 24 nós cada (23 na rota mais longa) e com os mesmos ids que o servidor e os testes usam (`s01`, `esc1`, `s12`, `fim`).
+- Palcos (`resources/js/cutscenes/viagem1`, `viagem2`): passaram para o `Estagio` com `lugares`, como as pontes, a abertura e o Final. A fala sai num balão preso a quem fala, com os retratos dentro do cenário, e não mais na caixa de fala presa ao pé da tela. As figuras desenhadas à mão saíram (os retratos são os do motor), e as listas `ordem.ts` também, porque o palco novo conta os nós pelo número. A tela da saída mostra o relatório de `asm-5` e a apuração de `c-5`; o caderno da Dalva ganhou a linha de `asm-5`; a folha mostra "versão 2, anotada" pela transparência do verso; os relógios marcam 17:58 (1985), 17:40 em novembro (1989) e 19:30 (véspera do recesso); o disquete "hello.c, NÃO FORMATAR" fica em cima da mesa.
+- A ida de 1985 a 1989 começa com o relatório do festival no XT e termina em NOV 1989.
+- A etiqueta longa do disquete de 5¼ ("hello.c, NÃO FORMATAR") passava da borda do adesivo; agora é apertada para caber (`comum/objetos.tsx`).
+- Conferido no navegador, mudo, em 1920 e 390 px: as duas viagens de ponta a ponta, com o balão preso a quem fala, sem rolagem lateral, sem barra fixa no pé e sem erro no console. A ida continua com as faixas de cinema (ano, `hello.ext` e Pular), como as idas das viagens 3 a 5. Em 390 px, com duas pessoas em cena, os retratos se sobrepõem (é o aperto do motor de conversa, o mesmo das pontes).
+- Continuam na caixa de fala de baixo: as viagens 3, 4 e 5, que ainda não têm `lugares`.
+
+**Textos das tarefas.** Os quinze campos `historia` de C, PHP e JavaScript em `docs/tarefas.v2.json` (seção 12). O conteúdo técnico de cada um não mudou.
+
+**Fatos.** A eleição de 1989 (primeiro turno em 15 de novembro, segundo em 17 de dezembro) entrou com fonte na seção 11 e como anotação de `viagem1`. O Orkut ficou em 22 de janeiro de 2004.
+
+### Revisão anterior
 
 **Datas e ordem.**
 - `docs/tarefas.v2.json`, campo `historia` de `asm-1` a `asm-5`, `sql-1` a `sql-5`, `md-1` e `md-5`, agora seguem o calendário da seção 9 (antes: `sql-1` em janeiro, `sql-2` em abril, `md-1` no primeiro semestre, `asm-5` na "última noite" de janeiro). O trabalho é do laboratório para a Zilda, não do "escritório" dela. `sql-4` é o kit jantar a dois (produto 7), não um perfume. `sql-3` perdeu o "gerente".
@@ -412,5 +437,6 @@ Cenário plausível, mas sem fonte nesta revisão. Não afirmar fora do jogo:
 - O 8086 na pilha de `asm-4` (o XT real usa o 8088, de mesmo conjunto de instruções) e "poucos KB de sobra" no micro da Zilda.
 - "Cinco bandas por noite", "200 noites" num festival de 10 dias (a conta de `asm-5` é de teste) e os totais de ingressos.
 - O recurso "chamar atenção" do mensageiro de 2005, o boleto parcelado em loja virtual em 2005 e o estagiário que só usa Linux.
-- Versão 2: React 0.13 e Promises sem biblioteca em 2015, "pela primeira vez em 29 anos" (1989) e o cartório recebendo boletim por rádio.
+- Versão 2: React 0.13 e Promises sem biblioteca em 2015, o cartório recebendo boletim por rádio e telefone em 1989, o recesso do cartório começando depois de 21 de dezembro e o expediente do laboratório até as 19:30 na véspera.
+- O dia do lançamento do Orkut: a Wikipédia em inglês e uma matéria do Canaltech dão 22 de janeiro de 2004 (lançamento discreto); outra matéria do Canaltech e o SBT News dão 24 de janeiro como lançamento oficial. O jogo usa 22.
 - Dia dos Namorados em 12 de junho: fonte em <https://www.brasildefato.com.br/2017/06/12/dia-dos-namorados-foi-criado-em-1949-por-joao-doria-pai-do-prefeito-de-sao-paulo>.

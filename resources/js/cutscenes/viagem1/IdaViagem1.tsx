@@ -83,8 +83,8 @@ export default function IdaViagem1({ reduzir, onIdaFim }: { reduzir: boolean; on
 
     if (reduzir || terminou) {
         return (
-            <Quadro rotulo="Laboratório em dezembro de 1989, fim de tarde, com o PC novo e a tela azul" reduzir sobre={<Faixas ano={1989} extensao="c" corExtensao="#C9C6BC" frase={FRASE} mostrarFrase onPular={pular} rotuloPular="Continuar" />}>
-                <Laboratorio ano={1989} luz="tarde" hora={[17, 40]} mes="DEZ" tela={<TelaTurbo {...TELA_LAB[1989]} titulo="HELLO.C" linhas={['main()', '{', '  printf("hello, world\\n");', '}']} status="F1 Ajuda  F9 Compilar" />} />
+            <Quadro rotulo="Laboratório em novembro de 1989, fim de tarde, com o PC novo e a tela azul" reduzir sobre={<Faixas ano={1989} extensao="c" corExtensao="#C9C6BC" frase={FRASE} mostrarFrase onPular={pular} rotuloPular="Continuar" />}>
+                <Laboratorio ano={1989} luz="tarde" hora={[17, 40]} mes="NOV" tela={<TelaTurbo {...TELA_LAB[1989]} titulo="HELLO.C" linhas={['main()', '{', '  printf("hello, world\\n");', '}']} status="F1 Ajuda  F9 Compilar" />} />
             </Quadro>
         );
     }
@@ -102,8 +102,8 @@ export default function IdaViagem1({ reduzir, onIdaFim }: { reduzir: boolean; on
                     <Laboratorio
                         ano={1985}
                         luz={anos >= 1 ? 'tarde' : t < 4 ? 'chuva' : 'manha'}
-                        hora={[anos >= 1 ? 17 : 22, anos >= 1 ? 40 : 10]}
-                        mes={anoAtual === 1989 ? 'DEZ' : 'JAN'}
+                        hora={[17, anos >= 1 ? 40 : 58]}
+                        mes={anoAtual === 1989 ? 'NOV' : t < 4 ? 'DEZ' : 'JAN'}
                         precoRevista={preco}
                         anoCalendario={anoAtual}
                         ceu={anos > 0 && anos < 1 ? ceuBase : undefined}
@@ -119,7 +119,7 @@ export default function IdaViagem1({ reduzir, onIdaFim }: { reduzir: boolean; on
                             y={156}
                             tela={
                                 <g transform={`translate(0 ${124 * colapso}) scale(1 ${Math.max(0.01, 1 - colapso)})`} opacity={t > 3.3 ? 0 : 1}>
-                                    <Tela id="v1-xt" x={97} y={36} w={226} h={176} fundo="#07130B" cor="#4FD977" linhas={['AX=0078', '= 120', '', 'A>']} tamanho={32} cursor={t < 2.6} />
+                                    <Tela id="v1-xt" x={97} y={36} w={226} h={176} fundo="#07130B" cor="#4FD977" linhas={['ROCK IN RIO 85', 'TOTAL: 65000', 'ORDENS: 120', 'A>']} tamanho={28} cursor={t < 2.6} />
                                 </g>
                             }
                             led={t < 2.6}
@@ -169,14 +169,14 @@ export default function IdaViagem1({ reduzir, onIdaFim }: { reduzir: boolean; on
                     estilo="janela-dupla"
                     fonte="'VT323', 'IBM Plex Mono', monospace"
                     fichas={['#include <stdio.h>', 'main()', 'printf', '"hello, world\\n"', 'malloc', 'free(p)', 'realloc', 'NULL', '*p', '{ }', 'int', 'return 0;', 'A:\\>', '640K']}
-                    letreiro="DEZ 1989 · 17:40"
+                    letreiro="NOV 1989 · 17:40"
                     corLetreiro="#FFFFFF"
                     seed={1989}
                 />
             )}
             {noLab && (
                 <g opacity={janela(t, 30.0, 31.2)}>
-                    <Laboratorio ano={1989} luz="tarde" hora={[17, 40]} mes="DEZ" quadro="" tela={<TelaTurbo {...TELA_LAB[1989]} titulo="HELLO.C" linhas={['main()', '{', '  printf("hello, world\\n");', '}']} status="F1 Ajuda  F9 Compilar" />} />
+                    <Laboratorio ano={1989} luz="tarde" hora={[17, 40]} mes="NOV" quadro="" tela={<TelaTurbo {...TELA_LAB[1989]} titulo="HELLO.C" linhas={['main()', '{', '  printf("hello, world\\n");', '}']} status="F1 Ajuda  F9 Compilar" />} />
                 </g>
             )}
             {noLab && <rect width="1280" height="800" fill="#FFFFFF" opacity={0.8 * (1 - janela(t, 30.0, 30.6))} />}
