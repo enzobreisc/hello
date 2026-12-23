@@ -34,6 +34,9 @@ return [
     | se a fase estiver em HELLO_FASES_ATIVAS.
     */
     'corretores_navegador' => [
+        // C (2) e PHP (3): o navegador roda em WebAssembly/Web Worker (docs/v2-navegador.md).
+        2 => CorretorDoNavegador::class,
+        3 => CorretorDoNavegador::class,
         5 => CorretorDoNavegador::class,
     ],
 

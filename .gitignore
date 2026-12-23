@@ -27,7 +27,13 @@ Homestead.yaml
 Thumbs.db
 /bootstrap/ssr
 
-<<<<<<< HEAD
+# Binários do PHP em WebAssembly: veja public/wasm/LEIA-ME.md
+/public/wasm/php/*
+!/public/wasm/php/LICENCA
+!/public/wasm/php/LICENCA-APACHE-2.0.txt
+!/public/wasm/php/NOTICE
+!/public/wasm/php/MANIFESTO.json
+
 # Chaves e credenciais nunca entram no git
 *.pem
 *.key
@@ -39,7 +45,6 @@ auth.json
 credentials.json
 id_rsa
 id_ed25519
-=======
+
 __pycache__/
 *.pyc
->>>>>>> main

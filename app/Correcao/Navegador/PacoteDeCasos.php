@@ -15,6 +15,18 @@ class PacoteDeCasos
         return new self(__DIR__.'/casos', (string) config('hello.dificuldade.pasta'));
     }
 
+    /** Linguagem de cada fase que roda no navegador, a chave de `dificil.restricoes.<linguagem>`. */
+    public const LINGUAGEM_DA_FASE = [2 => 'c', 3 => 'php', 5 => 'js'];
+
+    /**
+     * Fases cujos testes já vão no pacote do navegador (TypeScript em resources/js/executores): C e PHP.
+     * Não há arquivo de casos para entregar; o servidor só dá selo, testes (nomes) e restrições.
+     */
+    public static function casosNoPacote(int $fase): bool
+    {
+        return in_array($fase, [2, 3], true);
+    }
+
     /** O texto JavaScript dos casos; null quando a tarefa não tem casos. O id é conferido antes de virar caminho. */
     public function casos(string $tarefa): ?string
     {
@@ -33,12 +45,25 @@ class PacoteDeCasos
      */
     public function restricoesJs(string $tarefa): ?array
     {
+        return $this->restricoes($tarefa, 'js');
+    }
+
+    /**
+     * `dificil.restricoes.<linguagem>` do arquivo de dificuldade (js, c ou php), com a mesma filtragem.
+     *
+     * @return array<string, int|list<string>>|null
+     */
+    public function restricoes(string $tarefa, string $linguagem): ?array
+    {
+        if (! in_array($linguagem, self::LINGUAGEM_DA_FASE, true)) {
+            return null;
+        }
         if (! preg_match('/^[a-z]+-[0-9]+$/', $tarefa)) {
             return null;
         }
         $caminho = $this->pastaDeDificuldade.'/'.$tarefa.'.json';
         $json = is_file($caminho) ? json_decode((string) file_get_contents($caminho), true) : null;
-        $bruto = is_array($json) ? ($json['dificil']['restricoes']['js'] ?? null) : null;
+        $bruto = is_array($json) ? ($json['dificil']['restricoes'][$linguagem] ?? null) : null;
         if (! is_array($bruto)) {
             return null;
         }

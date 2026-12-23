@@ -4,6 +4,7 @@ import { router } from '@inertiajs/react';
 
 import { FalhaDeApi, enviarTentativa, escolherModo, novaChave, pedirPista, pedirSolucao } from './api';
 import { executarNoWorker } from '../executores';
+import { executarNoNavegador } from '../executores/ponte';
 import type { SaidaDeExecucao } from '../executores';
 import { FalhaDeCasos, paraEnviar, pedirCasos } from '../executores/tarefa';
 import { configDaFase } from './epocas';
@@ -184,7 +185,8 @@ export function useJogo(fase: FaseDoJogo, inicial: ProgressoDoJogador | null, di
                 const casos = await pedirCasos(tarefa.id).catch((e: unknown) => {
                     throw new FalhaDeApi('servidor', e instanceof FalhaDeCasos ? e.message : 'Não foi possível carregar os testes.');
                 });
-                const saida = await executarNoWorker({ codigo, casos: casos.casos, testes: casos.testes, restricoes: casos.restricoes, tempoMs: casos.tempo_ms });
+                const config = configDaFase(fase.numero);
+                const saida = config?.executor ? await executarNoNavegador(config.executor, codigo, casos) : await executarNoWorker({ codigo, casos: casos.casos, testes: casos.testes, restricoes: casos.restricoes, tempoMs: casos.tempo_ms });
                 setLocais((a) => ({ ...a, [tarefa.id]: saida }));
                 extra = { ...paraEnviar(casos, saida) };
             }

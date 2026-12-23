@@ -26,7 +26,8 @@ class CasosController
         abort_if($definicao === null || ! $rota->ativa($definicao->fase) || ! ($corretores->paraFase($definicao->fase) instanceof CorretorDoNavegador), 404);
 
         $pacote = PacoteDeCasos::daConfig();
-        $casos = $pacote->casos($definicao->id);
+        // C e PHP trazem os testes no pacote do navegador: o texto dos casos vai vazio.
+        $casos = $pacote->casos($definicao->id) ?? (PacoteDeCasos::casosNoPacote($definicao->fase) ? '' : null);
         abort_if($casos === null, 404);
 
         $jogador = $request->user();
@@ -43,7 +44,7 @@ class CasosController
             'tempo_ms' => 2000,
             'casos' => $casos,
             'testes' => array_merge(...array_map(fn (array $e): array => array_values((array) $e['testes']), $definicao->etapasParaNavegador())),
-            'restricoes' => $modo === Modo::Dificil ? $pacote->restricoesJs($definicao->id) : null,
+            'restricoes' => $modo === Modo::Dificil ? $pacote->restricoes($definicao->id, PacoteDeCasos::LINGUAGEM_DA_FASE[$definicao->fase] ?? 'js') : null,
             'selo' => $selos->emitir($jogadorId, $definicao->id, $definicao->versao, $modo->value),
             // Corrigida no navegador: conta como progresso, não como ranking.
             'conta_no_ranking' => false,

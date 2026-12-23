@@ -110,10 +110,11 @@ it('linha 6, JavaScript, C ou PHP hostil: na versão 1 não há corretor para es
         $this->postJson("/tarefas/{$tarefa}/tentativas", ['codigo' => $codigo, 'chave' => "hostil-{$tarefa}"])->assertNotFound();
     }
 
-    // Mesmo com as fases ligadas (versão 2), sem corretor no servidor o código não é corrigido nem guardado.
+    // Mesmo com as fases ligadas (versão 2), o servidor nunca executa esse código: ele só aceita o resultado que o navegador
+    // mediu, e só com o selo. Sem selo e sem resultados, nada é corrigido nem guardado.
     config(['hello.fases_ativas' => [1, 2, 3, 4, 5, 6]]);
     app()->forgetInstance(RotaDaJornada::class);
-    $this->postJson('/tarefas/c-1/tentativas', ['codigo' => 'int main(){}', 'chave' => 'hostil-v2'])->assertStatus(503)->assertJsonPath('situacao', 'indisponivel');
+    $this->postJson('/tarefas/c-1/tentativas', ['codigo' => 'int main(){}', 'chave' => 'hostil-v2'])->assertStatus(422)->assertJsonValidationErrors(['selo', 'resultados']);
 
     expect(Tentativa::count())->toBe(0);
 });
