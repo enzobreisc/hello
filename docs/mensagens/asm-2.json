@@ -43,6 +43,54 @@
     ]
   },
   {
+    "id": "asm-2-demanda-r1-rep",
+    "tarefa": "asm-2",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "memorando",
+    "de": {
+      "id": "aristides",
+      "nome": "Aristides Bonfim",
+      "papel": "chefe do CPD",
+      "cor": "#C9B27C"
+    },
+    "corpo": "Sem cópia quer dizer sem cópia. Arquive o entendimento.\n\nA. Bonfim",
+    "hora": "seg, 11 de fevereiro",
+    "respondeA": "asm-2-demanda-r1"
+  },
+  {
+    "id": "asm-2-demanda-r2-rep",
+    "tarefa": "asm-2",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "memorando",
+    "de": {
+      "id": "aristides",
+      "nome": "Aristides Bonfim",
+      "papel": "chefe do CPD",
+      "cor": "#C9B27C"
+    },
+    "corpo": "Pode. A pilha existe para isso e o CPD a fornece sem formulário.\n\nA. Bonfim",
+    "hora": "seg, 11 de fevereiro",
+    "respondeA": "asm-2-demanda-r2"
+  },
+  {
+    "id": "asm-2-demanda-r3-rep",
+    "tarefa": "asm-2",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "memorando",
+    "de": {
+      "id": "aristides",
+      "nome": "Aristides Bonfim",
+      "papel": "chefe do CPD",
+      "cor": "#C9B27C"
+    },
+    "corpo": "Bom hábito. Caderno bem usado vale mais que memória.\n\nA. Bonfim",
+    "hora": "seg, 11 de fevereiro",
+    "respondeA": "asm-2-demanda-r3"
+  },
+  {
     "id": "asm-2-e1",
     "tarefa": "asm-2",
     "etapa": 1,
@@ -200,5 +248,53 @@
         "tom": "caloroso"
       }
     ]
+  },
+  {
+    "id": "asm-2-fim-r1",
+    "tarefa": "asm-2",
+    "etapa": null,
+    "tipo": "elogio",
+    "canal": "bilhete",
+    "de": {
+      "id": "dalva",
+      "nome": "Profa. Dalva Quintanilha",
+      "papel": "professora e mentora",
+      "cor": "#E8B86B"
+    },
+    "corpo": "P.S. Seco como memorando, mas certo. Aprendi com o Bonfim que isso também é elogio.\n\n— D.",
+    "hora": "17:21",
+    "respondeA": "asm-2-demanda-r1"
+  },
+  {
+    "id": "asm-2-fim-r2",
+    "tarefa": "asm-2",
+    "etapa": null,
+    "tipo": "elogio",
+    "canal": "bilhete",
+    "de": {
+      "id": "dalva",
+      "nome": "Profa. Dalva Quintanilha",
+      "papel": "professora e mentora",
+      "cor": "#E8B86B"
+    },
+    "corpo": "P.S. Você perguntou da pilha antes de inventar uma. Pergunta cedo poupa depuração tarde.\n\n— D.",
+    "hora": "17:22",
+    "respondeA": "asm-2-demanda-r2"
+  },
+  {
+    "id": "asm-2-fim-r3",
+    "tarefa": "asm-2",
+    "etapa": null,
+    "tipo": "elogio",
+    "canal": "bilhete",
+    "de": {
+      "id": "dalva",
+      "nome": "Profa. Dalva Quintanilha",
+      "papel": "professora e mentora",
+      "cor": "#E8B86B"
+    },
+    "corpo": "P.S. O caderno que você pegou vai encher. Quando encher, me mostre.\n\n— D.",
+    "hora": "17:23",
+    "respondeA": "asm-2-demanda-r3"
   }
 ]

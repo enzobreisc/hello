@@ -34,6 +34,54 @@
     ]
   },
   {
+    "id": "sql-5-demanda-r1-rep",
+    "tarefa": "sql-5",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "mensageiro",
+    "de": {
+      "id": "marlene",
+      "nome": "Dona Marlene",
+      "papel": "dona da loja, chefe",
+      "cor": "#7CCB8A"
+    },
+    "corpo": "Marlene diz:\nhoje!! você é a minha salvação\nvou avisar o valadares",
+    "hora": "dom, 12 de junho",
+    "respondeA": "sql-5-demanda-r1"
+  },
+  {
+    "id": "sql-5-demanda-r2-rep",
+    "tarefa": "sql-5",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "mensageiro",
+    "de": {
+      "id": "marlene",
+      "nome": "Dona Marlene",
+      "papel": "dona da loja, chefe",
+      "cor": "#7CCB8A"
+    },
+    "corpo": "Marlene diz:\nrespirei. dois segundos.\npronto, voltei a surtar",
+    "hora": "dom, 12 de junho",
+    "respondeA": "sql-5-demanda-r2"
+  },
+  {
+    "id": "sql-5-demanda-r3-rep",
+    "tarefa": "sql-5",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "mensageiro",
+    "de": {
+      "id": "marlene",
+      "nome": "Dona Marlene",
+      "papel": "dona da loja, chefe",
+      "cor": "#7CCB8A"
+    },
+    "corpo": "Marlene diz:\nromântico é o boleto que chega em dia\nmas aceito o elogio",
+    "hora": "dom, 12 de junho",
+    "respondeA": "sql-5-demanda-r3"
+  },
+  {
     "id": "sql-5-e1",
     "tarefa": "sql-5",
     "etapa": 1,
@@ -190,5 +238,53 @@
         "tom": "seco"
       }
     ]
+  },
+  {
+    "id": "sql-5-fim-r1",
+    "tarefa": "sql-5",
+    "etapa": null,
+    "tipo": "elogio",
+    "canal": "email",
+    "de": {
+      "id": "marlene",
+      "nome": "Dona Marlene",
+      "papel": "dona da loja, chefe",
+      "cor": "#7CCB8A"
+    },
+    "corpo": "P.S. Você disse que fechava hoje e fechou as quatro frentes. Vou lembrar disso na hora do aumento.\n\nMarlene",
+    "hora": "18:41",
+    "respondeA": "sql-5-demanda-r1"
+  },
+  {
+    "id": "sql-5-fim-r2",
+    "tarefa": "sql-5",
+    "etapa": null,
+    "tipo": "elogio",
+    "canal": "email",
+    "de": {
+      "id": "marlene",
+      "nome": "Dona Marlene",
+      "papel": "dona da loja, chefe",
+      "cor": "#7CCB8A"
+    },
+    "corpo": "P.S. Obrigada por mandar eu respirar. Respirei, e foi bom.\n\nMarlene",
+    "hora": "18:42",
+    "respondeA": "sql-5-demanda-r2"
+  },
+  {
+    "id": "sql-5-fim-r3",
+    "tarefa": "sql-5",
+    "etapa": null,
+    "tipo": "elogio",
+    "canal": "email",
+    "de": {
+      "id": "marlene",
+      "nome": "Dona Marlene",
+      "papel": "dona da loja, chefe",
+      "cor": "#7CCB8A"
+    },
+    "corpo": "P.S. Domingo de Namorados no escritório e você ainda fez graça. Isso é amor ao ofício.\n\nMarlene",
+    "hora": "18:43",
+    "respondeA": "sql-5-demanda-r3"
   }
 ]

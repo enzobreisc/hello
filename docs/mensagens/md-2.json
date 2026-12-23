@@ -46,6 +46,54 @@
     ]
   },
   {
+    "id": "md-2-demanda-r1-rep",
+    "tarefa": "md-2",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "chat",
+    "de": {
+      "id": "tania",
+      "nome": "Tânia",
+      "papel": "líder do time",
+      "cor": "#E8A0D8"
+    },
+    "corpo": "bom. achado sem prova eu devolvo.",
+    "hora": "17:47",
+    "respondeA": "md-2-demanda-r1"
+  },
+  {
+    "id": "md-2-demanda-r2-rep",
+    "tarefa": "md-2",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "chat",
+    "de": {
+      "id": "tania",
+      "nome": "Tânia",
+      "papel": "líder do time",
+      "cor": "#E8A0D8"
+    },
+    "corpo": "cheira mal mesmo. começa por ele.",
+    "hora": "17:48",
+    "respondeA": "md-2-demanda-r2"
+  },
+  {
+    "id": "md-2-demanda-r3-rep",
+    "tarefa": "md-2",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "chat",
+    "de": {
+      "id": "tania",
+      "nome": "Tânia",
+      "papel": "líder do time",
+      "cor": "#E8A0D8"
+    },
+    "corpo": "ótimo. sem enfeite, então.",
+    "hora": "17:49",
+    "respondeA": "md-2-demanda-r3"
+  },
+  {
     "id": "md-2-e1",
     "tarefa": "md-2",
     "etapa": 1,
@@ -174,5 +222,53 @@
         "tom": "seco"
       }
     ]
+  },
+  {
+    "id": "md-2-fim-r1",
+    "tarefa": "md-2",
+    "etapa": null,
+    "tipo": "elogio",
+    "canal": "chat",
+    "de": {
+      "id": "neide",
+      "nome": "Neide Cavalcante",
+      "papel": "segurança de aplicações, mentora",
+      "cor": "#6FD3C0"
+    },
+    "corpo": "um achado por falha foi a regra que você escolheu. a regra é boa. fica.",
+    "hora": "17:51",
+    "respondeA": "md-2-demanda-r1"
+  },
+  {
+    "id": "md-2-fim-r2",
+    "tarefa": "md-2",
+    "etapa": null,
+    "tipo": "elogio",
+    "canal": "chat",
+    "de": {
+      "id": "neide",
+      "nome": "Neide Cavalcante",
+      "papel": "segurança de aplicações, mentora",
+      "cor": "#6FD3C0"
+    },
+    "corpo": "os 3 ignorados: boa pergunta. quem pergunta do ignorado acha a porta dos fundos.",
+    "hora": "17:52",
+    "respondeA": "md-2-demanda-r2"
+  },
+  {
+    "id": "md-2-fim-r3",
+    "tarefa": "md-2",
+    "etapa": null,
+    "tipo": "elogio",
+    "canal": "chat",
+    "de": {
+      "id": "neide",
+      "nome": "Neide Cavalcante",
+      "papel": "segurança de aplicações, mentora",
+      "cor": "#6FD3C0"
+    },
+    "corpo": "diff aberto, sem enfeite. review assim eu assino de olhos fechados.",
+    "hora": "17:53",
+    "respondeA": "md-2-demanda-r3"
   }
 ]
