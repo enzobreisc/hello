@@ -204,7 +204,7 @@
       "cena": "chegada",
       "falante": "hello",
       "emocao": "orgulhoso",
-      "texto": "o primeiro hello, world está num tutorial de B, do brian kernighan, o C do dennis ritchie levou a ideia, e o livro de 1978 espalhou. guardei recados de todas as máquinas, até das que ficaram atrás do tapume. quer ouvir?",
+      "texto": "o primeiro hello, world está num tutorial de B, do brian kernighan, o C do dennis ritchie levou a ideia. guardei recados de todas as máquinas, até das do tapume. quer ouvir?",
       "vai_para": "esc2"
     },
     {
