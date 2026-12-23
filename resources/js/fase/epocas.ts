@@ -37,7 +37,7 @@ export const EPOCAS: Record<number, ConfigDaEpoca> = {
     2: {
         epoca: '1989',
         // O editor não tem realce de C nem de PHP (resources/js/editor é de outra frente): texto de uma cor só, como no protótipo.
-        linguagem: 'asm',
+        linguagem: 'c',
         numeros: false,
         arquivo: 'hello.c',
         rotuloExecutar: 'Ctrl-F9 Executar',
@@ -52,7 +52,7 @@ export const EPOCAS: Record<number, ConfigDaEpoca> = {
     },
     3: {
         epoca: '2000',
-        linguagem: 'asm',
+        linguagem: 'php',
         numeros: false,
         arquivo: 'hello.php',
         rotuloExecutar: 'Enviar por FTP e atualizar',
@@ -81,7 +81,7 @@ export const EPOCAS: Record<number, ConfigDaEpoca> = {
     5: {
         epoca: '2015',
         // O editor não tem realce de JavaScript (resources/js/editor é de outra frente): texto simples.
-        linguagem: 'asm',
+        linguagem: 'js',
         numeros: true,
         arquivo: 'hello.js',
         rotuloExecutar: 'Rodar',

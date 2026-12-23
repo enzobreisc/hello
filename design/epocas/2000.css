@@ -26,6 +26,15 @@
   --ep-doc-titulo: #7A2E5D;
   --ep-doc-regua: #C9A0B8;
   --ep-doc-exemplo-bg: #FFFFFF;
+  /* realce do código sobre o campo branco (todas as cores passam de 4,5:1 no branco e na linha destacada) */
+  --ep-sintaxe-palavra: #00007F;
+  --ep-sintaxe-tipo: #006B6B;
+  --ep-sintaxe-numero: #8A4B00;
+  --ep-sintaxe-texto: #8C1D1D;
+  --ep-sintaxe-preproc: #7A2E5D;
+  --ep-sintaxe-funcao: #1E5C3A;
+  --ep-sintaxe-variavel: #A0206A;
+  --ep-sintaxe-comentario: #5F5F57;
   --ep-sulco: #D2D2CB;
   --ep-fonte-ui: Verdana, Arial, sans-serif;
   --ep-fonte-codigo: "Courier New", monospace;
@@ -38,4 +47,18 @@
   --ep-foco-contra: #FFFFFF;
   /* raio dos botões e selos da época (design/componentes.md, seção 6) */
   --ep-raio: 0;
+}
+
+/* alto contraste: tudo escurece para perto do preto e os tipos de pedaço ganham também forma (negrito, itálico) */
+@media (prefers-contrast: more) {
+  [data-epoca="2000"] {
+    --ep-sintaxe-comentario: #3A3A35;
+    --ep-sintaxe-palavra: #000050;
+    --ep-sintaxe-tipo: #004A4A;
+    --ep-sintaxe-numero: #5E3200;
+    --ep-sintaxe-texto: #6B0F0F;
+    --ep-sintaxe-preproc: #55203F;
+    --ep-sintaxe-funcao: #0F4025;
+    --ep-sintaxe-variavel: #730F4B;
+  }
 }

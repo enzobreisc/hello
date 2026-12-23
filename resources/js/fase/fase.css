@@ -144,6 +144,70 @@
 .fase .tok-comentario {
     color: var(--ep-sintaxe-comentario);
 }
+.fase .tok-tipo {
+    color: var(--ep-sintaxe-tipo, var(--ep-sintaxe-palavra));
+}
+.fase .tok-preproc {
+    color: var(--ep-sintaxe-preproc, var(--ep-sintaxe-palavra));
+}
+.fase .tok-variavel {
+    color: var(--ep-sintaxe-variavel, var(--ep-codigo));
+}
+
+/* Na linha destacada de 1989 (preto sobre ciano) as cores do realce somem: o preto é o que se lê. */
+.fase[data-epoca='1989'] .cm-linha-destacada [class*='tok-'] {
+    color: inherit;
+}
+
+/* Par de parênteses sob o cursor: fundo suave e filete na cor do texto; sem par, sublinhado pontilhado. */
+.fase .cm-par-par {
+    background: color-mix(in srgb, var(--ep-codigo) 24%, transparent);
+    outline: 1px solid color-mix(in srgb, var(--ep-codigo) 70%, transparent);
+    outline-offset: -1px;
+}
+.fase .cm-par-sem {
+    text-decoration: underline dotted 2px;
+    text-underline-offset: 3px;
+}
+
+/* O cursor não pisca para quem pediu menos movimento. */
+@media (prefers-reduced-motion: reduce) {
+    .fase .cm-cursorLayer {
+        animation: none !important;
+    }
+}
+
+/* Alto contraste e cores forçadas: a forma também diz o tipo do pedaço, não só a cor. */
+@media (prefers-contrast: more), (forced-colors: active) {
+    .fase .tok-palavra,
+    .fase .tok-preproc,
+    .fase .tok-tipo {
+        font-weight: 700;
+    }
+    .fase .tok-comentario {
+        font-style: italic;
+    }
+    .fase .tok-texto {
+        text-decoration: underline dotted 1px;
+        text-underline-offset: 3px;
+    }
+    .fase .cm-par-par {
+        outline-width: 2px;
+    }
+}
+@media (forced-colors: active) {
+    .fase .cm-linha-destacada {
+        outline: 2px solid Highlight;
+        outline-offset: -2px;
+        forced-color-adjust: none;
+        background: Canvas;
+        color: CanvasText;
+    }
+    .fase .cm-par-par {
+        outline-color: Highlight;
+        background: transparent;
+    }
+}
 .fase .cm-diff-adicao {
     background: var(--ep-adicao-bg);
 }
@@ -2389,9 +2453,16 @@
 
 .fase-php .p-esquerda {
     display: grid;
-    grid-template-rows: minmax(0, 1fr) minmax(0, 0.8fr) auto;
+    /* O editor nunca fica menor que umas oito linhas, mesmo em 1024 x 768. */
+    grid-template-rows: minmax(200px, 1fr) minmax(0, 0.8fr) auto;
     gap: 16px;
     min-height: 0;
+}
+
+/* Barras de rolagem da janela de 2000: cinza de relevo no lugar do preto do navegador. */
+.fase-php * {
+    scrollbar-color: var(--ep-bisel-escuro) var(--ep-janela);
+    scrollbar-width: thin;
 }
 
 .fase-php .p-janela {
@@ -2648,7 +2719,8 @@
     }
     .fase-c .c-grade,
     .fase-php .p-grade {
-        grid-template-columns: 1fr;
+        /* minmax(0, ...): sem isso a linha de código mais longa (white-space: pre) estica a coluna além da tela */
+        grid-template-columns: minmax(0, 1fr);
         grid-template-rows: none;
         grid-template-areas: none;
     }
