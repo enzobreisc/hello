@@ -16,7 +16,7 @@ const FOCOS_COWORKING: Record<string, Foco> = {
     tela: { x: 640, y: 360, s: 1.9 },
 };
 
-/** Viagem 4: da loja de 2005 (SQL, Natal) ao coworking de 2015 (JavaScript, vinte abas). */
+/** Viagem 4: da loja de 2005 (SQL, Dia dos Namorados) ao coworking de 2015 (JavaScript, vinte abas). */
 export default function PalcoViagem4({ cena, evento, reduzirMovimento, onIdaFim }: PalcoProps) {
     if (cena === 'ida') return <Ida reduzir={reduzirMovimento} onIdaFim={onIdaFim} />;
     if (cena === 'saida') return <Saida evento={evento} reduzir={reduzirMovimento} />;
@@ -30,7 +30,7 @@ function Saida({ evento, reduzir }: { evento: PalcoProps['evento']; reduzir: boo
     const fusao = !!r.tela && /fus/i.test(r.tela);
     return (
         <Estagio
-            rotulo="Escritório da loja virtual na véspera de Natal de 2005"
+            rotulo="Escritório da loja virtual no Dia dos Namorados de 2005"
             reacoes={r}
             reduzir={reduzir}
             alvos={alvos}
@@ -44,7 +44,7 @@ function Saida({ evento, reduzir }: { evento: PalcoProps['evento']; reduzir: boo
                 helloFala={r.falante === 'hello'}
                 tela={n >= 4 ? 'ok' : 'dobro'}
                 quadro={false}
-                natal
+                namorados
                 imprimindo={n <= 2}
             />
         </Estagio>

@@ -8,7 +8,7 @@ import Coworking2015 from './Coworking2015';
 
 /**
  * Ida da viagem 4 (2005 -> 2015), linha do tempo de 32 s (dura 10.7 s com RITMO_DA_IDA). Roteiro visual:
- * 0-4     véspera de Natal na loja; a câmera entra na tela plana.
+ * 0-4     Dia dos Namorados na loja; a câmera entra na tela plana.
  * 4-10    as linhas da tabela se soltam e viram cartões de um mural de rede social.
  * 10-16   o mural encolhe para dentro de um celular de tela de vidro; toques e avisos.
  * 16-21,5 um navegador abre e as abas se multiplicam até vinte.
@@ -149,7 +149,7 @@ export default function Ida({ reduzir, onIdaFim }: { reduzir: boolean; onIdaFim(
             const js = s >= 21.5;
             const frase =
                 s < 4
-                    ? 'Véspera de Natal. A última panela sai em nota dupla.'
+                    ? 'Dia dos Namorados, domingo. A última panela sai em nota dupla.'
                     : s < 10.4
                       ? 'A loja vira página, e a página vira rede.'
                       : s < 16
@@ -181,10 +181,10 @@ export default function Ida({ reduzir, onIdaFim }: { reduzir: boolean; onIdaFim(
                 </g>
             </g>
 
-            {/* 2005: loja no Natal */}
+            {/* 2005: loja no Dia dos Namorados (12 de junho) */}
             <g data-t="loja">
                 <g data-t="loja-cam">
-                    <Loja2005 helloFala={false} tela="ok" quadro={false} natal />
+                    <Loja2005 helloFala={false} tela="ok" quadro={false} namorados />
                 </g>
             </g>
 
