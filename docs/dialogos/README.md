@@ -11,9 +11,9 @@ Cada época termina e começa com uma **cena de diálogo**, no estilo de convers
 | `abertura.json` | 1984 → 1985 | nenhuma (o jogo começa) | `asm-1` |
 | `viagem1.json` | 1985 → 1989 | `asm-4` Fatorial recursivo | `c-1` |
 | `viagem2.json` | 1989 → 2000 | `c-4` Dois erros de memória | `php-1` |
-| `viagem3.json` | 2000 → 2005 | `php-4` Corrigir a injeção | `sql-1` |
-| `viagem4.json` | 2005 → 2015 | `sql-4` Venda em dobro | `js-1` |
-| `viagem5.json` | 2015 → 2026 | `js-4` Componente com estado | `md-1` |
+| `viagem3.json` | 2000 → 2005 | `php-5` O portal do cliente (chefe) | `sql-1` |
+| `viagem4.json` | 2005 → 2015 | `sql-5` A liquidação do Dia dos Namorados (chefe) | `js-1` |
+| `viagem5.json` | 2015 → 2026 | `js-5` A busca de pessoas, às 18h (chefe) | `md-1` |
 | `final.json` | 2026 | `md-5` A entrega das 18:00 (chefe) | nenhum |
 | `ponte_asm_sql.json` | 1985 → 2005 | `asm-5` O fechamento do festival (chefe) | `sql-1` |
 | `ponte_sql_md.json` | 2005 → 2026 | `sql-5` A liquidação do Dia dos Namorados (chefe) | `md-1` |
@@ -128,8 +128,8 @@ O script sai com código 1 se houver erro. Ele confere:
 ## Pendências
 
 - **Versão 1 do jogo:** resolvida pelas duas pontes. Falta ligar o jogo ao caminho certo: na versão 1, `abertura` → `ponte_asm_sql` → `ponte_sql_md` → `final`; na versão 2, `abertura` → `viagem1` … `viagem5` → `final`.
-- **Datas do chefe sql-5 na rota da versão 2:** o chefe fala de junho de 2005 (Dia dos Namorados), e as pontes se encaixam nisso (chegada em maio, saída em 13 de junho). Já `viagem3` chega em novembro e `viagem4` sai no Natal de 2005; se o chefe `sql-5` entrar na rota da versão 2, essas duas cenas precisam ser redatadas.
-- **Chefes na rota da versão 2:** `viagem1` a `viagem5` ainda citam as tarefas `-4` como a última resolvida (as pontes já citam os chefes).
+- **Datas do chefe sql-5 na rota da versão 2:** o chefe fala de junho de 2005 (Dia dos Namorados), e as pontes se encaixam nisso (chegada em maio, saída em 13 de junho). `viagem3` chega em maio de 2005 e `viagem4` sai em 12 de junho de 2005, com o chefe `sql-5`.
+- **Chefes na rota da versão 2:** `viagem1` e `viagem2` ainda citam as tarefas `-4` (`asm-4`, `c-4`) como a última resolvida; `viagem3` a `viagem5` e as pontes já citam os chefes.
 - **Fatos que ficaram de fora por falta de fonte conferida**: data exata de lançamento de Windows 98, Node.js, React e Chrome; detalhes comerciais da bolha das pontocom no Brasil (a fala "a bolha estourou" da `viagem3` é cenário, sem anotação); início do ADSL (Speedy); BBS no Brasil antes de 1989; preços de época. O pulso único de madrugada está na `viagem2` porque a frase de 2000 do protótipo o cita; a fonte (Idec) documenta a regra, mas não o ano em que começou. Quando houver fonte, entram como `anotacoes_historicas` do tipo `preco` ou `fato`.
 - **Fatos com fonte única ou secundária**, a revisar antes de publicar: as datas do Orkut (as fontes divergem em alguns dias: 22 ou 24 de janeiro de 2004). Foram resolvidos com segunda fonte: o EDLIN (Wikipédia, `Edlin` e `86-DOS`: escrito por Tim Paterson em 1980 para o 86-DOS), o MySQL 5.0 (Betanews e eWeek: estável em 24 de outubro de 2005), o Patinho Feio (USP e Wikipédia) e o fim do Orkut (Google, 30 de setembro de 2014). Edson Fregni e a ligação com a Scopus saíram do texto porque nenhuma segunda fonte confirmou. Tim Paterson, Kernighan, Torvalds, Lerdorf, Eich, Resig e Weizenbaum estão com `vivo: null`: só se afirma fato público e neutro.
 - **Gírias de época** (`giria`) não entraram nas anotações porque não achei fonte para elas; ficaram só como cor nos diálogos (bordões fictícios, "torpedo", "empréstimo afetivo", "ponto-com").
