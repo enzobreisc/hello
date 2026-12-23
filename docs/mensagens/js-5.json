@@ -45,8 +45,10 @@
       "papel": "tech lead",
       "cor": "#F28E8E"
     },
+    "assunto": "Lançamento: busca de pessoas (18h)",
     "corpo": "Card do lançamento, com as quatro peças. Começa pela ponta a ponta: digitar, esperar **300 ms**, buscar todas as páginas, mostrar `Buscando...` e depois a lista.\n\nO que já existe é seu. Reaproveita.",
     "hora": "09:15",
+    "urgencia": "alta",
     "pedido": "Faça a busca esperar 300 ms depois da última tecla, listar as pessoas de todas as páginas e mostrar 'Buscando...' e depois o resultado.",
     "respostas": [
       {

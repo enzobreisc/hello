@@ -44,6 +44,7 @@
       "papel": "tech lead",
       "cor": "#F28E8E"
     },
+    "assunto": "Botão hello, N no perfil",
     "corpo": "Virou card. Regra da casa: **a tela é função do estado**. Ninguém mexe no texto direto.\n\nNo seu primeiro rascunho o número sobe e a tela fica parada em `hello, 0`. O estado mudou e ninguém mandou desenhar.",
     "hora": "09:40",
     "pedido": "Garanta que o contador começa em 0 e redesenha a tela a partir do estado: um clique soma um, e dois cliques somam dois.",
