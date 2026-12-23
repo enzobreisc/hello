@@ -6,7 +6,7 @@ A fase 5 (2015, `hello.js`, tarefas `js-1` a `js-5`) é corrigida **no navegador
 
 ## Ativação
 
-Só por `HELLO_FASES_ATIVAS` (por exemplo `1,4,5,6`). O padrão da versão 1 continua `1,4,6`. Fora das fases ativas, `GET /tarefas/js-N/casos` e o envio da tentativa dão 404, então nada sai por essas rotas na versão 1.
+Por `HELLO_FASES_ATIVAS`. O padrão agora são as seis fases (`1,2,3,4,5,6`); `1,4,6` volta à rota da versão 1, com pontes. Fora das fases ativas, `GET /tarefas/js-N/casos` e o envio da tentativa dão 404, então nada sai por essas rotas na versão 1.
 
 ## Os testes aqui NÃO são secretos
 
@@ -44,7 +44,7 @@ Medidas durante os testes e no texto do código: linhas de código, funções pr
 ## Testes
 
 - Vitest: `resources/js/executores/casos.test.ts` (a solução de referência de `docs/testes/js-N.md`, a `solucao_comentada` e as restrições do Difícil passam; o código inicial falha), `hostil.test.ts` (código hostil contra o executor de verdade, numa thread do Node com `fetch` real e um segredo no escopo: `while(true)`, microtarefas sem fim, `fetch`/XHR/WebSocket/`importScripts`/`postMessage`, `document`/`window`/`globalThis`/`Function`/`eval`, `import()`, bomba de memória, prototype pollution, `postMessage` forjado, saída enorme, recursão) e `anfitriao.test.ts`.
-- Pest: `tests/Feature/NavegadorJsTest.php` (padrão da versão 1 intacto, casos sem solução, restrições só no Difícil, selo, nomes vindos do servidor, fora do ranking).
+- Pest: `tests/Feature/NavegadorJsTest.php` (rota da versão 1 intacta, casos sem solução, restrições só no Difícil, selo, nomes vindos do servidor, fora do ranking).
 - Navegador: as cinco `solucao_comentada` passam na tela (Worker real) em Normal e a de `js-1` no Difícil. Não há Playwright no projeto: foi conferido à mão no navegador do Orca, sempre mudo.
 
 ## Pendências

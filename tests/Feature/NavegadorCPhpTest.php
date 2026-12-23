@@ -23,7 +23,7 @@ function envioCPhp(string $tarefa, string $selo, array $extra = []): array
     return ['codigo' => '/* código */', 'chave' => 'k-'.uniqid(), 'selo' => $selo, 'resultados' => resultadosDaTarefa($tarefa), ...$extra];
 }
 
-it('C e PHP ficam fora do jogo no padrão da versão 1', function () {
+it('C e PHP ficam fora do jogo com as fases 1, 4 e 6 (versão 1)', function () {
     expect(config('hello.fases_ativas'))->toBe([1, 4, 6]);
     $this->post('/visitante');
     $this->getJson('/tarefas/c-1/casos')->assertNotFound();

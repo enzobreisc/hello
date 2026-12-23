@@ -108,3 +108,26 @@ it('joga as seis fases: progresso, pontos, viagens e final, com o navegador fora
         ->and(array_sum(array_column($perfil['navegador'], 'pontos')))->toBe((int) $navegador->sum('pontos'))
         ->and($perfil['resumo']['pontos'])->toBe(1500); // só as 15 tarefas do servidor (3 fases x 5 x 100)
 });
+
+it('o padrão da config, sem HELLO_FASES_ATIVAS, são as seis fases', function () {
+    $antes = [$_ENV['HELLO_FASES_ATIVAS'] ?? null, $_SERVER['HELLO_FASES_ATIVAS'] ?? null, getenv('HELLO_FASES_ATIVAS')];
+    unset($_ENV['HELLO_FASES_ATIVAS'], $_SERVER['HELLO_FASES_ATIVAS']);
+    putenv('HELLO_FASES_ATIVAS');
+    try {
+        $config = require config_path('hello.php');
+    } finally {
+        if ($antes[0] !== null) {
+            $_ENV['HELLO_FASES_ATIVAS'] = $antes[0];
+        }
+        if ($antes[1] !== null) {
+            $_SERVER['HELLO_FASES_ATIVAS'] = $antes[1];
+        }
+        if ($antes[2] !== false) {
+            putenv("HELLO_FASES_ATIVAS={$antes[2]}");
+        }
+    }
+
+    expect($config['fases_ativas'])->toBe([1, 2, 3, 4, 5, 6])
+        ->and(array_keys($config['corretores_navegador']))->toBe([2, 3, 5])
+        ->and(array_keys($config['corretores']))->not->toContain(2, 3, 5);
+});

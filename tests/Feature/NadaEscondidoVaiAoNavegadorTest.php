@@ -1,6 +1,17 @@
 <?php
 
+use App\Contas\Ranking;
+use App\Correcao\Navegador\PacoteDeCasos;
 use App\Jornada\CatalogoDeTarefas;
+use App\Jornada\Progresso;
+
+/*
+ * Duas regras, uma por versão (docs/v2-navegador.md):
+ *  - Versão 1 (Assembly, SQL, IA): o corretor é do servidor e os testes escondidos nunca vão ao navegador.
+ *  - Versão 2 (C, PHP, JavaScript): o corretor é o navegador, então os testes VÃO ao navegador (no pacote da página ou em
+ *    GET /tarefas/{id}/casos) e o resultado vale só como progresso, fora do ranking. Mesmo assim a solução, o `fim`, o terminal,
+ *    as pistas e o arquivo de testes de nenhuma fase saem nas páginas e nas respostas.
+ */
 
 /** Todas as strings e chaves de uma estrutura, para procurar vazamentos. */
 function folhas(mixed $dado, array &$chaves = [], array &$textos = []): void
@@ -38,7 +49,7 @@ function segredosDe($tarefa): array
 }
 
 it('nenhuma página de fase manda solução, fim, terminal, pistas ou arquivo de testes ao navegador', function (int $fase) {
-    config(['hello.fases_ativas' => [1, 2, 3, 4, 5, 6]]); // a regra vale para todas as fases, inclusive as da versão 2
+    config(['hello.fases_ativas' => [1, 2, 3, 4, 5, 6]]); // vale para as seis, inclusive as que rodam no navegador
     $pagina = $this->get("/fase/{$fase}")->assertOk()->viewData('page');
     $chaves = [];
     $textos = [];
@@ -102,4 +113,31 @@ it('a tentativa aprovada também não devolve fim, solução nem terminal espera
     foreach (['solucao', 'testes_arquivo', 'pistas', 'terminal', 'A5A5'] as $proibido) {
         expect($corpo)->not->toContain($proibido);
     }
+});
+
+it('versão 2: C, PHP e JavaScript mandam os testes ao navegador, mas só valem como progresso e nunca entregam a solução', function () {
+    config(['hello.fases_ativas' => [1, 2, 3, 4, 5, 6]]);
+    $this->post('/visitante');
+    $contam = app(Ranking::class)->tarefasQueContam();
+
+    foreach (['c-1', 'php-1', 'js-1'] as $id) {
+        $tarefa = app(CatalogoDeTarefas::class)->tarefa($id);
+        $r = $this->getJson("/tarefas/{$id}/casos")->assertOk()->assertJsonPath('conta_no_ranking', false);
+
+        // Os testes estão no navegador: o pacote da página (C e PHP) ou o texto dos casos (JS).
+        expect(PacoteDeCasos::casosNoPacote($tarefa->fase) || $r->json('casos') !== '')->toBeTrue();
+        expect($r->json('testes'))->not->toBeEmpty();
+        foreach (segredosDe($tarefa) as $segredo) {
+            expect($r->getContent())->not->toContain(trim(json_encode($segredo, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), '"'));
+        }
+        expect($r->getContent())->not->toContain('solucao_comentada')->not->toContain('"solucao"');
+        expect($contam)->not->toContain($id);
+    }
+
+    $selo = $this->getJson('/tarefas/js-1/casos')->json('selo');
+    $t = app(CatalogoDeTarefas::class)->tarefa('js-1');
+    $resultados = collect($t->etapasParaNavegador())->flatMap(fn ($e) => $e['testes'])->map(fn ($x) => ['id' => $x['id'], 'passou' => true, 'mensagem' => null])->all();
+    $this->postJson('/tarefas/js-1/tentativas', ['codigo' => 'x', 'chave' => 'nada-escondido', 'selo' => $selo, 'resultados' => $resultados])->assertCreated();
+
+    expect(Progresso::where('tarefa', 'js-1')->sole()->conta_no_ranking)->toBeFalse();
 });

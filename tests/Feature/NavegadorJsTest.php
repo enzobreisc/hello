@@ -24,7 +24,7 @@ function envioJs(string $tarefa, string $selo, array $extra = []): array
     return ['codigo' => 'function debounce() {}', 'chave' => 'k-'.uniqid(), 'selo' => $selo, 'resultados' => resultadosDe($tarefa), ...$extra];
 }
 
-it('o padrão da versão 1 continua: JavaScript não está ativo e não entrega casos', function () {
+it('com as fases 1, 4 e 6 (versão 1): JavaScript não está ativo e não entrega casos', function () {
     expect(config('hello.fases_ativas'))->toBe([1, 4, 6]);
     $this->post('/visitante');
     $this->getJson('/tarefas/js-1/casos')->assertNotFound();
