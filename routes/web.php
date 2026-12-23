@@ -1,6 +1,8 @@
 <?php
 
 use App\Agentes\Http\PartidaController;
+use App\Contas\Http\ContaController;
+use App\Contas\Http\EntradaController;
 use App\Contas\Http\VisitanteController;
 use App\Correcao\Http\TentativaController;
 use App\Dificuldade\Http\GuiaController;
@@ -43,6 +45,14 @@ Route::post('/modo', [ModoController::class, 'atualizar'])->middleware('throttle
 
 Route::post('/visitante', [VisitanteController::class, 'entrar'])->name('visitante.entrar');
 Route::post('/sair', [VisitanteController::class, 'sair'])->name('sair');
+
+// Contas. O limite por minuto é da rota; o de erros de senha (por e-mail e IP) é da classe Entrada.
+Route::get('/conta/criar', [ContaController::class, 'criar'])->name('conta.criar');
+Route::post('/conta', [ContaController::class, 'guardar'])->middleware('throttle:10,1')->name('conta.guardar');
+Route::get('/entrar', [EntradaController::class, 'formulario'])->name('entrar');
+Route::post('/entrar', [EntradaController::class, 'entrar'])->middleware('throttle:20,1')->name('entrar.enviar');
+Route::get('/entrar/escolher', [EntradaController::class, 'escolha'])->name('entrar.escolha');
+Route::post('/entrar/escolher', [EntradaController::class, 'decidir'])->middleware('throttle:20,1')->name('entrar.decidir');
 
 Route::post('/tarefas/{tarefa}/tentativas', [TentativaController::class, 'store'])
     ->middleware(['auth', 'throttle:30,1'])

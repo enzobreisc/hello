@@ -47,7 +47,7 @@ it('o visitante vira conta no mesmo registro', function () {
 it('sai do jogo', function () {
     $this->post('/visitante');
 
-    $this->post('/sair')->assertRedirect('/');
+    $this->post('/sair', ['apagar' => true])->assertRedirect('/');
 
     $this->assertGuest();
 });
