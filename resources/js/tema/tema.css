@@ -275,3 +275,119 @@ button:focus-visible {
         grid-template-columns: 1fr;
     }
 }
+
+/* ---------- início ---------- */
+
+.palco-larga {
+    max-width: 1240px;
+}
+
+.inicio {
+    display: grid;
+    grid-template-columns: minmax(0, 520px) minmax(0, 1fr);
+    gap: 48px;
+    align-items: start;
+}
+
+.inicio-texto {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.inicio-simbolo {
+    display: block;
+}
+
+main .inicio-marca {
+    margin: 0;
+    font-family: var(--fonte-codigo);
+    font-weight: 600;
+    font-size: 76px;
+    line-height: 1;
+    letter-spacing: -3px;
+}
+
+.inicio-marca span {
+    color: var(--destaque);
+}
+
+.inicio-lede {
+    margin: 0;
+    font-size: 22px;
+    line-height: 1.4;
+}
+
+.botao.inicio-jornada {
+    justify-content: space-between;
+    gap: 24px;
+    min-height: 68px;
+    padding: 0 24px;
+    font-size: 22px;
+}
+
+.inicio-jornada .mono {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.inicio-epocas h2 {
+    margin: 12px 0 8px;
+    font-size: 18px;
+    color: var(--texto-suave);
+    font-weight: 500;
+}
+
+.inicio-arquivo {
+    font-size: 20px;
+}
+
+.lista a {
+    transition: background-color 150ms ease-out;
+    padding: 0 8px;
+    margin: 0 -8px;
+}
+
+.lista a:hover {
+    background: color-mix(in srgb, var(--texto) 6%, transparent);
+}
+
+/* A mesa de 1985 cortada no meio (o "slice" da identidade): contorno de 2 px, sem sombra. */
+.inicio-mesa {
+    display: block;
+    width: 100%;
+    height: min(640px, calc(100dvh - 160px));
+    min-height: 420px;
+    object-fit: cover;
+    object-position: 50% 50%;
+    border: 2px solid var(--linha);
+    border-radius: 6px;
+}
+
+@media (max-width: 1023px) {
+    .inicio {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    /* No celular o botão vem primeiro; a mesa fica no fim, como ilustração. */
+    .inicio-mesa {
+        height: 240px;
+        min-height: 0;
+    }
+}
+
+@media (max-width: 480px) {
+    main .inicio-marca {
+        font-size: 56px;
+        letter-spacing: -2px;
+    }
+
+    .inicio-lede {
+        font-size: 18px;
+    }
+
+    .botao.inicio-jornada {
+        font-size: 20px;
+    }
+}

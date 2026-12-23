@@ -6,12 +6,13 @@ import type { PropsCompartilhadas } from '../tipos';
 import ConfirmarSaida from './ConfirmarSaida';
 import './conta.css';
 
-export default function Layout({ children }: { children: ReactNode }) {
+/** `larga`: a tela de início, com a mesa de 1985 ao lado, usa a largura de 1240 px; as demais ficam em 960. */
+export default function Layout({ children, larga = false }: { children: ReactNode; larga?: boolean }) {
     const { jogador, aviso } = usePage<PropsCompartilhadas & { aviso?: string | null }>().props;
     const [confirmando, setConfirmando] = useState(false);
 
     return (
-        <div className="palco">
+        <div className={larga ? 'palco palco-larga' : 'palco'}>
             <header className="topo">
                 <Link href="/" className="marca">
                     hello<span>.*</span>
