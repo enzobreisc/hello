@@ -49,7 +49,7 @@ Medidas durante os testes e no texto do código: linhas de código, funções pr
 
 ## Pendências
 
-- O editor não tem realce de JavaScript (`resources/js/editor` é de outra frente): usa texto simples.
+- O editor tem realce de C, PHP e JavaScript (ENZ-182): leitor próprio em `resources/js/editor/linguagens/`, carregado sob demanda (chunk de 9 KB). Não lê expressão regular de JavaScript (`/"/` abre uma string).
 - `async`/`await` não são recusados (o enunciado fala em dialeto ES2015, mas o motor aceita).
 - C e PHP: sem executor e sem tela.
 
