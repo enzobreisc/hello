@@ -42,7 +42,7 @@ function Faixa({ jogo }: { jogo: Jogo }) {
     const motivo = l.erroDeCodigo ?? (l.interrompido ? 'o script passou do limite de tempo' : null);
     return (
         <p className={`p-faixa ${tudo ? 'ok' : 'erro'}`} role="status">
-            {motivo ? `O script não rodou: ${motivo}.` : `Testes escondidos: ${ok} de ${l.resultados.length} OK.`}
+            {motivo ? `O script não rodou: ${motivo.replace(/[.\s]+$/, '')}.` : `Testes: ${ok} de ${l.resultados.length} OK.`}
         </p>
     );
 }
