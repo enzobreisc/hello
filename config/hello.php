@@ -106,6 +106,14 @@ return [
     ],
 
     /*
+    | A mesa do dev: conversas de cada tarefa, abertura e pontes (docs/mensagens/README.md).
+    | A pasta pode ser trocada nos testes.
+    */
+    'mensagens' => [
+        'pasta' => base_path('docs/mensagens'),
+    ],
+
+    /*
     | Pontos por tarefa concluída (antes do multiplicador do modo e do desconto das pistas).
     | O desafio de fase (a quinta tarefa) vale mais.
     */

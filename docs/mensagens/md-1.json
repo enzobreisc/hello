@@ -137,7 +137,7 @@
       },
       {
         "id": "md-1-e2-r3",
-        "texto": "Aceitar tudo é o novo “funciona na minha máquina”.",
+        "texto": "Antes de aceitar: quem é o dono desse arquivo?",
         "tom": "brincalhao"
       }
     ]
@@ -183,7 +183,7 @@
       "papel": "líder do time",
       "cor": "#E8A0D8"
     },
-    "corpo": "Quatro blocos. Dono no `index.ts`. “pronto” que roda e dá verde ou vermelho. Caminho mais longo: 14 minutos.\nFoi. Os agentes estão rodando.\n\n...O Agente 1 acabou de me chamar.",
+    "corpo": "Quatro blocos. Dono no `index.ts`. “pronto” que roda e dá verde ou vermelho. Caminho mais longo dentro dos 15 minutos.\nFoi. Os agentes estão rodando.\n\n...O Agente 1 acabou de me chamar.",
     "hora": "17:45",
     "respostas": [
       {

@@ -1,0 +1,156 @@
+[
+  {
+    "id": "php-3-demanda",
+    "tarefa": "php-3",
+    "etapa": null,
+    "tipo": "urgencia",
+    "canal": "mensageiro",
+    "de": {
+      "id": "kelly",
+      "nome": "Kelly",
+      "papel": "chefe da agência de sites",
+      "cor": "#E57AC0"
+    },
+    "corpo": "PSIU. abre o livro de visitas do Fausto. agora.\nalguém deixou um recado e a página inteira virou outra coisa: fundo preto, letra piscando e um \"VOLTE SEMPRE\" gigante que não é nosso\no Fausto ainda não viu. ainda.",
+    "anexos": [
+      {
+        "tipo": "imagem",
+        "titulo": "livro.php depois do recado",
+        "descricao": "Página do livro de visitas tomada: fundo preto, letras piscando e o texto VOLTE SEMPRE ocupando a tela inteira."
+      }
+    ],
+    "hora": "seg, 16 de outubro",
+    "urgencia": "alta",
+    "pedido": "Mostre os recados do livro de visitas, 10 por página e do mais novo para o mais velho, sem deixar nenhum virar código.",
+    "respostas": [
+      {
+        "id": "php-3-demanda-r1",
+        "texto": "Abrindo. Antes que ele veja.",
+        "tom": "seco"
+      },
+      {
+        "id": "php-3-demanda-r2",
+        "texto": "Quem escreve é um desconhecido. Vira texto.",
+        "tom": "confiante"
+      },
+      {
+        "id": "php-3-demanda-r3",
+        "texto": "Pelo menos o recado era educado?",
+        "tom": "brincalhao"
+      }
+    ]
+  },
+  {
+    "id": "php-3-e1",
+    "tarefa": "php-3",
+    "etapa": 1,
+    "tipo": "conversa",
+    "canal": "mensageiro",
+    "de": {
+      "id": "hello",
+      "nome": "Hello",
+      "papel": "o PC",
+      "cor": "#8AA6FF"
+    },
+    "corpo": "achei o recado. tem <script> dentro do recado e <b> dentro do nome\nse o recado é do visitante, por que o navegador obedece ele??\nmemória: 64 mega. e nenhuma pra guardar susto.",
+    "hora": "00:20",
+    "pedido": "Mostre o nome e o recado de cada visita sempre como texto, até quando trazem uma etiqueta de script.",
+    "respostas": [
+      {
+        "id": "php-3-e1-r1",
+        "texto": "Porque a gente mandou ele obedecer. Vou parar.",
+        "tom": "humilde"
+      },
+      {
+        "id": "php-3-e1-r2",
+        "texto": "Calma, Hello. Já vira texto.",
+        "tom": "caloroso"
+      }
+    ]
+  },
+  {
+    "id": "php-3-e2",
+    "tarefa": "php-3",
+    "etapa": 2,
+    "tipo": "cobranca",
+    "canal": "email",
+    "de": {
+      "id": "tico",
+      "nome": "Tico",
+      "papel": "webdesigner das animações",
+      "cor": "#D7E36A"
+    },
+    "assunto": "o & apareceu duas vezes (e outras tristezas)",
+    "corpo": "Kelly e {nome},\n\nescapei tudo e agora o recado \"Arroz & Feijão Ltda.\" aparece como \"Arroz &amp;amp; Feijão\". o recado de três linhas virou uma linha só. e o livro novo, sem ninguém, mostra uma tabela vazia que parece quebrada.\n\nmeu GIF de livro abrindo merece mais.\nTico",
+    "hora": "10:15",
+    "pedido": "Faça as quebras de linha virarem <br />, o & aparecer uma vez só e o livro vazio mostrar 'Ninguém escreveu ainda.'.",
+    "respostas": [
+      {
+        "id": "php-3-e2-r1",
+        "texto": "Escapo uma vez só, na saída.",
+        "tom": "confiante"
+      },
+      {
+        "id": "php-3-e2-r2",
+        "texto": "O GIF fica. A tabela vazia sai.",
+        "tom": "brincalhao"
+      }
+    ]
+  },
+  {
+    "id": "php-3-e3",
+    "tarefa": "php-3",
+    "etapa": 3,
+    "tipo": "urgencia",
+    "canal": "irc",
+    "de": {
+      "id": "rubao",
+      "nome": "Rubão",
+      "papel": "dono do provedor, mentor",
+      "cor": "#F2A65A"
+    },
+    "corpo": "ENTROU ALGUÉM DE NOVO! DESSA VEZ PELO FORMULÁRIO!\nrecado com aspas e ponto e vírgula quase apagou a tabela\noutro mandou um recado do tamanho de uma bíblia\ne um engraçadinho abriu livro.php?pagina=-9999. A PÁGINA CAIU AO VIVO!",
+    "hora": "01:48",
+    "urgencia": "alta",
+    "pedido": "Grave os recados recebidos por POST exatamente como foram digitados, recuse os vazios, corte em 500 caracteres e aguente qualquer pagina na URL.",
+    "respostas": [
+      {
+        "id": "php-3-e3-r1",
+        "texto": "Grava o que digitaram, mas não obedece.",
+        "tom": "confiante"
+      },
+      {
+        "id": "php-3-e3-r2",
+        "texto": "Página -9999 agora vai para algum lugar.",
+        "tom": "brincalhao"
+      }
+    ]
+  },
+  {
+    "id": "php-3-fim",
+    "tarefa": "php-3",
+    "etapa": null,
+    "tipo": "elogio",
+    "canal": "mensageiro",
+    "de": {
+      "id": "kelly",
+      "nome": "Kelly",
+      "papel": "chefe da agência de sites",
+      "cor": "#E57AC0"
+    },
+    "corpo": "o Fausto abriu o livro hoje cedo e leu os 40 recados. disse que é \"um site com quase tudo\"\no recado do script está lá, inteiro, como texto. virou piada da agência\né pra ontem, mas dessa vez chegou antes.",
+    "hora": "09:05",
+    "respostas": [
+      {
+        "id": "php-3-fim-r1",
+        "texto": "Quase tudo é progresso.",
+        "tom": "brincalhao"
+      },
+      {
+        "id": "php-3-fim-r2",
+        "texto": "Valeu, Kelly.",
+        "tom": "caloroso"
+      }
+    ]
+  }
+]
