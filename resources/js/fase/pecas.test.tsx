@@ -122,6 +122,17 @@ describe('Pistas', () => {
     });
 });
 
+describe('Pistas em tarefa concluída', () => {
+    it('não oferece pista nova; as já abertas continuam para reler', () => {
+        const aberta = [{ nivel: 1, rotulo: 'Dica sutil', custo: 10, texto: 'Olhe o CX.' }];
+        const { rerender } = render(<Pistas dicas={dicas({ liberadas: aberta, gasto: 10 })} erro={null} onLiberar={vi.fn()} concluida />);
+        expect(screen.getByText('Olhe o CX.')).toBeInTheDocument();
+        expect(screen.queryByRole('button', { name: /Pedir pista/ })).not.toBeInTheDocument();
+        rerender(<Pistas dicas={dicas()} erro={null} onLiberar={vi.fn()} concluida />);
+        expect(screen.queryByRole('region', { name: 'Pistas' })).not.toBeInTheDocument();
+    });
+});
+
 describe('DocDeAjuda', () => {
     it('é um diálogo com o foco no botão de fechar, e Esc fecha', () => {
         const fechar = vi.fn();

@@ -9,6 +9,7 @@ use App\Dificuldade\ErrosDidaticos;
 use App\Dificuldade\Modo;
 use App\Dificuldade\Restricoes;
 use App\Dificuldade\SolucaoVista;
+use App\Dificuldade\UsoDePista;
 use App\Jornada\CatalogoDeTarefas;
 use App\Jornada\Progresso;
 use App\Jornada\Tarefa;
@@ -235,6 +236,14 @@ it('Difícil: pista bloqueada, e as abertas em outro modo não aparecem', functi
     expect(estadoDe()['modo'])->toBe('facil'); // preso ao Fácil
     $this->postJson('/tarefas/asm-2/pistas')->assertForbidden()->assertJsonPath('erro', 'bloqueada');
     expect(estadoDe('asm-2')['dicas'])->toMatchArray(['total' => 0, 'liberadas' => []]);
+});
+
+it('tarefa concluída não libera mais pista: nada a pagar depois do fim', function () {
+    $jogador = jogadorNoModo(Modo::Facil);
+    Progresso::create(['jogador_id' => $jogador->id, 'tarefa' => 'asm-1', 'concluida_em' => now()]);
+
+    $this->postJson('/tarefas/asm-1/pistas')->assertStatus(422)->assertJsonPath('erro', 'concluida');
+    expect(UsoDePista::where('jogador_id', $jogador->id)->count())->toBe(0);
 });
 
 // ---------------------------------------------------------------- testes e erros por modo
