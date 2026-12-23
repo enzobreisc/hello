@@ -123,7 +123,7 @@
       "cena": "saida",
       "falante": "narracao",
       "emocao": "neutro",
-      "texto": "17h50, sexta-feira. Três agentes terminaram. O quarto, o revisor, abriu o último comentário do ticket.",
+      "texto": "No simulado das 18h10, o relógio volta às 17h50 de sexta. Três agentes terminaram. O quarto, o revisor, abriu o último comentário do ticket.",
       "efeito": {
         "tipo": "som",
         "valor": "ar-condicionado, o relógio da parede marcando os segundos"

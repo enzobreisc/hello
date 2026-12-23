@@ -1,0 +1,205 @@
+[
+  {
+    "id": "asm-5-demanda",
+    "tarefa": "asm-5",
+    "etapa": null,
+    "tipo": "urgencia",
+    "canal": "telefone",
+    "de": {
+      "id": "zilda",
+      "nome": "Dona Zilda Brandão",
+      "papel": "produtora, cliente",
+      "cor": "#F08FB0"
+    },
+    "corpo": "ALÔ! É A ZILDA! O patrocinador chega **amanhã às nove** e o relatório do festival tem que sair numa tela só: o título, o total e as ordens!\n\nÉ tudo coisa que vocês já fizeram! Juntem as rotinas, por favor, pelo amor de Deus!",
+    "anexos": [
+      {
+        "tipo": "log",
+        "titulo": "Saída pedida pela Zilda",
+        "conteudo": "ROCK IN RIO 85\nTOTAL: 65000\nORDENS: 120"
+      }
+    ],
+    "hora": "seg, 16 de dezembro",
+    "urgencia": "alta",
+    "pedido": "Complete o programa para imprimir as três linhas (ROCK IN RIO 85, TOTAL: 65000 e ORDENS: 120), cada uma terminada por CR LF, juntando as rotinas das tarefas anteriores.",
+    "respostas": [
+      {
+        "id": "asm-5-demanda-r1",
+        "texto": "Respira, dona Zilda. A gente fecha hoje.",
+        "tom": "caloroso"
+      },
+      {
+        "id": "asm-5-demanda-r2",
+        "texto": "Três linhas, uma tela. Entendido.",
+        "tom": "confiante"
+      },
+      {
+        "id": "asm-5-demanda-r3",
+        "texto": "Posso ver as rotinas que já temos?",
+        "tom": "curioso"
+      }
+    ]
+  },
+  {
+    "id": "asm-5-e1",
+    "tarefa": "asm-5",
+    "etapa": 1,
+    "tipo": "cobranca",
+    "canal": "memorando",
+    "de": {
+      "id": "aristides",
+      "nome": "Aristides Bonfim",
+      "papel": "chefe do CPD",
+      "cor": "#C9B27C"
+    },
+    "assunto": "Ofício nº 052/85: fonte do relatório do festival",
+    "corpo": "O CPD reuniu as rotinas das tarefas 1 a 4 em um único fonte. **Cada uma tem defeito ou parte faltando.** Conserte, crie `FATORIAL` e termine o `INICIO`.\n\nO título é gravado ao contrário pela matricial, e a saída tem de ser **exatamente** a da amostra.",
+    "anexos": [
+      {
+        "tipo": "tabela",
+        "titulo": "Quem faz o quê",
+        "colunas": [
+          "Rotina",
+          "Trabalho"
+        ],
+        "linhas": [
+          [
+            "INVERTE",
+            "desvira o título no lugar"
+          ],
+          [
+            "SOMA",
+            "total das vendas"
+          ],
+          [
+            "FATORIAL e FAT",
+            "ordens de palco"
+          ],
+          [
+            "IMPDEC, NL",
+            "decimal e quebra de linha"
+          ]
+        ]
+      }
+    ],
+    "hora": "09:20",
+    "urgencia": "alta",
+    "pedido": "Faça as três linhas da amostra saírem exatamente como pedido, com o título invertido no próprio lugar e uma rotina para cada trabalho.",
+    "respostas": [
+      {
+        "id": "asm-5-e1-r1",
+        "texto": "Protocolado. Conserto as quatro.",
+        "tom": "seco"
+      },
+      {
+        "id": "asm-5-e1-r2",
+        "texto": "Defeito em todas? Que acolhedor.",
+        "tom": "brincalhao"
+      }
+    ]
+  },
+  {
+    "id": "asm-5-e2",
+    "tarefa": "asm-5",
+    "etapa": 2,
+    "tipo": "cobranca",
+    "canal": "bilhete",
+    "de": {
+      "id": "naldo",
+      "nome": "Naldo",
+      "papel": "colega de laboratório",
+      "cor": "#7FB8E6"
+    },
+    "corpo": "Testa as **pontas**: sem venda nenhuma, título de uma letra e zero bandas. Zero bandas dá 1 ordem, eu juro que vi no seu fatorial.\n\nSe quebrar, a Zilda liga. Confere!\n\n— Naldo",
+    "anexos": [
+      {
+        "tipo": "log",
+        "titulo": "Pontas do relatório",
+        "conteudo": "sem vendas:    TOTAL: 0\nzero bandas:   ORDENS: 1"
+      }
+    ],
+    "hora": "11:45",
+    "pedido": "Faça o relatório continuar certo sem vendas, com título de uma letra e com zero bandas.",
+    "respostas": [
+      {
+        "id": "asm-5-e2-r1",
+        "texto": "Zero bandas, uma ordem. Anotado.",
+        "tom": "brincalhao"
+      },
+      {
+        "id": "asm-5-e2-r2",
+        "texto": "Valeu pelas pontas, Naldo.",
+        "tom": "caloroso"
+      }
+    ]
+  },
+  {
+    "id": "asm-5-e3",
+    "tarefa": "asm-5",
+    "etapa": 3,
+    "tipo": "urgencia",
+    "canal": "memorando",
+    "de": {
+      "id": "aristides",
+      "nome": "Aristides Bonfim",
+      "papel": "chefe do CPD",
+      "cor": "#C9B27C"
+    },
+    "assunto": "Ofício nº 053/85: convenção do CPD",
+    "corpo": "Última exigência, e é do CPD: nenhuma rotina pode estragar `BX`, `CX`, `SI` e `DI` de quem a chamou. Se o total estourar, trava em 65.535. Com mais de 8 bandas, imprime `ERRO` no lugar do número.\n\nA lista de **200 noites** precisa caber em 2.500 instruções. A pilha termina vazia.\n\nProtocole.",
+    "anexos": [
+      {
+        "tipo": "log",
+        "titulo": "Saída do estouro",
+        "conteudo": "ROCK IN RIO 85\nTOTAL: 65535\nORDENS: ERRO"
+      }
+    ],
+    "hora": "15:10",
+    "urgencia": "alta",
+    "pedido": "Faça o total travar em 65.535 no estouro, mostrar ERRO com nove bandas, preservar BX, CX, SI e DI e caber em 2.500 instruções com 200 noites.",
+    "respostas": [
+      {
+        "id": "asm-5-e3-r1",
+        "texto": "Convenção anotada. Mexo nas rotinas uma a uma.",
+        "tom": "humilde"
+      },
+      {
+        "id": "asm-5-e3-r2",
+        "texto": "Duzentas noites? Fim de ano é isso.",
+        "tom": "brincalhao"
+      }
+    ]
+  },
+  {
+    "id": "asm-5-fim",
+    "tarefa": "asm-5",
+    "etapa": null,
+    "tipo": "elogio",
+    "canal": "telefone",
+    "de": {
+      "id": "zilda",
+      "nome": "Dona Zilda Brandão",
+      "papel": "produtora, cliente",
+      "cor": "#F08FB0"
+    },
+    "corpo": "Três linhas! Uma tela! O patrocinador vai ver **ORDENS: 120** e vai querer emoldurar!\n\nEu não entendo de máquina, entendo de gente, e vocês são gente das boas. Chorei aqui na mesa, e a mesa é de vidro.\n\nAh: me passa o seu nome completo, que vai no relatório. Em letra grande.",
+    "hora": "17:55",
+    "respostas": [
+      {
+        "id": "asm-5-fim-r1",
+        "texto": "Foi um prazer, dona Zilda.",
+        "tom": "caloroso"
+      },
+      {
+        "id": "asm-5-fim-r2",
+        "texto": "Letra grande, mas sem exagero.",
+        "tom": "brincalhao"
+      },
+      {
+        "id": "asm-5-fim-r3",
+        "texto": "Foi trabalho de equipe: o laboratório inteiro.",
+        "tom": "humilde"
+      }
+    ]
+  }
+]

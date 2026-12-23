@@ -1,0 +1,194 @@
+[
+  {
+    "id": "sql-5-demanda",
+    "tarefa": "sql-5",
+    "etapa": null,
+    "tipo": "urgencia",
+    "canal": "mensageiro",
+    "de": {
+      "id": "marlene",
+      "nome": "Dona Marlene",
+      "papel": "dona da loja, chefe",
+      "cor": "#7CCB8A"
+    },
+    "corpo": "Marlene chamou a sua atenção!\nMarlene diz:\nÉ **HOJE**, meu bem! Dia dos Namorados e o primeiro boleto parcelado da loja\npreciso saber quem está devendo, achar rápido os vencidos e garantir que o aviso do banco, que às vezes chega **duas vezes**, não marque pagamento em dobro\nquero dormir tranquila",
+    "hora": "dom, 12 de junho",
+    "urgencia": "alta",
+    "pedido": "Complete o hello.sql da liquidação nas quatro frentes: tabela de pagamentos, relatório de quem está devendo, consulta dos boletos vencidos e pagamento que vale uma só vez.",
+    "respostas": [
+      {
+        "id": "sql-5-demanda-r1",
+        "texto": "Quatro frentes. Eu fecho hoje.",
+        "tom": "confiante"
+      },
+      {
+        "id": "sql-5-demanda-r2",
+        "texto": "Dona Marlene, respira. A gente dá conta.",
+        "tom": "caloroso"
+      },
+      {
+        "id": "sql-5-demanda-r3",
+        "texto": "Domingo de Namorados no escritório. Romântico.",
+        "tom": "brincalhao"
+      }
+    ]
+  },
+  {
+    "id": "sql-5-e1",
+    "tarefa": "sql-5",
+    "etapa": 1,
+    "tipo": "conversa",
+    "canal": "email",
+    "de": {
+      "id": "marlene",
+      "nome": "Dona Marlene",
+      "papel": "dona da loja, chefe",
+      "cor": "#7CCB8A"
+    },
+    "assunto": "Boleto parcelado: como é para ficar",
+    "corpo": "Meu bem, resumo do combinado:\n\n1) o boleto é de um pedido (e apaga junto), com parcela, forma (boleto ou cartão), valor, vencimento e data de pagamento (vazia enquanto não pago);\n2) relatório de **quem está devendo em junho**;\n3) a cobrança lista os 20 vencidos mais antigos;\n4) o banco avisa o pagamento, e só um aviso vale.\n\nMarlene",
+    "anexos": [
+      {
+        "tipo": "tabela",
+        "titulo": "A tabela pagamentos (começo)",
+        "colunas": [
+          "coluna",
+          "regra"
+        ],
+        "linhas": [
+          [
+            "pedido_id",
+            "ligado a pedidos, apaga junto"
+          ],
+          [
+            "parcela",
+            "maior que zero, número único por pedido"
+          ],
+          [
+            "forma",
+            "'boleto' ou 'cartao'"
+          ],
+          [
+            "valor",
+            "maior que zero, com centavos exatos"
+          ],
+          [
+            "vencimento",
+            "data"
+          ],
+          [
+            "pago_em",
+            "vazio até pagar"
+          ]
+        ]
+      }
+    ],
+    "hora": "09:30",
+    "urgencia": "alta",
+    "pedido": "Monte a tabela de pagamentos com as regras, o relatório de quem está devendo e um pagamento válido em 20 tentativas.",
+    "respostas": [
+      {
+        "id": "sql-5-e1-r1",
+        "texto": "Quatro peças. Começo pela tabela.",
+        "tom": "confiante"
+      },
+      {
+        "id": "sql-5-e1-r2",
+        "texto": "Anotado. Resumo ótimo, dona Marlene.",
+        "tom": "caloroso"
+      }
+    ]
+  },
+  {
+    "id": "sql-5-e2",
+    "tarefa": "sql-5",
+    "etapa": 2,
+    "tipo": "cobranca",
+    "canal": "email",
+    "de": {
+      "id": "valadares",
+      "nome": "Sr. Valadares",
+      "papel": "comprador de uma rede de pousadas, cliente",
+      "cor": "#E0A33A"
+    },
+    "assunto": "URGENTE: boleto das MIL PANELAS (ATT: Sr. Valadares)",
+    "corpo": "Prezados,\n\nDecidimos pagar as mil panelas em dez boletos. Pago a segunda parcela amanhã e quero constar **pago**. A terceira só vence em julho: **não** me cobrem agora. Já mandei por e-mail.\n\nSe aparecer boleto meu que não existe, ou cobrança de pedido cancelado, ligo para o jornal.\n\nValadares",
+    "hora": "12:10",
+    "urgencia": "alta",
+    "pedido": "Trate as bordas: quem é de junho e quem não é, pedido cancelado e pedido quitado fora do relatório, pagamento parcial e boleto que não existe.",
+    "respostas": [
+      {
+        "id": "sql-5-e2-r1",
+        "texto": "Sr. Valadares, anotado: a parcela de julho fica de fora.",
+        "tom": "caloroso"
+      },
+      {
+        "id": "sql-5-e2-r2",
+        "texto": "Boleto que não existe: recusa.",
+        "tom": "seco"
+      }
+    ]
+  },
+  {
+    "id": "sql-5-e3",
+    "tarefa": "sql-5",
+    "etapa": 3,
+    "tipo": "urgencia",
+    "canal": "mensageiro",
+    "de": {
+      "id": "anselmo",
+      "nome": "Seu Anselmo",
+      "papel": "DBA aposentado, mentor",
+      "cor": "#B49CE8"
+    },
+    "corpo": "Anselmo diz:\nAtenção com três coisas.\nUm pedido com 2 itens e 2 parcelas **não pode contar o dinheiro duas vezes**.\nA cobrança roda a tarde inteira. Sem Seq Scan, sem Sort: um índice só do que ela usa, 1% da tabela.\nE o pedido só vira “pago” quando **todas** as parcelas foram pagas.",
+    "hora": "15:40",
+    "urgencia": "alta",
+    "pedido": "Faça o relatório não contar dinheiro em dobro, a cobrança ler pouco (sem Seq Scan nem Sort) e o pedido só quitar quando todas as parcelas estiverem pagas.",
+    "respostas": [
+      {
+        "id": "sql-5-e3-r1",
+        "texto": "Cada fato contado uma vez. Entendi.",
+        "tom": "confiante"
+      },
+      {
+        "id": "sql-5-e3-r2",
+        "texto": "Índice só dos vencidos e não pagos. Combinado.",
+        "tom": "humilde"
+      }
+    ]
+  },
+  {
+    "id": "sql-5-fim",
+    "tarefa": "sql-5",
+    "etapa": null,
+    "tipo": "elogio",
+    "canal": "email",
+    "de": {
+      "id": "marlene",
+      "nome": "Dona Marlene",
+      "papel": "dona da loja, chefe",
+      "cor": "#7CCB8A"
+    },
+    "assunto": "O melhor Dia dos Namorados da história desta loja",
+    "corpo": "Meu bem, vinte avisos do banco ao mesmo tempo e **só um** valeu. O Valadares recebeu o recibo e ainda mandou um “obrigado”, o que eu nunca tinha visto.\n\nVou emoldurar um boleto pago. Está escrito “pago uma só vez”.\n\nNão responda hoje. Vá namorar. Ou dormir, que é parecido.\n\nMarlene",
+    "hora": "18:40",
+    "respostas": [
+      {
+        "id": "sql-5-fim-r1",
+        "texto": "Valeu, dona Marlene. Descansa também.",
+        "tom": "caloroso"
+      },
+      {
+        "id": "sql-5-fim-r2",
+        "texto": "Pago uma só vez. Bonito lema.",
+        "tom": "brincalhao"
+      },
+      {
+        "id": "sql-5-fim-r3",
+        "texto": "Foi um bom domingo.",
+        "tom": "seco"
+      }
+    ]
+  }
+]

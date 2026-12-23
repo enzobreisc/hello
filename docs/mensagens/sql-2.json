@@ -1,0 +1,202 @@
+[
+  {
+    "id": "sql-2-demanda",
+    "tarefa": "sql-2",
+    "etapa": null,
+    "tipo": "demanda",
+    "canal": "email",
+    "de": {
+      "id": "marlene",
+      "nome": "Dona Marlene",
+      "papel": "dona da loja, chefe",
+      "cor": "#7CCB8A"
+    },
+    "assunto": "Fechamento de março (o contador me persegue)",
+    "corpo": "Meu bem, o contador está há dois meses atrás de mim pelo fechamento de março, e eu escondida atrás do balcão.\n\nQuero **cada cliente**, quantos pedidos fez em março e quanto gastou, do que mais gastou para o que menos. Vou conferir com a planilha antiga, linha por linha, e **não pode errar um centavo**.\n\nMarlene",
+    "hora": "qui, 12 de maio",
+    "urgencia": "normal",
+    "pedido": "Escreva o relatório de março de 2005: nome, pedidos e total de cada cliente, do maior total para o menor.",
+    "respostas": [
+      {
+        "id": "sql-2-demanda-r1",
+        "texto": "Dois meses? Ele é persistente.",
+        "tom": "brincalhao"
+      },
+      {
+        "id": "sql-2-demanda-r2",
+        "texto": "Entendido. Nome, pedidos e total.",
+        "tom": "confiante"
+      },
+      {
+        "id": "sql-2-demanda-r3",
+        "texto": "Eu cuido disso hoje.",
+        "tom": "caloroso"
+      }
+    ]
+  },
+  {
+    "id": "sql-2-e1",
+    "tarefa": "sql-2",
+    "etapa": 1,
+    "tipo": "conversa",
+    "canal": "mensageiro",
+    "de": {
+      "id": "gustavo",
+      "nome": "Gustavo",
+      "papel": "estagiário",
+      "cor": "#6AA8FF"
+    },
+    "corpo": "Gustavo diz:\nseu relatório saiu com pedido repetido! o cliente com 3 itens apareceu 3 vezes\nconta o **pedido**, não o item\nO total tem que bater com a planilha da Dona M.",
+    "anexos": [
+      {
+        "tipo": "tabela",
+        "titulo": "Amostra que o Gustavo montou",
+        "colunas": [
+          "cliente",
+          "pedidos",
+          "total"
+        ],
+        "linhas": [
+          [
+            "Ana",
+            "2",
+            "180.50"
+          ],
+          [
+            "Bruno",
+            "1",
+            "99.90"
+          ]
+        ]
+      }
+    ],
+    "hora": "09:50",
+    "pedido": "Mostre nome, pedidos e total por cliente, do maior para o menor, sem contar pedido em dobro.",
+    "respostas": [
+      {
+        "id": "sql-2-e1-r1",
+        "texto": "Contar pedido, não item. Já vi.",
+        "tom": "confiante"
+      },
+      {
+        "id": "sql-2-e1-r2",
+        "texto": "Valeu pelo aviso, Gustavo.",
+        "tom": "caloroso"
+      }
+    ]
+  },
+  {
+    "id": "sql-2-e2",
+    "tarefa": "sql-2",
+    "etapa": 2,
+    "tipo": "cobranca",
+    "canal": "mensageiro",
+    "de": {
+      "id": "gustavo",
+      "nome": "Gustavo",
+      "papel": "estagiário",
+      "cor": "#6AA8FF"
+    },
+    "corpo": "Gustavo diz:\nolha as bordas: um pedido saiu às 23:59:59 do dia 31 e o seu relatório não viu\ne o que entrou à meia-noite de abril? não é de março\ncancelado não conta\ntem dois “José da Silva” no cadastro, e a sua linha **juntou** os dois\nEm Linux isso é um comando. Aqui é WHERE bem escrito.",
+    "hora": "12:30",
+    "pedido": "Faça o último segundo de março entrar e a meia-noite de abril ficar fora, ignore pedidos cancelados e mantenha clientes homônimos em linhas separadas.",
+    "respostas": [
+      {
+        "id": "sql-2-e2-r1",
+        "texto": "Dois Josés, duas linhas. Anotado.",
+        "tom": "brincalhao"
+      },
+      {
+        "id": "sql-2-e2-r2",
+        "texto": "Bordas do mês. Vou testar uma a uma.",
+        "tom": "confiante"
+      }
+    ]
+  },
+  {
+    "id": "sql-2-e3",
+    "tarefa": "sql-2",
+    "etapa": 3,
+    "tipo": "cobranca",
+    "canal": "email",
+    "de": {
+      "id": "marlene",
+      "nome": "Dona Marlene",
+      "papel": "dona da loja, chefe",
+      "cor": "#7CCB8A"
+    },
+    "assunto": "RE: Fechamento de março",
+    "corpo": "Meu bem, conferi: bate! Só que faltou **gente**. Os clientes que não compraram nada em março sumiram do relatório, e é para esses que eu mando cupom!\n\nPonha todo mundo, e os que não compraram ficam com zero. Em caso de empate no total, por ordem de nome, que eu gosto de organização.\n\nMarlene",
+    "anexos": [
+      {
+        "tipo": "tabela",
+        "titulo": "O que ela quer ver",
+        "colunas": [
+          "nome",
+          "pedidos",
+          "total"
+        ],
+        "linhas": [
+          [
+            "Carla",
+            "0",
+            "0.00"
+          ],
+          [
+            "Zé Mário",
+            "0",
+            "0.00"
+          ]
+        ]
+      }
+    ],
+    "hora": "15:15",
+    "urgencia": "alta",
+    "pedido": "Inclua clientes sem compra com 0 pedidos e total 0.00, e desempate o total pelo nome.",
+    "respostas": [
+      {
+        "id": "sql-2-e3-r1",
+        "texto": "Quem não comprou aparece com zero. Já faço.",
+        "tom": "confiante"
+      },
+      {
+        "id": "sql-2-e3-r2",
+        "texto": "Cupom pra esses, boa ideia.",
+        "tom": "caloroso"
+      }
+    ]
+  },
+  {
+    "id": "sql-2-fim",
+    "tarefa": "sql-2",
+    "etapa": null,
+    "tipo": "cobranca",
+    "canal": "email",
+    "de": {
+      "id": "marlene",
+      "nome": "Dona Marlene",
+      "papel": "dona da loja, chefe",
+      "cor": "#7CCB8A"
+    },
+    "assunto": "RE: RE: Fechamento de março",
+    "corpo": "Bateu até o último centavo. O contador **chorou** de alívio (eu vi pelo telefone). Tem uma bronca, meu bem: você não avisou que dois José da Silva deviam ser dois. Brincadeira! Foi o Gustavo que avisou. Mas eu notei.\n\nSemana que vem tem outra coisa: a tela do atendimento está pesada.\n\nMarlene",
+    "hora": "17:40",
+    "respostas": [
+      {
+        "id": "sql-2-fim-r1",
+        "texto": "Valeu, dona Marlene. Fico de olho na tela.",
+        "tom": "caloroso"
+      },
+      {
+        "id": "sql-2-fim-r2",
+        "texto": "Dois Josés, dois créditos pro Gustavo.",
+        "tom": "brincalhao"
+      },
+      {
+        "id": "sql-2-fim-r3",
+        "texto": "Bateu. É o que importa.",
+        "tom": "seco"
+      }
+    ]
+  }
+]

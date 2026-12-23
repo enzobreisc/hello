@@ -1,0 +1,205 @@
+[
+  {
+    "id": "sql-1-demanda",
+    "tarefa": "sql-1",
+    "etapa": null,
+    "tipo": "demanda",
+    "canal": "email",
+    "de": {
+      "id": "marlene",
+      "nome": "Dona Marlene",
+      "papel": "dona da loja, chefe",
+      "cor": "#7CCB8A"
+    },
+    "assunto": "PEDIDOS: o preço mudou sozinho!!!",
+    "corpo": "Bom dia, meu bem, e boas-vindas à loja! Primeiro dia e já vou pedindo, desculpe.\n\nO meu sistema novo é um **banco de verdade**, o PostgreSQL. Só que um pedido de janeiro mostrou o preço de hoje, e o cliente reclamou: “pagou 75, agora diz 82!”. Isso não pode.\n\nPreciso de: pedido de um cliente, com vários produtos, e o **preço da hora da compra** que nunca muda.\n\nCliente parado é dinheiro que vai embora.\n\nMarlene",
+    "anexos": [
+      {
+        "tipo": "tabela",
+        "titulo": "Tabelas que já existem",
+        "colunas": [
+          "Tabela",
+          "Colunas"
+        ],
+        "linhas": [
+          [
+            "clientes",
+            "id, nome, email"
+          ],
+          [
+            "produtos",
+            "id, nome, preco, estoque"
+          ]
+        ]
+      }
+    ],
+    "hora": "ter, 3 de maio",
+    "urgencia": "alta",
+    "pedido": "Crie pedidos e itens sobre clientes e produtos, guardando o preço pago na hora da compra.",
+    "respostas": [
+      {
+        "id": "sql-1-demanda-r1",
+        "texto": "Bom dia, dona Marlene! Já começo pelo modelo.",
+        "tom": "caloroso"
+      },
+      {
+        "id": "sql-1-demanda-r2",
+        "texto": "Anotado. Posso perguntar uma coisa sobre o preço?",
+        "tom": "curioso"
+      },
+      {
+        "id": "sql-1-demanda-r3",
+        "texto": "Entendido. O preço pago fica no item.",
+        "tom": "confiante"
+      }
+    ]
+  },
+  {
+    "id": "sql-1-e1",
+    "tarefa": "sql-1",
+    "etapa": 1,
+    "tipo": "conversa",
+    "canal": "mensageiro",
+    "de": {
+      "id": "gustavo",
+      "nome": "Gustavo",
+      "papel": "estagiário",
+      "cor": "#6AA8FF"
+    },
+    "corpo": "Gustavo diz:\nvi o e-mail da dona M. Em Linux isso é um comando!\n...\nTá, aqui é CREATE TABLE. clientes e produtos já existem. falta o miolo.\nO item guarda o preço pago. Se guardar só o produto, ele encarece e a nota de ontem muda.",
+    "hora": "09:35",
+    "pedido": "Ligue cliente, pedido, produto e item por chaves estrangeiras, com o preço pago guardado no item.",
+    "respostas": [
+      {
+        "id": "sql-1-e1-r1",
+        "texto": "Item guarda quantidade e preço pago. Beleza.",
+        "tom": "confiante"
+      },
+      {
+        "id": "sql-1-e1-r2",
+        "texto": "Valeu, Gustavo. Mando o rascunho.",
+        "tom": "caloroso"
+      }
+    ]
+  },
+  {
+    "id": "sql-1-e2",
+    "tarefa": "sql-1",
+    "etapa": 2,
+    "tipo": "conversa",
+    "canal": "mensageiro",
+    "de": {
+      "id": "anselmo",
+      "nome": "Seu Anselmo",
+      "papel": "DBA aposentado, mentor",
+      "cor": "#B49CE8"
+    },
+    "corpo": "Anselmo diz:\nBom dia. Sou o Anselmo, fui DBA de banco, hoje atendo por aqui, de chinelo.\nPrimeiro o modelo, depois a pressa.\nO que o **banco** recusa vale mais do que o que o PHP confere: o PHP erra, o banco não deixa.\nQuantidade zero? Recusa. Situação “talvez”? Recusa. Dinheiro sem centavo exato? Recusa.",
+    "anexos": [
+      {
+        "tipo": "tabela",
+        "titulo": "O que vale no pedido",
+        "colunas": [
+          "Campo",
+          "Regra"
+        ],
+        "linhas": [
+          [
+            "situação",
+            "aberto (padrão), pago, enviado ou cancelado"
+          ],
+          [
+            "quantidade",
+            "maior que zero"
+          ],
+          [
+            "dinheiro",
+            "nunca perde centavo"
+          ]
+        ]
+      }
+    ],
+    "hora": "11:20",
+    "pedido": "Faça o banco recusar quantidade zero ou negativa, situação fora das quatro e dinheiro que perde centavo, com 'aberto' como situação inicial.",
+    "respostas": [
+      {
+        "id": "sql-1-e2-r1",
+        "texto": "Recusa no banco. Faz sentido.",
+        "tom": "humilde"
+      },
+      {
+        "id": "sql-1-e2-r2",
+        "texto": "Dinheiro: NUMERIC, não FLOAT.",
+        "tom": "confiante"
+      },
+      {
+        "id": "sql-1-e2-r3",
+        "texto": "De chinelo? Gosto do estilo.",
+        "tom": "brincalhao"
+      }
+    ]
+  },
+  {
+    "id": "sql-1-e3",
+    "tarefa": "sql-1",
+    "etapa": 3,
+    "tipo": "urgencia",
+    "canal": "email",
+    "de": {
+      "id": "marlene",
+      "nome": "Dona Marlene",
+      "papel": "dona da loja, chefe",
+      "cor": "#7CCB8A"
+    },
+    "assunto": "URGENTE: apaguei um cliente e sumiram os pedidos!",
+    "corpo": "Meu bem, o susto! Apaguei a Dona Lurdes do cadastro, sem querer, e **sumiram** os pedidos dela. Os dela! Eu preciso desses números para o contador.\n\nE o contrário também: se eu apagar um pedido, os itens dele não podem ficar lá, soltos, feito panela sem tampa.\n\nMarlene",
+    "hora": "15:50",
+    "urgencia": "alta",
+    "pedido": "Recuse apagar cliente que tem pedidos, apague os itens junto com o pedido e crie os índices das chaves estrangeiras.",
+    "respostas": [
+      {
+        "id": "sql-1-e3-r1",
+        "texto": "Calma, dona Marlene. O banco passa a recusar.",
+        "tom": "caloroso"
+      },
+      {
+        "id": "sql-1-e3-r2",
+        "texto": "Os índices das chaves entram junto.",
+        "tom": "confiante"
+      }
+    ]
+  },
+  {
+    "id": "sql-1-fim",
+    "tarefa": "sql-1",
+    "etapa": null,
+    "tipo": "elogio",
+    "canal": "email",
+    "de": {
+      "id": "marlene",
+      "nome": "Dona Marlene",
+      "papel": "dona da loja, chefe",
+      "cor": "#7CCB8A"
+    },
+    "assunto": "RE: PEDIDOS: o preço mudou sozinho!!!",
+    "corpo": "Testei: subi a panela de 75 para 82 e o pedido antigo **continuou 75**! Chorei um pouquinho aqui.\n\nA Dona Lurdes continua no cadastro e o banco não deixa apagar. Primeira vez que alguém me explica o porquê do sistema.\n\nAmanhã eu pego o contador. Prepare-se.\n\nMarlene",
+    "hora": "17:45",
+    "respostas": [
+      {
+        "id": "sql-1-fim-r1",
+        "texto": "Que bom! Pode subir a panela à vontade.",
+        "tom": "brincalhao"
+      },
+      {
+        "id": "sql-1-fim-r2",
+        "texto": "Valeu, dona Marlene. Até amanhã.",
+        "tom": "caloroso"
+      },
+      {
+        "id": "sql-1-fim-r3",
+        "texto": "O banco que impediu. Eu só pedi.",
+        "tom": "humilde"
+      }
+    ]
+  }
+]

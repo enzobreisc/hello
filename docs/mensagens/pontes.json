@@ -1,0 +1,310 @@
+[
+  {
+    "id": "ponte_asm_sql-m1",
+    "tarefa": "ponte_asm_sql",
+    "etapa": null,
+    "tipo": "resposta",
+    "canal": "memorando",
+    "de": {
+      "id": "aristides",
+      "nome": "Aristides Bonfim",
+      "papel": "chefe do CPD",
+      "cor": "#C9B27C"
+    },
+    "assunto": "Ofício nº 054/85: encerramento do semestre",
+    "corpo": "Fica encerrado o serviço da Sra. Zilda Brandão, **protocolado** em todas as vias. O CPD registra o resultado.\n\nEm razão da obra no prédio, o laboratório trocará de máquina. O protocolo informa o destino como “para o futuro”. Não sei o que isso quer dizer. Sem protocolo, não houve viagem.\n\nA. Bonfim, chefe do CPD",
+    "hora": "17:58",
+    "urgencia": "normal",
+    "respostas": [
+      {
+        "id": "ponte_asm_sql-m1-r1",
+        "texto": "Protocolado. Vou ver onde isso dá.",
+        "tom": "seco"
+      },
+      {
+        "id": "ponte_asm_sql-m1-r2",
+        "texto": "Valeu pelo semestre, chefe.",
+        "tom": "caloroso"
+      }
+    ]
+  },
+  {
+    "id": "ponte_asm_sql-m2",
+    "tarefa": "ponte_asm_sql",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "bilhete",
+    "de": {
+      "id": "dalva",
+      "nome": "Profa. Dalva Quintanilha",
+      "papel": "professora e mentora",
+      "cor": "#E8B86B"
+    },
+    "corpo": "Toma uma folha do meu caderno. De um lado, **existe**. Do outro, **versão 2, anotada**.\n\nQuando chegar, abra o caderno antes da máquina.\n\nAnotou? Então existe.\n\n— Dalva",
+    "anexos": [
+      {
+        "tipo": "imagem",
+        "titulo": "Folha do caderno",
+        "descricao": "Folha pautada, amarelada, com a letra miúda da professora: “existe” de um lado e “versão 2, anotada” do outro."
+      }
+    ],
+    "hora": "18:05",
+    "respostas": [
+      {
+        "id": "ponte_asm_sql-m2-r1",
+        "texto": "Anotado. Guardo a folha.",
+        "tom": "humilde"
+      },
+      {
+        "id": "ponte_asm_sql-m2-r2",
+        "texto": "Vou sentir falta do laboratório.",
+        "tom": "caloroso"
+      }
+    ]
+  },
+  {
+    "id": "ponte_asm_sql-m3",
+    "tarefa": "ponte_asm_sql",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "bilhete",
+    "de": {
+      "id": "naldo",
+      "nome": "Naldo",
+      "papel": "colega de laboratório",
+      "cor": "#7FB8E6"
+    },
+    "corpo": "Vai sentir falta de uma época que nem conheceu? Eu seguro a **fila** do café. Quando voltar, confere linha por linha!\n\n— Naldo",
+    "hora": "18:12",
+    "respostas": [
+      {
+        "id": "ponte_asm_sql-m3-r1",
+        "texto": "Combinado. Guarda meu lugar.",
+        "tom": "brincalhao"
+      },
+      {
+        "id": "ponte_asm_sql-m3-r2",
+        "texto": "Eu volto.",
+        "tom": "seco"
+      }
+    ]
+  },
+  {
+    "id": "ponte_asm_sql-m4",
+    "tarefa": "ponte_asm_sql",
+    "etapa": null,
+    "tipo": "urgencia",
+    "canal": "mensageiro",
+    "de": {
+      "id": "marlene",
+      "nome": "Dona Marlene",
+      "papel": "dona da loja, chefe",
+      "cor": "#7CCB8A"
+    },
+    "corpo": "Marlene deixou uma mensagem enquanto você estava ausente:\nSISTEMA PARADO. CLIENTE LIGANDO. O DIA DOS NAMORADOS VEM AÍ. **VENHA.**",
+    "hora": "08:05",
+    "urgencia": "alta",
+    "respostas": [
+      {
+        "id": "ponte_asm_sql-m4-r1",
+        "texto": "Chego já, dona Marlene.",
+        "tom": "caloroso"
+      },
+      {
+        "id": "ponte_asm_sql-m4-r2",
+        "texto": "Sistema parado? Já vi.",
+        "tom": "seco"
+      }
+    ]
+  },
+  {
+    "id": "ponte_asm_sql-m5",
+    "tarefa": "ponte_asm_sql",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "mensageiro",
+    "de": {
+      "id": "gustavo",
+      "nome": "Gustavo",
+      "papel": "estagiário",
+      "cor": "#6AA8FF"
+    },
+    "corpo": "Gustavo diz:\nolha só quem chegou! sou o Gustavo, estagiário\nEm Linux isso é um comando!\n...o comando ainda não existe",
+    "hora": "08:20",
+    "respostas": [
+      {
+        "id": "ponte_asm_sql-m5-r1",
+        "texto": "Eu vou descobrir qual é.",
+        "tom": "brincalhao"
+      },
+      {
+        "id": "ponte_asm_sql-m5-r2",
+        "texto": "Prazer, Gustavo.",
+        "tom": "caloroso"
+      }
+    ]
+  },
+  {
+    "id": "ponte_asm_sql-m6",
+    "tarefa": "ponte_asm_sql",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "mensageiro",
+    "de": {
+      "id": "hello",
+      "nome": "Hello",
+      "papel": "o PC",
+      "cor": "#FF9A5C"
+    },
+    "corpo": "hello diz:\nmemória: 512 mega. impressionante, né?\nnão tem buraco no caminho. tem tapume: “versão 2, em breve”.",
+    "hora": "08:21",
+    "respostas": [
+      {
+        "id": "ponte_asm_sql-m6-r1",
+        "texto": "Impressionante mesmo.",
+        "tom": "caloroso"
+      },
+      {
+        "id": "ponte_asm_sql-m6-r2",
+        "texto": "Duas mil e quarenta e oito vezes mais. Eu conferi.",
+        "tom": "seco"
+      }
+    ]
+  },
+  {
+    "id": "ponte_sql_md-m1",
+    "tarefa": "ponte_sql_md",
+    "etapa": null,
+    "tipo": "elogio",
+    "canal": "email",
+    "de": {
+      "id": "marlene",
+      "nome": "Dona Marlene",
+      "papel": "dona da loja, chefe",
+      "cor": "#7CCB8A"
+    },
+    "assunto": "O boleto emoldurado está na sua mesa",
+    "corpo": "Meu bem, deixei na sua mesa um boleto quitado, emoldurado. Está escrito **“pago uma só vez”**.\n\nObrigada pelo domingo. A planilha que ninguém queria abrir hoje abre sozinha.\n\nMarlene",
+    "hora": "seg, 13 de junho",
+    "respostas": [
+      {
+        "id": "ponte_sql_md-m1-r1",
+        "texto": "Vou pendurar ao lado do monitor.",
+        "tom": "caloroso"
+      },
+      {
+        "id": "ponte_sql_md-m1-r2",
+        "texto": "Pago uma só vez. Perfeito.",
+        "tom": "brincalhao"
+      }
+    ]
+  },
+  {
+    "id": "ponte_sql_md-m2",
+    "tarefa": "ponte_sql_md",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "mensageiro",
+    "de": {
+      "id": "gustavo",
+      "nome": "Gustavo",
+      "papel": "estagiário",
+      "cor": "#6AA8FF"
+    },
+    "corpo": "Gustavo diz:\nvinte pagamentos ao mesmo tempo no mesmo boleto e só um passou! os outros dezenove ouviram “já está pago”\nEm Linux isso era um comando. Em SQL é uma transação.",
+    "hora": "09:15",
+    "respostas": [
+      {
+        "id": "ponte_sql_md-m2-r1",
+        "texto": "Dezenove ouviram “já está pago”. Que educação.",
+        "tom": "brincalhao"
+      },
+      {
+        "id": "ponte_sql_md-m2-r2",
+        "texto": "Valeu pela parceria, Gustavo.",
+        "tom": "caloroso"
+      }
+    ]
+  },
+  {
+    "id": "ponte_sql_md-m3",
+    "tarefa": "ponte_sql_md",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "celular",
+    "de": {
+      "id": "marlene",
+      "nome": "Dona Marlene",
+      "papel": "primeira chefe, ainda vende panela",
+      "cor": "#7CCB8A"
+    },
+    "corpo": "[áudio transcrito · 0:41]\nMeu bem, soube que você mudou de trabalho. Ainda tenho aquele boleto na parede, sabia? Cliente parado é dinheiro que vai embora. Mas gente parada de coração é pior. Liga pra sua mãe.",
+    "hora": "17:12",
+    "respostas": [
+      {
+        "id": "ponte_sql_md-m3-r1",
+        "texto": "Ligo, dona Marlene. Prometo.",
+        "tom": "caloroso"
+      },
+      {
+        "id": "ponte_sql_md-m3-r2",
+        "texto": "O boleto ainda está na parede? Que honra.",
+        "tom": "brincalhao"
+      }
+    ]
+  },
+  {
+    "id": "ponte_sql_md-m4",
+    "tarefa": "ponte_sql_md",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "chat",
+    "de": {
+      "id": "tania",
+      "nome": "Tânia",
+      "papel": "líder do time",
+      "cor": "#E8A0D8"
+    },
+    "corpo": "Boas-vindas ao time. Aqui você lê mais do que digita e decide o que fica.\nAceitar tudo é o novo “funciona na minha máquina”. O café é do Caio, e o diff é de todo mundo.",
+    "hora": "17:30",
+    "respostas": [
+      {
+        "id": "ponte_sql_md-m4-r1",
+        "texto": "Valeu, Tânia. Vou ler antes de aceitar.",
+        "tom": "humilde"
+      },
+      {
+        "id": "ponte_sql_md-m4-r2",
+        "texto": "Mostro o diff sempre.",
+        "tom": "brincalhao"
+      }
+    ]
+  },
+  {
+    "id": "ponte_sql_md-m5",
+    "tarefa": "ponte_sql_md",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "chat",
+    "de": {
+      "id": "hello",
+      "nome": "Hello",
+      "papel": "agente do time",
+      "cor": "#B79CFF"
+    },
+    "corpo": "pronto: hello, world. quer que eu explique?\njanela de contexto: duzentos mil tokens. antes eram 512 mega. não sei converter, mas parece mais.\npulei 2015. deixei um recado no tapume: “volto já”.",
+    "hora": "17:31",
+    "respostas": [
+      {
+        "id": "ponte_sql_md-m5-r1",
+        "texto": "Quero, Hello. Depois do café.",
+        "tom": "caloroso"
+      },
+      {
+        "id": "ponte_sql_md-m5-r2",
+        "texto": "Pulou 2015? Aviso por escrito, por favor.",
+        "tom": "brincalhao"
+      }
+    ]
+  }
+]

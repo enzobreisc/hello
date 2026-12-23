@@ -1,0 +1,170 @@
+[
+  {
+    "id": "sql-4-demanda",
+    "tarefa": "sql-4",
+    "etapa": null,
+    "tipo": "urgencia",
+    "canal": "mensageiro",
+    "de": {
+      "id": "marlene",
+      "nome": "Dona Marlene",
+      "papel": "dona da loja, chefe",
+      "cor": "#7CCB8A"
+    },
+    "corpo": "Marlene chamou a sua atenção!\nMarlene diz:\nSOCORRO!! o **kit jantar a dois** (produto 7) tinha UMA unidade na vitrine e vendeu **DUAS**\nestoque -1, dois clientes felizes e um que vai ficar sem nada\nquem avisa o cliente??",
+    "anexos": [
+      {
+        "tipo": "tabela",
+        "titulo": "O que o sistema mostra",
+        "colunas": [
+          "Produto",
+          "Estoque"
+        ],
+        "linhas": [
+          [
+            "7 · Kit jantar a dois",
+            "-1"
+          ]
+        ]
+      }
+    ],
+    "hora": "sáb, 11 de junho",
+    "urgencia": "alta",
+    "pedido": "Corrija a compra para nunca vender o que não existe, mesmo com várias compras no mesmo segundo.",
+    "respostas": [
+      {
+        "id": "sql-4-demanda-r1",
+        "texto": "Eu cuido disso. Antes de abrir a loja amanhã.",
+        "tom": "confiante"
+      },
+      {
+        "id": "sql-4-demanda-r2",
+        "texto": "Dois clientes, uma unidade. Entendi o problema.",
+        "tom": "curioso"
+      },
+      {
+        "id": "sql-4-demanda-r3",
+        "texto": "Calma, dona Marlene. O banco precisa decidir.",
+        "tom": "caloroso"
+      }
+    ]
+  },
+  {
+    "id": "sql-4-e1",
+    "tarefa": "sql-4",
+    "etapa": 1,
+    "tipo": "conversa",
+    "canal": "mensageiro",
+    "de": {
+      "id": "anselmo",
+      "nome": "Seu Anselmo",
+      "papel": "DBA aposentado, mentor",
+      "cor": "#B49CE8"
+    },
+    "corpo": "Anselmo diz:\nAs duas compras leram “1” **ao mesmo tempo**, e cada uma tirou 1.\nO PHP já tinha ido embora quando a segunda compra chegou. Quem decide é o banco.\nO corretor vai disparar 20 compras do produto 7 em 5 conexões. Uma vence.",
+    "hora": "09:10",
+    "pedido": "Com 1 unidade em estoque e 20 compras em 5 conexões, só uma vence e as recusadas não deixam rastro.",
+    "respostas": [
+      {
+        "id": "sql-4-e1-r1",
+        "texto": "Vinte contra uma. Vou fazer o banco decidir.",
+        "tom": "confiante"
+      },
+      {
+        "id": "sql-4-e1-r2",
+        "texto": "Anotado.",
+        "tom": "seco"
+      }
+    ]
+  },
+  {
+    "id": "sql-4-e2",
+    "tarefa": "sql-4",
+    "etapa": 2,
+    "tipo": "cobranca",
+    "canal": "mensageiro",
+    "de": {
+      "id": "gustavo",
+      "nome": "Gustavo",
+      "papel": "estagiário",
+      "cor": "#6AA8FF"
+    },
+    "corpo": "Gustavo diz:\ne se tiver 3 no estoque? as 20 compras disputam 3\ne se alguém comprar 5 e tem só 2?\ne produto que não existe? e quem lê o estoque **durante** a corrida?\nEm Linux isso era um comando. Em SQL é uma cláusula.",
+    "hora": "11:30",
+    "pedido": "Faça funcionar com mais de uma unidade, quantidade maior que o estoque e produto que não existe, e nunca deixe o estoque aparecer negativo.",
+    "respostas": [
+      {
+        "id": "sql-4-e2-r1",
+        "texto": "Três unidades, vinte compras. Testo.",
+        "tom": "confiante"
+      },
+      {
+        "id": "sql-4-e2-r2",
+        "texto": "Quantidade maior que o estoque: recusa.",
+        "tom": "seco"
+      }
+    ]
+  },
+  {
+    "id": "sql-4-e3",
+    "tarefa": "sql-4",
+    "etapa": 3,
+    "tipo": "urgencia",
+    "canal": "email",
+    "de": {
+      "id": "valadares",
+      "nome": "Sr. Valadares",
+      "papel": "comprador de uma rede de pousadas, cliente",
+      "cor": "#E0A33A"
+    },
+    "assunto": "URGENTE!!! Cobrança em DOBRO no meu cartão (ATT: Sr. Valadares)",
+    "corpo": "Prezados,\n\nClique **duas vezes** no botão COMPRAR, porque o site demorou, e fui cobrado duas vezes. Já mandei por e-mail ontem. Já liguei duas vezes. Estou com cópia para todos os diretores (os da minha empresa).\n\nQuero a compra **uma só vez**.\n\nAtenciosamente,\nValadares\nPousadas Maré Mansa",
+    "hora": "15:20",
+    "urgencia": "alta",
+    "pedido": "Faça o banco recusar estoque negativo mesmo com um UPDATE descuidado no futuro, e a mesma compra enviada duas vezes contar uma só vez.",
+    "respostas": [
+      {
+        "id": "sql-4-e3-r1",
+        "texto": "Sr. Valadares, a compra passa a valer uma vez só.",
+        "tom": "caloroso"
+      },
+      {
+        "id": "sql-4-e3-r2",
+        "texto": "Dobrou? Já está corrigindo.",
+        "tom": "seco"
+      }
+    ]
+  },
+  {
+    "id": "sql-4-fim",
+    "tarefa": "sql-4",
+    "etapa": null,
+    "tipo": "elogio",
+    "canal": "mensageiro",
+    "de": {
+      "id": "marlene",
+      "nome": "Dona Marlene",
+      "papel": "dona da loja, chefe",
+      "cor": "#7CCB8A"
+    },
+    "corpo": "Marlene diz:\nUMA venda, UM cliente, estoque ZERO. Não negativo! Meu coração agradece\ne o Valadares recebeu uma resposta educada. Eu ESCREVI uma educada, depois apaguei a de verdade\namanhã é Dia dos Namorados e o boleto parcelado vai pro ar. Chegou o grande dia, meu bem.",
+    "hora": "17:30",
+    "respostas": [
+      {
+        "id": "sql-4-fim-r1",
+        "texto": "Dona Marlene, é só ir até o fim. A gente vai.",
+        "tom": "caloroso"
+      },
+      {
+        "id": "sql-4-fim-r2",
+        "texto": "Zero é o melhor número de estoque.",
+        "tom": "brincalhao"
+      },
+      {
+        "id": "sql-4-fim-r3",
+        "texto": "Amanhã eu chego cedo.",
+        "tom": "seco"
+      }
+    ]
+  }
+]
