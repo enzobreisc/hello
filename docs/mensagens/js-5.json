@@ -1,0 +1,158 @@
+[
+  {
+    "id": "js-5-demanda",
+    "tarefa": "js-5",
+    "etapa": null,
+    "tipo": "urgencia",
+    "canal": "chat",
+    "de": {
+      "id": "bia",
+      "nome": "Bia",
+      "papel": "tech lead",
+      "cor": "#F28E8E"
+    },
+    "corpo": "Pessoal, mudança de plano. A Carol vendeu a busca de pessoas para a campanha de hoje e o lançamento é **às 18h**.\n\nTudo o que você escreveu desde junho vira uma peça só: espera a digitação, baixa as páginas com educação, as fotos duas por vez e desenha a partir do estado.\n\nO pior defeito vai ser o mais quieto: resposta velha chegando depois da nova.",
+    "hora": "sex, 27 de novembro",
+    "urgencia": "alta",
+    "pedido": "Complete a classe Busca: debounce na digitação, todas as páginas com tentativas, fotos no máximo 2 por vez e a tela desenhada a partir do estado, sem nunca mostrar resultado velho.",
+    "respostas": [
+      {
+        "id": "js-5-demanda-r1",
+        "texto": "Às 18h. Então é agora.",
+        "tom": "confiante"
+      },
+      {
+        "id": "js-5-demanda-r2",
+        "texto": "Ela vendeu antes de existir?",
+        "tom": "curioso"
+      },
+      {
+        "id": "js-5-demanda-r3",
+        "texto": "PR pequeno? Esse não vai ser.",
+        "tom": "brincalhao"
+      }
+    ]
+  },
+  {
+    "id": "js-5-e1",
+    "tarefa": "js-5",
+    "etapa": 1,
+    "tipo": "conversa",
+    "canal": "quadro",
+    "de": {
+      "id": "bia",
+      "nome": "Bia",
+      "papel": "tech lead",
+      "cor": "#F28E8E"
+    },
+    "corpo": "Card do lançamento, com as quatro peças. Começa pela ponta a ponta: digitar, esperar **300 ms**, buscar todas as páginas, mostrar `Buscando...` e depois a lista.\n\nO que já existe é seu. Reaproveita.",
+    "hora": "09:15",
+    "pedido": "Faça a busca esperar 300 ms depois da última tecla, listar as pessoas de todas as páginas e mostrar 'Buscando...' e depois o resultado.",
+    "respostas": [
+      {
+        "id": "js-5-e1-r1",
+        "texto": "Debounce, páginas e estado. Já tenho as três.",
+        "tom": "confiante"
+      },
+      {
+        "id": "js-5-e1-r2",
+        "texto": "Reaproveitar o que eu fiz é o melhor elogio.",
+        "tom": "caloroso"
+      }
+    ]
+  },
+  {
+    "id": "js-5-e2",
+    "tarefa": "js-5",
+    "etapa": 2,
+    "tipo": "cobranca",
+    "canal": "celular",
+    "de": {
+      "id": "carol",
+      "nome": "Carol",
+      "papel": "marketing, cliente interna",
+      "cor": "#F2A56B"
+    },
+    "corpo": "Testei no ônibus!! Três coisas:\n\n1. Apaguei tudo e a lista **ficou lá**.\n2. Caiu a rede e a tela ficou `Buscando...` pra sempre.\n3. Uma moça sem foto travou a lista inteira.\n\nO lançamento é às 18h. É só uma busca, né?",
+    "hora": "13:48",
+    "pedido": "Limpe a lista sem pedir nada quando o campo ficar vazio, mostre 'Não foi possível buscar agora.' no erro e baixe as fotos no máximo 2 juntas, sem deixar uma foto que falha derrubar a lista.",
+    "respostas": [
+      {
+        "id": "js-5-e2-r1",
+        "texto": "Campo vazio, erro e foto. Resolvo as três.",
+        "tom": "confiante"
+      },
+      {
+        "id": "js-5-e2-r2",
+        "texto": "Testar no ônibus foi o melhor teste do dia.",
+        "tom": "caloroso"
+      },
+      {
+        "id": "js-5-e2-r3",
+        "texto": "É só uma busca com quatro peças, Carol.",
+        "tom": "seco"
+      }
+    ]
+  },
+  {
+    "id": "js-5-e3",
+    "tarefa": "js-5",
+    "etapa": 3,
+    "tipo": "urgencia",
+    "canal": "chat",
+    "de": {
+      "id": "leo",
+      "nome": "Leo",
+      "papel": "dev front-end",
+      "cor": "#7AD0E0"
+    },
+    "corpo": "Achei o fantasma. Digitei `ana` e depois `ana paula`. A resposta de `ana` chegou **depois** e a lista mostrou todas as Anas.\n\nE quando fecho o perfil, a busca continua desenhando numa tela que não existe mais. Um prestador chamado `<img>` também quebra.\n\nSão 16h40.",
+    "hora": "16:40",
+    "urgencia": "alta",
+    "pedido": "Garanta que a resposta velha não vence a nova, que destruir() cancela tudo sem sobrar timer nem desenho, e que o nome é texto, e não HTML.",
+    "respostas": [
+      {
+        "id": "js-5-e3-r1",
+        "texto": "Numero cada busca e só desenho a mais nova.",
+        "tom": "confiante"
+      },
+      {
+        "id": "js-5-e3-r2",
+        "texto": "Todas as Anas! Que susto.",
+        "tom": "brincalhao"
+      },
+      {
+        "id": "js-5-e3-r3",
+        "texto": "Valeu, Leo. Esse eu não ia ver.",
+        "tom": "humilde"
+      }
+    ]
+  },
+  {
+    "id": "js-5-fim",
+    "tarefa": "js-5",
+    "etapa": null,
+    "tipo": "elogio",
+    "canal": "chat",
+    "de": {
+      "id": "hello",
+      "nome": "Hello",
+      "papel": "o PC, bot do chat",
+      "cor": "#FFD84A"
+    },
+    "corpo": "18:00. a busca está no ar.\n\nninguém viu resultado velho. nenhum timer sobrou. eu vi os testes passarem, um por um, e fiquei quieto, que é o meu jeito de torcer.\n\npronto. quando você quiser.",
+    "hora": "18:00",
+    "respostas": [
+      {
+        "id": "js-5-fim-r1",
+        "texto": "Valeu, Hello. Essa a gente fez junto.",
+        "tom": "caloroso"
+      },
+      {
+        "id": "js-5-fim-r2",
+        "texto": "Quando eu quiser o quê?",
+        "tom": "curioso"
+      }
+    ]
+  }
+]

@@ -136,7 +136,21 @@ Todos fictícios. Cada um é inspirado em um **papel** do Brasil da época, nunc
 | Sistema | Painel de alertas; Agentes 1, 3 e 4 | | O relógio e os agentes dão voz seca e sem opinião | | alerta, chat |
 | Recado | Dona Marlene | | Reaparece por áudio transcrito, como no Final | | celular |
 
-### 1989, 2000 e 2015 (versão 2, esboço; nomes podem mudar)
+### 2015 (versão 2)
+
+A Mão na Roda é uma startup inventada de São Paulo: um site e um app que acham prestadores do bairro (eletricista, diarista, professor particular). O time trabalha num coworking de mesas compridas. As mensagens estão em `docs/mensagens/js-*.json`.
+
+| Papel | Nome | Bordão | Voz e função | Inspiração | Canal |
+| --- | --- | --- | --- | --- | --- |
+| Chefe | Bia | "Isso é um PR pequeno." | Tech lead. Rápida, irônica, direta. Abre o card no quadro e fecha no chat. | Tech leads de startups brasileiras de meados dos anos 2010 | quadro, chat |
+| Rival-amigo | Leo | "Já viu esse framework novo?" | Dev front-end. Acha o defeito testando do jeito errado e jura que o framework resolveria. | O dev front-end que troca de ferramenta a cada seis meses | chat |
+| Cliente impossível | Carol | "É só um botão." | Marketing. Vende antes de existir, testa no ônibus, escreve em caixa alta quando dá certo. | Times de marketing de startup que pedem "só um botão" | e-mail, celular |
+| Mentor | Seu Armando | "Quem testa o seu teste?" | Dev sênior que sobreviveu a todas as modas. Escreve e-mail com perguntas numeradas e assina embaixo. | Devs veteranos que viram cada framework nascer e morrer | e-mail |
+| Guia | Hello | "memória: 8 giga. impressionante, né?" | O PC, que posta no chat do time como bot. Minúsculas. | O arquivo `hello` | chat |
+
+Cores: Bia `#F28E8E`, Leo `#7AD0E0`, Carol `#F2A56B`, Seu Armando `#A5D67B`, Hello `#FFD84A`.
+
+### 1989 e 2000 (versão 2, esboço; nomes podem mudar)
 
 | Época | Chefe | Rival-amigo | Cliente impossível | Mentor |
 | --- | --- | --- | --- | --- |
@@ -254,6 +268,16 @@ Para a escrita ficar coerente, estas são as datas das conversas. As do Rock in 
 | `md-1` a `md-4` | sexta-feira de dezembro de 2026, 17:40 a 17:57 | sexta |
 | `md-5` | a mesma sexta, simulado às 18:10 | sexta |
 
+Versão 2 (já escritas):
+
+| Tarefa | Data | Dia da semana |
+| --- | --- | --- |
+| `js-1` | 29 de junho de 2015 | segunda |
+| `js-2` | 9 de julho de 2015 | quinta |
+| `js-3` | 4 de agosto de 2015 | terça |
+| `js-4` | 20 de agosto de 2015 | quinta |
+| `js-5` | 27 de novembro de 2015 | sexta |
+
 ## 10. Decisões de coerência
 
 - **O simulado de `md-5`.** `md-1` a `md-4` acontecem entre 17:40 e 17:57. `md-5` repete o incidente **depois**, às 18:10: o cliente quer ver o time refazer tudo em um arquivo só, com os mesmos imprevistos. Por isso as horas das mensagens de `md-5` mostram o relógio do simulado (17:46, 17:53), não o real. O Final começa lembrando que o relógio voltou às 17:50.
@@ -305,3 +329,5 @@ Só entra fato com fonte. Pessoas reais aparecem apenas como assunto nas cenas d
 - `docs/tarefas.v2.json` põe `md-1` em "Primeiro semestre de 2026"; os diálogos e as mensagens usam uma **sexta de dezembro**.
 - `viagem1.json` a `viagem5.json` (rota da versão 2) ainda citam as tarefas `-4` como a última resolvida e datam `viagem3` em novembro de 2005. Isso já constava em `docs/dialogos/README.md`.
 - `final.json` continua referenciando `md-4`; com o simulado de `md-5`, a cena de saída lembra o relógio de 17:50 como flashback do simulado.
+- `docs/tarefas.v2.json` põe `js-1` em março de 2015 e conta histórias de outras empresas (uma loja, uma operadora, uma fintech, uma agência) em cada `historia` de `js-*`. As mensagens seguem os diálogos (`viagem4` chega no fim de junho de 2015) e põem as cinco tarefas na mesma startup, a Mão na Roda, de 29 de junho a 27 de novembro.
+- O Leo tem duas cores nos diálogos: `#B79CFF` em `viagem4.json` e `#7AD0E0` em `viagem5.json`. O elenco usa `#7AD0E0`, porque `#B79CFF` é o roxo de `.md` e do Hello de 2026. `docs/mensagens/validar.py` aceita a cor antiga só em `viagem4.json` (`DIVERGENCIAS_DE_COR`) até o roteiro ser acertado.

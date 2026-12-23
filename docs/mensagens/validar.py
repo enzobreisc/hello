@@ -4,11 +4,13 @@
 Uso:  python3 docs/mensagens/validar.py [pasta]
 Sai com código 1 se houver erro. Avisos não reprovam.
 
-Confere, para as 15 tarefas da versão 1 (asm-1..5, sql-1..5, md-1..5), `abertura.json` e `pontes.json`:
+Confere, para as 15 tarefas da versão 1 (asm-1..5, sql-1..5, md-1..5), `abertura.json` e `pontes.json`,
+e para as tarefas da versão 2 que já foram escritas (js-1..5, 2015):
 - esquema de `MensagemDeTarefa` (resources/js/canais/tipos.ts): campos, tipos, anexos, respostas;
 - remetentes: cada `de` é idêntico ao elenco oficial da época (nome, papel e cor), e os personagens que
   também aparecem em docs/dialogos/ têm o mesmo nome e a mesma cor lá;
-- canais por época: 1985 memorando, bilhete, telefone; 2005 email, mensageiro; 2026 chat, celular, email, alerta;
+- canais por época: 1985 memorando, bilhete, telefone; 2005 email, mensageiro; 2015 chat, email, quadro, celular;
+  2026 chat, celular, email, alerta;
 - estrutura de cada tarefa: demanda, 3 mensagens de etapa (1, 2 e 3, cada uma com `pedido`) e fechamento,
   nessa ordem; o desafio (-5) abre como situação urgente;
 - o `pedido` de cada mensagem traz as âncoras do enunciado e dos testes (docs/tarefas.v2.json);
@@ -37,6 +39,11 @@ TAREFAS_V1 = [f"{p}-{i}" for p in ("asm", "sql", "md") for i in range(1, 6)]
 ERA_DA_TAREFA = {"asm": 1985, "sql": 2005, "md": 2026}
 PONTES = ("ponte_asm_sql", "ponte_sql_md")
 
+# Versão 2, uma época por bloco (cada época entra com as próprias linhas, para não conflitar com as outras).
+TAREFAS_JS = [f"js-{i}" for i in range(1, 6)]
+ERA_DA_TAREFA["js"] = 2015
+TAREFAS_V2 = TAREFAS_JS
+
 TIPOS = {"demanda", "cobranca", "resposta", "elogio", "urgencia", "conversa"}
 TONS = {"caloroso", "seco", "brincalhao", "curioso", "humilde", "confiante"}
 URGENCIAS = {"baixa", "normal", "alta"}
@@ -45,6 +52,7 @@ CANAIS = {
     2005: {"email", "mensageiro"},
     2026: {"chat", "celular", "email", "alerta"},
 }
+CANAIS[2015] = {"chat", "email", "quadro", "celular"}
 
 
 def R(id, nome, papel, cor):
@@ -81,6 +89,18 @@ ELENCO = {
     ],
 }
 
+# 2015 (versão 2). A cor do Leo é a de docs/dialogos/viagem5.json; viagem4.json ainda usa #B79CFF, que é o roxo
+# do Hello de 2026 (ver DIVERGENCIAS_DE_COR e docs/historia.md, seção 12).
+ELENCO[2015] = [
+    R("bia", "Bia", "tech lead", "#F28E8E"),
+    R("leo", "Leo", "dev front-end", "#7AD0E0"),
+    R("carol", "Carol", "marketing, cliente interna", "#F2A56B"),
+    R("armando", "Seu Armando", "dev sênior, mentor", "#A5D67B"),
+    R("hello", "Hello", "o PC, bot do chat", "#FFD84A"),
+]
+# (arquivo de docs/dialogos, id): cor que diverge do elenco e está registrada como divergência conhecida.
+DIVERGENCIAS_DE_COR = {("viagem4.json", "leo"): "#B79CFF"}
+
 # Âncoras: trechos que o `pedido` precisa trazer (enunciado e testes de docs/tarefas.v2.json).
 # Chave (tarefa, etapa); etapa None é a demanda.
 A = {
@@ -112,6 +132,23 @@ A = {
     ("md-5", 1): ["plano", "permissões", "revisão", "avaliação"], ("md-5", 2): ["17:46", "package-lock.json", "migrar"],
     ("md-5", 3): ["18:00", "tokens sobrando"],
 }
+
+# js (2015): os nomes dos testes de docs/tarefas.v2.json.
+A.update({
+    ("js-1", None): ["debounce(fn, ms)", "this", "última"], ("js-1", 1): ["só a última", "espera o tempo todo", "adia"],
+    ("js-1", 2): ["this", "argumentos", "espera zero"], ("js-1", 3): ["cancelar()", "agora()", "uma vez só", "erro", "timer"],
+    ("js-2", None): ["emFila", "limite", "ordem original"], ("js-2", 1): ["nunca mais de 2 juntas", "vaga", "ordem"],
+    ("js-2", 2): ["lista vazia", "limite maior que a lista", "limite 1", "TypeError"],
+    ("js-2", 3): ["primeira falha", "continuarNoErro", "mil tarefas"],
+    ("js-3", None): ["pedir(url)", "3 vezes", "todas()", "páginas"], ("js-3", 1): ["3 páginas", "57 pessoas", "503"],
+    ("js-3", 2): ["terceira", "404", "não é JSON", "página vazia"], ("js-3", 3): ["500 ms", "1.000 ms", "Retry-After", "limite de paginas"],
+    ("js-4", None): ["Contador", "hello, N", "estado", "clique"], ("js-4", 1): ["começa em 0", "um clique soma um", "dois cliques"],
+    ("js-4", 2): ["não se misturam", "estado antigo não muda", "sem redesenho"], ("js-4", 3): ["destruir()", "texto", "testar(Contador)"],
+    ("js-5", None): ["Busca", "debounce", "páginas", "no máximo 2 por vez", "estado", "resultado velho"],
+    ("js-5", 1): ["300 ms", "todas as páginas", "Buscando..."],
+    ("js-5", 2): ["vazio", "Não foi possível buscar agora.", "no máximo 2 juntas", "foto que falha"],
+    ("js-5", 3): ["resposta velha não vence", "destruir()", "timer", "texto, e não HTML"],
+})
 
 MARCAS = ["whatsapp", "slack", "msn", "messenger", "outlook", "gmail", "google", "facebook", "twitter", "microsoft",
           "windows", "chatgpt", "copilot", "github", "openai", "claude", "gemini", "ibm", "apple", "orkut", "skype"]
@@ -382,6 +419,8 @@ def conferir_dialogos(r):
                 continue
             if not any(o["nome"] == p["nome"] or o["nome"].split()[-1] in p["nome"] for o in oficiais[p["id"]]):
                 r.erro("dialogos", f"{f.name}: {p['id']} chama-se {p['nome']!r}, o elenco aqui diz {oficiais[p['id']][0]['nome']!r}")
+            if DIVERGENCIAS_DE_COR.get((f.name, p["id"]), "").lower() == p["cor"].lower():
+                continue
             if not any(o["cor"].lower() == p["cor"].lower() for o in oficiais[p["id"]]):
                 r.erro("dialogos", f"{f.name}: cor de {p['id']} difere do elenco ({p['cor']} x {oficiais[p['id']][0]['cor']})")
 
@@ -397,7 +436,7 @@ def conferir_historia(r):
                 continue
             if p["nome"] not in texto and p["nome"].replace("Profa. ", "") not in texto:
                 r.erro("historia.md", f"não cita {p['nome']} ({era})")
-    for tid in TAREFAS_V1:
+    for tid in TAREFAS_V1 + TAREFAS_V2:
         if f"`{tid}`" not in texto:
             r.erro("historia.md", f"não traz o motivo da tarefa {tid}")
 
@@ -413,7 +452,7 @@ def main():
     else:
         r.aviso("tarefas.v2.json", "não achei; âncoras não conferidas contra o enunciado")
     n_msgs = 0
-    for tid in TAREFAS_V1:
+    for tid in TAREFAS_V1 + TAREFAS_V2:
         p = PASTA / f"{tid}.json"
         if not p.exists():
             r.erro(f"{tid}.json", "arquivo não existe")
@@ -449,7 +488,7 @@ def main():
         print("aviso:", a)
     for e in r.erros:
         print("ERRO:", e)
-    print(f"{len(TAREFAS_V1)} tarefas, {n_msgs} mensagens, {len(r.erros)} erros, {len(r.avisos)} avisos")
+    print(f"{len(TAREFAS_V1) + len(TAREFAS_V2)} tarefas, {n_msgs} mensagens, {len(r.erros)} erros, {len(r.avisos)} avisos")
     return 1 if r.erros else 0
 
 
