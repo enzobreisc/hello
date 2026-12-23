@@ -297,3 +297,25 @@
 .placar h1 + p {
     margin-top: 10px;
 }
+
+/* Perfil: as fases corrigidas no navegador, à parte dos totais do ranking. */
+.fases-do-navegador {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.fases-do-navegador li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 6px 18px;
+    min-height: 46px;
+    border-top: 1px solid var(--linha);
+}
+
+.fases-do-navegador .num {
+    font-family: var(--fonte-codigo);
+    text-align: right;
+    min-width: 64px;
+}

@@ -189,7 +189,7 @@ export default function Perfil({ perfil, meu }: Props) {
                 <section aria-labelledby="por-fase" className="placar">
                     <h2 id="por-fase">Tarefas feitas</h2>
                     {perfil.fases.every((f) => f.feitas === 0) ? (
-                        <p className="vazio">Nenhuma tarefa concluída ainda.</p>
+                        <p className="vazio">{(perfil.navegador ?? []).some((f) => f.feitas > 0) ? 'Nenhuma tarefa das fases que contam para o ranking ainda. As do navegador estão logo abaixo.' : 'Nenhuma tarefa concluída ainda.'}</p>
                     ) : (
                         perfil.fases
                             .filter((f) => f.feitas > 0)
@@ -229,7 +229,7 @@ export default function Perfil({ perfil, meu }: Props) {
                 {(perfil.navegador ?? []).some((f) => f.feitas > 0) && (
                     <section aria-labelledby="no-navegador" className="placar">
                         <h2 id="no-navegador">Fases corrigidas no navegador</h2>
-                        <ul>
+                        <ul className="fases-do-navegador">
                             {(perfil.navegador ?? [])
                                 .filter((f) => f.feitas > 0)
                                 .map((f) => (
