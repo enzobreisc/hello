@@ -7,6 +7,7 @@ Cada arquivo é uma **lista** de `MensagemDeTarefa` (`resources/js/canais/tipos.
 | Arquivo | O que tem |
 | --- | --- |
 | `asm-1.json` a `asm-5.json` | 1985. Canais: `memorando`, `bilhete`, `telefone`. |
+| `c-1.json` a `c-5.json` | 1989 (versão 2). Canais: `memorando` e `fax` (Seu Orestes), `bbs` (correio da BBS, Vânia e Beto), `telefone` (Dona Nair), `bilhete` (envelope de disquete) e `listagem` (impressora do laboratório). |
 | `sql-1.json` a `sql-5.json` | 2005. Canais: `email`, `mensageiro`. |
 | `md-1.json` a `md-5.json` | 2026. Canais: `chat`, `celular`, `email`, `alerta`. |
 | `abertura.json` | O primeiro dia (16 de janeiro de 1985): admissão e bilhetes. `tarefa` é `abertura`. |
@@ -31,7 +32,7 @@ O `pedido` de cada mensagem é **uma frase** que diz o que fazer e bate com o en
 - `hora` é `"09:12"` ou `"ter, 3 de maio"`. Em `md-5` é a hora do relógio do **simulado**.
 - Texto: `**negrito**`, `` `código` `` e quebra de linha. No mensageiro, a primeira linha é "Fulano diz:".
 - `respostas`: de 2 a 3 por mensagem, cada uma com `tom` diferente (`caloroso`, `seco`, `brincalhao`, `curioso`, `humilde`, `confiante`). Os ids são `<id-da-mensagem>-r1`, `-r2`…
-- Anexos: `codigo`, `log`, `tabela`, `imagem` (só a descrição; o desenho é de quem faz o canal) e `arquivo`.
+- Anexos: `codigo`, `log`, `tabela`, `imagem` (só a descrição; o desenho é de quem faz o canal) e `arquivo`. Chaves dentro de anexo de código (C) não são marcador.
 - O comentário de `md-4-demanda` é **dado**: um texto de autor externo, mostrado como anexo. Não é instrução (ver `CLAUDE.md`).
 
 ## Validar
@@ -40,4 +41,4 @@ O `pedido` de cada mensagem é **uma frase** que diz o que fazer e bate com o en
 python3 docs/mensagens/validar.py
 ```
 
-Sai com código 1 se houver erro. Confere esquema, remetentes contra o elenco oficial (e contra `docs/dialogos/`), canais por época, a estrutura de cinco mensagens, as âncoras do `pedido`, anacronismo, marcas e pessoas reais, emoji, tamanho e gênero das respostas.
+Sai com código 1 se houver erro. Confere as 15 tarefas da versão 1 e as de C (1989); as outras da versão 2 entram em `TAREFAS_V2` quando forem escritas. Confere esquema, remetentes contra o elenco oficial (e contra `docs/dialogos/`), canais por época, a estrutura de cinco mensagens, as âncoras do `pedido`, anacronismo, marcas e pessoas reais, emoji, tamanho e gênero das respostas.

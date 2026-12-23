@@ -1,0 +1,185 @@
+[
+  {
+    "id": "c-5-demanda",
+    "tarefa": "c-5",
+    "etapa": null,
+    "tipo": "urgencia",
+    "canal": "fax",
+    "de": {
+      "id": "orestes",
+      "nome": "Seu Orestes",
+      "papel": "chefe do CPD do banco",
+      "cor": "#D6A15E"
+    },
+    "assunto": "Apuração refeita antes do recesso",
+    "corpo": "URGENTE. Para o laboratório, aos cuidados de {nome}.\n\nO juiz quer a **noite de 15 de novembro refeita** no programa novo, com os boletins guardados, antes do recesso. Do texto bruto até o relatório, sem perder um voto e sem falhar com a memória curta do PC.\n\nSão as quatro peças que você fez: vetor, pares, lista invertida, memória devolvida. Junte.\n\nNo meu tempo era cartão. Hoje é você.\nOrestes",
+    "anexos": [
+      {
+        "tipo": "codigo",
+        "titulo": "APURA.C (trecho)",
+        "linguagem": "c",
+        "conteudo": "int comparar(const void *x, const void *y)\n{\n    return *(const int *)x - *(const int *)y;\n}\n\nvoid apurar(const char *texto, int alvo)\n{\n    Vetor urnas = { NULL, 0, 0 };\n    struct par *pares, *q;\n    int erro = 0;\n\n    ler_urnas(texto, &urnas);\n    qsort(urnas.v, urnas.n, sizeof(int), comparar);\n    pares = achar_pares(&urnas, alvo, &erro);\n    /* TODO: do maior para o menor, 'urna invalida' e 'sem memoria' */\n    for (q = pares; q != NULL; q = q->prox)\n        printf(\"%d + %d\\n\", q->a, q->b);\n}"
+      }
+    ],
+    "hora": "qui, 21 de dezembro",
+    "urgencia": "alta",
+    "pedido": "Junte as quatro peças: leia as urnas, ache os pares, imprima do maior para o menor e termine sem nenhum bloco vivo.",
+    "respostas": [
+      {
+        "id": "c-5-demanda-r1",
+        "texto": "Juntar eu sei. Sai antes do recesso.",
+        "tom": "confiante"
+      },
+      {
+        "id": "c-5-demanda-r2",
+        "texto": "Vou rever as quatro antes de juntar.",
+        "tom": "humilde"
+      },
+      {
+        "id": "c-5-demanda-r3",
+        "texto": "Os boletins guardados estão em que disquete?",
+        "tom": "curioso"
+      }
+    ]
+  },
+  {
+    "id": "c-5-e1",
+    "tarefa": "c-5",
+    "etapa": 1,
+    "tipo": "conversa",
+    "canal": "bbs",
+    "de": {
+      "id": "vania",
+      "nome": "Vânia",
+      "papel": "monitora do laboratório, mentora",
+      "cor": "#A8D8B9"
+    },
+    "corpo": "Começa pelo exemplo que eu deixei no disquete: `5 9 1 7 3 5 1`, alvo 10.\n\nTem de sair **5 + 5, 3 + 7, 1 + 9**, nessa ordem, e no fim nenhum bloco vivo. Se sair em ordem crescente, você esqueceu de inverter. Se sobrar bloco, esqueceu de devolver.\n\nCompila antes de opinar.\n— V.",
+    "hora": "08:40",
+    "pedido": "Faça a apuração de exemplo sair 5 + 5, 3 + 7 e 1 + 9, nessa ordem, com ler_urnas devolvendo 7 e nenhum bloco vivo.",
+    "respostas": [
+      {
+        "id": "c-5-e1-r1",
+        "texto": "Começo pelo exemplo, como sempre.",
+        "tom": "humilde"
+      },
+      {
+        "id": "c-5-e1-r2",
+        "texto": "Se sobrar bloco, eu devolvo pessoalmente.",
+        "tom": "brincalhao"
+      },
+      {
+        "id": "c-5-e1-r3",
+        "texto": "O ler_urnas lê tabulação também?",
+        "tom": "curioso"
+      }
+    ]
+  },
+  {
+    "id": "c-5-e2",
+    "tarefa": "c-5",
+    "etapa": 2,
+    "tipo": "cobranca",
+    "canal": "telefone",
+    "de": {
+      "id": "nair",
+      "nome": "Dona Nair",
+      "papel": "dona da padaria, presidente de mesa",
+      "cor": "#E8857A"
+    },
+    "corpo": "Alô, Nair! Escuta essa: o boletim da escola veio escrito à mão e alguém leu **“7 x 3”**. Com xis! E o do posto de saúde veio em branco.\n\nE o moço do cartório falou que o computador ficou sem memória no meio da lista e cuspiu meio relatório. Meio relatório não, anjo! Ou sai inteiro ou fala que não deu.",
+    "hora": "11:15",
+    "pedido": "Imprima urna invalida para texto com lixo e sem memoria quando a lista de pares falhar, sem bloco vivo, e aguente texto vazio e valores repetidos.",
+    "respostas": [
+      {
+        "id": "c-5-e2-r1",
+        "texto": "Ou sai inteiro, ou avisa. Prometo, Dona Nair.",
+        "tom": "caloroso"
+      },
+      {
+        "id": "c-5-e2-r2",
+        "texto": "Xis não é voto. Vira urna invalida.",
+        "tom": "seco"
+      },
+      {
+        "id": "c-5-e2-r3",
+        "texto": "Meio relatório é igual meio pão: ninguém quer.",
+        "tom": "brincalhao"
+      }
+    ]
+  },
+  {
+    "id": "c-5-e3",
+    "tarefa": "c-5",
+    "etapa": 3,
+    "tipo": "urgencia",
+    "canal": "memorando",
+    "de": {
+      "id": "orestes",
+      "nome": "Seu Orestes",
+      "papel": "chefe do CPD do banco",
+      "cor": "#D6A15E"
+    },
+    "assunto": "Comunicação interna nº 140/89: carga total",
+    "corpo": "Ao(À) programador(a) {nome}.\n\nO TRE vai rodar a carga total: **cem mil urnas**, separadas por espaço, tabulação e quebra de linha, do jeito que cada cartório digitou. E com os totais extremos, para testar o comparador da ordenação.\n\nSubtrair dois números grandes dá a volta, me disse a Vânia. Em cartão, número grande era só um furo a mais.\n\nOrestes, CPD",
+    "hora": "15:00",
+    "urgencia": "alta",
+    "pedido": "Aguente valores extremos sem o comparador estourar, cem mil urnas e separadores variados.",
+    "respostas": [
+      {
+        "id": "c-5-e3-r1",
+        "texto": "Comparador sem subtração. Pode mandar a carga.",
+        "tom": "confiante"
+      },
+      {
+        "id": "c-5-e3-r2",
+        "texto": "Vou conferir o comparador linha por linha.",
+        "tom": "humilde"
+      },
+      {
+        "id": "c-5-e3-r3",
+        "texto": "Quanto tempo o TRE dá para as cem mil?",
+        "tom": "curioso"
+      }
+    ]
+  },
+  {
+    "id": "c-5-fim",
+    "tarefa": "c-5",
+    "etapa": null,
+    "tipo": "elogio",
+    "canal": "bilhete",
+    "de": {
+      "id": "vania",
+      "nome": "Vânia",
+      "papel": "monitora do laboratório, mentora",
+      "cor": "#A8D8B9"
+    },
+    "corpo": "O relatório da noite de 15 bateu voto por voto. O juiz assinou, e o Seu Orestes guardou uma cópia na gaveta dos cartões.\n\nAno que vem eu vou programar em C no banco. Deixei um disquete na tua mesa: **hello.c, NÃO FORMATAR**. Não é pedido. É herança.\n— V.",
+    "anexos": [
+      {
+        "tipo": "arquivo",
+        "titulo": "hello.c, NÃO FORMATAR",
+        "tamanho": "360 KB"
+      }
+    ],
+    "hora": "19:30",
+    "respostas": [
+      {
+        "id": "c-5-fim-r1",
+        "texto": "Valeu, Vânia. Não formato nunca.",
+        "tom": "caloroso"
+      },
+      {
+        "id": "c-5-fim-r2",
+        "texto": "Vou compilar antes de chorar.",
+        "tom": "brincalhao"
+      },
+      {
+        "id": "c-5-fim-r3",
+        "texto": "Ainda não sei se mereço.",
+        "tom": "humilde"
+      }
+    ]
+  }
+]
