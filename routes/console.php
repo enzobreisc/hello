@@ -4,6 +4,7 @@ use App\Agentes\Console\AvaliarAgentes;
 use App\BancoDescartavel\Esquema;
 use App\BancoDescartavel\Limites;
 use App\BancoDescartavel\Servidor;
+use App\Contas\Apelido;
 use Illuminate\Console\Application as ConsoleApplication;
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;
@@ -16,6 +17,12 @@ Artisan::command('inspire', function () {
 ConsoleApplication::starting(function (ConsoleApplication $artisan): void {
     $artisan->resolveCommands([AvaliarAgentes::class]);
 });
+// Apelidos já gravados que o filtro de palavrões barra voltam ao código público. --listar só mostra quantos.
+Artisan::command('apelidos:limpar {--listar}', function () {
+    $ids = Apelido::limparOfensivos((bool) $this->option('listar'));
+    $this->info(count($ids).' apelido(s) '.($this->option('listar') ? 'cairiam' : 'caíram').' no filtro'.($ids === [] ? '.' : ' (jogadores '.implode(', ', $ids).').'));
+})->purpose('Devolve ao código público os apelidos que o filtro de palavrões barra');
+
 // Banco descartável (fase de SQL): fecha o que o PostgreSQL deixa aberto por padrão no banco todo.
 Artisan::command('descartavel:preparar', function () {
     Servidor::daConfig()->endurecer();
