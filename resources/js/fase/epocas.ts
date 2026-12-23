@@ -2,7 +2,7 @@ import type { LinguagemDoEditor } from '../editor';
 
 /** O que muda de uma época para outra na página da fase além das cores (que vêm do CSS da época). */
 export interface ConfigDaEpoca {
-    epoca: '1985' | '2005' | '2026';
+    epoca: '1985' | '2005' | '2015' | '2026';
     linguagem: LinguagemDoEditor;
     numeros: boolean;
     arquivo: string;
@@ -14,6 +14,8 @@ export interface ConfigDaEpoca {
     rotuloInicio: string;
     /** Nome da lista de tarefas ("caderno", "Chamados", "Tarefas"). */
     rotuloLista: string;
+    /** Fase da versão 2 que o navegador corrige (executor em Web Worker). */
+    noNavegador?: boolean;
 }
 
 export const EPOCAS: Record<number, ConfigDaEpoca> = {
@@ -42,6 +44,21 @@ export const EPOCAS: Record<number, ConfigDaEpoca> = {
         rotuloFechar: 'Fechar a fase',
         rotuloInicio: 'Início',
         rotuloLista: 'Chamados',
+    },
+    5: {
+        epoca: '2015',
+        // O editor não tem realce de JavaScript (resources/js/editor é de outra frente): texto simples.
+        linguagem: 'asm',
+        numeros: true,
+        arquivo: 'hello.js',
+        rotuloExecutar: 'Rodar',
+        rotuloDoc: 'Documentação',
+        rotuloFecharDoc: 'Voltar ao código',
+        rotuloProxima: 'Próxima tarefa',
+        rotuloFechar: 'Fechar a fase',
+        rotuloInicio: 'Início',
+        rotuloLista: 'Tarefas',
+        noNavegador: true,
     },
     6: {
         epoca: '2026',
