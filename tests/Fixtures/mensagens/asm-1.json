@@ -32,7 +32,7 @@
   "id": "asm-1-demanda-reacao",
   "tarefa": "asm-1",
   "etapa": null,
-  "tipo": "resposta",
+  "tipo": "conversa",
   "canal": "memorando",
   "de": {
    "id": "aristides",
@@ -113,5 +113,21 @@
   },
   "corpo": "Funcionou. SEGREDO-FIM",
   "hora": "09:00"
+ },
+ {
+  "id": "asm-1-fim-r1",
+  "tarefa": "asm-1",
+  "etapa": null,
+  "tipo": "elogio",
+  "canal": "telefone",
+  "de": {
+   "id": "aristides",
+   "nome": "Aristides",
+   "papel": "chefe",
+   "cor": "#C9B27C"
+  },
+  "corpo": "Seco, mas certo. SEGREDO-TOM-FIM",
+  "hora": "09:30",
+  "respondeA": "asm-1-demanda-r1"
  }
 ]

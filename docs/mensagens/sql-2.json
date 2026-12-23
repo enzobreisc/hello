@@ -35,6 +35,54 @@
     ]
   },
   {
+    "id": "sql-2-demanda-r1-rep",
+    "tarefa": "sql-2",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "email",
+    "de": {
+      "id": "marlene",
+      "nome": "Dona Marlene",
+      "papel": "dona da loja, chefe",
+      "cor": "#7CCB8A"
+    },
+    "corpo": "Persistente é pouco, meu bem! O Valadares cobra conta velha como quem cobra aluguel.\n\nMarlene",
+    "hora": "qui, 12 de maio",
+    "respondeA": "sql-2-demanda-r1"
+  },
+  {
+    "id": "sql-2-demanda-r2-rep",
+    "tarefa": "sql-2",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "email",
+    "de": {
+      "id": "marlene",
+      "nome": "Dona Marlene",
+      "papel": "dona da loja, chefe",
+      "cor": "#7CCB8A"
+    },
+    "corpo": "Nome, pedidos e total: você anotou melhor que eu. O contador agradece.\n\nMarlene",
+    "hora": "qui, 12 de maio",
+    "respondeA": "sql-2-demanda-r2"
+  },
+  {
+    "id": "sql-2-demanda-r3-rep",
+    "tarefa": "sql-2",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "email",
+    "de": {
+      "id": "marlene",
+      "nome": "Dona Marlene",
+      "papel": "dona da loja, chefe",
+      "cor": "#7CCB8A"
+    },
+    "corpo": "Hoje! Que alívio. Vou avisar o Valadares que o assunto tem dono.\n\nMarlene",
+    "hora": "qui, 12 de maio",
+    "respondeA": "sql-2-demanda-r3"
+  },
+  {
     "id": "sql-2-e1",
     "tarefa": "sql-2",
     "etapa": 1,
@@ -198,5 +246,53 @@
         "tom": "seco"
       }
     ]
+  },
+  {
+    "id": "sql-2-fim-r1",
+    "tarefa": "sql-2",
+    "etapa": null,
+    "tipo": "elogio",
+    "canal": "email",
+    "de": {
+      "id": "marlene",
+      "nome": "Dona Marlene",
+      "papel": "dona da loja, chefe",
+      "cor": "#7CCB8A"
+    },
+    "corpo": "P.S. Dois meses de persistência dele acabaram em um dia seu. Ele merece uma bronca e você, um bolo.\n\nMarlene",
+    "hora": "17:41",
+    "respondeA": "sql-2-demanda-r1"
+  },
+  {
+    "id": "sql-2-fim-r2",
+    "tarefa": "sql-2",
+    "etapa": null,
+    "tipo": "elogio",
+    "canal": "email",
+    "de": {
+      "id": "marlene",
+      "nome": "Dona Marlene",
+      "papel": "dona da loja, chefe",
+      "cor": "#7CCB8A"
+    },
+    "corpo": "P.S. Nome, pedidos e total: vou imprimir isso e colar na parede.\n\nMarlene",
+    "hora": "17:42",
+    "respondeA": "sql-2-demanda-r2"
+  },
+  {
+    "id": "sql-2-fim-r3",
+    "tarefa": "sql-2",
+    "etapa": null,
+    "tipo": "elogio",
+    "canal": "email",
+    "de": {
+      "id": "marlene",
+      "nome": "Dona Marlene",
+      "papel": "dona da loja, chefe",
+      "cor": "#7CCB8A"
+    },
+    "corpo": "P.S. Você disse que cuidava hoje e cuidou. Palavra boa vale mais que juro baixo.\n\nMarlene",
+    "hora": "17:43",
+    "respondeA": "sql-2-demanda-r3"
   }
 ]

@@ -34,6 +34,54 @@
     ]
   },
   {
+    "id": "asm-4-demanda-r1-rep",
+    "tarefa": "asm-4",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "telefone",
+    "de": {
+      "id": "zilda",
+      "nome": "Dona Zilda Brandão",
+      "papel": "produtora, cliente",
+      "cor": "#F08FB0"
+    },
+    "corpo": "Liga, liga! Eu fico do lado do telefone, que hoje o patrocinador me deu paciência zero.",
+    "hora": "seg, 2 de dezembro",
+    "respondeA": "asm-4-demanda-r1"
+  },
+  {
+    "id": "asm-4-demanda-r2-rep",
+    "tarefa": "asm-4",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "telefone",
+    "de": {
+      "id": "zilda",
+      "nome": "Dona Zilda Brandão",
+      "papel": "produtora, cliente",
+      "cor": "#F08FB0"
+    },
+    "corpo": "Se descreve sozinha? Meu bem, nem eu me descrevo sozinha. Mas confio em você.",
+    "hora": "seg, 2 de dezembro",
+    "respondeA": "asm-4-demanda-r2"
+  },
+  {
+    "id": "asm-4-demanda-r3-rep",
+    "tarefa": "asm-4",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "telefone",
+    "de": {
+      "id": "zilda",
+      "nome": "Dona Zilda Brandão",
+      "papel": "produtora, cliente",
+      "cor": "#F08FB0"
+    },
+    "corpo": "Anotou a pergunta dele? Então anota também a minha: quando fica pronto?",
+    "hora": "seg, 2 de dezembro",
+    "respondeA": "asm-4-demanda-r3"
+  },
+  {
     "id": "asm-4-e1",
     "tarefa": "asm-4",
     "etapa": 1,
@@ -213,5 +261,53 @@
         "tom": "seco"
       }
     ]
+  },
+  {
+    "id": "asm-4-fim-r1",
+    "tarefa": "asm-4",
+    "etapa": null,
+    "tipo": "elogio",
+    "canal": "bilhete",
+    "de": {
+      "id": "dalva",
+      "nome": "Profa. Dalva Quintanilha",
+      "papel": "professora e mentora",
+      "cor": "#E8B86B"
+    },
+    "corpo": "P.S. Você prometeu calcular e ligar de volta, e cumpriu. É assim que se ganha confiança.\n\n— D.",
+    "hora": "17:41",
+    "respondeA": "asm-4-demanda-r1"
+  },
+  {
+    "id": "asm-4-fim-r2",
+    "tarefa": "asm-4",
+    "etapa": null,
+    "tipo": "elogio",
+    "canal": "bilhete",
+    "de": {
+      "id": "dalva",
+      "nome": "Profa. Dalva Quintanilha",
+      "papel": "professora e mentora",
+      "cor": "#E8B86B"
+    },
+    "corpo": "P.S. A conta que se descreve sozinha: é isso mesmo, recursão. Bom olho.\n\n— D.",
+    "hora": "17:42",
+    "respondeA": "asm-4-demanda-r2"
+  },
+  {
+    "id": "asm-4-fim-r3",
+    "tarefa": "asm-4",
+    "etapa": null,
+    "tipo": "elogio",
+    "canal": "bilhete",
+    "de": {
+      "id": "dalva",
+      "nome": "Profa. Dalva Quintanilha",
+      "papel": "professora e mentora",
+      "cor": "#E8B86B"
+    },
+    "corpo": "P.S. Anotar a pergunta do patrocinador foi sensato. Cliente que repete pergunta quer ser ouvido.\n\n— D.",
+    "hora": "17:43",
+    "respondeA": "asm-4-demanda-r3"
   }
 ]

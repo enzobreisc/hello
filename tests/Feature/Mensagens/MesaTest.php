@@ -61,7 +61,7 @@ it('entrega a demanda e a etapa 1 juntas, e guarda o resto', function () {
     expect(idsDe($mesa['tarefas']['asm-1']))->toBe(['asm-1-demanda', 'asm-1-e1']);
 
     $json = json_encode($mesa, JSON_UNESCAPED_UNICODE);
-    foreach (['SEGREDO-E2', 'SEGREDO-E3', 'SEGREDO-FIM', 'SEGREDO-REACAO-SECO'] as $segredo) {
+    foreach (['SEGREDO-E2', 'SEGREDO-E3', 'SEGREDO-FIM', 'SEGREDO-REACAO-SECO', 'SEGREDO-TOM-FIM'] as $segredo) {
         expect(str_contains($json, $segredo))->toBeFalse("a mesa vazou {$segredo}");
     }
 });
@@ -213,7 +213,7 @@ it('carrega e valida os arquivos de verdade em docs/mensagens', function () {
         foreach (range(1, 5) as $n) {
             $conversa = $carregador->conversa("{$linguagem}-{$n}");
             expect($conversa)->not->toBeNull("{$linguagem}-{$n} não carregou")
-                ->and(count($conversa))->toBe(5);
+                ->and(count($conversa))->toBeGreaterThanOrEqual(5);
             array_push($ids, ...array_column($conversa, 'id'));
         }
     }
@@ -265,4 +265,24 @@ it('o validador só deixa passar os campos conhecidos', function () {
 
     expect($limpa[0])->not->toHaveKey('segredo')
         ->and($limpa[0]['anexos'][0])->toBe(['tipo' => 'imagem', 'titulo' => 'img', 'descricao' => 'd']);
+});
+
+it('o fechamento muda de tom com a resposta escolhida: a variante chega com ele, e só para quem escolheu', function () {
+    entrarComoDaMesa();
+    $this->postJson('/mensagens/asm-1-demanda/resposta', ['conversa' => 'asm-1', 'resposta' => 'asm-1-demanda-r1'])->assertOk();
+
+    // Antes de concluir a variante não existe para o navegador.
+    expect(json_encode(mesaDaFase()))->not->toContain('SEGREDO-TOM-FIM');
+
+    CorretorDaMesa::$passam = 3;
+    expect(idsDe(enviarParaMesa()->json('mensagens')))->toBe(['asm-1-demanda', 'asm-1-demanda-reacao', 'asm-1-e1', 'asm-1-e2', 'asm-1-e3', 'asm-1-fim', 'asm-1-fim-r1']);
+});
+
+it('quem escolheu outra resposta, ou nenhuma, recebe o fechamento sem a variante', function () {
+    entrarComoDaMesa();
+    CorretorDaMesa::$passam = 3;
+    expect(idsDe(enviarParaMesa()->json('mensagens')))->toBe(['asm-1-demanda', 'asm-1-e1', 'asm-1-e2', 'asm-1-e3', 'asm-1-fim']);
+
+    $this->postJson('/mensagens/asm-1-demanda/resposta', ['conversa' => 'asm-1', 'resposta' => 'asm-1-demanda-r2'])->assertOk();
+    expect(idsDe(mesaDaFase()['tarefas']['asm-1']))->not->toContain('asm-1-fim-r1');
 });
