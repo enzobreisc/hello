@@ -402,6 +402,8 @@ Da revisão anterior: `viagem3` chega em maio de 2005 e `viagem4` sai no domingo
 - `docs/dialogos/viagem1.json` e `viagem2.json` foram refeitos como descrito na seção 12, com 24 nós cada (23 na rota mais longa), sem barra inferior e com os mesmos ids que o servidor e os testes usam (`s01`, `esc1`, `s12`, `fim`).
 - Palcos (`resources/js/cutscenes/viagem1`, `viagem2`): a tela da saída mostra o relatório de `asm-5` e a apuração de `c-5`; o caderno da Dalva ganhou a linha de `asm-5`; a folha mostra "versão 2, anotada" pela transparência do verso; os relógios marcam 17:58 (1985), 17:40 em novembro (1989) e 19:30 (véspera do recesso); o disquete "hello.c, NÃO FORMATAR" fica em cima da mesa. As listas `ordem.ts` foram geradas de novo a partir dos JSON.
 - A ida de 1985 a 1989 começa com o relatório do festival no XT e termina em NOV 1989.
+- A etiqueta longa do disquete de 5¼ ("hello.c, NÃO FORMATAR") passava da borda do adesivo; agora é apertada para caber (`comum/objetos.tsx`).
+- Conferido no navegador, mudo, em 1920 e 390 px: as duas viagens de ponta a ponta, sem rolagem lateral, sem barra fixa no pé e sem erro no console. Fica de fora: em 390 px a câmera da chegada de 1989 não mostra o Seu Orestes quando ele fala (o enquadramento do retrato é o mesmo de antes desta revisão).
 
 **Textos das tarefas.** Os quinze campos `historia` de C, PHP e JavaScript em `docs/tarefas.v2.json` (seção 12). O conteúdo técnico de cada um não mudou.
 

@@ -245,7 +245,8 @@ export function Disquete525({ etiqueta, giro = 0, cor = '#2B2A25', ...p }: Pos &
             <rect x="-14" y="44" width="28" height="56" rx="12" fill="#101218" />
             <rect x="-78" y="-88" width="156" height="40" fill="#F5F0E0" />
             <rect x="-78" y="-88" width="156" height="8" fill="#E8785A" />
-            <text x="-70" y="-60" fontFamily="'IBM Plex Mono', monospace" fontSize="13" fontWeight="700" fill="#2F4A7D">
+            {/* etiqueta longa ("hello.c, NÃO FORMATAR") é apertada para caber no adesivo */}
+            <text x="-70" y="-60" fontFamily="'IBM Plex Mono', monospace" fontSize="13" fontWeight="700" fill="#2F4A7D" {...(etiqueta.length > 17 ? { textLength: 140, lengthAdjust: 'spacingAndGlyphs' } : {})}>
                 {etiqueta}
             </text>
             <rect x="94" y="-80" width="6" height="14" fill="#EFE9DA" />
