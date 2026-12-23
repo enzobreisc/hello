@@ -25,6 +25,7 @@ export const LUGARES_2026: Lugares = {
     direita: { x: 1150, y: 602 },
     hello: { x: 292, y: 240, lado: 'esquerda', foco: { x: 640, y: 380, s: 1.14 } },
     helloAlt: { x: 990, y: 250, lado: 'direita' },
+    helloCheio: { x: 640, y: 560 },
     voce: { x: 905, y: 470 },
     preferidos: { tania: 'esquerda', caio: 'direita', lia: 'esquerda' },
 };

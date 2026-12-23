@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { distribuir, focoDoPlano, pontosNoQuadro, type Lugares } from '../cutscenes/comum/conversa';
+import { apertar, distribuir, focoDoPlano, pontosNoQuadro, type Lugares } from '../cutscenes/comum/conversa';
 import { caminhoDaCena, enquadrar } from './enquadramento';
 import { mapaDeNos } from './roteiro';
 import type { NoDoRoteiro, Roteiro } from './tipos';
@@ -128,6 +128,14 @@ describe('lugares no palco', () => {
     it('com gente dos dois lados, o balão do Hello desce da tela do PC sobre a bancada', () => {
         const cheio = { ...LUGARES, helloAlt: undefined, helloCheio: { x: 800, y: 420 } };
         expect(pontosNoQuadro(atores, cheio).hello).toEqual({ x: 800, y: 420, abre: 'centro', abaixo: true });
+    });
+
+    it('em tela mais quadrada, quem está nos lados chega para dentro até a cabeça caber', () => {
+        expect(apertar(LUGARES, 0)).toBe(LUGARES);
+        const lugares = { ...LUGARES, direita: { x: 1150, y: 600 } };
+        const apertado = apertar(lugares, 107);
+        expect(apertado.direita.x + 380 * 0.42).toBeLessThanOrEqual(1280 - 107);
+        expect(apertado.esquerda).toBe(lugares.esquerda);
     });
 
     it('a dupla enquadra as duas cabeças sem passar do zoom suave', () => {

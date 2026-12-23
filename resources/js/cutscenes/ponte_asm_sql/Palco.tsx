@@ -41,6 +41,7 @@ export const LUGARES_LOJA_2005: Lugares = {
     direita: { x: 1135, y: 604 },
     hello: { x: 826, y: 262, lado: 'direita', foco: { x: 700, y: 380, s: 1.12 } },
     helloAlt: { x: 452, y: 262, lado: 'esquerda' },
+    helloCheio: { x: 640, y: 540 },
     voce: { x: 905, y: 470 },
     preferidos: { marlene: 'esquerda', gustavo: 'direita' },
 };

@@ -235,6 +235,23 @@ function olharX(alvo: string | null, meuX: number, ondeEsta: Record<string, 'esq
 }
 
 /** Ponto do balão de cada um, no quadro (antes da câmera). */
+/**
+ * Em telas mais estreitas que 16:10 (1024 × 768, por exemplo), o "cobrir" corta `corte` unidades de cada
+ * lado do quadro. Quem está nos lados chega para dentro até a cabeça caber inteira, com uma folga.
+ */
+export function apertar(lugares: Lugares, corte: number): Lugares {
+    if (corte <= 0) return lugares;
+    const folga = 14;
+    const dentro = (l: Lugar, lado: 'esquerda' | 'direita'): Lugar => {
+        const meia = (l.altura ?? ALTURA) * 0.42;
+        const x = lado === 'esquerda' ? Math.max(l.x, corte + folga + meia) : Math.min(l.x, 1280 - corte - folga - meia);
+        return x === l.x ? l : { ...l, x };
+    };
+    const esquerda = dentro(lugares.esquerda, 'esquerda');
+    const direita = dentro(lugares.direita, 'direita');
+    return esquerda === lugares.esquerda && direita === lugares.direita ? lugares : { ...lugares, esquerda, direita };
+}
+
 export function pontosNoQuadro(atores: readonly AtorDaCena[], lugares: Lugares): Record<string, PontoNaTela> {
     const ondeEsta = distribuir(atores, lugares);
     const pontos: Record<string, PontoNaTela> = {

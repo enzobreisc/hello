@@ -1,7 +1,7 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 
 import '../../tema/fontes.css';
-import { Elenco, focoDoPlano, distribuir, pontosNoQuadro, useConversa, type Lugares, type PontoNaTela } from './conversa';
+import { apertar, Elenco, focoDoPlano, distribuir, pontosNoQuadro, useConversa, type Lugares, type PontoNaTela } from './conversa';
 import './estagio.css';
 import { casar, luzDaEmocao, type Reacoes } from './reacoes';
 import { useSomLigado } from './som';
@@ -120,10 +120,13 @@ export default function Estagio({
     reagir = true,
     raizRef,
     calmo = false,
-    lugares,
+    lugares: lugaresDoPalco,
     frente,
 }: EstagioProps) {
     const { ref, caixa } = useEscala(reagir);
+    // em tela mais quadrada, o corte dos lados não pode levar a cabeça de ninguém
+    const corte = caixa.k > 0 ? Math.max(0, -caixa.x / caixa.k) : 0;
+    const lugares = useMemo(() => (lugaresDoPalco ? apertar(lugaresDoPalco, corte) : undefined), [lugaresDoPalco, Math.round(corte)]);
     const conversa = useConversa();
     const emConversa = !!(lugares && conversa && reagir && !calmo);
     const camera = useRef<HTMLDivElement>(null);
