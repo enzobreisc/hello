@@ -1,7 +1,8 @@
 import './canal1985.css';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 
+import { comRespostasDoJogador } from '../conversa';
 import type { CanalProps, MensagemDeTarefa } from '../tipos';
 import { type Chegada, NOME_DO_PAPEL, chegadaDo, doJogador, papelDa, remetente, respondida, selo } from './modelo';
 import { Caderno, Caneca, Folhinha, IconeDoPapel, Impressora, Micro, Telefone } from './objetos';
@@ -44,7 +45,8 @@ function diaDaFolhinha(mensagens: readonly MensagemDeTarefa[]): number {
 
 /** A mesa do dev em 1985: o micro, a impressora, o telefone e a pilha de papéis que chegaram. */
 export default function Canal1985({
-    mensagens,
+    mensagens: recebidas,
+    respostas,
     ativaId,
     lidas,
     novaId = null,
@@ -53,6 +55,8 @@ export default function Canal1985({
     onAbrir,
     onResponder,
 }: CanalProps) {
+    // A resposta escolhida entra na pilha como o bilhete do jogador (cópia em carbono), a menos que a lista já a traga.
+    const mensagens = useMemo(() => (respostas ? comRespostasDoJogador(recebidas, respostas) : recebidas), [recebidas, respostas]);
     const ativa = mensagens.find((m) => m.id === ativaId) ?? null;
     const nova = mensagens.find((m) => m.id === novaId) ?? null;
     const papelNovo = nova ? papelDa(nova) : null;

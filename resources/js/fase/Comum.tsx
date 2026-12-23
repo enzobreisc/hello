@@ -2,6 +2,7 @@ import { Link } from '@inertiajs/react';
 import type { ReactNode } from 'react';
 
 import type { FaseDoJogo, TarefaDoJogo } from '../tipos';
+import { useMesaDaFase } from './mesa/contexto';
 import type { ConfigDaEpoca } from './epocas';
 import type { Jogo } from './useJogo';
 import { ehTraco } from './reprodutor';
@@ -120,10 +121,28 @@ export function Acompanhamento({ jogo, logado, mostrarEtapas = true }: { jogo: J
 
 /** Enunciado, o modo da tarefa (selo e seletor), o desafio extra do Difícil e a história, que fica recolhida. */
 export function Enunciado({ tarefa, jogo }: { tarefa: TarefaDoJogo; jogo?: Jogo }) {
+    const mesa = useMesaDaFase();
+    const pedido = mesa?.pedido ?? null;
+    const de = pedido && 'papel' in pedido.de ? pedido.de : null;
+
     return (
         <div className="enunciado">
             {jogo && <BarraDoModo jogo={jogo} />}
-            <p className="enunciado-texto">{tarefa.enunciado || tarefa.desc}</p>
+            {pedido ? (
+                <div className="pedido">
+                    <p className="pedido-de">
+                        <span className="pedido-ponto" style={{ background: de?.cor }} aria-hidden="true" />
+                        Pedido de {de?.nome ?? 'você'}
+                    </p>
+                    <p className="enunciado-texto">{pedido.pedido}</p>
+                    <button type="button" className="pedido-conversa" onClick={() => mesa?.abrirMesa()} aria-haspopup="dialog">
+                        Abrir a conversa
+                        {mesa && mesa.naoLidas > 0 && <b aria-label={`${mesa.naoLidas} mensagens não lidas`}>{mesa.naoLidas}</b>}
+                    </button>
+                </div>
+            ) : (
+                <p className="enunciado-texto">{tarefa.enunciado || tarefa.desc}</p>
+            )}
             {jogo?.dificuldade?.desafio_extra && (
                 <p className="desafio-extra">
                     <strong>Desafio extra (Difícil):</strong> {jogo.dificuldade.desafio_extra}

@@ -1,0 +1,191 @@
+/* A camada da mesa e os controles de canto. É a "moldura do jogo", não um objeto da época: usa os tokens gerais
+   (design/tokens.css) e fica igual em 1985, 2005 e 2026. Escala de espaço: 4, 8, 12, 16, 24. */
+
+.mesa {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: flex;
+    flex-direction: column;
+    background: var(--hello-cor-fundo-cena, #07090d);
+    animation: mesa-entra 260ms ease-out;
+}
+
+.mesa:focus {
+    outline: none;
+}
+
+.mesa-canal {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.mesa-canal > * {
+    flex: 1;
+    min-height: 0;
+}
+
+.mesa-controles {
+    position: absolute;
+    right: 16px;
+    bottom: 16px;
+    z-index: 2;
+    display: flex;
+    align-items: stretch;
+    gap: 8px;
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    font-size: 15px;
+}
+
+.mesa-controles button,
+.mesa-controles input {
+    font: inherit;
+}
+
+.mesa-nome,
+.mesa-nome-form,
+.mesa-seguir {
+    min-height: 44px;
+    border: 2px solid var(--hello-cor-linha, #343846);
+    background: var(--hello-cor-superficie, #1c1f28);
+    color: var(--hello-cor-papel, #f2f0e8);
+    border-radius: 8px;
+    box-shadow: 0 4px 0 rgba(0, 0, 0, 0.45);
+}
+
+.mesa-nome {
+    padding: 4px 12px;
+    cursor: pointer;
+}
+
+.mesa-nome-rotulo {
+    color: var(--hello-cor-texto-suave, #b9bcc8);
+    font-size: 13px;
+}
+
+.mesa-nome-form {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 8px 4px 12px;
+}
+
+.mesa-nome-form label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.mesa-nome-form input {
+    width: 12ch;
+    min-height: 32px;
+    padding: 0 8px;
+    border: 1px solid var(--hello-cor-contorno-fantasma, #6b7080);
+    border-radius: 4px;
+    background: var(--hello-cor-tinta, #101218);
+    color: inherit;
+}
+
+.mesa-nome-form button {
+    min-height: 32px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 4px;
+    background: var(--hello-cor-ambar, #ffb23e);
+    color: var(--hello-cor-tinta, #101218);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.mesa-seguir {
+    padding: 4px 16px;
+    border-color: var(--hello-cor-ambar, #ffb23e);
+    background: var(--hello-cor-ambar, #ffb23e);
+    color: var(--hello-cor-tinta, #101218);
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.mesa-seguir:hover {
+    filter: brightness(1.08);
+}
+
+.mesa-controles :focus-visible {
+    outline: 3px solid var(--hello-cor-papel, #f2f0e8);
+    outline-offset: 2px;
+}
+
+.mesa-aviso {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    z-index: 40;
+}
+
+/* O pedido da tarefa, no lugar do enunciado solto: vem da mensagem de quem pediu. */
+.fase .pedido {
+    margin: 0 0 12px;
+}
+
+.fase .pedido-de {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 4px;
+    font-size: 0.85em;
+    opacity: 0.8;
+}
+
+.fase .pedido-ponto {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 1px solid currentColor;
+    flex: none;
+}
+
+.fase .pedido-conversa {
+    margin-top: 8px;
+    min-height: 44px;
+    padding: 4px 12px;
+    border: 1px solid currentColor;
+    border-radius: 4px;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+}
+
+.fase .pedido-conversa b {
+    margin-left: 4px;
+    padding: 0 8px;
+    border-radius: 999px;
+    background: var(--ep-acao-bg, #ffb23e);
+    color: var(--ep-acao-fg, #101218);
+    font-size: 0.85em;
+}
+
+@keyframes mesa-entra {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@media (max-width: 767px) {
+    .mesa-controles {
+        left: 8px;
+        right: 8px;
+        bottom: 8px;
+        justify-content: space-between;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mesa {
+        animation: none;
+    }
+}

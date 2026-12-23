@@ -35,7 +35,7 @@ export function comRespostasDoJogador(mensagens: readonly MensagemDeTarefa[], re
         saida.push(m);
         const escolhida = respostas[m.id];
         const resposta = escolhida ? m.respostas?.find((r) => r.id === escolhida) : undefined;
-        if (resposta) {
+        if (resposta && !mensagens.some((x) => x.id === resposta.id)) {
             saida.push({
                 id: resposta.id,
                 tarefa: m.tarefa,

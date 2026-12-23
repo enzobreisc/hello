@@ -64,6 +64,8 @@ export interface CanalProps {
     nomeDoJogador: string;
     reduzirMovimento: boolean;
     onAbrir(id: string): void;
+    /** O que o jogador já respondeu (mensagem => resposta escolhida), vindo do servidor. O canal desenha as respostas na conversa. */
+    respostas?: Readonly<Record<string, string>>;
     onResponder?(mensagemId: string, respostaId: string): void;
 }
 

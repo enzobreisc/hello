@@ -1,8 +1,9 @@
 import './canalGeral.css';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 
 import { Linhas, paragrafos, resumo, textoPlano } from '../1985/texto';
+import { comRespostasDoJogador } from '../conversa';
 import type { Anexo, CanalProps, MensagemDeTarefa } from '../tipos';
 
 const doJogador = (m: MensagemDeTarefa) => !('papel' in m.de);
@@ -42,7 +43,8 @@ function AnexoDaMensagem({ a }: { a: Anexo }) {
  * A mesa de uma época sem canal próprio ainda: uma lista de conversas e o texto aberto, com as cores e a fonte da época
  * (variáveis --ep-*). Cumpre o mesmo contrato dos canais, então a página não muda quando o canal verdadeiro chegar.
  */
-export default function CanalGeral({ era, mensagens, ativaId, lidas, novaId = null, reduzirMovimento, onAbrir, onResponder }: CanalProps) {
+export default function CanalGeral({ era, mensagens: recebidas, respostas, ativaId, lidas, novaId = null, reduzirMovimento, onAbrir, onResponder }: CanalProps) {
+    const mensagens = useMemo(() => (respostas ? comRespostasDoJogador(recebidas, respostas) : recebidas), [recebidas, respostas]);
     const ativa = mensagens.find((m) => m.id === ativaId) ?? null;
     const respondida = ativa ? mensagens.find((x) => doJogador(x) && x.respondeA === ativa.id) : undefined;
     const podeResponder = !!onResponder && !!ativa && !doJogador(ativa) && !!ativa.respostas?.length;
