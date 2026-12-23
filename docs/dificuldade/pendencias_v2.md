@@ -22,7 +22,7 @@ O que o conteúdo de `c-1` a `js-5` pede e o servidor ainda não lê, ou o corre
 | `max_chamadas_free_duplicado` | c-4 (0) | O alocador acusa `free` duplicado e `free` inválido. |
 | `max_leituras_v` | c-2 | Contador de leituras do vetor (para impor "uma passada só"); exige instrumentar o vetor de teste ou contar leituras por um proxy. |
 
-Mensagens didáticas: os erros do `erros_comuns` vêm de clang, de AddressSanitizer e do alocador do jogo. Nesta máquina não há `valgrind` nem `-fsanitize`; as soluções foram verificadas com `gcc -std=c89 -pedantic -Wall -Werror` e com o `jogo.h`. Se o corretor da v2 usar outro compilador, os textos de `padrao` precisam ser reconferidos.
+Mensagens didáticas: os erros do `erros_comuns` vêm de clang, de AddressSanitizer e do alocador do jogo. Nesta máquina não há `valgrind`; as soluções foram verificadas com `gcc -std=c89 -pedantic -Wall -Werror` e com o `jogo.h`. Se o corretor da v2 usar outro compilador, os textos de `padrao` precisam ser reconferidos.
 
 ## PHP (WebAssembly no navegador, PHP de 2000)
 
