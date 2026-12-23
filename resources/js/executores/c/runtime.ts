@@ -259,12 +259,15 @@ export class Runtime {
     };
 
     // ---------- pilha ----------
-    entrarQuadro = (n: number): number => {
+    entrarQuadro = (n: number, vars: number[]): number => {
         const novo = (this.sp - n - 16) & ~15;
         if (novo < this.pilhaMin) this.falha('Erro de memória (AddressSanitizer: stack-overflow): a pilha acabou. Uma recursão funda demais usa memória a cada chamada; troque por um laço.');
         this.sp = novo;
-        this.SH.fill(1, novo, novo + n);
-        this.U8.fill(MARCA_NOVO, novo, novo + n);
+        this.SH.fill(0, novo, novo + n);
+        for (let i = 0; i < vars.length; i += 2) {
+            this.SH.fill(1, novo + vars[i], novo + vars[i] + vars[i + 1]);
+            this.U8.fill(MARCA_NOVO, novo + vars[i], novo + vars[i] + vars[i + 1]);
+        }
         return novo;
     };
     sairQuadro = (base: number, n: number): void => {

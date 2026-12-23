@@ -138,6 +138,7 @@ interface EstadoDaFuncao {
     profundidadeDeLaco: number;
     profundidadeDeSwitch: number;
     contador: number;
+    vars: number[];
 }
 
 export class Gerador {
@@ -278,7 +279,7 @@ return {${usuarias.map((f) => `${JSON.stringify(f.nome)}:${this.nomeJs(f.nome)}`
 
     // ---------- funções ----------
     private novoEstado(f: Funcao): EstadoDaFuncao {
-        return { funcao: f, escopos: [new Map()], declaradas: [], temps: 0, frame: 0, enderecoTomado: new Set(), profundidadeDeLaco: 0, profundidadeDeSwitch: 0, contador: 0 };
+        return { funcao: f, escopos: [new Map()], declaradas: [], temps: 0, frame: 0, enderecoTomado: new Set(), profundidadeDeLaco: 0, profundidadeDeSwitch: 0, contador: 0, vars: [] };
     }
 
     private temp(): string {
@@ -323,7 +324,7 @@ return {${usuarias.map((f) => `${JSON.stringify(f.nome)}:${this.nomeJs(f.nome)}`
         if (decl) linhas.push(decl);
         if (this.st.frame > 0) {
             const n = this.st.frame;
-            linhas.push(`  const $fp=$eq(${n});`);
+            linhas.push(`  const $fp=$eq(${n},[${this.st.vars.join(',')}]);`);
             linhas.push('  try{');
             linhas.push(...prologo.map((l) => '  ' + l));
             linhas.push(...corpo.map((l) => '  ' + l));
@@ -346,6 +347,7 @@ return {${usuarias.map((f) => `${JSON.stringify(f.nome)}:${this.nomeJs(f.nome)}`
         // Um vão entre variáveis: a escrita que passa do vetor é pega.
         off += 0;
         this.st.frame = off + tam + 8;
+        this.st.vars.push(off, tam);
         return off;
     }
 
