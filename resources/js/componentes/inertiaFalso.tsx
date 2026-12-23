@@ -4,10 +4,15 @@ import { vi } from 'vitest';
 
 /** Só para os testes: um `@inertiajs/react` mínimo (Link, router, usePage e um useForm que guarda estado). */
 export const post = vi.fn();
+export const put = vi.fn();
 export const routerPost = vi.fn();
-export const props: { current: Record<string, unknown> } = { current: { jogador: null } };
+export const props: { current: Record<string, unknown> } = {
+    current: { jogador: null },
+};
 /** Erros que o próximo `post` do formulário devolve, como o servidor faria. */
-export const errosDoServidor: { current: Record<string, string> } = { current: {} };
+export const errosDoServidor: { current: Record<string, string> } = {
+    current: {},
+};
 
 export function useForm<T extends Record<string, unknown>>(inicial: T) {
     const [data, setDataEstado] = useState<T>(inicial);
@@ -17,7 +22,14 @@ export function useForm<T extends Record<string, unknown>>(inicial: T) {
         errors,
         processing: false,
         setData: (chave: keyof T, valor: unknown) => setDataEstado((d) => ({ ...d, [chave]: valor })),
-        reset: (...campos: (keyof T)[]) => setDataEstado((d) => ({ ...d, ...Object.fromEntries(campos.map((c) => [c, inicial[c]])) })),
+        reset: (...campos: (keyof T)[]) =>
+            setDataEstado((d) => ({
+                ...d,
+                ...Object.fromEntries(campos.map((c) => [c, inicial[c]])),
+            })),
+        put: (url: string) => {
+            put(url, data);
+        },
         post: (url: string, opcoes?: { onError?: () => void }) => {
             post(url, data);
             if (Object.keys(errosDoServidor.current).length > 0) {

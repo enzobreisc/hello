@@ -26,8 +26,12 @@ function mensagemDoJogador(m: MensagemDeTarefa, texto: string, nome: string): Me
  * painel de alertas e o e-mail (Correio), e o celular de plantão fica deitado na mesa (Recado).
  * Respostas e reações são estado local: o contrato só avisa o pai (onResponder) e não volta com elas.
  */
-export default function Canal2026({ mensagens, ativaId, lidas, novaId, nomeDoJogador, reduzirMovimento, onAbrir, onResponder }: CanalProps) {
-    const [respondidas, setRespondidas] = useState<Record<string, string>>({});
+export default function Canal2026({ mensagens, respostas, ativaId, lidas, novaId, nomeDoJogador, reduzirMovimento, onAbrir, onResponder }: CanalProps) {
+    const [respondidas, setRespondidas] = useState<Record<string, string>>(() => ({ ...respostas }));
+    // O servidor guarda as respostas: o que ele diz entra no estado local (recarregar a página não apaga).
+    useEffect(() => {
+        if (respostas) setRespondidas((a) => ({ ...a, ...respostas }));
+    }, [respostas]);
     const [reacoes, setReacoes] = useState<Record<string, ChaveDeReacao[]>>({});
     const [anexo, setAnexo] = useState<{ mensagemId: string; indice: number } | null>(null);
     const [digitandoId, setDigitandoId] = useState<string | null>(null);

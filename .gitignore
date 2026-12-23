@@ -1,8 +1,8 @@
 *.log
 .DS_Store
 .env
-.env.backup
-.env.production
+.env.*
+!.env.example
 .phpactor.json
 .phpunit.result.cache
 /.codex
@@ -33,3 +33,18 @@ Thumbs.db
 !/public/wasm/php/LICENCA-APACHE-2.0.txt
 !/public/wasm/php/NOTICE
 !/public/wasm/php/MANIFESTO.json
+
+# Chaves e credenciais nunca entram no git
+*.pem
+*.key
+*.p12
+*.pfx
+*.sqlite
+*.sqlite-journal
+auth.json
+credentials.json
+id_rsa
+id_ed25519
+
+__pycache__/
+*.pyc

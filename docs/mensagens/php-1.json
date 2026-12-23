@@ -1,0 +1,161 @@
+[
+  {
+    "id": "php-1-demanda",
+    "tarefa": "php-1",
+    "etapa": null,
+    "tipo": "demanda",
+    "canal": "email",
+    "de": {
+      "id": "kelly",
+      "nome": "Kelly",
+      "papel": "chefe da agência de sites",
+      "cor": "#E57AC0"
+    },
+    "assunto": "Fale conosco do Dr. Fausto (pra ontem)",
+    "corpo": "{nome},\n\nPrimeiro serviço da casa nova: o \"Fale conosco\" da **Transportadora Rodovalho**. O visitante digita o nome e a página responde `<h1>hello, NOME</h1>`.\n\nO Dr. Fausto quer \"um site com tudo\". Hoje ele ganha um formulário que funciona. O nome que a pessoa digita **não pode virar HTML**.\n\nÉ pra ontem.\nKelly",
+    "anexos": [
+      {
+        "tipo": "arquivo",
+        "titulo": "hello.php",
+        "tamanho": "1 KB"
+      }
+    ],
+    "hora": "seg, 14 de agosto",
+    "pedido": "Faça o hello.php cumprimentar quem preencheu o formulário com <h1>hello, NOME</h1>, sem deixar o nome virar HTML.",
+    "respostas": [
+      {
+        "id": "php-1-demanda-r1",
+        "texto": "Recebido. Hoje ele cumprimenta.",
+        "tom": "seco"
+      },
+      {
+        "id": "php-1-demanda-r2",
+        "texto": "Pra ontem eu não consigo, mas pra hoje sim.",
+        "tom": "brincalhao"
+      },
+      {
+        "id": "php-1-demanda-r3",
+        "texto": "NOME é o que a pessoa digitou, sem tirar nada?",
+        "tom": "curioso"
+      }
+    ]
+  },
+  {
+    "id": "php-1-e1",
+    "tarefa": "php-1",
+    "etapa": 1,
+    "tipo": "conversa",
+    "canal": "mensageiro",
+    "de": {
+      "id": "tico",
+      "nome": "Tico",
+      "papel": "webdesigner das animações",
+      "cor": "#D7E36A"
+    },
+    "corpo": "fiz o fundo com GIF de caminhãozinho andando\nmas digitei \"  Tico  \" e o cumprimento ficou com buraco dos dois lados\ne quando envia, o formulário some. o visitante quer mandar de novo!",
+    "hora": "00:12",
+    "pedido": "Cumprimente quem digitou o nome, sem os espaços das pontas, e mantenha o formulário na página depois do envio.",
+    "respostas": [
+      {
+        "id": "php-1-e1-r1",
+        "texto": "Buraco tapado. O caminhão pode continuar.",
+        "tom": "brincalhao"
+      },
+      {
+        "id": "php-1-e1-r2",
+        "texto": "O formulário volta junto, prometo.",
+        "tom": "caloroso"
+      }
+    ]
+  },
+  {
+    "id": "php-1-e2",
+    "tarefa": "php-1",
+    "etapa": 2,
+    "tipo": "cobranca",
+    "canal": "email",
+    "de": {
+      "id": "fausto",
+      "nome": "Dr. Fausto Rodovalho",
+      "papel": "dono de transportadora, cliente",
+      "cor": "#E0D2A8"
+    },
+    "assunto": "Site cumprimentando a vírgula",
+    "corpo": "Prezado(a) programador(a),\n\nApertei ENVIAR sem escrever nada e a página me cumprimentou com \"hello,\" e uma vírgula sozinha. Depois minha secretária, a Dona Conceição, digitou o nome dela e saiu \"Concei\" e um quadradinho.\n\nUm site com tudo precisa de acento.\n\nDr. Fausto Rodovalho\nTransportadora Rodovalho, desde 1971",
+    "hora": "09:40",
+    "pedido": "Escreva <p>Escreva o seu nome.</p> quando o campo vier vazio, só com espaços ou ausente, sem aviso do PHP, e deixe os acentos inteiros.",
+    "respostas": [
+      {
+        "id": "php-1-e2-r1",
+        "texto": "Dr. Fausto, a Dona Conceição vai sair inteira.",
+        "tom": "caloroso"
+      },
+      {
+        "id": "php-1-e2-r2",
+        "texto": "Vazio, espaço e campo sumido: entendido.",
+        "tom": "seco"
+      },
+      {
+        "id": "php-1-e2-r3",
+        "texto": "O senhor apertou sem querer ou estava testando?",
+        "tom": "curioso"
+      }
+    ]
+  },
+  {
+    "id": "php-1-e3",
+    "tarefa": "php-1",
+    "etapa": 3,
+    "tipo": "urgencia",
+    "canal": "irc",
+    "de": {
+      "id": "rubao",
+      "nome": "Rubão",
+      "papel": "dono do provedor, mentor",
+      "cor": "#F2A65A"
+    },
+    "corpo": "ENTROU ALGUÉM! E ESSE ALGUÉM DIGITOU <b>ADMIN</b> NO NOME!\nA PÁGINA DO FAUSTO FICOU EM NEGRITO ATÉ O RODAPÉ\noutro mandou um nome com aspas e saiu do campo. outro colou um nome de 4 mil letras\nNA BBS ERA SÓ TEXTO, MEU AMIGO. AQUI O TEXTO VIRA PÁGINA.",
+    "hora": "01:03",
+    "urgencia": "alta",
+    "pedido": "Faça qualquer nome, com etiqueta, aspas ou mais de 50 caracteres, sair como texto e cortado em 50, sem alterar a página.",
+    "respostas": [
+      {
+        "id": "php-1-e3-r1",
+        "texto": "Entrou alguém, mas não sai mudando nada.",
+        "tom": "confiante"
+      },
+      {
+        "id": "php-1-e3-r2",
+        "texto": "Valeu o aviso, Rubão. Vou fechar.",
+        "tom": "caloroso"
+      }
+    ]
+  },
+  {
+    "id": "php-1-fim",
+    "tarefa": "php-1",
+    "etapa": null,
+    "tipo": "elogio",
+    "canal": "mensageiro",
+    "de": {
+      "id": "kelly",
+      "nome": "Kelly",
+      "papel": "chefe da agência de sites",
+      "cor": "#E57AC0"
+    },
+    "corpo": "testei com tudo: etiqueta, aspas, a Dona Conceição e o nome do Tico com 300 letras\nnada mudou a página. o Fausto mandou um e-mail de agradecimento em caixa alta\nfoi pra ontem mesmo. gostei.",
+    "hora": "10:25",
+    "respostas": [
+      {
+        "id": "php-1-fim-r1",
+        "texto": "Valeu, Kelly. Pode mandar o próximo.",
+        "tom": "caloroso"
+      },
+      {
+        "id": "php-1-fim-r2",
+        "texto": "Caixa alta de agradecimento conta?",
+        "tom": "brincalhao"
+      }
+    ]
+  }
+]

@@ -4,11 +4,13 @@
 Uso:  python3 docs/mensagens/validar.py [pasta]
 Sai com código 1 se houver erro. Avisos não reprovam.
 
-Confere, para as 15 tarefas da versão 1 (asm-1..5, sql-1..5, md-1..5), `abertura.json` e `pontes.json`:
+Confere, para as 15 tarefas da versão 1 (asm-1..5, sql-1..5, md-1..5), as da versão 2 já escritas (c-1..5, php-1..5),
+`abertura.json` e `pontes.json`:
 - esquema de `MensagemDeTarefa` (resources/js/canais/tipos.ts): campos, tipos, anexos, respostas;
 - remetentes: cada `de` é idêntico ao elenco oficial da época (nome, papel e cor), e os personagens que
   também aparecem em docs/dialogos/ têm o mesmo nome e a mesma cor lá;
-- canais por época: 1985 memorando, bilhete, telefone; 2005 email, mensageiro; 2026 chat, celular, email, alerta;
+- canais por época: 1985 memorando, bilhete, telefone; 1989 memorando, fax, bbs, telefone, bilhete, listagem;
+  2000 email, mensageiro, irc; 2005 email, mensageiro; 2026 chat, celular, email, alerta;
 - estrutura de cada tarefa: demanda, 3 mensagens de etapa (1, 2 e 3, cada uma com `pedido`) e fechamento,
   nessa ordem; o desafio (-5) abre como situação urgente;
 - o `pedido` de cada mensagem traz as âncoras do enunciado e dos testes (docs/tarefas.v2.json);
@@ -34,7 +36,10 @@ sys.argv = _argv
 ANACRONISMOS, PESSOAS_REAIS, termo_no_texto = _dlg.ANACRONISMOS, _dlg.PESSOAS_REAIS, _dlg.termo_no_texto
 
 TAREFAS_V1 = [f"{p}-{i}" for p in ("asm", "sql", "md") for i in range(1, 6)]
-ERA_DA_TAREFA = {"asm": 1985, "sql": 2005, "md": 2026}
+# Versão 2: entram aqui conforme as conversas são escritas (js ainda não existe).
+TAREFAS_V2 = [f"{p}-{i}" for p in ("c", "php") for i in range(1, 6)]
+TAREFAS = TAREFAS_V1 + TAREFAS_V2
+ERA_DA_TAREFA = {"asm": 1985, "c": 1989, "php": 2000, "sql": 2005, "md": 2026}
 PONTES = ("ponte_asm_sql", "ponte_sql_md")
 
 TIPOS = {"demanda", "cobranca", "resposta", "elogio", "urgencia", "conversa"}
@@ -42,6 +47,8 @@ TONS = {"caloroso", "seco", "brincalhao", "curioso", "humilde", "confiante"}
 URGENCIAS = {"baixa", "normal", "alta"}
 CANAIS = {
     1985: {"memorando", "bilhete", "telefone"},
+    1989: {"memorando", "fax", "bbs", "telefone", "bilhete", "listagem"},
+    2000: {"email", "mensageiro", "irc"},
     2005: {"email", "mensageiro"},
     2026: {"chat", "celular", "email", "alerta"},
 }
@@ -59,6 +66,19 @@ ELENCO = {
         R("naldo", "Naldo", "colega de laboratório", "#7FB8E6"),
         R("zilda", "Dona Zilda Brandão", "produtora, cliente", "#F08FB0"),
         R("tadeu", "Seu Tadeu", "dono da loja de componentes", "#D9825B"),
+    ],
+    1989: [
+        R("orestes", "Seu Orestes", "chefe do CPD do banco", "#D6A15E"),
+        R("vania", "Vânia", "monitora do laboratório, mentora", "#A8D8B9"),
+        R("beto", "Beto", "colega de laboratório", "#E6A0E0"),
+        R("nair", "Dona Nair", "dona da padaria, presidente de mesa", "#E8857A"),
+    ],
+    2000: [
+        R("kelly", "Kelly", "chefe da agência de sites", "#E57AC0"),
+        R("tico", "Tico", "webdesigner das animações", "#D7E36A"),
+        R("fausto", "Dr. Fausto Rodovalho", "dono de transportadora, cliente", "#E0D2A8"),
+        R("rubao", "Rubão", "dono do provedor, mentor", "#F2A65A"),
+        R("hello", "Hello", "o PC", "#8AA6FF"),
     ],
     2005: [
         R("marlene", "Dona Marlene", "dona da loja, chefe", "#7CCB8A"),
@@ -90,6 +110,16 @@ A = {
     ("asm-4", None): ["FAT", "AX"], ("asm-4", 1): ["120", "pilha"], ("asm-4", 2): ["0! = 1", "8! = 40320"], ("asm-4", 3): ["0FFFFh", "maior que 8"],
     ("asm-5", None): ["ROCK IN RIO 85", "TOTAL: 65000", "ORDENS: 120"], ("asm-5", 1): ["três linhas", "invertido"],
     ("asm-5", 2): ["sem vendas", "zero bandas"], ("asm-5", 3): ["ERRO", "2.500"],
+    ("c-1", None): ["incluir", "sem nunca perder"], ("c-1", 1): ["dobrar", "dez mil"],
+    ("c-1", 2): ["realloc falha", "como estava"], ("c-1", 3): ["liberar", "tirar_ultimo", "um quarto", "sem chamar o realloc"],
+    ("c-2", None): ["a + b", "uma vez"], ("c-2", 1): ["repetidos"], ("c-2", 2): ["vazia", "um item", "negativos e zeros"],
+    ("c-2", 3): ["int", "cem mil", "1 segundo"],
+    ("c-3", None): ["só trocando ponteiros", "nenhum nó"], ("c-3", 1): ["3, 2, 1", "nenhum nó novo"],
+    ("c-3", 2): ["vazia", "um nó", "dois nós"], ("c-3", 3): ["um milhão", "sem recursão", "ciclo", "NULL"],
+    ("c-4", None): ["dois erros", "limpar"], ("c-4", 1): ["free", "nome"], ("c-4", 2): ["vazia", "nome NULL", "cem mil"],
+    ("c-4", 3): ["limpar_seguro", "duas vezes", "remover"],
+    ("c-5", None): ["maior para o menor", "nenhum bloco vivo"], ("c-5", 1): ["apuração de exemplo", "ler_urnas", "nenhum bloco vivo"],
+    ("c-5", 2): ["urna invalida", "sem memoria", "texto vazio", "repetidos"], ("c-5", 3): ["extremos", "cem mil", "separadores"],
     ("sql-1", None): ["pedidos", "itens", "preço pago"], ("sql-1", 1): ["chaves estrangeiras", "preço pago"],
     ("sql-1", 2): ["quantidade", "situação", "centavo"], ("sql-1", 3): ["apagar", "índices"],
     ("sql-2", None): ["março", "nome", "pedidos", "total"], ("sql-2", 1): ["pedido em dobro"],
@@ -111,9 +141,23 @@ A = {
     ("md-5", None): ["hello.md", "plano", "permissões", "revisão", "avaliação", "fora do escopo"],
     ("md-5", 1): ["plano", "permissões", "revisão", "avaliação"], ("md-5", 2): ["17:46", "package-lock.json", "migrar"],
     ("md-5", 3): ["18:00", "tokens sobrando"],
+    ("php-1", None): ["hello, NOME", "HTML"], ("php-1", 1): ["espaços", "formulário"],
+    ("php-1", 2): ["Escreva o seu nome.", "vazio", "ausente", "acentos"], ("php-1", 3): ["etiqueta", "aspas", "50"],
+    ("php-2", None): ["crypt", "sessão", "painel.php"], ("php-2", 1): ["hash", "senha errada"],
+    ("php-2", 2): ["mesma", "não existe", "campos vazios", "campos ausentes", "hash vazio"],
+    ("php-2", 3): ["5 falhas", "15 minutos", "sair.php"],
+    ("php-3", None): ["10 por página", "mais novo", "código"], ("php-3", 1): ["nome", "texto", "script"],
+    ("php-3", 2): ["<br />", "&", "Ninguém escreveu ainda."], ("php-3", 3): ["POST", "vazios", "500", "pagina"],
+    ("php-4", None): ["cliente", "valor", "comando SQL"], ("php-4", 1): ["' OR '1'='1"],
+    ("php-4", 2): ["D'Ávila", "barra invertida", "Informe o cliente.", "ausente"],
+    ("php-4", 3): ["numero", "total", "genérica"],
+    ("php-5", None): ["?acao=", "cadastro", "login", "pedidos", "livro", "sair"],
+    ("php-5", 1): ["cadastro", "painel", "livro"],
+    ("php-5", 2): ["?acao=entrar", "campos ausentes", "404", "Página não encontrada."],
+    ("php-5", 3): ["sessão", "sair", "ISO-8859-1"],
 }
 
-MARCAS = ["whatsapp", "slack", "msn", "messenger", "outlook", "gmail", "google", "facebook", "twitter", "microsoft",
+MARCAS = ["icq", "mirc", "aol", "netscape", "internet explorer", "whatsapp", "slack", "msn", "messenger", "outlook", "gmail", "google", "facebook", "twitter", "microsoft",
           "windows", "chatgpt", "copilot", "github", "openai", "claude", "gemini", "ibm", "apple", "orkut", "skype"]
 GENERO_TEXTO = re.compile(r"\bbem-vind[oa]\b", re.I)
 GENERO_JOGADOR = re.compile(r"\b(obrigado|obrigada|bem-vindo|bem-vinda)\b", re.I)
@@ -239,7 +283,10 @@ def validar_mensagem(arq, tarefa, m, ids, r):
     for x in m.get("respostas", []) or []:
         for g in GENERO_JOGADOR.findall(x.get("texto", "")):
             r.erro(arq, f"{mid}: resposta do jogador com '{g}' (gênero marcado); use 'valeu' ou similar")
-    for ph in re.findall(r"\{[^}]*\}", tx):
+    # Chave em código-fonte (C, por exemplo) não é marcador: confere só o texto que a tela substitui.
+    sem_codigo = "\n".join([str(m.get(k, "")) for k in ("assunto", "corpo", "pedido")]
+                           + [x.get("texto", "") for x in m.get("respostas", []) or []])
+    for ph in re.findall(r"\{[^}]*\}", sem_codigo):
         if ph != "{nome}":
             r.erro(arq, f"{mid}: marcador desconhecido {ph} (só {{nome}})")
     # anexos
@@ -397,7 +444,7 @@ def conferir_historia(r):
                 continue
             if p["nome"] not in texto and p["nome"].replace("Profa. ", "") not in texto:
                 r.erro("historia.md", f"não cita {p['nome']} ({era})")
-    for tid in TAREFAS_V1:
+    for tid in TAREFAS:
         if f"`{tid}`" not in texto:
             r.erro("historia.md", f"não traz o motivo da tarefa {tid}")
 
@@ -413,7 +460,7 @@ def main():
     else:
         r.aviso("tarefas.v2.json", "não achei; âncoras não conferidas contra o enunciado")
     n_msgs = 0
-    for tid in TAREFAS_V1:
+    for tid in TAREFAS:
         p = PASTA / f"{tid}.json"
         if not p.exists():
             r.erro(f"{tid}.json", "arquivo não existe")
@@ -449,7 +496,7 @@ def main():
         print("aviso:", a)
     for e in r.erros:
         print("ERRO:", e)
-    print(f"{len(TAREFAS_V1)} tarefas, {n_msgs} mensagens, {len(r.erros)} erros, {len(r.avisos)} avisos")
+    print(f"{len(TAREFAS)} tarefas, {n_msgs} mensagens, {len(r.erros)} erros, {len(r.avisos)} avisos")
     return 1 if r.erros else 0
 
 

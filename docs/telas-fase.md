@@ -4,6 +4,16 @@
 
 A página `Fase` (`resources/js/paginas/Fase.tsx`) serve as três fases da versão 1 com um hook (`fase/useJogo.ts`) e um layout por época: `LayoutAssembly` (1985), `LayoutSql` (2005) e `LayoutIa` (2026). Cores, fontes e medidas vêm de `design/epocas/*.css` (variáveis `--ep-*`); só o CSS de composição está em `resources/js/fase/fase.css`.
 
+## A mesa (direção v2)
+
+A demanda chega pela mesa da época (`canais/<ano>`, escolhida por `canais/registro.ts`; época sem canal usa `canais/geral`). `fase/mesa/useMesa.ts` guarda o estado e `MesaDaEra` é a camada de tela cheia, com só dois controles no canto: o nome do jogador (editável) e o botão que leva ao código.
+
+- Ao abrir a fase: abertura (fase 1) ou ponte (demais), em grupos por época; depois a demanda da tarefa, com a animação de chegada do canal. `Esc` ou o botão seguem adiante.
+- Dentro da fase, o enunciado vem do `pedido` da última mensagem recebida (a demanda inteira fica em "A demanda inteira"), com "Abrir a conversa" e a contagem de não lidas.
+- Ao vencer uma etapa, a resposta da tentativa traz a mensagem seguinte; ao concluir, o fechamento. Os dois chegam como aviso com o desenho da época (`Notificacao`), e "Ler" abre a mesa nela.
+- A mesa aberta deixa o código `inert` por baixo. `prefers-reduced-motion` troca as animações por um fade.
+- Sem arquivo de mensagens, a página mostra o enunciado de sempre.
+
 ## O que a página faz
 
 - **Enunciado e história:** `enunciado` sempre à vista, `historia` numa seção recolhida.
