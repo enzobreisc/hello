@@ -57,9 +57,11 @@ describe('modelo do canal de 1989', () => {
     });
 
     it('sabe se a mensagem foi respondida e marca os selos', () => {
-        const resposta = m({ id: 'r', de: voce, corpo: 'Pode deixar!' });
+        const resposta = m({ id: 'c-9-demanda-r2', respondeA: base.id, de: voce, corpo: 'Pode deixar!' });
         expect(respondida(base, [base, resposta])).toBe('c-9-demanda-r2');
         expect(respondida(base, [base])).toBeNull();
+        // texto igual sem respondeA não conta
+        expect(respondida(base, [base, m({ id: 'x', de: voce, corpo: 'Pode deixar!' })])).toBeNull();
         expect(selo(base, new Set())).toBe('novo');
         expect(selo(base, new Set([base.id]))).toBe('lido');
         expect(selo(resposta, new Set())).toBe('seu');

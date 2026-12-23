@@ -2,7 +2,6 @@ import { useCallback, useMemo, useState } from 'react';
 
 import type { MensagemDeTarefa } from '../../tipos';
 import Canal1989 from '../Canal1989';
-import { papelDa } from '../modelo';
 import Notificacao1989 from '../Notificacao1989';
 
 // As conversas de verdade, de docs/mensagens/c-*.json.
@@ -29,7 +28,8 @@ export default function Bancada() {
     const ultima = base[pedidas - 1];
 
     const [chegadas, setChegadas] = useState(tudo ? base.length : pedidas);
-    const [respostas, setRespostas] = useState<MensagemDeTarefa[]>([]);
+    // Como no jogo: o servidor guarda só mensagem => resposta escolhida, e o canal monta a resposta na conversa.
+    const [respostas, setRespostas] = useState<Record<string, string>>({});
     const [ativaId, setAtivaId] = useState<string | null>(abrirInicial);
     const [lidas, setLidas] = useState<Set<string>>(
         () => new Set(tudo ? [...base.slice(0, -2).map((m) => m.id), ...(abrirInicial ? [abrirInicial] : [])] : base.slice(0, pedidas - 1).map((m) => m.id)),
@@ -40,14 +40,7 @@ export default function Bancada() {
     const [nome, setNome] = useState('Ana');
     const [recolhido, setRecolhido] = useState(false);
 
-    // As respostas do jogador entram logo depois da mensagem que responderam.
-    const mensagens = useMemo(() => {
-        const lista: MensagemDeTarefa[] = [];
-        for (const m of base.slice(0, chegadas)) {
-            lista.push(m, ...respostas.filter((r) => r.id.startsWith(`${m.id}:`)));
-        }
-        return lista;
-    }, [base, chegadas, respostas]);
+    const mensagens = useMemo(() => base.slice(0, chegadas), [base, chegadas]);
 
     const abrir = useCallback((id: string) => {
         setAtivaId(id);
@@ -55,21 +48,14 @@ export default function Bancada() {
         setAviso((a) => (a === id ? null : a));
     }, []);
 
-    const responder = useCallback(
-        (mensagemId: string, respostaId: string) => {
-            const m = base.find((x) => x.id === mensagemId);
-            const r = m?.respostas?.find((x) => x.id === respostaId);
-            if (!m || !r) return;
-            const hora = new Date().toTimeString().slice(0, 5);
-            const canal = papelDa(m) === 'bbs' ? 'bbs' : 'bilhete';
-            setRespostas((rs) => [...rs, { id: `${m.id}:${r.id}`, tarefa: m.tarefa, etapa: m.etapa, tipo: 'resposta', canal, de: { id: 'voce', nome }, corpo: r.texto, hora }]);
-        },
-        [base, nome],
-    );
+    // A primeira resposta vale, como no servidor.
+    const responder = useCallback((mensagemId: string, respostaId: string) => {
+        setRespostas((rs) => (rs[mensagemId] ? rs : { ...rs, [mensagemId]: respostaId }));
+    }, []);
 
     const reiniciar = (lista = base) => {
         setChegadas(1);
-        setRespostas([]);
+        setRespostas({});
         setAtivaId(null);
         setLidas(new Set());
         setNovaId(lista[0]?.id ?? null);
@@ -96,6 +82,7 @@ export default function Bancada() {
                 novaId={novaId}
                 nomeDoJogador={nome}
                 reduzirMovimento={reduzir}
+                respostas={respostas}
                 onAbrir={abrir}
                 onResponder={responder}
             />

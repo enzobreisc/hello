@@ -1,17 +1,13 @@
 import './canal1989.css';
 
 import { resumo } from '../1985/texto';
-import type { MensagemDeTarefa } from '../tipos';
+import type { NotificacaoProps as NotificacaoComum } from '../tipos';
 import { type Papel, chegadaDo, comNome, horaCurta, papelDa, remetente } from './modelo';
 import { carimboDa } from './papeis';
 
-export interface NotificacaoProps {
-    mensagem: MensagemDeTarefa;
-    reduzirMovimento: boolean;
-    /** Nome do jogador, para trocar `{nome}` no resumo. */
+/** O contrato comum dos avisos, mais o nome do jogador (opcional) para trocar `{nome}` quando a mensagem vem crua. */
+export interface NotificacaoProps extends NotificacaoComum {
     nomeDoJogador?: string;
-    onAbrir(id: string): void;
-    onFechar?(): void;
 }
 
 const CHAMADA: Record<Papel, { titulo: string; acao: string }> = {

@@ -1,8 +1,9 @@
 import './canal1989.css';
 
-import { type ReactNode, useEffect, useRef, useState } from 'react';
+import { type ReactNode, useEffect, useMemo, useRef, useState } from 'react';
 
 import { resumo, textoPlano } from '../1985/texto';
+import { comRespostasDoJogador } from '../conversa';
 import type { CanalProps, MensagemDeTarefa } from '../tipos';
 import { type Chegada, type Papel, NOME_DO_PAPEL, chegadaDo, comNome, diaDa, doJogador, horaDaPilha, papelDa, remetente, respondida, selo } from './modelo';
 import { Caneca, Disquetes, Fax, Folhinha, IconeDoPapel, Impressora, Modem, Pc, Telefone, type TelaDoPc } from './objetos';
@@ -42,7 +43,22 @@ export function telaDoPc(mensagens: readonly MensagemDeTarefa[], ativa: Mensagem
 }
 
 /** A mesa do dev em 1989: o PC com o modem, o fax, o telefone, a impressora e a pilha do que chegou. */
-export default function Canal1989({ mensagens, ativaId, lidas, novaId = null, nomeDoJogador, reduzirMovimento, onAbrir, onResponder }: CanalProps) {
+export default function Canal1989({
+    mensagens: recebidas,
+    respostas,
+    ativaId,
+    lidas,
+    novaId = null,
+    nomeDoJogador,
+    reduzirMovimento,
+    onAbrir,
+    onResponder,
+}: CanalProps) {
+    // A resposta escolhida entra na conversa logo depois da mensagem (no terminal, se foi pela BBS; no envelope, nos outros casos).
+    const mensagens = useMemo(
+        () => (respostas ? comRespostasDoJogador(recebidas, respostas, nomeDoJogador) : recebidas),
+        [recebidas, respostas, nomeDoJogador],
+    );
     const ativa = mensagens.find((m) => m.id === ativaId) ?? null;
     const nova = mensagens.find((m) => m.id === novaId) ?? null;
     const papelNovo = nova ? papelDa(nova) : null;

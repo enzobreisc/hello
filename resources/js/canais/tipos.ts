@@ -36,6 +36,19 @@ export interface MensagemDeTarefa {
     pedido?: string;
     /** Respostas opcionais do jogador. Mudam só o tom da conversa. */
     respostas?: { id: string; texto: string; tom: string }[];
+    /**
+     * A mensagem que esta responde, pelo id. Na resposta do jogador (`de.id === 'voce'`) é a mensagem do remetente, e o
+     * `id` dela é o da resposta escolhida. Na réplica do remetente é o id da resposta do jogador: ela só existe para quem a escolheu.
+     */
+    respondeA?: string;
+}
+
+/** O aviso curto de mensagem nova que cada época desenha (uma tira de formulário, um balão de janela, uma notificação). */
+export interface NotificacaoProps {
+    mensagem: MensagemDeTarefa;
+    reduzirMovimento: boolean;
+    onAbrir(id: string): void;
+    onFechar?(): void;
 }
 
 export interface CanalProps {
@@ -51,6 +64,8 @@ export interface CanalProps {
     nomeDoJogador: string;
     reduzirMovimento: boolean;
     onAbrir(id: string): void;
+    /** O que o jogador já respondeu (mensagem => resposta escolhida), vindo do servidor. O canal desenha as respostas na conversa. */
+    respostas?: Readonly<Record<string, string>>;
     onResponder?(mensagemId: string, respostaId: string): void;
 }
 

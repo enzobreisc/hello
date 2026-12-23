@@ -1,3 +1,4 @@
+import { preencherNome } from '../conversa';
 import type { MensagemDeTarefa, Remetente } from '../tipos';
 
 /** O objeto que representa a mensagem na mesa de 1989. */
@@ -48,16 +49,11 @@ export function chegadaDo(papel: Papel, reduzirMovimento: boolean): Chegada {
     return reduzirMovimento ? 'fade' : CHEGADA[papel];
 }
 
-/** A mensagem já foi respondida: depois dela veio uma mensagem do jogador com o texto de uma das respostas. */
+/** A mensagem já foi respondida: na conversa há uma resposta do jogador (`respondeA` aponta para ela). Devolve o id da resposta. */
 export function respondida(m: MensagemDeTarefa, mensagens: readonly MensagemDeTarefa[]): string | null {
     if (!m.respostas?.length) return null;
-    const i = mensagens.findIndex((x) => x.id === m.id);
-    for (const depois of mensagens.slice(i + 1)) {
-        if (!doJogador(depois.de)) continue;
-        const r = m.respostas.find((r) => r.texto.trim() === depois.corpo.trim());
-        if (r) return r.id;
-    }
-    return null;
+    const resposta = mensagens.find((x) => doJogador(x.de) && x.respondeA === m.id && m.respostas!.some((r) => r.id === x.id));
+    return resposta?.id ?? null;
 }
 
 /** Nome curto do objeto, para rótulos e leitores de tela. */
@@ -75,9 +71,9 @@ export function selo(m: MensagemDeTarefa, lidas: ReadonlySet<string>): 'novo' | 
     return lidas.has(m.id) ? 'lido' : 'novo';
 }
 
-/** Troca `{nome}` pelo nome do jogador. Só no texto da mensagem, nunca dentro de anexo de código. */
+/** Troca `{nome}` (e `{jogador}`) pelo nome do jogador. Só no texto da mensagem, nunca dentro de anexo de código. */
 export function comNome(texto: string, nome: string): string {
-    return texto.replaceAll('{nome}', nome.trim() || 'Você');
+    return preencherNome(texto, nome.trim() || 'Você');
 }
 
 /** Só a hora, sem a data: "qua, 20 de dezembro · 09:12" vira "09:12"; uma data sozinha fica como está. */

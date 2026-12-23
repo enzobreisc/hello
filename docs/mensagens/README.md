@@ -28,6 +28,7 @@ O `pedido` de cada mensagem é **uma frase** que diz o que fazer e bate com o en
 
 ## Convenções
 
+- `{nome}` e `{jogador}` são o nome do jogador (editável; sem nome, "Dev"). O front troca os dois.
 - `{nome}` é o nome do jogador (editável). Só aparece em memorandos e e-mails formais. Nada que fale pelo jogador marca gênero.
 - `hora` é `"09:12"` ou `"ter, 3 de maio"`. Em `md-5` é a hora do relógio do **simulado**.
 - Texto: `**negrito**`, `` `código` `` e quebra de linha. No mensageiro, a primeira linha é "Fulano diz:".
@@ -42,3 +43,17 @@ python3 docs/mensagens/validar.py
 ```
 
 Sai com código 1 se houver erro. Confere as 15 tarefas da versão 1 e as de C (1989); as outras da versão 2 entram em `TAREFAS_V2` quando forem escritas. Confere esquema, remetentes contra o elenco oficial (e contra `docs/dialogos/`), canais por época, a estrutura de cinco mensagens, as âncoras do `pedido`, anacronismo, marcas e pessoas reais, emoji, tamanho e gênero das respostas.
+
+## Como a fase usa as mensagens
+
+- **Servidor** (`app/Jornada/Mensagens`): `CarregadorDeMensagens` lê e valida o arquivo (arquivo ausente ou quebrado vira "sem mesa" e a fase usa o enunciado); `EntregaDeMensagens` decide o que já chegou. A demanda e a `-e1` chegam juntas, a `-eN` quando a etapa N-1 passa, o fechamento só com a tarefa concluída. O que não chegou não sai do servidor: nem na página (`mesa`), nem na resposta de uma tentativa (`mensagens`).
+- **Campos que saem**: só os do contrato (lista fixa). O `svg` de anexo `imagem` é ignorado no servidor.
+- **Abertura e pontes**: a abertura abre a primeira fase; a ponte (`pontes.json`) abre a fase seguinte. A ponte se divide em grupos por época (canal exclusivo de uma época define a época; `email` herda a da mensagem anterior), e cada grupo usa o canal da sua época.
+- **Lidas e respostas**: tabela `estado_de_mensagens` (`POST /mensagens/lidas`, `POST /mensagens/{id}/resposta`). A primeira resposta vale. O nome do jogador fica em `jogadores.nome` (`PATCH /jogador/nome`).
+
+## `respondeA`
+
+Campo opcional de `MensagemDeTarefa`: o id da mensagem que esta responde.
+
+- Resposta do jogador (montada pelo front, nunca vem do arquivo): `id` igual ao da resposta escolhida e `respondeA` igual ao id da mensagem do remetente.
+- **Réplica do remetente** (vem do arquivo, opcional): `respondeA` é o id de uma resposta do jogador (`<mensagem>-r2`). Ela só chega a quem escolheu essa resposta, logo depois da escolha (ou no fechamento, se tiver `etapa` ou for depois da demanda). É assim que a resposta muda só o tom: o resultado nunca muda. Nenhum arquivo traz réplicas ainda, e `validar.py` ainda não conhece o campo (acrescente `respondeA` em `chaves`).

@@ -6,7 +6,7 @@ A versão 1 do jogo tem três épocas: **1985 (Assembly), 2005 (SQL) e 2026 (Age
 
 ## 1. A história em uma página
 
-**Premissa.** Você é um(a) dev. O jogo mostra a sua mesa de trabalho em seis momentos da programação no Brasil, e em todos eles o primeiro arquivo que você cria se chama `hello`. Só a extensão muda: `.asm`, `.c`, `.php`, `.sql`, `.js`, `.md`. Quem atravessa as épocas com você é o **Hello**, o próprio PC, que acorda em 1985 dizendo a quantidade de memória que tem e, vinte e um anos depois, já está oferecendo explicação sem ninguém pedir.
+**Premissa.** Você é um(a) dev. O jogo mostra a sua mesa de trabalho em seis momentos da programação no Brasil, e em todos eles o primeiro arquivo que você cria se chama `hello`. Só a extensão muda: `.asm`, `.c`, `.php`, `.sql`, `.js`, `.md`. Quem atravessa as épocas com você é o **Hello**, o próprio PC, que acorda em 1985 dizendo a quantidade de memória que tem e, quarenta e um anos depois, já está oferecendo explicação sem ninguém pedir.
 
 **O que o jogador quer.** Ser levado a sério. Em 1985 é só uma pessoa com um caderno de Assembly e nenhuma máquina; em 2026 é quem decide o que o agente pode e não pode fazer. O que ele quer o tempo todo é **ter o nome na linha de baixo do trabalho**: assinar algo que roda, que não estraga o que não é dele e que alguém abre sem medo.
 
@@ -40,7 +40,7 @@ A perspectiva é a da mesa do(a) dev. Nada é narrado de fora: **tudo chega pelo
 
 - **Onde:** o laboratório de computação de uma universidade em São Paulo, com um XT nacional e a mesa do fundo, a que tem goteira. Jan a dez de 1985.
 - **O que o jogador quer:** ter acesso à máquina. Ele chega com um caderno e uma ideia, sem computador em casa, e a professora o deixa entrar porque anotou cada registrador na margem.
-- **O que está em jogo:** o laboratório faz serviço de fora para a **Dona Zilda**, produtora de uma bilheteria que acabou de passar pelo Rock in Rio. Ela comprou um micro e não sabe usá-lo. Se o programa errar um total, o patrocinador dela descobre.
+- **O que está em jogo:** o laboratório faz serviço de fora para a **Dona Zilda**, produtora da bilheteria do Rock in Rio, que em janeiro ainda está acontecendo. Ela comprou um micro e não sabe usá-lo. Se o programa errar um total, o patrocinador dela descobre.
 - **A mesa:** formulário contínuo, carimbo de protocolo, bilhete adesivo, telefone com ligação a cobrar, DEBUG na tela verde.
 - **O fio da vez:** Hello acorda com 256K e é, ao mesmo tempo, a ferramenta e o nome do arquivo. Ele fala em caixa alta, como prompt.
 - **Fim da época:** Dalva dá ao jogador uma folha do caderno dela, "existe" de um lado, "versão 2, anotada" do outro. O laboratório troca de máquina.
@@ -79,7 +79,7 @@ A perspectiva é a da mesa do(a) dev. Nada é narrado de fora: **tudo chega pelo
 
 ### 2026: o agente que pergunta se quer que explique (Agentes de IA) · versão 1
 
-- **Onde:** o escritório de um time de produto em Belo Horizonte, luz de LED e uma tela de reunião, sexta-feira de dezembro de 2026, das 17:40 às 18:30.
+- **Onde:** o escritório de um time de produto em Belo Horizonte, luz de LED e uma tela de reunião, sexta-feira de dezembro de 2026, das 17:40 às 18:30 (as mensagens de boas-vindas chegam antes, às 17:30).
 - **O que o jogador quer:** ser quem decide. Aqui ele digita menos, lê mais e escolhe o que fica.
 - **O que está em jogo:** o login parou, o cliente apresenta às 18:00 e quatro agentes precisam de partes que não se atropelam. No meio do caminho, um comentário de fora manda enviar o `.env`.
 - **A mesa:** notebook, segundo monitor, fones, planta, café; o chat com canais e fios, o celular, o e-mail resumido, o painel de alertas.
@@ -93,7 +93,7 @@ A perspectiva é a da mesa do(a) dev. Nada é narrado de fora: **tudo chega pelo
 | 1985 | 256K | CAIXA ALTA de prompt | Ninguém se impressiona | "HELLO. É O NOME DO ARQUIVO. É O QUE EU SOU. PRAZER!!" |
 | 1989 | 640k | minúsculas | A monitora: é o teto do DOS, é obrigatório | "o livro sabe meu nome??" |
 | 2000 | 64 mega | minúsculas | Kelly tem 128 no notebook | "e se alguém escrever tag no nome?? o site vira outra coisa!!" |
-| 2005 | 512 mega | minúsculas | Marlene compara com o micro-ondas, que tem memória de receita | "o preço de um pedido antigo mudou sozinho??? isso é bug de design!!" |
+| 2005 | 512 mega | minúsculas | Marlene compara com o micro-ondas, que tem memória de receita (na versão 1, em `sql-1-fim`) | "o preço de um pedido antigo mudou sozinho??? isso é bug de design!!" |
 | 2015 | 8 giga | minúsculas | O navegador da Bia come isso no café | "pronto. quando você quiser." |
 | 2026 | 200 mil tokens | frases completas, "quer que eu explique?" | A Tânia esquece as chaves; ele lembra um romance | "e eu? eu só faço o que mandam?" |
 | Final | perdeu a conta | | A Tânia rouba o bordão | "ei, esse é o meu bordão." |
@@ -180,11 +180,11 @@ Cada linha traz: **quem pede**, **por que agora**, **como o pedido escala** (e1,
 
 ### 1985 · Assembly
 
-O dia a dia do laboratório tem um ritmo: a Zilda liga com um problema, o Aristides formaliza em memorando, a Dalva dá a pista, o Naldo acha a ponta que faltou. Três tarefas em janeiro, fevereiro e março e duas em dezembro. O festival é pano de fundo: ele acabou de acontecer e deixa contas por fechar.
+O dia a dia do laboratório tem um ritmo: a Zilda liga com um problema, o Aristides formaliza em memorando, a Dalva dá a pista, o Naldo acha a ponta que faltou. Três tarefas em janeiro, fevereiro e março e duas em dezembro. O festival é pano de fundo: em janeiro ele ainda está no palco (11 a 20), e em dezembro deixa as contas por fechar.
 
 | Tarefa | Motivo | e1 · e2 · e3 | Fecha |
 | --- | --- | --- | --- |
-| `asm-1` Somar uma lista | Primeiro serviço: a Zilda comprou um micro e quer somar as vendas de ingresso da semana. A máquina não avisa quando o total estoura. | Dalva: o exemplo que dá 0037 · Zilda: a lista vazia que rodou a tarde inteira · Aristides: o total nunca pode dar a volta | Zilda: "o visor não zerou!" |
+| `asm-1` Somar uma lista | Primeiro serviço: a Zilda comprou um micro e quer somar as vendas de ingresso da semana. A máquina não avisa quando o total estoura. | Dalva: o exemplo que dá 0037 · Zilda: a lista vazia que dá um total absurdo · Aristides: o total nunca pode dar a volta | Zilda: "o visor não zerou!" |
 | `asm-2` Inverter um texto | A matricial dela grava as letras ao contrário nas etiquetas de agradecimento; sem lugar para cópia. | Naldo: os dois dedos que se encontram · Zilda: nome de uma letra e etiqueta em branco · Aristides: a rotina é reaproveitada, devolve o que não é dela | Dalva: "sabe desfazer o que fez" |
 | `asm-3` Imprimir em decimal | Ela precisa ver 1985 na tela, e os saldos de devolução, negativos. | Dalva: o último resto sai primeiro · Naldo: zero imprimiu nada, cem virou 1 · Aristides: o menor valor de 16 bits | Zilda: a bronca simpática do mês |
 | `asm-4` Fatorial recursivo | Dezembro. O patrocinador quer saber de quantas ordens as cinco bandas podiam subir ao palco. | Dalva: cada chamada guarda o ponto de volta · Naldo: 0! é 1, 8! cabe · Aristides: nove bandas, 9! não cabe | Dalva: "a pilha voltou ao tamanho de antes" |
@@ -197,7 +197,7 @@ O ritmo muda para e-mail e mensageiro. Marlene pede por e-mail, Gustavo e Anselm
 | Tarefa | Motivo | e1 · e2 · e3 | Fecha |
 | --- | --- | --- | --- |
 | `sql-1` Modelar pedidos | O pedido antigo mostra o preço de hoje. Primeiro dia, sistema novo. | Gustavo: as tabelas que existem e o item que guarda o preço pago · Anselmo: o que o banco recusa vale mais · Marlene: apagou a Dona Lurdes e sumiram os pedidos | Marlene: subiu a panela e o pedido antigo ficou em 75 |
-| `sql-2` Relatório de março | O contador cobra o fechamento de março há dois meses. | Gustavo: pedido contado em dobro · Gustavo: o pedido das 23:59 e os dois José da Silva · Marlene: faltaram os que não compraram, é para eles que ela manda cupom | Marlene: bateu até o centavo |
+| `sql-2` Relatório de março | O contador cobra o fechamento de março há mais de um mês. | Gustavo: pedido contado em dobro · Gustavo: o pedido das 23:59 e os dois José da Silva · Marlene: faltaram os que não compraram, é para eles que ela manda cupom | Marlene: bateu até o centavo |
 | `sql-3` A consulta lenta | A tela de pedidos abertos lê a tabela toda para mostrar 20 linhas, na semana do Dia dos Namorados. | Anselmo: ler o plano antes de criar índice · Marlene: o atendimento quer mais três telas · Anselmo: cada índice cobra em todo INSERT | Hello: o Gustavo apostou em índice em todas as colunas e perdeu o café |
 | `sql-4` Venda em dobro | A unidade única do kit jantar a dois (produto 7) vendeu duas vezes. É sábado. | Anselmo: duas leituras de "1" ao mesmo tempo · Gustavo: e se tiver 3? e se pedirem 5? · Valadares: clicou duas vezes e foi cobrado duas vezes | Marlene: "estoque zero, não negativo!" |
 | `sql-5` **A liquidação do Dia dos Namorados** (desafio) | Domingo, 12 de junho. Boleto parcelado pela primeira vez; o aviso do banco chega duas vezes. Chega como "chamar atenção" no mensageiro. | Marlene: o resumo das quatro frentes · Valadares: as mil panelas em dez boletos · Anselmo: dinheiro em dobro, índice pequeno, parcelas | Marlene: "pago uma só vez" |
@@ -243,7 +243,7 @@ Todas acontecem em **vinte minutos**, de sexta-feira, das 17:40 às 17:57. O rel
 | 1989 → 2000 | O AlterNex (1989) e a internet comercial da Embratel (maio de 1995); BOL e UOL em 1996; a Locaweb em 1998. | O dev ganha o navegador como cliente e o servidor como casa; segurança de entrada vira assunto. | Modem de 56 mil, janela com relevo. |
 | 2000 → 2005 | O PHP 4 saiu em maio de 2000; o Orkut, em janeiro de 2004. | A loja virtual troca a planilha pelo banco; o dev responde ao dono do negócio, não mais ao CPD. | E-mail com cópia, mensageiro, celular de plantão. |
 | 2005 → 2015 | O Marco Civil da Internet (2014); o fim do Orkut (2014). | O dev trabalha em startup, em coworking, com pull request pequeno e framework novo toda semana. | Chat de equipe, vinte abas. |
-| 2015 → 2026 | A LGPD entra em vigor em setembro de 2020; o Pix, em novembro de 2020; a regulação da IA está em debate no Senado desde dezembro de 2024. | O dev lê mais do que digita, decide o que fica e responde pelo que o agente fez. | Agentes, diffs, alertas e uma planta. |
+| 2015 → 2026 | A LGPD entra em vigor em setembro de 2020; o Pix, em novembro de 2020; o Senado enviou à Câmara, em dezembro de 2024, o projeto que regula a IA. | O dev lê mais do que digita, decide o que fica e responde pelo que o agente fez. | Agentes, diffs, alertas e uma planta. |
 
 ## 9. Calendário da versão 1
 
@@ -262,12 +262,14 @@ Para a escrita ficar coerente, estas são as datas das conversas. As do Rock in 
 | `sql-3` | 6 de junho de 2005 | segunda |
 | `sql-4` | 11 de junho de 2005 | sábado |
 | `sql-5` | 12 de junho de 2005 (Dia dos Namorados) | domingo |
-| `md-1` a `md-4` | sexta-feira de dezembro de 2026, 17:40 a 17:57 | sexta |
-| `md-5` | a mesma sexta, simulado às 18:10 | sexta |
+| `ponte_asm_sql` | 16 de dezembro de 1985, 17:58, e 3 de maio de 2005, 08:05 | segunda, e terça |
+| `ponte_sql_md` | 13 de junho de 2005, e sexta, 11 de dezembro de 2026 (boas-vindas às 17:30) | segunda, e sexta |
+| `md-1` a `md-4` | sexta, 11 de dezembro de 2026, 17:40 a 17:57 | sexta |
+| `md-5` | a mesma sexta, simulado às 18:10 (o relógio do simulado volta às 17:40) | sexta |
 
 ## 10. Decisões de coerência
 
-- **O simulado de `md-5`.** `md-1` a `md-4` acontecem entre 17:40 e 17:57. `md-5` repete o incidente **depois**, às 18:10: o cliente quer ver o time refazer tudo em um arquivo só, com os mesmos imprevistos. Por isso as horas das mensagens de `md-5` mostram o relógio do simulado (17:46, 17:53), não o real. O Final começa lembrando que o relógio voltou às 17:50.
+- **O simulado de `md-5`.** `md-1` a `md-4` acontecem entre 17:40 e 17:57. `md-5` repete o incidente **depois**, às 18:10: o cliente quer ver o time refazer tudo em um arquivo só, com os mesmos imprevistos. Por isso as horas das mensagens de `md-5` mostram o relógio do simulado (17:46, 17:53), não o real. O Final começa lembrando que o relógio voltou às 17:53, pouco antes de o comentário nº 12 aparecer.
 - **1985 em dois blocos.** Janeiro a março é o ritmo do laboratório; dezembro é a prestação de contas da Zilda. A Zilda fecha as contas só no fim do ano, o que é parte da piada.
 - **Marlene aparece em 2026** por áudio transcrito, como recado antigo, o mesmo papel que ela tem no Final.
 - **O elenco novo de 1985 e de 2005** (Aristides, Zilda, Valadares, Anselmo) existe nas mensagens e só entra nas cenas se as cenas pedirem. Os roteiros em `docs/dialogos/` seguem enxutos: só a Zilda foi citada, em `abertura` e em `ponte_asm_sql`.
@@ -310,9 +312,45 @@ Só entra fato com fonte. Pessoas reais aparecem apenas como assunto nas cenas d
 
 **O que ficou de fora por falta de fonte conferida.** Preços de época, o início do ADSL, BBS no Brasil antes de 1989, datas de lançamento de Windows 98, Node.js, React e Chrome, e qualquer afirmação sobre quantas pessoas viam o Rock in Rio. As mensagens não os citam.
 
-## 12. Divergências conhecidas com outros arquivos
+## 12. Divergências conhecidas (versão 2, não tratadas)
 
-- `docs/tarefas.v2.json` diz, no campo `historia` de `sql-1`, "Janeiro de 2005" e, no de `sql-2`, "Abril de 2005". As mensagens (e a ponte `ponte_asm_sql`, que chega em maio) usam **3 de maio** e **12 de maio**. O `historia` de `asm-1` fala de "o escritório da dona Zilda" com um micro: nas mensagens o programa é feito no laboratório e leva o nome dela. Nenhum desses campos foi alterado nesta entrega; quem montar a tela deve mostrar a conversa, não o campo `historia`.
-- `docs/tarefas.v2.json` põe `md-1` em "Primeiro semestre de 2026"; os diálogos e as mensagens usam uma **sexta de dezembro**.
-- `viagem1.json` a `viagem5.json` (rota da versão 2) ainda citam as tarefas `-4` como a última resolvida e datam `viagem3` em novembro de 2005. Isso já constava em `docs/dialogos/README.md`.
-- `final.json` continua referenciando `md-4`; com o simulado de `md-5`, a cena de saída lembra o relógio de 17:50 como flashback do simulado.
+A versão 1 está alinhada. O que segue é da rota da versão 2 e fica para quando ela for escrita; os validadores fixam `viagem1` a `viagem5` nas tarefas `-4`, então não foram mexidos.
+
+- `viagem1` a `viagem5` ainda citam as tarefas `-4` como a última resolvida (as pontes e o Final já citam os chefes).
+- `viagem3` chega em novembro de 2005 e `viagem4` sai na véspera de Natal de 2005 com uma panela de pressão vendida duas vezes; a história de `sql-1` a `sql-5` é de maio a junho, com o kit jantar a dois. `viagem1` dá a Dalva uma folha só com "existe"; a ponte dá "existe" e "versão 2, anotada".
+- `viagem1` narra "três dias" na sala vazia entre 1985 e 1989.
+- `viagem5` (c05) faz a Tânia dizer "Impressionante." antes de o Final lhe dar o bordão.
+- `c-1` a `c-5` falam de um cartório eleitoral e datam `c-5` em 15 de novembro, antes de `c-4`; a bíblia põe o CPD do banco do Seu Orestes. `php-1` a `php-5` espalham a história por Porto Alegre, Recife, Curitiba e Salvador e começam em março, enquanto a bíblia e `viagem2` põem a agência da Kelly, em São Paulo, a partir de agosto. `js-1` está em março de 2015, e `viagem4` chega em junho.
+- O `code` de `md-2` rotula o diff do pagamento como "Agente 2", que em `md-1` escreve o teste. Não alterado (campo de código); a mensagem `md-2-e3` evita o número.
+- O título da etapa 1 de `md-5` diz "Cinco seções", mas o objetivo e os testes dela cobrem quatro; a quinta (fora do escopo) é da etapa 2. `docs/testes/md-5.md` e a etapa 2 de `md-5` também divergem em um minuto (revisão às 17:58 contra login às 17:57).
+- Na rota da versão 1, o Final traz recados de Vânia, Rubão e Bia, de épocas que o jogador não viveu; o Hello avisa que são das máquinas "atrás do tapume". A fala "Seis PCs depois" do fecho segue poética.
+
+## 13. O que mudou nesta revisão
+
+**Datas e ordem.**
+- `docs/tarefas.v2.json`, campo `historia` de `asm-1` a `asm-5`, `sql-1` a `sql-5`, `md-1` e `md-5`, agora seguem o calendário da seção 9 (antes: `sql-1` em janeiro, `sql-2` em abril, `md-1` no primeiro semestre, `asm-5` na "última noite" de janeiro). O trabalho é do laboratório para a Zilda, não do "escritório" dela. `sql-4` é o kit jantar a dois (produto 7), não um perfume. `sql-3` perdeu o "gerente".
+- `asm-1-e2`: a lista vazia não "rodou a tarde inteira" (num XT seriam menos de um segundo); o sintoma é um total absurdo. Também deixou de falar em "ontem".
+- `asm-4-fim`: "a segunda que vem" virou "o dia 16". `sql-1-fim`: "amanhã" virou a quinta da semana seguinte. `sql-2-fim`: "semana que vem" virou "daqui a uns dias". `sql-2-demanda`: "há dois meses" virou "há mais de um mês".
+- Horário do laboratório: das 8h às 19h (os bilhetes de 17:58 a 18:12 passavam de 18h). `ponte_asm_sql-m4` abre o dia 3 de maio e `ponte_sql_md-m3` abre a sexta, 11 de dezembro.
+- O Final cita `md-5` (validador e README também); o relógio do simulado volta às 17:53, depois de Neide anunciar o comentário (17:53), e o comentário é do repositório, não de "ticket".
+
+**Canais e duplicações.** `ponte_asm_sql`, c01: o aviso de 2005 chega pelo mensageiro, não por celular. As mensagens das pontes deixaram de repetir as falas das cenas (Tânia, Hello, Gustavo).
+
+**Coerência de personagens e objetos.**
+- A moldura do boleto: Marlene a deixa com o jogador; o recado de 2026 fala do boleto igual que ela pendurou na parede.
+- Setups que faltavam: a aposta do café do Naldo (`asm-2-e1`) e a aposta do Gustavo em índice em todas as colunas (`sql-3-demanda`); a gozação do micro-ondas (`sql-1-fim`).
+- `sql-3-e2`: "mais três coisas". `sql-4-e3`: "Cliquei". `sql-5-e2`: a 1ª parcela é de hoje e a 2ª vence em julho. `md-1-fim`: o caminho mais longo "dentro dos 15 minutos" (o número fixo contradizia o plano de referência).
+- Linguagem neutra: "freguês" virou "freguesia" e "o senhor" virou "você". A máquina do laboratório é nova no prédio (não "velha"), e o bilhete do Naldo vem depois de o jogador conhecer o Hello.
+- Roteiro: o "Confere!" do Naldo ficou em duas mensagens da versão 1 e na fala de despedida; o choro ficou com a Zilda (Marlene dança, o contador suspira); "Aceitar tudo é o novo funciona na minha máquina" saiu da resposta do jogador e da mensagem da ponte, e fica nas cenas.
+- Fato corrigido no Final: o `hello, world` em C vem do livro de 1978 e do memorando de 1974; Ritchie criou o C, não "levou o hello".
+
+## 14. Fatos sem fonte conferida (marcados)
+
+Cenário plausível, mas sem fonte nesta revisão. Não afirmar fora do jogo:
+
+- Bilhete adesivo, formulário contínuo com carimbo de protocolo e ligação a cobrar como rotina de laboratório em 1985.
+- O 8086 na pilha de `asm-4` (o XT real usa o 8088, de mesmo conjunto de instruções) e "poucos KB de sobra" no micro da Zilda.
+- "Cinco bandas por noite", "200 noites" num festival de 10 dias (a conta de `asm-5` é de teste) e os totais de ingressos.
+- O recurso "chamar atenção" do mensageiro de 2005, o boleto parcelado em loja virtual em 2005 e o estagiário que só usa Linux.
+- Versão 2: React 0.13 e Promises sem biblioteca em 2015, "pela primeira vez em 29 anos" (1989) e o cartório recebendo boletim por rádio.
+- Dia dos Namorados em 12 de junho: fonte em <https://www.brasildefato.com.br/2017/06/12/dia-dos-namorados-foi-criado-em-1949-por-joao-doria-pai-do-prefeito-de-sao-paulo>.

@@ -6,6 +6,7 @@ use App\Dificuldade\PreparadorDaFase;
 use App\Jornada\CatalogoDeTarefas;
 use App\Jornada\Dialogos\ProgressoDoRoteiro;
 use App\Jornada\Dialogos\RepositorioDeRoteiros;
+use App\Jornada\Mensagens\EntregaDeMensagens;
 use App\Jornada\RotaDaJornada;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
@@ -26,7 +27,7 @@ class PaginasController
         ]);
     }
 
-    public function fase(Request $request, int $n, CatalogoDeTarefas $catalogo, RotaDaJornada $rota, PreparadorDaFase $preparador): Response
+    public function fase(Request $request, int $n, CatalogoDeTarefas $catalogo, RotaDaJornada $rota, PreparadorDaFase $preparador, EntregaDeMensagens $mesa): Response
     {
         $fase = $catalogo->fase($n);
         abort_if($fase === null || ! $rota->ativa($n), 404);
@@ -38,6 +39,8 @@ class PaginasController
             'fase' => $pagina['fase'],
             'progresso' => $pagina['progresso'],
             'dificuldade' => $pagina['dificuldade'],
+            // A mesa do dev: o que já chegou da conversa de cada tarefa (nada de etapa futura) e o que ele já leu.
+            'mesa' => $mesa->paraFase($fase, $request->user(), $pagina['progresso']),
             'limites' => ['tentativas_por_minuto' => 30],
             // Para onde "Fechar a fase" leva: a viagem (ou ponte) desta fase, ou o final.
             'proxima' => $rota->proximaDe($n) === null ? '/final' : "/viagem/{$n}",

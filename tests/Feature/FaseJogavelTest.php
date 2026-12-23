@@ -8,6 +8,7 @@ use App\Jornada\CatalogoDeTarefas;
 use App\Jornada\Pistas\RegistroDePistas;
 use App\Jornada\Progresso;
 use App\Jornada\Tarefa;
+use Illuminate\Support\Arr;
 
 /** Reprova tudo na etapa 1; serve para testar pistas e progresso sem o interpretador. */
 class CorretorQueReprova implements Corretor
@@ -85,7 +86,8 @@ it('a resposta da tentativa traz a próxima etapa e se a fase acabou, sem texto 
         ->assertJsonPath('proxima_etapa.n', 1)
         ->assertJsonPath('proxima_etapa.titulo', 'Fazer somar')
         ->assertJsonPath('fase_concluida', false);
-    expect($r->json())->not->toHaveKey('fim')->and($r->getContent())->not->toContain('AX=0037');
+    expect($r->json())->not->toHaveKey('fim')// `mensagens` é a conversa que o autor escreveu para o jogador (o DEBUG de exemplo é dela); o resto não pode ter.
+        ->and(json_encode(Arr::except($r->json(), 'mensagens')))->not->toContain('AX=0037');
 });
 
 it('clique duplo (mesma chave) não conta duas tentativas', function () {

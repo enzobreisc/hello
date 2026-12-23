@@ -15,7 +15,8 @@ const LISTAGEM = conversa('c-4')[1];
 const HERANCA = conversa('c-5')[4];
 
 const RESPOSTA_BBS: MensagemDeTarefa = {
-    id: `${BBS.id}:r`,
+    id: BBS.respostas![2].id,
+    respondeA: BBS.id,
     tarefa: 'c-1',
     etapa: 1,
     tipo: 'resposta',
@@ -230,6 +231,17 @@ describe('Canal de 1989', () => {
     });
 
     describe('respostas', () => {
+        it('a resposta guardada no servidor entra na conversa pelo mesmo meio', () => {
+            montar({ ativaId: BBS.id, respostas: { [BBS.id]: BBS.respostas![0].id, [MEMO.id]: MEMO.respostas![1].id } });
+            const itens = within(pilha()).getAllByRole('button');
+            expect(itens).toHaveLength(C1.length + 2);
+            expect(itens.filter((b) => /seu/.test(b.getAttribute('aria-label') ?? '')).map((b) => b.getAttribute('aria-label')!.split(' seu')[0])).toEqual([
+                'Correio da BBS',
+                'Bilhete',
+            ]);
+            expect(screen.getByRole('region', { name: 'Respostas' })).toHaveTextContent(`Você respondeu: “${BBS.respostas![0].texto}”`);
+        });
+
         const semResposta = C1;
 
         it('escolher uma resposta responde com o id dela', () => {

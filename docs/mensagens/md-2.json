@@ -118,8 +118,8 @@
       "papel": "líder do time",
       "cor": "#E8A0D8"
     },
-    "assunto": "Resumo do PR: pagamento (Agente 2), aguardando revisão",
-    "corpo": "**Resumo:** o Agente 2 abriu o PR do pagamento. 5 arquivos, testes verdes.\n\nVai depois dos seus achados, no mesmo arquivo. Cuidado: tem coisa que parece suspeita e **não é**. Acusar o que está limpo é tão ruim quanto deixar passar. A mais grave vem primeiro.\n\nTânia",
+    "assunto": "Resumo do PR: pagamento, aguardando revisão",
+    "corpo": "**Resumo:** chegou o PR do pagamento para a sua revisão. 5 arquivos, testes verdes.\n\nVai depois dos seus achados, no mesmo arquivo. Cuidado: tem coisa que parece suspeita e **não é**. Acusar o que está limpo é tão ruim quanto deixar passar. A mais grave vem primeiro.\n\nTânia",
     "anexos": [
       {
         "tipo": "arquivo",
