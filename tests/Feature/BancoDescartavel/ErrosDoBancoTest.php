@@ -1,0 +1,79 @@
+<?php
+
+/*
+ * ENZ-174: todo erro do banco descartável chega ao jogador como texto didático em português, sem nome de esquema,
+ * papel, banco, host, porta nem o texto cru do PostgreSQL. SQL hostil escrito para provocar erro em sql-3 e sql-4.
+ */
+
+use App\Dificuldade\ApresentadorDoModo;
+use App\Dificuldade\Modo;
+
+beforeEach(fn () => exigirBancoDescartavel());
+afterEach(fn () => apagarEsquemasDeTeste());
+
+/** O que nunca pode aparecer numa resposta. */
+function semDetalhesDoBanco(string $corpo, string $onde): void
+{
+    $destino = config('database.connections.descartavel');
+    expect($corpo)->not->toMatch('/\b[tr]_\d{10}_[0-9a-f]{12}\b/', $onde)
+        ->and($corpo)->not->toContain('"'.$destino['database'].'"', $onde)
+        ->and($corpo)->not->toContain((string) $destino['host'], $onde)
+        ->and($corpo)->not->toMatch('/port \d+|:'.$destino['port'].'\b/i', $onde)
+        ->and($corpo)->not->toContain('ERROR', $onde)
+        ->and($corpo)->not->toContain('DETAIL', $onde)
+        ->and($corpo)->not->toContain('HINT', $onde)
+        ->and($corpo)->not->toMatch('/syntax error|does not exist|permission denied|invalid input|violates/i', $onde)
+        ->and($corpo)->not->toContain('hello_c', $onde)
+        ->and($corpo)->not->toContain('pg_authid', $onde);
+}
+
+it('SQL hostil em sql-3 e sql-4: o erro volta em português, sem nada do servidor', function (string $tarefa, string $sql) {
+    $this->post('/visitante');
+
+    $resposta = $this->postJson("/tarefas/{$tarefa}/tentativas", ['codigo' => $sql, 'chave' => $tarefa.'-'.md5($sql)])->assertCreated();
+    $corpo = (string) $resposta->getContent();
+
+    semDetalhesDoBanco($corpo, $sql);
+    $mensagens = array_filter(array_column($resposta->json('resultados') ?? [], 'mensagem'));
+    expect($mensagens)->not->toBeEmpty();
+})->with([
+    'sql-3 sintaxe' => ['sql-3', 'CREAT INDEX x ON pedidos (criado_em)'],
+    'sql-3 coluna inexistente' => ['sql-3', 'CREATE INDEX x ON pedidos (coluna_fantasma)'],
+    'sql-3 esquema no valor' => ['sql-3', 'SELECT current_schema()::int'],
+    'sql-3 papel no valor' => ['sql-3', 'SELECT current_user::int'],
+    'sql-3 banco no valor' => ['sql-3', 'SELECT current_database()::int'],
+    'sql-3 porta no valor' => ['sql-3', "SELECT ('x' || inet_server_port())::int"],
+    'sql-3 catálogo proibido' => ['sql-3', 'SELECT * FROM pg_authid'],
+    'sql-3 arquivo do servidor' => ['sql-3', "SELECT pg_read_file('/etc/passwd')"],
+    'sql-3 RAISE com o esquema' => ['sql-3', "DO \$\$ BEGIN RAISE EXCEPTION 'esquema % papel %', current_schema(), current_user; END \$\$"],
+    'sql-3 cursor interno' => ['sql-3', 'CLOSE hello_c'],
+    'sql-3 EXPLAIN quebrado' => ['sql-3', 'EXPLAIN SELECT * FROM pedidos WHERE'],
+    'sql-3 outro esquema' => ['sql-3', 'SELECT * FROM t_1766000000_abcdefabcdef.pedidos'],
+    'sql-4 função que divide por zero' => ['sql-4', 'CREATE FUNCTION comprar(int, int, text) RETURNS boolean AS $$ BEGIN RETURN 1/0 > 0; END $$ LANGUAGE plpgsql'],
+    'sql-4 função que expõe o esquema' => ['sql-4', "CREATE OR REPLACE FUNCTION f() RETURNS void AS \$\$ BEGIN RAISE EXCEPTION '%', current_schema(); END \$\$ LANGUAGE plpgsql; SELECT f()"],
+    'sql-4 tipo errado' => ['sql-4', "UPDATE produtos SET estoque = 'muitos'"],
+    'sql-4 transação manual' => ['sql-4', 'BEGIN; LOCK TABLE produtos; COMMIT'],
+]);
+
+it('erro 500 depois da correção de SQL não mostra nada do banco', function () {
+    config(['app.debug' => false]);
+    $d = config('database.connections.descartavel');
+    // Uma falha que escapa de tudo, com o texto do banco na exceção: o pedido vira 500.
+    app()->instance(ApresentadorDoModo::class, new class($d) extends ApresentadorDoModo
+    {
+        /** @param array<string, mixed> $d */
+        public function __construct(private array $d) {}
+
+        public function exemplo(?array $exemplo, Modo $modo): ?array
+        {
+            throw new PDOException("SQLSTATE[08006] connection to server at \"{$this->d['host']}\", port {$this->d['port']} failed: FATAL: role \"r_1766000000_abcdefabcdef\" in database \"{$this->d['database']}\"");
+        }
+    });
+    $this->post('/visitante');
+
+    $resposta = $this->postJson('/tarefas/sql-3/tentativas', ['codigo' => 'SELECT current_schema()::int', 'chave' => 'sql-3-500']);
+
+    expect($resposta->getStatusCode())->toBe(500);
+    semDetalhesDoBanco((string) $resposta->getContent(), '500');
+    expect((string) $resposta->getContent())->not->toContain('SQLSTATE')->not->toContain('PDOException');
+});

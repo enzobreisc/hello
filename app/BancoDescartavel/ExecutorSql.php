@@ -58,7 +58,7 @@ final class ExecutorSql
             return new ResultadoDoScript(
                 $resultados,
                 $duracao(),
-                $tempo ? 'O comando passou de '.($limites->tempoMs / 1000).' s e foi cancelado.' : $this->mensagem($e),
+                $tempo ? 'O comando passou de '.($limites->tempoMs / 1000).' s e foi cancelado.' : $this->mensagem($e, $sql),
                 $tempo ? '57014' : $this->sqlstate($e),
                 $tempo,
             );
@@ -167,15 +167,11 @@ final class ExecutorSql
         return is_string($c) && preg_match('/^[0-9A-Z]{5}$/', $c) === 1 ? $c : null;
     }
 
-    /** Só a primeira linha da mensagem do servidor (sem DETAIL, que pode trazer valores), sem os nomes internos da tentativa. */
-    private function mensagem(PDOException $e): string
+    /** O texto do servidor nunca sai como veio: vira uma frase didática (FiltroDeErros), com no máximo um nome que o jogador escreveu. */
+    private function mensagem(PDOException $e, string $sql): string
     {
-        $texto = (string) ($e->errorInfo[2] ?? $e->getMessage());
-        $texto = trim(explode("\n", $texto)[0]);
-        $texto = (string) preg_replace('/^(ERROR|FATAL|ERRO|FATAL):\s*/u', '', $texto);
-        $texto = str_replace([$this->esquema->nome, $this->esquema->papel], ['esquema', 'usuário'], $texto);
-        $texto = (string) preg_replace('/\b[tr]_\d{10}_[0-9a-f]{12}\b/', 'esquema', $texto);
+        $bruto = mb_scrub((string) ($e->errorInfo[2] ?? $e->getMessage()), 'UTF-8');
 
-        return mb_scrub($texto, 'UTF-8') ?: 'O comando falhou.';
+        return FiltroDeErros::paraJogador($this->sqlstate($e), $bruto, $sql, $this->esquema->nomesInternos());
     }
 }
