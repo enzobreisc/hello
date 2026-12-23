@@ -54,7 +54,7 @@ export function Acoes({ jogo, config, proxima, logado, children, classe }: Omit<
                 type="button"
                 className={`${classe} acao-principal`}
                 onClick={() => void jogo.executar()}
-                disabled={!logado || jogo.enviando || jogo.espera > 0}
+                disabled={!logado || jogo.enviando || jogo.espera > 0 || jogo.semTentativas}
                 aria-keyshortcuts="Control+Enter Meta+Enter"
                 aria-busy={jogo.enviando}
             >

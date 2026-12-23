@@ -167,6 +167,16 @@ describe('Fase no modo Difícil', () => {
         expect(screen.queryByText('teste um')).not.toBeInTheDocument();
     });
 
+    it('com as tentativas zeradas, Executar fica desligado e nada vai ao servidor', () => {
+        const f = vi.spyOn(globalThis, 'fetch');
+        montar('dificil', { dif: { guia: false }, prog: { tentativas: { usadas: 3, limite: 3, restantes: 0 } } });
+        const executar = screen.getByRole('button', { name: /Montar e executar/ });
+        expect(executar).toBeDisabled();
+        fireEvent.click(executar);
+        expect(f).not.toHaveBeenCalled();
+        expect(screen.getByText(/As tentativas desta etapa acabaram/)).toBeInTheDocument();
+    });
+
     it('as tentativas esgotadas viram um aviso e o estado é buscado de novo no servidor', async () => {
         vi.spyOn(globalThis, 'fetch').mockResolvedValue(resposta({ situacao: 'sem_tentativas', mensagem: 'As tentativas desta etapa acabaram.' }, 422));
         montar('dificil', { dif: { guia: false } });
