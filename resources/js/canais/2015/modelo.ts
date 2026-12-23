@@ -133,7 +133,8 @@ export interface ItemDaLista {
  */
 export function listaDoCartao(mensagens: readonly MensagemDeTarefa[]): ItemDaLista[] {
     // O fechamento é a mensagem sem etapa e sem pedido que chega depois da demanda.
-    const fechou = mensagens.some((m, i) => i > 0 && m.etapa === null && !m.pedido && !doJogador(m.de));
+    // O fechamento é a mensagem sem etapa que não responde a ninguém: réplica e P.S. (respondeA) não fecham a tarefa.
+    const fechou = mensagens.some((m, i) => i > 0 && m.etapa === null && !m.pedido && !m.respondeA && !doJogador(m.de));
     const itens: ItemDaLista[] = [];
     for (const n of [1, 2, 3] as const) {
         const m = mensagens.find((x) => x.etapa === n && x.pedido && !doJogador(x.de));

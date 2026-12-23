@@ -35,6 +35,8 @@ describe('modelo do canal de 2015', () => {
     it('o cartão anda de coluna conforme as etapas chegam e cai em Feito no fechamento', () => {
         expect(colunaDoCartao([DEMANDA])).toBe('afazer');
         expect(colunaDoCartao([DEMANDA, E1])).toBe('fazendo');
+        const replica: MensagemDeTarefa = { ...DEMANDA, id: 'js-1-demanda-r1-rep', tipo: 'conversa', pedido: undefined, respostas: undefined, respondeA: 'js-1-demanda-r1' };
+        expect(colunaDoCartao([DEMANDA, replica, E1])).toBe('fazendo');
         expect(listaDoCartao([DEMANDA, E1, E2]).map((i) => i.feito)).toEqual([true, false]);
         expect(colunaDoCartao([DEMANDA, E1, E2, E3])).toBe('revisao');
         expect(listaDoCartao(JS1).map((i) => i.feito)).toEqual([true, true, true]);
