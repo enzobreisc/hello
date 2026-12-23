@@ -44,6 +44,8 @@ export class MotorPhp {
     private saida = '';
     private erros = '';
     private pronto: Promise<PhpLike> | null = null;
+    /** Chamado quando uma requisição termina: o worker avisa a página, que recomeça o relógio de 2 s. */
+    aoTerminarRequisicao: (() => void) | null = null;
 
     constructor(
         private readonly fabrica: () => Promise<PhpLike>,
@@ -80,6 +82,7 @@ export class MotorPhp {
         } catch {
             travou = true;
         }
+        this.aoTerminarRequisicao?.();
         const i = this.saida.lastIndexOf('@@HELLO@@');
         // Depois de uma morte do PHP (memória, erro fatal do motor) a instância não é confiável: a próxima requisição recarrega.
         if (travou || i < 0) this.pronto = null;

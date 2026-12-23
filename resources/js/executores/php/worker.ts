@@ -36,6 +36,7 @@ async function carregar() {
     };
     const motor = new MotorPhp(fabrica, 64);
     await motor.preparar();
+    motor.aoTerminarRequisicao = () => enviar({ tipo: 'batida' });
     isolarWorker();
     return { SQL, motor };
 }
