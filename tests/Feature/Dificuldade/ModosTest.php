@@ -73,7 +73,8 @@ beforeEach(function () {
 function jogadorNoModo(Modo $modo): Jogador
 {
     // Um jogador novo por chamada: o modo de uma etapa em andamento não se mistura com o do teste anterior.
-    test()->post('/sair');
+    // Visitante só sai confirmando (`apagar`), e sair apaga o jogador antigo.
+    test()->post('/sair', ['apagar' => true]);
     test()->post('/visitante');
 
     return mudarPreferencia($modo);
