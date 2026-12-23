@@ -6,7 +6,8 @@
         "build": "vite build",
         "dev": "vite",
         "tipos": "tsc --noEmit",
-        "test": "vitest run"
+        "test": "vitest run",
+        "wasm:php": "node public/wasm/obter-php.mjs"
     },
     "devDependencies": {
         "@fontsource/ibm-plex-mono": "^5.3.2",

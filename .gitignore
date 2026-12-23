@@ -26,3 +26,10 @@ Homestead.json
 Homestead.yaml
 Thumbs.db
 /bootstrap/ssr
+
+# Binários do PHP em WebAssembly: veja public/wasm/LEIA-ME.md
+/public/wasm/php/*
+!/public/wasm/php/LICENCA
+!/public/wasm/php/LICENCA-APACHE-2.0.txt
+!/public/wasm/php/NOTICE
+!/public/wasm/php/MANIFESTO.json

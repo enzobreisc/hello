@@ -1,0 +1,10 @@
+Arquivos desta pasta (obtidos com "npm run wasm:php", não versionados, exceto os de licença):
+
+  * php-wasm 0.2.0, de Sean Morris, licença dupla Apache-2.0 OU GPL-2.0-only. O hello.* usa sob a
+    Apache-2.0: o texto completo está em LICENCA-APACHE-2.0.txt e o aviso em NOTICE.
+  * O binário .wasm contém o PHP 8.3.11 (PHP License 3.01) e as bibliotecas que o php-wasm compila
+    junto (por exemplo zlib e libxml2), cada uma sob a sua própria licença livre.
+  * O sha256 esperado do binário está em MANIFESTO.json; o script confere ao copiar.
+
+Nenhuma marca, nenhum código de terceiros além disso. O .wasm não é versionado por ter 12 MB: ele é
+copiado de node_modules (npm ci) e servido só à fase de PHP, sob demanda.

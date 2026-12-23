@@ -1,0 +1,11 @@
+{
+    "pacote": "php-wasm",
+    "versao": "0.2.0",
+    "licenca": "Apache-2.0 (o pacote tem licença dupla Apache-2.0 OU GPL-2.0-only; o jogo usa a Apache-2.0)",
+    "php": "8.3.11",
+    "licenca_do_php": "PHP License 3.01 (https://www.php.net/license/3_01.txt)",
+    "arquivo": "1b0372a2c42bfce11af8ba65b5cf84b7ef4c15ee.wasm",
+    "sha256": "c05f0ca6676b1a81e00da0fc0008f3b5e31ba07ba0599ed963c0d7ec1121f32b",
+    "origem": "npm: php-wasm@0.2.0 (https://github.com/seanmorris/php-wasm)",
+    "como_obter": "npm ci && npm run wasm:php"
+}
