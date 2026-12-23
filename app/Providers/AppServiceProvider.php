@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Dificuldade\CarregadorDeDificuldade;
 use App\Jornada\CatalogoDeTarefas;
 use App\Jornada\Dialogos\RepositorioDeRoteiros;
 use App\Jornada\RotaDaJornada;
@@ -15,6 +16,9 @@ class AppServiceProvider extends ServiceProvider
             CatalogoDeTarefas::class,
             fn () => new CatalogoDeTarefas((string) config('hello.tarefas_arquivo')),
         );
+
+        // Os arquivos de docs/dificuldade (pasta trocável nos testes) são lidos uma vez por requisição.
+        $this->app->scoped(CarregadorDeDificuldade::class, fn () => CarregadorDeDificuldade::daConfig());
 
         $this->app->bind(RotaDaJornada::class, fn () => RotaDaJornada::daConfig());
 

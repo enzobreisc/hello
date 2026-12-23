@@ -10,6 +10,12 @@ import Etapas from './Etapas';
 import Pistas from './Pistas';
 import Resultados from './Resultados';
 import AvisoDeEnvio from './AvisoDeEnvio';
+import BarraDoModo from './BarraDoModo';
+import ContadorDeTentativas from './ContadorDeTentativas';
+import GuiaDaLinguagem from './GuiaDaLinguagem';
+import PassosGuiados from './PassosGuiados';
+import ResumoDaTarefa from './ResumoDaTarefa';
+import SolucaoDaTarefa from './SolucaoDaTarefa';
 
 export interface PropsDoLayout {
     fase: FaseDoJogo;
@@ -69,26 +75,60 @@ export function Acoes({ jogo, config, proxima, logado, children, classe }: Omit<
     );
 }
 
-/** Tudo o que fica abaixo do enunciado: avisos, etapas, resultado dos testes e pistas. */
+/** Tudo o que fica abaixo do enunciado: avisos, passos, guia, etapas, resultado dos testes, pistas e resumo. */
 export function Acompanhamento({ jogo, logado, mostrarEtapas = true }: { jogo: Jogo; logado: boolean; mostrarEtapas?: boolean }) {
     const { tarefa } = jogo;
     const progresso = jogo.progressoDe(tarefa.id);
+    const dif = jogo.dificuldade;
+    const concluida = progresso.concluida;
+    const resumo = jogo.resposta?.resumo ?? (concluida ? { modo: progresso.modo ?? jogo.modo, pontos: progresso.pontos ?? 0, com_ajuda: progresso.com_ajuda === true } : null);
+
     return (
         <>
             {mostrarEtapas && (
                 <Etapas tarefa={tarefa} indice={jogo.indice} total={jogo.totalDeTarefas} concluidas={progresso.etapas} tarefaConcluida={progresso.concluida} />
             )}
+            {jogo.modo === 'dificil' && !concluida && progresso.tentativas && <ContadorDeTentativas tentativas={progresso.tentativas} />}
+            {jogo.etapaNova !== null && (
+                <p className="aviso aviso-info" role="status">
+                    Você venceu uma etapa. O código inicial da etapa {jogo.etapaNova} é outro (e troca o que está no editor).{' '}
+                    <button type="button" className="aviso-acao" onClick={jogo.carregarEtapa}>
+                        Carregar etapa {jogo.etapaNova}
+                    </button>
+                </p>
+            )}
+            {jogo.modo === 'facil' && dif?.facil && !concluida && <PassosGuiados tarefa={tarefa.id} conteudo={dif.facil} etapa={jogo.etapaAtual} />}
+            {logado && dif?.guia && dif.linguagem && jogo.modo !== 'dificil' && (
+                <GuiaDaLinguagem linguagem={dif.linguagem} tarefa={tarefa.id} abertoPorPadrao={jogo.modo === 'facil'} glossarioDaTarefa={dif.facil?.glossario} />
+            )}
             {jogo.resposta && <Resultados tarefa={tarefa} resposta={jogo.resposta} />}
-            {logado && <Pistas dicas={jogo.dicas} erro={jogo.pistaErro} onLiberar={jogo.liberarPista} />}
+            {concluida && resumo && <ResumoDaTarefa resumo={resumo} modoAtual={jogo.preferencia} />}
+            {logado && <Pistas dicas={jogo.dicas} erro={jogo.pistaErro} onLiberar={jogo.liberarPista} modo={jogo.modo} />}
+            {logado && jogo.modo === 'facil' && !concluida && (
+                <SolucaoDaTarefa
+                    falhas={progresso.falhas_na_etapa ?? 0}
+                    disponivel={progresso.ajuda_final_disponivel === true}
+                    comAjuda={progresso.com_ajuda === true}
+                    solucao={jogo.solucao}
+                    erro={jogo.solucaoErro}
+                    onVer={jogo.verSolucao}
+                />
+            )}
         </>
     );
 }
 
-/** Enunciado e a história, que fica recolhida para não empurrar o resto da tela. */
-export function Enunciado({ tarefa }: { tarefa: TarefaDoJogo }) {
+/** Enunciado, o modo da tarefa (selo e seletor), o desafio extra do Difícil e a história, que fica recolhida. */
+export function Enunciado({ tarefa, jogo }: { tarefa: TarefaDoJogo; jogo?: Jogo }) {
     return (
         <div className="enunciado">
+            {jogo && <BarraDoModo jogo={jogo} />}
             <p className="enunciado-texto">{tarefa.enunciado || tarefa.desc}</p>
+            {jogo?.dificuldade?.desafio_extra && (
+                <p className="desafio-extra">
+                    <strong>Desafio extra (Difícil):</strong> {jogo.dificuldade.desafio_extra}
+                </p>
+            )}
             {tarefa.historia && (
                 <details className="historia">
                     <summary>A história</summary>

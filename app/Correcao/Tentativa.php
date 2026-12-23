@@ -3,6 +3,7 @@
 namespace App\Correcao;
 
 use App\Contas\Jogador;
+use App\Dificuldade\Modo;
 use App\Support\TimestampsEmPortugues;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -17,6 +18,9 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property string $codigo
  * @property SituacaoDaTentativa $situacao
  * @property int|null $duracao_ms
+ * @property Modo $modo
+ * @property int $etapa
+ * @property int $etapas_ok
  */
 class Tentativa extends Model
 {
@@ -24,13 +28,16 @@ class Tentativa extends Model
 
     protected $table = 'tentativas';
 
+    /** @var array<string, mixed> */
+    protected $attributes = ['modo' => 'normal', 'etapa' => 1, 'etapas_ok' => 0];
+
     /** @var list<string> */
-    protected $fillable = ['jogador_id', 'tarefa', 'tarefa_versao', 'chave', 'codigo', 'situacao', 'duracao_ms'];
+    protected $fillable = ['jogador_id', 'tarefa', 'tarefa_versao', 'chave', 'codigo', 'situacao', 'duracao_ms', 'modo', 'etapa', 'etapas_ok'];
 
     /** @return array<string, mixed> */
     protected function casts(): array
     {
-        return ['situacao' => SituacaoDaTentativa::class];
+        return ['situacao' => SituacaoDaTentativa::class, 'modo' => Modo::class];
     }
 
     /** @return BelongsTo<Jogador, $this> */

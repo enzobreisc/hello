@@ -2,6 +2,7 @@
 
 namespace App\Contas;
 
+use App\Dificuldade\Modo;
 use Illuminate\Contracts\Auth\Guard;
 use Illuminate\Contracts\Auth\StatefulGuard;
 use Illuminate\Support\Facades\Auth;
@@ -19,7 +20,8 @@ class Visitante
             return $atual;
         }
 
-        $jogador = Jogador::create();
+        // O modo escolhido na tela de escolha antes de o visitante existir fica na sessão.
+        $jogador = Jogador::create(['modo' => Modo::daTexto(session('modo_escolhido'))]);
         $guard->login($jogador, remember: true);
 
         return $jogador;

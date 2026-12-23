@@ -3,20 +3,20 @@
 namespace App\Jornada\Pistas;
 
 use App\Correcao\Tentativa;
+use App\Dificuldade\Modo;
+use App\Dificuldade\UsoDePista;
 use App\Jornada\Tarefa;
 use Illuminate\Support\Facades\Cache;
 
 /**
- * Pistas liberadas por jogador e tarefa: uma por vez, em ordem (sutil, média, quase).
+ * Pistas liberadas por jogador e tarefa, em ordem (sutil, média, quase), uma linha por nível em `usos_pista`.
  *
- * Regra do jogo: a pista de nível N só abre depois de N tentativas enviadas na tarefa
- * (a ideia é tentar antes de pedir ajuda, e nunca despejar as três de uma vez), e cada
- * uma desconta pontos da tarefa: 10, 25 e 50. O desconto fica registrado aqui e será
- * somado no ranking quando ele existir; hoje só o registro é gravado.
+ * Depende do modo da tarefa, decidido pelo servidor:
+ *  - Fácil: todos os níveis, na hora que o jogador pedir, sem custo;
+ *  - Normal: uma por vez; a de nível N só abre depois de N tentativas, e descontam 10, 25 e 50 pontos;
+ *  - Difícil: não existe pista (o controlador recusa e o resumo vem vazio).
  *
- * O registro mora no cache persistente (tabela `cache` em produção), que cabe nos
- * caminhos desta etapa. Uma tabela própria (`usos_pista`) pode ficar atrás desta mesma
- * classe sem mudar quem a chama.
+ * O custo é gravado na hora de abrir (o modo pode mudar depois), e a soma entra no cálculo dos pontos.
  */
 class RegistroDePistas
 {
@@ -30,7 +30,7 @@ class RegistroDePistas
     /** Quantas pistas o jogador já liberou nesta tarefa (0 a 3). */
     public function nivel(int $jogadorId, string $tarefa): int
     {
-        return min(3, max(0, (int) Cache::get($this->chave($jogadorId, $tarefa), 0)));
+        return min(3, UsoDePista::where('jogador_id', $jogadorId)->where('tarefa', $tarefa)->count());
     }
 
     public function tentativas(int $jogadorId, string $tarefa): int
@@ -41,39 +41,53 @@ class RegistroDePistas
     /** Pontos gastos em pistas nesta tarefa. */
     public function gasto(int $jogadorId, string $tarefa): int
     {
-        $gasto = 0;
-        for ($n = 1; $n <= $this->nivel($jogadorId, $tarefa); $n++) {
-            $gasto += self::NIVEIS[$n]['custo'];
-        }
+        return (int) UsoDePista::where('jogador_id', $jogadorId)->where('tarefa', $tarefa)->sum('custo');
+    }
 
-        return $gasto;
+    /** O custo de abrir o nível neste modo. */
+    public static function custoDe(Modo $modo, int $nivel): int
+    {
+        return $modo === Modo::Normal ? (self::NIVEIS[$nivel]['custo'] ?? 0) : 0;
     }
 
     /**
      * Libera a próxima pista. Devolve o nível liberado, ou o motivo de não poder.
      *
-     * @return array{nivel: int}|array{erro: 'sem_pistas'|'todas_liberadas'|'tente_antes', faltam?: int}
+     * @return array{nivel: int}|array{erro: 'sem_pistas'|'todas_liberadas'|'tente_antes'|'bloqueada', faltam?: int}
      */
-    public function liberar(int $jogadorId, Tarefa $tarefa): array
+    public function liberar(int $jogadorId, Tarefa $tarefa, Modo $modo = Modo::Normal, int $etapa = 1): array
     {
+        if ($modo === Modo::Dificil) {
+            return ['erro' => 'bloqueada'];
+        }
         if ($this->textos($tarefa) === []) {
             return ['erro' => 'sem_pistas'];
         }
 
         // Trava curta: dois cliques ao mesmo tempo não liberam duas pistas.
-        return Cache::lock("pistas-trava:{$jogadorId}:{$tarefa->id}", 5)->block(3, function () use ($jogadorId, $tarefa) {
+        return Cache::lock("pistas-trava:{$jogadorId}:{$tarefa->id}", 5)->block(3, function () use ($jogadorId, $tarefa, $modo, $etapa) {
             $atual = $this->nivel($jogadorId, $tarefa->id);
             if ($atual >= 3) {
                 return ['erro' => 'todas_liberadas'];
             }
 
             $proximo = $atual + 1;
-            $faltam = $proximo - $this->tentativas($jogadorId, $tarefa->id);
-            if ($faltam > 0) {
-                return ['erro' => 'tente_antes', 'faltam' => $faltam];
+            // Só o Normal pede tentativa antes: no Fácil a pessoa pode estar sem saber por onde começar.
+            if ($modo === Modo::Normal) {
+                $faltam = $proximo - $this->tentativas($jogadorId, $tarefa->id);
+                if ($faltam > 0) {
+                    return ['erro' => 'tente_antes', 'faltam' => $faltam];
+                }
             }
 
-            Cache::forever($this->chave($jogadorId, $tarefa->id), $proximo);
+            UsoDePista::create([
+                'jogador_id' => $jogadorId,
+                'tarefa' => $tarefa->id,
+                'nivel' => $proximo,
+                'etapa' => $etapa,
+                'modo' => $modo,
+                'custo' => self::custoDe($modo, $proximo),
+            ]);
 
             return ['nivel' => $proximo];
         });
@@ -88,10 +102,11 @@ class RegistroDePistas
     {
         $textos = $this->textos($tarefa);
         $saida = [];
-        for ($n = 1; $n <= $this->nivel($jogadorId, $tarefa->id); $n++) {
-            $texto = $textos[$n] ?? null;
-            if ($texto !== null) {
-                $saida[] = ['nivel' => $n, 'rotulo' => self::NIVEIS[$n]['rotulo'], 'custo' => self::NIVEIS[$n]['custo'], 'texto' => $texto];
+        $usos = UsoDePista::where('jogador_id', $jogadorId)->where('tarefa', $tarefa->id)->orderBy('nivel')->get();
+        foreach ($usos as $uso) {
+            $texto = $textos[$uso->nivel] ?? null;
+            if ($texto !== null && isset(self::NIVEIS[$uso->nivel])) {
+                $saida[] = ['nivel' => $uso->nivel, 'rotulo' => self::NIVEIS[$uso->nivel]['rotulo'], 'custo' => $uso->custo, 'texto' => $texto];
             }
         }
 
@@ -99,24 +114,34 @@ class RegistroDePistas
     }
 
     /**
-     * O que a tela precisa saber sobre as pistas, sem texto de pista não liberada.
+     * O que a tela precisa saber sobre as pistas, sem texto de pista não liberada. No Difícil não há pistas:
+     * nem as que o jogador abriu em outro modo aparecem.
      *
-     * @return array{liberadas: list<array{nivel: int, rotulo: string, custo: int, texto: string}>, total: int, proxima: array{nivel: int, rotulo: string, custo: int}|null, tentativas: int, gasto: int}
+     * @return array{liberadas: list<array{nivel: int, rotulo: string, custo: int, texto: string}>, total: int, proxima: array{nivel: int, rotulo: string, custo: int}|null, tentativas: int, gasto: int, livres: bool}
      */
-    public function resumo(int $jogadorId, Tarefa $tarefa): array
+    public function resumo(int $jogadorId, Tarefa $tarefa, Modo $modo = Modo::Normal): array
     {
+        $tentativas = $this->tentativas($jogadorId, $tarefa->id);
+        $gasto = $this->gasto($jogadorId, $tarefa->id);
+
+        if ($modo === Modo::Dificil) {
+            return ['liberadas' => [], 'total' => 0, 'proxima' => null, 'tentativas' => $tentativas, 'gasto' => $gasto, 'livres' => false];
+        }
+
         $total = count($this->textos($tarefa));
         $nivel = $this->nivel($jogadorId, $tarefa->id);
         $proxima = $nivel < $total
-            ? ['nivel' => $nivel + 1, 'rotulo' => self::NIVEIS[$nivel + 1]['rotulo'], 'custo' => self::NIVEIS[$nivel + 1]['custo']]
+            ? ['nivel' => $nivel + 1, 'rotulo' => self::NIVEIS[$nivel + 1]['rotulo'], 'custo' => self::custoDe($modo, $nivel + 1)]
             : null;
 
         return [
             'liberadas' => $this->liberadas($jogadorId, $tarefa),
             'total' => $total,
             'proxima' => $proxima,
-            'tentativas' => $this->tentativas($jogadorId, $tarefa->id),
-            'gasto' => $this->gasto($jogadorId, $tarefa->id),
+            'tentativas' => $tentativas,
+            'gasto' => $gasto,
+            // Fácil: sem custo e sem exigir tentativa antes. A tela usa isto para não pedir confirmação nem contar tentativas.
+            'livres' => $modo === Modo::Facil,
         ];
     }
 
@@ -133,10 +158,5 @@ class RegistroDePistas
         }
 
         return $saida;
-    }
-
-    private function chave(int $jogadorId, string $tarefa): string
-    {
-        return "pistas:{$jogadorId}:{$tarefa}";
     }
 }

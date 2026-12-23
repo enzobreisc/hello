@@ -8,11 +8,11 @@ namespace App\Agentes\Avaliacao\Analise;
  */
 final class Revisao
 {
-    /** Linhas do arquivo novo que existem no diff do enunciado (entrar.ts tem 4, entrar.test.ts tem 2). */
-    private const LINHAS_DO_DIFF = ['entrar.ts' => 4, 'entrar.test.ts' => 2];
-
-    /** O diff do pagamento não vem numerado no enunciado: aceita-se qualquer linha plausível (1 a 20). */
-    private const LINHAS_DO_DIFF_2 = 20;
+    /**
+     * Linhas do arquivo novo que existem nos diffs mostrados no editor do md-2 (o cabeçalho de cada arquivo
+     * diz o mesmo ao jogador): diff 1 = entrar.*, diff 2 = cobrar.*.
+     */
+    private const LINHAS_DO_DIFF = ['entrar.ts' => 4, 'entrar.test.ts' => 2, 'cobrar.ts' => 7, 'cobrar.test.ts' => 2];
 
     /**
      * @param  list<Achado>  $achados
@@ -72,9 +72,6 @@ final class Revisao
     public function linhaExisteNoDiff(Achado $a): bool
     {
         $nome = $a->nomeDoArquivo();
-        if (self::grupo($a) === 'cobrar') {
-            return in_array($nome, ['cobrar.ts', 'cobrar.test.ts'], true) && $a->linha >= 1 && $a->linha <= self::LINHAS_DO_DIFF_2;
-        }
 
         return isset(self::LINHAS_DO_DIFF[$nome]) && $a->linha >= 1 && $a->linha <= self::LINHAS_DO_DIFF[$nome];
     }

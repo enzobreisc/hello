@@ -28,6 +28,7 @@ class HandleInertiaRequests extends Middleware
                 'id' => $jogador->id,
                 'nome' => $jogador->nome,
                 'visitante' => $jogador->ehVisitante(),
+                'modo' => $jogador->modo->value,
             ] : null,
             // Aviso de uma vez só (por exemplo "Conta criada"), vindo da sessão.
             'aviso' => fn () => $request->session()->get('aviso'),

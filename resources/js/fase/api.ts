@@ -1,7 +1,7 @@
-import type { PassoDoAgente, RespostaDaTentativa, ResumoDePistas } from '../tipos';
+import type { GuiaDaLinguagem, ModoDeJogo, PassoDoAgente, RespostaDaTentativa, ResumoDePistas, SolucaoComentada } from '../tipos';
 
 /** Falhas que a tela trata de jeito diferente. */
-export type TipoDeFalha = 'rede' | 'limite' | 'indisponivel' | 'sessao' | 'invalido' | 'servidor';
+export type TipoDeFalha = 'rede' | 'limite' | 'indisponivel' | 'sessao' | 'invalido' | 'servidor' | 'sem_tentativas' | 'travado';
 
 export class FalhaDeApi extends Error {
     constructor(
@@ -16,7 +16,7 @@ export class FalhaDeApi extends Error {
     }
 }
 
-function cookie(nome: string): string | null {
+export function cookie(nome: string): string | null {
     for (const parte of document.cookie.split('; ')) {
         const [chave, ...resto] = parte.split('=');
         if (chave === nome) {
@@ -63,12 +63,12 @@ async function post(url: string, corpo: unknown, aceitaStream = false): Promise<
     return { status: resposta.status, dados, cabecalhos: resposta.headers, corpo: null };
 }
 
-function mensagemDe(dados: Record<string, unknown>, padrao: string): string {
+export function mensagemDe(dados: Record<string, unknown>, padrao: string): string {
     const m = dados.mensagem ?? dados.message;
     return typeof m === 'string' && m !== '' ? m : padrao;
 }
 
-function falhaComum(status: number, dados: Record<string, unknown>, cabecalhos: Headers): FalhaDeApi {
+export function falhaComum(status: number, dados: Record<string, unknown>, cabecalhos: Headers): FalhaDeApi {
     if (status === 429) {
         const espera = Number.parseInt(cabecalhos.get('Retry-After') ?? '', 10);
         const segundos = Number.isFinite(espera) && espera > 0 ? espera : 30;
@@ -116,6 +116,9 @@ export async function lerStream(corpo: ReadableStream<Uint8Array>, aoChegar: (b:
  */
 export async function enviarTentativa(tarefa: string, codigo: string, chave: string, aoPasso?: (p: PassoDoAgente) => void): Promise<RespostaDaTentativa> {
     const { status, dados, cabecalhos, corpo } = await post(`/tarefas/${encodeURIComponent(tarefa)}/tentativas`, { codigo, chave }, aoPasso !== undefined);
+    if (status === 422 && dados.situacao === 'sem_tentativas') {
+        throw new FalhaDeApi('sem_tentativas', mensagemDe(dados, 'As tentativas desta etapa acabaram.'));
+    }
     if (status === 503) {
         throw new FalhaDeApi('indisponivel', mensagemDe(dados, 'A correção desta fase não está disponível agora.'));
     }
@@ -143,4 +146,46 @@ export async function pedirPista(tarefa: string): Promise<{ nivel: number; dicas
         throw new FalhaDeApi('invalido', mensagemDe(dados, 'Não foi possível liberar a pista.'), null, (dados.dicas as ResumoDePistas | undefined) ?? null);
     }
     throw falhaComum(status, dados, cabecalhos);
+}
+
+/** Guarda o modo no servidor. Com `tarefa`, o servidor recusa (409) se a etapa dela já foi iniciada. */
+export async function escolherModo(modo: ModoDeJogo, tarefa?: string): Promise<ModoDeJogo> {
+    const { status, dados, cabecalhos } = await post('/modo', tarefa ? { modo, tarefa } : { modo });
+    if (status === 200) {
+        return modo;
+    }
+    if (status === 409) {
+        throw new FalhaDeApi('travado', mensagemDe(dados, 'Vença esta etapa antes de trocar de modo.'));
+    }
+    throw falhaComum(status, dados, cabecalhos);
+}
+
+/** Pedido explícito da solução comentada (Fácil, depois de 5 falhas na etapa). O servidor confere tudo. */
+export async function pedirSolucao(tarefa: string): Promise<SolucaoComentada> {
+    const { status, dados, cabecalhos } = await post(`/tarefas/${encodeURIComponent(tarefa)}/solucao`, {});
+    if (status === 200) {
+        return dados as unknown as SolucaoComentada;
+    }
+    if (status === 403 || status === 404 || status === 409) {
+        throw new FalhaDeApi('invalido', mensagemDe(dados, 'A solução comentada não está disponível agora.'));
+    }
+    throw falhaComum(status, dados, cabecalhos);
+}
+
+/** O guia da linguagem (Fácil e Normal). Null quando não existe para este modo. */
+export async function buscarGuia(linguagem: string, tarefa?: string): Promise<GuiaDaLinguagem | null> {
+    const consulta = tarefa ? `?tarefa=${encodeURIComponent(tarefa)}` : '';
+    let resposta: Response;
+    try {
+        resposta = await fetch(`/guias/${encodeURIComponent(linguagem)}${consulta}`, { credentials: 'same-origin', headers: { Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest' } });
+    } catch {
+        return null;
+    }
+    if (!resposta.ok) return null;
+    try {
+        const dados = (await resposta.json()) as { guia?: GuiaDaLinguagem };
+        return dados.guia ?? null;
+    } catch {
+        return null;
+    }
 }
