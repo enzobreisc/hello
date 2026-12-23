@@ -19,7 +19,7 @@ import { Conversa } from '../viagem5/telas';
  * 17-20    os anos correm até 2025.
  * 20-26    a memória vira contexto: 512 mega riscado, duzentos mil tokens, e as
  *          palavras viram fichas que enchem a janela.
- * 26-32    a câmera sai do monitor do escritório de 2026: 17h20, login parou.
+ * 26-32    a câmera sai do monitor do escritório de 2026: 17h40, login parou.
  */
 const D = 32;
 const MONO = '"IBM Plex Mono", ui-monospace, monospace';
@@ -135,7 +135,7 @@ export default function Ida({ reduzir, onIdaFim }: { reduzir: boolean; onIdaFim(
                 <g data-t="esc-cam">
                     <Escritorio2026
                         helloFala={false}
-                        minutos={17 * 60 + 20}
+                        minutos={17 * 60 + 40}
                         luz="led"
                         reuniao="parou"
                         agentes={['ocioso', 'ocioso', 'ocioso', 'ocioso']}
@@ -247,5 +247,5 @@ function frase(s: number): string {
     if (s < 16.8) return '2015: o JavaScript está em obras. No tapume, um bilhete: volto já.';
     if (s < 20.3) return 'Hello pula a época inteira.';
     if (s < 26) return 'A memória agora se mede em tokens.';
-    return 'Dezembro de 2026. Sexta, 17h20. O login parou.';
+    return 'Dezembro de 2026. Sexta, 17h40. O login parou.';
 }

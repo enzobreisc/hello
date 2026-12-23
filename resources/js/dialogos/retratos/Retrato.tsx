@@ -25,6 +25,17 @@ export interface RetratoProps {
     emocao: string; // uma das poses de docs/dialogos/README.md
     falando: boolean;
     tamanho?: number; // px, padrão 128
+    /** 'moldura' (padrão): o quadrado com fundo e aro. 'cena': só a pessoa, recortada na base, para ficar no cenário. */
+    enquadramento?: 'moldura' | 'cena';
+    /** Para onde as pupilas vão, por cima da pose: a pessoa olha para quem fala. */
+    olhar?: 'esquerda' | 'direita' | 'frente';
+}
+
+/** A pose da emoção, com o olhar virado para um lado (mantém o vertical da pose). */
+function poseOlhando(emocao: string, olhar?: RetratoProps['olhar']) {
+    const pose = poseDe(emocao);
+    if (!olhar || olhar === 'frente') return pose;
+    return { ...pose, olhar: [olhar === 'direita' ? 3 : -3, pose.olhar[1]] as [number, number] };
 }
 
 const ROTULO: Record<Emocao, string> = {
@@ -89,8 +100,8 @@ function Cabeca({ ap, pele }: { ap: Aparencia; pele: string }) {
     }
 }
 
-function Pessoa({ ap, cor, emocao, falando, ids }: { ap: Aparencia; cor: string; emocao: string; falando: boolean; ids: { torso: string } }) {
-    const pose = poseDe(emocao);
+function Pessoa({ ap, cor, emocao, falando, ids, olhar }: { ap: Aparencia; cor: string; emocao: string; falando: boolean; ids: { torso: string }; olhar?: RetratoProps['olhar'] }) {
+    const pose = poseOlhando(emocao, olhar);
     const pele = pose.tom === 'corado' ? misturar(ap.pele, '#E0413A', 0.22) : pose.tom === 'palido' ? misturar(ap.pele, '#D8E8EC', 0.35) : ap.pele;
     const sombra = escurecer(ap.pele, 0.22);
     const manga = escurecer(cor, 0.08);
@@ -147,8 +158,8 @@ function Pessoa({ ap, cor, emocao, falando, ids }: { ap: Aparencia; cor: string;
     );
 }
 
-function HelloRetrato({ cor, emocao, falando, ids }: { cor: string; emocao: string; falando: boolean; ids: { tela: string } }) {
-    const pose = poseDe(emocao);
+function HelloRetrato({ cor, emocao, falando, ids, olhar }: { cor: string; emocao: string; falando: boolean; ids: { tela: string }; olhar?: RetratoProps['olhar'] }) {
+    const pose = poseOlhando(emocao, olhar);
     const corpo: CSSProperties = {
         transform: `translate(0px, ${pose.cabeca.dy + pose.corpoDy}px) rotate(${pose.cabeca.inclina * 0.6}deg)`,
         transformOrigin: '60px 112px',
@@ -172,7 +183,7 @@ function Narracao() {
     );
 }
 
-export default function Retrato({ personagemId, nome, cor, emocao, falando, tamanho = 128 }: RetratoProps) {
+export default function Retrato({ personagemId, nome, cor, emocao, falando, tamanho = 128, enquadramento = 'moldura', olhar }: RetratoProps) {
     const base = useId().replace(/[^a-zA-Z0-9_-]/g, '');
     const ids = { moldura: `${base}-moldura`, torso: `${base}-torso`, tela: `${base}-tela` };
     const corOk = corValida(cor);
@@ -186,17 +197,18 @@ export default function Retrato({ personagemId, nome, cor, emocao, falando, tama
         setParidade((p) => 1 - p);
     }
 
+    const emCena = enquadramento === 'cena';
     const rotulo = ehEmocao(emocao) ? ROTULO[emocao] : ROTULO.neutro;
     const estilo = { '--ret-pisca-atraso': `${-(hash(personagemId) % 4000)}ms` } as CSSProperties;
     const classes = ['retrato', falando ? 'ret-falando' : '', `ret-emocao-${ehEmocao(emocao) ? emocao : 'neutro'}`].filter(Boolean).join(' ');
 
     let conteudo;
     if (personagemId === ID_HELLO) {
-        conteudo = <HelloRetrato cor={corOk} emocao={emocao} falando={falando} ids={ids} />;
+        conteudo = <HelloRetrato cor={corOk} emocao={emocao} falando={falando} ids={ids} olhar={olhar} />;
     } else if (personagemId === 'narracao') {
         conteudo = <Narracao />;
     } else {
-        conteudo = <Pessoa ap={aparenciaDe(personagemId)} cor={corOk} emocao={emocao} falando={falando} ids={ids} />;
+        conteudo = <Pessoa ap={aparenciaDe(personagemId)} cor={corOk} emocao={emocao} falando={falando} ids={ids} olhar={olhar} />;
     }
 
     return (
@@ -210,18 +222,23 @@ export default function Retrato({ personagemId, nome, cor, emocao, falando, tama
             viewBox="0 0 120 120"
             data-personagem={personagemId}
             data-emocao={rotulo}
+            data-enquadramento={enquadramento}
+            overflow={emCena ? 'visible' : undefined}
         >
             <clipPath id={ids.moldura}>
-                <rect width="120" height="120" rx="12" />
+                {/* no cenário só a base corta (o busto some atrás da mesa); o alto fica livre para gestos e extras */}
+                {emCena ? <rect x="-20" y="-20" width="160" height="140" /> : <rect width="120" height="120" rx="12" />}
             </clipPath>
             <g clipPath={`url(#${ids.moldura})`}>
-                <rect width="120" height="120" fill={SUPERFICIE} />
-                <circle cx="60" cy="60" r="50" fill={corOk} opacity="0.2" />
+                {emCena ? null : <rect width="120" height="120" fill={SUPERFICIE} />}
+                {emCena ? null : <circle cx="60" cy="60" r="50" fill={corOk} opacity="0.2" />}
                 <g className={`ret-mov ret-mov-${pose.movimento}-${paridade}`}>
                     <g className="ret-respira">{conteudo}</g>
                 </g>
             </g>
-            <rect x="0.75" y="0.75" width="118.5" height="118.5" rx="11.5" fill="none" stroke={corOk} strokeOpacity="0.55" strokeWidth="1.5" />
+            {emCena ? null : (
+                <rect x="0.75" y="0.75" width="118.5" height="118.5" rx="11.5" fill="none" stroke={corOk} strokeOpacity="0.55" strokeWidth="1.5" />
+            )}
         </svg>
     );
 }
