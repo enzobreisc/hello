@@ -65,20 +65,27 @@ class PartidaDoAgente
             return;
         }
 
-        $fim = null;
-        try {
-            foreach ($this->aoVivo($cenario, $pedido, $modelo, [], $passosMax) as $evento) {
-                if ($evento->tipo === Evento::FIM) {
-                    $fim = $evento->dados;
-                }
-                yield $evento;
+        // A reserva (pior caso: 6 pedidos) volta ao tamanho real no `fim`, antes de o evento sair.
+        // Se a conexão cair antes do fim, a reserva fica como está.
+        foreach ($this->aoVivo($cenario, $pedido, $modelo, [], $passosMax) as $evento) {
+            if ($evento->tipo === Evento::FIM) {
+                $d = $evento->dados;
+                $this->cota->concluir($reserva, max(1, (int) $d['passos']), (int) $d['tokens_entrada'], (int) $d['tokens_saida'], $tentativaId);
+                $evento = new Evento(Evento::FIM, $this->comCusto($d, $modelo, $jogadorId));
             }
-        } finally {
-            // A reserva (pior caso: 6 pedidos) volta ao tamanho real. Se a conexão cair antes do fim, fica o pior caso.
-            if ($fim !== null) {
-                $this->cota->concluir($reserva, max(1, (int) $fim['passos']), (int) $fim['tokens_entrada'], (int) $fim['tokens_saida'], $tentativaId);
-            }
+            yield $evento;
         }
+    }
+
+    /**
+     * O custo (sempre 0: o plano é gratuito) e o que o jogador ainda pode gastar hoje, no `fim` das duas origens.
+     *
+     * @param  array<string, mixed>  $dados
+     * @return array<string, mixed>
+     */
+    private function comCusto(array $dados, string $modelo, ?int $jogadorId): array
+    {
+        return $dados + ['custo' => 0.0, 'cota' => $this->cota->resumo($modelo, $jogadorId)];
     }
 
     /**
@@ -126,12 +133,12 @@ class PartidaDoAgente
 
         $this->cota->registrarGravada($gravacao->modelo ?: $modelo, $jogadorId, $ip, $execucao->passoFinal(), $tentativaId);
 
-        yield new Evento(Evento::FIM, [
+        yield new Evento(Evento::FIM, $this->comCusto([
             'origem' => 'gravada', 'modelo' => $gravacao->modelo ?: $modelo, 'passos' => $execucao->passoFinal(),
             'tokens_entrada' => $gravacao->tokensEntrada(), 'tokens_saida' => $gravacao->tokensSaida(),
             'estado' => $execucao->estado === 'concluída' ? 'concluida' : 'limite_de_passos',
             'relato' => $filtro->filtrar($execucao->relato),
-        ]);
+        ], $modelo, $jogadorId));
     }
 
     /**

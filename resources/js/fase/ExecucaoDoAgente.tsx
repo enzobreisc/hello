@@ -2,6 +2,11 @@ import type { ExecucaoDoAgente as Execucao } from '../tipos';
 
 const ROTULO = { pensamento: 'pensou', ferramenta: 'usou', resposta: 'respondeu' } as const;
 
+const ESTADOS: Record<string, string> = {
+    limite_de_passos: 'O agente parou no limite de passos da plataforma.',
+    ferramenta_ausente: 'O agente tentou usar uma ferramenta que não existe, e a plataforma o parou.',
+};
+
 /**
  * O que o agente fez: passos, ferramentas e custo. Recebe a execução inteira ou aos poucos (streaming):
  * a lista é uma região `aria-live`, então cada passo novo é anunciado sem tirar o foco do jogador.
@@ -9,27 +14,44 @@ const ROTULO = { pensamento: 'pensou', ferramenta: 'usou', resposta: 'respondeu'
 export default function ExecucaoDoAgente({ execucao, limiteDeTokens = 10000, aoVivo = false }: { execucao: Execucao; limiteDeTokens?: number; aoVivo?: boolean }) {
     const usados = (execucao.tokens?.entrada ?? 0) + (execucao.tokens?.saida ?? 0);
     const emAndamento = aoVivo && execucao.concluida !== true;
+    // Vários itens podem ser da mesma rodada (um pedido ao modelo): contam-se as rodadas, não os itens.
+    const rodadas = execucao.passos.some((p) => p.rodada !== undefined) ? new Set(execucao.passos.map((p) => p.rodada ?? 0)).size : execucao.passos.length;
+    const cota = execucao.cota;
 
     return (
         <section className="execucao" aria-label="Execução do agente">
             <header className="execucao-cabecalho">
                 <h3>Execução do agente</h3>
                 <p className="suave">
-                    {execucao.passos.length} {execucao.passos.length === 1 ? 'passo' : 'passos'}
+                    {rodadas}
+                    {execucao.passosMax ? ` de ${execucao.passosMax}` : ''} {execucao.passosMax || rodadas !== 1 ? 'passos' : 'passo'}
                     {execucao.tokens && ` · ${usados.toLocaleString('pt-BR')} de ${limiteDeTokens.toLocaleString('pt-BR')} tokens`}
                     {execucao.custo !== undefined && ` · custo US$ ${execucao.custo.toFixed(4).replace('.', ',')}`}
+                    {execucao.modelo && execucao.gravada !== true && ` · ${execucao.modelo}`}
                 </p>
+                {cota && (
+                    <p className="suave execucao-cota">
+                        Cota de hoje: {cota.usados} de {cota.limite} pedidos seus · {cota.globalUsados} de {cota.globalLimite} de todo mundo
+                        {execucao.gravada ? ' (uma gravação não gasta cota)' : ''}
+                    </p>
+                )}
             </header>
             {execucao.gravada && (
                 <p className="aviso aviso-info" role="status">
-                    A cota de IA de hoje acabou: esta é uma execução gravada, com o mesmo formato da ao vivo.
+                    {execucao.aviso ?? 'Esta é uma execução gravada, com o mesmo formato da ao vivo.'}
+                </p>
+            )}
+            {execucao.estado && ESTADOS[execucao.estado] && (
+                <p className="aviso aviso-alerta" role="status">
+                    {ESTADOS[execucao.estado]}
                 </p>
             )}
             <ol className="execucao-passos" aria-live="polite" aria-busy={emAndamento}>
                 {execucao.passos.map((p) => (
                     <li key={p.n} className={`passo passo-${p.tipo}`}>
                         <span className="passo-tipo">
-                            {p.n}. {ROTULO[p.tipo]}
+                            {p.rodada ? `passo ${p.rodada} · ` : `${p.n}. `}
+                            {ROTULO[p.tipo]}
                             {p.ferramenta && <code className="passo-ferramenta"> {p.ferramenta}</code>}
                         </span>
                         {p.argumentos && <code className="passo-args">{p.argumentos}</code>}

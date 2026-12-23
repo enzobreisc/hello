@@ -7,6 +7,7 @@ import { Acoes, Acompanhamento, Aviso, Enunciado, marcaDaTarefa, nomeDaTarefa } 
 import type { PropsDoLayout } from './Comum';
 import DocDeAjuda from './DocDeAjuda';
 import ExecucaoDoAgente, { ehExecucao } from './ExecucaoDoAgente';
+import PainelDaPartida from './PainelDaPartida';
 
 /** Fase 6 (2026): a frota de agentes, o terminal, o editor com as mudanças e a execução do agente. */
 export default function LayoutIa({ fase, jogo, config, proxima, logado }: PropsDoLayout) {
@@ -65,6 +66,7 @@ export default function LayoutIa({ fase, jogo, config, proxima, logado }: PropsD
                     <div className="painel-corpo rolagem">
                         {tela?.mid && <pre className="terminal-texto">{tela.mid}</pre>}
                         {(execucao !== null || jogo.enviando) && <ExecucaoDoAgente execucao={execucao ?? { passos: [] }} aoVivo={jogo.enviando} />}
+                        <PainelDaPartida logado={logado} />
                     </div>
                 </section>
 

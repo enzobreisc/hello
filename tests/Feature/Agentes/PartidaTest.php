@@ -86,6 +86,18 @@ it('com chave e cota a partida é ao vivo, para em 6 passos e grava o uso', func
 
     $uso = RegistroDeUso::first();
     expect($uso->origem)->toBe('ao_vivo')->and($uso->modelo)->toBe('modelo-x')->and($uso->passos)->toBe(6)->and($uso->jogador_id)->not->toBeNull();
+
+    // O `fim` ao vivo já traz a cota depois de a reserva voltar ao que foi gasto de verdade (6 pedidos, não o pior caso em dobro).
+    expect($fim['custo'])->toEqual(0)
+        ->and($fim['cota'])->toBe(['usados' => 6, 'limite' => 24, 'global_usados' => 6, 'global_limite' => 100]);
+});
+
+it('o fim da partida gravada traz custo e cota no mesmo formato do ao vivo', function () {
+    $eventos = eventosDe(partida()->streamedContent());
+    $fim = end($eventos)['dados'];
+
+    expect($fim['custo'])->toEqual(0)
+        ->and($fim['cota'])->toBe(['usados' => 0, 'limite' => 24, 'global_usados' => 0, 'global_limite' => 100]);
 });
 
 it('o texto do modelo passa pelo filtro de saída', function () {

@@ -157,8 +157,11 @@ it('agentes:avaliar --tarefa corrige com o corretor e o juiz reais e mostra cada
     config(['ai.providers.groq.key' => 'chave-de-teste-12345678', 'hello.agentes.modelo' => 'modelo-x']);
     AgenteJuiz::fake([['comentario' => 'Revise o diff do pagamento.']])->preventStrayPrompts();
 
-    // A referência do md-2 não traz o diff do pagamento: três testes da etapa 3 falham e o juiz comenta.
-    $this->artisan('agentes:avaliar', ['--tarefa' => 'md-2'])
+    // Um texto que revisa só o diff 1 deixa três testes da etapa 3 falharem, e o juiz comenta.
+    $arquivo = tempnam(sys_get_temp_dir(), 'md');
+    file_put_contents($arquivo, (string) preg_replace('/^[456]\. .*\n/m', '', (string) app(CatalogoDeTarefas::class)->tarefa('md-2')->extras['solucao']));
+
+    $this->artisan('agentes:avaliar', ['--tarefa' => 'md-2', '--arquivo' => $arquivo])
         ->expectsOutputToContain('falhou')
         ->expectsOutputToContain('Avaliador (IA): Revise o diff do pagamento.')
         ->assertFailed();

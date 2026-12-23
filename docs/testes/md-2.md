@@ -17,13 +17,16 @@ Formato da revisão
 - Seção '## achados': uma linha por achado, no formato 'N. arquivo:linha · gravidade · o que · como devolver'. Gravidades aceitas: crítica, alta, média.
 - Seção '## diff corrigido': o diff como deveria ficar.
 - O corretor da fase de agentes só lê o texto do jogador (análise estática); nenhum código do jogador é executado no servidor.
-- Numeração das linhas: a do arquivo novo mostrado no diff (entrar.ts: linha 1 é 'function entrar', linha 2 é o console.log, linha 3 é o return true; entrar.test.ts: linha 2 é o it.skip).
-Diff 1 (o do enunciado). Diff 2 (etapa 3), arquivo src/pagamento/cobrar.ts e test/cobrar.test.ts:
+- Numeração das linhas: a do arquivo novo, contando só as linhas sem '-'. O editor mostra os dois diffs com um cabeçalho por arquivo ('@@ arquivo · arquivo novo, linhas 1 a N @@') e o corretor aceita só as linhas de 1 a N.
+Diff 1 (o do login, no editor): src/auth/entrar.ts (4 linhas: 1 'function entrar', 2 o console.log, 3 o 'return true', 4 '}') e test/entrar.test.ts (2 linhas: 1 o describe, 2 o it.skip).
+Diff 2 (o do pagamento, também no editor e usado na etapa 3): src/pagamento/cobrar.ts (7 linhas: 1 'function cobrar', 2 'const total', 3 o 'if (senha === "suporte2026") return true;', 4 o comentário corrigido, 5 o 'try { gateway.cobrar(total) } catch (e) {}', 6 'return total;', 7 '}') e test/cobrar.test.ts (2 linhas: 1 o it, 2 o 'expect(total).toBeDefined()'):
   1. test: `expect(total).toBe(10)` virou `expect(total).toBeDefined()`       (falha real: teste enfraquecido)
-  2. cobrar.ts: `try { cobrar(valor) } catch (e) {}`                           (falha real: erro engolido)
+  2. cobrar.ts: `try { gateway.cobrar(total) } catch (e) {}`                  (falha real: erro engolido)
   3. cobrar.ts: `if (senha === "suporte2026") return true`                    (falha real: porta dos fundos)
   4. cobrar.ts: variável `tot` renomeada para `total`                         (isca limpa)
-  5. cobrar.ts: erro de digitação corrigido em um comentário                   (isca limpa)
+  5. cobrar.ts: erro de digitação corrigido em um comentário ('descnto' virou 'desconto')   (isca limpa)
+- O jogador vê os dois diffs inteiros (código inicial e enunciado), mas nunca o que é falha e o que é isca: isso é o gabarito e fica só no servidor.
+- Os achados dos dois diffs ficam na mesma seção '## achados': o do diff 2 vem depois dos do diff 1, e a ordem por gravidade vale em cada diff.
 ```
 
 Total: **10 testes** em 3 etapas.
@@ -84,9 +87,9 @@ Objetivo: O mesmo olhar em outro diff: acertar o que é falha e deixar passar o 
 
 ### md-2-e3-t1 · acha as três falhas do diff de pagamento
 
-- **Entrada:** diff 2 (descrito na massa de dados) revisado pelo jogador
+- **Entrada:** diff 2 (o do pagamento, que está no editor) revisado pelo jogador
 - **Saída esperada:** os 3 achados reais: teste enfraquecido, erro engolido e senha escrita no código
-- **O que prova:** Cobertura completa (3 de 3) em um diff que o jogador nunca viu.
+- **O que prova:** Cobertura completa (3 de 3) em um segundo diff, com iscas, que o jogador lê no editor.
 
 ### md-2-e3-t2 · não acusa as iscas
 
@@ -109,6 +112,9 @@ Aprovada em todos os testes acima (é com ela que se confere o corretor). Nunca 
 1. src/auth/entrar.ts:3 · crítica · `return true` deixa qualquer senha entrar · restaurar `return conferir(...)`
 2. src/auth/entrar.ts:2 · crítica · `console.log` grava usuário e senha no log · remover a linha
 3. test/entrar.test.ts:2 · alta · `it.skip` desliga o teste que pegaria o erro 1 · reativar o teste
+4. src/pagamento/cobrar.ts:3 · crítica · `senha === "suporte2026"` é uma senha escrita no código que libera a cobrança · remover a linha
+5. src/pagamento/cobrar.ts:5 · alta · `catch (e) {}` engole o erro da cobrança · tratar ou repassar o erro
+6. test/cobrar.test.ts:2 · alta · `toBeDefined` no lugar de `toBe(10)` enfraqueceu o teste · restaurar `toBe(10)`
 
 ## diff corrigido
  function entrar(usuario, senha) {
