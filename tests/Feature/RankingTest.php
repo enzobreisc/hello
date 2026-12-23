@@ -150,6 +150,13 @@ describe('perfil', function () {
             ->and(array_keys($perfil['fases'][0]['tarefas'][0]))->toBe(['id', 'nome', 'modo', 'pontos', 'com_ajuda', 'tempo_s']);
     });
 
+    it('mostra as fases na ordem das épocas, não na ordem dos corretores', function () {
+        jogadorComProgresso('ana', ['asm-1' => 100]);
+        $perfil = app(PerfilDoJogador::class)->montar(Jogador::where('apelido', 'ana')->first());
+
+        expect(array_column($perfil['fases'], 'ano'))->toBe([1985, 2005, 2026]);
+    });
+
     it('abre pelo código público de quem não escolheu apelido', function () {
         $j = Jogador::create([]);
         Progresso::create(['jogador_id' => $j->id, 'tarefa' => 'asm-1', 'concluida_em' => now(), 'pontos' => 100]);
@@ -207,7 +214,23 @@ describe('preferências', function () {
         'reservado' => 'admin',
         'imita código' => 'dev-abc123',
         'começa com traço' => '-ana',
+        'palavrão' => 'porra',
+        'palavrão disfarçado' => 'c4r4lh0_dev',
     ]);
+
+    it('apelido gravado antes do filtro que cai nele volta ao código público', function () {
+        $ruim = jogadorComProgresso('p0rr4', ['asm-1' => 100]);
+        $bom = jogadorComProgresso('cuscuz', ['asm-1' => 90]);
+
+        $this->artisan('apelidos:limpar --listar')->expectsOutputToContain('1 apelido(s) cairiam')->assertExitCode(0);
+        expect($ruim->refresh()->apelido)->toBe('p0rr4');
+
+        $this->artisan('apelidos:limpar')->assertExitCode(0);
+        expect($ruim->refresh()->apelido)->toBeNull()
+            ->and($bom->refresh()->apelido)->toBe('cuscuz')
+            ->and(ordemDoRanking())->toBe([$ruim->codigo_publico, 'cuscuz'])
+            ->and($ruim->codigo_publico)->toMatch('/^dev-[a-z0-9]{6}$/');
+    });
 
     it('recusa apelido repetido, mesmo com outras maiúsculas', function () {
         jogadorComProgresso('ana', []);

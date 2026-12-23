@@ -6,6 +6,7 @@ use App\Dificuldade\CalculadoraDoEstado;
 use App\Dificuldade\Modo;
 use App\Jornada\CatalogoDeTarefas;
 use App\Jornada\Pistas\RegistroDePistas;
+use App\Jornada\Progresso;
 use App\Jornada\RotaDaJornada;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -30,6 +31,14 @@ class PistaController
                 'mensagem' => 'No modo Difícil não há pistas. Dá para trocar de modo entre uma etapa e outra.',
                 'dicas' => $pistas->resumo($id, $definicao, $estado->modo),
             ], 403);
+        }
+
+        if (Progresso::where('jogador_id', $id)->where('tarefa', $definicao->id)->whereNotNull('concluida_em')->exists()) {
+            return response()->json([
+                'erro' => 'concluida',
+                'mensagem' => 'Esta tarefa já está concluída: as pistas ficaram para quem ainda está nela.',
+                'dicas' => $pistas->resumo($id, $definicao, $estado->modo),
+            ], 422);
         }
 
         $resultado = $pistas->liberar($id, $definicao, $estado->modo, $estado->etapa);

@@ -138,3 +138,11 @@ export function textoPuro(corpo: string): string {
         .replace(/\s+/g, ' ')
         .trim();
 }
+
+/**
+ * O conteúdo do mensageiro começa com "Fulano diz:" numa linha sozinha (docs/mensagens/README.md), e o Papo já
+ * escreve esse cabeçalho com a hora em cima da fala. Na tela, a linha do corpo sai para não aparecer duas vezes.
+ */
+export function semCabecalhoDoPapo(corpo: string): string {
+    return corpo.replace(/^[^\n:]{1,40} diz:[ \t]*\r?\n/, '');
+}

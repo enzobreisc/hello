@@ -53,6 +53,7 @@ function Saida({ evento, reduzir }: { evento: PalcoProps['evento']; reduzir: boo
     return (
         <Estagio
             rotulo="Escritório do time às 17h50 de uma sexta-feira de dezembro de 2026, minutos antes da apresentação"
+            hora={17.83}
             reacoes={ajustado}
             reduzir={reduzir}
             alvos={alvos}
@@ -87,7 +88,8 @@ function Chegada({ evento, reduzir, calmo }: { evento: PalcoProps['evento']; red
     const camadasVisiveis = !calmo && n >= 15 && n <= 20;
     const fim = r.no === 'fim';
     // c01: a câmera vai até a estante enquanto a luz passa pelas molduras
-    const ajustado = !r.zoom && r.objeto && /moldura/i.test(r.objeto) ? { ...r, objeto: null, zoom: 'molduras' } : r;
+    // fim ("Seis PCs depois…"): em vez de apagar tudo, a câmera volta à estante com as seis molduras acesas
+    const ajustado = fim ? { ...r, zoom: 'molduras' } : !r.zoom && r.objeto && /moldura/i.test(r.objeto) ? { ...r, objeto: null, zoom: 'molduras' } : r;
 
     let monitor;
     if (calmo || n >= 26) monitor = <Prompt alvo={alvos.alvo} />;
@@ -102,13 +104,13 @@ function Chegada({ evento, reduzir, calmo }: { evento: PalcoProps['evento']; red
     return (
         <Estagio
             rotulo="Escritório esvaziado às 18h30, luz alaranjada, seis molduras na estante e uma criança na cadeira alta"
+            hora={18.5}
             reacoes={ajustado}
             reduzir={reduzir}
             alvos={alvos}
             focos={FOCOS}
             ambiente="ar"
-            calmo={calmo}
-            apagar={fim ? '#2B2740' : null}
+            calmo={calmo && !fim}
             lugares={LUGARES_FINAL}
             frente={<DevDe2026 alvo={alvos.alvo} />}
         >
@@ -122,7 +124,7 @@ function Chegada({ evento, reduzir, calmo }: { evento: PalcoProps['evento']; red
                 agentes={['aprovado', 'aprovado', 'aprovado', 'aprovado']}
                 // a Lia é retrato da conversa (LUGARES_FINAL), não figura do cenário
                 lia={calmo}
-                estante={<Molduras acender={n === 1 || calmo} chave={r.chave} destaque={falando !== null ? falando : null} />}
+                estante={<Molduras acender={n === 1 || calmo || fim} chave={r.chave} destaque={falando !== null ? falando : null} />}
                 camadas={
                     <g style={{ opacity: camadasVisiveis ? 1 : 0, transition: `opacity ${reduzir ? 1 : 2.4}s ease` }}>
                         {quantas > 0 && <Camadas quantas={quantas} falando={falando} />}

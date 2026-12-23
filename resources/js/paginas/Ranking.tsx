@@ -42,11 +42,7 @@ export default function Ranking({ linhas, pagina, paginas, total, eu }: Props) {
             <Head title="Ranking" />
             <div className="placar">
                 <div>
-                    <h1>
-                        <span className="mono">
-                            ranking<span>.*</span>
-                        </span>
-                    </h1>
+                    <h1>Ranking</h1>
                     <p className="suave">
                         Só conta o que o servidor corrigiu, sem ajuda: pontos por tarefa, com o modo (×0,5, ×1 ou ×1,5) e o desconto das
                         pistas.

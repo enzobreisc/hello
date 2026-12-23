@@ -33,11 +33,35 @@ final class Apelido
         if (preg_match('/^[a-z0-9][a-z0-9_-]*$/', $apelido) !== 1) {
             return 'Use só letras sem acento, números, "_" e "-", começando por letra ou número.';
         }
-        if (in_array($apelido, self::RESERVADOS, true) || self::pareceCodigoPublico($apelido)) {
+        // A mesma mensagem neutra para reservado, código e palavrão: não ensina a contornar o filtro.
+        if (in_array($apelido, self::RESERVADOS, true) || self::pareceCodigoPublico($apelido) || FiltroDeApelidos::ofensivo($apelido)) {
             return 'Este apelido não pode ser usado. Escolha outro.';
         }
 
         return null;
+    }
+
+    /**
+     * Apelidos já gravados que o filtro barra hoje voltam ao código público ("dev-xxxxxx"). Roda na migração que
+     * trouxe o filtro e no comando `apelidos:limpar`, sempre que a lista mudar.
+     *
+     * @return list<int> ids dos jogadores alterados
+     */
+    public static function limparOfensivos(bool $soListar = false): array
+    {
+        $ids = [];
+        Jogador::whereNotNull('apelido')->select(['id', 'apelido'])->chunkById(500, function ($lote) use (&$ids) {
+            foreach ($lote as $j) {
+                if (FiltroDeApelidos::ofensivo((string) $j->apelido)) {
+                    $ids[] = (int) $j->id;
+                }
+            }
+        });
+        if (! $soListar && $ids !== []) {
+            Jogador::whereIn('id', $ids)->update(['apelido' => null]);
+        }
+
+        return $ids;
     }
 
     public static function pareceCodigoPublico(string $texto): bool

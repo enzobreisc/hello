@@ -1051,20 +1051,58 @@
     white-space: pre;
 }
 
-.fase-sql .barra-acoes {
+.fase-sql .sql-titulo {
     display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
     align-items: center;
-    padding: 8px 18px;
-    background: var(--ep-painel);
-    border-top: 2px solid var(--ep-painel-borda);
+    justify-content: space-between;
+    gap: 12px;
+    padding-block: 5px;
 }
 
-.fase-sql .barra-acoes .acoes {
-    margin-left: auto;
+.fase-sql .sql-titulo h2 {
+    margin: 0;
+    font-size: inherit;
+}
+
+/* Botão de barra de título: pequeno, com o relevo do painel. */
+.fase-sql .sql-restaurar {
+    min-height: 32px;
+    padding: 4px 12px;
+    border: 1px solid var(--ep-painel-borda);
+    border-radius: 3px;
+    background: var(--ep-botao-secundario-bg);
+    color: var(--ep-texto);
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.fase-sql .sql-restaurar:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+.fase-sql .sql-rodape {
+    padding: 10px 14px 12px;
+    border-top: 1px solid var(--ep-painel-borda);
+}
+
+.fase-sql .sql-rodape .acoes {
     flex-direction: row;
     flex-wrap: wrap;
+}
+
+.fase-sql .sql-rodape .acao-principal {
+    flex: 1 1 100%;
+}
+
+.fase-sql .sql-rodape .link-inicio {
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 6px;
+    color: inherit;
 }
 
 .fase-sql .botao-era {

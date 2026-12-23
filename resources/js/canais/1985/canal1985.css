@@ -1425,3 +1425,52 @@
         right: 30px;
     }
 }
+
+/* Celular: a primeira tela mostra o papel aberto, não só a pilha. A pilha fica baixa (rola por dentro), o timbre
+   e os campos encolhem e o pé da leitura deixa espaço para os controles do canto. */
+@container (max-width: 480px) {
+    .c85-mesa {
+        gap: 12px;
+        padding: 12px 10px 0;
+    }
+    .c85-pilha-titulo {
+        margin-bottom: 8px;
+    }
+    .c85-pilha-lista {
+        max-height: 128px;
+        gap: 8px;
+    }
+    .c85-leitura {
+        padding: 0 4px 104px;
+    }
+    .c85-form {
+        grid-template-columns: 16px minmax(0, 1fr) 16px;
+    }
+    .c85-form-miolo {
+        padding: 12px 10px 16px;
+        font-size: 18px;
+        line-height: 21px;
+    }
+    .c85-marcas {
+        top: 10px;
+        right: 22px;
+        gap: 8px;
+    }
+    .c85-timbre {
+        gap: 10px;
+        margin: 40px 0 14px;
+        padding: 6px 8px;
+    }
+    .c85-timbre-sigla {
+        font-size: 30px;
+        line-height: 30px;
+        letter-spacing: 2px;
+    }
+    .c85-timbre-nome {
+        font-size: 15px;
+        line-height: 17px;
+    }
+    .c85-campos div {
+        grid-template-columns: 84px minmax(0, 1fr);
+    }
+}

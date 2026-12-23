@@ -16,7 +16,13 @@ const epocas = [
     { fase: 6, ext: 'md', ano: 2026, nome: 'Agentes de IA' },
 ];
 
-export default function Inicio({ fasesAtivas }: { fasesAtivas: number[] }) {
+/** Para quem já tem jogador: se já fez alguma coisa e para onde "Continuar" leva (o servidor decide). */
+export interface Jornada {
+    comecou: boolean;
+    destino: string;
+}
+
+export default function Inicio({ fasesAtivas, jornada }: { fasesAtivas: number[]; jornada: Jornada | null }) {
     const { jogador } = usePage<PropsCompartilhadas>().props;
     const reduzirMovimento = useReduzirMovimento();
 
@@ -31,10 +37,17 @@ export default function Inicio({ fasesAtivas }: { fasesAtivas: number[] }) {
                     <h1 className="inicio-marca">
                         hello<span>.*</span>
                     </h1>
-                    <p className="inicio-lede">Um PC, seis épocas da programação. Resolva as tarefas de cada uma e veja a sua mesa mudar de década.</p>
-                    {jogador ? (
-                        <Link href="/abertura" className="botao inicio-jornada">
+                    <p className="inicio-lede">
+                        Um PC e um dev, do Assembly de 1985 aos agentes de IA de 2026. Resolva as tarefas de cada época e veja a sua mesa
+                        mudar de década.
+                    </p>
+                    {jogador && jornada?.comecou ? (
+                        <Link href={jornada.destino} className="botao inicio-jornada">
                             Continuar a jornada
+                        </Link>
+                    ) : jogador ? (
+                        <Link href={jornada?.destino ?? '/abertura'} className="botao inicio-jornada">
+                            Começar a jornada <span className="mono">1985</span>
                         </Link>
                     ) : (
                         <button type="button" className="botao inicio-jornada" onClick={() => router.post('/visitante')}>

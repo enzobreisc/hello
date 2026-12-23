@@ -100,6 +100,7 @@ function SaidaLoja({ evento, reduzir }: { evento: PalcoProps['evento']; reduzir:
     return (
         <Estagio
             rotulo="Loja de componentes no centro de São Paulo, fim de 1984, com um XT nacional na vitrine"
+            hora={15}
             reacoes={semSom(r)}
             reduzir={reduzir}
             focos={FOCOS_LOJA}
@@ -141,6 +142,7 @@ function ChegadaLab({ evento, reduzir }: { evento: PalcoProps['evento']; reduzir
     return (
         <Estagio
             rotulo="Laboratório do departamento em janeiro de 1985: bancadas de fórmica, janelas altas e o XT nacional"
+            hora={passou(no, 'c12') ? 8.33 : 8.08}
             reacoes={semSom(r)}
             reduzir={reduzir}
             focos={FOCOS_LAB}

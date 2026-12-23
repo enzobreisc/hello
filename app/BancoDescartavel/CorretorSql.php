@@ -63,8 +63,13 @@ final class CorretorSql implements CorretorComExemplo, CorretorRestringivel
         $esquema = Esquema::criar(Servidor::daConfig(), $limites);
         try {
             $esquema->vigiar();
-            $resultados = $suite->corrigir(new Ambiente($esquema), $codigo, $testes);
-            self::$exemplos[(int) $tentativa->id] = $suite->exemplo;
+            // Última barreira: nada do que sai (mensagens, plano, tabela) leva o nome do esquema ou do papel.
+            $internos = [$esquema->nome, $esquema->papel];
+            $resultados = array_map(
+                fn (ResultadoDeTeste $r) => $r->mensagem === null ? $r : new ResultadoDeTeste($r->nome, $r->passou, FiltroDeErros::semNomesInternos($r->mensagem, $internos)),
+                $suite->corrigir(new Ambiente($esquema), $codigo, $testes),
+            );
+            self::$exemplos[(int) $tentativa->id] = self::limpar($suite->exemplo, $internos);
         } finally {
             $esquema->apagar();
         }
@@ -86,6 +91,22 @@ final class CorretorSql implements CorretorComExemplo, CorretorRestringivel
         unset(self::$exemplos[$chave]);
 
         return $exemplo;
+    }
+
+    /**
+     * @param  list<string>  $internos
+     * @return ($valor is array ? array<mixed> : mixed)
+     */
+    private static function limpar(mixed $valor, array $internos): mixed
+    {
+        if (is_string($valor)) {
+            return FiltroDeErros::semNomesInternos($valor, $internos);
+        }
+        if (is_array($valor)) {
+            return array_map(fn (mixed $v) => self::limpar($v, $internos), $valor);
+        }
+
+        return $valor;
     }
 
     private static function suite(string $id): ?SuiteSql

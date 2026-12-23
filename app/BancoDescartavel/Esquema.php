@@ -81,6 +81,14 @@ final class Esquema
         return [...$this->servidor->destino(), 'usuario' => $this->papel, 'senha' => $this->senha];
     }
 
+    /** @return list<string> nomes que nunca podem chegar ao jogador: esquema, papel, banco, host e porta */
+    public function nomesInternos(): array
+    {
+        $d = $this->servidor->destino();
+
+        return array_values(array_filter([$this->nome, $this->papel, $d['dbname'], $d['host'], $d['port']], fn (string $n) => $n !== ''));
+    }
+
     public function limites(): Limites
     {
         return $this->limites;

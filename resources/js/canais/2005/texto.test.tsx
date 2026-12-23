@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
-import { blocosDoCorpo, CorpoDaMensagem, textoPuro } from './texto';
+import { blocosDoCorpo, CorpoDaMensagem, semCabecalhoDoPapo, textoPuro } from './texto';
 
 describe('texto das mensagens de 2005', () => {
     it('entende negrito, código e quebra de linha', () => {
@@ -44,5 +44,13 @@ describe('texto das mensagens de 2005', () => {
         expect(textoPuro('**Urgente**: o `estoque`\nficou negativo.\n> mensagem antiga')).toBe(
             'Urgente: o estoque ficou negativo.',
         );
+    });
+
+    it('tira o "Fulano diz:" do corpo, que o Papo já escreve no cabeçalho da fala', () => {
+        expect(semCabecalhoDoPapo('Gustavo diz:\nvi o e-mail da dona M.')).toBe('vi o e-mail da dona M.');
+        expect(semCabecalhoDoPapo('Anselmo diz:\r\nBom dia.')).toBe('Bom dia.');
+        // Só a primeira linha, e só quando ela é exatamente o cabeçalho.
+        expect(semCabecalhoDoPapo('Ela diz: chega amanhã.')).toBe('Ela diz: chega amanhã.');
+        expect(semCabecalhoDoPapo('oi\nGustavo diz:\nnada')).toBe('oi\nGustavo diz:\nnada');
     });
 });

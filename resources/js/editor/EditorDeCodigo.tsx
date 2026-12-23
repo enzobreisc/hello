@@ -116,14 +116,15 @@ export default function EditorDeCodigo({ valor, onChange, hl, linguagem, rotulo,
             realce(linguagem),
             numeros ? lineNumbers() : [],
             keymap.of([
-                {
-                    key: 'Mod-Enter',
+                // A tela ensina Ctrl+Enter. No Mac, "Mod" é Cmd: as duas teclas executam.
+                ...['Mod-Enter', 'Ctrl-Enter'].map((key) => ({
+                    key,
                     preventDefault: true,
                     run: () => {
                         retorno.current.aoExecutar?.();
                         return true;
                     },
-                },
+                })),
                 {
                     // Esc libera o Tab para sair do editor (acessibilidade de teclado).
                     key: 'Escape',

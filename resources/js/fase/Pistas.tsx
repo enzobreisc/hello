@@ -8,6 +8,8 @@ interface Props {
     onLiberar: () => Promise<void>;
     /** O modo da tarefa: Fácil libera na hora e de graça, Normal confirma o custo, Difícil não tem pistas. */
     modo?: ModoDeJogo;
+    /** Tarefa concluída: nada de pista nova (o servidor recusa); as já abertas ficam para reler. */
+    concluida?: boolean;
 }
 
 /** Quantas tentativas ainda faltam antes de a próxima pista abrir (regra do servidor: nível N exige N tentativas). */
@@ -16,18 +18,19 @@ export function tentativasQueFaltam(dicas: ResumoDePistas): number {
 }
 
 /** Pistas em três níveis, uma por vez e com confirmação, porque cada uma desconta pontos. */
-export default function Pistas({ dicas, erro, onLiberar, modo = 'normal' }: Props) {
+export default function Pistas({ dicas, erro, onLiberar, modo = 'normal', concluida = false }: Props) {
     const [confirmando, setConfirmando] = useState(false);
     const [liberando, setLiberando] = useState(false);
     const idConfirmacao = useId();
 
     // Difícil: sem pistas, e nem o botão aparece.
-    if (modo === 'dificil' || dicas.total === 0) {
+    if (modo === 'dificil' || dicas.total === 0 || (concluida && dicas.liberadas.length === 0)) {
         return null;
     }
+    const proxima = concluida ? null : dicas.proxima;
 
     const livre = modo === 'facil';
-    const faltam = livre ? 0 : tentativasQueFaltam(dicas);
+    const faltam = livre || !proxima ? 0 : tentativasQueFaltam(dicas);
 
     const liberar = async () => {
         setLiberando(true);
@@ -54,10 +57,10 @@ export default function Pistas({ dicas, erro, onLiberar, modo = 'normal' }: Prop
                     ))}
                 </ol>
             )}
-            {dicas.proxima && !confirmando && (
+            {proxima && !confirmando && (
                 <>
                     <button type="button" className="botao-era vazado botao-pista" onClick={livre ? liberar : () => setConfirmando(true)} disabled={faltam > 0 || liberando} aria-describedby={faltam > 0 ? idConfirmacao : undefined}>
-                        {livre ? `Ver pista grátis: ${dicas.proxima.rotulo.toLowerCase()}` : `Pedir pista: ${dicas.proxima.rotulo.toLowerCase()}`}
+                        {livre ? `Ver pista grátis: ${proxima.rotulo.toLowerCase()}` : `Pedir pista: ${proxima.rotulo.toLowerCase()}`}
                     </button>
                     {faltam > 0 && (
                         <p id={idConfirmacao} className="suave pista-aviso">
@@ -66,14 +69,14 @@ export default function Pistas({ dicas, erro, onLiberar, modo = 'normal' }: Prop
                     )}
                 </>
             )}
-            {!livre && dicas.proxima && confirmando && (
+            {!livre && proxima && confirmando && (
                 <div className="pista-confirmar" role="group" aria-label="Confirmar pista">
                     <p>
-                        <strong>{dicas.proxima.rotulo}</strong> desconta {dicas.proxima.custo} pontos desta tarefa. Liberar?
+                        <strong>{proxima.rotulo}</strong> desconta {proxima.custo} pontos desta tarefa. Liberar?
                     </p>
                     <div className="pista-botoes">
                         <button type="button" className="botao-era botao-pista" onClick={liberar} disabled={liberando} autoFocus>
-                            {liberando ? 'Liberando…' : `Liberar (−${dicas.proxima.custo})`}
+                            {liberando ? 'Liberando…' : `Liberar (−${proxima.custo})`}
                         </button>
                         <button type="button" className="botao-era vazado botao-pista" onClick={() => setConfirmando(false)} disabled={liberando}>
                             Cancelar

@@ -4,6 +4,7 @@ use App\Agentes\Http\PartidaController;
 use App\Contas\Http\ContaController;
 use App\Contas\Http\EntradaController;
 use App\Contas\Http\RankingController;
+use App\Contas\Http\SenhaController;
 use App\Contas\Http\VisitanteController;
 use App\Correcao\Http\CasosController;
 use App\Correcao\Http\TentativaController;
@@ -64,6 +65,11 @@ Route::get('/conta/criar', [ContaController::class, 'criar'])->name('conta.criar
 Route::post('/conta', [ContaController::class, 'guardar'])->middleware('throttle:10,1')->name('conta.guardar');
 Route::get('/entrar', [EntradaController::class, 'formulario'])->name('entrar');
 Route::post('/entrar', [EntradaController::class, 'entrar'])->middleware('throttle:20,1')->name('entrar.enviar');
+// Esqueci a senha: o POST tem limite próprio por IP e por e-mail (SenhaController), além do de rota.
+Route::get('/senha/esqueci', [SenhaController::class, 'esqueci'])->name('senha.esqueci');
+Route::post('/senha/esqueci', [SenhaController::class, 'pedir'])->middleware('throttle:10,1')->name('senha.pedir');
+Route::get('/senha/nova/{token}', [SenhaController::class, 'nova'])->where('token', '[A-Za-z0-9]{1,100}')->name('senha.nova');
+Route::post('/senha/nova', [SenhaController::class, 'redefinir'])->middleware('throttle:10,1')->name('senha.redefinir');
 Route::get('/entrar/escolher', [EntradaController::class, 'escolha'])->name('entrar.escolha');
 Route::post('/entrar/escolher', [EntradaController::class, 'decidir'])->middleware('throttle:20,1')->name('entrar.decidir');
 

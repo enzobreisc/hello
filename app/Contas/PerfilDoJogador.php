@@ -43,8 +43,11 @@ class PerfilDoJogador
 
         $resumo = ['tarefas' => 0, 'de' => count($contam), 'pontos' => 0, 'com_ajuda' => 0, 'tempo_s' => 0];
         $fases = [];
-        foreach (array_keys((array) config('hello.corretores')) as $numero) {
-            $fase = $this->catalogo->fase((int) $numero);
+        // Na ordem das épocas: o mapa de corretores não promete ordem nenhuma.
+        $numeros = array_map('intval', array_keys((array) config('hello.corretores')));
+        sort($numeros);
+        foreach ($numeros as $numero) {
+            $fase = $this->catalogo->fase($numero);
             if ($fase === null) {
                 continue;
             }

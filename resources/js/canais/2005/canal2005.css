@@ -4,7 +4,8 @@
 @import '../../../../design/tokens.css';
 @import '../../../../design/epocas/2005.css';
 
-.c5 {
+.c5,
+.c5-aviso-pagina {
     /* Tons da época (2005.css) com nome curto, e os poucos derivados deles. */
     --c5-azul: var(--ep-titulo-bg); /* #2D6CA2 */
     --c5-azul-escuro: var(--ep-painel-borda); /* #1F4B73 */
@@ -24,7 +25,9 @@
     --c5-raio: var(--hello-raio-bisel); /* 3px: botões e campos */
     --c5-raio-janela: var(--hello-raio-cta); /* 6px: canto de cima das janelas */
     --c5-ease: var(--hello-ease-smoothstep);
+}
 
+.c5 {
     container: c5 / size;
     position: relative;
     width: 100%;
@@ -1409,6 +1412,36 @@
     border-bottom: 1px solid var(--c5-azul-escuro);
     rotate: 45deg;
     translate: 0 -2px;
+}
+
+/* Na página do código o balão não tem bandeja embaixo: fica no fluxo do canto e sem bico. */
+.c5-aviso-pagina {
+    width: min(340px, calc(100vw - 32px));
+    color: var(--c5-texto);
+    font-family: var(--ep-fonte-ui);
+    font-size: var(--ep-tam-ui);
+    line-height: var(--hello-entrelinha-ui);
+}
+
+.c5-aviso-pagina * {
+    box-sizing: border-box;
+}
+
+.c5-aviso-pagina button {
+    font: inherit;
+    color: inherit;
+}
+
+.c5-aviso-pagina .c5-balao {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    width: 100%;
+    max-width: none;
+}
+
+.c5-aviso-pagina .c5-balao::after {
+    display: none;
 }
 
 .c5-balao--sobe {

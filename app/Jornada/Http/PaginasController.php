@@ -2,11 +2,13 @@
 
 namespace App\Jornada\Http;
 
+use App\Contas\Jogador;
 use App\Dificuldade\PreparadorDaFase;
 use App\Jornada\CatalogoDeTarefas;
 use App\Jornada\Dialogos\ProgressoDoRoteiro;
 use App\Jornada\Dialogos\RepositorioDeRoteiros;
 use App\Jornada\Mensagens\EntregaDeMensagens;
+use App\Jornada\OndeContinuar;
 use App\Jornada\RotaDaJornada;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
@@ -14,9 +16,15 @@ use Inertia\Response;
 
 class PaginasController
 {
-    public function inicio(RotaDaJornada $rota): Response
+    public function inicio(Request $request, RotaDaJornada $rota, OndeContinuar $continuar): Response
     {
-        return Inertia::render('Inicio', ['fasesAtivas' => $rota->ativas()]);
+        $jogador = $request->user();
+
+        return Inertia::render('Inicio', [
+            'fasesAtivas' => $rota->ativas(),
+            // Quem já tem jogador: se já começou e para onde "Continuar a jornada" leva.
+            'jornada' => $jogador instanceof Jogador ? $continuar->de($jogador) : null,
+        ]);
     }
 
     public function abertura(Request $request, RepositorioDeRoteiros $roteiros, RotaDaJornada $rota): Response

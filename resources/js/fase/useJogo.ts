@@ -82,6 +82,8 @@ export interface Jogo {
     /** Segundos até o limite de envios liberar; 0 quando livre. */
     espera: number;
     executar: () => Promise<void>;
+    /** Difícil: a etapa não tem mais tentativas. Executar fica desligado até trocar de modo. */
+    semTentativas: boolean;
     dicas: ResumoDePistas;
     pistaErro: string | null;
     liberarPista: () => Promise<void>;
@@ -168,8 +170,11 @@ export function useJogo(fase: FaseDoJogo, inicial: ProgressoDoJogador | null, di
 
     const progressoDe = useCallback((id: string): ProgressoDaTarefa => progresso[id] ?? { concluida: false, etapas: 0, dicas: SEM_DICAS }, [progresso]);
 
+    const atual = progresso[tarefa.id];
+    const semTentativas = modo === 'dificil' && !atual?.concluida && (atual?.tentativas?.restantes ?? 1) <= 0;
+
     const executar = useCallback(async () => {
-        if (ocupado.current || espera > 0) return;
+        if (ocupado.current || espera > 0 || semTentativas) return;
         ocupado.current = true;
         setDocAberto(false);
         setPistaErro(null);
@@ -219,7 +224,7 @@ export function useJogo(fase: FaseDoJogo, inicial: ProgressoDoJogador | null, di
         } finally {
             ocupado.current = false;
         }
-    }, [codigo, espera, fase.numero, tarefa.id]);
+    }, [codigo, espera, fase.numero, tarefa.id, semTentativas]);
 
     const liberarPista = useCallback(async () => {
         setPistaErro(null);
@@ -311,6 +316,7 @@ export function useJogo(fase: FaseDoJogo, inicial: ProgressoDoJogador | null, di
         enviando: envio.tipo === 'enviando',
         espera,
         executar,
+        semTentativas,
         dicas: progressoDe(tarefa.id).dicas,
         pistaErro,
         liberarPista,

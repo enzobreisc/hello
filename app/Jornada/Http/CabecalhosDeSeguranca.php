@@ -29,7 +29,7 @@ class CabecalhosDeSeguranca
         $resposta->headers->set('X-Content-Type-Options', 'nosniff');
         $resposta->headers->set('X-Frame-Options', 'DENY');
         $resposta->headers->set('Referrer-Policy', 'strict-origin-when-cross-origin');
-        $resposta->headers->set('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=(), usb=(), bluetooth=(), serial=(), interest-cohort=()');
+        $resposta->headers->set('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=(), usb=(), bluetooth=(), serial=()');
         $resposta->headers->set('Cross-Origin-Opener-Policy', 'same-origin');
         if ($request->isSecure()) {
             $resposta->headers->set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');

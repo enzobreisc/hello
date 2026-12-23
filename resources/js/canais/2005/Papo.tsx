@@ -20,7 +20,7 @@ import {
 import { IconeAnexo, IconePapo, IconeStatus } from './icones';
 import { Janela } from './Janela';
 import { RespostasRapidas } from './RespostasRapidas';
-import { CorpoDaMensagem } from './texto';
+import { CorpoDaMensagem, semCabecalhoDoPapo } from './texto';
 
 /** Linha de sistema da conversa: "Você chamou a atenção de Gustavo." */
 export interface Cutucada {
@@ -258,7 +258,7 @@ function FalaDaMensagem({
     return (
         <>
             {chamaAtencao(m) && <li className="c5-sistema c5-sistema--alerta">{contato.nome} chamou a sua atenção!</li>}
-            <Fala quem={`${minha ? nomeDoJogador : apelido(contato.nome)} diz:`} hora={m.hora} minha={minha} corpo={m.corpo} cor={minha ? undefined : contato.cor} />
+            <Fala quem={`${minha ? nomeDoJogador : apelido(contato.nome)} diz:`} hora={m.hora} minha={minha} corpo={semCabecalhoDoPapo(m.corpo)} cor={minha ? undefined : contato.cor} />
             {m.anexos?.map((a, i) => (
                 <li key={i} className="c5-sistema c5-transferencia">
                     <span className="c5-transferencia__texto">

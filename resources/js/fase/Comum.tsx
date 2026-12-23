@@ -54,7 +54,7 @@ export function Acoes({ jogo, config, proxima, logado, children, classe }: Omit<
                 type="button"
                 className={`${classe} acao-principal`}
                 onClick={() => void jogo.executar()}
-                disabled={!logado || jogo.enviando || jogo.espera > 0}
+                disabled={!logado || jogo.enviando || jogo.espera > 0 || jogo.semTentativas}
                 aria-keyshortcuts="Control+Enter Meta+Enter"
                 aria-busy={jogo.enviando}
             >
@@ -104,7 +104,7 @@ export function Acompanhamento({ jogo, logado, mostrarEtapas = true }: { jogo: J
             )}
             {jogo.resposta && <Resultados tarefa={tarefa} resposta={jogo.resposta} />}
             {concluida && resumo && <ResumoDaTarefa resumo={resumo} modoAtual={jogo.preferencia} />}
-            {logado && <Pistas dicas={jogo.dicas} erro={jogo.pistaErro} onLiberar={jogo.liberarPista} modo={jogo.modo} />}
+            {logado && <Pistas dicas={jogo.dicas} erro={jogo.pistaErro} onLiberar={jogo.liberarPista} modo={jogo.modo} concluida={concluida} />}
             {logado && jogo.modo === 'facil' && !concluida && (
                 <SolucaoDaTarefa
                     falhas={progresso.falhas_na_etapa ?? 0}

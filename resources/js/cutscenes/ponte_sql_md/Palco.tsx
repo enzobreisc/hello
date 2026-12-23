@@ -72,6 +72,7 @@ function Saida({ evento, reduzir }: { evento: PalcoProps['evento']; reduzir: boo
     return (
         <Estagio
             rotulo="Escritório da loja virtual em 13 de junho de 2005, com as caixas de kit jantar a dois que sobraram"
+            hora={16}
             reacoes={r}
             reduzir={reduzir}
             alvos={alvos}
@@ -115,6 +116,7 @@ function Chegada({ evento, reduzir, calmo }: { evento: PalcoProps['evento']; red
     return (
         <Estagio
             rotulo="Escritório de um time de produto, sexta-feira, 17h40, dezembro de 2026, com o alerta de login na tela de reunião"
+            hora={17.67}
             reacoes={r}
             reduzir={reduzir}
             alvos={alvos}
