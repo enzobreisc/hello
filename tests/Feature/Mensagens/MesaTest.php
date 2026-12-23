@@ -4,11 +4,13 @@ use App\Contas\Jogador;
 use App\Correcao\Corretor;
 use App\Correcao\ResultadoDeTeste;
 use App\Correcao\Tentativa;
+use App\Jornada\CatalogoDeTarefas;
 use App\Jornada\Mensagens\CarregadorDeMensagens;
 use App\Jornada\Mensagens\EntregaDeMensagens;
 use App\Jornada\Mensagens\EstadoDeMensagem;
 use App\Jornada\Mensagens\MensagensInvalidas;
 use App\Jornada\Mensagens\ValidadorDeMensagens;
+use App\Jornada\Progresso;
 use App\Jornada\RotaDaJornada;
 use App\Jornada\Tarefa;
 
@@ -114,6 +116,11 @@ it('a primeira fase recebe a abertura; as outras, a ponte, dividida por época',
         ->and($abertura[0]['id'])->toBe('abertura')
         ->and($abertura[0]['era'])->toBe(1985);
 
+    $jogador = Jogador::latest('id')->firstOrFail();
+    foreach (app(CatalogoDeTarefas::class)->fase(1)->tarefas as $t) {
+        Progresso::create(['jogador_id' => $jogador->id, 'tarefa' => $t->id, 'concluida_em' => now()]);
+    }
+
     $ponte = mesaDaFase(4)['chegada'];
     // memorando e bilhete são de 1985; o mensageiro abre 2005 e o e-mail seguinte fica em 2005.
     expect(array_column($ponte, 'era'))->toBe([1985, 2005])
@@ -121,6 +128,15 @@ it('a primeira fase recebe a abertura; as outras, a ponte, dividida por época',
         ->and(idsDe($ponte[1]['mensagens']))->toBe(['ponte_asm_sql-m3', 'ponte_asm_sql-m4'])
         // Só as mensagens da ponte desta fase: a outra ponte vive no mesmo arquivo e não vem junto.
         ->and(json_encode($ponte))->not->toContain('ponte_sql_md');
+});
+
+it('quem vai direto a uma época sem fazer a anterior não recebe a despedida dela', function () {
+    $this->post('/visitante');
+
+    $ponte = mesaDaFase(4)['chegada'];
+    expect(array_column($ponte, 'era'))->toBe([2005])
+        ->and(idsDe($ponte[0]['mensagens']))->toBe(['ponte_asm_sql-m3', 'ponte_asm_sql-m4'])
+        ->and(json_encode($ponte))->not->toContain('ponte_asm_sql-m1');
 });
 
 it('fase sem ponte configurada não recebe chegada', function () {
@@ -224,7 +240,7 @@ it('carrega e valida os arquivos de verdade em docs/mensagens', function () {
 });
 
 it('com os arquivos de verdade, a demanda de cada tarefa chega sem o que vem depois', function () {
-    $entrega = new EntregaDeMensagens(new CarregadorDeMensagens(base_path('docs/mensagens')), app(RotaDaJornada::class));
+    $entrega = new EntregaDeMensagens(new CarregadorDeMensagens(base_path('docs/mensagens')), app(RotaDaJornada::class), app(CatalogoDeTarefas::class));
 
     foreach (['asm-3', 'sql-2', 'md-5'] as $tarefa) {
         expect(idsDe($entrega->daTarefa($tarefa, 0, false)))->toBe(["{$tarefa}-demanda", "{$tarefa}-e1"])

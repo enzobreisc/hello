@@ -3,7 +3,9 @@
 namespace App\Jornada\Mensagens;
 
 use App\Contas\Jogador;
+use App\Jornada\CatalogoDeTarefas;
 use App\Jornada\Fase;
+use App\Jornada\Progresso;
 use App\Jornada\RotaDaJornada;
 use App\Jornada\Tarefa;
 use Illuminate\Contracts\Auth\Authenticatable;
@@ -28,6 +30,7 @@ class EntregaDeMensagens
     public function __construct(
         private readonly CarregadorDeMensagens $mensagens,
         private readonly RotaDaJornada $rota,
+        private readonly CatalogoDeTarefas $catalogo,
     ) {}
 
     /**
@@ -85,11 +88,13 @@ class EntregaDeMensagens
 
     /**
      * Abertura (na primeira fase) ou ponte (na chegada das demais), em grupos por época. Null se a fase não tem.
+     * Quem chega sem ter feito a fase anterior ("Ir direto para uma época") não recebe a despedida dela: o lado de
+     * lá da ponte fala de um trabalho que essa pessoa não fez.
      *
      * @param  array<string, string>  $respostas
      * @return list<array{id: string, era: int, mensagens: list<array<string, mixed>>}>|null
      */
-    public function chegada(int $fase, array $respostas = []): ?array
+    public function chegada(int $fase, array $respostas = [], bool $anteriorFeita = true): ?array
     {
         $ativas = $this->rota->ativas();
         $i = array_search($fase, $ativas, true);
@@ -118,6 +123,9 @@ class EntregaDeMensagens
                 continue;
             }
             $era = self::ERA_DO_CANAL[$m['canal']] ?? $era;
+            if ($i > 0 && ! $anteriorFeita && $era === $origem) {
+                continue;
+            }
             $ultimo = array_key_last($grupos);
             if ($ultimo === null || $grupos[$ultimo]['era'] !== $era) {
                 $grupos[] = ['id' => $id, 'era' => $era, 'mensagens' => []];
@@ -152,7 +160,7 @@ class EntregaDeMensagens
             }
         }
 
-        $chegada = $this->chegada($fase->numero, $respostas);
+        $chegada = $this->chegada($fase->numero, $respostas, $this->fezAFaseAnterior($fase->numero, $jogador));
         if ($tarefas === [] && $chegada === null) {
             return null;
         }
@@ -164,6 +172,22 @@ class EntregaDeMensagens
             'lidas' => $lidas,
             'respostas' => (object) $respostas,
         ];
+    }
+
+    private function fezAFaseAnterior(int $fase, ?Authenticatable $jogador): bool
+    {
+        $ativas = $this->rota->ativas();
+        $i = array_search($fase, $ativas, true);
+        if ($i === false || $i === 0) {
+            return true;
+        }
+        if ($jogador === null) {
+            return false;
+        }
+        $ids = array_map(fn (Tarefa $t) => $t->id, $this->catalogo->fase($ativas[$i - 1])->tarefas ?? []);
+        $feitas = Progresso::where('jogador_id', $jogador->getAuthIdentifier())->whereIn('tarefa', $ids)->whereNotNull('concluida_em')->count();
+
+        return $ids !== [] && $feitas === count($ids);
     }
 
     /**
