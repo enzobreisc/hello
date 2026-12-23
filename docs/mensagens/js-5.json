@@ -34,6 +34,54 @@
     ]
   },
   {
+    "id": "js-5-demanda-r1-rep",
+    "tarefa": "js-5",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "chat",
+    "de": {
+      "id": "bia",
+      "nome": "Bia",
+      "papel": "tech lead",
+      "cor": "#F28E8E"
+    },
+    "corpo": "Então é agora. Vou deixar o card aberto, e o Hello fica de olho nos testes. Sem pressa, mas com hora.",
+    "hora": "sex, 27 de novembro",
+    "respondeA": "js-5-demanda-r1"
+  },
+  {
+    "id": "js-5-demanda-r2-rep",
+    "tarefa": "js-5",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "chat",
+    "de": {
+      "id": "bia",
+      "nome": "Bia",
+      "papel": "tech lead",
+      "cor": "#F28E8E"
+    },
+    "corpo": "Antes de existir mesmo. Mas ela vendeu um card que eu já conhecia, e a gente já sabia fazer. Isso é o que importa.",
+    "hora": "sex, 27 de novembro",
+    "respondeA": "js-5-demanda-r2"
+  },
+  {
+    "id": "js-5-demanda-r3-rep",
+    "tarefa": "js-5",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "chat",
+    "de": {
+      "id": "bia",
+      "nome": "Bia",
+      "papel": "tech lead",
+      "cor": "#F28E8E"
+    },
+    "corpo": "Pequeno não vai ser. Mas é feito de peças pequenas, que você já tem. É só juntar.",
+    "hora": "sex, 27 de novembro",
+    "respondeA": "js-5-demanda-r3"
+  },
+  {
     "id": "js-5-e1",
     "tarefa": "js-5",
     "etapa": 1,
@@ -156,5 +204,53 @@
         "tom": "curioso"
       }
     ]
+  },
+  {
+    "id": "js-5-fim-r1",
+    "tarefa": "js-5",
+    "etapa": null,
+    "tipo": "elogio",
+    "canal": "chat",
+    "de": {
+      "id": "hello",
+      "nome": "Hello",
+      "papel": "o PC, bot do chat",
+      "cor": "#FFD84A"
+    },
+    "corpo": "são 18h. você disse \"então é agora\" e foi\nfiquei quieto. sei esperar",
+    "hora": "18:01",
+    "respondeA": "js-5-demanda-r1"
+  },
+  {
+    "id": "js-5-fim-r2",
+    "tarefa": "js-5",
+    "etapa": null,
+    "tipo": "elogio",
+    "canal": "chat",
+    "de": {
+      "id": "hello",
+      "nome": "Hello",
+      "papel": "o PC, bot do chat",
+      "cor": "#FFD84A"
+    },
+    "corpo": "a Carol perguntou se ela vendeu antes de existir\ndisse que sim, mas já sabia que ia existir\nela gostou da resposta",
+    "hora": "18:02",
+    "respondeA": "js-5-demanda-r2"
+  },
+  {
+    "id": "js-5-fim-r3",
+    "tarefa": "js-5",
+    "etapa": null,
+    "tipo": "elogio",
+    "canal": "chat",
+    "de": {
+      "id": "hello",
+      "nome": "Hello",
+      "papel": "o PC, bot do chat",
+      "cor": "#FFD84A"
+    },
+    "corpo": "pequeno não foi\nmas as peças já estavam aí\nvi você juntar uma por uma",
+    "hora": "18:03",
+    "respondeA": "js-5-demanda-r3"
   }
 ]

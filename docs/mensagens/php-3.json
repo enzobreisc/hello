@@ -41,6 +41,54 @@
     ]
   },
   {
+    "id": "php-3-demanda-r1-rep",
+    "tarefa": "php-3",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "mensageiro",
+    "de": {
+      "id": "kelly",
+      "nome": "Kelly",
+      "papel": "chefe da agência de sites",
+      "cor": "#E57AC0"
+    },
+    "corpo": "abrindo. certo. o recado ainda está lá, piscando",
+    "hora": "seg, 16 de outubro",
+    "respondeA": "php-3-demanda-r1"
+  },
+  {
+    "id": "php-3-demanda-r2-rep",
+    "tarefa": "php-3",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "mensageiro",
+    "de": {
+      "id": "kelly",
+      "nome": "Kelly",
+      "papel": "chefe da agência de sites",
+      "cor": "#E57AC0"
+    },
+    "corpo": "certo. e vira texto, sem exceção. nem a letra que parece inocente",
+    "hora": "seg, 16 de outubro",
+    "respondeA": "php-3-demanda-r2"
+  },
+  {
+    "id": "php-3-demanda-r3-rep",
+    "tarefa": "php-3",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "mensageiro",
+    "de": {
+      "id": "kelly",
+      "nome": "Kelly",
+      "papel": "chefe da agência de sites",
+      "cor": "#E57AC0"
+    },
+    "corpo": "educado até demais. assinou, desejou boa tarde, e mandou o script junto. coisa de gente simpática",
+    "hora": "seg, 16 de outubro",
+    "respondeA": "php-3-demanda-r3"
+  },
+  {
     "id": "php-3-e1",
     "tarefa": "php-3",
     "etapa": 1,
@@ -152,5 +200,53 @@
         "tom": "caloroso"
       }
     ]
+  },
+  {
+    "id": "php-3-fim-r1",
+    "tarefa": "php-3",
+    "etapa": null,
+    "tipo": "elogio",
+    "canal": "mensageiro",
+    "de": {
+      "id": "kelly",
+      "nome": "Kelly",
+      "papel": "chefe da agência de sites",
+      "cor": "#E57AC0"
+    },
+    "corpo": "o Fausto perguntou quem sabia da letra piscando\nrespondi que foi você, que abriu antes dele ver\ncontei só o resto da verdade",
+    "hora": "09:06",
+    "respondeA": "php-3-demanda-r1"
+  },
+  {
+    "id": "php-3-fim-r2",
+    "tarefa": "php-3",
+    "etapa": null,
+    "tipo": "elogio",
+    "canal": "mensageiro",
+    "de": {
+      "id": "kelly",
+      "nome": "Kelly",
+      "papel": "chefe da agência de sites",
+      "cor": "#E57AC0"
+    },
+    "corpo": "disse ao Fausto que o recado de desconhecido virou texto, sem exceção\nele não entendeu, mas concordou com a cabeça\nmelhor assim",
+    "hora": "09:07",
+    "respondeA": "php-3-demanda-r2"
+  },
+  {
+    "id": "php-3-fim-r3",
+    "tarefa": "php-3",
+    "etapa": null,
+    "tipo": "elogio",
+    "canal": "mensageiro",
+    "de": {
+      "id": "kelly",
+      "nome": "Kelly",
+      "papel": "chefe da agência de sites",
+      "cor": "#E57AC0"
+    },
+    "corpo": "o recado educado entrou no livro como texto\nficou lá, inteiro, assinado e piscando só nas palavras\nele não percebeu que perdeu",
+    "hora": "09:08",
+    "respondeA": "php-3-demanda-r3"
   }
 ]

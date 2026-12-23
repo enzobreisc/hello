@@ -71,6 +71,54 @@
     ]
   },
   {
+    "id": "php-5-demanda-r1-rep",
+    "tarefa": "php-5",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "email",
+    "de": {
+      "id": "fausto",
+      "nome": "Dr. Fausto Rodovalho",
+      "papel": "dono de transportadora, cliente",
+      "cor": "#E0D2A8"
+    },
+    "corpo": "Prezado(a) {nome},\n\nSeis portas, todas trancadas. Anotei a frase. Vou usá-la no calendário do ano que vem.\n\nDr. Fausto Rodovalho",
+    "hora": "seg, 18 de dezembro",
+    "respondeA": "php-5-demanda-r1"
+  },
+  {
+    "id": "php-5-demanda-r2-rep",
+    "tarefa": "php-5",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "email",
+    "de": {
+      "id": "fausto",
+      "nome": "Dr. Fausto Rodovalho",
+      "papel": "dono de transportadora, cliente",
+      "cor": "#E0D2A8"
+    },
+    "corpo": "Prezado(a) {nome},\n\nFoi. Cem calendários, cada um com o endereço impresso. Por isso, ontem.\n\nDr. Fausto Rodovalho",
+    "hora": "seg, 18 de dezembro",
+    "respondeA": "php-5-demanda-r2"
+  },
+  {
+    "id": "php-5-demanda-r3-rep",
+    "tarefa": "php-5",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "email",
+    "de": {
+      "id": "fausto",
+      "nome": "Dr. Fausto Rodovalho",
+      "papel": "dono de transportadora, cliente",
+      "cor": "#E0D2A8"
+    },
+    "corpo": "Prezado(a) {nome},\n\nCuidar é o que se espera. Mesmo assim, agradeço.\n\nDr. Fausto Rodovalho",
+    "hora": "seg, 18 de dezembro",
+    "respondeA": "php-5-demanda-r3"
+  },
+  {
     "id": "php-5-e1",
     "tarefa": "php-5",
     "etapa": 1,
@@ -194,5 +242,53 @@
         "tom": "seco"
       }
     ]
+  },
+  {
+    "id": "php-5-fim-r1",
+    "tarefa": "php-5",
+    "etapa": null,
+    "tipo": "elogio",
+    "canal": "email",
+    "de": {
+      "id": "kelly",
+      "nome": "Kelly",
+      "papel": "chefe da agência de sites",
+      "cor": "#E57AC0"
+    },
+    "corpo": "{nome},\n\nP.S. A frase das seis portas trancadas foi para o calendário do ano que vem. O Dr. Fausto achou que era dele.\n\nKelly",
+    "hora": "ter, 19 de dezembro",
+    "respondeA": "php-5-demanda-r1"
+  },
+  {
+    "id": "php-5-fim-r2",
+    "tarefa": "php-5",
+    "etapa": null,
+    "tipo": "elogio",
+    "canal": "email",
+    "de": {
+      "id": "kelly",
+      "nome": "Kelly",
+      "papel": "chefe da agência de sites",
+      "cor": "#E57AC0"
+    },
+    "corpo": "{nome},\n\nP.S. O calendário saiu com o endereço certo. Eu conferi, que é o que a gente faz aqui desde agosto.\n\nKelly",
+    "hora": "ter, 19 de dezembro",
+    "respondeA": "php-5-demanda-r2"
+  },
+  {
+    "id": "php-5-fim-r3",
+    "tarefa": "php-5",
+    "etapa": null,
+    "tipo": "elogio",
+    "canal": "email",
+    "de": {
+      "id": "kelly",
+      "nome": "Kelly",
+      "papel": "chefe da agência de sites",
+      "cor": "#E57AC0"
+    },
+    "corpo": "{nome},\n\nP.S. O Dr. Fausto disse que \"cuidar\" é a palavra favorita dele neste ano. Ele manda um pedaço do panetone, e eu não prometo que chega inteiro.\n\nKelly",
+    "hora": "ter, 19 de dezembro",
+    "respondeA": "php-5-demanda-r3"
   }
 ]

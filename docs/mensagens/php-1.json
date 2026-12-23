@@ -41,6 +41,54 @@
     ]
   },
   {
+    "id": "php-1-demanda-r1-rep",
+    "tarefa": "php-1",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "email",
+    "de": {
+      "id": "kelly",
+      "nome": "Kelly",
+      "papel": "chefe da agência de sites",
+      "cor": "#E57AC0"
+    },
+    "corpo": "{nome},\n\nHoje ele cumprimenta. Amanhã ele vai querer mais. Combinado.\n\nKelly",
+    "hora": "seg, 14 de agosto",
+    "respondeA": "php-1-demanda-r1"
+  },
+  {
+    "id": "php-1-demanda-r2-rep",
+    "tarefa": "php-1",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "email",
+    "de": {
+      "id": "kelly",
+      "nome": "Kelly",
+      "papel": "chefe da agência de sites",
+      "cor": "#E57AC0"
+    },
+    "corpo": "{nome},\n\nPra ontem ninguém consegue. Pra hoje o Fausto aceita, e só uma vez.\n\nKelly",
+    "hora": "seg, 14 de agosto",
+    "respondeA": "php-1-demanda-r2"
+  },
+  {
+    "id": "php-1-demanda-r3-rep",
+    "tarefa": "php-1",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "email",
+    "de": {
+      "id": "kelly",
+      "nome": "Kelly",
+      "papel": "chefe da agência de sites",
+      "cor": "#E57AC0"
+    },
+    "corpo": "{nome},\n\nSem tirar nada. Exatamente o que a pessoa digitou, e é por isso que cada letra precisa de cuidado.\n\nKelly",
+    "hora": "seg, 14 de agosto",
+    "respondeA": "php-1-demanda-r3"
+  },
+  {
     "id": "php-1-e1",
     "tarefa": "php-1",
     "etapa": 1,
@@ -157,5 +205,53 @@
         "tom": "brincalhao"
       }
     ]
+  },
+  {
+    "id": "php-1-fim-r1",
+    "tarefa": "php-1",
+    "etapa": null,
+    "tipo": "elogio",
+    "canal": "mensageiro",
+    "de": {
+      "id": "kelly",
+      "nome": "Kelly",
+      "papel": "chefe da agência de sites",
+      "cor": "#E57AC0"
+    },
+    "corpo": "quem responde \"recebido\" já está trabalhando\ngostei de ver",
+    "hora": "10:26",
+    "respondeA": "php-1-demanda-r1"
+  },
+  {
+    "id": "php-1-fim-r2",
+    "tarefa": "php-1",
+    "etapa": null,
+    "tipo": "elogio",
+    "canal": "mensageiro",
+    "de": {
+      "id": "kelly",
+      "nome": "Kelly",
+      "papel": "chefe da agência de sites",
+      "cor": "#E57AC0"
+    },
+    "corpo": "o Fausto jurou que ia entender se a página saísse hoje\nentendeu mesmo, você viu a caixa alta",
+    "hora": "10:27",
+    "respondeA": "php-1-demanda-r2"
+  },
+  {
+    "id": "php-1-fim-r3",
+    "tarefa": "php-1",
+    "etapa": null,
+    "tipo": "elogio",
+    "canal": "mensageiro",
+    "de": {
+      "id": "kelly",
+      "nome": "Kelly",
+      "papel": "chefe da agência de sites",
+      "cor": "#E57AC0"
+    },
+    "corpo": "disse que ia mostrar a entrada do usuário do jeito que ela vem\nmostrou. perguntar antes ajudou",
+    "hora": "10:28",
+    "respondeA": "php-1-demanda-r3"
   }
 ]

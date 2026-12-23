@@ -43,6 +43,54 @@
     ]
   },
   {
+    "id": "php-4-demanda-r1-rep",
+    "tarefa": "php-4",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "email",
+    "de": {
+      "id": "fausto",
+      "nome": "Dr. Fausto Rodovalho",
+      "papel": "dono de transportadora, cliente",
+      "cor": "#E0D2A8"
+    },
+    "corpo": "{nome},\n\nOuvi \"hoje\". Anotado. Se o cliente mandar outro fax, eu aviso.\n\nDr. Fausto Rodovalho",
+    "hora": "seg, 13 de novembro",
+    "respondeA": "php-4-demanda-r1"
+  },
+  {
+    "id": "php-4-demanda-r2-rep",
+    "tarefa": "php-4",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "email",
+    "de": {
+      "id": "fausto",
+      "nome": "Dr. Fausto Rodovalho",
+      "papel": "dono de transportadora, cliente",
+      "cor": "#E0D2A8"
+    },
+    "corpo": "{nome},\n\nQuis. Uma hora de fax para uma lista de pedidos. Demonstra interesse.\n\nDr. Fausto Rodovalho",
+    "hora": "seg, 13 de novembro",
+    "respondeA": "php-4-demanda-r2"
+  },
+  {
+    "id": "php-4-demanda-r3-rep",
+    "tarefa": "php-4",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "email",
+    "de": {
+      "id": "fausto",
+      "nome": "Dr. Fausto Rodovalho",
+      "papel": "dono de transportadora, cliente",
+      "cor": "#E0D2A8"
+    },
+    "corpo": "{nome},\n\nViu todos. Os totais também, e a conta dele aparecia no meio. Por isso a pressa.\n\nDr. Fausto Rodovalho",
+    "hora": "seg, 13 de novembro",
+    "respondeA": "php-4-demanda-r3"
+  },
+  {
     "id": "php-4-e1",
     "tarefa": "php-4",
     "etapa": 1,
@@ -154,5 +202,53 @@
         "tom": "brincalhao"
       }
     ]
+  },
+  {
+    "id": "php-4-fim-r1",
+    "tarefa": "php-4",
+    "etapa": null,
+    "tipo": "resposta",
+    "canal": "email",
+    "de": {
+      "id": "fausto",
+      "nome": "Dr. Fausto Rodovalho",
+      "papel": "dono de transportadora, cliente",
+      "cor": "#E0D2A8"
+    },
+    "corpo": "P.S. Fecho de hoje cumprido. Já avisei o cliente que o fax pode ser guardado para outra ocasião.\n\nDr. Fausto Rodovalho",
+    "hora": "ter, 14 de novembro",
+    "respondeA": "php-4-demanda-r1"
+  },
+  {
+    "id": "php-4-fim-r2",
+    "tarefa": "php-4",
+    "etapa": null,
+    "tipo": "resposta",
+    "canal": "email",
+    "de": {
+      "id": "fausto",
+      "nome": "Dr. Fausto Rodovalho",
+      "papel": "dono de transportadora, cliente",
+      "cor": "#E0D2A8"
+    },
+    "corpo": "P.S. O fax ficou na minha parede. O cliente mandou mais um, só para ver o aparelho funcionar.\n\nDr. Fausto Rodovalho",
+    "hora": "ter, 14 de novembro",
+    "respondeA": "php-4-demanda-r2"
+  },
+  {
+    "id": "php-4-fim-r3",
+    "tarefa": "php-4",
+    "etapa": null,
+    "tipo": "resposta",
+    "canal": "email",
+    "de": {
+      "id": "fausto",
+      "nome": "Dr. Fausto Rodovalho",
+      "papel": "dono de transportadora, cliente",
+      "cor": "#E0D2A8"
+    },
+    "corpo": "P.S. Os totais também apareciam. O cliente comentou que o dele era o maior. Agora só vê o dele, e ficou sem graça.\n\nDr. Fausto Rodovalho",
+    "hora": "ter, 14 de novembro",
+    "respondeA": "php-4-demanda-r3"
   }
 ]

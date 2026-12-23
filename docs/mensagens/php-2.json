@@ -58,6 +58,54 @@
     ]
   },
   {
+    "id": "php-2-demanda-r1-rep",
+    "tarefa": "php-2",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "email",
+    "de": {
+      "id": "fausto",
+      "nome": "Dr. Fausto Rodovalho",
+      "papel": "dono de transportadora, cliente",
+      "cor": "#E0D2A8"
+    },
+    "corpo": "Prezado(a) {nome},\n\nNem o estagiário, nem o sobrinho, nem eu. É para ser assim mesmo.\n\nDr. Fausto Rodovalho",
+    "hora": "seg, 18 de setembro",
+    "respondeA": "php-2-demanda-r1"
+  },
+  {
+    "id": "php-2-demanda-r2-rep",
+    "tarefa": "php-2",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "email",
+    "de": {
+      "id": "fausto",
+      "nome": "Dr. Fausto Rodovalho",
+      "papel": "dono de transportadora, cliente",
+      "cor": "#E0D2A8"
+    },
+    "corpo": "Prezado(a) {nome},\n\nContinua. Eu o proibi de mexer em senha, mas ele não costuma obedecer. Daí o seu serviço.\n\nDr. Fausto Rodovalho",
+    "hora": "seg, 18 de setembro",
+    "respondeA": "php-2-demanda-r2"
+  },
+  {
+    "id": "php-2-demanda-r3-rep",
+    "tarefa": "php-2",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "email",
+    "de": {
+      "id": "fausto",
+      "nome": "Dr. Fausto Rodovalho",
+      "papel": "dono de transportadora, cliente",
+      "cor": "#E0D2A8"
+    },
+    "corpo": "Prezado(a) {nome},\n\nResposta curta. Agradeço, e já vou avisar a transportadora.\n\nDr. Fausto Rodovalho",
+    "hora": "seg, 18 de setembro",
+    "respondeA": "php-2-demanda-r3"
+  },
+  {
     "id": "php-2-e1",
     "tarefa": "php-2",
     "etapa": 1,
@@ -176,5 +224,53 @@
         "tom": "seco"
       }
     ]
+  },
+  {
+    "id": "php-2-fim-r1",
+    "tarefa": "php-2",
+    "etapa": null,
+    "tipo": "resposta",
+    "canal": "email",
+    "de": {
+      "id": "fausto",
+      "nome": "Dr. Fausto Rodovalho",
+      "papel": "dono de transportadora, cliente",
+      "cor": "#E0D2A8"
+    },
+    "corpo": "P.S. Meu sobrinho pediu que lhe dissesse que \"nem o estagiário dele\" conseguiu entrar. Ele ficou orgulhoso, de um jeito estranho.\n\nDr. Fausto Rodovalho",
+    "hora": "ter, 19 de setembro",
+    "respondeA": "php-2-demanda-r1"
+  },
+  {
+    "id": "php-2-fim-r2",
+    "tarefa": "php-2",
+    "etapa": null,
+    "tipo": "resposta",
+    "canal": "email",
+    "de": {
+      "id": "fausto",
+      "nome": "Dr. Fausto Rodovalho",
+      "papel": "dono de transportadora, cliente",
+      "cor": "#E0D2A8"
+    },
+    "corpo": "P.S. O sobrinho continua mexendo, mas agora em outra coisa. Peguei uma planta do escritório, que ele ainda não destruiu.\n\nDr. Fausto Rodovalho",
+    "hora": "ter, 19 de setembro",
+    "respondeA": "php-2-demanda-r2"
+  },
+  {
+    "id": "php-2-fim-r3",
+    "tarefa": "php-2",
+    "etapa": null,
+    "tipo": "resposta",
+    "canal": "email",
+    "de": {
+      "id": "fausto",
+      "nome": "Dr. Fausto Rodovalho",
+      "papel": "dono de transportadora, cliente",
+      "cor": "#E0D2A8"
+    },
+    "corpo": "P.S. \"Entendido.\" Recebi a brevidade, e me lembrou o tempo em que cartas tinham uma palavra só. Boa prática.\n\nDr. Fausto Rodovalho",
+    "hora": "ter, 19 de setembro",
+    "respondeA": "php-2-demanda-r3"
   }
 ]

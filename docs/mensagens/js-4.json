@@ -33,6 +33,54 @@
     ]
   },
   {
+    "id": "js-4-demanda-r1-rep",
+    "tarefa": "js-4",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "celular",
+    "de": {
+      "id": "carol",
+      "nome": "Carol",
+      "papel": "marketing, cliente interna",
+      "cor": "#F2A56B"
+    },
+    "corpo": "Cinco linhas no framework dele. Aqui a gente testa, é verdade. Vamos ver quantas sobram no fim.",
+    "hora": "qui, 20 de agosto",
+    "respondeA": "js-4-demanda-r1"
+  },
+  {
+    "id": "js-4-demanda-r2-rep",
+    "tarefa": "js-4",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "celular",
+    "de": {
+      "id": "carol",
+      "nome": "Carol",
+      "papel": "marketing, cliente interna",
+      "cor": "#F2A56B"
+    },
+    "corpo": "Ficou bonito, né! O Leo concordou. Topo é a palavra certa, hein?",
+    "hora": "qui, 20 de agosto",
+    "respondeA": "js-4-demanda-r2"
+  },
+  {
+    "id": "js-4-demanda-r3-rep",
+    "tarefa": "js-4",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "celular",
+    "de": {
+      "id": "carol",
+      "nome": "Carol",
+      "papel": "marketing, cliente interna",
+      "cor": "#F2A56B"
+    },
+    "corpo": "Boa pergunta! Se a página recarregar, o número volta a zero, né? Vou perguntar pro Leo, que ele adora esse tipo de coisa.",
+    "hora": "qui, 20 de agosto",
+    "respondeA": "js-4-demanda-r3"
+  },
+  {
     "id": "js-4-e1",
     "tarefa": "js-4",
     "etapa": 1,
@@ -154,5 +202,53 @@
         "tom": "brincalhao"
       }
     ]
+  },
+  {
+    "id": "js-4-fim-r1",
+    "tarefa": "js-4",
+    "etapa": null,
+    "tipo": "elogio",
+    "canal": "chat",
+    "de": {
+      "id": "bia",
+      "nome": "Bia",
+      "papel": "tech lead",
+      "cor": "#F28E8E"
+    },
+    "corpo": "O Leo disse que você falou \"aqui a gente testa\" e ficou meio ofendido. Já passou, ele estava de brincadeira. Quase.",
+    "hora": "17:31",
+    "respondeA": "js-4-demanda-r1"
+  },
+  {
+    "id": "js-4-fim-r2",
+    "tarefa": "js-4",
+    "etapa": null,
+    "tipo": "elogio",
+    "canal": "chat",
+    "de": {
+      "id": "bia",
+      "nome": "Bia",
+      "papel": "tech lead",
+      "cor": "#F28E8E"
+    },
+    "corpo": "\"Hello, 3\" ficou escrito no card do jeito que a Carol pediu. O Leo olhou duas vezes e disse que ficou bonito mesmo.",
+    "hora": "17:32",
+    "respondeA": "js-4-demanda-r2"
+  },
+  {
+    "id": "js-4-fim-r3",
+    "tarefa": "js-4",
+    "etapa": null,
+    "tipo": "elogio",
+    "canal": "chat",
+    "de": {
+      "id": "bia",
+      "nome": "Bia",
+      "papel": "tech lead",
+      "cor": "#F28E8E"
+    },
+    "corpo": "Voltar a zero é o próximo card. O Leo já pediu para você pegar, e eu disse que sim.",
+    "hora": "17:33",
+    "respondeA": "js-4-demanda-r3"
   }
 ]
