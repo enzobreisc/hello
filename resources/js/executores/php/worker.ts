@@ -16,7 +16,17 @@ import type { PhpLike } from './motor';
 const enviar = (m: RespostaDoWorker) => (self as unknown as { postMessage(m: RespostaDoWorker): void }).postMessage(m);
 const PASTA = `${self.location.origin}/wasm/php/`;
 
+/** O php-wasm de navegador foi feito para a página e espia `document` ao iniciar; num Worker, um `document` de mentira basta. */
+function documentoDeMentira(): void {
+    const g = globalThis as unknown as Record<string, unknown>;
+    if (g.document === undefined) {
+        g.document = { getElementById: () => null, querySelector: () => null, addEventListener: () => undefined, removeEventListener: () => undefined, body: null, currentScript: null, fullscreenEnabled: false };
+    }
+    if (g.window === undefined) g.window = self;
+}
+
 async function carregar() {
+    documentoDeMentira();
     const SQL = await initSqlJs({ locateFile: () => sqlWasm });
     const { PhpWeb } = (await import(/* @vite-ignore */ `${PASTA}PhpWeb.mjs`)) as { PhpWeb: new (args: Record<string, unknown>) => PhpLike & { binary: Promise<unknown> } };
     const fabrica = async () => {

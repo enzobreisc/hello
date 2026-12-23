@@ -71,5 +71,5 @@ export function rodarC(codigo: string, casos: CasoDeTeste[], limites: Partial<Li
         const ultimo = resultados[resultados.length - 1];
         resultados[resultados.length - 1] = { ...ultimo, passou: false, mensagem: `Desafio extra do Difícil não cumprido: ${violacoes.join('; ')}.` };
     }
-    return { resultados, falha: null, saida, duracaoMs: performance.now() - inicio };
+    return { resultados, falha: null, saida, duracaoMs: performance.now() - inicio, violacoes };
 }

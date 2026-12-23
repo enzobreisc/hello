@@ -4,8 +4,10 @@ import { usePage } from '@inertiajs/react';
 import Layout from '../componentes/Layout';
 import { configDaFase } from '../fase/epocas';
 import LayoutAssembly from '../fase/LayoutAssembly';
+import LayoutC from '../fase/LayoutC';
 import LayoutIa from '../fase/LayoutIa';
 import LayoutJs from '../fase/LayoutJs';
+import LayoutPhp from '../fase/LayoutPhp';
 import LayoutSql from '../fase/LayoutSql';
 import AvisoDaMesa from '../fase/mesa/AvisoDaMesa';
 import { ContextoDaMesa } from '../fase/mesa/contexto';
@@ -28,7 +30,7 @@ interface Props {
     proxima: string;
 }
 
-const LAYOUTS = { 1: LayoutAssembly, 4: LayoutSql, 5: LayoutJs, 6: LayoutIa } as const;
+const LAYOUTS = { 1: LayoutAssembly, 2: LayoutC, 3: LayoutPhp, 4: LayoutSql, 5: LayoutJs, 6: LayoutIa } as const;
 
 export default function Fase({ fase, progresso, proxima, dificuldade, mesa }: Props) {
     const config = configDaFase(fase.numero);

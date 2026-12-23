@@ -1,6 +1,8 @@
 /* Páginas da fase: tokens e valores de cada época vêm de design/ (copiados do protótipo, nada inventado aqui). */
 @import '../../../design/tokens.css';
 @import '../../../design/epocas/1985.css';
+@import '../../../design/epocas/1989.css';
+@import '../../../design/epocas/2000.css';
 @import '../../../design/epocas/2005.css';
 @import '../../../design/epocas/2015.css';
 @import '../../../design/epocas/2026.css';
@@ -1936,5 +1938,616 @@
     .fase-js .js-barra {
         flex-wrap: wrap;
         padding: 10px 14px;
+    }
+}
+
+
+/* ---------- 1989: o compilador em tela azul (C) ---------- */
+
+.fase-c {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    min-height: 0;
+    font-size: var(--ep-tam-ui);
+    line-height: 1.1;
+    --ep-ok: #55ff55;
+    --ep-erro: #ff5555;
+    --ep-alerta: #ffff55;
+    --ep-foco: #ffff55;
+    color: var(--ep-texto);
+}
+
+.fase-c .c-menu,
+.fase-c .c-barra {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    background: var(--ep-barra-bg);
+    color: var(--ep-barra-fg);
+    padding: 0 20px;
+    min-height: 42px;
+}
+
+.fase-c .c-menu-itens {
+    display: flex;
+    gap: 32px;
+}
+
+.fase-c .c-sair {
+    margin-left: auto;
+    color: inherit;
+    text-decoration: underline;
+}
+
+.fase-c .c-grade {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) minmax(300px, 1fr);
+    grid-template-rows: minmax(0, 1fr) 172px;
+    grid-template-areas:
+        'editor direita'
+        'testes direita';
+    gap: 28px 20px;
+    padding: 26px 20px 18px;
+}
+
+.fase-c .c-editor {
+    grid-area: editor;
+}
+.fase-c .c-testes {
+    grid-area: testes;
+}
+.fase-c .c-direita {
+    grid-area: direita;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    min-height: 0;
+}
+
+.fase-c .c-painel {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    border: 6px double var(--ep-borda);
+    padding: 14px 8px 8px;
+}
+
+.fase-c .c-rotulo {
+    position: absolute;
+    top: -16px;
+    left: 20px;
+    margin: 0;
+    padding: 0 8px;
+    background: var(--ep-fundo);
+    color: var(--ep-rotulo);
+    font-weight: 400;
+    font-size: var(--ep-tam-ui);
+    line-height: 1.1;
+}
+
+.fase-c .c-saida .c-rotulo {
+    background: var(--ep-fundo);
+}
+
+.fase-c .c-editor .editor {
+    flex: 1;
+    overflow: auto;
+}
+
+.fase-c .cm-editor {
+    font-size: var(--ep-tam-codigo);
+}
+
+.fase-c .cm-linha-destacada {
+    background: var(--ep-destaque-bg);
+    color: var(--ep-destaque-fg);
+}
+
+.fase-c .c-lista {
+    flex: none;
+}
+
+.fase-c .c-lista .tarefa {
+    min-height: 40px;
+    font-size: var(--ep-tam-ui);
+}
+
+.fase-c .tarefa:hover:not([aria-current='true']) {
+    background: color-mix(in srgb, var(--ep-selecao-bg) 35%, transparent);
+}
+
+.fase-c .c-tarefa {
+    flex: 1;
+}
+
+.fase-c .c-tarefa-corpo {
+    flex: 1;
+    padding: 4px 8px;
+    color: var(--ep-enunciado);
+}
+
+.fase-c .c-tarefa-corpo .historia,
+.fase-c .c-tarefa-corpo .resultados,
+.fase-c .c-tarefa-corpo .etapas {
+    color: var(--ep-texto);
+}
+
+.fase-c .c-saida {
+    flex: none;
+    height: 172px;
+    background: var(--ep-saida-bg);
+    border-color: var(--ep-borda);
+}
+
+.fase-c .c-saida-texto {
+    overflow: auto;
+    min-height: 0;
+}
+
+.fase-c .c-saida-linha {
+    margin: 0 0 2px;
+    padding: 0 6px;
+    color: var(--ep-texto);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.fase-c .c-saida-linha.erro {
+    color: var(--ep-erro);
+}
+
+.fase-c .c-saida > .c-saida-linha {
+    margin-top: 6px;
+}
+
+.fase-c .c-celulas {
+    list-style: none;
+    margin: 0;
+    padding: 6px 8px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    overflow: auto;
+}
+
+.fase-c .c-celula {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.fase-c .c-celula-valor {
+    min-width: 62px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 8px;
+    border: 2px solid var(--ep-celula-borda);
+    color: var(--ep-celula-fg);
+    font-size: 26px;
+}
+
+.fase-c .c-celula.passou .c-celula-valor {
+    color: var(--ep-ok);
+}
+.fase-c .c-celula.falhou .c-celula-valor {
+    background: var(--ep-tecla);
+    color: var(--ep-celula-fg);
+}
+.fase-c .c-celula.vazio .c-celula-valor {
+    color: #a8a8a8;
+}
+
+.fase-c .c-celula-nome {
+    color: var(--ep-rotulo);
+}
+
+.fase-c .c-barra {
+    min-height: 44px;
+    padding: 0 20px;
+}
+
+.fase-c .c-tecla {
+    border: 0;
+    background: transparent;
+    color: var(--ep-barra-fg);
+    min-height: 44px;
+    padding: 0 8px;
+    cursor: pointer;
+}
+
+.fase-c .c-tecla b {
+    color: var(--ep-tecla);
+    font-weight: 400;
+}
+
+.fase-c .c-tecla:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.fase-c .c-tecla:hover:not(:disabled) {
+    background: var(--ep-selecao-bg);
+}
+
+.fase-c .c-barra .acoes {
+    margin-left: auto;
+    flex-direction: row;
+    gap: 10px;
+}
+
+.fase-c .botao-era {
+    border-radius: 0;
+    border: 0;
+    min-height: 44px;
+    font-weight: 400;
+    font-size: var(--ep-tam-ui);
+}
+
+.fase-c .botao-era:hover:not(:disabled) {
+    background: #ffffaa;
+}
+
+.fase-c .atalho {
+    display: none;
+}
+
+.fase-c .aviso,
+.fase-c .botao-pista,
+.fase-c .aviso-acao {
+    border-radius: 0;
+}
+
+.fase-c .botao-pista,
+.fase-c .aviso-acao {
+    background: transparent;
+    color: var(--ep-rotulo);
+    border-color: var(--ep-rotulo);
+}
+
+.fase-c .doc {
+    left: 50%;
+    top: 90px;
+    width: min(800px, calc(100vw - 24px));
+    transform: translateX(-50%);
+    background: var(--ep-doc-fundo);
+    color: var(--ep-doc-texto);
+    border: 6px double #000;
+    padding: 12px 28px 22px;
+    font-size: 22px;
+}
+
+.fase-c .doc-cabecalho {
+    text-align: center;
+    color: var(--ep-doc-titulo);
+}
+
+.fase-c .doc h2 {
+    font-size: 26px;
+    color: var(--ep-doc-titulo);
+}
+
+.fase-c .doc-exemplo-bloco {
+    background: var(--ep-doc-exemplo-bg);
+    color: var(--ep-doc-exemplo-fg);
+    padding: 10px 16px;
+}
+
+.fase-c .doc-exemplo {
+    font-size: 20px;
+}
+
+.fase-c .doc-fechar {
+    background: var(--ep-doc-fechar-bg);
+    color: #000;
+    border-radius: 0;
+}
+
+/* ---------- 2000: janelas com bisel e o navegador de mentira (PHP) ---------- */
+
+.fase-php {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    min-height: 0;
+    --ep-ok: #1e5c3a;
+    --ep-erro: #8c1d1d;
+    --ep-alerta: #8a4b00;
+    --ep-foco: #7a2e5d;
+}
+
+.fase-php .p-grade {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(360px, 560px);
+    gap: 16px;
+    padding: 18px;
+}
+
+.fase-php .p-esquerda {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) minmax(0, 0.8fr) auto;
+    gap: 16px;
+    min-height: 0;
+}
+
+.fase-php .p-janela {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    background: var(--ep-janela);
+    border: 2px solid;
+    border-color: var(--ep-bisel-claro) var(--ep-bisel-escuro) var(--ep-bisel-escuro) var(--ep-bisel-claro);
+    padding: 3px;
+}
+
+.fase-php .p-titulo {
+    background: var(--ep-titulo-bg);
+    color: var(--ep-titulo-fg);
+    font-size: var(--ep-tam-ui);
+    padding: 8px 10px;
+}
+
+.fase-php .p-menu {
+    display: flex;
+    gap: 18px;
+    padding: 8px 10px;
+}
+
+.fase-php .p-campo {
+    flex: 1;
+    min-height: 0;
+    margin: 2px;
+    background: var(--ep-campo);
+    border: 2px solid;
+    border-color: var(--ep-bisel-escuro) var(--ep-bisel-claro) var(--ep-bisel-claro) var(--ep-bisel-escuro);
+    padding: 8px 0;
+    overflow: auto;
+}
+
+.fase-php .cm-editor {
+    font-size: var(--ep-tam-codigo);
+}
+
+.fase-php .cm-linha-destacada {
+    background: var(--ep-destaque-bg);
+    color: var(--ep-destaque-fg);
+}
+
+.fase-php .p-corpo {
+    flex: 1;
+    min-height: 0;
+    padding: 10px 12px;
+    overflow: auto;
+    font-size: 15px;
+}
+
+.fase-php .p-lista .p-corpo {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    flex: none;
+    padding: 6px;
+    overflow: visible;
+}
+
+.fase-php .p-lista li {
+    list-style: none;
+}
+
+.fase-php .tarefa {
+    min-height: 44px;
+    font-size: var(--ep-tam-ui);
+}
+
+.fase-php .tarefa:hover:not([aria-current='true']) {
+    background: #e4e4dc;
+}
+
+.fase-php .p-navegador .p-menu {
+    padding: 8px 6px;
+}
+
+.fase-php .p-endereco {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 6px 8px;
+}
+
+.fase-php .p-url {
+    flex: 1;
+    background: var(--ep-campo);
+    border: 2px solid;
+    border-color: var(--ep-bisel-escuro) var(--ep-bisel-claro) var(--ep-bisel-claro) var(--ep-bisel-escuro);
+    padding: 7px 10px;
+    font-size: var(--ep-tam-ui);
+}
+
+.fase-php .p-pagina {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    background: var(--ep-campo);
+    border: 2px solid;
+    border-color: var(--ep-bisel-escuro) var(--ep-bisel-claro) var(--ep-bisel-claro) var(--ep-bisel-escuro);
+    overflow: auto;
+}
+
+.fase-php .p-moldura {
+    flex: 1;
+    min-height: 160px;
+    width: 100%;
+    border: 0;
+    background: #fff;
+}
+
+.fase-php .p-pagina-vazia {
+    margin: 24px;
+    font: 19px var(--ep-fonte-pagina);
+}
+
+.fase-php .p-faixa {
+    margin: 12px 24px 18px;
+    padding: 12px 14px;
+    color: var(--ep-aviso-fg);
+    font-size: var(--ep-tam-ui);
+}
+
+.fase-php .p-faixa.ok {
+    background: var(--ep-ok-bg);
+}
+
+.fase-php .p-faixa.erro {
+    background: var(--ep-erro-bg);
+}
+
+.fase-php .p-status {
+    margin: 0;
+    padding: 8px 6px 4px;
+}
+
+.fase-php .p-barra {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    padding: 4px 8px 6px;
+    background: var(--ep-janela);
+    border-top: 2px solid var(--ep-bisel-claro);
+    box-shadow: inset 0 2px 0 var(--ep-janela);
+}
+
+.fase-php .p-barra .acoes {
+    margin-left: auto;
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+
+.fase-php .botao-era {
+    background: var(--ep-janela);
+    color: var(--ep-texto);
+    border: 2px solid;
+    border-color: var(--ep-bisel-claro) var(--ep-bisel-escuro) var(--ep-bisel-escuro) var(--ep-bisel-claro);
+    border-radius: 0;
+    font-size: var(--ep-tam-ui);
+    min-height: 44px;
+}
+
+.fase-php .atalho {
+    display: none;
+}
+
+.fase-php .botao-era:active:not(:disabled) {
+    border-color: var(--ep-bisel-escuro) var(--ep-bisel-claro) var(--ep-bisel-claro) var(--ep-bisel-escuro);
+}
+
+.fase-php .botao-era.acao-principal,
+.fase-php .botao-era.acao-proxima {
+    background: var(--ep-acao-bg);
+    color: var(--ep-acao-fg);
+}
+
+.fase-php .botao-pista,
+.fase-php .aviso-acao {
+    border-radius: 0;
+    background: var(--ep-janela);
+    border: 2px solid;
+    border-color: var(--ep-bisel-claro) var(--ep-bisel-escuro) var(--ep-bisel-escuro) var(--ep-bisel-claro);
+}
+
+.fase-php .aviso {
+    border-radius: 0;
+}
+
+.fase-php .doc {
+    left: 50%;
+    top: 50px;
+    width: min(700px, calc(100vw - 24px));
+    transform: translateX(-50%);
+    background: var(--ep-janela);
+    border: 2px solid;
+    border-color: var(--ep-bisel-claro) var(--ep-bisel-escuro) var(--ep-bisel-escuro) var(--ep-bisel-claro);
+    padding: 3px;
+    gap: 0;
+}
+
+.fase-php .doc-cabecalho {
+    background: var(--ep-titulo-bg);
+    color: var(--ep-titulo-fg);
+    padding: 8px 10px;
+}
+
+.fase-php .doc > :not(.doc-cabecalho):not(.doc-fechar) {
+    background: var(--ep-doc-fundo);
+    margin: 0 2px;
+    padding: 10px 28px;
+    font: 20px var(--ep-fonte-pagina);
+}
+
+.fase-php .doc h2 {
+    text-align: center;
+    font-size: 34px;
+    color: var(--ep-doc-titulo);
+    border-bottom: 3px ridge var(--ep-doc-regua);
+}
+
+.fase-php .doc .doc-exemplo-bloco {
+    background: var(--ep-doc-exemplo-bg);
+}
+
+.fase-php .doc-exemplo {
+    font-size: 15px;
+}
+
+.fase-php .doc-fechar {
+    margin: 8px auto 6px;
+    align-self: center;
+    background: var(--ep-janela);
+    border: 2px solid;
+    border-color: var(--ep-bisel-claro) var(--ep-bisel-escuro) var(--ep-bisel-escuro) var(--ep-bisel-claro);
+}
+
+@media (max-width: 900px) {
+    .fase-c .c-menu-itens {
+        display: none;
+    }
+    .fase-c .c-barra {
+        flex-wrap: wrap;
+        padding: 4px 12px;
+    }
+    .fase-c,
+    .fase-php {
+        max-width: 100vw;
+        overflow-x: hidden;
+        height: auto;
+        min-height: 100vh;
+    }
+    .fase-c .c-grade,
+    .fase-php .p-grade {
+        grid-template-columns: 1fr;
+        grid-template-rows: none;
+        grid-template-areas: none;
+    }
+    .fase-c .c-editor,
+    .fase-c .c-testes,
+    .fase-c .c-direita {
+        grid-area: auto;
+    }
+    .fase-c .c-editor {
+        min-height: 320px;
+    }
+    .fase-php .p-esquerda {
+        grid-template-rows: none;
+    }
+    .fase-php .p-editor {
+        min-height: 320px;
     }
 }

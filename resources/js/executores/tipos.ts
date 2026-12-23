@@ -119,6 +119,8 @@ export interface ResultadoDeExecucao {
     /** O que o programa imprimiu no exemplo visível (saída padrão), cortado em 4 KB. */
     saida: string;
     duracaoMs: number;
+    /** Modo Difícil: o que do desafio extra não foi cumprido (já reprovou o último teste). Vazio quando cumprido. */
+    violacoes?: string[];
 }
 
 export interface Executor {
