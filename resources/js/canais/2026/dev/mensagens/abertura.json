@@ -1,0 +1,23 @@
+[
+  {
+    "id": "abertura-m1",
+    "tarefa": "abertura",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "chat",
+    "de": { "id": "hello", "nome": "Hello", "papel": "agente do time", "cor": "#B79CFF" },
+    "corpo": "oi, @{jogador}. eu sou o Hello. agora tenho 200 mil tokens de memória. impressionante, né? quer que eu explique?",
+    "hora": "sex, 18 de dez",
+    "respostas": [ { "id": "explica", "texto": "Explica depois. Primeiro o café.", "tom": "brincalhao" } ]
+  },
+  {
+    "id": "abertura-m2",
+    "tarefa": "abertura",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "chat",
+    "de": { "id": "tania", "nome": "Tânia", "papel": "líder do time", "cor": "#E8A0D8" },
+    "corpo": "Bem-vindo ao time. Regra da casa: aqui ninguém aceita mudança sem ler o diff. Nem a do Hello.",
+    "hora": "sex, 18 de dez"
+  }
+]

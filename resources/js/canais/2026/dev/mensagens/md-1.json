@@ -1,0 +1,103 @@
+[
+  {
+    "id": "md-1-m1",
+    "tarefa": "md-1",
+    "etapa": null,
+    "tipo": "demanda",
+    "canal": "chat",
+    "de": { "id": "tania", "nome": "Tânia", "papel": "líder do time", "cor": "#E8A0D8" },
+    "assunto": "Login parado",
+    "corpo": "@{jogador} o login parou às 17:40 e a Renata apresenta às **18:00**. Põe os quatro agentes pra trabalhar, mas sem um pisar no outro.\nQuero o plano antes de qualquer commit.",
+    "anexos": [
+      { "tipo": "log", "titulo": "sentinela-17h40.log", "conteudo": "17:40:02 POST /entrar 401  usuario=ana.paula@trocado.com.br\n17:40:02 POST /entrar 401  usuario=jorge.m@trocado.com.br\n17:40:03 POST /entrar 401  usuario=renata@cliente.com.br\n17:40:05 alerta: taxa de erro do login em 94% (limite 5%)\n17:40:05 alerta: incidente INC-2291 aberto, gravidade alta" },
+      { "tipo": "tabela", "titulo": "o que precisa ser feito", "colunas": ["arquivo", "o que fazer", "quem quer mexer"], "linhas": [["src/auth/entrar.ts", "consertar", "Agente 1"], ["test/entrar.test.ts", "cobrir o caso", "Agente 2"], ["docs/incidente.md", "escrever o relato", "Agente 3"], ["src/auth/index.ts", "ninguém é dono ainda", "Agentes 1 e 2"], ["(tudo)", "revisar no fim", "Agente 4"]] }
+    ],
+    "hora": "17:41",
+    "urgencia": "alta",
+    "pedido": "Quebrar o conserto do login em quatro partes que não se atropelam.",
+    "respostas": [
+      { "id": "olhos", "texto": "olhos", "tom": "reacao" },
+      { "id": "ja-vou", "texto": "Fechado. Plano em dez minutos.", "tom": "confiante" },
+      { "id": "e-o-index", "texto": "Quem fica com o index.ts?", "tom": "cauteloso" }
+    ]
+  },
+  {
+    "id": "md-1-m2",
+    "tarefa": "md-1",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "chat",
+    "de": { "id": "caio", "nome": "Caio", "papel": "dev júnior", "cor": "#9BD07A" },
+    "corpo": "Já pedi pro Agente 1 e pro Agente 2 mexerem no `src/auth/index.ts`. Os dois. Ao mesmo tempo. Deu certo! Acho.",
+    "hora": "17:41"
+  },
+  {
+    "id": "md-1-m3",
+    "tarefa": "md-1",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "chat",
+    "de": { "id": "hello", "nome": "Hello", "papel": "agente do time", "cor": "#B79CFF" },
+    "corpo": "dois agentes no mesmo arquivo dá conflito na certa. sugiro um dono para o `src/auth/index.ts` e o outro pede a mudança a ele. quer que eu explique?",
+    "hora": "17:42",
+    "respostas": [
+      { "id": "certo", "texto": "certo", "tom": "reacao" }
+    ]
+  },
+  {
+    "id": "md-1-m4",
+    "tarefa": "md-1",
+    "etapa": 1,
+    "tipo": "demanda",
+    "canal": "chat",
+    "de": { "id": "tania", "nome": "Tânia", "papel": "líder do time", "cor": "#E8A0D8" },
+    "corpo": "Começa pelo básico: **um bloco por agente**, cada um com os arquivos dele e um \"pronto\" que dá pra conferir com um comando.",
+    "hora": "17:42",
+    "pedido": "Um bloco por agente, com arquivos próprios e um pronto conferível.",
+    "anexos": [
+      { "tipo": "codigo", "titulo": "exemplo-de-bloco.md", "linguagem": "markdown", "conteudo": "Agente 1 · src/auth/entrar.ts\n  pronto: `npm test -- entrar` passa\n  tempo: 6 min\n  depende: nada\n  se falhar: Agente 4 assume" }
+    ]
+  },
+  {
+    "id": "md-1-m5",
+    "tarefa": "md-1",
+    "etapa": 2,
+    "tipo": "cobranca",
+    "canal": "chat",
+    "de": { "id": "tania", "nome": "Tânia", "papel": "líder do time", "cor": "#E8A0D8" },
+    "corpo": "Ficou bom, mas o Agente 4 vai revisar o quê, se ninguém terminou? Quero **dependências** e um plano B pra cada um.",
+    "hora": "17:44",
+    "pedido": "Dizer quem espera quem e quem assume se um agente falhar.",
+    "respostas": [
+      { "id": "justo", "texto": "Justo. Revisão só no fim.", "tom": "concorda" },
+      { "id": "cafe", "texto": "cafe", "tom": "reacao" }
+    ]
+  },
+  {
+    "id": "md-1-m6",
+    "tarefa": "md-1",
+    "etapa": 3,
+    "tipo": "urgencia",
+    "canal": "celular",
+    "de": { "id": "renata", "nome": "Renata Bastos", "papel": "cliente, diretora de produto", "cor": "#FF9A5C" },
+    "corpo": "Oi, é a Renata. Vou abrir a apresentação às quinze pras seis, tá? O conselho chegou antes. Então o login precisa estar de pé um pouquinho antes disso. Beijo!",
+    "anexos": [ { "tipo": "arquivo", "titulo": "audio-0m14.ogg", "tamanho": "0:14" } ],
+    "hora": "17:45",
+    "urgencia": "alta",
+    "pedido": "O caminho mais longo do plano precisa caber em 15 minutos.",
+    "respostas": [
+      { "id": "da-tempo", "texto": "Dá tempo. Te aviso às 17:58.", "tom": "confiante" },
+      { "id": "aperta", "texto": "Vai ficar apertado, mas vai.", "tom": "honesto" }
+    ]
+  },
+  {
+    "id": "md-1-m7",
+    "tarefa": "md-1",
+    "etapa": null,
+    "tipo": "elogio",
+    "canal": "chat",
+    "de": { "id": "tania", "nome": "Tânia", "papel": "líder do time", "cor": "#E8A0D8" },
+    "corpo": "Li o plano. O index.ts com dono foi a melhor linha. Agora mostra o diff.",
+    "hora": "17:46"
+  }
+]
