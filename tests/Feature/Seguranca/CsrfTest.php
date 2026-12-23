@@ -27,6 +27,8 @@ it('recusa sem token (419): tentativa, pista, solução, agente, modo, visitante
     ['POST', '/visitante', []],
     ['PUT', '/perfil', ['apelido' => 'invasor', 'fora_do_ranking' => true]],
     ['POST', '/roteiros/abertura/progresso', ['no' => 'inicio', 'escolhas' => []]],
+    ['POST', '/senha/esqueci', ['email' => 'alguem@exemplo.com']],
+    ['POST', '/senha/nova', ['token' => str_repeat('a', 64), 'password' => 'senha-nova-123', 'password_confirmation' => 'senha-nova-123']],
 ]);
 
 it('com o token certo no corpo ou no cabeçalho, o mesmo pedido passa', function () {

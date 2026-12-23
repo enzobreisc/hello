@@ -45,7 +45,7 @@ export default function Criar({ visitante }: { visitante: boolean }) {
                         valor={form.data.email}
                         onChange={(v) => form.setData('email', v)}
                         erro={form.errors.email}
-                        ajuda="Só para entrar. O jogo não envia e-mails."
+                        ajuda="Para entrar e, se você esquecer a senha, para receber o link de troca. Nada mais é enviado."
                     />
                     <CampoDeSenha
                         rotulo="Senha"
@@ -53,7 +53,7 @@ export default function Criar({ visitante }: { visitante: boolean }) {
                         valor={form.data.password}
                         onChange={(v) => form.setData('password', v)}
                         erro={form.errors.password}
-                        ajuda="De 8 a 72 caracteres. Ainda não dá para redefinir a senha por e-mail: guarde-a."
+                        ajuda="De 8 a 72 caracteres. Se esquecer, dá para trocar por e-mail."
                     />
                     <CampoDeSenha
                         rotulo="Repita a senha"

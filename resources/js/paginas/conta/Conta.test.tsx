@@ -5,6 +5,8 @@ import { errosDoServidor, post, props } from '../../componentes/inertiaFalso';
 import Criar from './Criar';
 import Entrar from './Entrar';
 import Escolher from './Escolher';
+import EsqueciASenha from './EsqueciASenha';
+import NovaSenha from './NovaSenha';
 
 vi.mock('@inertiajs/react', async () => (await import('../../componentes/inertiaFalso')).falso);
 
@@ -23,10 +25,10 @@ describe('Criar conta', () => {
         expect(screen.getByText(/sem perder nada/)).toBeInTheDocument();
     });
 
-    it('avisa que não há envio de e-mail nem redefinição', () => {
+    it('diz para que serve o e-mail e que a senha pode ser trocada por ele', () => {
         render(<Criar visitante={false} />);
-        expect(screen.getByText('Só para entrar. O jogo não envia e-mails.')).toBeInTheDocument();
-        expect(screen.getByText(/Ainda não dá para redefinir a senha/)).toBeInTheDocument();
+        expect(screen.getByText(/Nada mais é enviado/)).toBeInTheDocument();
+        expect(screen.getByText(/dá para trocar por e-mail/)).toBeInTheDocument();
     });
 
     it('envia nome, e-mail e senhas', () => {
@@ -88,9 +90,9 @@ describe('Entrar', () => {
         expect(screen.getByLabelText('Senha')).toHaveValue('');
     });
 
-    it('diz que redefinir a senha ainda não existe e leva a criar conta', () => {
+    it('leva a trocar a senha por e-mail e a criar conta', () => {
         render(<Entrar visitante={false} />);
-        expect(screen.getByText(/não há redefinição por e-mail/)).toBeInTheDocument();
+        expect(screen.getByRole('link', { name: 'Trocar por e-mail' })).toHaveAttribute('href', '/senha/esqueci');
         expect(screen.getAllByRole('link', { name: 'Criar conta' }).map((a) => a.getAttribute('href'))).toContain('/conta/criar');
     });
 
@@ -135,5 +137,30 @@ describe('Escolher o progresso', () => {
         fireEvent.click(screen.getByRole('button', { name: 'Manter este e entrar' }));
 
         expect(post).toHaveBeenCalledWith('/entrar/escolher', { manter: 'visitante' });
+    });
+});
+
+describe('Esqueci a senha', () => {
+    it('pede só o e-mail e envia para o servidor', () => {
+        render(<EsqueciASenha />);
+        digitar('E-mail', 'bia@exemplo.com');
+        fireEvent.click(screen.getByRole('button', { name: 'Enviar o link' }));
+        expect(post).toHaveBeenCalledWith('/senha/esqueci', expect.anything());
+    });
+});
+
+describe('Nova senha', () => {
+    it('com link válido pede a senha duas vezes', () => {
+        render(<NovaSenha token="t" valido />);
+        expect(screen.getByLabelText('Senha nova')).toBeInTheDocument();
+        expect(screen.getByLabelText('Repita a senha nova')).toBeInTheDocument();
+        fireEvent.click(screen.getByRole('button', { name: 'Trocar a senha' }));
+        expect(post).toHaveBeenCalledWith('/senha/nova', expect.anything());
+    });
+
+    it('com link vencido não mostra formulário e leva a pedir outro', () => {
+        render(<NovaSenha token="t" valido={false} />);
+        expect(screen.queryByLabelText('Senha nova')).not.toBeInTheDocument();
+        expect(screen.getByRole('link', { name: 'Pedir outro link' })).toHaveAttribute('href', '/senha/esqueci');
     });
 });

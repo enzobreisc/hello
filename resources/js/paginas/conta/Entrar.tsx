@@ -57,7 +57,7 @@ export default function Entrar({ visitante }: { visitante: boolean }) {
                     </div>
                 </form>
                 <p className="conta-rodape">
-                    Ainda não tem conta? <Link href="/conta/criar">Criar conta</Link>. Esqueceu a senha? Ainda não há redefinição por e-mail.
+                    Ainda não tem conta? <Link href="/conta/criar">Criar conta</Link>. Esqueceu a senha? <Link href="/senha/esqueci">Trocar por e-mail</Link>.
                 </p>
             </div>
         </Layout>
