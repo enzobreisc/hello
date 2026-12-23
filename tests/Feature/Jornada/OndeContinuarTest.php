@@ -36,9 +36,17 @@ describe('onde "Continuar a jornada" leva', function () {
         expect(jornadaNoInicio($jogador))->toBe(['comecou' => false, 'destino' => '/abertura']);
     });
 
-    it('quem já viu a abertura vai para a fase 1', function () {
+    it('quem viu a abertura e fechou a aba na escolha do modo volta para /modo', function () {
         $jogador = Jogador::create();
         cenaVista($jogador, 'abertura');
+
+        expect(jornadaNoInicio($jogador))->toBe(['comecou' => true, 'destino' => '/modo']);
+    });
+
+    it('quem já mexeu numa tarefa da fase 1 vai direto para ela', function () {
+        $jogador = Jogador::create();
+        cenaVista($jogador, 'abertura');
+        Progresso::create(['jogador_id' => $jogador->id, 'tarefa' => 'asm-1', 'concluida_em' => null]);
 
         expect(jornadaNoInicio($jogador))->toBe(['comecou' => true, 'destino' => '/fase/1']);
     });
