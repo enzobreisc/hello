@@ -127,7 +127,7 @@ function Saida({ evento, reduzir }: { evento: PalcoProps['evento']; reduzir: boo
                     }
                     naMesa={
                         <g transform="translate(380 470) rotate(-3)">
-                            <Caderno x={0} y={0} w={230} h={96} linhas={['asm-1  soma     ok', 'asm-2  maior    ok', 'asm-3  JCXZ     ok', 'asm-4  fatorial ok']} />
+                            <Caderno x={0} y={0} w={230} h={96} linhas={['asm-1  soma     ok', 'asm-2  inverte  ok', 'asm-3  decimal  ok', 'asm-4  fatorial ok']} />
                         </g>
                     }
                 />

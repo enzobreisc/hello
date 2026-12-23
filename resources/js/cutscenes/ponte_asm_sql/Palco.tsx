@@ -138,7 +138,7 @@ function Saida({ evento, reduzir }: { evento: PalcoProps['evento']; reduzir: boo
                                 y={0}
                                 w={230}
                                 h={112}
-                                linhas={['asm-1  soma     ok', 'asm-2  maior    ok', 'asm-3  JCXZ     ok', 'asm-4  fatorial ok', n >= 12 ? 'obras: 89, 2000' : 'asm-5  festival ok']}
+                                linhas={['asm-1  soma     ok', 'asm-2  inverte  ok', 'asm-3  decimal  ok', 'asm-4  fatorial ok', n >= 12 ? 'obras: 89, 2000' : 'asm-5  festival ok']}
                             />
                         </g>
                         </>
