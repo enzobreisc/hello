@@ -241,6 +241,8 @@ export function useMesa(mesa: MesaDoServidor | null, fase: number, tarefaId: str
         aberta,
         visao,
         era: eraDaVisao,
+        /** Todas as épocas que a mesa pode mostrar nesta fase (a chegada passa por mais de uma), para baixar os canais antes. */
+        eras: [...new Set([...grupos.map((g) => g.era), eraDaFase(fase)])],
         mensagens,
         lidas,
         respostas,

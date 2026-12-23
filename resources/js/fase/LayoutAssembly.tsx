@@ -23,7 +23,8 @@ export default function LayoutAssembly({ fase, jogo, config, proxima, logado }: 
         <div className="fase fase-asm" data-epoca={config.epoca}>
             <div className="monitor">
                 <div className="crt">
-                    <div className="crt-abas" role="tablist" aria-label="Tela do monitor">
+                    <div className="crt-abas">
+                        <div className="crt-abas-lista" role="tablist" aria-label="Tela do monitor">
                         <button type="button" role="tab" id="aba-codigo" aria-selected={aba === 'codigo'} aria-controls="painel-codigo" onClick={() => setAba('codigo')}>
                             Código
                         </button>
@@ -39,6 +40,8 @@ export default function LayoutAssembly({ fase, jogo, config, proxima, logado }: 
                         >
                             Passo a passo
                         </button>
+                        </div>
+                        {/* Fora da lista de abas: é uma ação, não uma aba. */}
                         {aba === 'codigo' && (
                             <button type="button" className="crt-restaurar" onClick={jogo.voltarAoInicial} disabled={jogo.codigo === tarefa.code}>
                                 Código inicial

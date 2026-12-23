@@ -1,5 +1,7 @@
 import './mesa.css';
 
+import { Suspense } from 'react';
+
 import { canalDaEra } from '../../canais/registro';
 import { useReduzirMovimento } from '../../tema/useReduzirMovimento';
 import type { EstadoDaMesa } from './useMesa';
@@ -12,7 +14,10 @@ export default function AvisoDaMesa({ mesa }: { mesa: EstadoDaMesa }) {
 
     return (
         <div className="mesa-aviso" key={mesa.aviso.id}>
-            <Notificacao mensagem={mesa.aviso} reduzirMovimento={reduzir} onAbrir={(id) => mesa.abrirMesa(id)} onFechar={mesa.dispensarAviso} />
+            {/* O aviso só aparece quando o pacote da época chegou: um canto vazio por um instante não pisca nada. */}
+            <Suspense fallback={null}>
+                <Notificacao mensagem={mesa.aviso} reduzirMovimento={reduzir} onAbrir={(id) => mesa.abrirMesa(id)} onFechar={mesa.dispensarAviso} />
+            </Suspense>
         </div>
     );
 }

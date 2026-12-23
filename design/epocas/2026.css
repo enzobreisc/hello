@@ -32,4 +32,9 @@
   --ep-tam-ui: 15px;
   --ep-tam-codigo: 15px;
   --ep-alt-linha-codigo: 2;
+  /* foco visível: anel de 3 px na cor de foco com um filete de 2 px na cor de contraste, para valer sobre o claro e o escuro da mesma época */
+  --ep-foco: #FFB23E;
+  --ep-foco-contra: #14161D;
+  /* raio dos botões e selos da época (design/componentes.md, seção 6) */
+  --ep-raio: 8px;
 }

@@ -78,9 +78,57 @@ a {
     border: 1px solid var(--linha);
 }
 
+/* Passar o mouse clareia, apertar afunda 1 px: os mesmos estados dos botões das épocas. */
+.botao {
+    transition: filter 150ms ease-out, background-color 150ms ease-out, border-color 150ms ease-out, transform 80ms ease-out;
+}
+
+.botao:hover:not(:disabled) {
+    filter: brightness(1.07);
+}
+
+.botao.secundario:hover:not(:disabled) {
+    filter: none;
+    border-color: var(--texto-suave);
+    background-color: color-mix(in srgb, var(--texto) 7%, transparent);
+}
+
+.botao:active:not(:disabled) {
+    transform: translateY(1px);
+}
+
+.botao:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+/* Títulos das telas da moldura (início, modo, conta, ranking): um tamanho só. */
+main h1 {
+    margin: 0;
+    font-size: 36px;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+}
+
+main > h1 + p,
+main > h1 + .suave {
+    margin-top: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .botao {
+        transition: none;
+    }
+
+    .botao:active:not(:disabled) {
+        transform: none;
+    }
+}
+
 .botao:focus-visible,
-a:focus-visible {
-    outline: 2px solid var(--destaque);
+a:focus-visible,
+.palco button:focus-visible {
+    outline: 3px solid var(--destaque);
     outline-offset: 2px;
 }
 
@@ -110,11 +158,67 @@ a:focus-visible {
     color: var(--texto-suave);
 }
 
-/* Tela de escolha do modo (depois da abertura). Mesmos tokens do resto do site. */
+/* Tela de escolha do modo (depois da abertura). É moldura do jogo (identidade, princípio 3): tinta, papel e âmbar;
+   a época que vem a seguir aparece só no "hello.ext" do alto, como no início. */
+.modo-proximo {
+    margin: 0 0 8px;
+    font-size: 16px;
+}
+
+.modo-escolha {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.modo-escolha legend {
+    padding: 0;
+    margin-bottom: 12px;
+}
+
+.modo-escolha > p {
+    margin: 0 0 12px;
+}
+
+.modo-seguir {
+    margin-top: 24px;
+}
+
 .cartoes-modo {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 16px;
+}
+
+.cartao-modo-marca {
+    font-size: 14px;
+    color: var(--texto-suave);
+}
+
+.cartao-modo.escolhido .cartao-modo-marca {
+    color: var(--destaque);
+}
+
+.cartao-modo {
+    transition: border-color 150ms ease-out, transform 150ms ease-out;
+}
+
+.cartao-modo:hover:not(.escolhido) {
+    border-color: var(--texto-suave);
+    transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cartao-modo {
+        transition: none;
+    }
+
+    .cartao-modo:hover:not(.escolhido) {
+        transform: none;
+    }
 }
 
 .cartao-modo {
@@ -132,9 +236,9 @@ a:focus-visible {
     box-shadow: 0 0 0 2px var(--destaque);
 }
 
-.cartao-modo:focus-within {
-    outline: 2px solid var(--destaque);
-    outline-offset: 2px;
+.cartao-modo:has(:focus-visible) {
+    outline: 3px solid var(--texto);
+    outline-offset: 3px;
 }
 
 .cartao-modo input {
@@ -169,5 +273,121 @@ a:focus-visible {
 @media (max-width: 800px) {
     .cartoes-modo {
         grid-template-columns: 1fr;
+    }
+}
+
+/* ---------- início ---------- */
+
+.palco-larga {
+    max-width: 1240px;
+}
+
+.inicio {
+    display: grid;
+    grid-template-columns: minmax(0, 520px) minmax(0, 1fr);
+    gap: 48px;
+    align-items: start;
+}
+
+.inicio-texto {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.inicio-simbolo {
+    display: block;
+}
+
+main .inicio-marca {
+    margin: 0;
+    font-family: var(--fonte-codigo);
+    font-weight: 600;
+    font-size: 76px;
+    line-height: 1;
+    letter-spacing: -3px;
+}
+
+.inicio-marca span {
+    color: var(--destaque);
+}
+
+.inicio-lede {
+    margin: 0;
+    font-size: 22px;
+    line-height: 1.4;
+}
+
+.botao.inicio-jornada {
+    justify-content: space-between;
+    gap: 24px;
+    min-height: 68px;
+    padding: 0 24px;
+    font-size: 22px;
+}
+
+.inicio-jornada .mono {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.inicio-epocas h2 {
+    margin: 12px 0 8px;
+    font-size: 18px;
+    color: var(--texto-suave);
+    font-weight: 500;
+}
+
+.inicio-arquivo {
+    font-size: 20px;
+}
+
+.lista a {
+    transition: background-color 150ms ease-out;
+    padding: 0 8px;
+    margin: 0 -8px;
+}
+
+.lista a:hover {
+    background: color-mix(in srgb, var(--texto) 6%, transparent);
+}
+
+/* A mesa de 1985 cortada no meio (o "slice" da identidade): contorno de 2 px, sem sombra. */
+.inicio-mesa {
+    display: block;
+    width: 100%;
+    height: min(640px, calc(100dvh - 160px));
+    min-height: 420px;
+    object-fit: cover;
+    object-position: 58% 50%;
+    border: 2px solid var(--linha);
+    border-radius: 6px;
+}
+
+@media (max-width: 1023px) {
+    .inicio {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    /* No celular o botão vem primeiro; a mesa fica no fim, como ilustração. */
+    .inicio-mesa {
+        height: 240px;
+        min-height: 0;
+    }
+}
+
+@media (max-width: 480px) {
+    main .inicio-marca {
+        font-size: 56px;
+        letter-spacing: -2px;
+    }
+
+    .inicio-lede {
+        font-size: 18px;
+    }
+
+    .botao.inicio-jornada {
+        font-size: 20px;
     }
 }

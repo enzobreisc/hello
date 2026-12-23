@@ -119,6 +119,29 @@ export function Acompanhamento({ jogo, logado, mostrarEtapas = true }: { jogo: J
     );
 }
 
+/** "1 mensagem não lida", "3 mensagens não lidas". */
+export function textoDeNaoLidas(n: number): string {
+    return n === 1 ? '1 mensagem não lida' : `${n} mensagens não lidas`;
+}
+
+/**
+ * Volta à mesa da época. É o botão secundário da própria época (o mesmo de "Abrir o manual", "Manual do banco" e
+ * "Guia"), com a contagem de não lidas no selo da ação. O leitor de tela ouve "Abrir a conversa, 2 mensagens não lidas".
+ */
+export function BotaoDaConversa({ naoLidas, onAbrir }: { naoLidas: number; onAbrir(): void }) {
+    return (
+        <button type="button" className="botao-era vazado pedido-conversa" onClick={onAbrir} aria-haspopup="dialog">
+            Abrir a conversa
+            {naoLidas > 0 && (
+                <>
+                    <b aria-hidden="true">{naoLidas}</b>
+                    <span className="visualmente-oculto">, {textoDeNaoLidas(naoLidas)}</span>
+                </>
+            )}
+        </button>
+    );
+}
+
 /** Enunciado, o modo da tarefa (selo e seletor), o desafio extra do Difícil e a história, que fica recolhida. */
 export function Enunciado({ tarefa, jogo }: { tarefa: TarefaDoJogo; jogo?: Jogo }) {
     const mesa = useMesaDaFase();
@@ -141,10 +164,7 @@ export function Enunciado({ tarefa, jogo }: { tarefa: TarefaDoJogo; jogo?: Jogo 
                             <p>{mesa.pedidoDaDemanda}</p>
                         </details>
                     )}
-                    <button type="button" className="pedido-conversa" onClick={() => mesa?.abrirMesa()} aria-haspopup="dialog">
-                        Abrir a conversa
-                        {mesa && mesa.naoLidas > 0 && <b aria-label={`${mesa.naoLidas} mensagens não lidas`}>{mesa.naoLidas}</b>}
-                    </button>
+                    <BotaoDaConversa naoLidas={mesa?.naoLidas ?? 0} onAbrir={() => mesa?.abrirMesa()} />
                 </div>
             ) : (
                 <p className="enunciado-texto">{tarefa.enunciado || tarefa.desc}</p>

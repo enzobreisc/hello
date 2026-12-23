@@ -7,7 +7,7 @@ import { MENSAGENS_EXEMPLO } from './exemplos';
 import { canal } from './index';
 import Notificacao2000 from './Notificacao2000';
 import { ehEraDoCanal } from '../conversa';
-import { canalDaEra } from '../registro';
+import { canalDaEra, carregarCanal } from '../registro';
 
 const [DEMANDA, PSIU, SUA, SALA, HELLO, FIM] = MENSAGENS_EXEMPLO;
 
@@ -36,9 +36,10 @@ const conversas = () => screen.getByRole('navigation', { name: 'Conversas: Psiu 
 afterEach(() => vi.useRealTimers());
 
 describe('Canal de 2000', () => {
-    it('cumpre o contrato comum dos canais e está no registro das épocas', () => {
+    it('cumpre o contrato comum dos canais e está no registro das épocas', async () => {
         expect(canal).toBe(Canal2000);
-        expect(canalDaEra(2000)).toEqual({ Canal: Canal2000, Notificacao: Notificacao2000, proprio: true });
+        expect(canalDaEra(2000).proprio).toBe(true);
+        expect(await carregarCanal(2000)).toEqual({ Canal: Canal2000, Notificacao: Notificacao2000 });
         expect(ehEraDoCanal(2000)).toBe(true);
     });
 

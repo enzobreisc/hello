@@ -56,7 +56,7 @@ export default function Pistas({ dicas, erro, onLiberar, modo = 'normal' }: Prop
             )}
             {dicas.proxima && !confirmando && (
                 <>
-                    <button type="button" className="botao-pista" onClick={livre ? liberar : () => setConfirmando(true)} disabled={faltam > 0 || liberando} aria-describedby={faltam > 0 ? idConfirmacao : undefined}>
+                    <button type="button" className="botao-era vazado botao-pista" onClick={livre ? liberar : () => setConfirmando(true)} disabled={faltam > 0 || liberando} aria-describedby={faltam > 0 ? idConfirmacao : undefined}>
                         {livre ? `Ver pista grátis: ${dicas.proxima.rotulo.toLowerCase()}` : `Pedir pista: ${dicas.proxima.rotulo.toLowerCase()}`}
                     </button>
                     {faltam > 0 && (
@@ -72,10 +72,10 @@ export default function Pistas({ dicas, erro, onLiberar, modo = 'normal' }: Prop
                         <strong>{dicas.proxima.rotulo}</strong> desconta {dicas.proxima.custo} pontos desta tarefa. Liberar?
                     </p>
                     <div className="pista-botoes">
-                        <button type="button" className="botao-pista" onClick={liberar} disabled={liberando} autoFocus>
+                        <button type="button" className="botao-era botao-pista" onClick={liberar} disabled={liberando} autoFocus>
                             {liberando ? 'Liberando…' : `Liberar (−${dicas.proxima.custo})`}
                         </button>
-                        <button type="button" className="botao-pista vazado" onClick={() => setConfirmando(false)} disabled={liberando}>
+                        <button type="button" className="botao-era vazado botao-pista" onClick={() => setConfirmando(false)} disabled={liberando}>
                             Cancelar
                         </button>
                     </div>

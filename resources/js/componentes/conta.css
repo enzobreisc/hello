@@ -11,8 +11,6 @@
 
 .conta h1 {
     margin: 0;
-    font-size: 32px;
-    line-height: 1.15;
 }
 
 .conta p {
@@ -35,6 +33,7 @@
     font-weight: 600;
 }
 
+.campo input:not([type]),
 .campo input[type='text'],
 .campo input[type='email'],
 .campo input[type='password'] {
@@ -133,13 +132,16 @@
 }
 
 .topo nav .botao {
-    min-height: 40px;
+    min-height: 44px;
     padding: 0 14px;
     font-size: 16px;
 }
 
 .topo nav .quem {
-    color: var(--texto);
+    color: var(--texto-suave);
+    font-family: var(--fonte-codigo);
+    font-size: 14px;
+    margin-right: 4px;
 }
 
 /* ---------- escolha de progresso ---------- */

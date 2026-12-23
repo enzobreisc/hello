@@ -481,6 +481,12 @@
     background: #07090d;
 }
 
+/* A espera do pacote do palco: o mesmo fundo da cena, sem texto nem giro, para não piscar. */
+.cena-espera {
+    height: 100%;
+    background: var(--hello-cor-fundo-cena, #07090d);
+}
+
 /* ======================================================================
    Conversa em cena (o palco publica onde cada um está): balão preso a quem
    fala, legenda para a narração, e o Hello falando pelo meio da época.

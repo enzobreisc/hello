@@ -1,19 +1,11 @@
 import { Head, router, usePage } from '@inertiajs/react';
+import { Suspense } from 'react';
 
-import { cenaDaViagem } from '../cutscenes/cenas';
-import type { Palco } from '../cutscenes/palco';
-import { palcoDaPonteAsmSql } from '../cutscenes/ponte_asm_sql';
-import { palcoDaPonteSqlMd } from '../cutscenes/ponte_sql_md';
+import { PALCOS_DAS_PONTES, palcoDaViagemSobDemanda } from '../cutscenes/sobDemanda';
 import { CenaDeRoteiro, PalcoPadrao } from '../dialogos';
 import type { ProgressoSalvo, Roteiro } from '../dialogos';
 import { useReduzirMovimento } from '../tema';
 import type { PropsCompartilhadas } from '../tipos';
-
-/** Palcos das pontes da versão 1, pelo id do roteiro. Ponte sem palco usa o provisório. */
-const PONTES: Record<string, Palco> = {
-    ponte_asm_sql: palcoDaPonteAsmSql,
-    ponte_sql_md: palcoDaPonteSqlMd,
-};
 
 export default function Viagem({
     numero,
@@ -34,16 +26,19 @@ export default function Viagem({
     return (
         <div className="cena-tela">
             <Head title={`Viagem ${numero}`} />
+            {/* Enquanto o palco desce, a tela fica no fundo escuro das cenas, o mesmo do primeiro quadro. */}
+            <Suspense fallback={<div className="cena-espera" aria-busy="true" aria-label="Preparando a cena" />}>
             <CenaDeRoteiro
                 key={roteiro.id}
                 roteiro={roteiro}
-                palco={roteiro.tipo === 'ponte' ? (PONTES[roteiro.id] ?? PalcoPadrao) : cenaDaViagem(numero)}
+                palco={roteiro.tipo === 'ponte' ? (PALCOS_DAS_PONTES[roteiro.id] ?? PalcoPadrao) : palcoDaViagemSobDemanda(numero)}
                 progresso={progresso}
                 reduzirMovimento={reduzirMovimento}
                 salvarProgresso={jogador !== null}
                 rotuloFinal={proxima.linguagem ? `Começar ${proxima.linguagem}` : 'Continuar'}
                 onFim={() => router.visit(`/fase/${proxima.fase}`)}
             />
+            </Suspense>
         </div>
     );
 }

@@ -490,8 +490,9 @@
     opacity: 0.35;
 }
 
+/* O cursor para aceso: piscar sem fim também é movimento (e passa de 5 s, WCAG 2.2.2). */
 [data-reduzir] .pp-pisca {
-    animation-duration: 2.4s;
+    animation: none;
 }
 
 /* Retratos da conversa: dentro da câmera, com um passo a mais de paralaxe que o cenário. */

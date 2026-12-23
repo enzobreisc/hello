@@ -108,7 +108,7 @@ As telas dos monitores nos `quarto-*.svg` ficam apagadas de propósito: no prot�
 
 ## Lacunas do protótipo (a decidir no jogo, não inventadas aqui)
 
-- Estados de foco visível, hover, pressionado e desabilitado dos botões.
+- (Decidido na revisão de 23/12/2026) Estados de foco visível, hover, pressionado e desabilitado dos botões: tokens `--ep-foco`, `--ep-foco-contra` e `--ep-raio` em `design/epocas/*.css`; hover clareia, pressionado afunda 1 px, desabilitado a 55% (ver `docs/revisao-estetica.md`).
 - Resultado de erro de uma tentativa (o protótipo só mostra o sucesso das tarefas; 2000 e 2005 têm mensagens de aviso e erro, mas só em conteúdo encenado).
 - Telas pequenas e celular: a referência é 1280 × 800.
 - Tela de carregamento enquanto o servidor acorda: `docs/estrutura.md` pede "um PC antigo ligando e contando a memória". O boot de 1985 (`A>_`, memória) e `pc-1985.svg` cobrem o visual, mas a tela não existe no protótipo.

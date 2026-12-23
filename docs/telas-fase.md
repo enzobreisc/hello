@@ -12,6 +12,7 @@ A demanda chega pela mesa da época (`canais/<ano>`, escolhida por `canais/regis
 - Dentro da fase, o enunciado vem do `pedido` da última mensagem recebida (a demanda inteira fica em "A demanda inteira"), com "Abrir a conversa" e a contagem de não lidas.
 - Ao vencer uma etapa, a resposta da tentativa traz a mensagem seguinte; ao concluir, o fechamento. Os dois chegam como aviso com o desenho da época (`Notificacao`), e "Ler" abre a mesa nela.
 - A mesa aberta deixa o código `inert` por baixo. `prefers-reduced-motion` troca as animações por um fade.
+- Cada canal é um pacote próprio (`canais/registro.ts`, import dinâmico): a fase baixa os das épocas da chegada ao abrir, e a espera mostra a cor do tampo da época. A mesa sai em 200 ms (`mesa/useSaida.ts`) e, ao terminar de sair, põe o foco em "Abrir a conversa".
 - Sem arquivo de mensagens, a página mostra o enunciado de sempre.
 
 ## O que a página faz

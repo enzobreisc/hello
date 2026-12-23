@@ -713,8 +713,9 @@
     font-weight: var(--hello-peso-negrito);
 }
 
-.c5-linha--aberta,
-.c5-linha--aberta:hover {
+/* Com .c5 na frente: `.c5 button { color: inherit }` ganhava e deixava o texto escuro sobre o azul da seleção. */
+.c5 .c5-linha--aberta,
+.c5 .c5-linha--aberta:hover {
     background: var(--ep-selecao-bg);
     color: var(--ep-selecao-fg);
 }

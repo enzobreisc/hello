@@ -1,7 +1,7 @@
 import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { canalDaEra } from '../registro';
+import { canalDaEra, carregarCanal } from '../registro';
 import type { CanalProps, MensagemDeTarefa } from '../tipos';
 import Canal2015, { ABAS_DE_CENARIO, TEMPO_DIGITANDO, TEMPO_VIBRANDO } from './Canal2015';
 import { CONVERSAS_2015, conversa } from './exemplos';
@@ -37,9 +37,10 @@ afterEach(() => {
 });
 
 describe('Canal de 2015', () => {
-    it('cumpre o contrato comum e está no registro de canais', () => {
+    it('cumpre o contrato comum e está no registro de canais', async () => {
         expect(canal).toBe(Canal2015);
-        expect(canalDaEra(2015)).toMatchObject({ Canal: Canal2015, proprio: true });
+        expect(canalDaEra(2015).proprio).toBe(true);
+        expect(await carregarCanal(2015)).toMatchObject({ Canal: Canal2015 });
     });
 
     it('o navegador tem vinte abas: três de verdade, com o que não foi lido, e as de cenário escondidas do leitor de tela', () => {

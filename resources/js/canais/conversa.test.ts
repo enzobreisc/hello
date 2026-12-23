@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { comRespostasDoJogador, eraDaFase, personalizar, preencherNome } from './conversa';
-import { canalDaEra } from './registro';
+import { canalDaEra, carregarCanal, FUNDO_DA_MESA } from './registro';
 import type { MensagemDeTarefa } from './tipos';
 
 const base: MensagemDeTarefa = {
@@ -49,6 +49,28 @@ describe('conversa', () => {
 describe('registro de canais', () => {
     it('as seis épocas têm canal próprio', () => {
         for (const era of [1985, 1989, 2000, 2005, 2015, 2026]) expect(canalDaEra(era).proprio).toBe(true);
+    });
+
+    it('devolve sempre o mesmo componente para a mesma época (um lazy novo a cada render faria a mesa piscar)', () => {
+        for (const era of [1985, 1989, 2000, 2005, 2015, 2026]) {
+            const a = canalDaEra(era);
+            const b = canalDaEra(era);
+            expect(a).toBe(b);
+            expect(a.Canal).toBe(b.Canal);
+            expect(a.Notificacao).toBe(b.Notificacao);
+            expect(a.fundo).toBe(FUNDO_DA_MESA[era as keyof typeof FUNDO_DA_MESA]);
+        }
+    });
+
+    it('cada época baixa um pacote só uma vez, e ele traz o canal e o aviso', async () => {
+        for (const era of [1985, 1989, 2000, 2005, 2015, 2026]) {
+            const p = carregarCanal(era);
+            expect(carregarCanal(era)).toBe(p);
+            const m = await p!;
+            expect(m.Canal).toBeTypeOf('function');
+            expect(m.Notificacao).toBeTypeOf('function');
+        }
+        expect(carregarCanal(1999)).toBeNull();
     });
 
     it('época sem canal usa o geral, sem quebrar', () => {

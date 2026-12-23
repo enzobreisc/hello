@@ -26,7 +26,7 @@ Estado interno: `t` (tarefa atual, 0 a 3), `ran` (já executou), `doc` (ajuda ab
 3. **Ajuda aberta**: a ajuda cobre parte da tela. Executar, trocar de tarefa e "próxima" fecham a ajuda.
 4. Trocar de tarefa na lista volta `ran` para falso e fecha a ajuda. O protótipo não guarda o resultado das tarefas anteriores ao voltar: o marcador `OK` depende só de `i < t`. O jogo real precisa persistir o progresso.
 
-Estados de foco, hover, desabilitado e erro de rede **não estão definidos** no protótipo. O jogo real precisa de foco visível (ver `docs/identidade.md`).
+Estados de foco, hover, desabilitado e erro de rede **não estão definidos** no protótipo. No jogo: foco com `--ep-foco` e `--ep-foco-contra` (anel de 3 px com filete de contraste), canto de botões e selos com `--ep-raio`, hover clareia e pressionado afunda 1 px (ver `docs/revisao-estetica.md`).
 
 ## 2. Editor de código
 

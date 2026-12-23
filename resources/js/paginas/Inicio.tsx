@@ -1,5 +1,7 @@
 import { Head, Link, router, usePage } from '@inertiajs/react';
 
+import quarto1985 from '../../../design/svg/quarto-1985.svg?url';
+import simbolo from '../../../design/svg/hello-simbolo.svg?url';
 import Layout from '../componentes/Layout';
 import EsperaPorDemora from '../cutscenes/abertura/EsperaPorDemora';
 import { corDaFase, useReduzirMovimento } from '../tema';
@@ -19,36 +21,46 @@ export default function Inicio({ fasesAtivas }: { fasesAtivas: number[] }) {
     const reduzirMovimento = useReduzirMovimento();
 
     return (
-        <Layout>
+        <Layout larga>
             <Head title="Início" />
-            <h1>Um PC, seis épocas da programação.</h1>
-            <p className="suave">Resolva quatro tarefas em cada uma e veja a sua mesa mudar de década.</p>
-            {jogador ? (
-                <Link href="/abertura" className="botao">
-                    Continuar a jornada
-                </Link>
-            ) : (
-                <button type="button" className="botao" onClick={() => router.post('/visitante')}>
-                    Jogar como visitante
-                </button>
-            )}
-            <section aria-labelledby="epocas">
-                <h2 id="epocas">Ir direto para uma época</h2>
-                <ul className="lista">
-                    {epocas.filter((e) => fasesAtivas.includes(e.fase)).map((e) => (
-                        <li key={e.fase}>
-                            <Link href={`/fase/${e.fase}`}>
-                                <span className="mono">
-                                    hello<span style={{ color: corDaFase[e.fase] }}>.{e.ext}</span>
-                                </span>
-                                <span className="suave">
-                                    {e.ano} · {e.nome}
-                                </span>
-                            </Link>
-                        </li>
-                    ))}
-                </ul>
-            </section>
+            {/* Estrutura da tela de início da identidade (design/componentes.md, seção 8): marca e lista à esquerda,
+                a mesa de 1985 à direita. É moldura do jogo: tinta, papel e âmbar. */}
+            <div className="inicio">
+                <div className="inicio-texto">
+                    <img className="inicio-simbolo" src={simbolo} width={84} height={84} alt="" />
+                    <h1 className="inicio-marca">
+                        hello<span>.*</span>
+                    </h1>
+                    <p className="inicio-lede">Um PC, seis épocas da programação. Resolva as tarefas de cada uma e veja a sua mesa mudar de década.</p>
+                    {jogador ? (
+                        <Link href="/abertura" className="botao inicio-jornada">
+                            Continuar a jornada
+                        </Link>
+                    ) : (
+                        <button type="button" className="botao inicio-jornada" onClick={() => router.post('/visitante')}>
+                            Jogar como visitante <span className="mono">1985</span>
+                        </button>
+                    )}
+                    <section aria-labelledby="epocas" className="inicio-epocas">
+                        <h2 id="epocas">Ir direto para uma época</h2>
+                        <ul className="lista">
+                            {epocas.filter((e) => fasesAtivas.includes(e.fase)).map((e) => (
+                                <li key={e.fase}>
+                                    <Link href={`/fase/${e.fase}`}>
+                                        <span className="mono inicio-arquivo">
+                                            hello<span style={{ color: corDaFase[e.fase] }}>.{e.ext}</span>
+                                        </span>
+                                        <span className="suave">
+                                            {e.ano} · {e.nome}
+                                        </span>
+                                    </Link>
+                                </li>
+                            ))}
+                        </ul>
+                    </section>
+                </div>
+                <img className="inicio-mesa" src={quarto1985} width={1280} height={800} alt="" />
+            </div>
             <EsperaPorDemora reduzirMovimento={reduzirMovimento} />
         </Layout>
     );
