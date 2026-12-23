@@ -11,13 +11,10 @@ use App\Dificuldade\Http\ModoController;
 use App\Dificuldade\Http\SolucaoController;
 use App\Http\Middleware\HandleInertiaRequests;
 use App\Jornada\Dialogos\Http\ProgressoController;
-<<<<<<< HEAD
 use App\Jornada\Http\CabecalhosDeSeguranca;
 use App\Jornada\Http\LimitesDeUso;
-=======
 use App\Jornada\Http\MensagensController;
 use App\Jornada\Http\NomeController;
->>>>>>> main
 use App\Jornada\Http\PaginasController;
 use App\Jornada\Http\PistaController;
 use Illuminate\Contracts\Http\Kernel;

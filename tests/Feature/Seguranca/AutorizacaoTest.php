@@ -136,3 +136,21 @@ it('sem jogador as rotas de ação recusam e as páginas não trazem dados de ni
     $this->putJson('/perfil', ['apelido' => 'xx', 'fora_do_ranking' => false])->assertUnauthorized();
     expect($this->get('/fase/1')->getContent())->not->toContain(MARCA_DO_A);
 });
+
+it('a resposta e as mensagens lidas do A não aparecem para o B, e o nome que o A escolheu não vai ao ranking nem ao perfil', function () {
+    [$a, $b] = doisJogadores();
+    segComo($a);
+    $this->patchJson('/jogador/nome', ['nome' => 'NOME-DO-PERSONAGEM-A'])->assertOk();
+    $this->postJson('/mensagens/lidas', ['conversa' => 'asm-1', 'ids' => ['asm-1-demanda']])->assertOk();
+    $this->postJson('/mensagens/asm-1-demanda/resposta', ['conversa' => 'asm-1', 'resposta' => 'asm-1-demanda-r1'])->assertOk();
+    Progresso::create(['jogador_id' => $a->id, 'tarefa' => 'asm-1', 'concluida_em' => now(), 'pontos' => 50, 'modo' => 'facil']);
+
+    segComo($b);
+    $fase = json_encode($this->get('/fase/1')->viewData('page')['props']);
+    expect($fase)->not->toContain('asm-1-demanda-reacao')->not->toContain('NOME-DO-PERSONAGEM-A');
+    expect(json_encode($this->get('/fase/1')->viewData('page')['props']['mesa'] ?? null))->not->toContain('"resposta":"asm-1-demanda-r1"');
+
+    foreach (['/ranking', '/jogador/ana-a'] as $url) {
+        expect($this->get($url)->getContent())->not->toContain('NOME-DO-PERSONAGEM-A');
+    }
+});
