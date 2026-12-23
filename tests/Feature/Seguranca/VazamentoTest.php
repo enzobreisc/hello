@@ -70,6 +70,10 @@ function segredosDoJogo(bool $comSolucao = true): array
         $publico .= json_encode($catalogo->fase($fase)->paraNavegador(), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
         $publico .= json_encode($catalogo->fase($fase)->paraNavegador());
     }
+    // As mensagens da mesa (docs/mensagens) também são texto público de propósito: o jogador as lê na tela.
+    foreach (glob(base_path('docs/mensagens/*.json')) ?: [] as $arquivo) {
+        $publico .= (string) file_get_contents($arquivo);
+    }
     $textos = array_filter($textos, fn ($l) => ! str_contains($publico, $l) && ! str_contains($publico, trim((string) json_encode($l), '"')));
 
     return array_values(array_unique($textos));
