@@ -46,6 +46,7 @@ interface Props {
             }
         >;
         fases: FaseDoPerfil[];
+        navegador?: { numero: number; ano: number; arquivo: string; linguagem: string; total: number; feitas: number; pontos: number }[];
     };
     meu: {
         apelido: string | null;
@@ -224,6 +225,26 @@ export default function Perfil({ perfil, meu }: Props) {
                     )}
                     <p className="suave">Tempo = do primeiro envio da tarefa até a aprovação.</p>
                 </section>
+
+                {(perfil.navegador ?? []).some((f) => f.feitas > 0) && (
+                    <section aria-labelledby="no-navegador" className="placar">
+                        <h2 id="no-navegador">Fases corrigidas no navegador</h2>
+                        <ul>
+                            {(perfil.navegador ?? [])
+                                .filter((f) => f.feitas > 0)
+                                .map((f) => (
+                                    <li key={f.numero}>
+                                        <span className="mono">{f.arquivo}</span>
+                                        <span className="suave">
+                                            {f.ano} · {f.feitas}/{f.total}
+                                        </span>
+                                        <span className="num">{f.pontos} pt</span>
+                                    </li>
+                                ))}
+                        </ul>
+                        <p className="suave">Estas fases rodam no seu navegador e o servidor não confirma o resultado: contam como progresso, fora do ranking e dos totais acima.</p>
+                    </section>
+                )}
 
                 {meu && <Preferencias meu={meu} />}
                 <p>

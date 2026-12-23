@@ -6,6 +6,8 @@ use App\Correcao\Tentativa;
 use App\Dificuldade\Modo;
 use App\Jornada\CatalogoDeTarefas;
 use App\Jornada\Progresso;
+use App\Jornada\RotaDaJornada;
+use App\Jornada\Tarefa;
 use Illuminate\Support\Carbon;
 
 /**
@@ -17,7 +19,7 @@ use Illuminate\Support\Carbon;
  */
 class PerfilDoJogador
 {
-    public function __construct(private readonly Ranking $ranking, private readonly CatalogoDeTarefas $catalogo) {}
+    public function __construct(private readonly Ranking $ranking, private readonly CatalogoDeTarefas $catalogo, private readonly RotaDaJornada $rota) {}
 
     /**
      * @return array{
@@ -25,7 +27,8 @@ class PerfilDoJogador
      *   ranking: array{posicao: int, pontos: int, tarefas: int}|null,
      *   resumo: array{tarefas: int, de: int, pontos: int, com_ajuda: int, tempo_s: int},
      *   por_modo: array<string, array{rotulo: string, multiplicador: float, tarefas: int, pontos: int}>,
-     *   fases: list<array{numero: int, ano: int, arquivo: string, linguagem: string, total: int, feitas: int, tarefas: list<array{id: string, nome: string, modo: string, pontos: int, com_ajuda: bool, tempo_s: int|null}>}>
+     *   fases: list<array{numero: int, ano: int, arquivo: string, linguagem: string, total: int, feitas: int, tarefas: list<array{id: string, nome: string, modo: string, pontos: int, com_ajuda: bool, tempo_s: int|null}>}>,
+     *   navegador: list<array{numero: int, ano: int, arquivo: string, linguagem: string, total: int, feitas: int, pontos: int}>
      * }
      */
     public function montar(Jogador $jogador): array
@@ -95,6 +98,43 @@ class PerfilDoJogador
             'resumo' => $resumo,
             'por_modo' => $porModo,
             'fases' => $fases,
+            'navegador' => $this->doNavegador($jogador),
         ];
+    }
+
+    /**
+     * O progresso nas fases corrigidas no navegador (C, PHP, JavaScript): aparece à parte, porque o servidor não confirma
+     * esses resultados e eles nunca entram no ranking nem nos totais acima.
+     *
+     * @return list<array{numero: int, ano: int, arquivo: string, linguagem: string, total: int, feitas: int, pontos: int}>
+     */
+    private function doNavegador(Jogador $jogador): array
+    {
+        $numeros = array_values(array_filter(
+            array_map('intval', array_keys((array) config('hello.corretores_navegador'))),
+            fn (int $n) => $this->rota->ativa($n),
+        ));
+        sort($numeros);
+
+        $saida = [];
+        foreach ($numeros as $numero) {
+            $fase = $this->catalogo->fase($numero);
+            if ($fase === null) {
+                continue;
+            }
+            $ids = array_map(fn (Tarefa $t) => $t->id, $fase->tarefas);
+            $feitas = Progresso::where('jogador_id', $jogador->id)->whereIn('tarefa', $ids)->whereNotNull('concluida_em')->get();
+            $saida[] = [
+                'numero' => $fase->numero,
+                'ano' => $fase->ano,
+                'arquivo' => $fase->arquivo,
+                'linguagem' => $fase->linguagem,
+                'total' => count($ids),
+                'feitas' => $feitas->count(),
+                'pontos' => (int) $feitas->where('com_ajuda', false)->sum('pontos'),
+            ];
+        }
+
+        return $saida;
     }
 }

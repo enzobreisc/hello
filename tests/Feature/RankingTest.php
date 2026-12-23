@@ -146,7 +146,7 @@ describe('perfil', function () {
         jogadorComProgresso('ana', ['asm-1' => 100]);
         $perfil = app(PerfilDoJogador::class)->montar(Jogador::where('apelido', 'ana')->first());
 
-        expect(array_keys($perfil))->toBe(['jogador', 'ranking', 'resumo', 'por_modo', 'fases'])
+        expect(array_keys($perfil))->toBe(['jogador', 'ranking', 'resumo', 'por_modo', 'fases', 'navegador'])
             ->and(array_keys($perfil['fases'][0]['tarefas'][0]))->toBe(['id', 'nome', 'modo', 'pontos', 'com_ajuda', 'tempo_s']);
     });
 
