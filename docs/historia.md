@@ -369,17 +369,21 @@ Só entra fato com fonte. Pessoas reais aparecem apenas como assunto nas cenas d
 
 ## 12. Divergências conhecidas (versão 2, não tratadas)
 
-A versão 1 está alinhada. O que segue é da rota da versão 2 e fica para quando ela for escrita; os validadores fixam `viagem1` a `viagem5` nas tarefas `-4`, então não foram mexidos.
+A versão 1 está alinhada. O que segue é da rota da versão 2. `viagem3`, `viagem4` e `viagem5` já foram acertadas (ver "Resolvido" abaixo); o resto fica para quando a rota for escrita, e os validadores ainda fixam `viagem1` e `viagem2` nas tarefas `-4`.
 
-- `viagem1` a `viagem5` ainda citam as tarefas `-4` como a última resolvida (as pontes e o Final já citam os chefes).
-- `viagem3` chega em novembro de 2005 e `viagem4` sai na véspera de Natal de 2005 com uma panela de pressão vendida duas vezes; a história de `sql-1` a `sql-5` é de maio a junho, com o kit jantar a dois. `viagem1` dá a Dalva uma folha só com "existe"; a ponte dá "existe" e "versão 2, anotada".
+- `viagem1` e `viagem2` ainda citam as tarefas `-4` como a última resolvida (`viagem3` a `viagem5`, as pontes e o Final já citam os chefes).
+- `viagem1` dá a Dalva uma folha só com "existe"; a ponte dá "existe" e "versão 2, anotada".
 - `viagem1` narra "três dias" na sala vazia entre 1985 e 1989.
-- `viagem5` (c05) faz a Tânia dizer "Impressionante." antes de o Final lhe dar o bordão.
 - `c-1` a `c-5` falam de um cartório eleitoral e datam `c-5` em 15 de novembro, antes de `c-4`; a bíblia põe o CPD do banco do Seu Orestes. `php-1` a `php-5` espalham a história por Porto Alegre, Recife, Curitiba e Salvador e começam em março, enquanto a bíblia e `viagem2` põem a agência da Kelly, em São Paulo, a partir de agosto. Em `js-*`, o campo `historia` põe `js-1` em março de 2015 e cada tarefa numa empresa diferente; as mensagens seguem `viagem4` (fim de junho) e põem as cinco na Mão na Roda, de 29 de junho a 27 de novembro.
-- O `code` de `md-2` rotula o diff do pagamento como "Agente 2", que em `md-1` escreve o teste. Não alterado (campo de código); a mensagem `md-2-e3` evita o número.
-- O título da etapa 1 de `md-5` diz "Cinco seções", mas o objetivo e os testes dela cobrem quatro; a quinta (fora do escopo) é da etapa 2. `docs/testes/md-5.md` e a etapa 2 de `md-5` também divergem em um minuto (revisão às 17:58 contra login às 17:57).
+- `docs/testes/md-5.md` e a etapa 2 de `md-5` divergem em um minuto (revisão às 17:58 contra login às 17:57).
 - Na rota da versão 1, o Final traz recados de Vânia, Rubão e Bia, de épocas que o jogador não viveu; o Hello avisa que são das máquinas "atrás do tapume". A fala "Seis PCs depois" do fecho segue poética.
-- O Leo tem duas cores nos diálogos: `#B79CFF` em `viagem4.json` e `#7AD0E0` em `viagem5.json`. O elenco usa `#7AD0E0`, porque `#B79CFF` é o roxo de `.md` e do Hello de 2026. `docs/mensagens/validar.py` aceita a cor antiga só em `viagem4.json` (`DIVERGENCIAS_DE_COR`) até o roteiro ser acertado.
+
+**Resolvido nesta revisão (só roteiros em `docs/dialogos/` e validadores):**
+- `viagem3` chega em maio de 2005 (como a ponte), não em novembro; `viagem4` sai no domingo, 12 de junho de 2005 (Dia dos Namorados), com o boleto emoldurado de `sql-5`, e não mais na véspera de Natal com a panela de pressão. As três viagens passam a citar o chefe: `php-5` (o portal e o crachá), `sql-5` e `js-5` (a busca às 18h, o adesivo "Isso é um PR pequeno"). `docs/dialogos/validar.py` e a tabela do README dos diálogos seguem.
+- `viagem5`: o relógio da chegada marca 17h40 (era 17h20 na descrição visual), como a fala de abertura e `ponte_sql_md`. A Tânia não diz mais "Impressionante." em `c05`; o bordão fica para o Final.
+- O Leo tem uma só cor, `#7AD0E0`, também em `viagem4.json`. `DIVERGENCIAS_DE_COR` em `docs/mensagens/validar.py` ficou vazio.
+- O `code` de `md-2` não chama mais o diff do pagamento de "Agente 2" (agora "o pagamento (etapa 3)"), e a etapa 1 de `md-5` se chama "Quatro seções que se encaixam", como o objetivo e os testes.
+- Sem mexer em `docs/mensagens/c-*`, `php-*` e `js-*` (cartório, cidades e datas de `historia` de `tarefas.v2.json`): ficam abertos, com `viagem1` e `viagem2`.
 
 ## 13. O que mudou nesta revisão
 
