@@ -59,7 +59,8 @@ export class RedeFalsa {
     readonly fetch = (entrada: unknown): Promise<unknown> => {
         const url = typeof entrada === 'string' ? entrada : String((entrada as { url?: unknown })?.url ?? entrada);
         this.pedidos.push({ url, em: this.agora() });
-        const rota = this.rotas.find((r) => (typeof r.padrao === 'string' ? url.includes(r.padrao) : typeof r.padrao === 'function' ? r.padrao(url) : r.padrao.test(url)));
+        // A definição mais nova vence: o teste pode trocar a resposta de um endereço no meio do caminho.
+        const rota = [...this.rotas].reverse().find((r) => (typeof r.padrao === 'string' ? url.includes(r.padrao) : typeof r.padrao === 'function' ? r.padrao(url) : r.padrao.test(url)));
         if (!rota) return Promise.reject(new TypeError('Failed to fetch'));
         const n = rota.usadas++;
         const modelo = rota.respostas[Math.min(n, rota.respostas.length - 1)];
