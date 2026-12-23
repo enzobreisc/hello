@@ -62,7 +62,7 @@ export function Anexos({ anexos, ordem = contador() }: { anexos: Anexo[]; ordem?
     return (
         <div className="c85-anexos">
             {anexos.map((a, i) => (
-                <AnexoImpresso key={i} anexo={a} ordem={ordem} />
+                <Fragment key={i}>{AnexoImpresso({ anexo: a, ordem })}</Fragment>
             ))}
         </div>
     );
@@ -190,14 +190,21 @@ export function FormularioContinuo({ mensagem: m, papel, chegada, nomeDoJogador,
             </dl>
             <hr className="c85-linha c85-regua" style={ordem()} />
             <div className="c85-corpo">
-                <Corpo corpo={m.corpo} ordem={ordem} chave={m.id} />
+                {/* Chamadas diretas, não <Componente>: o contador precisa andar na ordem do papel. */}
+                {Corpo({ corpo: m.corpo, ordem, chave: m.id })}
             </div>
             {m.pedido && (
                 <p className="c85-linha c85-pedido" style={ordem()}>
                     <span>A FAZER:</span> {m.pedido}
                 </p>
             )}
-            {m.anexos && m.anexos.length > 0 && <Anexos anexos={m.anexos} ordem={ordem} />}
+            {m.anexos && m.anexos.length > 0 && (
+                <div className="c85-anexos">
+                    {m.anexos.map((a, i) => (
+                        <Fragment key={i}>{AnexoImpresso({ anexo: a, ordem })}</Fragment>
+                    ))}
+                </div>
+            )}
             <p className="c85-linha c85-rodape-form" style={ordem()}>
                 -- fim do {ehListagem ? 'relatório' : 'memorando'} --
             </p>

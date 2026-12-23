@@ -1,30 +1,31 @@
-/* Canal de 1985: a mesa do dev. Cores só da paleta de 1985 (design/epocas/1985.css e design/svg/*1985*.svg).
+/* Canal de 1985: a mesa do dev. As variáveis --c85-* puxam os tokens --ep-* (design/epocas/1985.css) quando a página os carrega;
+   o valor de reserva é o mesmo hex. Cores só da paleta de 1985 (design/epocas/1985.css e design/svg/*1985*.svg).
    Profundidade por contorno e sombra chapada deslocada, nunca difusa. */
 
 .c85 {
-    --c85-parede: #6b4a32;
-    --c85-tabua: #573a26;
-    --c85-tampo: #8a5a34;
-    --c85-tampo-borda: #5e3b20;
-    --c85-papel: #f2f0e8;
+    --c85-parede: var(--ep-fundo, #6b4a32);
+    --c85-tabua: var(--ep-tabua, #573a26);
+    --c85-tampo: var(--ep-piso, #8a5a34);
+    --c85-tampo-borda: var(--ep-rodape-parede, #5e3b20);
+    --c85-papel: var(--hello-cor-papel, #f2f0e8);
     --c85-papel-velho: #efe3c2;
-    --c85-zebra: #dce6f5;
-    --c85-fita: #2a2620;
-    --c85-caneta: #22334f;
-    --c85-acao: #2f4a7d;
+    --c85-zebra: var(--ep-selecao-bg, #dce6f5);
+    --c85-fita: var(--ep-doc-texto, #2a2620);
+    --c85-caneta: var(--ep-texto, #22334f);
+    --c85-acao: var(--ep-acao-bg, #2f4a7d);
     --c85-vermelho: #8c1d1d;
     --c85-vinho: #7d2f3a;
     --c85-verde: #1e5c3a;
     --c85-bilhete: #ffe08a;
     --c85-bilhete-faixa: #ffd98a;
     --c85-carbono: #efe8d2;
-    --c85-caderno: #fbf7ea;
-    --c85-caderno-linha: #a9bedd;
-    --c85-caderno-margem: #e08a7a;
+    --c85-caderno: var(--ep-painel, #fbf7ea);
+    --c85-caderno-linha: var(--ep-painel-linha, #a9bedd);
+    --c85-caderno-margem: var(--ep-painel-margem, #e08a7a);
     --c85-bege: #cdbf98;
     --c85-bege-escuro: #a89b76;
     --c85-grafite: #4b4433;
-    --c85-ambar: #ffb23e;
+    --c85-ambar: var(--hello-cor-ambar, #ffb23e);
     --c85-sombra: 4px 5px 0 rgba(43, 42, 37, 0.38);
     --c85-passo: 80ms;
 
@@ -46,6 +47,11 @@
 .c85 *,
 .c85-aviso * {
     box-sizing: border-box;
+}
+
+.c85 strong,
+.c85-aviso strong {
+    font-weight: 600;
 }
 
 .c85 button,

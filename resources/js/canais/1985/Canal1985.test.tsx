@@ -151,6 +151,18 @@ describe('Canal de 1985', () => {
             expect(screen.getByRole('article', { name: /Memorando/ })).not.toHaveAttribute('data-chegada');
         });
 
+        it('a impressora segue a ordem do papel, de cima para baixo', () => {
+            montar({ ativaId: LISTAGEM.id, novaId: LISTAGEM.id });
+            const papel = screen.getByRole('article', { name: /Listagem/ });
+            const ordem = [...papel.querySelectorAll<HTMLElement>('.c85-linha')].map((el) => {
+                const v = el.style.getPropertyValue('--i') || /--i:\s*(\d+)/.exec(el.getAttribute('style') ?? '')?.[1];
+                return Number(v);
+            });
+            expect(ordem.length).toBeGreaterThan(10);
+            expect(ordem).toEqual(ordem.map((_, i) => i));
+            expect(Number(papel.style.getPropertyValue('--total'))).toBe(ordem.length);
+        });
+
         it('papel antigo aberto não anima', () => {
             montar({ ativaId: MEMO.id, novaId: LISTAGEM.id });
             expect(screen.getByRole('article', { name: /Memorando/ })).not.toHaveAttribute('data-chegada');
