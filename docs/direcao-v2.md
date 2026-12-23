@@ -14,7 +14,7 @@ Nenhuma marca, logotipo ou interface copiada. Cada canal é desenhado do zero co
 | --- | --- | --- | --- |
 | 1985 | Memorando impresso em formulário contínuo, bilhete adesivo, telefone | Papel timbrado do CPD que chega na mesa; listagem com carimbo de urgência; o chefe liga e a fala aparece na tela | Impressora matricial, fita, caderno, caneca, calendário |
 | 1989 | (versão 2) memorando, correio de BBS, fax | idem, com BBS | |
-| 2000 | (versão 2) e-mail, ICQ/IRC | | |
+| 2000 | (versão 2, canal pronto) Carteiro (e-mail com assunto, prioridade e anexo), Psiu (mensageiro) e a sala #agencia (bate-papo), em janelas com bisel no monitor bege | O cliente escreve e-mail formal; a chefe cobra no Psiu; o mentor grita na sala quando "entrou alguém" | Modem de 56 mil que pisca RD e SD, telefone fixo, gabinete torre, pizza fria, CDs, post-it com o pedido |
 | 2005 | Cliente de e-mail + mensageiro instantâneo (janelas, status, "chamar atenção") | E-mail com assunto, anexos e cópia; conversa no mensageiro com o gerente e colegas | Monitor de tubo ou LCD recém-comprado, CD-R, post-its, ventilador |
 | 2015 | (versão 2) chat de equipe, e-mail, quadro de tarefas | | |
 | 2026 | Chat de equipe com canais e fios, celular (conversa curta e áudio transcrito), e-mail resumido, avisos do agente | Menção no canal, mensagem no celular fora do horário, incidente com alerta | Notebook, segundo monitor, fones, planta, café |

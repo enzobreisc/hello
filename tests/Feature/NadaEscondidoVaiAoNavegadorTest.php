@@ -61,7 +61,10 @@ it('nenhuma página de fase manda solução, fim, terminal, pistas ou arquivo de
 })->with([1, 2, 3, 4, 5, 6]);
 
 it('também fica de fora o que o corretor sabe de cada teste (entradas e saídas esperadas)', function () {
-    $json = json_encode($this->get('/fase/1')->viewData('page')['props'], JSON_UNESCAPED_UNICODE);
+    // `mesa` é a conversa escrita para o jogador (tests/Feature/Mensagens prova que ela só traz o que já chegou).
+    $props = json_decode((string) json_encode($this->get('/fase/1')->viewData('page')['props']), true);
+    unset($props['mesa']);
+    $json = json_encode($props, JSON_UNESCAPED_UNICODE);
 
     foreach (['A5A5', 'terminal', 'solucao', 'AX=0037', 'DEBUG HELLO.EXE'] as $proibido) {
         expect($json)->not->toContain($proibido);

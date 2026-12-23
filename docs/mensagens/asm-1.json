@@ -94,7 +94,7 @@
       "papel": "produtora, cliente",
       "cor": "#F08FB0"
     },
-    "corpo": "Alô? Laboratório? É a Zilda, do Rio, a cobrar, mas é rápido! Funcionou, funcionou!\n\nSó que a moça do caixa digitou uma lista vazia ontem e a máquina ficou rodando a tarde **inteira**. Eu não entendo de máquina, entendo de bilheteria, mas isso não pode, né?\n\nE se vier um item só? E se vier tudo zero?",
+    "corpo": "Alô? Laboratório? É a Zilda, do Rio, a cobrar, mas é rápido! Funcionou, funcionou!\n\nSó que a moça do caixa digitou uma lista vazia pra testar e o visor mostrou um total **absurdo**, de outro mundo. Eu não entendo de máquina, entendo de bilheteria, mas isso não pode, né?\n\nE se vier um item só? E se vier tudo zero?",
     "anexos": [
       {
         "tipo": "tabela",
@@ -130,7 +130,7 @@
       },
       {
         "id": "asm-1-e2-r2",
-        "texto": "A tarde inteira? Coitada da máquina.",
+        "texto": "Um total de outro mundo? Coitado do visor.",
         "tom": "brincalhao"
       },
       {

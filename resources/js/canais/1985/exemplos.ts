@@ -60,7 +60,8 @@ export const MENSAGENS_ASM1: MensagemDeTarefa[] = [
         ],
     },
     {
-        id: 'asm-1-m3',
+        id: 'r3',
+        respondeA: 'asm-1-m2',
         tarefa: 'asm-1',
         etapa: 1,
         tipo: 'resposta',

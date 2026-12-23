@@ -11,8 +11,13 @@ use App\Dificuldade\Http\ModoController;
 use App\Dificuldade\Http\SolucaoController;
 use App\Http\Middleware\HandleInertiaRequests;
 use App\Jornada\Dialogos\Http\ProgressoController;
+<<<<<<< HEAD
 use App\Jornada\Http\CabecalhosDeSeguranca;
 use App\Jornada\Http\LimitesDeUso;
+=======
+use App\Jornada\Http\MensagensController;
+use App\Jornada\Http\NomeController;
+>>>>>>> main
 use App\Jornada\Http\PaginasController;
 use App\Jornada\Http\PistaController;
 use Illuminate\Contracts\Http\Kernel;
@@ -80,6 +85,18 @@ Route::get('/guias/{linguagem}', [GuiaController::class, 'show'])
     ->whereIn('linguagem', ['asm', 'sql', 'md', 'c', 'php', 'js'])
     ->middleware(['auth', 'throttle:60,1'])
     ->name('guias.show');
+
+// A mesa: papéis abertos, resposta opcional (muda só o tom) e o nome do jogador nas mensagens.
+Route::post('/mensagens/lidas', [MensagensController::class, 'lidas'])
+    ->middleware(['auth', 'throttle:120,1'])
+    ->name('mensagens.lidas');
+Route::post('/mensagens/{mensagem}/resposta', [MensagensController::class, 'responder'])
+    ->where('mensagem', '[A-Za-z0-9_-]+')
+    ->middleware(['auth', 'throttle:60,1'])
+    ->name('mensagens.resposta');
+Route::patch('/jogador/nome', [NomeController::class, 'atualizar'])
+    ->middleware(['auth', 'throttle:30,1'])
+    ->name('jogador.nome');
 
 Route::post('/roteiros/{roteiro}/progresso', [ProgressoController::class, 'store'])
     ->middleware(['auth', 'throttle:120,1'])

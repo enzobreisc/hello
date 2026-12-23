@@ -33,7 +33,8 @@ class Ranking
     {
         $ids = [];
         foreach (array_keys((array) config('hello.corretores')) as $numero) {
-            foreach ($this->catalogo->fase((int) $numero)?->tarefas ?? [] as $tarefa) {
+            $fase = $this->catalogo->fase((int) $numero);
+            foreach ($fase === null ? [] : $fase->tarefas as $tarefa) {
                 $ids[] = $tarefa->id;
             }
         }
