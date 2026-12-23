@@ -1,5 +1,19 @@
 # hello.\*: QA da versão 1
 
+## Como rodar a QA de navegador (banco próprio)
+
+Scripts de navegador criam contas, visitantes e tentativas de verdade. Eles rodam contra um servidor ligado ao banco `hello_qa`, nunca ao `hello` do jogo:
+
+```
+createdb -O hello hello_qa          # uma vez, com o superusuário local do PostgreSQL
+php artisan qa:banco                # recria hello_qa do zero (migrações)
+php artisan qa:servidor --porta=8010
+```
+
+Os dois comandos derivam o nome do banco do jogo (`hello` vira `hello_qa`) e recusam qualquer banco cujo nome não termine em `_qa` (`BancoDeQa`, com teste em `tests/Unit/BancoDeQaTest.php`). O `qa:servidor` sobe o `artisan serve` com `--no-reload`, porque sem isso o servidor embutido relê o `.env` e volta para o banco do jogo (foi o que aconteceu na primeira tentativa: o visitante de teste caiu no `hello`).
+
+Os testes automáticos (`composer test`) já usam SQLite em memória e o banco descartável; nada disso toca o `hello`.
+
 ## QA final com a direção nova (23 de dezembro de 2026)
 
 Passada completa da versão 1 (fases 1, 4 e 6) com os canais por época, as conversas na mesa e os modos. Servidor local próprio (`php artisan serve --port=8010`, mesmo PostgreSQL 17 e mesmo banco `hello` do servidor da porta 8000), Chrome sem interface dirigido por script, **som mudo** (`hello.som=0` gravado antes de abrir qualquer página, botão de som nunca clicado, conferido no fim de cada sessão) e sem chave do Groq (a fase 6 usou a gravação). Três contas novas, uma por modo, jogaram tudo pela interface: criar conta → abertura → modo → mesa → 5 tarefas da fase 1 → ponte → fase 4 → ponte → fase 6 → final → ranking e perfil.
