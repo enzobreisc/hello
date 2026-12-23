@@ -5,7 +5,7 @@ import { VisualizadorDeAnexo } from './Anexos';
 import Celular from './Celular';
 import Chat from './Chat';
 import type { Mesa } from './contexto';
-import { Caneca, Fones, Janela, Planta, Teclado } from './desenhos';
+import { Caneca, Fones, Janela, Planta, Prateleira, Relogio, Teclado } from './desenhos';
 import type { ChaveDeReacao } from './desenhos';
 import Notebook from './Notebook';
 import { TOM_DE_REACAO, horaDaMesa, nomeDoCanal, superficieDe } from './superficie';
@@ -136,13 +136,12 @@ export default function Canal2026({ mensagens, ativaId, lidas, novaId, nomeDoJog
 
     return (
         <div className="c26" data-epoca="2026" data-reduzir={reduzirMovimento ? '' : undefined} data-alerta={temAlerta ? '' : undefined}>
-            <div className="c26-parede" aria-hidden="true">
-                <Janela />
-                <Planta />
-            </div>
-
+            <div className="c26-sala">
             <div className="c26-mesa">
                 <div className="c26-lugar-notebook">
+                    <div className="c26-parede" aria-hidden="true">
+                        <Janela />
+                    </div>
                     <Notebook mensagens={notebook} mesa={mesa} />
                 </div>
 
@@ -150,13 +149,20 @@ export default function Canal2026({ mensagens, ativaId, lidas, novaId, nomeDoJog
                     <div className="c26-monitor">
                         <span className="c26-barra-de-luz" aria-hidden="true" />
                         <div className="c26-monitor-tela">
-                            <Chat mensagens={chat} canal={canal} mesa={mesa} hora={hora} />
+                            <Chat mensagens={chat} deFora={comRespostas.filter((m) => m.etapa !== null && m.de.id !== 'voce' && superficieDe(m) !== 'chat')} canal={canal} mesa={mesa} hora={hora} />
                         </div>
                     </div>
                     <span className="c26-pe-do-monitor" aria-hidden="true" />
                 </div>
 
                 <div className="c26-lugar-celular">
+                    <div className="c26-parede c26-parede-direita" aria-hidden="true">
+                        <Relogio hora={hora} />
+                        <div className="c26-estante">
+                            <Planta />
+                            <Prateleira />
+                        </div>
+                    </div>
                     <Celular mensagens={celular} mesa={mesa} hora={hora} aberto={celularAberto} vibrando={vibrando} onAbrirCelular={setCelularAberto} />
                 </div>
             </div>
@@ -165,6 +171,7 @@ export default function Canal2026({ mensagens, ativaId, lidas, novaId, nomeDoJog
                 <Caneca fumaca={!reduzirMovimento} />
                 <Teclado />
                 <Fones />
+            </div>
             </div>
 
             {anexoAberto && (

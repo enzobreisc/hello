@@ -6,7 +6,7 @@
 import { StrictMode, useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 
-import '../../../tema/fontes.css';
+import './fontes-da-bancada.css';
 import Canal2026 from '../Canal2026';
 import Notificacao from '../Notificacao';
 import { CONVERSAS, ORIGEM_DAS_CONVERSAS } from './fixtures';

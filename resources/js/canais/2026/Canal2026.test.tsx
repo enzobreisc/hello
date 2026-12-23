@@ -53,6 +53,13 @@ describe('Canal2026: a mesa', () => {
         expect(within(canal).getByText(/respostas no fio de Tânia/)).toBeInTheDocument();
     });
 
+    it('etapa que chegou pelo celular deixa um aviso no fio, que abre a mensagem', () => {
+        const { props } = montar({ mensagens: CONVERSAS['md-1'] });
+        const fio = screen.getByRole('region', { name: 'Fio da demanda' });
+        fireEvent.click(within(fio).getByRole('button', { name: /etapa 3 de 3.*Renata Bastos mandou no celular/ }));
+        expect(props.onAbrir).toHaveBeenCalledWith('md-1-m6');
+    });
+
     it('conta as não lidas do canal e marca a menção ao jogador', () => {
         const ms = CONVERSAS['md-1'].filter((m) => m.canal === 'chat');
         const { container } = montar({ mensagens: ms, lidas: new Set([ms[0].id]) });
@@ -209,6 +216,6 @@ describe('Canal2026: vazio', () => {
         montar({ mensagens: [] as MensagemDeTarefa[] });
         expect(screen.getByText(/Quando chegar uma demanda/)).toBeInTheDocument();
         expect(screen.getByText(/Nada no plantão/)).toBeInTheDocument();
-        expect(screen.getByText(/Tudo verde/)).toBeInTheDocument();
+        expect(screen.getByText(/Nenhum alerta com você/)).toBeInTheDocument();
     });
 });

@@ -42,13 +42,14 @@ function MensagemDoChat({ m, mesa, agrupada, noFioDaRaiz, compacta }: { m: Mensa
             <div className="c26-msg-conteudo">
                 {!agrupada && (
                     <div className="c26-msg-cabeca">
+                        {nova && <span className="c26-ponto-nova" title="não lida" />}
                         <strong className="c26-msg-nome">{nome}</strong>
+                        {nova && <span className="visualmente-oculto">(não lida)</span>}
                         {ehAgente(m) && <span className="c26-selo-agente">agente</span>}
                         {r?.id === 'renata' && <span className="c26-selo-externo">externa</span>}
                         <time className="c26-msg-hora">{m.hora}</time>
                         {m.etapa !== null && noFioDaRaiz && <span className="c26-selo-etapa">etapa {m.etapa} de 3</span>}
                         {rotulo && <span className="c26-selo-tipo" data-tipo={m.tipo}>{rotulo}</span>}
-                        {nova && <span className="c26-selo-nova">nova</span>}
                     </div>
                 )}
                 {/* O corpo é o alvo de clique: abrir a mensagem marca como lida e alimenta o enunciado. */}
@@ -112,12 +113,14 @@ function rolarParaOFim(el: HTMLElement | null, reduzir: boolean) {
 
 interface PropsDoChat {
     mensagens: MensagemDeTarefa[];
+    /** Etapas que chegaram por outra superfície (celular, e-mail): viram um aviso curto no fio. */
+    deFora?: MensagemDeTarefa[];
     canal: string;
     mesa: Mesa;
     hora: string;
 }
 
-export default function Chat({ mensagens, canal, mesa, hora }: PropsDoChat) {
+export default function Chat({ mensagens, deFora = [], canal, mesa, hora }: PropsDoChat) {
     const [vendo, setVendo] = useState<string>(canal);
     const visiveis = mensagens.filter((m) => m.id !== mesa.digitandoId);
     const raiz = raizDoFio(visiveis);
@@ -142,7 +145,7 @@ export default function Chat({ mensagens, canal, mesa, hora }: PropsDoChat) {
     const ambiente = CANAIS_DE_AMBIENTE.find((c) => c.id === vendo) ?? null;
 
     return (
-        <div className="c26-app" aria-label={`${APP_DE_CHAT}, chat de equipe da ${EMPRESA}`} role="region">
+        <div className="c26-app" data-sem-fio={raiz ? undefined : ''} aria-label={`${APP_DE_CHAT}, chat de equipe da ${EMPRESA}`} role="region">
             <header className="c26-app-topo">
                 <span className="c26-marca-app" aria-hidden="true">
                     <i />
@@ -165,7 +168,7 @@ export default function Chat({ mensagens, canal, mesa, hora }: PropsDoChat) {
                     <li>
                         <button type="button" className="c26-item" aria-current={vendo === canal ? 'page' : undefined} onClick={() => setVendo(canal)} data-nao-lido={naoLidasNoCanal > 0 ? '' : undefined}>
                             <span className="c26-cerquilha" aria-hidden="true">#</span>
-                            {canal}
+                            <span className="c26-item-nome">{canal}</span>
                             {naoLidasNoCanal > 0 && (
                                 <span className="c26-contagem">
                                     {naoLidasNoCanal}
@@ -178,7 +181,7 @@ export default function Chat({ mensagens, canal, mesa, hora }: PropsDoChat) {
                         <li key={c.id}>
                             <button type="button" className="c26-item" aria-current={vendo === c.id ? 'page' : undefined} onClick={() => setVendo(c.id)}>
                                 <span className="c26-cerquilha" aria-hidden="true">#</span>
-                                {c.nome}
+                                <span className="c26-item-nome">{c.nome}</span>
                             </button>
                         </li>
                     ))}
@@ -267,18 +270,27 @@ export default function Chat({ mensagens, canal, mesa, hora }: PropsDoChat) {
                 </section>
             )}
 
-            <section className="c26-fio" aria-label="Fio da demanda">
+            {raiz && <section className="c26-fio" aria-label="Fio da demanda">
                 <header className="c26-canal-topo">
                     <h2>Fio</h2>
-                    <p>{raiz ? (raiz.assunto ?? previa(raiz.corpo, mesa.nomeDoJogador, 40)) : 'sem fio aberto'}</p>
+                    <p>{raiz.assunto ?? previa(raiz.corpo, mesa.nomeDoJogador, 40)}</p>
                 </header>
                 <div className="c26-rolagem" ref={fioRef}>
-                    {raiz ? <Lista mensagens={fio} mesa={mesa} noFioDaRaiz /> : <p className="c26-vazio">As etapas da demanda chegam aqui, uma por vez.</p>}
+                    <Lista mensagens={fio} mesa={mesa} noFioDaRaiz />
+                    {deFora.filter((m) => m.id !== mesa.digitandoId).map((m) => (
+                        <button key={m.id} type="button" className="c26-de-fora" data-nova={!mesa.lidas.has(m.id) ? '' : undefined} onClick={() => mesa.abrir(m.id)}>
+                            <span className="c26-selo-etapa">etapa {m.etapa} de 3</span>
+                            <span>
+                                <strong>{remetente(m)?.nome}</strong> {m.canal === 'celular' ? 'mandou no celular' : m.canal === 'email' ? 'mandou por e-mail' : 'mandou por fora'} · {m.hora}
+                            </span>
+                        </button>
+                    ))}
+                    {fio.length === 1 && !digitandoNoFio && <p className="c26-vazio">As etapas da demanda chegam aqui, uma por vez.</p>}
                 </div>
                 <footer className="c26-canal-pe" aria-live="polite">
                     {digitandoNoFio && digitando ? <Digitando nome={remetente(digitando)?.nome ?? ''} reduzir={mesa.reduzir} /> : <span className="c26-pe-quieto">{respostasNoFio > 0 ? `${respostasNoFio} no fio` : 'fio vazio'}</span>}
                 </footer>
-            </section>
+            </section>}
         </div>
     );
 }

@@ -170,3 +170,32 @@ export function Clipe() {
         </svg>
     );
 }
+
+/** Relógio de parede, acertado pela hora da última mensagem (o relógio faz parte do enunciado). */
+export function Relogio({ hora }: { hora: string }) {
+    const [h, m] = hora.split(':').map(Number);
+    const angM = (m || 0) * 6;
+    const angH = ((h || 0) % 12) * 30 + (m || 0) * 0.5;
+    return (
+        <svg className="c26-relogio" viewBox="0 0 128 128" aria-hidden="true">
+            <circle cx="64" cy="64" r="62" fill="#EFE9DA" />
+            <circle cx="64" cy="64" r="52" fill="#FFFFFF" />
+            {Array.from({ length: 12 }).map((_, i) => (
+                <rect key={i} x="62" y="16" width="4" height="10" fill="#101218" transform={`rotate(${i * 30} 64 64)`} />
+            ))}
+            <rect x="61" y="34" width="6" height="32" fill="#101218" transform={`rotate(${angH} 64 64)`} />
+            <rect className="c26-ponteiro" x="62" y="20" width="4" height="46" fill="#C2410C" transform={`rotate(${angM} 64 64)`} />
+            <circle cx="64" cy="64" r="5" fill="#101218" />
+        </svg>
+    );
+}
+
+export function Prateleira() {
+    return (
+        <svg className="c26-prateleira" viewBox="0 0 220 18" aria-hidden="true" preserveAspectRatio="none">
+            <rect x="0" y="0" width="220" height="10" fill="#332E46" />
+            <rect x="18" y="10" width="8" height="8" fill="#332E46" />
+            <rect x="194" y="10" width="8" height="8" fill="#332E46" />
+        </svg>
+    );
+}

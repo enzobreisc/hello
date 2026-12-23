@@ -30,6 +30,7 @@ describe('Notificacao', () => {
     it('celular diz que vibrou e mostra o aparelho', () => {
         const { container } = render(<Notificacao mensagem={celular} nomeDoJogador="Ana" reduzirMovimento={false} onAbrir={vi.fn()} />);
         expect(screen.getByRole('status')).toHaveTextContent('o celular vibrou · Recado');
+        expect(screen.getByRole('status')).toHaveTextContent('Áudio (0:21): Tô parada');
         expect(container.querySelector('.c26-aviso-celular')).not.toBeNull();
     });
 

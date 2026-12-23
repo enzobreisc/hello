@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import type { MensagemDeTarefa, Remetente } from '../tipos';
 import { APP_DE_ALERTA, APP_DE_CHAT, APP_DE_EMAIL, APP_DO_CELULAR } from './elenco';
 import { Avatar } from './pecas';
-import { superficieDe } from './superficie';
+import { audioDe, superficieDe } from './superficie';
 import type { Superficie } from './superficie';
 import { previa } from './texto';
 import './canal2026.css';
@@ -67,7 +67,10 @@ export default function Notificacao({ mensagem, nomeDoJogador, reduzirMovimento,
                     <strong>{r.nome}</strong>
                     {mensagem.assunto ? `: ${mensagem.assunto}` : ''}
                 </p>
-                <p className="c26-aviso-previa">{previa(mensagem.corpo, nomeDoJogador, 110)}</p>
+                <p className="c26-aviso-previa">
+                    {audioDe(mensagem) ? `Áudio (${audioDe(mensagem)?.tamanho}): ` : ''}
+                    {previa(mensagem.corpo, nomeDoJogador, 110)}
+                </p>
             </div>
             <div className="c26-aviso-acoes">
                 <button

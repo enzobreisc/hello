@@ -125,14 +125,14 @@ export default function Notebook({ mensagens, mesa }: { mensagens: MensagemDeTar
                         <div className="c26-calmo">
                             <span className="c26-calmo-ponto" aria-hidden="true" />
                             <p>
-                                <strong>Tudo verde.</strong> Login, pagamento e extrato respondendo dentro do limite.
+                                <strong>Nenhum alerta com você.</strong> Quando o {APP_DE_ALERTA} disparar um incidente para o plantão, o cartão aparece aqui.
                             </p>
                         </div>
                     ) : (
                         alertas.map((m) => <CartaoDeIncidente key={m.id} m={m} mesa={mesa} />)
                     )}
                     <h2 className="c26-notebook-secao">{APP_DE_EMAIL}</h2>
-                    {emails.length === 0 ? <p className="c26-notebook-nada">Caixa de entrada lida. Nenhum e-mail pedindo nada.</p> : emails.map((m) => <Email key={m.id} m={m} mesa={mesa} />)}
+                    {emails.length === 0 ? <p className="c26-notebook-nada">Caixa de entrada lida. Nenhum e-mail esperando resposta.</p> : emails.map((m) => <Email key={m.id} m={m} mesa={mesa} />)}
                 </div>
             </div>
             <div className="c26-notebook-base" aria-hidden="true" />
