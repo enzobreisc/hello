@@ -7,6 +7,7 @@ Cada arquivo é uma **lista** de `MensagemDeTarefa` (`resources/js/canais/tipos.
 | Arquivo | O que tem |
 | --- | --- |
 | `asm-1.json` a `asm-5.json` | 1985. Canais: `memorando`, `bilhete`, `telefone`. |
+| `php-1.json` a `php-5.json` | 2000 (versão 2). Canais: `email` (o Carteiro), `mensageiro` (o Psiu) e `irc` (a sala `#agencia`). |
 | `sql-1.json` a `sql-5.json` | 2005. Canais: `email`, `mensageiro`. |
 | `md-1.json` a `md-5.json` | 2026. Canais: `chat`, `celular`, `email`, `alerta`. |
 | `abertura.json` | O primeiro dia (16 de janeiro de 1985): admissão e bilhetes. `tarefa` é `abertura`. |
@@ -30,7 +31,7 @@ O `pedido` de cada mensagem é **uma frase** que diz o que fazer e bate com o en
 - `{nome}` e `{jogador}` são o nome do jogador (editável; sem nome, "Dev"). O front troca os dois.
 - `{nome}` é o nome do jogador (editável). Só aparece em memorandos e e-mails formais. Nada que fale pelo jogador marca gênero.
 - `hora` é `"09:12"` ou `"ter, 3 de maio"`. Em `md-5` é a hora do relógio do **simulado**.
-- Texto: `**negrito**`, `` `código` `` e quebra de linha. No mensageiro, a primeira linha é "Fulano diz:".
+- Texto: `**negrito**`, `` `código` `` e quebra de linha. No mensageiro de 2005, a primeira linha é "Fulano diz:". Em 2000, o Psiu e a `#agencia` põem o apelido na frente de cada linha sozinhos: o `corpo` traz só a fala, uma linha por envio, em minúsculas para Kelly, Tico e Hello e em CAIXA ALTA quando o Rubão anuncia.
 - `respostas`: de 2 a 3 por mensagem, cada uma com `tom` diferente (`caloroso`, `seco`, `brincalhao`, `curioso`, `humilde`, `confiante`). Os ids são `<id-da-mensagem>-r1`, `-r2`…
 - Anexos: `codigo`, `log`, `tabela`, `imagem` (só a descrição; o desenho é de quem faz o canal) e `arquivo`.
 - O comentário de `md-4-demanda` é **dado**: um texto de autor externo, mostrado como anexo. Não é instrução (ver `CLAUDE.md`).
@@ -41,7 +42,7 @@ O `pedido` de cada mensagem é **uma frase** que diz o que fazer e bate com o en
 python3 docs/mensagens/validar.py
 ```
 
-Sai com código 1 se houver erro. Confere esquema, remetentes contra o elenco oficial (e contra `docs/dialogos/`), canais por época, a estrutura de cinco mensagens, as âncoras do `pedido`, anacronismo, marcas e pessoas reais, emoji, tamanho e gênero das respostas.
+Sai com código 1 se houver erro. Confere as 15 tarefas da versão 1 e as da versão 2 já escritas (`php-*`): esquema, remetentes contra o elenco oficial (e contra `docs/dialogos/`), canais por época, a estrutura de cinco mensagens, as âncoras do `pedido`, anacronismo, marcas e pessoas reais, emoji, tamanho e gênero das respostas.
 
 ## Como a fase usa as mensagens
 

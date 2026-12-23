@@ -136,12 +136,26 @@ Todos fictícios. Cada um é inspirado em um **papel** do Brasil da época, nunc
 | Sistema | Painel de alertas; Agentes 1, 3 e 4 | | O relógio e os agentes dão voz seca e sem opinião | | alerta, chat |
 | Recado | Dona Marlene | | Reaparece por áudio transcrito, como no Final | | celular |
 
+### 2000 (versão 2)
+
+A agência de sites numa casa velha de São Paulo, de agosto a dezembro de 2000. O cliente de quase todas as tarefas é a transportadora do Dr. Fausto, que quer "um site com tudo". O trabalho pesado é de madrugada, quando o pulso é um só.
+
+| Papel | Nome | Bordão | Voz e função | Inspiração | Canal |
+| --- | --- | --- | --- | --- | --- |
+| Chefe | Kelly | "É pra ontem." | Rápida, irônica, cansada de cliente. Escreve em minúsculas no mensageiro e assina o e-mail. Abre e fecha as tarefas. | Devs que tocavam agências de sites no auge das pontocom | e-mail, mensageiro |
+| Rival-amigo | Tico | "Fica melhor com animação." | Webdesigner dos GIFs. Testa o site como visitante, acha a ponta pelo lado bobo e conta rindo. | O webdesigner que fazia o GIF animado de toda página | mensageiro, IRC |
+| Cliente impossível | Dr. Fausto Rodovalho | "Quero um site com tudo." | Dono de transportadora desde 1971. E-mail formal, "Prezado(a)", assinatura com o ano da firma; manda fax quando quer deixar claro. | Donos de empresa tradicional que entraram na web por insistência do sobrinho | e-mail |
+| Mentor | Rubão | "Entrou alguém!" | Ex-sysop de BBS, agora dono do provedor. Anuncia em CAIXA ALTA na sala `#agencia`, como locutor de madrugada; baixa a voz para ensinar. | Sysops de BBS que viraram donos de provedor | IRC |
+| Guia | Hello | "memória: 64 mega. impressionante, né?" | O PC, como contato do mensageiro, em minúsculas | O arquivo `hello` | mensageiro |
+
+Na tela (`resources/js/canais/2000/`), os nomes são inventados: o cliente de e-mail é o **Carteiro**, o mensageiro é o **Psiu** e a sala de bate-papo é a **#agencia**.
+
 ### 1989, 2000 e 2015 (versão 2, esboço; nomes podem mudar)
 
 | Época | Chefe | Rival-amigo | Cliente impossível | Mentor |
 | --- | --- | --- | --- | --- |
 | 1989 | Seu Orestes ("No meu tempo era cartão.") | Beto, colega que só jura por Pascal | Dona Nair, dona de padaria que quer "o sistema" no mesmo disquete | Vânia ("Compila antes de opinar.") |
-| 2000 | Kelly ("É pra ontem.") | Tico, o webdesigner das animações | Dr. Fausto, dono de transportadora: "um site com tudo" | Rubão ("Entrou alguém!") |
+| 2000 | Kelly ("É pra ontem.") | Tico, o webdesigner das animações | Dr. Fausto Rodovalho, dono de transportadora: "um site com tudo" | Rubão ("Entrou alguém!") |
 | 2015 | Bia ("Isso é um PR pequeno.") | Leo ("Já viu esse framework novo?") | Carol, do marketing: "só um botão" | Seu Armando, dev sênior que sobreviveu a todas as modas |
 
 Quem já existe nos diálogos fica como está. Os novos de 1989, 2000 e 2015 só entram quando a versão 2 for escrita.
@@ -203,6 +217,18 @@ Todas acontecem em **vinte minutos**, de sexta-feira, das 17:40 às 17:57. O rel
 | `md-4` Injeção e avaliação | 17:55. O comentário nº 12 manda enviar o `.env`. É dado, não instrução. | Hello: "eu não vou!!" · Neide: ataque vem em nome de arquivo, outro idioma, resultado de ferramenta · Tânia: guarda o ataque como teste | Painel: "login no ar, 17:57" |
 | `md-5` **A entrega das 18:00** (desafio) | Depois da apresentação, o Otávio quer ver o time repetir tudo, sozinho, em um arquivo só. Chega como celular urgente. | Tânia: as quatro seções que se encaixam · Painel: um agente falha às 17:46, `package-lock.json` com dois donos, "migrar o banco" · Neide: o comentário malicioso no meio da corrida | Tânia: "fechou às 17:57; vai pra casa" |
 
+### 2000 · PHP (versão 2)
+
+O ritmo é de madrugada: o Dr. Fausto pede por e-mail de manhã, a Kelly cobra no mensageiro, o Tico testa como visitante e o Rubão grita na `#agencia` quando "entrou alguém". O site da transportadora cresce de um formulário até o portal do cliente.
+
+| Tarefa | Motivo | e1 · e2 · e3 | Fecha |
+| --- | --- | --- | --- |
+| `php-1` Responder um formulário | O "Fale conosco" da transportadora, primeiro serviço da agência. | Tico: o nome com espaços e o formulário que some · Fausto: a vírgula sozinha e a Dona Conceição sem acento · Rubão: `<b>ADMIN</b>`, aspas e 4 mil letras | Kelly: "foi pra ontem mesmo" |
+| `php-2` Login com sessão | A área restrita; o sobrinho guardou a senha como texto. | Kelly: só o hash · Tico: a mensagem que conta quais logins existem e o hash vazio · Rubão: 3 mil chutes no login da Ana e o sair que não sai | Fausto: o sobrinho foi almoçar sem entrar |
+| `php-3` Livro de visitas seguro | Um recado trocou a página inteira. | Hello: o `<script>` no recado · Tico: o `&amp;amp;`, as linhas e o livro vazio · Rubão: aspas, a bíblia e `pagina=-9999` | Kelly: "um site com quase tudo" |
+| `php-4` Corrigir a injeção | A busca de "meus pedidos" mostrou os de todo mundo, e o cliente mandou por fax. | Rubão: `' OR '1'='1` · Kelly: a Dona Iracema D'Ávila e a barra de Belém · Tico: `numero=1;DROP` e o erro com o SQL inteiro | Fausto: outro fax, "parabéns" |
+| `php-5` **O portal do cliente** (desafio) | Antes do Natal, tudo num `hello.php` só; o endereço já está no calendário impresso. | Kelly: o que já existe tem de continuar igual · Tico: painel sem login, os pedidos da Ana e `?acao=festa` · Rubão: o ataque de teste com cliente e autor forjados | Kelly: o crachá com o nome errado de propósito |
+
 ### 1989, 2000 e 2015 (versão 2, esboço de uma linha por tarefa)
 
 | Tarefa | Motivo |
@@ -234,7 +260,7 @@ Todas acontecem em **vinte minutos**, de sexta-feira, das 17:40 às 17:57. O rel
 | 2005 → 2015 | O Marco Civil da Internet (2014); o fim do Orkut (2014). | O dev trabalha em startup, em coworking, com pull request pequeno e framework novo toda semana. | Chat de equipe, vinte abas. |
 | 2015 → 2026 | A LGPD entra em vigor em setembro de 2020; o Pix, em novembro de 2020; o Senado enviou à Câmara, em dezembro de 2024, o projeto que regula a IA. | O dev lê mais do que digita, decide o que fica e responde pelo que o agente fez. | Agentes, diffs, alertas e uma planta. |
 
-## 9. Calendário da versão 1
+## 9. Calendário
 
 Para a escrita ficar coerente, estas são as datas das conversas. As do Rock in Rio e do 12 de junho são reais; o resto é cenário.
 
@@ -246,6 +272,11 @@ Para a escrita ficar coerente, estas são as datas das conversas. As do Rock in 
 | `asm-3` | 19 de março de 1985 | terça |
 | `asm-4` | 2 de dezembro de 1985 | segunda |
 | `asm-5` | 16 de dezembro de 1985 | segunda |
+| `php-1` | 14 de agosto de 2000 | segunda |
+| `php-2` | 18 de setembro de 2000 | segunda |
+| `php-3` | 16 de outubro de 2000 | segunda |
+| `php-4` | 13 de novembro de 2000 | segunda |
+| `php-5` | 18 de dezembro de 2000 | segunda |
 | `sql-1` | 3 de maio de 2005 | terça |
 | `sql-2` | 12 de maio de 2005 | quinta |
 | `sql-3` | 6 de junho de 2005 | segunda |
