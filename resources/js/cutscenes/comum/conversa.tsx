@@ -109,8 +109,12 @@ export function focoDoPlano(plano: Plano, alvos: readonly string[], ondeEsta: Re
             return p ? { x: p.x, y: p.y + 110, s: 1.14 } : null;
         }
         case 'reacao': {
+            // em quem escuta, sem perder de vista quem fala (um terço do caminho até ele)
             const p = alvos[0] ? ponto(alvos[0]) : null;
-            return p ? { x: p.x, y: p.y + 100, s: 1.2 } : null;
+            const q = alvos[1] ? ponto(alvos[1]) : null;
+            if (!p) return null;
+            const x = q ? p.x + (q.x - p.x) * 0.3 : p.x;
+            return { x, y: p.y + 110, s: 1.16 };
         }
         case 'dupla': {
             const ps = alvos.map(ponto).filter((p): p is { x: number; y: number } => !!p);

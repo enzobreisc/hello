@@ -542,12 +542,12 @@
 
 .dialogo-balao .dialogo-nome {
     position: absolute;
-    top: -17px;
+    top: -0.95em;
     left: 18px;
     padding: 2px 12px;
     border: 2px solid var(--b-borda);
     border-radius: var(--hello-raio-cartao, 8px);
-    font-size: 16px;
+    font-size: clamp(16px, 0.45vw + 8px, 22px);
 }
 
 .dialogo-balao .dialogo-acao {
@@ -564,11 +564,11 @@
 
 .dialogo-balao .dialogo-avancar {
     align-self: flex-end;
-    min-height: 44px;
+    min-height: clamp(44px, 1.4vw + 22px, 58px);
     margin-top: 10px;
-    padding: 0 14px;
+    padding: 0 clamp(14px, 0.6vw + 6px, 20px);
     border: 2px solid var(--b-borda);
-    font-size: 15px;
+    font-size: clamp(15px, 0.45vw + 7px, 21px);
 }
 
 .dialogo-balao .dialogo-interjeicao-fixa {

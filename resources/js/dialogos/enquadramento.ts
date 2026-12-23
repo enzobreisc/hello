@@ -134,7 +134,7 @@ export function enquadrar(roteiro: Roteiro, caminhoDaCena: readonly NoDoRoteiro[
     if (efeitos.some((e) => e.tipo === 'objeto')) {
         plano = 'objeto';
         alvos = [];
-    } else if (pedidoPlano) {
+    } else if (pedidoPlano && !(pedidoPlano === 'reacao' && !jaFalouNaCena(caminhoDaCena, falante))) {
         plano = pedidoPlano;
         alvos = pedidoPlano === 'reacao' && ouvinte ? [ouvinte, falante] : pedidoPlano === 'dupla' ? presentes : [falante];
     } else if (falante === 'narracao') {
@@ -150,6 +150,10 @@ export function enquadrar(roteiro: Roteiro, caminhoDaCena: readonly NoDoRoteiro[
         // voz gravada de outra época: toca no PC, e o balão sai da tela
         plano = 'tela';
         alvos = [HELLO];
+    } else if (ouvinte && !jaFalouNaCena(caminhoDaCena, falante)) {
+        // quem acaba de entrar precisa ser visto entrando: os dois no quadro
+        plano = 'dupla';
+        alvos = presentes;
     } else if (ouvinte && PROVOCAM.has(atual.emocao) && (efeitos.some((e) => e.tipo === 'interjeicao' || e.tipo === 'tremer') || atual.emocao === 'panico')) {
         plano = 'reacao';
         alvos = [ouvinte, falante];
@@ -162,6 +166,10 @@ export function enquadrar(roteiro: Roteiro, caminhoDaCena: readonly NoDoRoteiro[
     }
 
     return { plano, alvos, atores, falante };
+}
+
+function jaFalouNaCena(caminho: readonly NoDoRoteiro[], id: string): boolean {
+    return caminho.some((n) => n.falante === id && !ehRecado(n));
 }
 
 /** Os nós já passados na mesma cena do nó atual, na ordem. */
