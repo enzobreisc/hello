@@ -16,7 +16,7 @@
       {
         "tipo": "log",
         "titulo": "EXPLAIN da tela hoje (50 mil pedidos)",
-        "conteudo": "Limit  (cost=2987.77..2987.82 rows=20)\n  ->  Sort  (cost=2987.77..3112.77 rows=50000)\n        Sort Key: criado_em\n        ->  Seq Scan on pedidos  (cost=0.00..1137.00 rows=50000)\n              Filter: (situacao = 'aberto')"
+        "conteudo": "Limit  (cost=1175.34..1175.39 rows=20)\n  ->  Sort  (cost=1175.34..1177.84 rows=1000)\n        Sort Key: criado_em\n        ->  Seq Scan on pedidos  (cost=0.00..1137.00 rows=1000)\n              Filter: (situacao = 'aberto')"
       }
     ],
     "hora": "seg, 6 de junho",
@@ -158,22 +158,22 @@
     "tipo": "elogio",
     "canal": "mensageiro",
     "de": {
-      "id": "gustavo",
-      "nome": "Gustavo",
-      "papel": "estagiário",
-      "cor": "#6AA8FF"
+      "id": "hello",
+      "nome": "Hello",
+      "papel": "o PC",
+      "cor": "#FF9A5C"
     },
-    "corpo": "Gustavo diz:\nplano limpo, sem Seq Scan nem Sort. o atendimento achou que o servidor foi trocado\neu tinha apostado no índice em TODAS as colunas. perdi o café\nEm Linux isso era um comando. Aqui foi um EXPLAIN. evoluí",
+    "corpo": "hello diz:\nplano limpo: sem Seq Scan, sem Sort. vinte linhas e o servidor nem esquentou\no gustavo apostou em índice em TODAS as colunas e perdeu o café\nmemória: 512 mega. impressionante, né?",
     "hora": "17:20",
     "respostas": [
       {
         "id": "sql-3-fim-r1",
-        "texto": "O café é meu. Pago amanhã.",
+        "texto": "O café é do Gustavo. Anota aí, Hello.",
         "tom": "brincalhao"
       },
       {
         "id": "sql-3-fim-r2",
-        "texto": "Valeu, Gustavo.",
+        "texto": "Impressionante mesmo.",
         "tom": "caloroso"
       },
       {

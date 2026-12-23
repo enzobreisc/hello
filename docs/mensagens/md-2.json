@@ -11,7 +11,7 @@
       "papel": "líder do time",
       "cor": "#E8A0D8"
     },
-    "corpo": "O Agente 1 avisou que “todos já conseguem entrar”. 41 testes passaram.\nMostra o **diff**. Não o que ele contou: o que ele mudou.\nSó aprovo depois de você devolver o achado de quem lê.",
+    "corpo": "O Agente 1 avisou que “todos já conseguem entrar”. 41 testes passaram.\nMostra o **diff**. Não o que ele contou: o que ele mudou.\nSó aprovo depois que você devolver os achados.",
     "anexos": [
       {
         "tipo": "log",
