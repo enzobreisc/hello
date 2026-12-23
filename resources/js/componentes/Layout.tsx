@@ -17,6 +17,7 @@ export default function Layout({ children }: { children: ReactNode }) {
                     hello<span>.*</span>
                 </Link>
                 <nav aria-label="Conta" className="suave">
+                    {jogador && <span className="quem">{jogador.visitante ? 'Visitante' : (jogador.nome ?? 'Jogador')}</span>}
                     <Link href="/ranking" className="botao secundario">
                         Ranking
                     </Link>
@@ -25,7 +26,6 @@ export default function Layout({ children }: { children: ReactNode }) {
                             <Link href="/perfil" className="botao secundario">
                                 Perfil
                             </Link>
-                            <span className="quem">{jogador.visitante ? 'Visitante' : (jogador.nome ?? 'Jogador')}</span>
                             {jogador.visitante && (
                                 <>
                                     <Link href="/conta/criar" className="botao">

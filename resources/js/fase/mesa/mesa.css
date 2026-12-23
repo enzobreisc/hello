@@ -142,6 +142,7 @@
 .mesa-controles :focus-visible {
     outline: 3px solid var(--hello-cor-papel, #f2f0e8);
     outline-offset: 2px;
+    box-shadow: 0 0 0 2px var(--hello-cor-tinta, #101218), 0 4px 0 rgba(0, 0, 0, 0.45);
 }
 
 .mesa-aviso {
@@ -175,22 +176,19 @@
 
 .fase .pedido-conversa {
     margin-top: 8px;
-    min-height: 44px;
-    padding: 4px 12px;
-    border: 1px solid currentColor;
-    border-radius: 4px;
-    background: transparent;
-    color: inherit;
-    cursor: pointer;
+    gap: 8px;
 }
 
+/* O selo das não lidas é a ação da época em miniatura: mesma cor, mesmo canto. */
 .fase .pedido-conversa b {
-    margin-left: 4px;
-    padding: 0 8px;
-    border-radius: 999px;
+    min-width: 22px;
+    padding: 0 6px;
+    border-radius: var(--ep-raio, 4px);
     background: var(--ep-acao-bg, #ffb23e);
     color: var(--ep-acao-fg, #101218);
     font-size: 0.85em;
+    line-height: 1.5;
+    text-align: center;
 }
 
 @keyframes mesa-entra {
@@ -254,7 +252,9 @@
 
 .fase .pedido-demanda summary {
     cursor: pointer;
-    min-height: 24px;
+    display: flex;
+    align-items: center;
+    min-height: 44px;
     opacity: 0.85;
 }
 

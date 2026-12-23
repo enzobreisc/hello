@@ -49,10 +49,10 @@ export default function SolucaoDaTarefa({ falhas, minimo = 5, disponivel, comAju
                         Ver a solução marca esta tarefa como <strong>feita com ajuda</strong>: ela não rende pontos e fica fora do ranking. Ver mesmo assim?
                     </p>
                     <div className="pista-botoes">
-                        <button type="button" className="botao-pista" onClick={ver} disabled={abrindo} autoFocus>
+                        <button type="button" className="botao-era botao-pista" onClick={ver} disabled={abrindo} autoFocus>
                             {abrindo ? 'Abrindo…' : 'Ver a solução'}
                         </button>
-                        <button type="button" className="botao-pista vazado" onClick={() => setConfirmando(false)} disabled={abrindo}>
+                        <button type="button" className="botao-era vazado botao-pista" onClick={() => setConfirmando(false)} disabled={abrindo}>
                             Cancelar
                         </button>
                     </div>
@@ -60,7 +60,7 @@ export default function SolucaoDaTarefa({ falhas, minimo = 5, disponivel, comAju
             ) : (
                 <>
                     <p className="suave">Você tentou {falhas} vezes nesta etapa. Se quiser, dá para ver a solução comentada.</p>
-                    <button type="button" className="botao-pista" onClick={() => setConfirmando(true)}>
+                    <button type="button" className="botao-era vazado botao-pista" onClick={() => setConfirmando(true)}>
                         Ver solução comentada
                     </button>
                 </>
