@@ -1574,6 +1574,8 @@
     display: block;
     opacity: 0.8;
     font-size: 0.9em;
+}
+
 /* ---------- partida do agente (fase de IA) ---------- */
 
 .fase-ia .partida {
