@@ -1,8 +1,8 @@
-import '../../../tema/fontes.css';
-import './bancada.css';
+import "../../../tema/fontes.css";
+import "./bancada.css";
 
-import { createRoot } from 'react-dom/client';
+import { createRoot } from "react-dom/client";
 
-import Bancada from './Bancada';
+import Bancada from "./Bancada";
 
-createRoot(document.getElementById('bancada')!).render(<Bancada />);
+createRoot(document.getElementById("bancada")!).render(<Bancada />);

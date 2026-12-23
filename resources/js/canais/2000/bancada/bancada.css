@@ -26,7 +26,10 @@ body,
     color: #f2f0e8;
     border: 2px solid #343846;
     border-radius: 6px;
-    font: 500 14px 'Space Grotesk', system-ui, sans-serif;
+    font:
+        500 14px "Space Grotesk",
+        system-ui,
+        sans-serif;
 }
 
 .bancada-controles button,
@@ -45,7 +48,7 @@ body,
     border-color: #ffb23e;
 }
 
-.bancada-controles input[type='text'] {
+.bancada-controles input[type="text"] {
     width: 120px;
 }
 
