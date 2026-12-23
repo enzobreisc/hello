@@ -160,7 +160,9 @@ it('a resposta escolhida fica guardada, vale a primeira e libera a réplica do r
     expect(idsDe(mesaDaFase()['tarefas']['asm-1']))->not->toContain('asm-1-demanda-reacao');
 
     $this->postJson('/mensagens/asm-1-demanda/resposta', ['conversa' => 'asm-1', 'resposta' => 'asm-1-demanda-r1'])
-        ->assertOk()->assertJsonPath('resposta', 'asm-1-demanda-r1');
+        ->assertOk()->assertJsonPath('resposta', 'asm-1-demanda-r1')
+        // A réplica do remetente já vem na resposta, no lugar certo.
+        ->assertJsonPath('mensagens.1.id', 'asm-1-demanda-reacao');
     // Responder de novo não troca a escolha.
     $this->postJson('/mensagens/asm-1-demanda/resposta', ['conversa' => 'asm-1', 'resposta' => 'asm-1-demanda-r2'])
         ->assertOk()->assertJsonPath('resposta', 'asm-1-demanda-r1');

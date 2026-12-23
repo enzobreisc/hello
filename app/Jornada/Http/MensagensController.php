@@ -66,10 +66,11 @@ class MensagensController
 
         // Em tarefa, a mensagem precisa já ter chegado: não dá para responder ao que o servidor ainda não entregou.
         $tarefa = $catalogo->tarefa($dados['conversa']);
+        $estado = $tarefa === null ? null : $progresso->daTarefa($jogadorId, $tarefa, $jogador->modo);
+        $etapas = (int) ($estado['etapas'] ?? 0);
+        $concluida = (bool) ($estado['concluida'] ?? false);
         if ($tarefa !== null) {
-            $fase = $catalogo->fase($tarefa->fase);
-            $estado = $fase === null ? null : $progresso->daTarefa($jogadorId, $tarefa, $jogador->modo);
-            abort_unless($entrega->podeResponder($tarefa, $mensagem, $dados['resposta'], (int) ($estado['etapas'] ?? 0), (bool) ($estado['concluida'] ?? false)), 403);
+            abort_unless($entrega->podeResponder($tarefa, $mensagem, $dados['resposta'], $etapas, $concluida), 403);
         }
 
         // A primeira escolha vale: responder de novo devolve a que já existe.
@@ -81,6 +82,13 @@ class MensagensController
             $linha->update(['resposta' => $dados['resposta'], 'lida_em' => $linha->lida_em ?? now()]);
         }
 
-        return response()->json(['mensagem' => $mensagem, 'resposta' => $linha->resposta]);
+        // A réplica do remetente, se houver, chega junto: devolve a conversa como ela está agora.
+        $respostas = EstadoDeMensagem::where('jogador_id', $jogadorId)->whereNotNull('resposta')->pluck('resposta', 'mensagem')->all();
+
+        return response()->json([
+            'mensagem' => $mensagem,
+            'resposta' => $linha->resposta,
+            'mensagens' => $entrega->daConversa($dados['conversa'], $etapas, $concluida, $respostas),
+        ]);
     }
 }

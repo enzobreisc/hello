@@ -64,6 +64,23 @@ class EntregaDeMensagens
     }
 
     /**
+     * Qualquer conversa (tarefa, abertura ou ponte) até onde o jogador chegou. Abertura e ponte chegam inteiras.
+     *
+     * @param  array<string, string>  $respostas
+     * @return list<array<string, mixed>>|null
+     */
+    public function daConversa(string $id, int $etapasVencidas, bool $concluida, array $respostas = []): ?array
+    {
+        if (preg_match('/^(abertura|ponte_)/', $id) === 1) {
+            $lista = $this->mensagens->conversa($id);
+
+            return $lista === null ? null : array_values(array_filter($lista, fn (array $m) => $this->escolhida($m, $respostas)));
+        }
+
+        return $this->daTarefa($id, $etapasVencidas, $concluida, $respostas);
+    }
+
+    /**
      * Abertura (na primeira fase) ou ponte (na chegada das demais), em grupos por época. Null se a fase não tem.
      *
      * @param  array<string, string>  $respostas
