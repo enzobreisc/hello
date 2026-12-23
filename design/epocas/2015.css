@@ -33,6 +33,9 @@
   --ep-sintaxe-palavra: #D79BEA;
   --ep-sintaxe-numero: #F2A56B;
   --ep-sintaxe-funcao: #7FB8F5;
+  --ep-sintaxe-tipo: #E5C07B;
+  --ep-sintaxe-preproc: #7FD1C9;
+  --ep-sintaxe-variavel: #EE8A92;
   --ep-fonte-ui: "Space Grotesk", sans-serif;
   --ep-fonte-codigo: "IBM Plex Mono", monospace;
   --ep-tam-ui: 15px;
@@ -43,4 +46,10 @@
   --ep-foco-contra: #14161B;
   /* raio dos botões e selos da época (design/componentes.md, seção 6) */
   --ep-raio: 4px;
+}
+
+@media (prefers-contrast: more) {
+  [data-epoca="2015"] {
+    --ep-sintaxe-comentario: #C5CBD6;
+  }
 }

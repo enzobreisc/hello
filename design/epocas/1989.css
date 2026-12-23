@@ -27,6 +27,14 @@
   --ep-doc-exemplo-bg: #0000A8;
   --ep-doc-exemplo-fg: #FFFF55;
   --ep-doc-fechar-bg: #A8A8A8;
+  /* realce do código: só a paleta de 16 cores do PC (EGA); o texto comum fica no amarelo do editor */
+  --ep-sintaxe-palavra: #FFFFFF;
+  --ep-sintaxe-tipo: #55FFFF;
+  --ep-sintaxe-numero: #55FFFF;
+  --ep-sintaxe-texto: #55FF55;
+  --ep-sintaxe-preproc: #FF55FF;
+  --ep-sintaxe-funcao: #FFFF55;
+  --ep-sintaxe-comentario: #A8A8A8;
   --ep-fonte-ui: "VT323", monospace;
   --ep-fonte-codigo: "VT323", monospace;
   --ep-tam-ui: 24px;
@@ -37,4 +45,12 @@
   --ep-foco-contra: #000000;
   /* raio dos botões e selos da época (design/componentes.md, seção 6) */
   --ep-raio: 0;
+}
+
+/* alto contraste: o comentário sobe para branco e os tipos de pedaço ganham também forma (negrito, itálico), não só cor */
+@media (prefers-contrast: more) {
+  [data-epoca="1989"] {
+    --ep-sintaxe-comentario: #FFFFFF;
+    --ep-sintaxe-palavra: #FFFFFF;
+  }
 }
