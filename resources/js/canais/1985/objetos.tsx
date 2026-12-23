@@ -122,23 +122,26 @@ export function Caneca() {
     );
 }
 
-/** Folhinha de março de 1985 (o dia 1º caiu numa sexta). */
-export function Folhinha({ dia }: { dia: number }) {
-    const primeiro = 5; // sexta, contando domingo = 0
+export const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+
+/** Folhinha de 1985: o mês e o dia vêm das mensagens (o calendário é de verdade, janeiro de 1985 começou numa terça). */
+export function Folhinha({ dia, mes = 2 }: { dia: number; mes?: number }) {
+    const primeiro = new Date(1985, mes, 1).getDay(); // domingo = 0
+    const dias = new Date(1985, mes + 1, 0).getDate();
     return (
         <svg className="c85-obj c85-folhinha" viewBox="0 0 150 190" aria-hidden="true">
             <rect x="73" y="0" width="4" height="12" fill="#2B2A25" />
             <rect x="6" y="10" width="138" height="176" fill="#EFE3C2" />
             <rect x="6" y="10" width="138" height="40" fill="#8C1D1D" />
             <text x="75" y="38" textAnchor="middle" fontFamily="VT323, monospace" fontSize="24" fill="#F2F0E8">
-                MARÇO 1985
+                {MESES[mes].toUpperCase()} 1985
             </text>
             {['D', 'S', 'T', 'Q', 'Q', 'S', 'S'].map((d, i) => (
                 <text key={i} x={20 + i * 18.5} y="66" textAnchor="middle" fontFamily="VT323, monospace" fontSize="15" fill={i === 0 ? '#8C1D1D' : '#4B4433'}>
                     {d}
                 </text>
             ))}
-            {Array.from({ length: 31 }, (_, i) => {
+            {Array.from({ length: dias }, (_, i) => {
                 const p = primeiro + i;
                 const x = 20 + (p % 7) * 18.5;
                 const y = 84 + Math.floor(p / 7) * 18;
