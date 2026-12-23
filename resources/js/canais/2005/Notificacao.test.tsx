@@ -45,6 +45,22 @@ describe('Notificacao (balão da bandeja)', () => {
         expect(parado).not.toHaveBeenCalled();
     });
 
+    it('um render do pai não reinicia a contagem', () => {
+        vi.useFakeTimers();
+        const fechou = vi.fn();
+        const balao = () => (
+            <Notificacao programa="correio" titulo="t" texto="x" reduzirMovimento={false} onAbrir={() => {}} onFechar={() => fechou()} />
+        );
+        const { rerender } = render(balao());
+        for (let i = 0; i < 8; i++) {
+            act(() => vi.advanceTimersByTime(1000));
+            rerender(balao());
+        }
+        expect(fechou).not.toHaveBeenCalled();
+        act(() => vi.advanceTimersByTime(1000));
+        expect(fechou).toHaveBeenCalledOnce();
+    });
+
     it('troca a subida por fade com movimento reduzido', () => {
         const { rerender } = render(
             <Notificacao programa="celular" titulo="t" texto="x" reduzirMovimento={false} onAbrir={() => {}} onFechar={() => {}} />,

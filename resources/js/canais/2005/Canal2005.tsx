@@ -82,27 +82,35 @@ export default function Canal2005(props: CanalProps) {
     const [celularAberto, setCelularAberto] = useState(false);
     const [celularChegando, setCelularChegando] = useState(false);
     const voltarFoco = useRef<HTMLElement | null>(null);
+    // A fase pode recriar a lista a cada render: os efeitos leem a lista daqui e só reagem quando o id muda.
+    const mensagensRef = useRef(mensagens);
+    mensagensRef.current = mensagens;
+    const ativaExiste = ativaId ? mensagens.some((m) => m.id === ativaId) : false;
+    const novaExiste = novaId ? mensagens.some((m) => m.id === novaId) : false;
 
     // A mensagem aberta pelo jogo (ativaId) leva o programa certo para a frente.
     useEffect(() => {
-        const programa = programaDoId(ativaId);
+        const lista = mensagensRef.current;
+        const m = ativaId ? lista.find((x) => x.id === ativaId) : undefined;
+        if (!m) {
+            return;
+        }
+        const programa = programaDe(m);
         if (programa === 'correio') {
-            setEmailId(ativaId);
-            const m = mensagens.find((x) => x.id === ativaId);
-            if (m) {
-                setPasta(ehDoJogador(m) ? 'enviados' : 'entrada');
-            }
+            setEmailId(m.id);
+            setPasta(ehDoJogador(m) ? 'enviados' : 'entrada');
         } else if (programa === 'papo') {
-            const dono = contatoDe(ativaId);
-            if (dono) {
-                setContatoId(dono);
+            for (const [dono, conversa] of conversasDoPapo(lista)) {
+                if (conversa.some((x) => x.id === m.id)) {
+                    setContatoId(dono);
+                }
             }
         }
-    }, [ativaId, programaDoId, contatoDe, mensagens]);
+    }, [ativaId, ativaExiste]);
 
     // Chegada: e-mail e torpedo sobem o aviso da bandeja; no mensageiro a pessoa digita antes e a conversa vem para a frente.
     useEffect(() => {
-        const nova = novaId ? mensagens.find((m) => m.id === novaId) : undefined;
+        const nova = novaId ? mensagensRef.current.find((m) => m.id === novaId) : undefined;
         if (!nova || ehDoJogador(nova)) {
             return;
         }
@@ -132,7 +140,7 @@ export default function Canal2005(props: CanalProps) {
             timers.forEach((t) => window.clearTimeout(t));
             setDigitandoId(null);
         };
-    }, [novaId, mensagens]);
+    }, [novaId, novaExiste]);
 
     // A sacudida dura pouco e pode se repetir.
     useEffect(() => {

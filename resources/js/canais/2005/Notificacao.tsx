@@ -3,7 +3,7 @@
  * mensagem; o "x" só fecha. Some sozinho depois de alguns segundos. Com movimento reduzido só aparece e some
  * com fade, sem subir.
  */
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 
 import { IconeCelular, IconePapo, IconePombal } from './icones';
 import type { Programa } from './conversa';
@@ -28,13 +28,16 @@ const NOME_DO_PROGRAMA: Record<Programa, string> = {
 };
 
 export function Notificacao({ programa, titulo, texto, reduzirMovimento, duracao = 9000, onAbrir, onFechar }: NotificacaoProps) {
+    // O tempo conta da chegada: um onFechar novo a cada render do pai não pode reiniciar a contagem.
+    const fecharRef = useRef(onFechar);
+    fecharRef.current = onFechar;
     useEffect(() => {
         if (!duracao) {
             return;
         }
-        const t = window.setTimeout(onFechar, duracao);
+        const t = window.setTimeout(() => fecharRef.current(), duracao);
         return () => window.clearTimeout(t);
-    }, [duracao, onFechar]);
+    }, [duracao]);
 
     const Icone = programa === 'correio' ? IconePombal : programa === 'papo' ? IconePapo : IconeCelular;
 

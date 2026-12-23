@@ -3,7 +3,9 @@
  * tabela com cabeçalho, imagem e arquivo que não abre. É um diálogo: foco no "Fechar", Esc fecha e o foco
  * volta para quem abriu (o chamador cuida da volta).
  */
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
+
+import { tokenizarSql } from '../../editor/realce';
 
 import type { Anexo } from '../tipos';
 import { IconeAnexo } from './icones';
@@ -16,6 +18,30 @@ const PROGRAMA: Record<Anexo['tipo'], string> = {
     imagem: 'Visualizador de imagens',
     arquivo: 'Arquivo',
 };
+
+/** Uma linha de código; SQL ganha o realce do editor de 2005 (mesmas cores de --ep-sintaxe-*). */
+function linhaRealcada(linha: string, linguagem: string): ReactNode {
+    if (linguagem.toLowerCase() !== 'sql' || !linha) {
+        return linha || ' ';
+    }
+    const nos: ReactNode[] = [];
+    let i = 0;
+    for (const t of tokenizarSql(linha)) {
+        if (t.de > i) {
+            nos.push(linha.slice(i, t.de));
+        }
+        nos.push(
+            <span key={t.de} className={`c5-sx-${t.classe}`}>
+                {linha.slice(t.de, t.ate)}
+            </span>,
+        );
+        i = t.ate;
+    }
+    if (i < linha.length) {
+        nos.push(linha.slice(i));
+    }
+    return nos;
+}
 
 /** A imagem vai por data: URL num <img>, que não executa script nenhum que viesse no SVG. */
 const urlDaImagem = (svg: string) => `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
@@ -54,7 +80,7 @@ export function Visualizador({ anexo, onFechar }: { anexo: Anexo; onFechar(): vo
                                     <span className="c5-anexo__num" aria-hidden="true">
                                         {i + 1}
                                     </span>
-                                    <span className="c5-anexo__linha">{l || ' '}</span>
+                                    <span className="c5-anexo__linha">{linhaRealcada(l, anexo.linguagem)}</span>
                                 </li>
                             ))}
                         </ol>

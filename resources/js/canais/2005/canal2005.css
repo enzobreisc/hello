@@ -97,6 +97,16 @@
     }
 }
 
+/* Tela larga mas baixa (1280 × 800): a mesa fica, mais rasa, para sobrar altura para as janelas. */
+@container c5 (min-width: 1240px) and (min-height: 720px) and (max-height: 879px) {
+    .c5-cena {
+        --topo: 10px;
+        --base: 64px;
+        --moldura: 12px;
+        --moldura-base: 22px;
+    }
+}
+
 .c5-parede {
     position: absolute;
     inset: 0;
@@ -1525,6 +1535,12 @@
     white-space: pre;
 }
 
+.c5-sx-comentario { color: var(--ep-sintaxe-comentario); }
+.c5-sx-texto { color: var(--ep-sintaxe-texto); }
+.c5-sx-palavra { color: var(--ep-sintaxe-palavra); }
+.c5-sx-numero { color: var(--ep-sintaxe-numero); }
+.c5-sx-funcao { color: var(--ep-sintaxe-funcao); }
+
 .c5-anexo__num {
     flex: none;
     width: 44px;
@@ -1959,17 +1975,44 @@
         grid-template-rows: auto minmax(0, 1fr);
     }
 
+    /* Sem árvore de pastas: uma barra de ferramentas com botões de bisel (nada de abas, que só chegam em 2015). */
     .c5-pastas {
         flex-direction: row;
         flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+        padding: 0 2px 2px;
+        background: none;
+        border: 0;
     }
 
     .c5-pastas__titulo {
-        display: none;
+        padding: 0 4px 0 0;
+        background: none;
+        border: 0;
+        font-weight: var(--hello-peso-normal);
+        color: var(--c5-suave);
     }
 
     .c5-pasta {
-        flex: 1;
+        flex: none;
+        padding: 0 14px;
+        border: 1px solid var(--c5-azul-escuro);
+        border-radius: var(--c5-raio);
+        background: linear-gradient(180deg, #ffffff 0%, var(--c5-painel) 55%, #dedbd1 100%);
+        box-shadow:
+            inset 1px 1px 0 #ffffff,
+            inset -1px -1px 0 var(--c5-borda);
+    }
+
+    .c5-pasta[aria-current='true'] {
+        background: var(--c5-cabecalho);
+        color: var(--c5-texto);
+        box-shadow: inset 2px 2px 0 rgb(22 32 43 / 0.25);
+    }
+
+    .c5-pasta[aria-current='true'] .c5-pasta__conta {
+        color: var(--c5-azul-escuro);
     }
 
     .c5-lista__cabecalho,

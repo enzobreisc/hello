@@ -26,14 +26,24 @@ function montar(parcial: Partial<CanalProps> = {}) {
     return { props, ...render(<Canal2005 {...props} />) };
 }
 
-/** Como a fase usaria o canal: guarda lidas e a aberta. */
-function ComEstado({ mensagens, novaId = null, reduzir = false }: { mensagens: MensagemDeTarefa[]; novaId?: string | null; reduzir?: boolean }) {
+/** Como a fase usaria o canal: guarda lidas e a aberta. Com `copiar`, recria a lista a cada render. */
+function ComEstado({
+    mensagens,
+    novaId = null,
+    reduzir = false,
+    copiar = false,
+}: {
+    mensagens: MensagemDeTarefa[];
+    novaId?: string | null;
+    reduzir?: boolean;
+    copiar?: boolean;
+}) {
     const [lidas, setLidas] = useState<Set<string>>(new Set());
     const [ativa, setAtiva] = useState<string | null>(null);
     return (
         <Canal2005
             era={2005}
-            mensagens={mensagens}
+            mensagens={copiar ? [...mensagens] : mensagens}
             ativaId={ativa}
             lidas={lidas}
             novaId={novaId}
@@ -104,6 +114,16 @@ describe('Canal de 2005: Pombal (e-mail)', () => {
         fireEvent.keyDown(janela, { key: 'Escape' });
         expect(screen.queryByRole('dialog')).toBeNull();
         expect(botao).toHaveFocus();
+    });
+
+    it('mostra o código anexado com numeração e realce de SQL', () => {
+        montar({ mensagens: CONVERSA_SQL4.slice(0, 3), ativaId: 'sql4-m3' });
+        fireEvent.click(screen.getByRole('button', { name: 'Abrir' }));
+        const codigo = within(screen.getByRole('dialog')).getByRole('list', { name: 'Código em sql' });
+        const linhas = within(codigo).getAllByRole('listitem');
+        expect(linhas).toHaveLength(7);
+        expect(linhas[1]).toHaveTextContent('2SELECT estoque FROM produtos WHERE id = :produto;');
+        expect(linhas[1].querySelector('.c5-sx-palavra')).toHaveTextContent('SELECT');
     });
 
     it('mostra a imagem anexada sem executar o SVG', () => {
@@ -194,6 +214,37 @@ describe('Canal de 2005: Papo (mensageiro)', () => {
         expect(conversa()).toHaveTextContent('Ana diz:');
         expect(conversa()).toHaveTextContent('Calma, já sei o que foi.');
         expect(screen.getByText('Nada para responder agora.')).toBeInTheDocument();
+    });
+});
+
+describe('Canal de 2005: lista recriada a cada render (como a fase faz)', () => {
+    it('a chegada no mensageiro acontece uma vez só', () => {
+        vi.useFakeTimers();
+        render(<ComEstado mensagens={CONVERSA_SQL4.slice(0, 2)} novaId="sql4-m2" copiar />);
+        act(() => vi.advanceTimersByTime(TEMPO_DIGITANDO));
+        act(() => vi.advanceTimersByTime(TEMPO_SACUDIDA));
+        expect(conversa()).not.toHaveClass('c5-sacode');
+        // Abrir o contato chama onAbrir, que muda o estado da fase e recria a lista.
+        fireEvent.click(screen.getByRole('button', { name: /^Dona Marlene,/ }));
+        expect(conversa()).not.toHaveTextContent('está digitando');
+        expect(conversa()).toHaveTextContent('VC VIU O E-MAIL');
+        expect(conversa()).not.toHaveClass('c5-sacode');
+    });
+
+    it('o balão fechado não volta', () => {
+        render(<ComEstado mensagens={CONVERSA_SQL4.slice(0, 1)} novaId="sql4-m1" copiar />);
+        fireEvent.click(screen.getByRole('button', { name: 'Fechar o aviso' }));
+        expect(screen.queryByText('Novo e-mail de Seu Arlindo')).toBeNull();
+        fireEvent.click(screen.getByRole('button', { name: /De Seu Arlindo/ }));
+        expect(screen.queryByText('Novo e-mail de Seu Arlindo')).toBeNull();
+    });
+
+    it('trocar de pasta não é desfeito por um render da fase', () => {
+        render(<ComEstado mensagens={CONVERSA_SQL1} copiar />);
+        fireEvent.click(screen.getByRole('button', { name: /De Dona Marlene\. Caderno aposentado/ }));
+        fireEvent.click(screen.getByRole('button', { name: 'Itens enviados' }));
+        fireEvent.click(screen.getByRole('button', { name: /^Gustavo,/ }));
+        expect(screen.getByRole('region', { name: 'Mensagens enviadas' })).toBeInTheDocument();
     });
 });
 
