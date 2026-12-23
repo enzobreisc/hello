@@ -535,6 +535,24 @@ def conferir_historia(r):
             r.erro("historia.md", f"não traz o motivo da tarefa {tid}")
 
 
+def conferir_tabela_do_servidor(r):
+    """CANAIS_DA_ERA de EntregaDeMensagens.php (o servidor marca a época de cada mensagem de ponte pelo canal) tem de ser igual a CANAIS."""
+    php = RAIZ.parent / "app" / "Jornada" / "Mensagens" / "EntregaDeMensagens.php"
+    if not php.exists():
+        r.aviso("EntregaDeMensagens.php", "não achei; tabela de canais do servidor não conferida")
+        return
+    bloco = re.search(r"CANAIS_DA_ERA\s*=\s*\[(.*?)\n    \];", php.read_text(encoding="utf-8"), re.S)
+    if not bloco:
+        r.erro("EntregaDeMensagens.php", "não achei CANAIS_DA_ERA")
+        return
+    servidor = {
+        int(ano): set(re.findall(r"'([a-z]+)'", lista))
+        for ano, lista in re.findall(r"(\d{4})\s*=>\s*\[(.*?)\]", bloco.group(1))
+    }
+    if servidor != CANAIS:
+        r.erro("EntregaDeMensagens.php", f"CANAIS_DA_ERA difere de CANAIS do validar.py: {servidor} x {CANAIS}")
+
+
 def main():
     r = Relato()
     tarefas = {}
@@ -578,6 +596,7 @@ def main():
             r.erro(p.name, "o primeiro dia começa com o memorando do chefe do CPD")
     conferir_dialogos(r)
     conferir_historia(r)
+    conferir_tabela_do_servidor(r)
     for a in r.avisos:
         print("aviso:", a)
     for e in r.erros:

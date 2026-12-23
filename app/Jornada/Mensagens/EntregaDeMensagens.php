@@ -19,12 +19,18 @@ class EntregaDeMensagens
     /** O ano de cada fase, para saber o canal de cada lado de uma ponte. */
     public const ERA_DA_FASE = [1 => 1985, 2 => 1989, 3 => 2000, 4 => 2005, 5 => 2015, 6 => 2026];
 
-    /** Canais que só existem em uma época. `email` existe em duas: ele fica com a época da mensagem anterior. */
-    private const ERA_DO_CANAL = [
-        'memorando' => 1985, 'bilhete' => 1985, 'telefone' => 1985, 'listagem' => 1985,
-        'fax' => 1989, 'bbs' => 1989,
-        'mensageiro' => 2005,
-        'chat' => 2026, 'celular' => 2026, 'alerta' => 2026,
+    /**
+     * Os canais de cada época (a mesma tabela de `CANAIS` em docs/mensagens/validar.py, que confere as duas).
+     * Um canal pode existir em mais de uma época (o memorando em 1985 e 1989, o e-mail de 2000 a 2026): quem diz
+     * de qual é a mensagem é `eraDoCanal`.
+     */
+    public const CANAIS_DA_ERA = [
+        1985 => ['memorando', 'bilhete', 'telefone'],
+        1989 => ['memorando', 'fax', 'bbs', 'telefone', 'bilhete', 'listagem'],
+        2000 => ['email', 'mensageiro', 'irc'],
+        2005 => ['email', 'mensageiro'],
+        2015 => ['chat', 'email', 'quadro', 'celular'],
+        2026 => ['chat', 'celular', 'email', 'alerta'],
     ];
 
     public function __construct(
@@ -102,9 +108,10 @@ class EntregaDeMensagens
             return null;
         }
 
+        $destino = self::ERA_DA_FASE[$fase] ?? 0;
         if ($i === 0) {
             $id = 'abertura';
-            $origem = self::ERA_DA_FASE[$fase] ?? 0;
+            $origem = $destino;
         } else {
             $anterior = $ativas[$i - 1];
             $id = (string) (config('hello.pontes')["{$anterior}-{$fase}"] ?? '');
@@ -122,7 +129,7 @@ class EntregaDeMensagens
             if (! $this->escolhida($m, $respostas)) {
                 continue;
             }
-            $era = self::ERA_DO_CANAL[$m['canal']] ?? $era;
+            $era = self::eraDoCanal((string) $m['canal'], $era, $destino);
             if ($i > 0 && ! $anteriorFeita && $era === $origem) {
                 continue;
             }
@@ -135,6 +142,23 @@ class EntregaDeMensagens
         }
 
         return $grupos;
+    }
+
+    /**
+     * A época de uma mensagem, pelo canal. Canal que só existe numa época decide sozinho (`fax` é de 1989). Canal que
+     * existe em várias fica na época em que a conversa está (`atual`) se ela o tem; senão a conversa mudou de época
+     * e vale a mais recente que não passa da chegada (`destino`): num salto de 1985 a 2005, o primeiro `mensageiro` já
+     * é o de 2005. Canal desconhecido não muda a época.
+     */
+    public static function eraDoCanal(string $canal, int $atual, int $destino): int
+    {
+        $eras = array_keys(array_filter(self::CANAIS_DA_ERA, fn (array $canais) => in_array($canal, $canais, true)));
+        if ($eras === [] || in_array($atual, $eras, true)) {
+            return $atual;
+        }
+        $ate = array_filter($eras, fn (int $e) => $e <= $destino);
+
+        return $ate === [] ? min($eras) : max($ate);
     }
 
     /**
