@@ -2,6 +2,7 @@
 
 use App\Agentes\Avaliacao\CorretorAgentes;
 use App\BancoDescartavel\CorretorSql;
+use App\Correcao\Navegador\CorretorDoNavegador;
 use App\Montador\CorretorAssembly;
 
 return [
@@ -25,6 +26,15 @@ return [
         1 => CorretorAssembly::class,
         6 => CorretorAgentes::class,
         4 => CorretorSql::class,
+    ],
+
+    /*
+    | Fases da versão 2 corrigidas NO NAVEGADOR (docs/v2-navegador.md). Ficam num mapa à parte de propósito: o
+    | ranking só conta fases com corretor no servidor (`corretores`), e estas valem só como progresso. Só existem
+    | se a fase estiver em HELLO_FASES_ATIVAS.
+    */
+    'corretores_navegador' => [
+        5 => CorretorDoNavegador::class,
     ],
 
     /* Quantidade de viagens entre épocas (a viagem N leva da fase N à N+1). */

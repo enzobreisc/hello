@@ -15,7 +15,10 @@ class RegistroDeCorretores
         /** @var array<int, class-string<Corretor>> $mapa */
         $mapa = config('hello.corretores', []);
 
-        $classe = $mapa[$fase] ?? null;
+        /** @var array<int, class-string<Corretor>> $doNavegador */
+        $doNavegador = config('hello.corretores_navegador', []);
+
+        $classe = $mapa[$fase] ?? $doNavegador[$fase] ?? null;
 
         if ($classe === null) {
             return null;
