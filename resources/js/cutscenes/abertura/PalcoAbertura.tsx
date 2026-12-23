@@ -1,11 +1,14 @@
 import { useEffect } from 'react';
 
 import type { PalcoProps } from '../palco';
-import Figura from '../comum/Figura';
 import FundoCalmo from '../comum/FundoCalmo';
 import { telaDoHello } from '../comum/hello';
 import Laboratorio, { TELA_LAB } from '../comum/Laboratorio';
-import Quadro from '../comum/Quadro';
+import '../comum/quadro.css';
+import type { Lugares } from '../comum/conversa';
+import Estagio, { type Foco } from '../comum/Estagio';
+import { useReacoes, type Reacoes } from '../comum/reacoes';
+import { LUGARES_LAB_1985 } from '../ponte_asm_sql/Palco';
 import type { MapaDoPalco } from '../comum/reacao';
 import { useReacao } from '../comum/reacao';
 import { laço } from '../comum/somAbertura';
@@ -66,14 +69,45 @@ export default function PalcoAbertura({ cena, evento, reduzirMovimento, onIdaFim
     return cena === 'saida' ? <SaidaLoja evento={evento} reduzir={reduzirMovimento} /> : <ChegadaLab evento={evento} reduzir={reduzirMovimento} />;
 }
 
+/** Na loja, a Dalva entra pela porta (à esquerda) e o Tadeu fica atrás do balcão. */
+const LUGARES_LOJA: Lugares = {
+    esquerda: { x: 280, y: 562, altura: 370 },
+    direita: { x: 640, y: 562, altura: 380 },
+    hello: { x: 900, y: 210, lado: 'esquerda' },
+    preferidos: { dalva: 'esquerda', tadeu: 'direita' },
+};
+
+const FOCOS_LOJA: Record<string, Foco> = {
+    caderno: { x: 1110, y: 590, s: 2.1 },
+    vitrine: { x: 1000, y: 300, s: 1.5 },
+};
+
+const FOCOS_LAB: Record<string, Foco> = {
+    tela: { x: 870, y: 280, s: 2.2 },
+    caderno: { x: 1120, y: 330, s: 1.8 },
+    mesa: { x: 640, y: 520, s: 1.3 },
+};
+
+/** Sem som aqui: a abertura toca os próprios sons (somAbertura), pelo useReacao. */
+const semSom = (r: Reacoes): Reacoes => ({ ...r, som: null });
+
 function SaidaLoja({ evento, reduzir }: { evento: PalcoProps['evento']; reduzir: boolean }) {
-    const r = useReacao(evento, MAPA_LOJA);
+    useReacao(evento, MAPA_LOJA);
+    const r = useReacoes(evento);
     const no = r.no;
     const sino = no === 's09' ? 's09' : null;
     return (
-        <div className="hp-entra">
-            <Quadro rotulo="Loja de componentes no centro de São Paulo, fim de 1984, com um XT nacional na vitrine" reduzir={reduzir} camera={r.camera} luz={r.luz} tremer={r.tremer} piscar={r.piscar} interjeicao={r.interjeicao} fusao={r.fusao}>
+        <Estagio
+            rotulo="Loja de componentes no centro de São Paulo, fim de 1984, com um XT nacional na vitrine"
+            reacoes={semSom(r)}
+            reduzir={reduzir}
+            focos={FOCOS_LOJA}
+            fundo="#2B2A25"
+            lugares={LUGARES_LOJA}
+        >
+            <g className={reduzir ? 'hp-reduzir' : undefined}>
                 <Loja
+                    semPessoas
                     falante={r.falante}
                     dalvaEntrou={passou(no, 's09')}
                     dalvaNoBalcao={passou(no, 's12')}
@@ -82,13 +116,14 @@ function SaidaLoja({ evento, reduzir }: { evento: PalcoProps['evento']; reduzir:
                     cadernoFechado={passou(no, 's19')}
                     acesa
                 />
-            </Quadro>
-        </div>
+            </g>
+        </Estagio>
     );
 }
 
 function ChegadaLab({ evento, reduzir }: { evento: PalcoProps['evento']; reduzir: boolean }) {
-    const r = useReacao(evento, MAPA_LAB);
+    const antigo = useReacao(evento, MAPA_LAB);
+    const r = useReacoes(evento);
     const somLigado = useSomLigado();
     const no = r.no;
     const ligou = passou(no, 'c12');
@@ -98,24 +133,19 @@ function ChegadaLab({ evento, reduzir }: { evento: PalcoProps['evento']; reduzir
     }, [somLigado]);
 
     const base = ligou ? ['A>'] : ['10 MOV AX,0', '20 MOV CX,[N]', '30 JCXZ FIM', '40 ADD AX,[SI]'];
-    const tela = ligou ? telaDoHello(r, base, '256K', true) : { linhas: base, cursor: true as const, tremendo: false, brilho: 0 };
+    const tela = ligou ? telaDoHello(antigo, base, '256K', true) : { linhas: base, cursor: true as const, tremendo: false, brilho: 0 };
     // c12 "Você liga a máquina": a tela apaga e acende de novo, com o cursor.
     const religando = no === 'c12';
-    const dalvaFala = r.falante === 'dalva';
 
     return (
-        <div className="hp-entra">
-            <Quadro
-                rotulo="Laboratório do departamento em janeiro de 1985: bancadas de fórmica, janelas altas e o XT nacional"
-                reduzir={reduzir}
-                camera={r.camera}
-                luz={r.luz}
-                tremer={r.tremer}
-                piscar={r.piscar}
-                interjeicao={r.interjeicao}
-                fusao={r.fusao}
-                sobre={null}
-            >
+        <Estagio
+            rotulo="Laboratório do departamento em janeiro de 1985: bancadas de fórmica, janelas altas e o XT nacional"
+            reacoes={semSom(r)}
+            reduzir={reduzir}
+            focos={FOCOS_LAB}
+            lugares={LUGARES_LAB_1985}
+        >
+            <g className={reduzir ? 'hp-reduzir' : undefined}>
                 <Laboratorio
                     ano={1985}
                     luz="manha"
@@ -129,23 +159,11 @@ function ChegadaLab({ evento, reduzir }: { evento: PalcoProps['evento']; reduzir
                         </g>
                     }
                     personagens={
-                        <>
-                            {/* brilho verde do Hello quando ele fala */}
-                            {r.falante === 'hello' && [1, 0.72, 0.5].map((k) => <circle key={k} cx={870} cy={280} r={230 * k} fill="#5CFF8F" opacity={0.05} />)}
-                            <Figura id="naldo" x={500} y={640} escala={0.82} roupa="#7FB8E6" listras="#F5F0E0" cabelo="curto" corCabelo="#2B2A25" pele="#A86F4C" frente falando={r.falante === 'naldo'} />
-                            <Figura id="dalva" x={1110} y={640} escala={0.9} roupa="#2F4A7D" pele="#E0B48F" cabelo="coque" corCabelo="#C9C6BC" frente oculos falando={dalvaFala}>
-                                <g transform={`rotate(${dalvaFala ? -14 : -8})`} style={{ transition: 'transform .4s' }}>
-                                    <rect x="70" y="-160" width="70" height="92" rx="3" fill="#FBF7EA" />
-                                    <rect x="76" y="-160" width="4" height="92" fill="#8A5A34" />
-                                    {[0, 1, 2, 3].map((i) => (
-                                        <rect key={i} x="88" y={-146 + i * 16} width={40 - i * 6} height="3" fill="#2F4A7D" />
-                                    ))}
-                                </g>
-                            </Figura>
-                        </>
+                        /* brilho verde do Hello quando ele fala */
+                        r.falante === 'hello' ? [1, 0.72, 0.5].map((k) => <circle key={k} cx={870} cy={280} r={230 * k} fill="#5CFF8F" opacity={0.05} />) : null
                     }
                 />
-            </Quadro>
-        </div>
+            </g>
+        </Estagio>
     );
 }

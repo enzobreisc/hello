@@ -278,7 +278,9 @@ function DialogoAtivo({
     const emCena = projecao !== null && !oculto;
     const ancora = enquadramento.plano === 'tela' ? 'hello' : falante;
     const ponto = emCena && falante !== 'narracao' ? projecao.pontos[ancora] : undefined;
-    const ano = no.cena === 'saida' ? roteiro.de_ano : roteiro.para_ano;
+    // recado gravado de outra época fala com a voz daquele ano ("de um arquivo de 1985")
+    const anoDoRecado = /arquivo de (\d{4})/i.exec(no.acao ?? '')?.[1];
+    const ano = anoDoRecado ? Number(anoDoRecado) : no.cena === 'saida' ? roteiro.de_ano : roteiro.para_ano;
     const vozDoHello = ancora === 'hello' ? (ano <= 1989 ? 'fosforo' : ano <= 2010 ? 'mensageiro' : 'agente') : undefined;
 
     const corpoDaFala = (

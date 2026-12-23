@@ -181,7 +181,9 @@ export default function Estagio({
     }, [chave]);
 
     // câmera: zoom e câmera viram um foco persistente enquanto o nó estiver na tela
-    const pedidoFoco = reagir ? (reacoes?.zoom ?? reacoes?.camera ?? null) : null;
+    // na conversa, um efeito de câmera que só nomeia o plano ("plano de reação") é do motor, não do cenário
+    const cameraDoPlano = emConversa && reacoes?.camera && /rea[cç][aã]o|frente a frente|lado a lado|ombro|plano (aberto|geral)/i.test(reacoes.camera);
+    const pedidoFoco = reagir ? (reacoes?.zoom ?? (cameraDoPlano ? null : reacoes?.camera) ?? null) : null;
     const nomeFoco = focos ? casar(pedidoFoco, Object.keys(focos)) : null;
     // sem pedido do roteiro, a câmera segue o plano da conversa (dupla, reação, tela...)
     const ondeEsta = emConversa && lugares ? distribuir(conversa!.atores, lugares) : {};
