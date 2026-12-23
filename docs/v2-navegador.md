@@ -6,7 +6,7 @@ A fase 5 (2015, `hello.js`, tarefas `js-1` a `js-5`) é corrigida **no navegador
 
 ## Ativação
 
-Só por `HELLO_FASES_ATIVAS` (por exemplo `1,4,5,6`). O padrão da versão 1 continua `1,4,6`. Fora das fases ativas, `GET /tarefas/js-N/casos` e o envio da tentativa dão 404, então nada sai por essas rotas na versão 1.
+Por `HELLO_FASES_ATIVAS`. O padrão agora são as seis fases (`1,2,3,4,5,6`); `1,4,6` volta à rota da versão 1, com pontes. Fora das fases ativas, `GET /tarefas/js-N/casos` e o envio da tentativa dão 404, então nada sai por essas rotas na versão 1.
 
 ## Os testes aqui NÃO são secretos
 
@@ -44,7 +44,7 @@ Medidas durante os testes e no texto do código: linhas de código, funções pr
 ## Testes
 
 - Vitest: `resources/js/executores/casos.test.ts` (a solução de referência de `docs/testes/js-N.md`, a `solucao_comentada` e as restrições do Difícil passam; o código inicial falha), `hostil.test.ts` (código hostil contra o executor de verdade, numa thread do Node com `fetch` real e um segredo no escopo: `while(true)`, microtarefas sem fim, `fetch`/XHR/WebSocket/`importScripts`/`postMessage`, `document`/`window`/`globalThis`/`Function`/`eval`, `import()`, bomba de memória, prototype pollution, `postMessage` forjado, saída enorme, recursão) e `anfitriao.test.ts`.
-- Pest: `tests/Feature/NavegadorJsTest.php` (padrão da versão 1 intacto, casos sem solução, restrições só no Difícil, selo, nomes vindos do servidor, fora do ranking).
+- Pest: `tests/Feature/NavegadorJsTest.php` (rota da versão 1 intacta, casos sem solução, restrições só no Difícil, selo, nomes vindos do servidor, fora do ranking).
 - Navegador: as cinco `solucao_comentada` passam na tela (Worker real) em Normal e a de `js-1` no Difícil. Não há Playwright no projeto: foi conferido à mão no navegador do Orca, sempre mudo.
 
 ## Pendências
@@ -87,7 +87,7 @@ Contrato dos executores de C e PHP: `Executor.rodar(codigo, casos, limites) -> R
 
 | Proteção | Como |
 |---|---|
-| Tempo | 2 s **por teste** (o relógio do Worker recomeça a cada teste terminado, depois do `pronto`). Estourou: `Worker.terminate()`, o teste que travou reprova com "Tempo esgotado" e os seguintes com "Não rodou". O Difícil aperta com `restricoes.tempo_ms` (nunca afrouxa). |
+| Tempo | 2 s **por teste** (o relógio do Worker recomeça a cada teste terminado, depois do `pronto`). No PHP também **a cada requisição terminada** (mensagem `batida`): o teste do portal faz 14 requisições de ~150 ms e passava de 2 s sem estar preso (achado da QA de 23/12); uma requisição que não volta em 2 s continua sendo morta. Estourou: `Worker.terminate()`, o teste que travou reprova com "Tempo esgotado" e os seguintes com "Não rodou". O Difícil aperta com `restricoes.tempo_ms` (nunca afrouxa). |
 | Laço infinito | C: o código gerado confere o relógio a cada 16 384 voltas (para sozinho com a mesma mensagem) e, se nada o parar, o `terminate`. PHP: só o `terminate` (o PHP do navegador não tem alarme). |
 | Memória | C: memória linear de 64 MB (`memoriaMb`); `malloc` gigante devolve NULL; recursão sem fim vira "estouro de pilha". PHP: `memory_limit=64M`; estourar mata o script, o teste reprova e o motor é recarregado para o teste seguinte. |
 | Rede | `isolarWorker()` apaga `fetch`, `XMLHttpRequest`, `WebSocket`, `EventSource`, `importScripts`, `Worker`, `indexedDB`, `caches`, `navigator`… do escopo **depois** de carregar os binários e **antes** de qualquer código do jogador. PHP: `file_get_contents`, `fopen`, `curl_*`, `include`, `exec`, `system`, crases etc. são trocados por "undefined function" na reescrita do código; `vrzno_*` (a ponte com o JavaScript do php-wasm) também. |
@@ -155,12 +155,24 @@ oficial não mostra (só o formulário), então o teste aceita as duas coisas, d
 `max_consultas_sql`, `max_consultas_select_por_pagina`, `max_consultas_por_pagina` (o maior número visto numa só requisição). Descumpriu: o **último teste reprova** com
 "Desafio extra do Difícil não cumprido: …" e a tela lista cada violação. (Em C: as restrições da lista acima, incluindo `blocos_vivos_final`.)
 
-## Como obter o PHP em WebAssembly
+## Como obter o PHP em WebAssembly (build, CI e produção)
 
 O binário (12 MB) **não fica no git**. `npm ci && npm run wasm:php` copia o necessário de `node_modules/php-wasm` para `public/wasm/php/` e confere o
-sha256 contra `public/wasm/php/MANIFESTO.json`. Ficam versionados só `LICENCA`, `LICENCA-APACHE-2.0.txt`, `NOTICE` e `MANIFESTO.json`. O arquivo só é
-baixado pelo navegador quando o jogador abre a fase de PHP (`import()` dinâmico dentro do Worker). Sem ele, a fase de PHP mostra "O PHP não carregou…" e mais nada quebra.
-Em produção, rodar `npm run wasm:php` antes do build, ou publicar essa pasta junto. O carregamento custa ~1 s a cada execução (um Worker novo por vez, com o `.wasm` em cache do navegador).
+nome do `.wasm` e o **sha256** contra `public/wasm/php/MANIFESTO.json`. Hash ou nome diferente: o script imprime "ATENÇÃO", sai com código 1 e o passo falha.
+Ficam versionados só `LICENCA`, `LICENCA-APACHE-2.0.txt`, `NOTICE` e `MANIFESTO.json`. O arquivo só é baixado pelo navegador quando o jogador abre a fase de PHP
+(`import()` dinâmico dentro do Worker); o carregamento custa ~1 s a cada execução (um Worker novo por vez, com o `.wasm` em cache do navegador).
+
+| Onde | Passo |
+| --- | --- |
+| Desenvolvimento | `npm ci && npm run wasm:php`, uma vez |
+| CI (`.github/workflows/ci.yml`, job `front`) | `npm ci`, **`npm run wasm:php`** (confere o hash), `tsc`, `vitest`, `build` |
+| Produção (Render, sem Dockerfile ainda) | `npm ci && npm run build:producao` (= `npm run wasm:php && vite build`); o `public/wasm/php/` precisa estar no contêiner final, junto com `public/build/` |
+
+Para trocar a versão do `php-wasm`: mude `package.json`, rode `npm run wasm:php`, copie o novo `arquivo` e `sha256` que ele imprime para o `MANIFESTO.json` e revise a licença.
+
+**Se o binário faltar** (servidor que não rodou o passo, ou arquivo apagado), só a fase de PHP é afetada. O Worker responde "O PHP não carregou: o motor de PHP (WebAssembly)
+não está instalado neste servidor…"; a tela mostra o aviso "Correção indisponível" com essa frase, **nada é enviado ao servidor e nenhuma tentativa é gasta** (inclusive no Difícil),
+e as fases de C e JavaScript e as de servidor seguem normais. Há teste de unidade (`ponte.test.ts`) e a passada de QA do navegador confere a tela (`docs/qa.md`).
 
 ## O que foi verificado e o que não
 

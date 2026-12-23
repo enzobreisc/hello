@@ -36,6 +36,7 @@ async function carregar() {
     };
     const motor = new MotorPhp(fabrica, 64);
     await motor.preparar();
+    motor.aoTerminarRequisicao = () => enviar({ tipo: 'batida' });
     isolarWorker();
     return { SQL, motor };
 }
@@ -43,7 +44,8 @@ async function carregar() {
 const pronto = carregar();
 pronto.then(
     () => enviar({ tipo: 'pronto' }),
-    (e: Error) => enviar({ tipo: 'erro', mensagem: `O PHP não carregou: ${e.message}. Rode "npm run wasm:php" para baixar o motor do PHP para public/wasm/php/.` }),
+    // O arquivo some (o servidor não rodou `npm run wasm:php`) ou o navegador não suporta WebAssembly: frase para o jogador, sem jargão.
+    () => enviar({ tipo: 'erro', mensagem: 'O PHP não carregou: o motor de PHP (WebAssembly) não está instalado neste servidor. A fase de PHP não roda agora; nada foi enviado e nenhuma tentativa foi gasta. As outras fases seguem normais.' }),
 );
 
 self.onmessage = async (e: MessageEvent<PedidoAoWorker>) => {

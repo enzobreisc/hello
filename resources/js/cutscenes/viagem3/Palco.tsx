@@ -52,7 +52,7 @@ function Chegada({ evento, reduzir, calmo }: { evento: PalcoProps['evento']; red
     const apagar = r.pausa && /fade/i.test(r.pausa) ? '#07090D' : null;
     return (
         <Estagio
-            rotulo="Escritório da loja virtual de utensílios, nos fundos de um galpão, em novembro de 2005"
+            rotulo="Escritório da loja virtual de utensílios, nos fundos de um galpão, em maio de 2005"
             reacoes={r}
             reduzir={reduzir}
             alvos={alvos}

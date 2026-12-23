@@ -193,6 +193,9 @@ export function useJogo(fase: FaseDoJogo, inicial: ProgressoDoJogador | null, di
                 const config = configDaFase(fase.numero);
                 const saida = config?.executor ? await executarNoNavegador(config.executor, codigo, casos) : await executarNoWorker({ codigo, casos: casos.casos, testes: casos.testes, restricoes: casos.restricoes, tempoMs: casos.tempo_ms });
                 setLocais((a) => ({ ...a, [tarefa.id]: saida }));
+                // O motor nem rodou (por exemplo, o PHP em WebAssembly não foi instalado no servidor): nada foi testado, então
+                // nada é enviado e a tentativa não conta, nem no Difícil.
+                if (saida.indisponivel) throw new FalhaDeApi('indisponivel', saida.indisponivel);
                 extra = { ...paraEnviar(casos, saida) };
             }
             const r = await enviarTentativa(tarefa.id, codigo, chave, fase.numero === 6 ? (p) => setPassosAoVivo((a) => [...a, p]) : undefined, extra);

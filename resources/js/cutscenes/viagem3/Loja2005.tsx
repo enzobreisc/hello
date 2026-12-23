@@ -16,8 +16,8 @@ export type TelaDaLoja = 'erros' | 'planilha' | 'sql' | 'create' | 'dobro' | 'ok
 
 /**
  * Escritório da loja virtual de utensílios, nos fundos de um galpão (2005).
- * Serve à chegada da viagem 3 (novembro), à saída da viagem 4 (véspera de Natal) e às
- * duas pontes da versão 1 (maio e junho, Dia dos Namorados).
+ * Serve à chegada da viagem 3 (maio de 2005), à saída da viagem 4 (12 de junho, Dia dos Namorados) e às
+ * duas pontes da versão 1 (maio e junho). O `natal` (guirlanda, luzinhas, 23/12) ficou sem cena que o use.
  */
 export default function Loja2005({
     alvo,

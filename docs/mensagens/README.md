@@ -44,13 +44,16 @@ O `pedido` de cada mensagem é **uma frase** que diz o que fazer e bate com o en
 python3 docs/mensagens/validar.py
 ```
 
-Sai com código 1 se houver erro. Confere as 15 tarefas da versão 1 e as da versão 2 já escritas (`c-*` de 1989, `php-*` de 2000 e `js-*` de 2015): esquema, remetentes contra o elenco oficial (e contra `docs/dialogos/`), canais por época, a estrutura de cinco mensagens, as âncoras do `pedido`, anacronismo, marcas e pessoas reais, emoji, tamanho e gênero das respostas.
+Sai com código 1 se houver erro. Confere as 30 tarefas (as seis épocas): esquema, remetentes contra o elenco oficial (e contra `docs/dialogos/`), canais por época (e a tabela de canais do servidor), a estrutura de cinco mensagens, as âncoras do `pedido`, anacronismo, marcas e pessoas reais, emoji, tamanho e gênero das respostas.
 
 ## Como a fase usa as mensagens
 
 - **Servidor** (`app/Jornada/Mensagens`): `CarregadorDeMensagens` lê e valida o arquivo (arquivo ausente ou quebrado vira "sem mesa" e a fase usa o enunciado); `EntregaDeMensagens` decide o que já chegou. A demanda e a `-e1` chegam juntas, a `-eN` quando a etapa N-1 passa, o fechamento só com a tarefa concluída. O que não chegou não sai do servidor: nem na página (`mesa`), nem na resposta de uma tentativa (`mensagens`).
 - **Campos que saem**: só os do contrato (lista fixa). O `svg` de anexo `imagem` é ignorado no servidor.
-- **Abertura e pontes**: a abertura abre a primeira fase; a ponte (`pontes.json`) abre a fase seguinte. A ponte se divide em grupos por época (canal exclusivo de uma época define a época; `email` herda a da mensagem anterior), e cada grupo usa o canal da sua época.
+- **Abertura e pontes**: a abertura abre a primeira fase; a ponte (`pontes.json`) abre a fase seguinte. A ponte se divide em grupos por época, e cada grupo usa o canal da sua época. Quem marca a época de cada mensagem é `EntregaDeMensagens::eraDoCanal`, pela tabela `CANAIS_DA_ERA` (igual à `CANAIS` do `validar.py`, que confere as duas):
+  - canal de uma época só decide sozinho (`fax` e `bbs` são de 1989, `irc` de 2000, `quadro` de 2015, `alerta` de 2026);
+  - canal de várias épocas (`memorando`, `bilhete`, `telefone` em 1985 e 1989; `email` de 2000 a 2026; `mensageiro` em 2000 e 2005; `chat` e `celular` em 2015 e 2026) fica na época em que a conversa está;
+  - se a conversa muda de época (o primeiro `mensageiro` de uma ponte de 1985 para 2005), vale a época mais recente do canal que não passa da fase de chegada.
 - **Lidas e respostas**: tabela `estado_de_mensagens` (`POST /mensagens/lidas`, `POST /mensagens/{id}/resposta`). A primeira resposta vale. O nome do jogador fica em `jogadores.nome` (`PATCH /jogador/nome`).
 
 ## `respondeA`: réplicas e fechamento com tom

@@ -28,5 +28,6 @@ export function paraSaida(r: ResultadoDeExecucao, comDesafio: boolean): SaidaDeE
         erroDeCodigo: r.falha && (r.falha.tipo === 'compilacao' || r.falha.tipo === 'indisponivel') ? r.falha.mensagem.slice(0, 300) : null,
         duracaoMs: r.duracaoMs,
         interrompido: r.falha?.tipo === 'tempo',
+        indisponivel: r.falha?.tipo === 'indisponivel' ? r.falha.mensagem.slice(0, 300) : null,
     };
 }

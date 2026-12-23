@@ -57,6 +57,24 @@ describe('ExecutorEmWorker', () => {
         expect(r.resultados.map((x) => x.passou)).toEqual([true, false]);
         expect(r.resultados[1].mensagem).toMatch(/Tempo esgotado/);
     });
+    it('cada batida (requisição do PHP que terminou) recomeça o relógio: teste longo de muitas requisições não é morto, mas uma requisição presa é', async () => {
+        vi.useFakeTimers();
+        let w!: FalsoWorker;
+        const ex = new ExecutorEmWorker(() => (w = falso((x) => x.emitir({ tipo: 'pronto' }))()), 'X');
+        const p = ex.rodar('', casos, { tempoMs: 2000 });
+        // 6 s de teste, mas uma requisição a cada 1,5 s: dentro do limite de cada uma.
+        for (let i = 0; i < 4; i++) {
+            await vi.advanceTimersByTimeAsync(1500);
+            w.emitir({ tipo: 'batida' });
+        }
+        expect(w.terminado).toBe(false);
+        // A próxima requisição nunca termina (laço infinito): 2 s depois o worker morre.
+        await vi.advanceTimersByTimeAsync(2100);
+        const r = await p;
+        vi.useRealTimers();
+        expect(w.terminado).toBe(true);
+        expect(r.falha?.tipo).toBe('tempo');
+    });
     it('worker que não cria vira falha de indisponibilidade', async () => {
         const ex = new ExecutorEmWorker(() => {
             throw new Error('sem Worker');

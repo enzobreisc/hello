@@ -4,6 +4,7 @@
     "type": "module",
     "scripts": {
         "build": "vite build",
+        "build:producao": "npm run wasm:php && vite build",
         "dev": "vite",
         "tipos": "tsc --noEmit",
         "test": "vitest run",

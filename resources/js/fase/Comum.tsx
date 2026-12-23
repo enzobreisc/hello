@@ -103,7 +103,7 @@ export function Acompanhamento({ jogo, logado, mostrarEtapas = true }: { jogo: J
                 <GuiaDaLinguagem linguagem={dif.linguagem} tarefa={tarefa.id} abertoPorPadrao={jogo.modo === 'facil'} glossarioDaTarefa={dif.facil?.glossario} />
             )}
             {jogo.resposta && <Resultados tarefa={tarefa} resposta={jogo.resposta} />}
-            {concluida && resumo && <ResumoDaTarefa resumo={resumo} modoAtual={jogo.preferencia} />}
+            {concluida && resumo && <ResumoDaTarefa resumo={resumo} modoAtual={jogo.preferencia} foraDoRanking={rodaNoNavegador(jogo)} />}
             {logado && <Pistas dicas={jogo.dicas} erro={jogo.pistaErro} onLiberar={jogo.liberarPista} modo={jogo.modo} concluida={concluida} />}
             {logado && jogo.modo === 'facil' && !concluida && (
                 <SolucaoDaTarefa
@@ -185,10 +185,22 @@ export function Enunciado({ tarefa, jogo }: { tarefa: TarefaDoJogo; jogo?: Jogo 
 }
 
 /** O aviso do envio (corrigindo, erro, limite, indisponível): fica no alto da área que rola, à vista. */
+/** C, PHP e JavaScript são corrigidos no navegador (docs/v2-navegador.md): valem como progresso, nunca como ranking. */
+export function rodaNoNavegador(jogo: Jogo): boolean {
+    return /^(c|php|js)-/.test(jogo.tarefa.id);
+}
+
 export function Aviso({ jogo, logado }: { jogo: Jogo; logado: boolean }) {
     return (
-        <div className="aviso-topo">
-            <AvisoDeEnvio envio={jogo.envio} espera={jogo.espera} semJogador={!logado} />
-        </div>
+        <>
+            {rodaNoNavegador(jogo) && (
+                <p className="aviso aviso-info aviso-navegador" role="note">
+                    <strong>Esta fase é corrigida no seu navegador.</strong> Os testes vêm junto com a página, então o servidor não tem como confirmar o resultado: ele conta para o seu progresso e rende pontos, mas fica fora do ranking.
+                </p>
+            )}
+            <div className="aviso-topo">
+                <AvisoDeEnvio envio={jogo.envio} espera={jogo.espera} semJogador={!logado} />
+            </div>
+        </>
     );
 }

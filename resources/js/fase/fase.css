@@ -2739,3 +2739,10 @@
         min-height: 320px;
     }
 }
+
+/* Fases da versão 2 (C, PHP, JavaScript): o aviso de que o resultado vale só como progresso. */
+.fase .aviso-navegador {
+    margin: 0 0 0.6rem;
+    font-size: 0.85em;
+    line-height: 1.4;
+}

@@ -6,6 +6,8 @@ export type PedidoAoWorker = { tipo: 'rodar'; codigo: string; casos: CasoDeTeste
 export type RespostaDoWorker =
     | { tipo: 'pronto' }
     | { tipo: 'teste'; resultado: ResultadoDoTeste }
+    /** Uma requisição do teste terminou (PHP): o teste está andando, e não preso. Recomeça o relógio. */
+    | { tipo: 'batida' }
     | { tipo: 'fim'; resultado: ResultadoDeExecucao }
     | { tipo: 'erro'; mensagem: string };
 
@@ -18,7 +20,7 @@ export interface WorkerLike {
 }
 
 /**
- * Executor que roda cada execução num Web Worker novo. O relógio de `tempoMs` recomeça a cada teste que termina;
+ * Executor que roda cada execução num Web Worker novo. O relógio de `tempoMs` recomeça a cada teste que termina (e, no PHP, a cada requisição que termina: um teste do portal faz 14 requisições e leva mais de 2 s no total, sem estar preso);
  * se um teste passar disso o worker é encerrado com `terminate()` (nada o interrompe por dentro) e os testes que
  * faltavam reprovam com a explicação do tempo.
  */
@@ -76,7 +78,8 @@ export class ExecutorEmWorker implements Executor {
                 else if (m.tipo === 'teste') {
                     feitos.push(m.resultado);
                     armar(lim.tempoMs, estourouOTempo);
-                } else if (m.tipo === 'fim') terminar(m.resultado);
+                } else if (m.tipo === 'batida') armar(lim.tempoMs, estourouOTempo);
+                else if (m.tipo === 'fim') terminar(m.resultado);
                 else if (m.tipo === 'erro') terminar(reprovarTodos(casos, { tipo: 'indisponivel', mensagem: m.mensagem }, '', performance.now() - inicio));
             };
             w.onerror = (e) => terminar(reprovarTodos(casos, { tipo: 'indisponivel', mensagem: `O executor de ${this.rotulo} falhou: ${e.message ?? 'erro desconhecido'}` }));

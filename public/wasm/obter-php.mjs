@@ -1,5 +1,6 @@
 // Copia o PHP 8.3 em WebAssembly (pacote php-wasm, de node_modules) para public/wasm/php/.
 // Uso: npm run wasm:php   (depois de npm ci). Os arquivos copiados não vão para o git (12 MB).
+// Sai com erro (código 1) se o .wasm não for o do MANIFESTO.json (nome ou sha256): no CI e no build de produção isso para o passo.
 import { copyFileSync, createReadStream, existsSync, mkdirSync, readFileSync, readdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
@@ -17,6 +18,7 @@ mkdirSync(destino, { recursive: true });
 
 const glue = readFileSync(join(origem, 'php8.3-web.mjs'), 'utf8');
 const wasm = /([0-9a-f]{40}\.wasm)/.exec(glue)?.[1];
+const manifestoDoJogo = JSON.parse(readFileSync(join(destino, 'MANIFESTO.json'), 'utf8'));
 if (!wasm) {
     console.error('Não achei o .wasm do PHP 8.3 em php8.3-web.mjs.');
     process.exit(1);
@@ -37,10 +39,16 @@ createReadStream(join(destino, wasm))
         const versao = JSON.parse(readFileSync(join(origem, 'package.json'), 'utf8')).version;
         console.log(`php-wasm ${versao}: ${arquivos.length} arquivos copiados para public/wasm/php/`);
         const obtido = hash.digest('hex');
-        const manifesto = JSON.parse(readFileSync(join(destino, 'MANIFESTO.json'), 'utf8'));
+        const manifesto = manifestoDoJogo;
+        if (manifesto.arquivo !== wasm) {
+            console.error(`ATENÇÃO: o pacote traz ${wasm}, mas o MANIFESTO.json espera ${manifesto.arquivo}.`);
+            process.exitCode = 1;
+        }
         console.log(`${wasm} sha256 ${obtido}`);
         if (manifesto.sha256 !== obtido) {
             console.error(`ATENÇÃO: o sha256 não bate com MANIFESTO.json (${manifesto.sha256}). Confira a versão do php-wasm.`);
             process.exitCode = 1;
+        } else if (process.exitCode !== 1) {
+            console.log('sha256 conferido com MANIFESTO.json: ok.');
         }
     });
