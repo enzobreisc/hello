@@ -4,10 +4,10 @@ import type { ReactNode } from 'react';
 /**
  * Lê o `corpo` de uma mensagem: **negrito**, `código`, quebras de linha e menções (@Nome).
  * Monta só nós do React: nada vira HTML, então `<script>` ou `<img onerror>` num corpo
- * aparecem como texto. `@{jogador}` e `{jogador}` viram o nome do jogador.
+ * aparecem como texto. `{nome}` (a convenção de docs/mensagens) e `{jogador}` viram o nome do jogador.
  */
 export function trocarJogador(texto: string, nomeDoJogador: string): string {
-    return texto.replace(/\{jogador\}/g, nomeDoJogador);
+    return texto.replace(/\{(?:nome|jogador)\}/g, nomeDoJogador);
 }
 
 type Pedaco = { tipo: 'texto' | 'negrito' | 'codigo' | 'mencao'; valor: string };

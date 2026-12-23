@@ -6,7 +6,7 @@ import type { Mesa } from './contexto';
 import { APP_DE_ALERTA, APP_DE_EMAIL, EMPRESA } from './elenco';
 import { RespostasRapidas } from './pecas';
 import { superficieDe } from './superficie';
-import { Corpo } from './texto';
+import { Corpo, previa } from './texto';
 
 const GRAVIDADE: Record<NonNullable<MensagemDeTarefa['urgencia']>, string> = {
     alta: 'gravidade alta',
@@ -18,33 +18,45 @@ function CartaoDeIncidente({ m, mesa }: { m: MensagemDeTarefa; mesa: Mesa }) {
     const resposta = mesa.respostaDe(m.id);
     const reconhecido = resposta !== null;
     const textoDaResposta = m.respostas?.find((r) => r.id === resposta)?.texto;
-    const [codigo, ...resto] = (m.assunto ?? 'Incidente').split(' · ');
-    const titulo = resto.length ? resto.join(' · ') : codigo;
+    // Sem assunto, a primeira linha do corpo é o título (é assim que o painel escreve: "**LOGIN NO AR** · ...").
+    const [primeira, ...demais] = m.corpo.split('\n');
+    const cabeca = m.assunto ?? previa(primeira, mesa.nomeDoJogador, 120);
+    const corpo = m.assunto ? m.corpo : demais.join('\n');
+    // Com assunto: "INC-2291 · Login fora" vira código + título. Sem assunto: "LOGIN NO AR · 100% ok" vira título + detalhe.
+    const partes = cabeca.split(' · ');
+    const codigo = m.assunto && partes.length > 1 ? partes[0] : null;
+    const titulo = m.assunto ? (codigo ? partes.slice(1).join(' · ') : cabeca) : partes[0];
+    const detalhe = m.assunto ? null : partes.slice(1).join(' · ');
+    const resolvido = m.tipo === 'resposta' || m.tipo === 'elogio';
     return (
         <article
             className="c26-incidente"
             data-urgencia={m.urgencia ?? 'normal'}
             data-reconhecido={reconhecido ? '' : undefined}
+            data-resolvido={resolvido ? '' : undefined}
             data-ativa={mesa.ativaId === m.id ? '' : undefined}
             data-chegando={mesa.chegandoId === m.id ? '' : undefined}
             aria-labelledby={`inc-${m.id}`}
         >
             <header className="c26-incidente-faixa">
                 <span className="c26-incidente-pulso" aria-hidden="true" />
-                <span>{reconhecido ? 'reconhecido' : 'disparado'}</span>
-                <span className="c26-incidente-grav">{GRAVIDADE[m.urgencia ?? 'normal']}</span>
-                <time>desde {m.hora}</time>
+                <span>{resolvido ? 'resolvido' : reconhecido ? 'reconhecido' : 'disparado'}</span>
+                {!resolvido && <span className="c26-incidente-grav">{GRAVIDADE[m.urgencia ?? 'normal']}</span>}
+                <time>{resolvido ? 'às' : 'desde'} {m.hora}</time>
             </header>
             <div className="c26-incidente-corpo">
-                {resto.length > 0 && <p className="c26-incidente-codigo">{codigo}</p>}
+                {codigo && <p className="c26-incidente-codigo">{codigo}</p>}
                 <h3 id={`inc-${m.id}`}>
                     <button type="button" className="c26-titulo-botao" onClick={() => mesa.abrir(m.id)}>
                         {titulo}
                     </button>
                 </h3>
-                <p className="c26-incidente-texto">
-                    <Corpo texto={m.corpo} nomeDoJogador={mesa.nomeDoJogador} />
-                </p>
+                {detalhe && <p className="c26-incidente-detalhe">{detalhe}</p>}
+                {corpo.trim() && (
+                    <p className="c26-incidente-texto">
+                        <Corpo texto={corpo} nomeDoJogador={mesa.nomeDoJogador} />
+                    </p>
+                )}
                 <ListaDeAnexos anexos={m.anexos ?? []} onAbrir={(i, b) => mesa.abrirAnexo(m, i, b)} />
                 {reconhecido ? (
                     <p className="c26-incidente-feito">
@@ -83,7 +95,7 @@ function Email({ m, mesa }: { m: MensagemDeTarefa; mesa: Mesa }) {
                 </button>
             </h3>
             <p className="c26-email-para">
-                para {mesa.nomeDoJogador}, Tânia · cópia: time@{EMPRESA.toLowerCase()}
+                para {mesa.nomeDoJogador}, Tânia · cópia: time@vintem.com.br
             </p>
             {m.pedido && (
                 <div className="c26-resumo">
@@ -107,7 +119,7 @@ function Email({ m, mesa }: { m: MensagemDeTarefa; mesa: Mesa }) {
     );
 }
 
-/** O notebook, à esquerda do monitor: o painel do Sentinela em cima e o Correio embaixo. */
+/** O notebook, à esquerda do monitor: o painel de alertas em cima e o Correio embaixo. */
 export default function Notebook({ mensagens, mesa }: { mensagens: MensagemDeTarefa[]; mesa: Mesa }) {
     const visiveis = mensagens.filter((m) => m.id !== mesa.digitandoId);
     const alertas = visiveis.filter((m) => superficieDe(m) === 'incidente');

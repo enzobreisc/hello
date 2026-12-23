@@ -5,7 +5,7 @@ import { Corpo, mencionaJogador, pedacos, previa } from './texto';
 
 describe('corpo da mensagem', () => {
     it('lê negrito, código, menção e quebra de linha', () => {
-        const { container } = render(<Corpo texto={'@{jogador} o login **parou**.\nOlha `src/auth/index.ts` com @Caio'} nomeDoJogador="Ana" />);
+        const { container } = render(<Corpo texto={'@{nome} o login **parou**.\nOlha `src/auth/index.ts` com @Caio'} nomeDoJogador="Ana" />);
         expect(container.querySelector('strong')?.textContent).toBe('parou');
         expect(container.querySelector('code')?.textContent).toBe('src/auth/index.ts');
         expect(container.querySelectorAll('br')).toHaveLength(1);

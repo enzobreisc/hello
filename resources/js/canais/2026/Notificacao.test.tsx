@@ -1,7 +1,7 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { CONVERSAS } from './dev/fixtures';
+import { LOCAIS as CONVERSAS } from './dev/fixtures';
 import Notificacao from './Notificacao';
 
 const [alerta, celular, , chat] = CONVERSAS['md-5'];
@@ -19,7 +19,7 @@ describe('Notificacao', () => {
         const onAbrir = vi.fn();
         render(<Notificacao mensagem={chat} nomeDoJogador="Ana" reduzirMovimento={false} onAbrir={onAbrir} />);
         const aviso = screen.getByRole('status');
-        expect(aviso).toHaveTextContent('mutirão · #incidente-login · 17:48');
+        expect(aviso).toHaveTextContent('mutirão · #incidentes · 17:48');
         expect(aviso).toHaveTextContent('Hello');
         expect(aviso).toHaveTextContent('abri o hello.md vazio');
         fireEvent.click(screen.getByRole('button', { name: 'Abrir' }));

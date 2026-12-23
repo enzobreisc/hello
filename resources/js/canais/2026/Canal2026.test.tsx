@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { CanalProps, MensagemDeTarefa } from '../tipos';
 import Canal2026, { TEMPO_DIGITANDO_MS, TEMPO_VIBRANDO_MS } from './Canal2026';
-import { CONVERSAS } from './dev/fixtures';
+import { LOCAIS as CONVERSAS } from './dev/fixtures';
 
 function montar(extra: Partial<CanalProps> = {}) {
     const props: CanalProps = {
@@ -48,7 +48,7 @@ describe('Canal2026: a mesa', () => {
         const fio = screen.getByRole('region', { name: 'Fio da demanda' });
         expect(within(fio).getByText('etapa 1 de 3')).toBeInTheDocument();
         expect(within(fio).getByText('etapa 2 de 3')).toBeInTheDocument();
-        const canal = screen.getByRole('region', { name: 'Canal incidente-login' });
+        const canal = screen.getByRole('region', { name: 'Canal incidentes' });
         expect(within(canal).queryByText('etapa 1 de 3')).toBeNull();
         expect(within(canal).getByText(/respostas no fio de Tânia/)).toBeInTheDocument();
     });
@@ -56,14 +56,14 @@ describe('Canal2026: a mesa', () => {
     it('etapa que chegou pelo celular deixa um aviso no fio, que abre a mensagem', () => {
         const { props } = montar({ mensagens: CONVERSAS['md-1'] });
         const fio = screen.getByRole('region', { name: 'Fio da demanda' });
-        fireEvent.click(within(fio).getByRole('button', { name: /etapa 3 de 3.*Renata Bastos mandou no celular/ }));
+        fireEvent.click(within(fio).getByRole('button', { name: /etapa 3 de 3.*Otávio Lacerda mandou no celular/ }));
         expect(props.onAbrir).toHaveBeenCalledWith('md-1-m6');
     });
 
     it('conta as não lidas do canal e marca a menção ao jogador', () => {
         const ms = CONVERSAS['md-1'].filter((m) => m.canal === 'chat');
         const { container } = montar({ mensagens: ms, lidas: new Set([ms[0].id]) });
-        expect(screen.getByRole('button', { name: /incidente-login.*não lidas/ })).toHaveTextContent(String(ms.length - 1));
+        expect(screen.getByRole('button', { name: /incidentes.*não lidas/ })).toHaveTextContent(String(ms.length - 1));
         expect(container.querySelector('.c26-mencao[data-eu]')).toHaveTextContent('@Ana');
     });
 
@@ -88,6 +88,16 @@ describe('Canal2026: a mesa', () => {
         expect(props.onResponder).toHaveBeenCalledTimes(1);
     });
 
+    it('alerta sem assunto usa a primeira linha como título; alerta de resposta aparece resolvido', () => {
+        const base = CONVERSAS['md-5'][0];
+        const semAssunto = { ...base, id: 'a1', assunto: undefined, corpo: '**LOGIN NO AR** · tentativas: 100% ok\nSexta, 17:57.', tipo: 'resposta' as const, respostas: [] };
+        montar({ mensagens: [semAssunto] });
+        expect(screen.getByRole('heading', { name: 'LOGIN NO AR' })).toBeInTheDocument();
+        expect(screen.getByText('tentativas: 100% ok')).toBeInTheDocument();
+        expect(screen.getByText('resolvido')).toBeInTheDocument();
+        expect(screen.getByText('Sexta, 17:57.')).toBeInTheDocument();
+    });
+
     it('reconhecer o incidente troca a faixa do cartão', () => {
         const { props } = montar();
         fireEvent.click(screen.getByRole('button', { name: 'Reconhecer o incidente' }));
@@ -99,9 +109,9 @@ describe('Canal2026: a mesa', () => {
     it('e-mail mostra o resumo e abre inteiro', () => {
         montar();
         expect(screen.getByText(/Não cabe até 18:00/)).toBeInTheDocument();
-        expect(screen.queryByText(/Fica muito mais bonito/)).toBeNull();
+        expect(screen.queryByText(/mostraria as duas coisas juntas/)).toBeNull();
         fireEvent.click(screen.getByRole('button', { name: 'Ler o e-mail inteiro' }));
-        expect(screen.getByText(/Fica muito mais bonito/)).toBeInTheDocument();
+        expect(screen.getByText(/mostraria as duas coisas juntas/)).toBeInTheDocument();
     });
 });
 
@@ -152,10 +162,10 @@ describe('Canal2026: movimento reduzido', () => {
 describe('Canal2026: anexos', () => {
     it('abre o visualizador, Esc fecha e o foco volta ao anexo', () => {
         montar({ mensagens: CONVERSAS['md-1'].slice(0, 1) });
-        const botao = screen.getByRole('button', { name: /sentinela-17h40\.log/ });
+        const botao = screen.getByRole('button', { name: /painel-17h40\.log/ });
         botao.focus();
         fireEvent.click(botao);
-        const dialogo = screen.getByRole('dialog', { name: 'sentinela-17h40.log' });
+        const dialogo = screen.getByRole('dialog', { name: 'painel-17h40.log' });
         expect(dialogo).toHaveTextContent('taxa de erro do login em 94%');
         expect(within(dialogo).getByRole('button', { name: 'Fechar' })).toHaveFocus();
         fireEvent.keyDown(dialogo, { key: 'Escape' });
@@ -176,7 +186,7 @@ describe('Canal2026: anexos', () => {
         const img = screen.getByRole('img', { name: /comentário nº 12/ }) as HTMLImageElement;
         expect(img.src.startsWith('data:image/svg+xml')).toBe(true);
         expect(container.ownerDocument.querySelector('script')).toBeNull();
-        expect(container.querySelector('svg script')).toBeNull();
+        expect(document.querySelector('svg script')).toBeNull();
     });
 
     it('o texto do comentário malicioso aparece como dado, dentro do código', () => {
@@ -186,17 +196,17 @@ describe('Canal2026: anexos', () => {
     });
 
     it('diff pinta as linhas de mais e de menos', () => {
-        const { container } = montar();
+        montar();
         fireEvent.click(screen.getByRole('button', { name: /entrar\.ts \(diff\)/ }));
-        expect(container.querySelectorAll('.c26-linha-mais')).toHaveLength(2);
-        expect(container.querySelectorAll('.c26-linha-menos')).toHaveLength(2);
+        expect(document.querySelectorAll('.c26-linha-mais')).toHaveLength(2);
+        expect(document.querySelectorAll('.c26-linha-menos')).toHaveLength(2);
     });
 });
 
 describe('Canal2026: celular', () => {
     it('bloqueado mostra notificações; tocar abre a conversa e a mensagem', () => {
         const { props } = montar();
-        const celular = screen.getByRole('region', { name: /Celular, 1 notificações/ });
+        const celular = screen.getByRole('region', { name: /Celular, 1 notificação$/ });
         fireEvent.click(within(celular).getByRole('button', { name: /Tânia/ }));
         expect(props.onAbrir).toHaveBeenCalledWith('md-5-m2');
         expect(within(celular).getByText('transcrição')).toBeInTheDocument();

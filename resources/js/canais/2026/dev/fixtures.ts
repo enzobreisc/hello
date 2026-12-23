@@ -23,5 +23,9 @@ function porNome(arquivos: Record<string, unknown>): Record<string, MensagemDeTa
     return saida;
 }
 
-export const CONVERSAS: Record<string, MensagemDeTarefa[]> = { ...porNome(locais), ...porNome(daDoc) };
+/** Só as fixtures desta pasta: os testes usam estas, para não quebrar quando docs/mensagens mudar. */
+export const LOCAIS: Record<string, MensagemDeTarefa[]> = porNome(locais);
+
+/** Para a bancada: docs/mensagens por cima das locais. */
+export const CONVERSAS: Record<string, MensagemDeTarefa[]> = { ...LOCAIS, ...porNome(daDoc) };
 export const ORIGEM_DAS_CONVERSAS = Object.keys(daDoc).length ? 'docs/mensagens' : 'fixtures locais';

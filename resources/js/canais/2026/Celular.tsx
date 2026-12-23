@@ -19,7 +19,7 @@ interface Props {
 }
 
 /**
- * O celular de plantão, deitado na mesa. Bloqueado, mostra as notificações (Recado e Sentinela);
+ * O celular de plantão, deitado na mesa. Bloqueado, mostra as notificações (Recado);
  * aberto, a conversa curta, com áudio que chega transcrito. Moldura própria, nada de aparelho real.
  */
 export default function Celular({ mensagens, mesa, hora, aberto, vibrando, onAbrirCelular }: Props) {
@@ -35,11 +35,11 @@ export default function Celular({ mensagens, mesa, hora, aberto, vibrando, onAbr
     }, [visiveis.length, aberto, mesa.reduzir, digitando]);
 
     return (
-        <section className="c26-celular" data-vibrando={vibrando ? '' : undefined} data-reduzir={mesa.reduzir ? '' : undefined} aria-label={`Celular${naoLidas.length ? `, ${naoLidas.length} notificações` : ''}`}>
+        <section className="c26-celular" data-vibrando={vibrando ? '' : undefined} data-reduzir={mesa.reduzir ? '' : undefined} aria-label={`Celular${naoLidas.length ? `, ${naoLidas.length} ${naoLidas.length === 1 ? 'notificação' : 'notificações'}` : ''}`}>
             <div className="c26-celular-tela">
                 <div className="c26-celular-status" aria-hidden="true">
                     <span>{hora}</span>
-                    <span className="c26-celular-ilha" />
+                    <span className="c26-celular-camera" />
                     <span className="c26-celular-sinais">
                         <i />
                         <i />

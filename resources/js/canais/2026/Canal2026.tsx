@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 
 import type { CanalProps, MensagemDeTarefa } from '../tipos';
 import { VisualizadorDeAnexo } from './Anexos';
@@ -22,7 +23,7 @@ function mensagemDoJogador(m: MensagemDeTarefa, texto: string, nome: string): Me
 
 /**
  * Canal de 2026: a mesa do dev. O monitor tem o chat de equipe (Mutirão), o notebook ao lado tem o
- * alerta (Sentinela) e o e-mail (Correio), e o celular de plantão fica deitado na mesa (Recado).
+ * painel de alertas e o e-mail (Correio), e o celular de plantão fica deitado na mesa (Recado).
  * Respostas e reações são estado local: o contrato só avisa o pai (onResponder) e não volta com elas.
  */
 export default function Canal2026({ mensagens, ativaId, lidas, novaId, nomeDoJogador, reduzirMovimento, onAbrir, onResponder }: CanalProps) {
@@ -174,15 +175,20 @@ export default function Canal2026({ mensagens, ativaId, lidas, novaId, nomeDoJog
             </div>
             </div>
 
-            {anexoAberto && (
-                <VisualizadorDeAnexo
-                    anexo={anexoAberto}
-                    onFechar={() => {
-                        setAnexo(null);
-                        quemAbriuOAnexo.current?.focus();
-                    }}
-                />
-            )}
+            {/* Fora da mesa (portal): a mesa rola e é contêiner, então um "fixed" dentro dela não ficaria na tela. */}
+            {anexoAberto &&
+                createPortal(
+                    <div className="c26-camada" data-epoca="2026" data-reduzir={reduzirMovimento ? '' : undefined}>
+                        <VisualizadorDeAnexo
+                            anexo={anexoAberto}
+                            onFechar={() => {
+                                setAnexo(null);
+                                quemAbriuOAnexo.current?.focus();
+                            }}
+                        />
+                    </div>,
+                    document.body,
+                )}
         </div>
     );
 }

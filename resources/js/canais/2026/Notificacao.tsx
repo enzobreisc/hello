@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import type { MensagemDeTarefa, Remetente } from '../tipos';
 import { APP_DE_ALERTA, APP_DE_CHAT, APP_DE_EMAIL, APP_DO_CELULAR } from './elenco';
 import { Avatar } from './pecas';
-import { audioDe, superficieDe } from './superficie';
+import { audioDe, nomeDoCanal, superficieDe } from './superficie';
 import type { Superficie } from './superficie';
 import { previa } from './texto';
 import './canal2026.css';
@@ -46,7 +46,7 @@ export default function Notificacao({ mensagem, nomeDoJogador, reduzirMovimento,
     if (!mensagem || !visivel || mensagem.de.id === 'voce') return null;
     const r = mensagem.de as Remetente;
     const sup = superficieDe(mensagem);
-    const canal = sup === 'chat' ? `#${mensagem.tarefa.startsWith('md') ? 'incidente-login' : 'time-produto'}` : ORIGEM[sup];
+    const canal = sup === 'chat' ? `#${nomeDoCanal([mensagem])}` : ORIGEM[sup];
 
     return (
         <div className="c26-aviso" data-epoca="2026" data-superficie={sup} data-urgencia={mensagem.urgencia} data-reduzir={reduzirMovimento ? '' : undefined} role="status" aria-live="polite">

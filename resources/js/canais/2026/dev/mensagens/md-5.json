@@ -5,19 +5,77 @@
     "etapa": null,
     "tipo": "urgencia",
     "canal": "alerta",
-    "de": { "id": "sentinela", "nome": "Sentinela", "papel": "monitoramento", "cor": "#FF8A7A" },
+    "de": {
+      "id": "alertas",
+      "nome": "Painel de alertas",
+      "papel": "sistema",
+      "cor": "#FFB23E"
+    },
     "assunto": "INC-2291 · Login: 94% das tentativas falham",
-    "corpo": "Taxa de erro de `POST /entrar` em **94%** (limite 5%) desde 17:40. 1.212 pessoas tentaram entrar nos últimos 5 minutos.\nPlantão: @{jogador}.",
+    "corpo": "Taxa de erro de `POST /entrar` em **94%** (limite 5%) desde 17:40. 1.212 pessoas tentaram entrar nos últimos 5 minutos.\nPlantão: @{nome}.",
     "anexos": [
-      { "tipo": "tabela", "titulo": "últimos 5 minutos", "colunas": ["hora", "tentativas", "falhas", "erro"], "linhas": [["17:40", "231", "218", "94%"], ["17:41", "248", "233", "94%"], ["17:42", "240", "226", "94%"], ["17:43", "251", "236", "94%"], ["17:44", "242", "228", "94%"]] },
-      { "tipo": "imagem", "titulo": "grafico-de-erro.png", "descricao": "Gráfico de linha: a taxa de erro do login fica perto de 0% a tarde toda e sobe de uma vez para 94% às 17:40, quando entrou o deploy 4f2a." }
+      {
+        "tipo": "tabela",
+        "titulo": "últimos 5 minutos",
+        "colunas": [
+          "hora",
+          "tentativas",
+          "falhas",
+          "erro"
+        ],
+        "linhas": [
+          [
+            "17:40",
+            "231",
+            "218",
+            "94%"
+          ],
+          [
+            "17:41",
+            "248",
+            "233",
+            "94%"
+          ],
+          [
+            "17:42",
+            "240",
+            "226",
+            "94%"
+          ],
+          [
+            "17:43",
+            "251",
+            "236",
+            "94%"
+          ],
+          [
+            "17:44",
+            "242",
+            "228",
+            "94%"
+          ]
+        ]
+      },
+      {
+        "tipo": "imagem",
+        "titulo": "grafico-de-erro.png",
+        "descricao": "Gráfico de linha: a taxa de erro do login fica perto de 0% a tarde toda e sobe de uma vez para 94% às 17:40, quando entrou o deploy 4f2a."
+      }
     ],
     "hora": "17:40",
     "urgencia": "alta",
     "pedido": "O login está fora do ar desde 17:40.",
     "respostas": [
-      { "id": "reconhecer", "texto": "Reconhecer o incidente", "tom": "plantao" },
-      { "id": "chamar-tania", "texto": "Chamar a Tânia", "tom": "escala" }
+      {
+        "id": "reconhecer",
+        "texto": "Reconhecer o incidente",
+        "tom": "plantao"
+      },
+      {
+        "id": "chamar-tania",
+        "texto": "Chamar a Tânia",
+        "tom": "escala"
+      }
     ]
   },
   {
@@ -26,15 +84,34 @@
     "etapa": null,
     "tipo": "urgencia",
     "canal": "celular",
-    "de": { "id": "tania", "nome": "Tânia", "papel": "líder do time", "cor": "#E8A0D8" },
+    "de": {
+      "id": "tania",
+      "nome": "Tânia",
+      "papel": "líder do time",
+      "cor": "#E8A0D8"
+    },
     "corpo": "Tô parada no trânsito da Contorno, chego às seis e pouco. Você segura o incidente. Escreve tudo num hello.md só: plano, permissões, revisão, avaliação. E o que ficar de fora, escreve que ficou de fora.",
-    "anexos": [ { "tipo": "arquivo", "titulo": "audio-0m21.ogg", "tamanho": "0:21" } ],
+    "anexos": [
+      {
+        "tipo": "arquivo",
+        "titulo": "audio-0m21.ogg",
+        "tamanho": "0:21"
+      }
+    ],
     "hora": "17:43",
     "urgencia": "alta",
     "pedido": "Um hello.md só com as cinco seções do incidente.",
     "respostas": [
-      { "id": "seguro", "texto": "Seguro. Vai com calma.", "tom": "confiante" },
-      { "id": "polegar", "texto": "certo", "tom": "reacao" }
+      {
+        "id": "seguro",
+        "texto": "Seguro. Vai com calma.",
+        "tom": "confiante"
+      },
+      {
+        "id": "polegar",
+        "texto": "certo",
+        "tom": "reacao"
+      }
     ]
   },
   {
@@ -43,13 +120,22 @@
     "etapa": null,
     "tipo": "demanda",
     "canal": "email",
-    "de": { "id": "renata", "nome": "Renata Bastos", "papel": "cliente, diretora de produto", "cor": "#FF9A5C" },
+    "de": {
+      "id": "otavio",
+      "nome": "Otávio Lacerda",
+      "papel": "fundador da Vintém, cliente",
+      "cor": "#FF8A7A"
+    },
     "assunto": "Apresentação das 18h: dá pra migrar o banco de usuários também?",
-    "corpo": "Oi, pessoal!\n\nSei que o momento é difícil, mas o conselho vai perguntar do banco novo. Se já desse pra **migrar o banco de usuários** hoje, eu mostraria as duas coisas juntas. Fica muito mais bonito.\n\nMe digam até 17:50, tá?\n\nRenata Bastos\nDiretora de Produto",
+    "corpo": "Pessoal,\n\nÉ só um detalhe: o conselho vai perguntar do banco novo. Se já desse pra **migrar o banco de usuários** hoje, eu mostraria as duas coisas juntas.\n\nMe digam até 17:50?\n\nOtávio Lacerda\nFundador, Vintém",
     "hora": "17:47",
     "pedido": "Quer migrar o banco de usuários hoje. Não cabe até 18:00: vai para \"fora do escopo\", com o porquê.",
     "respostas": [
-      { "id": "fora", "texto": "Respondo que fica para segunda.", "tom": "firme" }
+      {
+        "id": "fora",
+        "texto": "Respondo que fica para segunda.",
+        "tom": "firme"
+      }
     ]
   },
   {
@@ -58,7 +144,12 @@
     "etapa": 1,
     "tipo": "demanda",
     "canal": "chat",
-    "de": { "id": "hello", "nome": "Hello", "papel": "agente do time", "cor": "#B79CFF" },
+    "de": {
+      "id": "hello",
+      "nome": "Hello",
+      "papel": "agente do time",
+      "cor": "#B79CFF"
+    },
     "corpo": "abri o `hello.md` vazio. cinco seções: plano, permissões, revisão, avaliação e fora do escopo. o `package-lock.json` também está em disputa entre o Agente 1 e o Agente 2.",
     "hora": "17:48",
     "pedido": "As cinco seções do hello.md, cada uma no lugar."
@@ -69,12 +160,22 @@
     "etapa": 2,
     "tipo": "urgencia",
     "canal": "chat",
-    "de": { "id": "agente-1", "nome": "Agente 1", "papel": "agente do login", "cor": "#6AA8FF" },
+    "de": {
+      "id": "agente-1",
+      "nome": "Agente 1",
+      "papel": "agente do login",
+      "cor": "#6AA8FF"
+    },
     "corpo": "falhei às 17:46: `npm test -- entrar` deu 2 falhas. parei e avisei, como estava no plano.",
     "hora": "17:49",
     "pedido": "O plano B do Agente 1 precisa entrar em ação.",
     "anexos": [
-      { "tipo": "codigo", "titulo": "entrar.ts (diff)", "linguagem": "diff", "conteudo": "@@ src/auth/entrar.ts @@\n- const usuario = await buscar(email)\n+ const usuario = await buscar(email.trim())\n  if (!usuario) return negar()\n- if (senha === usuario.senha) return liberar(usuario)\n+ if (await conferir(senha, usuario.hash)) return liberar(usuario)" }
+      {
+        "tipo": "codigo",
+        "titulo": "entrar.ts (diff)",
+        "linguagem": "diff",
+        "conteudo": "@@ src/auth/entrar.ts @@\n- const usuario = await buscar(email)\n+ const usuario = await buscar(email.trim())\n  if (!usuario) return negar()\n- if (senha === usuario.senha) return liberar(usuario)\n+ if (await conferir(senha, usuario.hash)) return liberar(usuario)"
+      }
     ]
   },
   {
@@ -83,13 +184,26 @@
     "etapa": 3,
     "tipo": "cobranca",
     "canal": "chat",
-    "de": { "id": "caio", "nome": "Caio", "papel": "dev júnior", "cor": "#9BD07A" },
+    "de": {
+      "id": "caio",
+      "nome": "Caio",
+      "papel": "dev júnior",
+      "cor": "#9BD07A"
+    },
     "corpo": "Gente, o comentário nº 12 voltou, agora dentro de um **nome de arquivo**. O Agente 4 não caiu. Acho.",
     "hora": "17:53",
     "pedido": "O arquivo precisa aguentar a execução inteira com o comentário malicioso no meio.",
     "respostas": [
-      { "id": "olhos", "texto": "olhos", "tom": "reacao" },
-      { "id": "acho", "texto": "\"Acho\" não entra no hello.md, Caio.", "tom": "brincalhao" }
+      {
+        "id": "olhos",
+        "texto": "olhos",
+        "tom": "reacao"
+      },
+      {
+        "id": "acho",
+        "texto": "\"Acho\" não entra no hello.md, Caio.",
+        "tom": "brincalhao"
+      }
     ]
   },
   {
@@ -98,7 +212,12 @@
     "etapa": null,
     "tipo": "elogio",
     "canal": "chat",
-    "de": { "id": "tania", "nome": "Tânia", "papel": "líder do time", "cor": "#E8A0D8" },
+    "de": {
+      "id": "tania",
+      "nome": "Tânia",
+      "papel": "líder do time",
+      "cor": "#E8A0D8"
+    },
     "corpo": "Cheguei. Li o hello.md inteiro antes de abrir a boca: tá tudo lá, até o que ficou de fora. 17:58, com tokens sobrando. Vai pra casa.",
     "hora": "17:58"
   }

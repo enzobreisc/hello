@@ -4,7 +4,7 @@ import type { Anexo, MensagemDeTarefa, Remetente } from '../tipos';
  * As três superfícies da mesa de 2026.
  * - `chat`: o Mutirão, chat de equipe no monitor (canal "chat" e qualquer canal desconhecido).
  * - `celular`: o celular de plantão, deitado na mesa (canal "celular", "telefone" ou "mensageiro").
- * - `incidente` e `email`: o notebook ao lado, com o alerta do Sentinela e o resumo do Correio.
+ * - `incidente` e `email`: o notebook ao lado, com o painel de alertas e o resumo do Correio.
  */
 export type Superficie = 'chat' | 'celular' | 'incidente' | 'email';
 
@@ -61,14 +61,14 @@ export function audioDe(m: MensagemDeTarefa): Extract<Anexo, { tipo: 'arquivo' }
 /** Nome do canal do Mutirão onde a conversa da tarefa acontece. */
 export function nomeDoCanal(mensagens: MensagemDeTarefa[]): string {
     const tarefa = mensagens[0]?.tarefa ?? '';
-    if (tarefa.startsWith('md')) return 'incidente-login';
+    if (tarefa.startsWith('md')) return 'incidentes';
     if (tarefa === 'abertura') return 'boas-vindas';
     return 'time-produto';
 }
 
-/** A raiz do fio: a primeira demanda sem etapa, que fica fixada no topo do canal. */
+/** A raiz do fio: a primeira demanda (ou urgência) sem etapa, que fica fixada no topo do canal. */
 export function raizDoFio(chat: MensagemDeTarefa[]): MensagemDeTarefa | null {
-    return chat.find((m) => m.etapa === null && m.tipo === 'demanda') ?? null;
+    return chat.find((m) => m.etapa === null && (m.tipo === 'demanda' || m.tipo === 'urgencia')) ?? null;
 }
 
 /** Mensagens que entram no fio da raiz: as das etapas (o pedido que escala). */

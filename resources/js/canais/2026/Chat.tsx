@@ -46,7 +46,7 @@ function MensagemDoChat({ m, mesa, agrupada, noFioDaRaiz, compacta }: { m: Mensa
                         <strong className="c26-msg-nome">{nome}</strong>
                         {nova && <span className="visualmente-oculto">(não lida)</span>}
                         {ehAgente(m) && <span className="c26-selo-agente">agente</span>}
-                        {r?.id === 'renata' && <span className="c26-selo-externo">externa</span>}
+                        {r?.id === 'otavio' && <span className="c26-selo-externo">cliente</span>}
                         <time className="c26-msg-hora">{m.hora}</time>
                         {m.etapa !== null && noFioDaRaiz && <span className="c26-selo-etapa">etapa {m.etapa} de 3</span>}
                         {rotulo && <span className="c26-selo-tipo" data-tipo={m.tipo}>{rotulo}</span>}
@@ -241,7 +241,7 @@ export default function Chat({ mensagens, deFora = [], canal, mesa, hora }: Prop
                             <span className="c26-cerquilha" aria-hidden="true">#</span>
                             {canal}
                         </h2>
-                        <p>{canal === 'incidente-login' ? 'INC-2291 · login fora do ar · cliente apresenta às 18:00' : `time de produto da ${EMPRESA}`}</p>
+                        <p>{canal === 'incidentes' ? 'INC-2291 · login fora do ar · cliente apresenta às 18:00' : `time de produto da ${EMPRESA}`}</p>
                     </header>
                     {fixada && (
                         <button type="button" className="c26-fixada" onClick={() => mesa.abrir(fixada.id)}>

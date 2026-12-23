@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import type { MensagemDeTarefa } from '../tipos';
-import { CONVERSAS } from './dev/fixtures';
+import { LOCAIS as CONVERSAS } from './dev/fixtures';
 import { audioDe, ehAgente, horaDaMesa, iniciais, nomeDoCanal, raizDoFio, separarRespostas, superficieDe } from './superficie';
 
 const base: MensagemDeTarefa = { id: 'x', tarefa: 'md-1', etapa: null, tipo: 'conversa', canal: 'chat', de: { id: 'caio', nome: 'Caio', papel: 'dev júnior', cor: '#9BD07A' }, corpo: 'oi', hora: '17:41' };
@@ -59,9 +59,9 @@ describe('convenções da época', () => {
     });
 
     it('nome do canal e iniciais', () => {
-        expect(nomeDoCanal([base])).toBe('incidente-login');
+        expect(nomeDoCanal([base])).toBe('incidentes');
         expect(nomeDoCanal([{ ...base, tarefa: 'abertura' }])).toBe('boas-vindas');
-        expect(iniciais('Renata Bastos')).toBe('RB');
+        expect(iniciais('Otávio Lacerda')).toBe('OL');
         expect(iniciais('Tânia')).toBe('T');
         expect(iniciais('Profa. Dalva Quintanilha')).toBe('DQ');
     });
