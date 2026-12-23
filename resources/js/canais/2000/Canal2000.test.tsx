@@ -5,6 +5,9 @@ import type { CanalProps, MensagemDeTarefa } from '../tipos';
 import Canal2000, { TEMPO_DE_DOWNLOAD, contatos, lembrete } from './Canal2000';
 import { MENSAGENS_EXEMPLO } from './exemplos';
 import { canal } from './index';
+import Notificacao2000 from './Notificacao2000';
+import { ehEraDoCanal } from '../conversa';
+import { canalDaEra } from '../registro';
 
 const [DEMANDA, PSIU, SUA, SALA, HELLO, FIM] = MENSAGENS_EXEMPLO;
 
@@ -33,8 +36,10 @@ const conversas = () => screen.getByRole('navigation', { name: 'Conversas: Psiu 
 afterEach(() => vi.useRealTimers());
 
 describe('Canal de 2000', () => {
-    it('cumpre o contrato comum dos canais', () => {
+    it('cumpre o contrato comum dos canais e está no registro das épocas', () => {
         expect(canal).toBe(Canal2000);
+        expect(canalDaEra(2000)).toEqual({ Canal: Canal2000, Notificacao: Notificacao2000, proprio: true });
+        expect(ehEraDoCanal(2000)).toBe(true);
     });
 
     it('a caixa de entrada lista os e-mails, o mais novo em cima, com prioridade e anexo', () => {
@@ -100,7 +105,11 @@ describe('Canal de 2000', () => {
     it('o e-mail aberto mostra tabela e a figura que não baixou, com a descrição', () => {
         montar({ ativaId: FIM.id });
         const tabela = screen.getByRole('table');
-        expect(within(tabela).getAllByRole('columnheader').map((c) => c.textContent)).toEqual(['Nome', 'Saiu']);
+        expect(
+            within(tabela)
+                .getAllByRole('columnheader')
+                .map((c) => c.textContent),
+        ).toEqual(['Nome', 'Saiu']);
         expect(within(tabela).getByText('<b>ADMIN</b>')).toBeInTheDocument();
         expect(screen.getByLabelText('Anexo: Foto da frota')).toHaveTextContent('Três caminhões no pátio');
         expect(screen.getByText('Mensagem nova')).toBeInTheDocument();
@@ -111,7 +120,11 @@ describe('Canal de 2000', () => {
         const janela = screen.getByRole('region', { name: 'Conversa aberta' });
         expect(within(janela).getByText('Psiu! conversa com Tico')).toBeInTheDocument();
         const falas = within(janela).getByRole('list', { name: 'Conversa com Tico' });
-        expect(within(falas).getAllByRole('article').map((a) => a.getAttribute('aria-label'))).toEqual(['No Psiu, Tico, 00:12, nova', 'No Psiu, Você, 00:13']);
+        expect(
+            within(falas)
+                .getAllByRole('article')
+                .map((a) => a.getAttribute('aria-label')),
+        ).toEqual(['No Psiu, Tico, 00:12, nova', 'No Psiu, Você, 00:13']);
         expect(within(janela).getByText(/Você mandou: “O formulário volta junto, prometo\.”/)).toBeInTheDocument();
         expect(within(janela).queryByRole('button', { name: /Buraco tapado/ })).toBeNull();
     });
@@ -124,12 +137,11 @@ describe('Canal de 2000', () => {
         expect(linhas).toHaveLength(2);
         expect(linhas[0].textContent).toBe('[01:03] <rubao> ENTROU ALGUÉM! E DIGITOU <b>ADMIN</b> NO NOME!');
         expect(janela.querySelector('.c00-fala-urgente')).not.toBeNull();
-        expect(within(screen.getByRole('list', { name: 'Quem está na sala' })).getAllByRole('listitem').map((l) => l.textContent)).toEqual([
-            'tico',
-            '@rubao',
-            'hello',
-            'ze',
-        ]);
+        expect(
+            within(screen.getByRole('list', { name: 'Quem está na sala' }))
+                .getAllByRole('listitem')
+                .map((l) => l.textContent),
+        ).toEqual(['tico', '@rubao', 'hello', 'ze']);
     });
 
     it('responder chama onResponder com a mensagem e a resposta', () => {
@@ -152,7 +164,18 @@ describe('Canal de 2000', () => {
     });
 
     it('a figura com SVG vira imagem segura', () => {
-        const comSvg: MensagemDeTarefa = { ...FIM, id: 'svg', anexos: [{ tipo: 'imagem', titulo: 'Crachá', descricao: 'Crachá da agência', svg: '<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script></svg>' }] };
+        const comSvg: MensagemDeTarefa = {
+            ...FIM,
+            id: 'svg',
+            anexos: [
+                {
+                    tipo: 'imagem',
+                    titulo: 'Crachá',
+                    descricao: 'Crachá da agência',
+                    svg: '<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script></svg>',
+                },
+            ],
+        };
         montar({ mensagens: [comSvg], ativaId: 'svg' });
         expect(screen.getByRole('img', { name: 'Crachá da agência' }).getAttribute('src')).toMatch(/^data:image\/svg\+xml;utf8,/);
         expect(document.querySelector('.c00-anexo-imagem script')).toBeNull();

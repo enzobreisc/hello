@@ -1,0 +1,117 @@
+[
+ {
+  "id": "asm-1-demanda",
+  "tarefa": "asm-1",
+  "etapa": null,
+  "tipo": "demanda",
+  "canal": "memorando",
+  "de": {
+   "id": "aristides",
+   "nome": "Aristides",
+   "papel": "chefe",
+   "cor": "#C9B27C"
+  },
+  "corpo": "Ao(À) programador(a) {nome}. SEGREDO-DEMANDA",
+  "hora": "09:00",
+  "assunto": "Serviço",
+  "pedido": "Some a lista.",
+  "respostas": [
+   {
+    "id": "asm-1-demanda-r1",
+    "texto": "Protocolado.",
+    "tom": "seco"
+   },
+   {
+    "id": "asm-1-demanda-r2",
+    "texto": "Bom dia, chefe!",
+    "tom": "caloroso"
+   }
+  ]
+ },
+ {
+  "id": "asm-1-demanda-reacao",
+  "tarefa": "asm-1",
+  "etapa": null,
+  "tipo": "resposta",
+  "canal": "memorando",
+  "de": {
+   "id": "aristides",
+   "nome": "Aristides",
+   "papel": "chefe",
+   "cor": "#C9B27C"
+  },
+  "corpo": "Seco também? Anotado. SEGREDO-REACAO-SECO",
+  "hora": "09:00",
+  "respondeA": "asm-1-demanda-r1"
+ },
+ {
+  "id": "asm-1-e1",
+  "tarefa": "asm-1",
+  "etapa": 1,
+  "tipo": "conversa",
+  "canal": "bilhete",
+  "de": {
+   "id": "aristides",
+   "nome": "Aristides",
+   "papel": "chefe",
+   "cor": "#C9B27C"
+  },
+  "corpo": "Comece pelo exemplo. SEGREDO-E1",
+  "hora": "09:00",
+  "pedido": "Faça a soma.",
+  "respostas": [
+   {
+    "id": "asm-1-e1-r1",
+    "texto": "Anotado.",
+    "tom": "humilde"
+   }
+  ]
+ },
+ {
+  "id": "asm-1-e2",
+  "tarefa": "asm-1",
+  "etapa": 2,
+  "tipo": "cobranca",
+  "canal": "telefone",
+  "de": {
+   "id": "aristides",
+   "nome": "Aristides",
+   "papel": "chefe",
+   "cor": "#C9B27C"
+  },
+  "corpo": "Lista vazia! SEGREDO-E2",
+  "hora": "09:00",
+  "pedido": "Aceite lista vazia."
+ },
+ {
+  "id": "asm-1-e3",
+  "tarefa": "asm-1",
+  "etapa": 3,
+  "tipo": "urgencia",
+  "canal": "memorando",
+  "de": {
+   "id": "aristides",
+   "nome": "Aristides",
+   "papel": "chefe",
+   "cor": "#C9B27C"
+  },
+  "corpo": "Trave em 0FFFFh. SEGREDO-E3",
+  "hora": "09:00",
+  "pedido": "Trave a soma."
+ },
+ {
+  "id": "asm-1-fim",
+  "tarefa": "asm-1",
+  "etapa": null,
+  "tipo": "elogio",
+  "canal": "telefone",
+  "de": {
+   "id": "aristides",
+   "nome": "Aristides",
+   "papel": "chefe",
+   "cor": "#C9B27C"
+  },
+  "corpo": "Funcionou. SEGREDO-FIM",
+  "hora": "09:00"
+ }
+]

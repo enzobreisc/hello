@@ -12,6 +12,8 @@ use App\Dificuldade\CalculadoraDoEstado;
 use App\Dificuldade\CarregadorDeDificuldade;
 use App\Dificuldade\Modo;
 use App\Jornada\CatalogoDeTarefas;
+use App\Jornada\Mensagens\EntregaDeMensagens;
+use App\Jornada\Mensagens\EstadoDeMensagem;
 use App\Jornada\Progresso;
 use App\Jornada\ProgressoDaFase;
 use App\Jornada\RotaDaJornada;
@@ -21,7 +23,7 @@ use Throwable;
 
 class TentativaController
 {
-    public function store(Request $request, string $tarefa, CatalogoDeTarefas $catalogo, RegistroDeCorretores $corretores, RotaDaJornada $rota, ProgressoDaFase $progresso, CalculadoraDoEstado $estados, CarregadorDeDificuldade $conteudos, ApresentadorDoModo $apresentador): JsonResponse
+    public function store(Request $request, string $tarefa, CatalogoDeTarefas $catalogo, RegistroDeCorretores $corretores, RotaDaJornada $rota, ProgressoDaFase $progresso, CalculadoraDoEstado $estados, CarregadorDeDificuldade $conteudos, ApresentadorDoModo $apresentador, EntregaDeMensagens $mesa): JsonResponse
     {
         $dados = $request->validate([
             'codigo' => ['required', 'string', 'max:20000'],
@@ -135,6 +137,13 @@ class TentativaController
             'didatico_geral' => $modo === Modo::Facil && ! $aprovada ? $apresentador->didaticoDoExemplo($conteudo, $exemplo) : null,
             // Tentativas, solução, pontos e travas: o que a tela precisa para o modo, já decidido aqui.
             'estado' => $depois,
+            // O que da conversa da tarefa já chegou (a próxima etapa, o fechamento): null se a tarefa não tem mensagens.
+            'mensagens' => $mesa->daTarefa(
+                $definicao->id,
+                (int) $depois['etapas'],
+                (bool) $depois['concluida'],
+                EstadoDeMensagem::where('jogador_id', $jogadorId)->whereNotNull('resposta')->pluck('resposta', 'mensagem')->all(),
+            ),
             // Resumo da tarefa só quando ela está concluída.
             'resumo' => $linha === null ? null : [
                 'modo' => $linha->modo->value,

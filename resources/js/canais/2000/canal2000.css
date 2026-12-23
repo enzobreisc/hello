@@ -2,8 +2,8 @@
    Cores e fontes de design/tokens.css e design/epocas/2000.css (variáveis --ep-*, com o mesmo hex de reserva); os tons do
    quarto vêm de design/svg/quarto-2000.svg e pc-2000.svg. Cantos retos nas janelas: em 2000 o bisel faz a borda.
    Profundidade por bisel e contorno, nunca sombra difusa. Prefixo c00- para não vazar para as outras épocas. */
-@import "../../../../design/tokens.css";
-@import "../../../../design/epocas/2000.css";
+@import '../../../../design/tokens.css';
+@import '../../../../design/epocas/2000.css';
 
 .c00,
 .c00-aviso {
@@ -25,7 +25,7 @@
     --c00-doc: var(--ep-doc-fundo, #ffffcc);
     --c00-regua: var(--ep-doc-regua, #c9a0b8);
     --c00-ui: var(--ep-fonte-ui, Verdana, Arial, sans-serif);
-    --c00-codigo: var(--ep-fonte-codigo, "Courier New", monospace);
+    --c00-codigo: var(--ep-fonte-codigo, 'Courier New', monospace);
     --c00-ambar: var(--hello-cor-ambar, #ffb23e);
     /* quarto (design/svg/quarto-2000.svg) */
     --c00-parede: #8fb3bf;
@@ -35,10 +35,8 @@
     --c00-bege: #e6e5de;
     --c00-aro: #26272b;
     --c00-postit: #ffe08a;
-    --c00-bisel-fora: var(--c00-claro) var(--c00-escuro) var(--c00-escuro)
-        var(--c00-claro);
-    --c00-bisel-dentro: var(--c00-escuro) var(--c00-claro) var(--c00-claro)
-        var(--c00-escuro);
+    --c00-bisel-fora: var(--c00-claro) var(--c00-escuro) var(--c00-escuro) var(--c00-claro);
+    --c00-bisel-dentro: var(--c00-escuro) var(--c00-claro) var(--c00-claro) var(--c00-escuro);
 
     font-family: var(--c00-ui);
     font-size: 14px;
@@ -159,27 +157,9 @@
     height: 34px;
     transform: translateX(-50%);
     background:
-        repeating-linear-gradient(
-                90deg,
-                transparent 0 4px,
-                #ffffff 4px 26px,
-                transparent 26px 30px
-            )
-            6px 5px / calc(100% - 12px) 7px no-repeat,
-        repeating-linear-gradient(
-                90deg,
-                transparent 0 4px,
-                #ffffff 4px 26px,
-                transparent 26px 30px
-            )
-            10px 14px / calc(100% - 20px) 7px no-repeat,
-        repeating-linear-gradient(
-                90deg,
-                transparent 0 4px,
-                #ffffff 4px 26px,
-                transparent 26px 30px
-            )
-            6px 23px / calc(100% - 12px) 7px no-repeat,
+        repeating-linear-gradient(90deg, transparent 0 4px, #ffffff 4px 26px, transparent 26px 30px) 6px 5px / calc(100% - 12px) 7px no-repeat,
+        repeating-linear-gradient(90deg, transparent 0 4px, #ffffff 4px 26px, transparent 26px 30px) 10px 14px / calc(100% - 20px) 7px no-repeat,
+        repeating-linear-gradient(90deg, transparent 0 4px, #ffffff 4px 26px, transparent 26px 30px) 6px 23px / calc(100% - 12px) 7px no-repeat,
         var(--c00-bege);
     border-radius: 4px;
 }
@@ -409,7 +389,7 @@
 
 /* o pé do monitor, quando há mesa para ele */
 .c00-monitor::after {
-    content: "";
+    content: '';
     position: absolute;
     top: 100%;
     left: 50%;
@@ -637,12 +617,12 @@
     background: var(--c00-destaque);
 }
 
-.c00-item[aria-current="true"] {
+.c00-item[aria-current='true'] {
     background: var(--c00-selecao);
     color: var(--c00-selecao-fg);
 }
 
-li[data-selo="novo"] .c00-item,
+li[data-selo='novo'] .c00-item,
 li[data-novas] .c00-item {
     font-weight: 700;
 }
@@ -678,7 +658,7 @@ li[data-novas] .c00-item {
     line-height: 1;
 }
 
-.c00-item[aria-current="true"] .c00-prioridade {
+.c00-item[aria-current='true'] .c00-prioridade {
     color: var(--c00-acao);
 }
 
@@ -812,20 +792,20 @@ li[data-novas] .c00-contato-novas {
 }
 
 .c00-pedido-rotulo::after {
-    content: ":";
+    content: ':';
 }
 
 /* chegada do e-mail: a tela desenha de cima para baixo, aos trancos, como a 56 mil desenhava */
-.c00-leitor-email[data-chegada="baixando"] .c00-email-corpo > * {
+.c00-leitor-email[data-chegada='baixando'] .c00-email-corpo > * {
     animation: c00-desce 1100ms steps(7) both;
 }
 
-.c00-leitor-email[data-chegada="baixando"] .c00-status-download {
+.c00-leitor-email[data-chegada='baixando'] .c00-status-download {
     display: block;
     animation: c00-some 1100ms steps(1) forwards;
 }
 
-.c00-leitor-email[data-chegada="baixando"] .c00-status-final {
+.c00-leitor-email[data-chegada='baixando'] .c00-status-final {
     animation: c00-aparece 1100ms steps(1) both;
 }
 
@@ -930,7 +910,7 @@ li[data-novas] .c00-contato-novas {
     padding: 10px 12px;
     background: var(--c00-doc);
     border: 1px dashed var(--c00-escuro);
-    font-family: var(--ep-fonte-pagina, "Times New Roman", Times, serif);
+    font-family: var(--ep-fonte-pagina, 'Times New Roman', Times, serif);
     font-size: 16px;
 }
 
@@ -943,19 +923,8 @@ li[data-novas] .c00-contato-novas {
     border: 2px solid;
     border-color: var(--c00-bisel-dentro);
     background:
-        linear-gradient(
-            45deg,
-            transparent 44%,
-            var(--c00-erro) 44% 56%,
-            transparent 56%
-        ),
-        linear-gradient(
-            -45deg,
-            transparent 44%,
-            var(--c00-erro) 44% 56%,
-            transparent 56%
-        ),
-        var(--c00-campo);
+        linear-gradient(45deg, transparent 44%, var(--c00-erro) 44% 56%, transparent 56%),
+        linear-gradient(-45deg, transparent 44%, var(--c00-erro) 44% 56%, transparent 56%), var(--c00-campo);
 }
 
 .c00-anexo-arquivo {
@@ -1030,7 +999,7 @@ li[data-novas] .c00-contato-novas {
     border-left: 4px solid transparent;
 }
 
-.c00-fala[aria-current="true"] {
+.c00-fala[aria-current='true'] {
     border-left-color: var(--c00-titulo);
     background: #fbfbf8;
 }
@@ -1134,16 +1103,16 @@ li[data-novas] .c00-contato-novas {
 }
 
 /* chegada na conversa: a fala aparece; na sala, linha por linha */
-.c00-fala[data-chegada="psiu"] {
+.c00-fala[data-chegada='psiu'] {
     animation: c00-aparece 300ms steps(1) both;
 }
 
-.c00-fala[data-chegada="sala"] .c00-irc-linha {
+.c00-fala[data-chegada='sala'] .c00-irc-linha {
     animation: c00-aparece 1ms steps(1) both;
     animation-delay: calc(var(--i, 0) * 420ms);
 }
 
-.c00-leitor[data-chegada="chacoalha"] {
+.c00-leitor[data-chegada='chacoalha'] {
     animation: c00-chacoalha 420ms steps(6) both;
 }
 
@@ -1424,17 +1393,17 @@ li[data-novas] .c00-contato-novas {
     margin-top: 6px;
 }
 
-.c00-aviso[data-chegada="sobe"] {
+.c00-aviso[data-chegada='sobe'] {
     animation: c00-sobe 360ms steps(6) both;
 }
 
-.c00-aviso[data-chegada="chacoalha"] {
+.c00-aviso[data-chegada='chacoalha'] {
     animation:
         c00-sobe 360ms steps(6) both,
         c00-chacoalha 420ms steps(6) 400ms both;
 }
 
-.c00-aviso[data-chegada="fade"] {
+.c00-aviso[data-chegada='fade'] {
     animation: c00-esmaece 200ms ease-out both;
 }
 
@@ -1464,7 +1433,7 @@ li[data-novas] .c00-contato-novas {
 }
 
 .c00[data-reduzir] .c00-leitor,
-.c00[data-reduzir] .c00-fala[aria-current="true"] {
+.c00[data-reduzir] .c00-fala[aria-current='true'] {
     animation: c00-esmaece 200ms ease-out both !important;
 }
 
@@ -1503,8 +1472,8 @@ li[data-novas] .c00-contato-novas {
     .c00-caixa .c00-item {
         grid-template-columns: 52px minmax(0, 1fr) auto;
         grid-template-areas:
-            "icones de hora"
-            "icones assunto assunto";
+            'icones de hora'
+            'icones assunto assunto';
         row-gap: 0;
         min-height: 52px;
     }

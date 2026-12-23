@@ -8,7 +8,11 @@ const doDisco = import.meta.glob<MensagemDeTarefa[]>('/docs/mensagens/php-*.json
 
 describe('conversas de 2000 em docs/mensagens', () => {
     it('existem as cinco tarefas de PHP', () => {
-        expect(Object.keys(doDisco).map((c) => c.split('/').pop()).sort()).toEqual(['php-1.json', 'php-2.json', 'php-3.json', 'php-4.json', 'php-5.json']);
+        expect(
+            Object.keys(doDisco)
+                .map((c) => c.split('/').pop())
+                .sort(),
+        ).toEqual(['php-1.json', 'php-2.json', 'php-3.json', 'php-4.json', 'php-5.json']);
     });
 
     it('cada mensagem usa um canal de 2000 e cada conversa passa pelos três programas ao longo da época', () => {

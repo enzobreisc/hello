@@ -40,7 +40,7 @@ const SIMBOLO = (
 );
 
 export default function Canal2005(props: CanalProps) {
-    const { mensagens, ativaId, lidas, novaId = null, nomeDoJogador, reduzirMovimento, onAbrir, onResponder } = props;
+    const { mensagens, respostas, ativaId, lidas, novaId = null, nomeDoJogador, reduzirMovimento, onAbrir, onResponder } = props;
 
     const programaDoId = useCallback((id: string | null) => {
         const m = id ? mensagens.find((x) => x.id === id) : undefined;
@@ -76,7 +76,11 @@ export default function Canal2005(props: CanalProps) {
     const [digitandoId, setDigitandoId] = useState<string | null>(null);
     const [aviso, setAviso] = useState<string | null>(null);
     const [sacudir, setSacudir] = useState(0);
-    const [respondidas, setRespondidas] = useState<Record<string, string>>({});
+    const [respondidas, setRespondidas] = useState<Record<string, string>>(() => ({ ...respostas }));
+    // O servidor guarda as respostas: o que ele diz entra no estado local (recarregar a página não apaga).
+    useEffect(() => {
+        if (respostas) setRespondidas((a) => ({ ...a, ...respostas }));
+    }, [respostas]);
     const [cutucadas, setCutucadas] = useState<Cutucada[]>([]);
     const [anexo, setAnexo] = useState<Anexo | null>(null);
     const [celularAberto, setCelularAberto] = useState(false);

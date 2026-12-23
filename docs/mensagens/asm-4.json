@@ -80,7 +80,7 @@
       "papel": "colega de laboratório",
       "cor": "#7FB8E6"
     },
-    "corpo": "Testa **zero fatorial**. É 1. Sim, 1. E 1! também é 1. E 8! = 40.320 ainda cabe em 16 bits, então tem que sair certinho.\n\nConfere linha por linha!\n\n— Naldo",
+    "corpo": "Testa **zero fatorial**. É 1. Sim, 1. E 1! também é 1. E 8! = 40.320 ainda cabe em 16 bits, então tem que sair certinho.\n\nZero primeiro, depois o oito.\n\n— Naldo",
     "anexos": [
       {
         "tipo": "tabela",
@@ -194,12 +194,12 @@
       "papel": "professora e mentora",
       "cor": "#E8B86B"
     },
-    "corpo": "Cada chamada devolveu o que pegou, na ordem inversa. A pilha voltou ao tamanho de antes. Anotado, com louvor.\n\nFalta o fechamento do festival. A Zilda marcou para a segunda que vem e já avisou que “é pra amanhã”.\n\n— D.",
+    "corpo": "Cada chamada devolveu o que pegou, na ordem inversa. A pilha voltou ao tamanho de antes. Anotado, com louvor.\n\nFalta o fechamento do festival. A Zilda marcou o fechamento para o dia 16 e já avisou que “é pra amanhã”.\n\n— D.",
     "hora": "17:40",
     "respostas": [
       {
         "id": "asm-4-fim-r1",
-        "texto": "Valeu. Segunda estou aqui.",
+        "texto": "Valeu. Dia 16 estou aqui.",
         "tom": "caloroso"
       },
       {
