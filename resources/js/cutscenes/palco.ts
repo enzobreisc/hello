@@ -59,10 +59,10 @@ export type CoberturaDoPalco = readonly EfeitoVisual[] | ((cena: CenaDoRoteiro) 
  */
 export type Palco = ComponentType<PalcoProps> & { cobre?: CoberturaDoPalco };
 
-/** Palcos montados no Estagio (viagens 3 a 5, pontes e final): o Estagio desenha os quatro em todas as cenas. */
+/** Palcos montados no Estagio (viagens 1 a 5, pontes e final): o Estagio desenha os quatro em todas as cenas. */
 export const COBERTURA_DO_ESTAGIO: CoberturaDoPalco = EFEITOS_VISUAIS;
 
-/** Palcos montados no Quadro (abertura, viagens 1 e 2): o Quadro desenha os quatro, menos nos cartões, que são só um fundo calmo. */
+/** Palcos montados no Quadro (abertura): o Quadro desenha os quatro, menos nos cartões, que são só um fundo calmo. */
 export const COBERTURA_DO_QUADRO: CoberturaDoPalco = (cena) => (cena === 'cartoes' ? [] : EFEITOS_VISUAIS);
 
 /** Declara a cobertura de um palco (sem trocar o componente) e o devolve já com o tipo `Palco`. */

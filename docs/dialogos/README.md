@@ -195,5 +195,5 @@ Os fatos de época foram checados em 22 de dezembro de 2026 com pesquisa na web.
 
 Os palcos não leem o JSON em tempo de execução para saber "onde estão". Dois mecanismos dependem dos ids dos nós:
 
-- `cutscenes/abertura/ordem.ts`, `viagem1/ordem.ts` e `viagem2/ordem.ts` repetem a ordem dos nós do roteiro (`passou(no, 's12')`). Regenere-os quando o roteiro mudar.
+- `cutscenes/abertura/ordem.ts` repete a ordem dos nós do roteiro (`passou(no, 's12')`). Regenere-os quando o roteiro mudar.
 - Os palcos de `viagem3`, `viagem4`, `viagem5`, `ponte_asm_sql`, `ponte_sql_md` e `final` usam o número do id (`s12` vale 12) em limiares como `n >= 12`. Por isso os roteiros enxutos mantêm os ids originais e removem nós sem renumerar. Ao cortar um nó, confira os limiares do palco.

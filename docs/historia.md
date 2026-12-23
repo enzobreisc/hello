@@ -399,11 +399,12 @@ Da revisão anterior: `viagem3` chega em maio de 2005 e `viagem4` sai no domingo
 ## 13. O que mudou nesta revisão
 
 **Viagens 1 e 2 (roteiros e palcos).**
-- `docs/dialogos/viagem1.json` e `viagem2.json` foram refeitos como descrito na seção 12, com 24 nós cada (23 na rota mais longa), sem barra inferior e com os mesmos ids que o servidor e os testes usam (`s01`, `esc1`, `s12`, `fim`).
-- Palcos (`resources/js/cutscenes/viagem1`, `viagem2`): a tela da saída mostra o relatório de `asm-5` e a apuração de `c-5`; o caderno da Dalva ganhou a linha de `asm-5`; a folha mostra "versão 2, anotada" pela transparência do verso; os relógios marcam 17:58 (1985), 17:40 em novembro (1989) e 19:30 (véspera do recesso); o disquete "hello.c, NÃO FORMATAR" fica em cima da mesa. As listas `ordem.ts` foram geradas de novo a partir dos JSON.
+- `docs/dialogos/viagem1.json` e `viagem2.json` foram refeitos como descrito na seção 12, com 24 nós cada (23 na rota mais longa) e com os mesmos ids que o servidor e os testes usam (`s01`, `esc1`, `s12`, `fim`).
+- Palcos (`resources/js/cutscenes/viagem1`, `viagem2`): passaram para o `Estagio` com `lugares`, como as pontes, a abertura e o Final. A fala sai num balão preso a quem fala, com os retratos dentro do cenário, e não mais na caixa de fala presa ao pé da tela. As figuras desenhadas à mão saíram (os retratos são os do motor), e as listas `ordem.ts` também, porque o palco novo conta os nós pelo número. A tela da saída mostra o relatório de `asm-5` e a apuração de `c-5`; o caderno da Dalva ganhou a linha de `asm-5`; a folha mostra "versão 2, anotada" pela transparência do verso; os relógios marcam 17:58 (1985), 17:40 em novembro (1989) e 19:30 (véspera do recesso); o disquete "hello.c, NÃO FORMATAR" fica em cima da mesa.
 - A ida de 1985 a 1989 começa com o relatório do festival no XT e termina em NOV 1989.
 - A etiqueta longa do disquete de 5¼ ("hello.c, NÃO FORMATAR") passava da borda do adesivo; agora é apertada para caber (`comum/objetos.tsx`).
-- Conferido no navegador, mudo, em 1920 e 390 px: as duas viagens de ponta a ponta, sem rolagem lateral, sem barra fixa no pé e sem erro no console. Fica de fora: em 390 px a câmera da chegada de 1989 não mostra o Seu Orestes quando ele fala (o enquadramento do retrato é o mesmo de antes desta revisão).
+- Conferido no navegador, mudo, em 1920 e 390 px: as duas viagens de ponta a ponta, com o balão preso a quem fala, sem rolagem lateral, sem barra fixa no pé e sem erro no console. A ida continua com as faixas de cinema (ano, `hello.ext` e Pular), como as idas das viagens 3 a 5. Em 390 px, com duas pessoas em cena, os retratos se sobrepõem (é o aperto do motor de conversa, o mesmo das pontes).
+- Continuam na caixa de fala de baixo: as viagens 3, 4 e 5, que ainda não têm `lugares`.
 
 **Textos das tarefas.** Os quinze campos `historia` de C, PHP e JavaScript em `docs/tarefas.v2.json` (seção 12). O conteúdo técnico de cada um não mudou.
 

@@ -2,7 +2,7 @@ import { lazy } from 'react';
 import type { ComponentType } from 'react';
 
 import type { NumeroDaViagem } from './cenas';
-import { COBERTURA_DO_ESTAGIO, COBERTURA_DO_QUADRO, comCobertura } from './palco';
+import { COBERTURA_DO_ESTAGIO, comCobertura } from './palco';
 import type { CoberturaDoPalco, Palco, PalcoProps } from './palco';
 
 /**
@@ -14,8 +14,8 @@ function sobDemanda(carregar: () => Promise<ComponentType<PalcoProps>>, cobre: C
 }
 
 export const PALCOS_DAS_VIAGENS: Record<NumeroDaViagem, Palco> = {
-    1: sobDemanda(() => import('./viagem1').then((m) => m.palcoDaViagem1), COBERTURA_DO_QUADRO),
-    2: sobDemanda(() => import('./viagem2').then((m) => m.palcoDaViagem2), COBERTURA_DO_QUADRO),
+    1: sobDemanda(() => import('./viagem1').then((m) => m.palcoDaViagem1), COBERTURA_DO_ESTAGIO),
+    2: sobDemanda(() => import('./viagem2').then((m) => m.palcoDaViagem2), COBERTURA_DO_ESTAGIO),
     3: sobDemanda(() => import('./viagem3').then((m) => m.palcoDaViagem3), COBERTURA_DO_ESTAGIO),
     4: sobDemanda(() => import('./viagem4').then((m) => m.palcoDaViagem4), COBERTURA_DO_ESTAGIO),
     5: sobDemanda(() => import('./viagem5').then((m) => m.palcoDaViagem5), COBERTURA_DO_ESTAGIO),
