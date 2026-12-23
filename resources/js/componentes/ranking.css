@@ -1,0 +1,303 @@
+/* Ranking e perfil. Só tokens do tema (tema.css): fundo, linha, destaque âmbar, mono para números e a cor de cada extensão. */
+
+.placar {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.placar h1 {
+    margin: 0;
+    font-size: 36px;
+    line-height: 1.1;
+}
+
+.placar h1 .mono {
+    font-weight: 600;
+}
+
+.placar h1 .mono span {
+    color: var(--destaque);
+}
+
+.placar h2 {
+    margin: 0;
+    font-size: 20px;
+}
+
+.placar p {
+    margin: 0;
+}
+
+/* ---------- a sua posição ---------- */
+
+.sua-vez {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 24px;
+    padding: 14px 18px;
+    border: 1px solid var(--destaque);
+    border-radius: 8px;
+}
+
+.sua-vez .numero-grande {
+    font: 600 36px/1 var(--fonte-codigo);
+    color: var(--destaque);
+}
+
+/* ---------- tabela ---------- */
+
+.tabela-placar {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.tabela-placar caption {
+    text-align: left;
+    padding-bottom: 8px;
+}
+
+.tabela-placar th {
+    text-align: left;
+    padding: 0 10px 8px;
+    border-bottom: 1px solid var(--linha);
+    color: var(--texto-suave);
+    font: 500 14px var(--fonte-ui);
+}
+
+.tabela-placar td {
+    padding: 0 10px;
+    height: 52px;
+    border-bottom: 1px solid var(--linha);
+}
+
+.tabela-placar .pos,
+.tabela-placar .pts {
+    font-family: var(--fonte-codigo);
+    font-weight: 600;
+}
+
+.tabela-placar .pos {
+    width: 64px;
+    color: var(--texto-suave);
+}
+
+.tabela-placar .pts {
+    text-align: right;
+    width: 110px;
+}
+
+.tabela-placar th.pts {
+    text-align: right;
+}
+
+.tabela-placar tr.top .pos {
+    color: var(--destaque);
+}
+
+.tabela-placar tr.eu td {
+    background: rgb(255 178 62 / 0.1);
+}
+
+.tabela-placar a.quem {
+    font-family: var(--fonte-codigo);
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.tabela-placar a.quem:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.tabela-placar .voce {
+    margin-left: 8px;
+    padding: 1px 6px;
+    border: 1px solid var(--destaque);
+    border-radius: 4px;
+    color: var(--destaque);
+    font: 600 12px var(--fonte-ui);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+/* A fita: uma casinha por tarefa da versão 1 (15), acesa por tarefa concluída. */
+.fita {
+    display: inline-flex;
+    gap: 3px;
+    vertical-align: middle;
+}
+
+.fita i {
+    display: block;
+    width: 8px;
+    height: 18px;
+    border-radius: 2px;
+    background: var(--linha);
+}
+
+.fita i.acesa {
+    background: var(--destaque);
+}
+
+.paginas {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.vazio {
+    padding: 28px 18px;
+    border: 1px dashed var(--linha);
+    border-radius: 8px;
+    color: var(--texto-suave);
+}
+
+/* ---------- perfil ---------- */
+
+.perfil-topo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px 32px;
+}
+
+.perfil-totais {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 36px;
+    margin: 0;
+}
+
+.perfil-totais div {
+    display: flex;
+    flex-direction: column-reverse;
+}
+
+.perfil-totais dt {
+    color: var(--texto-suave);
+    font-size: 14px;
+}
+
+.perfil-totais dd {
+    margin: 0;
+    font: 600 30px/1.1 var(--fonte-codigo);
+}
+
+.por-modo {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.por-modo li {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 14px 16px;
+    border: 1px solid var(--linha);
+    border-radius: 8px;
+}
+
+.por-modo .nome-modo {
+    font-weight: 700;
+    font-size: 18px;
+}
+
+.por-modo .mult {
+    margin-left: 8px;
+    color: var(--texto-suave);
+    font: 500 14px var(--fonte-codigo);
+}
+
+.por-modo .conta {
+    font: 600 26px/1.1 var(--fonte-codigo);
+}
+
+.fase-do-perfil h3 {
+    margin: 0 0 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 18px;
+}
+
+.fase-do-perfil h3 .mono {
+    font-weight: 600;
+}
+
+.fase-do-perfil ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.fase-do-perfil li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto auto;
+    align-items: center;
+    gap: 6px 18px;
+    min-height: 46px;
+    border-top: 1px solid var(--linha);
+}
+
+.fase-do-perfil .modo-selo {
+    font-size: 13px;
+    padding: 1px 8px;
+    border: 1px solid var(--linha);
+    border-radius: 999px;
+    color: var(--texto-suave);
+}
+
+.fase-do-perfil .num {
+    font-family: var(--fonte-codigo);
+    text-align: right;
+    min-width: 64px;
+}
+
+.fase-do-perfil .sem-ponto {
+    color: var(--texto-suave);
+}
+
+/* ---------- preferências ---------- */
+
+.preferencias {
+    padding: 18px;
+    border: 1px solid var(--linha);
+    border-radius: 8px;
+    max-width: 560px;
+}
+
+@media (max-width: 640px) {
+    .placar h1 {
+        font-size: 30px;
+    }
+
+    .por-modo {
+        grid-template-columns: 1fr;
+    }
+
+    .tabela-placar .fita-col {
+        display: none;
+    }
+
+    .fase-do-perfil li {
+        grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .fase-do-perfil .modo-selo,
+    .fase-do-perfil .tempo {
+        display: none;
+    }
+}
+
+.placar h1 + p {
+    margin-top: 10px;
+}
