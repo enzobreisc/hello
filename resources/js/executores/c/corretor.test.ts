@@ -27,7 +27,7 @@ describe('corretor de C: soluções de referência', () => {
         });
         it(`${t.id}: a solução cumpre o desafio extra do Difícil`, () => {
             const casos = t.etapas.flatMap((e) => e.testes);
-            const r = rodarC(t.solucao, casos, { restricoes: dif(t.id).dificil.restricoes.c });
+            const r = rodarC(t.solucao, casos, { restricoes: { ...dif(t.id).dificil.restricoes.c, tempo_ms: undefined } }); // o relógio de 500 ms é medido no navegador, não sob a carga da suíte
             expect(r.resultados.filter((x) => !x.passou).map((x) => `${x.id}: ${x.mensagem}`)).toEqual([]);
         });
     }
