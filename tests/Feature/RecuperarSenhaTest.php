@@ -140,11 +140,14 @@ describe('esqueci a senha', function () {
         Mail::assertSent(EmailDeRecuperacao::class, SenhaController::LIMITE_POR_EMAIL);
     });
 
-    it('limite por IP: o 6º pedido em 15 minutos é recusado, exista ou não a conta', function () {
+    it('limite por IP: o 6º pedido em 15 minutos é recusado com erro no campo, exista ou não a conta', function () {
+        contaParaRecuperar('mais-uma@exemplo.com');
         foreach (range(1, SenhaController::LIMITE_POR_IP) as $i) {
             $this->post('/senha/esqueci', ['email' => "pessoa{$i}@exemplo.com"])->assertRedirect('/senha/esqueci');
         }
-        $this->post('/senha/esqueci', ['email' => 'mais-uma@exemplo.com'])->assertStatus(429);
+        $this->from('/senha/esqueci')->post('/senha/esqueci', ['email' => 'mais-uma@exemplo.com'])
+            ->assertRedirect('/senha/esqueci')->assertSessionHasErrors('email');
+        Mail::assertNothingSent();
     });
 
     it('a tela de nova senha nunca devolve e-mail nem dados da conta', function () {

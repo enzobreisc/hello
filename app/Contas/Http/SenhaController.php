@@ -8,6 +8,7 @@ use Illuminate\Cache\RateLimiter;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rules\Password;
+use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -16,7 +17,7 @@ use function Illuminate\Support\defer;
 /** "Esqueci a senha" e "Nova senha". Ver docs/contas.md. */
 class SenhaController
 {
-    /** Pedidos por IP em 15 minutos: passou disso, 429 (não depende de a conta existir). */
+    /** Pedidos por IP em 15 minutos: passou disso, erro no campo (não depende de a conta existir). */
     public const LIMITE_POR_IP = 5;
 
     /** E-mails por endereço em uma hora: passou disso, a resposta é a mesma, mas nada é enviado. */
@@ -40,7 +41,8 @@ class SenhaController
         if ($limitador->tooManyAttempts($chaveIp, self::LIMITE_POR_IP)) {
             $minutos = (int) ceil($limitador->availableIn($chaveIp) / 60);
 
-            return back()->withErrors(['email' => "Muitos pedidos deste aparelho. Tente de novo em {$minutos} min."])->setStatusCode(429);
+            // Como o limite do login do Laravel: erro no campo (302), que o Inertia mostra embaixo do e-mail.
+            throw ValidationException::withMessages(['email' => "Muitos pedidos deste aparelho. Tente de novo em {$minutos} min."]);
         }
         $limitador->hit($chaveIp, 15 * 60);
 
