@@ -1,0 +1,17 @@
+[
+ {
+  "id": "abertura-m1",
+  "tarefa": "abertura",
+  "etapa": null,
+  "tipo": "demanda",
+  "canal": "memorando",
+  "de": {
+   "id": "aristides",
+   "nome": "Aristides",
+   "papel": "chefe",
+   "cor": "#C9B27C"
+  },
+  "corpo": "Bem-vindo, {nome}.",
+  "hora": "09:00"
+ }
+]

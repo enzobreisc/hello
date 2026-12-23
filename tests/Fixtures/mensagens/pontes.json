@@ -1,0 +1,77 @@
+[
+ {
+  "id": "ponte_asm_sql-m1",
+  "tarefa": "ponte_asm_sql",
+  "etapa": null,
+  "tipo": "conversa",
+  "canal": "memorando",
+  "de": {
+   "id": "aristides",
+   "nome": "Aristides",
+   "papel": "chefe",
+   "cor": "#C9B27C"
+  },
+  "corpo": "x",
+  "hora": "09:00"
+ },
+ {
+  "id": "ponte_asm_sql-m2",
+  "tarefa": "ponte_asm_sql",
+  "etapa": null,
+  "tipo": "conversa",
+  "canal": "bilhete",
+  "de": {
+   "id": "aristides",
+   "nome": "Aristides",
+   "papel": "chefe",
+   "cor": "#C9B27C"
+  },
+  "corpo": "x",
+  "hora": "09:00"
+ },
+ {
+  "id": "ponte_asm_sql-m3",
+  "tarefa": "ponte_asm_sql",
+  "etapa": null,
+  "tipo": "conversa",
+  "canal": "mensageiro",
+  "de": {
+   "id": "aristides",
+   "nome": "Aristides",
+   "papel": "chefe",
+   "cor": "#C9B27C"
+  },
+  "corpo": "x",
+  "hora": "09:00"
+ },
+ {
+  "id": "ponte_asm_sql-m4",
+  "tarefa": "ponte_asm_sql",
+  "etapa": null,
+  "tipo": "conversa",
+  "canal": "email",
+  "de": {
+   "id": "aristides",
+   "nome": "Aristides",
+   "papel": "chefe",
+   "cor": "#C9B27C"
+  },
+  "corpo": "x",
+  "hora": "09:00"
+ },
+ {
+  "id": "ponte_sql_md-m1",
+  "tarefa": "ponte_sql_md",
+  "etapa": null,
+  "tipo": "conversa",
+  "canal": "email",
+  "de": {
+   "id": "aristides",
+   "nome": "Aristides",
+   "papel": "chefe",
+   "cor": "#C9B27C"
+  },
+  "corpo": "x",
+  "hora": "09:00"
+ }
+]
