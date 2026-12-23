@@ -94,6 +94,8 @@ class CorrigirTentativa
                         'modo' => $ganho['modo'] ?? $tentativa->modo,
                         'com_ajuda' => $ganho['com_ajuda'] ?? false,
                         'pontos' => $ganho['pontos'] ?? 0,
+                        // Corrigida no navegador: conta como progresso, não como ranking.
+                        'conta_no_ranking' => $tentativa->origem !== 'navegador',
                     ],
                 );
             }

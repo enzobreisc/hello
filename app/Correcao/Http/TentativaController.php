@@ -4,6 +4,8 @@ namespace App\Correcao\Http;
 
 use App\Correcao\CorretorComExemplo;
 use App\Correcao\CorrigirTentativa;
+use App\Correcao\Navegador\CorretorDoNavegador;
+use App\Correcao\Navegador\SeloDoNavegador;
 use App\Correcao\RegistroDeCorretores;
 use App\Correcao\SituacaoDaTentativa;
 use App\Correcao\Tentativa;
@@ -23,7 +25,7 @@ use Throwable;
 
 class TentativaController
 {
-    public function store(Request $request, string $tarefa, CatalogoDeTarefas $catalogo, RegistroDeCorretores $corretores, RotaDaJornada $rota, ProgressoDaFase $progresso, CalculadoraDoEstado $estados, CarregadorDeDificuldade $conteudos, ApresentadorDoModo $apresentador, EntregaDeMensagens $mesa): JsonResponse
+    public function store(Request $request, string $tarefa, CatalogoDeTarefas $catalogo, RegistroDeCorretores $corretores, RotaDaJornada $rota, ProgressoDaFase $progresso, CalculadoraDoEstado $estados, CarregadorDeDificuldade $conteudos, ApresentadorDoModo $apresentador, EntregaDeMensagens $mesa, SeloDoNavegador $selos): JsonResponse
     {
         $dados = $request->validate([
             'codigo' => ['required', 'string', 'max:20000'],
@@ -62,6 +64,38 @@ class TentativaController
             ], 422);
         }
 
+        // Fases que rodam no navegador (JavaScript, versão 2): o navegador manda o resultado de cada teste e o selo que
+        // recebeu com os casos. O servidor confere a forma e o selo; o resultado vale como progresso, nunca como ranking.
+        $extras = [];
+        if ($corretores->paraFase($definicao->fase) instanceof CorretorDoNavegador) {
+            $enviado = $request->validate([
+                'selo' => ['required', 'string', 'max:600'],
+                'resultados' => ['required', 'array', 'max:60'],
+                'resultados.*.id' => ['required', 'string', 'max:60'],
+                'resultados.*.passou' => ['required', 'boolean'],
+                'resultados.*.mensagem' => ['nullable', 'string', 'max:300'],
+                'desafio' => ['nullable', 'array'],
+                'desafio.passou' => ['required_with:desafio', 'boolean'],
+                'desafio.mensagens' => ['nullable', 'array', 'max:20'],
+                'desafio.mensagens.*' => ['string', 'max:300'],
+            ]);
+            $selo = $selos->validar($enviado['selo'], (int) $jogador->getAuthIdentifier(), $definicao->id, $definicao->versao);
+            // Selo falso, vencido ou de outra tarefa; ou Difícil sem o selo do Difícil (as restrições não foram carregadas).
+            if ($selo === null || ($estado->modo === Modo::Dificil && $selo['m'] !== Modo::Dificil->value)) {
+                return response()->json([
+                    'situacao' => 'selo_invalido',
+                    'mensagem' => 'Esta tentativa não tem um selo válido. Recarregue a página e tente de novo.',
+                ], 422);
+            }
+            $extras = [
+                'origem' => 'navegador',
+                'resultados_navegador' => [
+                    'resultados' => array_map(fn (array $r) => ['id' => $r['id'], 'passou' => (bool) $r['passou'], 'mensagem' => $r['mensagem'] ?? null], $enviado['resultados']),
+                    'desafio' => $enviado['desafio'] ?? null,
+                ],
+            ];
+        }
+
         // Reenvio com a mesma chave (clique duplo, ou duas requisições ao mesmo tempo) devolve a tentativa já criada.
         $tentativa = Tentativa::createOrFirst(
             ['chave' => $dados['chave']],
@@ -73,6 +107,7 @@ class TentativaController
                 'situacao' => SituacaoDaTentativa::Pendente,
                 'modo' => $estado->modo,
                 'etapa' => $estado->etapa,
+                ...$extras,
             ],
         );
 

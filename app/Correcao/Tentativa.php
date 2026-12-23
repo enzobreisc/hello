@@ -21,6 +21,8 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property Modo $modo
  * @property int $etapa
  * @property int $etapas_ok
+ * @property string $origem
+ * @property array<string, mixed>|null $resultados_navegador
  */
 class Tentativa extends Model
 {
@@ -29,15 +31,15 @@ class Tentativa extends Model
     protected $table = 'tentativas';
 
     /** @var array<string, mixed> */
-    protected $attributes = ['modo' => 'normal', 'etapa' => 1, 'etapas_ok' => 0];
+    protected $attributes = ['modo' => 'normal', 'etapa' => 1, 'etapas_ok' => 0, 'origem' => 'servidor'];
 
     /** @var list<string> */
-    protected $fillable = ['jogador_id', 'tarefa', 'tarefa_versao', 'chave', 'codigo', 'situacao', 'duracao_ms', 'modo', 'etapa', 'etapas_ok'];
+    protected $fillable = ['jogador_id', 'tarefa', 'tarefa_versao', 'chave', 'codigo', 'situacao', 'duracao_ms', 'modo', 'etapa', 'etapas_ok', 'origem', 'resultados_navegador'];
 
     /** @return array<string, mixed> */
     protected function casts(): array
     {
-        return ['situacao' => SituacaoDaTentativa::class, 'modo' => Modo::class];
+        return ['situacao' => SituacaoDaTentativa::class, 'modo' => Modo::class, 'resultados_navegador' => 'array'];
     }
 
     /** @return BelongsTo<Jogador, $this> */
