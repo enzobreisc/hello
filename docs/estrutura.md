@@ -119,6 +119,7 @@ A regra é tratar todo código, consulta ou texto de fora como hostil, e manter 
 | JavaScript, C ou PHP hostil | Roda no navegador de quem escreveu, nunca no servidor |
 | Texto que dá ordens ao agente | Conteúdo lido é só dado, as ferramentas têm lista fixa e nada sai do repositório de mentira |
 | Alguém gastando a cota de IA | Limite por jogador e por IP. Sem cartão cadastrado, não há cobrança possível |
+| Recuperar senha usada para descobrir ou tomar contas | Resposta idêntica exista ou não a conta, token de uso único guardado só como hash e com validade curta, limite por IP e por e-mail |
 
 Cada linha desta tabela vira um teste automatizado. Os ataques que passarem ficam na suíte para sempre.
 
