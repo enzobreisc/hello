@@ -1398,13 +1398,17 @@
         overflow: visible;
         padding: 0;
     }
+    /* Uma coluna e sem rolagem lateral: a pilha vira uma lista que rola para baixo. */
     .c85-pilha-lista {
-        flex-direction: row;
-        overflow-x: auto;
+        flex-direction: column;
+        overflow-x: hidden;
+        overflow-y: auto;
+        max-height: 220px;
         padding: 4px 4px 14px;
     }
     .c85-pilha-lista li {
-        flex: 0 0 230px;
+        flex: 0 0 auto;
+        min-width: 0;
     }
     .c85-form {
         grid-template-columns: 22px minmax(0, 1fr) 22px;

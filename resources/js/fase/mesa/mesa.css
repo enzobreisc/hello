@@ -20,10 +20,14 @@
     min-height: 0;
     display: flex;
     flex-direction: column;
+    /* O canal pode ser mais alto que a janela: a mesa rola, a página não. Folga no fim para os controles de canto. */
+    overflow-x: hidden;
+    overflow-y: auto;
+    padding-bottom: 72px;
 }
 
 .mesa-canal > * {
-    flex: 1;
+    flex: 1 0 auto;
     min-height: 0;
 }
 
