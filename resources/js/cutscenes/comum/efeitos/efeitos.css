@@ -1,0 +1,33 @@
+/* Luz pela hora do dia: uma tinta por cima do cenário, sem apagar o desenho. */
+.pp-luz-hora {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    mix-blend-mode: soft-light;
+    transition:
+        opacity 2.4s ease,
+        background-color 2.4s ease;
+}
+
+/* Paralaxe em camadas: o cenário anda pouco, o elenco mais, a frente mais ainda (em pixels do quadro). */
+.pp-palco[data-paralaxe] .pp-cena {
+    translate: calc(var(--plx-x, 0) * -6px) calc(var(--plx-y, 0) * -4px);
+}
+.pp-palco[data-paralaxe] .pp-elenco {
+    translate: calc(var(--plx-x, 0) * -11px) calc(var(--plx-y, 0) * -6px);
+}
+.pp-palco[data-paralaxe] .pp-frente {
+    translate: calc(var(--plx-x, 0) * -18px) calc(var(--plx-y, 0) * -9px);
+}
+
+/* Segurança dupla: mesmo carregado, o sistema pedindo menos movimento desliga tudo. */
+@media (prefers-reduced-motion: reduce) {
+    .pp-luz-hora {
+        display: none;
+    }
+    .pp-palco[data-paralaxe] .pp-cena,
+    .pp-palco[data-paralaxe] .pp-elenco,
+    .pp-palco[data-paralaxe] .pp-frente {
+        translate: none;
+    }
+}

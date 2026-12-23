@@ -1,8 +1,11 @@
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 
 import '../../tema/fontes.css';
 import { apertar, Elenco, focoDoPlano, distribuir, pontosNoQuadro, useConversa, type Lugares, type PontoNaTela } from './conversa';
 import './estagio.css';
+
+// Luz da hora e paralaxe: pacote à parte, pedido só quando o movimento não está reduzido.
+const EfeitosDeCena = lazy(() => import('./efeitos/EfeitosDeCena'));
 import { casar, luzDaEmocao, type Reacoes } from './reacoes';
 import { useSomLigado } from './som';
 import { ambienteDoTexto, deixaDoTexto, som, type Ambiente, type Deixa } from './somFinal';
@@ -102,6 +105,8 @@ export interface EstagioProps {
     lugares?: Lugares;
     /** SVG por cima das pessoas da conversa (o dev de costas, a borda da mesa), em coordenadas do quadro. */
     frente?: ReactNode;
+    /** A hora da cena (0 a 24): tinge a luz do cenário. Desligada com movimento reduzido, como a paralaxe. */
+    hora?: number | null;
 }
 
 export default function Estagio({
@@ -121,6 +126,7 @@ export default function Estagio({
     raizRef,
     calmo = false,
     lugares: lugaresDoPalco,
+    hora = null,
     frente,
 }: EstagioProps) {
     const { ref, caixa } = useEscala(reagir);
@@ -283,6 +289,11 @@ export default function Estagio({
                 <div ref={balao} className="pp-interjeicao" aria-hidden="true" data-preso={estiloInterjeicao ? '' : undefined} style={estiloInterjeicao}>
                     {reacoes?.interjeicao}
                 </div>
+                {!reduzir && reagir ? (
+                    <Suspense fallback={null}>
+                        <EfeitosDeCena palco={ref} hora={hora} />
+                    </Suspense>
+                ) : null}
                 <div
                     className="pp-apagar"
                     aria-hidden="true"
