@@ -21,6 +21,8 @@ export const Notificacao: ComponentType<NotificacaoProps> = ({ mensagem: m, redu
             titulo: `Nova mensagem de ${m.de.nome}`,
             texto: m.assunto ?? resumo(semCabecalhoDoPapo(m.corpo), 80),
             reduzirMovimento,
+            // Na página, quem decide quando o aviso sai é a própria página (AvisoDaMesa), que pausa com mouse e foco.
+            duracao: 0,
             onAbrir: () => onAbrir(m.id),
             onFechar: () => onFechar?.(),
         }),

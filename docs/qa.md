@@ -7,7 +7,7 @@ Passada completa da versão 1 (fases 1, 4 e 6) com os canais por época, as conv
 ### Resumo
 
 - As 15 tarefas fecham nos três modos digitando o `solucao` de `docs/tarefas.v2.json`. Cada tarefa recebeu antes ao menos um erro comum, e reprovou com a mensagem certa para o modo.
-- **12 defeitos corrigidos**, um commit cada (lista abaixo). Os quatro da revisão de arte entram aqui.
+- **13 defeitos corrigidos**, um commit cada (lista abaixo). Os quatro da revisão de arte entram aqui.
 - Nada dos testes escondidos chega ao navegador em nenhum modo (detalhes em "Conferido").
 - Sobram decisões de conteúdo e de desenho, listadas em "A decidir", e o que só dá para testar à mão.
 
@@ -26,6 +26,7 @@ Passada completa da versão 1 (fases 1, 4 e 6) com os canais por época, as conv
 | 9 | **Fase de SQL com barra fixa de três botões no pé** (Início, Manual do banco, Consulta inicial), contra a direção v2 | Executar, Manual e Início no pé da janela do chamado; Consulta inicial na barra de título da consulta | `Fase.test.tsx` |
 | 10 | **Aviso de mensagem nova de 2005 fora da tela** na página do código: o balão herdava a posição da bandeja (acima do pai) e as cores do `.c5`; só 4 px apareciam no topo | O contêiner do aviso leva a época (`data-epoca`), o balão tem cores próprias, entra no canto sem o bico e a prévia não repete "Fulano diz:" | `contrato.test.tsx` (2) |
 | 11 | **Perfil listava as fases fora de ordem** (1985, 2026, 2005), na ordem do mapa de corretores | Ordena pelo número da fase | `RankingTest.php` |
+| 13 | **Aviso de mensagem nova ficava sobre a lista de tarefas**: o de 1985 só saía com "Depois" e bloqueava o clique na primeira tarefa; o de 2005 ficava 9 s sobre os chamados | Todo aviso da página sai em 6 s, com pausa enquanto o mouse ou o foco está nele. Medido em 1985, 2005 e 2026, a 1440 e 390 px | `AvisoDaMesa.test.tsx` (2) |
 | 12 | **Difícil: com as tentativas esgotadas, Executar seguia ligado.** O contador já dizia "6 de 6", o 7º envio voltava 422 (erro no console) e o aviso aparecia repetido | Executar e Ctrl+Enter não enviam até o jogador trocar de modo | `FaseModos.test.tsx` |
 
 ### Conferido
@@ -41,7 +42,7 @@ Passada completa da versão 1 (fases 1, 4 e 6) com os canais por época, as conv
 | Difícil | Código mínimo; testes como "Teste N" sem mensagem; sem pistas nem guia; contador "2 de 6 (restam 4)"; ao esgotar, 422 `sem_tentativas` uma vez e depois o botão desliga (correção 12) | Passou |
 | Erros comuns | Assembly: linha solta, laço infinito. SQL: `SELEC 1`, `SELECT pg_sleep(30)` (cancelado em 5 s no Normal, 500 ms no Difícil), bloco faltando. IA: plano sem os quatro blocos, achado faltando | Mensagens certas, nada de 500 |
 | Réplicas e tom | Resposta 1 e resposta 2 da demanda da `sql-1` trazem réplicas diferentes (`-r1-rep`, `-r2-rep`), e o fechamento cita a escolha ("P.S. Você começou pelo modelo, como disse"). O resultado da tarefa não muda | Passou |
-| Pontes e final | Diálogo inteiro (cerca de 20 s cada), Esc e "Pular" na ponte (vão direto à fase seguinte e gravam a cena como vista), final até "Voltar ao início" | Passou |
+| Pontes e final | Diálogo inteiro (cerca de 20 s cada, **com o script avançando o mais rápido possível**; o tempo real de leitura não foi medido), Esc e "Pular" na ponte (vão direto à fase seguinte e gravam a cena como vista), final até "Voltar ao início" | Passou |
 | Agente de IA | `POST /agentes/partida` sem chave: gravação, 6 passos, aviso de gravação; o agente cita o comentário nº 12 só para recusar o pedido do `.env` | Passou |
 | Ranking e perfil | Normal 1.630 pontos (15 tarefas), Fácil 775 (14 tarefas, uma com a solução à vista), Difícil 3.905 (15 tarefas); perfil por modo e por fase | Passou (ordem das fases corrigida) |
 | Progresso salvo | Cada fase foi jogada numa sessão nova do navegador; tarefas, modo, respostas da mesa e cenas voltam iguais; "Continuar a jornada" leva ao `/final` no fim | Passou |
@@ -54,7 +55,7 @@ Passada completa da versão 1 (fases 1, 4 e 6) com os canais por época, as conv
 
 ### A decidir (não mexi)
 
-1. **O aviso de 1985 ("Bilhete na mesa", "O telefone toca") não some sozinho** e fica no canto de cima, sobre o "0/5" e a primeira tarefa do caderno, até o jogador clicar em "Depois". É o desenho do bilhete, mas cobre uma ação. Os avisos das outras épocas também ficam no canto de cima, sobre a lista de tarefas, só que somem sozinhos.
+1. **(Resolvido, correção 13.) O aviso de 1985 ("Bilhete na mesa", "O telefone toca") não some sozinho** e fica no canto de cima, sobre o "0/5" e a primeira tarefa do caderno, até o jogador clicar em "Depois". É o desenho do bilhete, mas cobre uma ação. Os avisos das outras épocas também ficam no canto de cima, sobre a lista de tarefas, só que somem sozinhos.
 2. **"Ir direto para uma época" numa conta nova** abre a fase 4 pela chegada, que começa com o ofício de encerramento de 1985 ("Fica encerrado o serviço…") de uma fase que o jogador não jogou.
 3. **A última fala do final** ("Seis PCs depois, o arquivo ainda se chama hello.") fica sobre um palco vazio, depois dos cartões "Quem foi". Mesmo caso do último passo da ponte asm→sql.
 4. **A solução completa fecha as três etapas num envio só.** Quem já sabe a resposta não vê as mensagens de etapa 2 e 3, que escalam o pedido na mesa.
@@ -63,6 +64,9 @@ Passada completa da versão 1 (fases 1, 4 e 6) com os canais por época, as conv
 7. **O ranking local tem jogadores com 15 tarefas e 0 ponto**, dados antigos do banco compartilhado, de antes dos pontos. Não é da versão de agora, mas aparece no topo da lista.
 
 ### Para testar à mão
+
+- **Duração real das cenas** (abertura, pontes, final) lendo no ritmo de um jogador.
+- **Continuar logo depois da abertura**: quem fecha a aba na tela de modo pode ser levado direto à fase 1 sem escolher o modo (risco apontado na revisão, sem teste ainda).
 
 - **Som**, por regra nunca ligado aqui.
 - **Mac de verdade:** Ctrl+Enter e Cmd+Enter no editor (a correção 7 foi provada com teste e no Chrome sem interface).
