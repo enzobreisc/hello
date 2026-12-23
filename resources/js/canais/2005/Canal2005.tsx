@@ -25,6 +25,8 @@ import './canal2005.css';
 export const TEMPO_DIGITANDO = 1600;
 /** Duração da sacudida de "chamar atenção" (ou do piscar, com movimento reduzido). */
 export const TEMPO_SACUDIDA = 700;
+/** O balão da bandeja fica pouco: ele sobe no canto onde o Papo mostra as respostas. */
+export const TEMPO_DO_BALAO = 5000;
 
 type QualJanela = 'correio' | 'contatos' | 'conversa';
 
@@ -89,6 +91,8 @@ export default function Canal2005(props: CanalProps) {
     // A fase pode recriar a lista a cada render: os efeitos leem a lista daqui e só reagem quando o id muda.
     const mensagensRef = useRef(mensagens);
     mensagensRef.current = mensagens;
+    const ativaRef = useRef(ativaId);
+    ativaRef.current = ativaId;
     const ativaExiste = ativaId ? mensagens.some((m) => m.id === ativaId) : false;
     const novaExiste = novaId ? mensagens.some((m) => m.id === novaId) : false;
 
@@ -133,7 +137,8 @@ export default function Canal2005(props: CanalProps) {
                     }
                 }, TEMPO_DIGITANDO),
             );
-        } else {
+        } else if (!(programa === 'correio' && nova.id === ativaRef.current)) {
+            // E-mail que o jogo já abriu na frente dispensa o balão: ele só cobriria as respostas do Papo.
             setAviso(nova.id);
             if (programa === 'celular') {
                 setCelularChegando(true);
@@ -186,6 +191,10 @@ export default function Canal2005(props: CanalProps) {
 
     const ativarJanela = (qual: QualJanela) => {
         setJanela(qual);
+        // Mexer no Papo dispensa o balão, que sobe bem em cima das respostas.
+        if (qual !== 'correio') {
+            setAviso(null);
+        }
         // Olhar a conversa aberta é ler o que chegou nela.
         if (qual === 'conversa' && contatoId) {
             naoLidasDoContato(contatoId).forEach((m) => onAbrir(m.id));
@@ -356,6 +365,7 @@ export default function Canal2005(props: CanalProps) {
                                     titulo={tituloDoAviso(mensagemDoAviso)}
                                     texto={mensagemDoAviso.assunto ?? textoPuro(mensagemDoAviso.corpo)}
                                     reduzirMovimento={reduzirMovimento}
+                                    duracao={TEMPO_DO_BALAO}
                                     onFechar={() => setAviso(null)}
                                     onAbrir={() => {
                                         const p = programaDe(mensagemDoAviso);

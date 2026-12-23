@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import type { CanalProps, MensagemDeTarefa } from '../tipos';
-import Canal2005, { TEMPO_DIGITANDO, TEMPO_SACUDIDA } from './Canal2005';
+import Canal2005, { TEMPO_DIGITANDO, TEMPO_DO_BALAO, TEMPO_SACUDIDA } from './Canal2005';
 import { CONVERSA_SQL1, CONVERSA_SQL2, CONVERSA_SQL4 } from './fixtures';
 
 afterEach(() => {
@@ -257,6 +257,27 @@ describe('Canal de 2005: avisos e celular', () => {
         expect(balao).toHaveTextContent('PEDIDO 4471');
         fireEvent.click(within(balao).getByRole('button', { name: /Clique para abrir/ }));
         expect(onAbrir).toHaveBeenCalledWith('sql4-m1');
+        expect(screen.queryByText('Novo e-mail de Seu Arlindo')).toBeNull();
+    });
+
+    it('e-mail que já chega aberto na frente não sobe balão (ele cobriria as respostas do Papo)', () => {
+        montar({ mensagens: CONVERSA_SQL4.slice(0, 1), novaId: 'sql4-m1', ativaId: 'sql4-m1' });
+        expect(screen.queryByText('Novo e-mail de Seu Arlindo')).toBeNull();
+        expect(screen.getByRole('heading', { name: /PEDIDO 4471/ })).toBeInTheDocument();
+    });
+
+    it('o balão some em poucos segundos e assim que o jogador mexe no Papo', () => {
+        vi.useFakeTimers();
+        const primeiro = montar({ mensagens: CONVERSA_SQL4.slice(0, 1), novaId: 'sql4-m1' });
+        expect(screen.getByText('Novo e-mail de Seu Arlindo')).toBeInTheDocument();
+        act(() => vi.advanceTimersByTime(TEMPO_DO_BALAO));
+        expect(screen.queryByText('Novo e-mail de Seu Arlindo')).toBeNull();
+        expect(TEMPO_DO_BALAO).toBeLessThanOrEqual(5000);
+        primeiro.unmount();
+
+        montar({ mensagens: CONVERSA_SQL4.slice(0, 1), novaId: 'sql4-m1' });
+        expect(screen.getByText('Novo e-mail de Seu Arlindo')).toBeInTheDocument();
+        fireEvent.click(screen.getByRole('button', { name: /^Papo/ }));
         expect(screen.queryByText('Novo e-mail de Seu Arlindo')).toBeNull();
     });
 
