@@ -9,8 +9,8 @@ Cada época termina e começa com uma **cena de diálogo**, no estilo de convers
 | Arquivo | Anos | Tarefa que o jogador acabou de resolver | Gancho |
 | --- | --- | --- | --- |
 | `abertura.json` | 1984 → 1985 | nenhuma (o jogo começa) | `asm-1` |
-| `viagem1.json` | 1985 → 1989 | `asm-4` Fatorial recursivo | `c-1` |
-| `viagem2.json` | 1989 → 2000 | `c-4` Dois erros de memória | `php-1` |
+| `viagem1.json` | 1985 → 1989 | `asm-5` O fechamento do festival (chefe) | `c-1` |
+| `viagem2.json` | 1989 → 2000 | `c-5` A apuração das urnas (chefe) | `php-1` |
 | `viagem3.json` | 2000 → 2005 | `php-5` O portal do cliente (chefe) | `sql-1` |
 | `viagem4.json` | 2005 → 2015 | `sql-5` A liquidação do Dia dos Namorados (chefe) | `js-1` |
 | `viagem5.json` | 2015 → 2026 | `js-5` A busca de pessoas, às 18h (chefe) | `md-1` |
@@ -129,9 +129,9 @@ O script sai com código 1 se houver erro. Ele confere:
 
 - **Versão 1 do jogo:** resolvida pelas duas pontes. Falta ligar o jogo ao caminho certo: na versão 1, `abertura` → `ponte_asm_sql` → `ponte_sql_md` → `final`; na versão 2, `abertura` → `viagem1` … `viagem5` → `final`.
 - **Datas do chefe sql-5 na rota da versão 2:** o chefe fala de junho de 2005 (Dia dos Namorados), e as pontes se encaixam nisso (chegada em maio, saída em 13 de junho). `viagem3` chega em maio de 2005 e `viagem4` sai em 12 de junho de 2005, com o chefe `sql-5`.
-- **Chefes na rota da versão 2:** `viagem1` e `viagem2` ainda citam as tarefas `-4` (`asm-4`, `c-4`) como a última resolvida; `viagem3` a `viagem5` e as pontes já citam os chefes.
+- **Chefes na rota da versão 2:** todas as viagens e as pontes citam os chefes (`asm-5`, `c-5`, `php-5`, `sql-5`, `js-5`). `viagem1` sai em 16/12/1985, às 17:58, e chega em 6/11/1989; `viagem2` sai em 21/12/1989, às 19:30, e chega em 14/8/2000.
 - **Fatos que ficaram de fora por falta de fonte conferida**: data exata de lançamento de Windows 98, Node.js, React e Chrome; detalhes comerciais da bolha das pontocom no Brasil (a fala "a bolha estourou" da `viagem3` é cenário, sem anotação); início do ADSL (Speedy); BBS no Brasil antes de 1989; preços de época. O pulso único de madrugada está na `viagem2` porque a frase de 2000 do protótipo o cita; a fonte (Idec) documenta a regra, mas não o ano em que começou. Quando houver fonte, entram como `anotacoes_historicas` do tipo `preco` ou `fato`.
-- **Fatos com fonte única ou secundária**, a revisar antes de publicar: as datas do Orkut (as fontes divergem em alguns dias: 22 ou 24 de janeiro de 2004). Foram resolvidos com segunda fonte: o EDLIN (Wikipédia, `Edlin` e `86-DOS`: escrito por Tim Paterson em 1980 para o 86-DOS), o MySQL 5.0 (Betanews e eWeek: estável em 24 de outubro de 2005), o Patinho Feio (USP e Wikipédia) e o fim do Orkut (Google, 30 de setembro de 2014). Edson Fregni e a ligação com a Scopus saíram do texto porque nenhuma segunda fonte confirmou. Tim Paterson, Kernighan, Torvalds, Lerdorf, Eich, Resig e Weizenbaum estão com `vivo: null`: só se afirma fato público e neutro.
+- **Fatos com fonte única ou secundária**, a revisar antes de publicar: as datas do Orkut (as fontes divergem: 22 ou 24 de janeiro de 2004; o jogo usa 22, como a Wikipédia em inglês, e registra a divergência em `docs/historia.md`, seção 14). Foram resolvidos com segunda fonte: o EDLIN (Wikipédia, `Edlin` e `86-DOS`: escrito por Tim Paterson em 1980 para o 86-DOS), o MySQL 5.0 (Betanews e eWeek: estável em 24 de outubro de 2005), o Patinho Feio (USP e Wikipédia) e o fim do Orkut (Google, 30 de setembro de 2014). Edson Fregni e a ligação com a Scopus saíram do texto porque nenhuma segunda fonte confirmou. Tim Paterson, Kernighan, Torvalds, Lerdorf, Eich, Resig e Weizenbaum estão com `vivo: null`: só se afirma fato público e neutro.
 - **Gírias de época** (`giria`) não entraram nas anotações porque não achei fonte para elas; ficaram só como cor nos diálogos (bordões fictícios, "torpedo", "empréstimo afetivo", "ponto-com").
 - **Nomes e locais fictícios** (Dona Marlene, Rubão, o coworking etc.) não precisam de fonte, mas conferem com o cenário (loja virtual em 2005, BBS e provedor em 2000, coworking em 2015).
 - Os `emocao`, `efeito` e `midia` são sugestões para os animadores; os nomes podem mudar sem afetar o texto.
@@ -149,11 +149,11 @@ Os fatos de época foram checados em 22 de dezembro de 2026 com pesquisa na web.
 - <https://betanews.com/2005/10/25/mysql-5-0-ready-for-primetime>: viagem3/a2
 - <https://blog.ansi.org/ansi/origin-ansi-c-iso-c/>: viagem1/a2
 - <https://cacm.acm.org/?p=911>: abertura/dijkstra
-- <https://canaltech.com.br/redes-sociais/15-anos-do-orkut-a-rede-social-que-ensinou-a-uma-geracao-o-que-e-a-internet-131441/>: viagem3/a3, ponte_asm_sql/a4
 - <https://en.wikipedia.com/wiki/C_Programming_Language>: viagem1/kernighan
 - <https://en.wikipedia.com/wiki/FISL>: viagem3/a4
 - <https://en.wikipedia.org/wiki/%22Hello,_World!%22_program>: viagem1/a5, final/a1, final/a2, final/a3, final/kernighan, final/ritchie
 - <https://en.wikipedia.org/wiki/1985_in_Brazil>: abertura/a3, ponte_asm_sql/a1
+- <https://en.wikipedia.org/wiki/1989_Brazilian_presidential_election>: viagem1/a8
 - <https://en.wikipedia.org/wiki/86-DOS>: viagem1/paterson
 - <https://en.wikipedia.org/wiki/CBBS>: viagem2/a1
 - <https://en.wikipedia.org/wiki/Edlin>: viagem1/a6
