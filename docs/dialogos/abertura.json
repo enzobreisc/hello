@@ -78,21 +78,12 @@
       "cena": "saida",
       "falante": "narracao",
       "emocao": "neutro",
-      "texto": "São Paulo, fim de 1984. Você sabe um programa inteiro de cor e não tem máquina nenhuma. Ele mora no caderno.",
+      "texto": "São Paulo, fim de 1984. Você sabe um programa inteiro de cor e não tem máquina. Ele mora no caderno.",
       "acao": "Vitrine de uma loja de componentes. Um nariz marca o vidro.",
       "efeito": {
         "tipo": "som",
         "valor": "radinho de pilha ao fundo, vendedor gritando preço de resistor"
       },
-      "vai_para": "s02"
-    },
-    {
-      "id": "s02",
-      "cena": "saida",
-      "falante": "tadeu",
-      "emocao": "animado",
-      "texto": "Olha ele de novo! Esse nariz já deixou o vidro todo embaçado, freguês!",
-      "acao": "Seu Tadeu passa o pano no vidro, sem pressa nenhuma.",
       "vai_para": "s03"
     },
     {
@@ -100,37 +91,7 @@
       "cena": "saida",
       "falante": "tadeu",
       "emocao": "brincalhao",
-      "texto": "Aquele ali é XT nacional. Dois drives, tela verde, teclado que estala. Custa o que eu nem tenho coragem de falar em voz alta.",
-      "vai_para": "s04"
-    },
-    {
-      "id": "s04",
-      "cena": "saida",
-      "falante": "voce",
-      "emocao": "curioso",
-      "texto": "Eu só queria saber se roda o que eu tenho no caderno.",
-      "acao": "Tira do bolso um caderno espiral todo amassado.",
-      "vai_para": "s05"
-    },
-    {
-      "id": "s05",
-      "cena": "saida",
-      "falante": "tadeu",
-      "emocao": "surpreso",
-      "texto": "Programa em CADERNO? Isso aqui é computador, não receita de bolo!",
-      "efeito": {
-        "tipo": "interjeicao",
-        "valor": "!?"
-      },
-      "vai_para": "s06"
-    },
-    {
-      "id": "s06",
-      "cena": "saida",
-      "falante": "tadeu",
-      "emocao": "brincalhao",
-      "texto": "Escuta: máquina estrangeira não entra mais, a lei de outubro fechou o mercado. Quem tem uma, ganhou de um primo. Tá no estoque. Quase.",
-      "acao": "Baixa a voz e olha para os lados.",
+      "texto": "Aquele XT nacional custa o que eu nem tenho coragem de falar. E estrangeiro nem entra mais: a lei de outubro fechou o mercado.",
       "vai_para": "esc1"
     },
     {
@@ -138,7 +99,7 @@
       "cena": "saida",
       "falante": "tadeu",
       "emocao": "curioso",
-      "texto": "Então? Vai levar o quê, freguês?",
+      "texto": "Então, freguês? Vai levar o quê?",
       "escolhas": [
         {
           "texto": "Só um lugar pra rodar meu caderno. Sem pressa.",
@@ -147,14 +108,6 @@
             "valor": "caloroso"
           },
           "vai_para": "s08a"
-        },
-        {
-          "texto": "Esse primo aí... é contrabando?",
-          "efeito": {
-            "tipo": "tom",
-            "valor": "seco"
-          },
-          "vai_para": "s08b"
         },
         {
           "texto": "Me vende o vidro, então. Já tem meu nariz.",
@@ -172,16 +125,6 @@
       "falante": "tadeu",
       "emocao": "sincero",
       "texto": "Sem pressa é o melhor preço que eu tenho. Aparece sábado, que eu guardo um banquinho.",
-      "acao": "Sorri de lado e bate no balcão duas vezes.",
-      "vai_para": "s09"
-    },
-    {
-      "id": "s08b",
-      "cena": "saida",
-      "falante": "tadeu",
-      "emocao": "irritado",
-      "texto": "Contrabando é palavra feia, freguês. Eu chamo de logística criativa.",
-      "acao": "Ajeita o colarinho, ofendidíssimo.",
       "vai_para": "s09"
     },
     {
@@ -201,28 +144,11 @@
       "cena": "saida",
       "falante": "narracao",
       "emocao": "neutro",
-      "texto": "A porta da loja range. Entra uma mulher de óculos grossos, com um caderno ainda mais surrado que o seu.",
+      "texto": "A porta range. Entra uma mulher de óculos grossos, com um caderno mais surrado que o seu.",
       "efeito": {
         "tipo": "som",
         "valor": "sininho da porta"
       },
-      "vai_para": "s10"
-    },
-    {
-      "id": "s10",
-      "cena": "saida",
-      "falante": "dalva",
-      "emocao": "serio",
-      "texto": "Tadeu. Dez capacitores. E a nota fiscal, que eu anoto.",
-      "acao": "Abre o caderno e escreve sem olhar para ele.",
-      "vai_para": "s11"
-    },
-    {
-      "id": "s11",
-      "cena": "saida",
-      "falante": "tadeu",
-      "emocao": "cansado",
-      "texto": "Dona Dalva, a nota sai sozinha, a senhora não precisa...",
       "vai_para": "s12"
     },
     {
@@ -230,28 +156,11 @@
       "cena": "saida",
       "falante": "dalva",
       "emocao": "serio",
-      "texto": "Anotou? Então existe. Não anotou, não aconteceu.",
+      "texto": "Dez capacitores, Tadeu. E a nota fiscal, que eu anoto. Anotou? Então existe. Não anotou, não aconteceu.",
       "efeito": {
         "tipo": "pausa",
         "valor": "um segundo de silêncio"
       },
-      "vai_para": "s13"
-    },
-    {
-      "id": "s13",
-      "cena": "saida",
-      "falante": "dalva",
-      "emocao": "curioso",
-      "texto": "Isso no seu caderno é Assembly? Quem ensinou?",
-      "acao": "Inclina a cabeça sobre a sua página, sem pedir licença.",
-      "vai_para": "s14"
-    },
-    {
-      "id": "s14",
-      "cena": "saida",
-      "falante": "voce",
-      "emocao": "envergonhado",
-      "texto": "Ninguém. Copiei de revista e fui entendendo.",
       "vai_para": "s15"
     },
     {
@@ -259,37 +168,12 @@
       "cena": "saida",
       "falante": "dalva",
       "emocao": "surpreso",
-      "texto": "Copiou, entendeu e ainda anotou o que cada registrador guarda na margem.",
+      "texto": "Isso no seu caderno é Assembly? Copiou, entendeu e ainda anotou cada registrador na margem. Em você eu confio. Que perigo.",
       "acao": "Passa o dedo, linha por linha.",
       "efeito": {
         "tipo": "zoom",
         "valor": "na margem do caderno"
       },
-      "vai_para": "s16"
-    },
-    {
-      "id": "s16",
-      "cena": "saida",
-      "falante": "dalva",
-      "emocao": "orgulhoso",
-      "texto": "Não confio em quem não anota. Em você eu confio. Que perigo.",
-      "vai_para": "s17"
-    },
-    {
-      "id": "s17",
-      "cena": "saida",
-      "falante": "dalva",
-      "emocao": "serio",
-      "texto": "Meu departamento comprou um XT nacional. Está no plástico há uma semana, porque ninguém sabe o que fazer com ele.",
-      "vai_para": "s18"
-    },
-    {
-      "id": "s18",
-      "cena": "saida",
-      "falante": "tadeu",
-      "emocao": "orgulhoso",
-      "texto": "Plástico-bolha. Quem vendeu fui eu!",
-      "acao": "Estufa o peito.",
       "vai_para": "s19"
     },
     {
@@ -297,7 +181,7 @@
       "cena": "saida",
       "falante": "dalva",
       "emocao": "serio",
-      "texto": "Quarta, dia 16, oito horas. Traga o caderno. Só o caderno.",
+      "texto": "Meu departamento comprou um XT nacional e ninguém sabe usar. Quarta, dia 16, oito horas. Traga o caderno.",
       "acao": "Fecha o seu caderno com um estalo. A conversa acabou.",
       "efeito": {
         "tipo": "camera",
@@ -310,7 +194,7 @@
       "cena": "chegada",
       "falante": "narracao",
       "emocao": "neutro",
-      "texto": "Quarta-feira, 16 de janeiro de 1985. Laboratório do departamento, oito da manhã. A máquina ainda cheira a plástico novo.",
+      "texto": "Quarta, 16 de janeiro de 1985, oito da manhã. O laboratório cheira a plástico novo.",
       "efeito": {
         "tipo": "som",
         "valor": "no rádio, o Rock in Rio chiando; entre uma banda e outra, o locutor repete a notícia de ontem: o colégio eleitoral escolheu o novo presidente"
@@ -322,62 +206,7 @@
       "cena": "chegada",
       "falante": "naldo",
       "emocao": "animado",
-      "texto": "Chegou a professora! Ontem elegem presidente, hoje tem Rock in Rio no rádio, e eu aqui com um XT. Que semana, gente!",
-      "acao": "Digita sem olhar a tela, com a revista aberta ao lado.",
-      "vai_para": "c03"
-    },
-    {
-      "id": "c03",
-      "cena": "chegada",
-      "falante": "dalva",
-      "emocao": "serio",
-      "texto": "Naldo. O que é isso na mesa?",
-      "acao": "Aponta a revista com a caneta.",
-      "vai_para": "c04"
-    },
-    {
-      "id": "c04",
-      "cena": "chegada",
-      "falante": "naldo",
-      "emocao": "envergonhado",
-      "texto": "A listagem da Micro Sistemas. Duzentas linhas. Eu digito, eu confiro, eu erro duas. Sempre duas.",
-      "vai_para": "c05"
-    },
-    {
-      "id": "c05",
-      "cena": "chegada",
-      "falante": "dalva",
-      "emocao": "serio",
-      "texto": "Anotou os erros?",
-      "vai_para": "c06"
-    },
-    {
-      "id": "c06",
-      "cena": "chegada",
-      "falante": "naldo",
-      "emocao": "envergonhado",
-      "texto": "...Anotei.",
-      "efeito": {
-        "tipo": "interjeicao",
-        "valor": "..."
-      },
-      "vai_para": "c07"
-    },
-    {
-      "id": "c07",
-      "cena": "chegada",
-      "falante": "dalva",
-      "emocao": "serio",
-      "texto": "Naldo, você já leu Dijkstra?",
-      "acao": "Levanta uma sobrancelha.",
-      "vai_para": "c08"
-    },
-    {
-      "id": "c08",
-      "cena": "chegada",
-      "falante": "naldo",
-      "emocao": "surpreso",
-      "texto": "Quem?",
+      "texto": "Chegou a professora! Hoje tem Rock in Rio no rádio e eu aqui com um XT. Que semana, gente!",
       "vai_para": "c09"
     },
     {
@@ -385,47 +214,10 @@
       "cena": "chegada",
       "falante": "dalva",
       "emocao": "irritado",
-      "texto": "Anote o nome. Uma carta de 1968 sobre o GOTO. Eu mostro depois, quando você conseguir ficar três linhas sem pular.",
+      "texto": "Naldo, anote o nome Dijkstra: uma carta de 1968 contra o GOTO. Eu mostro quando você ficar três linhas sem pular.",
       "efeito": {
         "tipo": "tremer",
         "valor": "a caneta bate na mesa"
-      },
-      "vai_para": "c10"
-    },
-    {
-      "id": "c10",
-      "cena": "chegada",
-      "falante": "naldo",
-      "emocao": "brincalhao",
-      "texto": "Mas, professora, é Assembly. Tudo aqui é salto!",
-      "acao": "Abre os braços para a tela.",
-      "vai_para": "c11"
-    },
-    {
-      "id": "c11",
-      "cena": "chegada",
-      "falante": "dalva",
-      "emocao": "serio",
-      "texto": "Por isso mesmo. Anote.",
-      "vai_para": "c11b"
-    },
-    {
-      "id": "c11b",
-      "cena": "chegada",
-      "falante": "naldo",
-      "emocao": "curioso",
-      "texto": "E o montador, professora? Alguém teve que ensinar a máquina a traduzir!",
-      "vai_para": "c11c"
-    },
-    {
-      "id": "c11c",
-      "cena": "chegada",
-      "falante": "dalva",
-      "emocao": "orgulhoso",
-      "texto": "Anote outro nome: Grace Hopper. Em 1952, a equipe dela fez o A-0, que traduzia notação matemática em código de máquina. Respeite a fila.",
-      "efeito": {
-        "tipo": "zoom",
-        "valor": "no caderno"
       },
       "vai_para": "c12"
     },
@@ -434,23 +226,10 @@
       "cena": "chegada",
       "falante": "narracao",
       "emocao": "neutro",
-      "texto": "Você liga a máquina. Ventoinha. Estalo. Um cursor verde acende no escuro.",
+      "texto": "Você liga a máquina. Ventoinha, estalo. Um cursor verde acende no escuro: A>_",
       "efeito": {
         "tipo": "som",
         "valor": "ventoinha, estalo de relé, bipe curto"
-      },
-      "vai_para": "c13"
-    },
-    {
-      "id": "c13",
-      "cena": "chegada",
-      "falante": "hello",
-      "emocao": "neutro",
-      "texto": "A>_",
-      "acao": "O cursor pisca, esperando.",
-      "efeito": {
-        "tipo": "piscar",
-        "valor": "cursor"
       },
       "vai_para": "c14"
     },
@@ -465,26 +244,6 @@
         "tipo": "interjeicao",
         "valor": "!!"
       },
-      "vai_para": "c15"
-    },
-    {
-      "id": "c15",
-      "cena": "chegada",
-      "falante": "naldo",
-      "emocao": "panico",
-      "texto": "Professora, a máquina escreveu sozinha!",
-      "efeito": {
-        "tipo": "tremer",
-        "valor": "a mesa inteira"
-      },
-      "vai_para": "c16"
-    },
-    {
-      "id": "c16",
-      "cena": "chegada",
-      "falante": "dalva",
-      "emocao": "serio",
-      "texto": "Anote.",
       "vai_para": "c17"
     },
     {
@@ -494,55 +253,6 @@
       "emocao": "orgulhoso",
       "texto": "MEMÓRIA: 256K. IMPRESSIONANTE, NÉ?",
       "acao": "O cursor sobe e desce, vaidoso.",
-      "vai_para": "c18"
-    },
-    {
-      "id": "c18",
-      "cena": "chegada",
-      "falante": "dalva",
-      "emocao": "pensativo",
-      "texto": "O meu caderno tem noventa e seis folhas. Não me impressionei.",
-      "vai_para": "c19"
-    },
-    {
-      "id": "c19",
-      "cena": "chegada",
-      "falante": "naldo",
-      "emocao": "brincalhao",
-      "texto": "O Tadeu vendeu a máquina com bordão incluso. Ele não avisou.",
-      "efeito": {
-        "tipo": "camera",
-        "valor": "enquadra os dois lado a lado"
-      },
-      "vai_para": "c19b"
-    },
-    {
-      "id": "c19b",
-      "cena": "chegada",
-      "falante": "dalva",
-      "emocao": "pensativo",
-      "texto": "Esta máquina também não veio do nada. Em 1972, uns alunos da Poli montaram o Patinho Feio, um computador feito inteiro aqui.",
-      "vai_para": "c19c"
-    },
-    {
-      "id": "c19c",
-      "cena": "chegada",
-      "falante": "naldo",
-      "emocao": "surpreso",
-      "texto": "Então o Brasil faz computador?",
-      "efeito": {
-        "tipo": "interjeicao",
-        "valor": "!"
-      },
-      "vai_para": "c19d"
-    },
-    {
-      "id": "c19d",
-      "cena": "chegada",
-      "falante": "dalva",
-      "emocao": "serio",
-      "texto": "Faz. E agora precisa de quem programe. Anote.",
-      "acao": "Fecha o caderno com delicadeza, pela primeira vez.",
       "vai_para": "esc2"
     },
     {
@@ -588,7 +298,7 @@
         "tipo": "interjeicao",
         "valor": "!!"
       },
-      "vai_para": "c22"
+      "vai_para": "c23"
     },
     {
       "id": "c21b",
@@ -597,7 +307,7 @@
       "emocao": "triste",
       "texto": "EXECUTO. MAS CONSTA QUE FUI EDUCADO.",
       "acao": "O cursor encolhe.",
-      "vai_para": "c22"
+      "vai_para": "c23"
     },
     {
       "id": "c21c",
@@ -609,15 +319,6 @@
         "tipo": "zoom",
         "valor": "na tela"
       },
-      "vai_para": "c22"
-    },
-    {
-      "id": "c22",
-      "cena": "chegada",
-      "falante": "dalva",
-      "emocao": "serio",
-      "texto": "Ele não fala. Ele imprime. Eu anoto o que ele imprime.",
-      "acao": "Abre o caderno e escreve a data.",
       "vai_para": "c23"
     },
     {
@@ -625,28 +326,7 @@
       "cena": "chegada",
       "falante": "dalva",
       "emocao": "serio",
-      "texto": "Missão de hoje: somar uma lista de números em AX. No EDLIN, no MASM, no DEBUG, na unha. Sem calculadora.",
-      "vai_para": "c24"
-    },
-    {
-      "id": "c24",
-      "cena": "chegada",
-      "falante": "naldo",
-      "emocao": "animado",
-      "texto": "Fácil! LOOP, soma, pronto!",
-      "acao": "Pose de quem já ganhou.",
-      "vai_para": "c25"
-    },
-    {
-      "id": "c25",
-      "cena": "chegada",
-      "falante": "dalva",
-      "emocao": "serio",
-      "texto": "Qualquer tamanho. Até lista vazia.",
-      "efeito": {
-        "tipo": "zoom",
-        "valor": "no rosto dela"
-      },
+      "texto": "Missão de hoje: somar uma lista de números em AX. Na unha, sem calculadora. Qualquer tamanho, até lista vazia.",
       "vai_para": "c26"
     },
     {
@@ -654,7 +334,7 @@
       "cena": "chegada",
       "falante": "hello",
       "emocao": "panico",
-      "texto": "LISTA VAZIA??? E O CX?? O LOOP TIRA 1 ANTES DE TESTAR!! SE O CX FOR ZERO, ELE REPETE SESSENTA E CINCO MIL VEZES!!",
+      "texto": "LISTA VAZIA??? O LOOP TIRA 1 ANTES DE TESTAR! SE CX FOR ZERO, REPETE SESSENTA E CINCO MIL VEZES!!",
       "efeito": {
         "tipo": "tremer",
         "valor": "a tela inteira"
@@ -666,80 +346,9 @@
       "cena": "chegada",
       "falante": "dalva",
       "emocao": "orgulhoso",
-      "texto": "É por isso que a gente anota o que a máquina sente. Existe uma instrução para esse caso: JCXZ. Guarde.",
+      "texto": "Por isso a gente anota o que a máquina sente. Existe uma instrução para esse caso: JCXZ. Guarde.",
       "acao": "Escreve JCXZ em letras grandes no caderno.",
       "ref_tarefa": "asm-1",
-      "vai_para": "esc3"
-    },
-    {
-      "id": "esc3",
-      "cena": "chegada",
-      "falante": "dalva",
-      "emocao": "serio",
-      "texto": "Então? Vai com tudo ou vai com cuidado?",
-      "escolhas": [
-        {
-          "texto": "Eu resolvo antes do almoço.",
-          "efeito": {
-            "tipo": "tom",
-            "valor": "confiante"
-          },
-          "vai_para": "c29a"
-        },
-        {
-          "texto": "E se eu errar?",
-          "efeito": {
-            "tipo": "tom",
-            "valor": "humilde"
-          },
-          "vai_para": "c29b"
-        },
-        {
-          "texto": "Posso ver a listagem antes?",
-          "efeito": {
-            "tipo": "tom",
-            "valor": "curioso"
-          },
-          "vai_para": "c29c"
-        }
-      ]
-    },
-    {
-      "id": "c29a",
-      "cena": "chegada",
-      "falante": "naldo",
-      "emocao": "brincalhao",
-      "texto": "Ele disse 'antes do almoço'. Anota, professora!",
-      "vai_para": "c30"
-    },
-    {
-      "id": "c29b",
-      "cena": "chegada",
-      "falante": "dalva",
-      "emocao": "sincero",
-      "texto": "Então anote o erro. É o que sobra para quem vem depois.",
-      "acao": "Pela primeira vez, quase sorri.",
-      "vai_para": "c30"
-    },
-    {
-      "id": "c29c",
-      "cena": "chegada",
-      "falante": "naldo",
-      "emocao": "animado",
-      "texto": "Pode! Só não confia nos meus dedos, que erram duas.",
-      "acao": "Empurra a revista pela mesa.",
-      "vai_para": "c30"
-    },
-    {
-      "id": "c30",
-      "cena": "chegada",
-      "falante": "hello",
-      "emocao": "animado",
-      "texto": "A>_ ... PRONTO. QUANDO VOCÊ QUISER.",
-      "efeito": {
-        "tipo": "piscar",
-        "valor": "cursor"
-      },
       "vai_para": "q1"
     },
     {
@@ -747,19 +356,9 @@
       "cena": "cartoes",
       "falante": "narracao",
       "emocao": "neutro",
-      "texto": "Quem foi: Edsger W. Dijkstra (carta de 1968). Autor da carta 'Go To Statement Considered Harmful', publicada em março de 1968 na Communications of the ACM, que defendia tirar o go to das linguagens de alto nível.",
+      "texto": "Quem foi: Edsger W. Dijkstra (carta de 1968). Defendeu tirar o go to das linguagens de alto nível.",
       "cartao": "dijkstra",
       "midia": "capa_de_livro",
-      "vai_para": "q2"
-    },
-    {
-      "id": "q2",
-      "cena": "cartoes",
-      "falante": "narracao",
-      "emocao": "neutro",
-      "texto": "Quem foi: Grace Murray Hopper (1906–1992). Matemática e oficial da Marinha dos EUA. Sua equipe criou o sistema A-0, de 1952, que traduzia notação matemática em código de máquina.",
-      "cartao": "hopper",
-      "midia": "silhueta",
       "vai_para": "fim"
     },
     {
@@ -792,25 +391,8 @@
       "fonte": "https://cacm.acm.org/?p=911",
       "vivo": null,
       "nos": [
-        "c07",
         "c09",
         "q1"
-      ]
-    },
-    {
-      "id": "hopper",
-      "nome": "Grace Murray Hopper",
-      "aliases": [
-        "Grace Hopper",
-        "Hopper"
-      ],
-      "anos": "1906–1992",
-      "contribuicao": "Matemática e oficial da Marinha dos EUA. Sua equipe criou o sistema A-0, de 1952, que traduzia notação matemática em código de máquina.",
-      "fonte": "https://history.navy.mil/research/histories/biographies-list/bios-h/hopper-grace.html",
-      "vivo": false,
-      "nos": [
-        "c11c",
-        "q2"
       ]
     }
   ],
@@ -822,17 +404,7 @@
       "fato": "A Lei 7.232, de 29 de outubro de 1984, criou a Política Nacional de Informática e permitiu limitar a venda de produtos de informática por reserva de mercado.",
       "fonte": "https://planalto.gov.br/ccivil_03/leis/L7232.htm",
       "nos": [
-        "s06"
-      ]
-    },
-    {
-      "id": "a2",
-      "tipo": "cultura",
-      "ano": 1981,
-      "fato": "A revista Micro Sistemas, de 1981, se apresentava como a primeira publicação brasileira dedicada a micros; o número 3 diz que os primeiros micros nacionais foram postos à venda em meados de 1981.",
-      "fonte": "https://archive.org/download/microsistemas/MicroSistemas003_text.pdf",
-      "nos": [
-        "c04"
+        "s03"
       ]
     },
     {
@@ -853,28 +425,7 @@
       "fato": "Entre 1984 e 1985 a Itautec lançou uma linha PC/XT compatível com a da IBM; a Scopus já anunciava o Nexus 1600 como compatível com o IBM PC, e uma revista de agosto de 1984 testou o Link 727, também compatível. O XT nacional já existia quando a cena acontece.",
       "fonte": "https://www.tecmundo.com.br/mercado/138482-historia-itautec-gigante-bancos-pcs-video.htm",
       "nos": [
-        "s03",
-        "s17"
-      ]
-    },
-    {
-      "id": "a7",
-      "tipo": "ferramenta",
-      "ano": 1985,
-      "fato": "Anúncios da Micro Sistemas de setembro de 1985 mostram o Nexus 1600 e micros da Scopus como compatíveis com o IBM-PC.",
-      "fonte": "https://archive.org/download/microsistemas/MicroSistemas048_text.pdf",
-      "nos": [
-        "c19b"
-      ]
-    },
-    {
-      "id": "a5",
-      "tipo": "fato",
-      "ano": 1972,
-      "fato": "O Patinho Feio, minicomputador de 8 bits feito por alunos da Escola Politécnica da USP, foi inaugurado em 24 de julho de 1972 (a Wikipédia e a Poli-USP concordam).",
-      "fonte": "https://pcs.usp.br/blog/2022/09/26/poli-usp-comemora-os-50-anos-do-patinho-feio-primeiro-computador-brasileiro",
-      "nos": [
-        "c19b"
+        "s03"
       ]
     },
     {

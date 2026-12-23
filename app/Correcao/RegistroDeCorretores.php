@@ -2,6 +2,7 @@
 
 namespace App\Correcao;
 
+use App\Dificuldade\Restricoes;
 use Illuminate\Contracts\Container\Container;
 
 /** Escolhe o corretor de uma fase pelo mapa em config('hello.corretores'). */
@@ -9,13 +10,19 @@ class RegistroDeCorretores
 {
     public function __construct(private readonly Container $container) {}
 
-    public function paraFase(int $fase): ?Corretor
+    public function paraFase(int $fase, ?Restricoes $restricoes = null): ?Corretor
     {
         /** @var array<int, class-string<Corretor>> $mapa */
         $mapa = config('hello.corretores', []);
 
         $classe = $mapa[$fase] ?? null;
 
-        return $classe === null ? null : $this->container->make($classe);
+        if ($classe === null) {
+            return null;
+        }
+
+        $corretor = $this->container->make($classe);
+
+        return $restricoes !== null && $corretor instanceof CorretorRestringivel ? $corretor->comRestricoes($restricoes) : $corretor;
     }
 }

@@ -85,7 +85,7 @@ function Saida({ evento, reduzir }: { evento: PalcoProps['evento']; reduzir: boo
     const r = useReacao(evento, MAPA_SAIDA);
     useLaco('ventilador');
     const no = r.no;
-    const fechou = passou(no, 's10');
+    const fechou = passou(no, 's11');
     const deuDisquete = passou(no, 's08');
     const t = telaDoHello(r, CONSERTO, '640k', false);
     return (

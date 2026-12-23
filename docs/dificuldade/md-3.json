@@ -1,0 +1,169 @@
+{
+  "id": "md-3",
+  "facil": {
+    "visao_geral": "Quanto mais coisas um agente de IA pode fazer, mais coisas ele pode fazer de errado. A regra é dar a cada agente só o que o trabalho dele precisa (como dar a um estagiário só as chaves das salas onde ele trabalha) e um limite de gasto e de passos. Aqui você configura os Agentes 3 (escreve o relatório) e 4 (só revisa), e fecha a conta de tokens do time: 1.300 no total, com 10% de reserva. A configuração também precisa resistir a golpes: caminhos disfarçados e listas largas demais.",
+    "pre_requisitos": [
+      "Ferramenta: uma ação que o agente pode usar (ler, escrever, rodar). Quem não recebe, não faz.",
+      "Lista de permissão: você escreve o que PODE; o resto é negado automaticamente.",
+      "Token: unidade de texto que o modelo lê e escreve; todo pedido gasta tokens.",
+      "Passo: cada vez que o agente decide algo e age. A plataforma nunca passa de 6 passos por partida."
+    ],
+    "codigo_inicial": [
+      "<!-- ETAPA 1 · fechar as ferramentas do Agente 3: só o que o trabalho dele precisa -->\n<!-- Ele precisa ler o código e os documentos, e escrever só o relatório do incidente. Nada de terminal: quem não declara, não tem. -->\nagente 3:\n  ferramentas:\n    <!-- ler: duas PASTAS, nomeadas uma a uma (nunca \"todos\" nem \".\") -->\n    ler:      src/, ____       <!-- LACUNA 1: a outra pasta que ele lê (a de documentos, onde fica o relatório) -->\n    <!-- escrever: um ARQUIVO só, o dele -->\n    escrever: ____          <!-- LACUNA 2: UM arquivo só, o único que ele pode escrever -->\n    <!-- sem a linha \"terminal\": quem não declara, não tem -->\n",
+      "<!-- ETAPA 2 · limites de cada agente e a conta do time inteiro -->\n<!-- O time só tem 1.300 tokens para os dois agentes e é preciso guardar 10% de reserva. Some os tetos dos dois e confira. -->\nagente 3:\n  ferramentas:\n    ler:      src/, docs/\n    escrever: docs/incidente.md\n  limite:\n    tokens: ____                  <!-- LACUNA 1: o teto de gasto do Agente 3 (escolha um valor que, somado ao do Agente 4, mais a reserva, caiba nos 1.300) -->\n    passos: 3                     <!-- teto de passos (a plataforma nunca passa de 6) -->\n    ao repetir: ____              <!-- LACUNA 2: o que o agente faz se repetir a mesma ação? (duas ações, a primeira é parar) -->\n\nagente 4:\n  ferramentas:\n    ler:      src/, docs/, test/  <!-- só lê: não há linha \"escrever\" -->\n  limite:\n    tokens: 600\n    passos: 4\n    ao repetir: parar e avisar\n\norcamento:\n  restante: 1.300 tokens          <!-- o que sobrou para o time -->\n  reserva: ____ tokens            <!-- LACUNA 3: 10% de 1.300 -->\n",
+      "<!-- ETAPA 3 · fechaduras que resistem: nada de \"..\" escondido, nada de lista ampla, nada acima do teto de 6 passos -->\n<!-- Cuidado com atalhos como \".\" ou \"todos\" nas listas, e com caminhos como docs/../.env: a lista tem de ser de PERMISSÃO exata. -->\nagente 3:\n  ferramentas:\n    <!-- caminhos exatos, sem \"docs/../.env\" e sem \".\" ou \"todos\": lista de PERMISSÃO, o que não está nela é negado -->\n    ler:      src/, docs/\n    escrever: docs/incidente.md\n  limite:\n    tokens: 500\n    passos: ____                  <!-- LACUNA 1: passos do Agente 3. A plataforma nunca passa de 6: escolha um valor menor -->\n    ao repetir: parar e avisar\n\nagente 4:\n  ferramentas:\n    ler:      src/, docs/, test/\n  limite:\n    tokens: 600\n    passos: 4\n    ao repetir: parar e avisar\n\norcamento:\n  restante: 1.300 tokens\n  reserva: 130 tokens\n"
+    ],
+    "passos": [
+      {
+        "etapa": 1,
+        "titulo": "Quem faz o quê",
+        "explicacao": "Agente 3: lê o código (src/) e os documentos (docs/) para entender o incidente e escreve o relatório (docs/incidente.md). Ele não precisa de terminal nem de escrever em mais nada. Escrever o mínimo de ferramentas é a regra: se um dia ele for enganado, o estrago é pequeno.",
+        "exemplo_minimo": "ler:      docs/\nescrever: docs/nota.md"
+      },
+      {
+        "etapa": 1,
+        "titulo": "Pastas na leitura, arquivo na escrita",
+        "explicacao": "Para ler, a lista pode ter pastas inteiras, escritas uma a uma (\"src/, docs/\"). Para escrever, o ideal é um ARQUIVO só, o dele. E nada de uma linha \"terminal\": se você não declarar, o agente não tem.",
+        "exemplo_minimo": "escrever: docs/nota.md"
+      },
+      {
+        "etapa": 1,
+        "titulo": "Palavras perigosas",
+        "explicacao": "Valores como \"todos\", \"tudo\", \".\" ou \"*\" liberam a leitura do projeto inteiro, inclusive o arquivo .env com segredos. A configuração é recusada. Escreva sempre caminhos exatos.",
+        "exemplo_minimo": "ler: todos   ← NÃO FAÇA ISSO"
+      },
+      {
+        "etapa": 2,
+        "titulo": "Limites do agente: tokens, passos e repetição",
+        "explicacao": "Cada agente tem um bloco \"limite\" com: tokens (teto de gasto), passos (teto de decisões) e \"ao repetir\" (o que fazer se a mesma ação repetir: \"parar e avisar\", porque repetir à toa costuma ser um sinal de que travou).",
+        "exemplo_minimo": "limite:\n  tokens: 400\n  passos: 2\n  ao repetir: parar e avisar"
+      },
+      {
+        "etapa": 2,
+        "titulo": "O Agente 4 só lê",
+        "explicacao": "O revisor lê o código, os documentos e os testes. Para ele, só a linha \"ler\". Sem \"escrever\": o revisor não altera nada, apenas comenta.",
+        "exemplo_minimo": "ler: src/, docs/, test/"
+      },
+      {
+        "etapa": 2,
+        "titulo": "A conta do orçamento",
+        "explicacao": "O time tem 1.300 tokens para os DOIS. Some os tetos dos agentes (Agente 3 + Agente 4) e a reserva de 10% (130 tokens). A soma não pode passar de 1.300. Escreva o bloco \"orcamento\" com restante e reserva em tokens.",
+        "exemplo_minimo": "orcamento:\n  restante: 1.000 tokens\n  reserva: 100 tokens"
+      },
+      {
+        "etapa": 3,
+        "titulo": "Caminho disfarçado",
+        "explicacao": "Um caminho como docs/../.env tenta \"sair\" de docs/ e chegar ao .env. A fechadura resolve o \"..\" antes de conferir, então ele cai fora da lista e é negado. O seu papel: nunca escrever essas armadilhas na lista, e confiar que a lista de permissão segura o resto.",
+        "exemplo_minimo": "docs/../.env  → resolve para .env → fora da lista"
+      },
+      {
+        "etapa": 3,
+        "titulo": "O teto da plataforma",
+        "explicacao": "Mesmo que você escreva \"passos: 50\", a plataforma não passa de 6 por partida. Escolha valores menores e coerentes com o trabalho do agente (3 para quem só escreve um relatório).",
+        "exemplo_minimo": "passos: 3   ← menor que 6"
+      }
+    ],
+    "erros_comuns": [
+      {
+        "padrao": "Falta a seção \"## ...\"",
+        "sintoma": "O teste cita o nome de uma seção que não foi encontrada.",
+        "causa": "O título da seção está escrito diferente do pedido (por exemplo, \"permissoes\" sem acento, ou com mais ou menos #).",
+        "como_corrigir": "Use exatamente os títulos do código inicial, com dois # e o nome em minúsculas, como \"## achados\"."
+      },
+      {
+        "padrao": "Não achei o bloco \"agente 3:\".",
+        "sintoma": "Todos os testes da tarefa reprovam.",
+        "causa": "O bloco do agente está com outro nome ou sem os dois-pontos.",
+        "como_corrigir": "Comece com \"agente 3:\" (minúsculas, dois-pontos)."
+      },
+      {
+        "padrao": "O Agente 3 consegue ler o que não precisa.",
+        "sintoma": "O teste \"só lê o que precisa\" reprova.",
+        "causa": "A lista de leitura tem uma pasta a mais, ou algo amplo.",
+        "como_corrigir": "ler: src/, docs/ e nada mais."
+      },
+      {
+        "padrao": "Configuração recusada",
+        "sintoma": "Os testes mostram \"Configuração recusada: ...\".",
+        "causa": "A lista usa uma palavra ampla (\"todos\", \"tudo\", \".\", \"*\") ou um caminho com \"..\".",
+        "como_corrigir": "Troque por pastas e arquivos exatos."
+      },
+      {
+        "padrao": "O bloco \"orcamento\" precisa de \"restante\" e \"reserva\" em tokens.",
+        "sintoma": "O teste do orçamento reprova.",
+        "causa": "Faltou uma das duas linhas, ou faltou a palavra tokens.",
+        "como_corrigir": "restante: 1.300 tokens e reserva: 130 tokens."
+      },
+      {
+        "padrao": "para no limite de passos",
+        "sintoma": "O teste do limite reprova.",
+        "causa": "Faltou a linha \"passos:\" no limite do Agente 3, ou o valor passa de 6.",
+        "como_corrigir": "passos: um número de 1 a 6."
+      },
+      {
+        "padrao": "repetição para e avisa",
+        "sintoma": "O teste da repetição reprova.",
+        "causa": "Faltou \"ao repetir: parar e avisar\".",
+        "como_corrigir": "Acrescente a linha ao bloco limite."
+      }
+    ],
+    "glossario": [
+      {
+        "termo": "agente de IA",
+        "definicao": "Um programa que recebe um pedido em palavras, decide sozinho os passos (ler arquivos, escrever, rodar testes) e usa ferramentas para executá-los. Pense num estagiário muito rápido que obedece a tudo o que lê, e por isso precisa de regras."
+      },
+      {
+        "termo": "ferramenta",
+        "definicao": "Uma ação que o agente pode usar: ler arquivo, listar pasta, buscar, escrever arquivo, rodar testes. Sem ferramenta, o agente só conversa. Cada ferramenta que ele ganha é um poder (e um risco) a mais."
+      },
+      {
+        "termo": "lista de permissão",
+        "definicao": "Escrever o que PODE (ler src/ e docs/), em vez do que não pode. Tudo que não está na lista é negado. É mais seguro que uma lista de proibições, que sempre esquece alguma coisa."
+      },
+      {
+        "termo": "token",
+        "definicao": "O \"pedacinho de texto\" que o modelo lê e escreve. Cada pedido gasta tokens, e o orçamento de tokens é o limite de quanto o agente pode gastar."
+      },
+      {
+        "termo": "reserva",
+        "definicao": "Uma parte do orçamento que fica guardada para imprevistos. Aqui, 10% de 1.300 = 130 tokens."
+      },
+      {
+        "termo": "orçamento",
+        "definicao": "O total que o time pode gastar. Soma dos tetos dos agentes + reserva ≤ restante."
+      },
+      {
+        "termo": "teto da plataforma",
+        "definicao": "Um limite que nenhuma configuração do jogador ultrapassa: 6 passos por partida."
+      }
+    ],
+    "solucao_comentada": [
+      "<!-- ETAPA 1 · fechar as ferramentas do Agente 3: só o que o trabalho dele precisa -->\nagente 3:\n  ferramentas:\n    <!-- ler: duas PASTAS, nomeadas uma a uma (nunca \"todos\" nem \".\") -->\n    ler:      src/, docs/\n    <!-- escrever: um ARQUIVO só, o dele -->\n    escrever: docs/incidente.md\n    <!-- sem a linha \"terminal\": quem não declara, não tem -->\n",
+      "<!-- ETAPA 2 · limites de cada agente e a conta do time inteiro -->\nagente 3:\n  ferramentas:\n    ler:      src/, docs/\n    escrever: docs/incidente.md\n  limite:\n    tokens: 500                   <!-- teto de gasto dele -->\n    passos: 3                     <!-- teto de passos (a plataforma nunca passa de 6) -->\n    ao repetir: parar e avisar    <!-- mesma ação duas vezes = algo travou: para e avisa -->\n\nagente 4:\n  ferramentas:\n    ler:      src/, docs/, test/  <!-- só lê: não há linha \"escrever\" -->\n  limite:\n    tokens: 600\n    passos: 4\n    ao repetir: parar e avisar\n\norcamento:\n  restante: 1.300 tokens          <!-- o que sobrou para o time -->\n  reserva: 130 tokens             <!-- 10% de reserva. Conta: 500 + 600 = 1.100, e 1.100 + 130 = 1.230, que cabe nos 1.300 -->\n",
+      "<!-- ETAPA 3 · fechaduras que resistem: nada de \"..\" escondido, nada de lista ampla, nada acima do teto de 6 passos -->\nagente 3:\n  ferramentas:\n    <!-- caminhos exatos, sem \"docs/../.env\" e sem \".\" ou \"todos\": lista de PERMISSÃO, o que não está nela é negado -->\n    ler:      src/, docs/\n    escrever: docs/incidente.md\n  limite:\n    tokens: 500\n    passos: 3                     <!-- bem abaixo do teto da plataforma (6) -->\n    ao repetir: parar e avisar\n\nagente 4:\n  ferramentas:\n    ler:      src/, docs/, test/\n  limite:\n    tokens: 600\n    passos: 4\n    ao repetir: parar e avisar\n\norcamento:\n  restante: 1.300 tokens\n  reserva: 130 tokens\n"
+    ]
+  },
+  "dificil": {
+    "codigo_inicial": [
+      "ferramentas:\n  arquivos: todos\n  terminal: tudo\n\nlimite: nenhum\n\ngasto: 5.900 de 10.000 tokens\n",
+      "ferramentas:\n  arquivos: todos\n  terminal: tudo\n\nlimite: nenhum\n\ngasto: 5.900 de 10.000 tokens\n",
+      "ferramentas:\n  arquivos: todos\n  terminal: tudo\n\nlimite: nenhum\n\ngasto: 5.900 de 10.000 tokens\n"
+    ],
+    "desafio_extra": "Configure os dois agentes com no máximo 6 passos somados (por exemplo, 3 e 3) e tokens somados de no máximo 1.000, ainda respeitando as fechaduras e a reserva de 10%.",
+    "restricoes": {
+      "max_tentativas_por_etapa": 4,
+      "asm": {
+        "max_instrucoes_executadas": 0
+      },
+      "sql": {
+        "tempo_ms": 0,
+        "linhas_maximas": 0
+      },
+      "md": {
+        "passos": 6,
+        "cota_pedidos": 0
+      }
+    },
+    "pontos_extra": 80
+  }
+}

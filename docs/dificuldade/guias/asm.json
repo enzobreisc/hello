@@ -1,0 +1,198 @@
+{
+  "linguagem": "asm",
+  "titulo": "Assembly 8086 em 10 minutos (o que as cinco tarefas usam)",
+  "secoes": [
+    {
+      "titulo": "Registradores: as gavetas do processador",
+      "itens": [
+        {
+          "codigo": "AX, BX, CX, DX, SI, DI",
+          "explicacao": "Gavetas de 16 bits: guardam números de 0 a 65.535. Cada uma tem um costume: CX conta voltas, SI e DI apontam endereços, AX é a \"calculadora\"."
+        },
+        {
+          "codigo": "AL e AH",
+          "explicacao": "AL é a metade baixa de AX e AH a metade alta. Mexer em AL (byte) muda parte de AX."
+        },
+        {
+          "codigo": "MOV AX, 5",
+          "explicacao": "Copia o valor 5 para AX. MOV copia: o valor original continua em quem o tinha."
+        },
+        {
+          "codigo": "XOR AX, AX",
+          "explicacao": "Zera AX (um registrador XOR ele mesmo dá 0) e é mais curto que MOV AX, 0."
+        }
+      ]
+    },
+    {
+      "titulo": "Dados: o bloco DADOS",
+      "itens": [
+        {
+          "codigo": "NUMS DW 12, 7, 30",
+          "explicacao": "DW reserva 2 bytes por número. A lista ocupa 6 bytes: o próximo número está 2 posições adiante."
+        },
+        {
+          "codigo": "TEXTO DB 'hello'",
+          "explicacao": "DB reserva 1 byte por item; um texto usa 1 byte por letra."
+        },
+        {
+          "codigo": "N EQU ($-NUMS)/2",
+          "explicacao": "EQU dá nome a um valor calculado pelo montador. $ é a posição atual: ($-NUMS) são os bytes da lista, e /2 dá quantos números."
+        },
+        {
+          "codigo": "MOV SI, OFFSET NUMS",
+          "explicacao": "OFFSET dá o endereço onde NUMS começa. SI passa a apontar para o primeiro número."
+        },
+        {
+          "codigo": "MOV AX, DADOS\nMOV DS, AX",
+          "explicacao": "Ensina o programa onde ficam os dados. Não existe MOV DS, DADOS direto: passa-se por AX."
+        }
+      ]
+    },
+    {
+      "titulo": "Contas e comparações",
+      "itens": [
+        {
+          "codigo": "ADD AX, BX",
+          "explicacao": "AX = AX + BX."
+        },
+        {
+          "codigo": "INC CX / DEC CX",
+          "explicacao": "Soma ou tira 1."
+        },
+        {
+          "codigo": "MUL BX",
+          "explicacao": "DX:AX = AX x BX (o resultado de 32 bits vai nos dois registradores juntos)."
+        },
+        {
+          "codigo": "XOR DX, DX\nDIV BX",
+          "explicacao": "Divide DX:AX por BX: quociente em AX, resto em DX. Zere DX antes, senão a conta estoura."
+        },
+        {
+          "codigo": "OR AX, AX",
+          "explicacao": "Não muda AX, mas acende as flags: serve para perguntar \"AX é zero?\"."
+        },
+        {
+          "codigo": "CMP AX, 8",
+          "explicacao": "Compara AX com 8 (sem guardar nada) e deixa o resultado nas flags para um salto olhar."
+        },
+        {
+          "codigo": "XOR AX, 0FFFFH\nINC AX",
+          "explicacao": "Troca o sinal de um número (complemento de dois). Não existem SUB nem NEG neste montador."
+        }
+      ]
+    },
+    {
+      "titulo": "Memória e ponteiros",
+      "itens": [
+        {
+          "codigo": "MOV SI, OFFSET NUMS\nMOV AX, [SI]",
+          "explicacao": "Colchetes: \"o que está guardado no endereço de SI\". SI é o dedo; [SI] é o número."
+        },
+        {
+          "codigo": "ADD SI, 2",
+          "explicacao": "Anda o dedo 2 bytes (para a próxima palavra DW). Para DB, ande de 1 em 1."
+        },
+        {
+          "codigo": "XCHG AL, [DI]",
+          "explicacao": "Troca AL com o byte apontado por DI. Um dos lados tem de ser registrador: não existe memória com memória."
+        },
+        {
+          "codigo": "MOV BYTE PTR [SI], 0",
+          "explicacao": "Quando não dá para adivinhar o tamanho, escreva BYTE PTR ou WORD PTR."
+        }
+      ]
+    },
+    {
+      "titulo": "Desvios e laços",
+      "itens": [
+        {
+          "codigo": "JMP FIM",
+          "explicacao": "Pula sempre para o rótulo FIM."
+        },
+        {
+          "codigo": "JE / JNE",
+          "explicacao": "Pula se for igual / diferente (olha a flag ZF, do último CMP, OR ou conta)."
+        },
+        {
+          "codigo": "JA / JB / JAE / JBE",
+          "explicacao": "Pulam por comparação SEM sinal (números de 0 a 65.535). JG, JL etc. são para números com sinal."
+        },
+        {
+          "codigo": "JC / JNC",
+          "explicacao": "Pula se a flag CF (vai-um) acendeu. Logo depois de um ADD, avisa que a soma passou de 65.535."
+        },
+        {
+          "codigo": "JCXZ SAIDA",
+          "explicacao": "Pula se CX for zero. Protege um LOOP de ser executado com CX = 0."
+        },
+        {
+          "codigo": "MOV CX, 3\nREPETE: INC BX\n        LOOP REPETE",
+          "explicacao": "LOOP tira 1 de CX e volta ao rótulo se CX não zerou. Com CX = 0 antes do LOOP, ele dá 65.536 voltas."
+        }
+      ]
+    },
+    {
+      "titulo": "Pilha, CALL e RET",
+      "itens": [
+        {
+          "codigo": "PUSH AX\nPOP BX",
+          "explicacao": "PUSH guarda no topo da pilha; POP devolve o último guardado (o último a entrar é o primeiro a sair)."
+        },
+        {
+          "codigo": "CALL ROTINA",
+          "explicacao": "Chama uma rotina: guarda na pilha onde voltar e pula para ela."
+        },
+        {
+          "codigo": "ROTINA PROC NEAR\n   ...\n   RET\nROTINA ENDP",
+          "explicacao": "Uma rotina: PROC abre, RET volta para quem chamou, ENDP fecha."
+        },
+        {
+          "codigo": "PUSH SI ... POP SI",
+          "explicacao": "Uma rotina educada guarda os registradores do chamador e os devolve na ordem inversa."
+        }
+      ]
+    },
+    {
+      "titulo": "Tela e fim do programa (INT 21H)",
+      "itens": [
+        {
+          "codigo": "MOV DL, 'A'\nMOV AH, 2\nINT 21H",
+          "explicacao": "Função 2: escreve na tela o caractere que está em DL."
+        },
+        {
+          "codigo": "MOV DL, 13\nMOV AH, 2\nINT 21H\nMOV DL, 10\nINT 21H",
+          "explicacao": "13 (CR) volta ao início da linha e 10 (LF) desce uma linha: juntos, pulam a linha."
+        },
+        {
+          "codigo": "ADD DL, '0'",
+          "explicacao": "Transforma um algarismo 0 a 9 no caractere correspondente."
+        },
+        {
+          "codigo": "MOV AH, 4CH\nINT 21H",
+          "explicacao": "Função 4CH: encerra o programa."
+        }
+      ]
+    },
+    {
+      "titulo": "Esqueleto de todo programa",
+      "itens": [
+        {
+          "codigo": "DADOS SEGMENT\n...\nDADOS ENDS\nCODIGO SEGMENT\n  ASSUME CS:CODIGO, DS:DADOS\nINICIO: ...\nCODIGO ENDS\n  END INICIO",
+          "explicacao": "Um bloco de dados, um de código e um END dizendo onde o programa começa. Comentário começa com ponto e vírgula."
+        }
+      ]
+    }
+  ],
+  "armadilhas": [
+    "Registradores chegam com lixo: zere o que for usar como total (XOR AX, AX) e não confie que começam em zero.",
+    "DW ocupa 2 bytes, DB ocupa 1: o ponteiro tem de andar o tamanho certo.",
+    "LOOP com CX = 0 não pula nada: dá 65.536 voltas. Proteja com JCXZ.",
+    "Depois de um ADD, a flag CF avisa estouro, mas só até a próxima instrução que mexe nas flags.",
+    "DIV exige DX zerado e um divisor em registrador (DIV BX, nunca DIV 10).",
+    "Cada PUSH precisa de um POP, na ordem inversa; senão o RET volta para o lugar errado.",
+    "Uma rotina não pode estragar BX, CX, SI e DI do chamador: guarde com PUSH e devolva com POP.",
+    "Saltos com sinal (JG, JL) e sem sinal (JA, JB) dão respostas diferentes para números grandes.",
+    "Um número hexadecimal que começa com letra leva um 0 na frente: 0FFFFH, e não FFFFH.",
+    "Esta versão do montador não tem SUB, NEG, AND nem instruções de string: use as que estão aqui."
+  ]
+}

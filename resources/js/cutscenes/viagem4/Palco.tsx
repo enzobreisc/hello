@@ -42,7 +42,7 @@ function Saida({ evento, reduzir }: { evento: PalcoProps['evento']; reduzir: boo
             <Loja2005
                 alvo={alvos.alvo}
                 helloFala={r.falante === 'hello'}
-                tela={n >= 6 ? 'ok' : 'dobro'}
+                tela={n >= 4 ? 'ok' : 'dobro'}
                 quadro={false}
                 natal
                 imprimindo={n <= 2}

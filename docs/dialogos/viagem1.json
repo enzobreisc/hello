@@ -80,7 +80,7 @@
       "cena": "saida",
       "falante": "narracao",
       "emocao": "neutro",
-      "texto": "Dezembro de 1985. Último dia de aula, laboratório quase vazio. Chove no vidro e a tela acabou de responder a última tarefa.",
+      "texto": "Dezembro de 1985, último dia de aula. Chove no vidro e a tela acabou de responder a última tarefa.",
       "efeito": {
         "tipo": "som",
         "valor": "chuva na janela, ventoinha do XT"
@@ -106,62 +106,8 @@
       "cena": "saida",
       "falante": "dalva",
       "emocao": "serio",
-      "texto": "A pilha voltou ao tamanho de antes. Esse é o teste de verdade da recursão. Anotei.",
+      "texto": "A pilha voltou ao tamanho de antes: esse é o teste da recursão. Anotei. O departamento troca de máquina e de linguagem, e o Hello vai com você.",
       "acao": "Confere o SP no caderno, com o dedo.",
-      "vai_para": "s04"
-    },
-    {
-      "id": "s04",
-      "cena": "saida",
-      "falante": "hello",
-      "emocao": "brincalhao",
-      "texto": "RECURSÃO: A GENTE SE CHAMA ATÉ NÃO PRECISAR MAIS. IGUAL FAMÍLIA.",
-      "vai_para": "s05"
-    },
-    {
-      "id": "s05",
-      "cena": "saida",
-      "falante": "dalva",
-      "emocao": "pensativo",
-      "texto": "Quatro tarefas, quatro anotações. Você não pulou nenhuma linha. O Naldo pulou três só hoje.",
-      "acao": "Quase sorri e disfarça com a caneta.",
-      "vai_para": "s06"
-    },
-    {
-      "id": "s06",
-      "cena": "saida",
-      "falante": "hello",
-      "emocao": "curioso",
-      "texto": "E O EDLIN? QUEM FEZ UM EDITOR QUE SÓ EDITA UMA LINHA POR VEZ?",
-      "vai_para": "s07"
-    },
-    {
-      "id": "s07",
-      "cena": "saida",
-      "falante": "dalva",
-      "emocao": "serio",
-      "texto": "Anote: o EDLIN foi escrito em 1980 por Tim Paterson, para o 86-DOS. O nome MS-DOS só apareceu em 1981.",
-      "acao": "Vira uma página do caderno.",
-      "vai_para": "s08"
-    },
-    {
-      "id": "s08",
-      "cena": "saida",
-      "falante": "dalva",
-      "emocao": "debochado",
-      "texto": "Isso não é elogio ao EDLIN. É para você ter certeza de que o problema não era a sua cabeça.",
-      "efeito": {
-        "tipo": "pausa",
-        "valor": "meio segundo"
-      },
-      "vai_para": "s09"
-    },
-    {
-      "id": "s09",
-      "cena": "saida",
-      "falante": "dalva",
-      "emocao": "sincero",
-      "texto": "O departamento troca de máquina e de linguagem. Quem programa agora compila. O Hello vai com você.",
       "vai_para": "esc1"
     },
     {
@@ -186,14 +132,6 @@
             "valor": "brincalhao"
           },
           "vai_para": "s11b"
-        },
-        {
-          "texto": "O que a senhora achar certo.",
-          "efeito": {
-            "tipo": "tom",
-            "valor": "seco"
-          },
-          "vai_para": "s11c"
         }
       ]
     },
@@ -202,7 +140,7 @@
       "cena": "saida",
       "falante": "dalva",
       "emocao": "sincero",
-      "texto": "Então anoto isso. É a primeira vez que eu escrevo uma frase inteira que não é de computador.",
+      "texto": "Então anoto isso. É a primeira frase minha que não é de computador.",
       "acao": "Escreve devagar, sem erguer os olhos.",
       "vai_para": "s12"
     },
@@ -219,20 +157,11 @@
       "vai_para": "s12"
     },
     {
-      "id": "s11c",
-      "cena": "saida",
-      "falante": "dalva",
-      "emocao": "serio",
-      "texto": "Certo é o que fica no caderno. Escrevo uma linha: 'não pulou nenhuma'.",
-      "acao": "Aperta os lábios, satisfeita.",
-      "vai_para": "s12"
-    },
-    {
       "id": "s12",
       "cena": "saida",
       "falante": "dalva",
       "emocao": "orgulhoso",
-      "texto": "Toma. Uma folha do meu caderno. Está escrito 'existe'. Nunca dei isso a ninguém.",
+      "texto": "Toma, uma folha do meu caderno. Está escrito \"existe\". Nunca dei isso a ninguém.",
       "acao": "Arranca a folha com cuidado e entrega.",
       "efeito": {
         "tipo": "objeto",
@@ -246,15 +175,6 @@
       "falante": "hello",
       "emocao": "triste",
       "texto": "EU VOU LEMBRAR DA SENHORA. SE A MEMÓRIA AGUENTAR. 256K, VOCÊ SABE.",
-      "vai_para": "s14"
-    },
-    {
-      "id": "s14",
-      "cena": "saida",
-      "falante": "dalva",
-      "emocao": "sincero",
-      "texto": "Se não aguentar, anote.",
-      "acao": "Apaga a luz do laboratório.",
       "vai_para": "s15"
     },
     {
@@ -262,7 +182,7 @@
       "cena": "saida",
       "falante": "narracao",
       "emocao": "neutro",
-      "texto": "Três dias passam em uma sala vazia: a luz vai e vem, a revista amarela na mesa, o rádio troca de música. O XT sai de cena.",
+      "texto": "Três dias passam na sala vazia: a luz vai e vem, a revista amarela, o rádio troca de música. O XT sai de cena.",
       "efeito": {
         "tipo": "tela",
         "valor": "dia e noite em fusão, a mesa troca de máquina"
@@ -300,29 +220,8 @@
       "cena": "chegada",
       "falante": "vania",
       "emocao": "debochado",
-      "texto": "Seiscentos e quarenta é o teto do DOS, colega. Não é impressionante, é obrigatório.",
+      "texto": "Seiscentos e quarenta é o teto do DOS, colega. Não é impressionante, é obrigatório. Sou a Vânia, monitora. Compilo antes de opinar.",
       "acao": "Nem tira os olhos do monitor.",
-      "vai_para": "c04"
-    },
-    {
-      "id": "c04",
-      "cena": "chegada",
-      "falante": "hello",
-      "emocao": "envergonhado",
-      "texto": "ai.",
-      "efeito": {
-        "tipo": "interjeicao",
-        "valor": "..."
-      },
-      "vai_para": "c05"
-    },
-    {
-      "id": "c05",
-      "cena": "chegada",
-      "falante": "vania",
-      "emocao": "serio",
-      "texto": "Vânia. Monitora do laboratório. Compila antes de opinar.",
-      "acao": "Aponta para o disquete com o dedo, sem dizer mais nada.",
       "vai_para": "c06"
     },
     {
@@ -330,62 +229,8 @@
       "cena": "chegada",
       "falante": "orestes",
       "emocao": "nostalgico",
-      "texto": "E eu sou o Orestes, chefe do CPD do banco da esquina. Vim ver essa tal de linguagem C. No meu tempo era cartão.",
+      "texto": "E eu sou o Orestes, do CPD do banco. Vim ver essa tal de linguagem C. No meu tempo era cartão.",
       "acao": "Segura o chapéu contra o peito.",
-      "vai_para": "c07"
-    },
-    {
-      "id": "c07",
-      "cena": "chegada",
-      "falante": "vania",
-      "emocao": "debochado",
-      "texto": "Cartão perfurado, Seu Orestes. Agora é disquete.",
-      "vai_para": "c08"
-    },
-    {
-      "id": "c08",
-      "cena": "chegada",
-      "falante": "orestes",
-      "emocao": "desconfiado",
-      "texto": "Disquete que passa de mão em mão, eu vi no corredor. A lei diz que quem vende software precisa cadastrar na SEI, hein.",
-      "acao": "Cruza os braços.",
-      "vai_para": "c09"
-    },
-    {
-      "id": "c09",
-      "cena": "chegada",
-      "falante": "vania",
-      "emocao": "brincalhao",
-      "texto": "Ninguém aqui vende. É empréstimo afetivo.",
-      "vai_para": "c10"
-    },
-    {
-      "id": "c10",
-      "cena": "chegada",
-      "falante": "orestes",
-      "emocao": "brincalhao",
-      "texto": "Afetivo, com trezentos e sessenta quilobytes.",
-      "efeito": {
-        "tipo": "tremer",
-        "valor": "os dois riem baixo"
-      },
-      "vai_para": "c11"
-    },
-    {
-      "id": "c11",
-      "cena": "chegada",
-      "falante": "hello",
-      "emocao": "curioso",
-      "texto": "o que é C?",
-      "vai_para": "c11b"
-    },
-    {
-      "id": "c11b",
-      "cena": "chegada",
-      "falante": "vania",
-      "emocao": "animado",
-      "texto": "Meu orientador já troca correio eletrônico com gente de fora pela Bitnet. Faz mais de um ano que o Brasil tem esse fio ligado lá fora.",
-      "acao": "Levanta os olhos do monitor, por uma vez.",
       "vai_para": "c12"
     },
     {
@@ -393,16 +238,8 @@
       "cena": "chegada",
       "falante": "vania",
       "emocao": "serio",
-      "texto": "Linguagem do Unix. Dennis Ritchie fez no Bell Labs, no começo dos anos 70.",
+      "texto": "C é a linguagem do Unix: Dennis Ritchie fez no Bell Labs, nos anos 70. Este é o K&R, de 1978, com o Kernighan. Achei num sebo.",
       "acao": "Puxa um livro de uma pilha de papéis.",
-      "vai_para": "c13"
-    },
-    {
-      "id": "c13",
-      "cena": "chegada",
-      "falante": "vania",
-      "emocao": "orgulhoso",
-      "texto": "Este aqui é o K&R, de 1978. Kernighan escreveu quase todo o texto. Ritchie, o manual de referência no fim. Achei num sebo.",
       "vai_para": "c14"
     },
     {
@@ -410,7 +247,7 @@
       "cena": "chegada",
       "falante": "narracao",
       "emocao": "neutro",
-      "texto": "Uma página do primeiro capítulo mostra um programa curto: main() { printf(\"hello, world\\n\"); }",
+      "texto": "Uma página do primeiro capítulo: main() { printf(\"hello, world\\n\"); }",
       "acao": "A câmera fecha na página amarelada.",
       "efeito": {
         "tipo": "objeto",
@@ -428,83 +265,6 @@
         "tipo": "interjeicao",
         "valor": "!?"
       },
-      "vai_para": "c16"
-    },
-    {
-      "id": "c16",
-      "cena": "chegada",
-      "falante": "vania",
-      "emocao": "sincero",
-      "texto": "Sabe. A primeira coisa que todo mundo faz com C é isso, desde 1978.",
-      "vai_para": "c17"
-    },
-    {
-      "id": "c17",
-      "cena": "chegada",
-      "falante": "orestes",
-      "emocao": "pensativo",
-      "texto": "Dizem que o comitê do ANSI aprovou o padrão da linguagem na semana passada. No banco, eu só confio em padrão.",
-      "vai_para": "esc2"
-    },
-    {
-      "id": "esc2",
-      "cena": "chegada",
-      "falante": "vania",
-      "emocao": "desconfiado",
-      "texto": "Você vem de Assembly. O que C faz de melhor, na sua opinião?",
-      "escolhas": [
-        {
-          "texto": "Cuidar dos registradores por mim, imagino?",
-          "efeito": {
-            "tipo": "tom",
-            "valor": "humilde"
-          },
-          "vai_para": "c19a"
-        },
-        {
-          "texto": "Esconder o que eu já sei fazer na mão.",
-          "efeito": {
-            "tipo": "tom",
-            "valor": "confiante"
-          },
-          "vai_para": "c19b"
-        },
-        {
-          "texto": "E o que ele não esconde?",
-          "efeito": {
-            "tipo": "tom",
-            "valor": "curioso"
-          },
-          "vai_para": "c19c"
-        }
-      ]
-    },
-    {
-      "id": "c19a",
-      "cena": "chegada",
-      "falante": "vania",
-      "emocao": "sincero",
-      "texto": "Quase. Cuida da pilha. Dos ponteiros, não. Ninguém cuida dos ponteiros.",
-      "vai_para": "c20"
-    },
-    {
-      "id": "c19b",
-      "cena": "chegada",
-      "falante": "vania",
-      "emocao": "debochado",
-      "texto": "Ah, um purista. Gosto. Vai sofrer menos do que parece.",
-      "vai_para": "c20"
-    },
-    {
-      "id": "c19c",
-      "cena": "chegada",
-      "falante": "vania",
-      "emocao": "animado",
-      "texto": "A memória. Essa é a pegadinha, e eu vou te contar já.",
-      "efeito": {
-        "tipo": "zoom",
-        "valor": "no rosto dela"
-      },
       "vai_para": "c20"
     },
     {
@@ -513,15 +273,6 @@
       "falante": "vania",
       "emocao": "serio",
       "texto": "Em C, memória é por sua conta. Pede com malloc, devolve com free.",
-      "vai_para": "c21"
-    },
-    {
-      "id": "c21",
-      "cena": "chegada",
-      "falante": "orestes",
-      "emocao": "nostalgico",
-      "texto": "No COBOL, a memória era problema do compilador. Era lindo.",
-      "acao": "Olha para o teto, com saudade de uma máquina grande.",
       "vai_para": "c22"
     },
     {
@@ -529,7 +280,7 @@
       "cena": "chegada",
       "falante": "vania",
       "emocao": "serio",
-      "texto": "Missão: um vetor que cresce. Chegam números sem avisar quantos; você cresce com realloc. Se faltar memória, não perca os que já entraram.",
+      "texto": "Missão: um vetor que cresce com realloc. Se faltar memória, não perca os números que já entraram.",
       "acao": "Escreve no quadro: realloc.",
       "ref_tarefa": "c-1",
       "vai_para": "c23"
@@ -544,75 +295,6 @@
         "tipo": "tremer",
         "valor": "a tela toda"
       },
-      "vai_para": "c24"
-    },
-    {
-      "id": "c24",
-      "cena": "chegada",
-      "falante": "vania",
-      "emocao": "serio",
-      "texto": "Por isso o NULL existe. Guarde o ponteiro velho antes de trocar.",
-      "vai_para": "esc3"
-    },
-    {
-      "id": "esc3",
-      "cena": "chegada",
-      "falante": "vania",
-      "emocao": "serio",
-      "texto": "Prazo é a virada do ano. Topa?",
-      "escolhas": [
-        {
-          "texto": "Topo. E ainda sobra tempo.",
-          "efeito": {
-            "tipo": "tom",
-            "valor": "confiante"
-          },
-          "vai_para": "c26a"
-        },
-        {
-          "texto": "Topo, mas vou errar no free.",
-          "efeito": {
-            "tipo": "tom",
-            "valor": "humilde"
-          },
-          "vai_para": "c26b"
-        },
-        {
-          "texto": "Se eu perder um número, culpo o Seu Orestes.",
-          "efeito": {
-            "tipo": "tom",
-            "valor": "brincalhao"
-          },
-          "vai_para": "c26c"
-        }
-      ]
-    },
-    {
-      "id": "c26a",
-      "cena": "chegada",
-      "falante": "vania",
-      "emocao": "debochado",
-      "texto": "Sobra tempo. Anotado... Não, essa frase é da professora. Esquece.",
-      "vai_para": "c27"
-    },
-    {
-      "id": "c26b",
-      "cena": "chegada",
-      "falante": "vania",
-      "emocao": "sincero",
-      "texto": "Todo mundo erra no free. Eu errei três vezes na primeira semana.",
-      "vai_para": "c27"
-    },
-    {
-      "id": "c26c",
-      "cena": "chegada",
-      "falante": "orestes",
-      "emocao": "surpreso",
-      "texto": "Eu?! No meu tempo, quem perdia número perdia o emprego!",
-      "efeito": {
-        "tipo": "interjeicao",
-        "valor": "!"
-      },
       "vai_para": "c27"
     },
     {
@@ -625,15 +307,6 @@
         "tipo": "piscar",
         "valor": "cursor"
       },
-      "vai_para": "c28"
-    },
-    {
-      "id": "c28",
-      "cena": "chegada",
-      "falante": "orestes",
-      "emocao": "sincero",
-      "texto": "No meu tempo era cartão. Mas isso aqui... isso aqui é bonito.",
-      "acao": "Pela primeira vez, sem piada.",
       "vai_para": "q1"
     },
     {
@@ -641,7 +314,7 @@
       "cena": "cartoes",
       "falante": "narracao",
       "emocao": "neutro",
-      "texto": "Quem foi: Dennis M. Ritchie (1941–2011). Criou a linguagem C no Bell Labs, no começo dos anos 1970, a partir do B de Ken Thompson. Escreveu o manual de referência do livro K&R.",
+      "texto": "Quem foi: Dennis M. Ritchie (1941–2011). Criou a linguagem C no Bell Labs, no começo dos anos 1970, a partir do B de Ken Thompson.",
       "cartao": "ritchie",
       "midia": "pagina",
       "vai_para": "q2"
@@ -651,19 +324,9 @@
       "cena": "cartoes",
       "falante": "narracao",
       "emocao": "neutro",
-      "texto": "Quem foi: Brian W. Kernighan (K&R, 1978). Coautor de 'The C Programming Language' (22 de fevereiro de 1978), onde escreveu a maior parte do texto explicativo. O livro popularizou o programa hello, world.",
+      "texto": "Quem foi: Brian W. Kernighan (K&R, 1978). Coautor de \"The C Programming Language\", que popularizou o programa hello, world.",
       "cartao": "kernighan",
       "midia": "capa_de_livro",
-      "vai_para": "q3"
-    },
-    {
-      "id": "q3",
-      "cena": "cartoes",
-      "falante": "narracao",
-      "emocao": "neutro",
-      "texto": "Quem foi: Tim Paterson (86-DOS, 1980). Escreveu o QDOS, depois 86-DOS, na Seattle Computer Products em 1980. A Microsoft rebatizou o sistema como MS-DOS em 27 de julho de 1981.",
-      "cartao": "paterson",
-      "midia": "silhueta",
       "vai_para": "fim"
     },
     {
@@ -711,48 +374,12 @@
       "fonte": "https://en.wikipedia.com/wiki/C_Programming_Language",
       "vivo": null,
       "nos": [
-        "c13",
+        "c12",
         "q2"
-      ]
-    },
-    {
-      "id": "paterson",
-      "nome": "Tim Paterson",
-      "aliases": [
-        "Tim Paterson",
-        "Paterson"
-      ],
-      "anos": "86-DOS, 1980",
-      "contribuicao": "Escreveu o QDOS, depois 86-DOS, na Seattle Computer Products em 1980. A Microsoft rebatizou o sistema como MS-DOS em 27 de julho de 1981.",
-      "fonte": "https://en.wikipedia.org/wiki/86-DOS",
-      "vivo": null,
-      "nos": [
-        "s07",
-        "q3"
       ]
     }
   ],
   "anotacoes_historicas": [
-    {
-      "id": "a1",
-      "tipo": "evento",
-      "ano": 1987,
-      "fato": "A Lei 7.646, de 18 de dezembro de 1987, exigia cadastro prévio na Secretaria Especial de Informática para comercializar programas de computador.",
-      "fonte": "https://planalto.gov.br/ccivil_03/leis/L7646.htm",
-      "nos": [
-        "c08"
-      ]
-    },
-    {
-      "id": "a2",
-      "tipo": "evento",
-      "ano": 1989,
-      "fato": "O padrão ANSI X3.159-1989 da linguagem C foi aprovado em 14 de dezembro de 1989.",
-      "fonte": "https://blog.ansi.org/ansi/origin-ansi-c-iso-c/",
-      "nos": [
-        "c17"
-      ]
-    },
     {
       "id": "a3",
       "tipo": "ferramenta",
@@ -780,18 +407,7 @@
       "fato": "A forma do programa hello, world que usa printf aparece no livro 'The C Programming Language', de 1978, e se espalhou a partir dele.",
       "fonte": "https://en.wikipedia.org/wiki/%22Hello,_World!%22_program",
       "nos": [
-        "c14",
-        "c16"
-      ]
-    },
-    {
-      "id": "a6",
-      "tipo": "ferramenta",
-      "ano": 1980,
-      "fato": "Tim Paterson escreveu o EDLIN em cerca de duas semanas, em 1980, para o 86-DOS (QDOS) da Seattle Computer Products; a Microsoft rebatizou o sistema como MS-DOS em 1981 e o EDLIN seguiu nas versões 1.0 a 5.0.",
-      "fonte": "https://en.wikipedia.org/wiki/Edlin",
-      "nos": [
-        "s07"
+        "c14"
       ]
     },
     {
@@ -801,7 +417,7 @@
       "fato": "A conexão do LNCC à Bitnet (via Universidade de Maryland), em setembro ou outubro de 1988 (as fontes divergem no mês), foi o primeiro elo do Brasil com uma rede internacional; a FAPESP abriu seu elo com o Fermilab em 1988.",
       "fonte": "https://revistapesquisa.fapesp.br/en/the-internets-early-days/",
       "nos": [
-        "c11b"
+        "c12"
       ]
     }
   ]

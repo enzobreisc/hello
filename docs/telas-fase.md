@@ -27,9 +27,13 @@ Resultado em tabela e plano do `EXPLAIN` (uma coluna `QUERY PLAN` vira bloco mon
 
 Frota de agentes, terminal e editor das mudanças como no protótipo. `ExecucaoDoAgente` mostra passos, ferramentas, tokens e custo, e aceita a execução inteira (`exemplo: {passos, tokens, custo, gravada}`) ou aos poucos: se a resposta vier como `application/x-ndjson`, cada linha `{"tipo": "passo", "passo": {...}}` entra na lista na hora e `{"tipo": "fim", "resposta": {...}}` fecha o envio (a lista é `aria-live`). Execução gravada (cota do dia) ganha um aviso.
 
-## Hoje: SQL e IA sem corretor
+**Partida do agente.** O botão "Ver o agente trabalhar" do terminal chama `POST /agentes/partida` com `fetch` + `ReadableStream` (o endpoint é POST, então não serve `EventSource`; o parser SSE está em `fase/partida.ts`). Passos, ferramentas (com o resultado ou "negado"), tokens, custo e cota entram na lista conforme chegam. Sem chave ou sem cota o servidor manda uma gravação e o aviso dele aparece; a gravação chega de uma vez, então é solta com 450 ms entre os eventos, e sem pausa com "reduzir movimento". "Parar" aborta a requisição e mantém o que já apareceu. Falha de rede, sessão (401/419), limite por minuto (429, com contagem), evento `erro` e conexão que fecha antes do `fim` viram aviso. Sair da tela também aborta.
 
-O servidor responde 503 (`indisponivel`) e a tela mostra "Correção indisponível" sem gastar tentativa. As telas já estão prontas para quando os corretores existirem. Por isso o jogador **não** vê o "depois" encenado do protótipo nessas fases (o `fim` não sai do servidor).
+**Tarefas md.** Os diffs, o formato de cada texto e as contas do cenário estão no enunciado, no código inicial e na ajuda de cada tarefa (revisão feita contra o que o corretor exige).
+
+## Corretores ligados
+
+As três fases da versão 1 têm corretor: Assembly (`app/Montador`), SQL (`app/BancoDescartavel`, `docs/sql.md`) e IA (`app/Agentes`, `docs/agentes.md`). O 503 `indisponivel` só aparece quando uma fase **ativa** não tem corretor registrado, e a tela mostra "Correção indisponível" sem gastar tentativa. A partida do agente é pedida pelo painel do terminal (`PainelDaPartida`, ver "IA (2026)"); o `CorretorAgentes` não devolve `exemplo`.
 
 ## Acessibilidade e responsivo
 
@@ -41,6 +45,5 @@ Foco visível em tudo, alvos de 44 px, `aria-current` na tarefa e na etapa, resu
 
 ## Pendências
 
-- Corretores de SQL e IA (e o contrato de `exemplo` acima).
 - O `hl` de uma tarefa continua apontando a linha do código inicial; depois de substituir o texto inteiro a marca fica na primeira linha.
 - Visual do "Passo a passo" em 1985 usa o mesmo fósforo verde da tela, não existe no protótipo: é decisão desta tela.

@@ -1,0 +1,183 @@
+{
+  "id": "sql-4",
+  "facil": {
+    "visao_geral": "Duas pessoas clicam em \"comprar\" ao mesmo tempo no último item da loja. Se o programa olha o estoque (\"tem 1!\") e só depois dá baixa, os dois acham que ainda tem e o item é vendido duas vezes. É como duas pessoas lendo a mesma placa de \"última unidade\" ao mesmo tempo. A solução é fazer a fila andar: uma compra de cada vez por produto, conferir o estoque dentro da própria baixa e deixar o banco como último guarda.",
+    "pre_requisitos": [
+      "Uma transação agrupa comandos: BEGIN abre, COMMIT confirma, e se algo falhar nada vale.",
+      "UPDATE ... WHERE muda só as linhas que passam na condição, e o banco informa quantas mudou.",
+      ":produto, :qtd e :pedido são parâmetros: o corretor troca por números em cada compra.",
+      "Conexões diferentes rodam ao mesmo tempo: é a \"corrida\"."
+    ],
+    "codigo_inicial": [
+      "-- preparar (roda uma vez)\n-- (nada por enquanto: a proteção do banco entra na etapa 3)\n-- ETAPA 1 · uma unidade, uma venda. Plano: lê o estoque travando a linha, só baixa se houver, e só então grava o item.\n\n-- compra(:pedido, :produto, :qtd)\nBEGIN;                                         -- abre a transação: tudo abaixo vale junto ou não vale\n\nSELECT estoque FROM produtos\nWHERE id = :produto\nFOR ____;                                      -- LACUNA 1: lê o estoque E trava a linha, para ninguém mexer nela até o COMMIT (a palavra que sugere \"vou atualizar\")\n\nUPDATE produtos\nSET estoque = estoque - :qtd                   -- baixa o estoque...\nWHERE id = :produto AND estoque ____ :qtd;       -- LACUNA 2: só baixa se o estoque for MAIOR OU IGUAL ao pedido; senão 0 linhas mudam e a compra é recusada\n\nINSERT INTO itens (pedido_id, produto_id, qtd, preco)\nSELECT :pedido, id, :qtd, preco                -- grava o item com o preço de agora\nFROM produtos WHERE id = :produto;\n\n____;                                          -- LACUNA 3: confirma tudo de uma vez\n",
+      "-- preparar (roda uma vez)\n-- (nada por enquanto: a proteção do banco entra na etapa 3)\n-- ETAPA 2 · estoques e pedidos fora do comum. O mesmo cuidado serve para 3 unidades, quantidade maior que o estoque e produto que não existe.\n\n-- compra(:pedido, :produto, :qtd)\nBEGIN;                                         -- abre a transação\n\nSELECT estoque FROM produtos\nWHERE id = :produto\nFOR UPDATE;                                    -- trava a linha do produto até o COMMIT: vale para 3 unidades, 20 compras, leitura durante a corrida...\n\nUPDATE produtos\nSET estoque = estoque - :qtd                   -- baixa\nWHERE id = :produto AND estoque >= ____;       -- LACUNA: a quantidade que a pessoa quer comprar (parâmetro com dois-pontos)\n\nINSERT INTO itens (pedido_id, produto_id, qtd, preco)\nSELECT :pedido, id, :qtd, preco                -- grava o item\nFROM produtos WHERE id = :produto;\n\nCOMMIT;                                        -- confirma\n",
+      "-- preparar (roda uma vez)\n-- ETAPA 3 · defesa em profundidade: mesmo que alguém escreva um UPDATE descuidado no futuro, o banco recusa estoque negativo.\nALTER TABLE ____                               -- LACUNA 2: qual tabela recebe a regra?\n  ADD CONSTRAINT estoque_nao_negativo          -- (dar nome à regra ajuda na mensagem de erro)\n  CHECK (estoque ____ 0);                      -- LACUNA 1: a regra que o BANCO impõe: o estoque nunca fica abaixo de zero (qual sinal?)\n\n-- compra(:pedido, :produto, :qtd)\nBEGIN;                                         -- abre a transação\n\nSELECT estoque FROM produtos\nWHERE id = :produto\nFOR UPDATE;                                    -- trava a linha: uma compra de cada vez por produto\n\nUPDATE produtos\nSET estoque = estoque - :qtd                   -- baixa o estoque\nWHERE id = :produto AND estoque >= :qtd;       -- só se houver o bastante (primeira defesa)\n\nINSERT INTO itens (pedido_id, produto_id, qtd, preco)\nSELECT :pedido, id, :qtd, preco                -- grava o item com o preço atual\nFROM produtos WHERE id = :produto;\n\nCOMMIT;                                        -- confirma\n"
+    ],
+    "passos": [
+      {
+        "etapa": 1,
+        "titulo": "Onde está o bug",
+        "explicacao": "O código original lê o estoque, depois baixa. Entre uma coisa e outra, a outra pessoa também leu. Os dois \"veem\" 1 unidade e os dois baixam: o estoque vai a -1. O problema está no intervalo entre olhar e agir.",
+        "exemplo_minimo": "-- ler ... (alguém entra aqui) ... baixar"
+      },
+      {
+        "etapa": 1,
+        "titulo": "Travar a linha: SELECT ... FOR UPDATE",
+        "explicacao": "Acrescentar FOR UPDATE no SELECT trava a linha do produto: as outras compras do mesmo produto esperam o COMMIT para ler. Dentro de BEGIN/COMMIT, só uma passa de cada vez.",
+        "exemplo_minimo": "SELECT estoque FROM produtos WHERE id = 1 FOR UPDATE;"
+      },
+      {
+        "etapa": 1,
+        "titulo": "Baixar só se houver",
+        "explicacao": "No UPDATE, acrescente \"AND estoque >= :qtd\". Se não houver estoque suficiente, nenhuma linha muda. O corretor percebe que o UPDATE mudou 0 linhas e recusa a compra, desfazendo tudo (nenhum item gravado).",
+        "exemplo_minimo": "UPDATE caixa SET saldo = saldo - 10 WHERE id = 1 AND saldo >= 10;"
+      },
+      {
+        "etapa": 1,
+        "titulo": "Transação: tudo ou nada",
+        "explicacao": "BEGIN no começo e COMMIT no fim formam uma transação: se a compra for recusada, o item que ia ser gravado nem chega a existir. As \"compras recusadas\" não deixam rastro.",
+        "exemplo_minimo": "BEGIN;\n-- comandos\nCOMMIT;"
+      },
+      {
+        "etapa": 2,
+        "titulo": "Mais de uma unidade, mais de uma compra",
+        "explicacao": "Com 3 unidades em estoque e 20 compras, 3 vencem e 17 são recusadas. A mesma receita serve: cada compra espera a vez, confere o saldo e baixa. Nunca aparece estoque negativo, nem para quem lê durante a corrida.",
+        "exemplo_minimo": "-- 3 unidades: 3 vendas, estoque 0"
+      },
+      {
+        "etapa": 2,
+        "titulo": "Quantidade maior que o estoque e produto inexistente",
+        "explicacao": "O UPDATE só muda linhas que existem e que têm estoque suficiente. Se a quantidade pedida é maior que o estoque, ou o produto não existe, 0 linhas mudam e a compra é recusada, sem código extra.",
+        "exemplo_minimo": "-- 0 linhas: recusada"
+      },
+      {
+        "etapa": 3,
+        "titulo": "Defesa em profundidade",
+        "explicacao": "Seu código de compra é uma defesa. Mas outra pessoa pode escrever, daqui a um ano, um UPDATE descuidado que ignora a regra. Por isso o próprio banco deve proibir estoque negativo, com um CHECK na tabela de produtos. Isso vai no bloco \"preparar\", que roda uma vez antes das compras.",
+        "exemplo_minimo": "ALTER TABLE conta ADD CONSTRAINT saldo_ok CHECK (saldo >= 0);"
+      },
+      {
+        "etapa": 3,
+        "titulo": "Clique duplo e sorte",
+        "explicacao": "A mesma compra enviada duas vezes conta uma só: o item (pedido, produto) é único, e a segunda tentativa é recusada pelo banco. E o resultado precisa ser o mesmo todas as vezes, e não depender de quem chegou primeiro: com travas e regras, não depende.",
+        "exemplo_minimo": "-- 2 cliques, 1 venda"
+      }
+    ],
+    "erros_comuns": [
+      {
+        "padrao": "Faltou o bloco '-- ...'",
+        "sintoma": "Todos os testes falham com a mesma mensagem.",
+        "causa": "A marca de bloco (-- preparar, -- compra, -- relatorio, -- consulta quente, -- pagar) foi apagada ou mudou de nome.",
+        "como_corrigir": "Mantenha as marcas exatamente como no código inicial: o corretor procura por elas."
+      },
+      {
+        "padrao": "syntax error at or near",
+        "sintoma": "Seu SQL falhou (42601) e a mensagem cita uma palavra.",
+        "causa": "Quase sempre uma vírgula faltando ou sobrando, um parêntese aberto, ou uma palavra escrita errada na linha anterior à citada.",
+        "como_corrigir": "Olhe a palavra citada e a linha de cima. Em CREATE TABLE, toda coluna termina com vírgula, menos a última."
+      },
+      {
+        "padrao": "relation \"...\" does not exist",
+        "sintoma": "Seu SQL falhou (42P01).",
+        "causa": "O nome da tabela está escrito diferente do que existe (cliente em vez de clientes).",
+        "como_corrigir": "Confira o nome da tabela no enunciado; os nomes valem no plural, como no banco."
+      },
+      {
+        "padrao": "Com 1 unidade e 20 compras, ... foram confirmadas (devia ser 1).",
+        "sintoma": "O teste da corrida reprova, e o número confirmado é maior que 1.",
+        "causa": "A baixa não confere o estoque no próprio UPDATE, e a compra seguiu mesmo sem estoque.",
+        "como_corrigir": "UPDATE ... WHERE id = :produto AND estoque >= :qtd."
+      },
+      {
+        "padrao": "O estoque final não ficou em zero.",
+        "sintoma": "O estoque terminou negativo ou positivo.",
+        "causa": "Mais de uma compra baixou, ou nenhuma baixou.",
+        "como_corrigir": "Garanta que cada compra vencedora baixa exatamente :qtd, e as recusadas não baixam nada."
+      },
+      {
+        "padrao": "Compras recusadas deixaram itens gravados (ou faltou o da venda).",
+        "sintoma": "O teste dos itens reprova.",
+        "causa": "O INSERT roda mesmo quando a compra foi recusada, ou nem roda quando foi aceita.",
+        "como_corrigir": "Mantenha tudo numa transação; se a baixa afetar 0 linhas, o corretor desfaz a compra inteira."
+      },
+      {
+        "padrao": "O estoque apareceu negativo durante a corrida.",
+        "sintoma": "O teste do leitor reprova.",
+        "causa": "A baixa acontece sem a trava, e alguém leu o estoque no intervalo.",
+        "como_corrigir": "SELECT ... FOR UPDATE antes da baixa, dentro de BEGIN/COMMIT."
+      },
+      {
+        "padrao": "O banco aceitou estoque negativo, e devia recusar.",
+        "sintoma": "A etapa 3 reprova.",
+        "causa": "Faltou o CHECK no bloco \"preparar\".",
+        "como_corrigir": "ALTER TABLE produtos ADD CONSTRAINT estoque_nao_negativo CHECK (estoque >= 0);"
+      },
+      {
+        "padrao": "O resultado mudou de uma rodada para outra: ele depende de sorte.",
+        "sintoma": "O teste de repetição reprova.",
+        "causa": "Alguma parte (a trava, a conferência ou o CHECK) está errada de um jeito que só aparece com certa ordem de chegada.",
+        "como_corrigir": "Revise a receita completa: trava, conferência no UPDATE e CHECK."
+      }
+    ],
+    "glossario": [
+      {
+        "termo": "transação",
+        "definicao": "Um pacote de comandos que vale tudo ou nada: BEGIN abre, COMMIT confirma, e se algo der errado nada fica gravado."
+      },
+      {
+        "termo": "CHECK",
+        "definicao": "Uma regra que o banco confere a cada gravação. CHECK (qtd > 0) recusa quantidade zero ou negativa."
+      },
+      {
+        "termo": "condição de corrida",
+        "definicao": "Duas operações ao mesmo tempo, em que o resultado depende de quem chega primeiro. Aqui, duas compras do último item."
+      },
+      {
+        "termo": "FOR UPDATE",
+        "definicao": "Em um SELECT, trava as linhas lidas até o fim da transação: quem tentar lê-las com FOR UPDATE espera."
+      },
+      {
+        "termo": "parâmetro (:qtd)",
+        "definicao": "Um espaço que o corretor preenche com um número a cada compra. Em :pedido, :produto e :qtd."
+      },
+      {
+        "termo": "rollback",
+        "definicao": "Desfazer a transação inteira. O corretor faz isso quando a compra é recusada."
+      },
+      {
+        "termo": "defesa em profundidade",
+        "definicao": "Mais de uma proteção, uma depois da outra. Se uma falhar, a próxima segura."
+      }
+    ],
+    "solucao_comentada": [
+      "-- preparar (roda uma vez)\n-- (nada por enquanto: a proteção do banco entra na etapa 3)\n\n-- compra(:pedido, :produto, :qtd)\nBEGIN;                                         -- abre a transação: tudo abaixo vale junto ou não vale\n\nSELECT estoque FROM produtos\nWHERE id = :produto\nFOR UPDATE;                                    -- lê o estoque e TRAVA a linha: as outras compras do mesmo produto esperam a vez\n\nUPDATE produtos\nSET estoque = estoque - :qtd                   -- baixa o estoque...\nWHERE id = :produto AND estoque >= :qtd;       -- ...só se ainda houver o bastante; senão 0 linhas mudam e a compra é recusada\n\nINSERT INTO itens (pedido_id, produto_id, qtd, preco)\nSELECT :pedido, id, :qtd, preco                -- grava o item com o preço de agora\nFROM produtos WHERE id = :produto;\n\nCOMMIT;                                        -- confirma tudo de uma vez\n",
+      "-- preparar (roda uma vez)\n-- (nada por enquanto: a proteção do banco entra na etapa 3)\n\n-- compra(:pedido, :produto, :qtd)\nBEGIN;                                         -- abre a transação\n\nSELECT estoque FROM produtos\nWHERE id = :produto\nFOR UPDATE;                                    -- trava a linha do produto até o COMMIT: vale para 3 unidades, 20 compras, leitura durante a corrida...\n\nUPDATE produtos\nSET estoque = estoque - :qtd                   -- baixa\nWHERE id = :produto AND estoque >= :qtd;       -- só com estoque suficiente (quantidade maior que o estoque: 0 linhas, recusada; produto inexistente: 0 linhas, recusada)\n\nINSERT INTO itens (pedido_id, produto_id, qtd, preco)\nSELECT :pedido, id, :qtd, preco                -- grava o item\nFROM produtos WHERE id = :produto;\n\nCOMMIT;                                        -- confirma\n",
+      "-- preparar (roda uma vez)\nALTER TABLE produtos                           -- mexe na tabela produtos...\n  ADD CONSTRAINT estoque_nao_negativo          -- ...criando uma regra com nome...\n  CHECK (estoque >= 0);                        -- ...que o BANCO impõe: nenhum UPDATE descuidado deixa o estoque negativo\n\n-- compra(:pedido, :produto, :qtd)\nBEGIN;                                         -- abre a transação\n\nSELECT estoque FROM produtos\nWHERE id = :produto\nFOR UPDATE;                                    -- trava a linha: uma compra de cada vez por produto\n\nUPDATE produtos\nSET estoque = estoque - :qtd                   -- baixa o estoque\nWHERE id = :produto AND estoque >= :qtd;       -- só se houver o bastante (primeira defesa)\n\nINSERT INTO itens (pedido_id, produto_id, qtd, preco)\nSELECT :pedido, id, :qtd, preco                -- grava o item com o preço atual\nFROM produtos WHERE id = :produto;\n\nCOMMIT;                                        -- confirma\n"
+    ]
+  },
+  "dificil": {
+    "codigo_inicial": [
+      "-- preparar (roda uma vez)\n\n-- compra(:pedido, :produto, :qtd)\n",
+      "-- preparar (roda uma vez)\n\n-- compra(:pedido, :produto, :qtd)\n",
+      "-- preparar (roda uma vez)\n\n-- compra(:pedido, :produto, :qtd)\n"
+    ],
+    "desafio_extra": "Resolva a venda em dobro (as três camadas: trava, conferência no UPDATE e o CHECK do banco) com no máximo 650 caracteres de SQL e cada comando em no máximo 1 segundo.",
+    "restricoes": {
+      "max_tentativas_por_etapa": 5,
+      "asm": {
+        "max_instrucoes_executadas": 0
+      },
+      "sql": {
+        "tempo_ms": 1000,
+        "linhas_maximas": 0,
+        "comandos_maximos": 0,
+        "tamanho_maximo": 650
+      },
+      "md": {
+        "passos": 0,
+        "cota_pedidos": 0
+      }
+    },
+    "pontos_extra": 100
+  }
+}

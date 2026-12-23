@@ -13,7 +13,7 @@ final class Bancada
     /** Valor com que os testes escondidos sujam os registradores (no terminal do jogador eles começam em 0). */
     public const SUJO = 0xA5A5;
 
-    public function __construct(private readonly Programa $programa) {}
+    public function __construct(private readonly Programa $programa, private readonly int $limite = Maquina::LIMITE_PADRAO) {}
 
     /**
      * @param  array<string, list<int>|string>  $dados  variáveis DB/DW a trocar (as que faltarem no programa são erro)
@@ -39,7 +39,7 @@ final class Bancada
             throw new TesteFalhou('O programa não monta com os dados deste teste. Confira se as variáveis usam DB ou DW como no enunciado.');
         }
 
-        return new Maquina($imagem, $registradores + $sujos);
+        return new Maquina($imagem, $registradores + $sujos, $this->limite);
     }
 
     /**

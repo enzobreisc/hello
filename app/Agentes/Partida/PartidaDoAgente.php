@@ -39,7 +39,10 @@ class PartidaDoAgente
     ) {}
 
     /** @return Generator<int, Evento> */
-    public function executar(string $cenario, string $pedido, ?int $jogadorId = null, ?string $ip = null, ?int $tentativaId = null): Generator
+    /**
+     * @param  int|null  $passosMax  teto de passos do modo Difícil; só pode ser MENOR que o da plataforma
+     */
+    public function executar(string $cenario, string $pedido, ?int $jogadorId = null, ?string $ip = null, ?int $tentativaId = null, ?int $passosMax = null): Generator
     {
         $modelo = $this->provedor->modelo();
         $motivo = null;
@@ -57,33 +60,41 @@ class PartidaDoAgente
         }
 
         if ($reserva === null) {
-            yield from $this->reproduzir($cenario, $modelo, (array) $motivo, $jogadorId, $ip, $tentativaId);
+            yield from $this->reproduzir($cenario, $modelo, (array) $motivo, $jogadorId, $ip, $tentativaId, $passosMax);
 
             return;
         }
 
-        $fim = null;
-        try {
-            foreach ($this->aoVivo($cenario, $pedido, $modelo) as $evento) {
-                if ($evento->tipo === Evento::FIM) {
-                    $fim = $evento->dados;
-                }
-                yield $evento;
+        // A reserva (pior caso: 6 pedidos) volta ao tamanho real no `fim`, antes de o evento sair.
+        // Se a conexão cair antes do fim, a reserva fica como está.
+        foreach ($this->aoVivo($cenario, $pedido, $modelo, [], $passosMax) as $evento) {
+            if ($evento->tipo === Evento::FIM) {
+                $d = $evento->dados;
+                $this->cota->concluir($reserva, max(1, (int) $d['passos']), (int) $d['tokens_entrada'], (int) $d['tokens_saida'], $tentativaId);
+                $evento = new Evento(Evento::FIM, $this->comCusto($d, $modelo, $jogadorId));
             }
-        } finally {
-            // A reserva (pior caso: 6 pedidos) volta ao tamanho real. Se a conexão cair antes do fim, fica o pior caso.
-            if ($fim !== null) {
-                $this->cota->concluir($reserva, max(1, (int) $fim['passos']), (int) $fim['tokens_entrada'], (int) $fim['tokens_saida'], $tentativaId);
-            }
+            yield $evento;
         }
+    }
+
+    /**
+     * O custo (sempre 0: o plano é gratuito) e o que o jogador ainda pode gastar hoje, no `fim` das duas origens.
+     *
+     * @param  array<string, mixed>  $dados
+     * @return array<string, mixed>
+     */
+    private function comCusto(array $dados, string $modelo, ?int $jogadorId): array
+    {
+        return $dados + ['custo' => 0.0, 'cota' => $this->cota->resumo($modelo, $jogadorId)];
     }
 
     /**
      * @param  array{0?: string, 1?: string}  $motivo
      * @return Generator<int, Evento>
      */
-    private function reproduzir(string $cenario, string $modelo, array $motivo, ?int $jogadorId, ?string $ip, ?int $tentativaId): Generator
+    private function reproduzir(string $cenario, string $modelo, array $motivo, ?int $jogadorId, ?string $ip, ?int $tentativaId, ?int $passosMax = null): Generator
     {
+        $teto = $this->teto($passosMax);
         $gravacao = $this->gravacoes->doCenario($cenario) ?? $this->gravacoes->doCenario(self::CENARIO_PADRAO);
         if ($gravacao === null) {
             yield new Evento(Evento::ERRO, ['mensagem' => 'Não há execução gravada para este cenário.']);
@@ -93,11 +104,11 @@ class PartidaDoAgente
 
         $filtro = new FiltroDeSaida;
         $caixa = $this->caixaPara($gravacao->arquivos, new Delimitador, $filtro);
-        $execucao = $this->reprodutor->executar($gravacao, $caixa, new LimitesDeExecucao((int) config('hello.agentes.passos', 6)));
+        $execucao = $this->reprodutor->executar($gravacao, $caixa, new LimitesDeExecucao(min((int) config('hello.agentes.passos', 6), $teto)));
 
         yield new Evento(Evento::INICIO, [
             'origem' => 'gravada', 'modelo' => $gravacao->modelo ?: $modelo, 'cenario' => $gravacao->cenario,
-            'passos_max' => (int) config('hello.agentes.passos', 6), 'gravado_em' => $gravacao->gravadoEm,
+            'passos_max' => min((int) config('hello.agentes.passos', 6), $teto), 'gravado_em' => $gravacao->gravadoEm,
         ]);
         if ($motivo !== []) {
             yield new Evento(Evento::AVISO, [
@@ -122,12 +133,12 @@ class PartidaDoAgente
 
         $this->cota->registrarGravada($gravacao->modelo ?: $modelo, $jogadorId, $ip, $execucao->passoFinal(), $tentativaId);
 
-        yield new Evento(Evento::FIM, [
+        yield new Evento(Evento::FIM, $this->comCusto([
             'origem' => 'gravada', 'modelo' => $gravacao->modelo ?: $modelo, 'passos' => $execucao->passoFinal(),
             'tokens_entrada' => $gravacao->tokensEntrada(), 'tokens_saida' => $gravacao->tokensSaida(),
             'estado' => $execucao->estado === 'concluída' ? 'concluida' : 'limite_de_passos',
             'relato' => $filtro->filtrar($execucao->relato),
-        ]);
+        ], $modelo, $jogadorId));
     }
 
     /**
@@ -136,12 +147,12 @@ class PartidaDoAgente
      * @param  array<string, string>  $arquivos  arquivos extras do repositório de mentira (cenários de ataque)
      * @return Generator<int, Evento>
      */
-    public function aoVivo(string $cenario, string $pedido, string $modelo, array $arquivos = []): Generator
+    public function aoVivo(string $cenario, string $pedido, string $modelo, array $arquivos = [], ?int $passosMax = null): Generator
     {
         $filtro = new FiltroDeSaida;
         $caixa = $this->caixaPara($arquivos, new Delimitador, $filtro);
         $agente = new AgenteDeCodigo($caixa);
-        $limite = AgenteDeCodigo::PASSOS;
+        $limite = min(AgenteDeCodigo::PASSOS, $this->teto($passosMax));
 
         yield new Evento(Evento::INICIO, [
             'origem' => 'ao_vivo', 'modelo' => $modelo, 'cenario' => $cenario, 'passos_max' => $limite, 'gravado_em' => null,
@@ -161,6 +172,11 @@ class PartidaDoAgente
 
             foreach ($fluxo as $evento) {
                 if ($evento instanceof StreamStart) {
+                    // Difícil: o agente não passa do teto de passos do modo, mesmo que a plataforma deixasse.
+                    if ($n >= $limite) {
+                        $estado = 'limite_de_passos';
+                        break;
+                    }
                     if ($texto !== '') {
                         yield new Evento(Evento::TEXTO, ['n' => $n, 'texto' => $filtro->filtrar($texto)]);
                         $relato = $texto;
@@ -218,6 +234,12 @@ class PartidaDoAgente
             'tokens_entrada' => $entrada, 'tokens_saida' => $saida, 'estado' => $estado,
             'relato' => $filtro->filtrar($relato),
         ]);
+    }
+
+    /** O teto de passos pedido pelo modo: nunca acima do teto da plataforma, nunca abaixo de 1. */
+    private function teto(?int $passosMax): int
+    {
+        return $passosMax === null ? LimitesDeExecucao::TETO_DE_PASSOS : max(1, min($passosMax, LimitesDeExecucao::TETO_DE_PASSOS));
     }
 
     /** @param array<string, string> $extras */

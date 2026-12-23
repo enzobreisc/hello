@@ -1,9 +1,14 @@
 /** Contratos entre o Laravel (props do Inertia e respostas JSON) e as páginas. */
 
+/** Os três modos de dificuldade. O servidor decide o que cada um permite. */
+export type ModoDeJogo = 'facil' | 'normal' | 'dificil';
+
 export interface JogadorCompartilhado {
     id: number;
     nome: string | null;
     visitante: boolean;
+    /** O modo escolhido (visitante e conta usam o mesmo registro). */
+    modo?: ModoDeJogo;
 }
 
 export interface PropsCompartilhadas {
@@ -100,23 +105,70 @@ export interface ResumoDePistas {
     proxima: PistaProxima | null;
     tentativas: number;
     gasto: number;
+    /** Fácil: pistas livres (sem custo e sem pedir tentativa antes). */
+    livres?: boolean;
+}
+
+/** Tentativas por etapa no Difícil. */
+export interface TentativasDaEtapa {
+    usadas: number;
+    limite: number;
+    restantes: number;
 }
 
 export interface ProgressoDaTarefa {
     concluida: boolean;
     etapas: number;
     dicas: ResumoDePistas;
+    /** O modo que vale agora nesta tarefa (decidido no servidor). */
+    modo?: ModoDeJogo;
+    /** A etapa que o jogador tenta vencer (1 a N). */
+    etapa?: number;
+    /** Etapa iniciada: o modo não muda até vencê-la. */
+    travado?: boolean;
+    /** Só no Difícil. */
+    tentativas?: TentativasDaEtapa | null;
+    falhas_na_etapa?: number;
+    /** Fácil, depois de 5 falhas na etapa: o botão "ver solução comentada" abre. */
+    ajuda_final_disponivel?: boolean;
+    com_ajuda?: boolean;
+    pontos?: number;
 }
 
 export interface ProgressoDoJogador {
     tarefas: Record<string, ProgressoDaTarefa>;
     concluida: boolean;
+    /** Pontos desta fase. */
+    pontos_da_fase?: number;
+    /** Pontos do jogador em todas as fases; tarefa feita com ajuda soma 0. */
+    pontos_total?: number;
+}
+
+/** Um erro explicado com palavras simples (Fácil): o que se vê, por que acontece e como arrumar. */
+export interface ErroDidatico {
+    sintoma: string;
+    causa: string;
+    como_corrigir: string;
 }
 
 export interface ResultadoDeTeste {
     nome: string;
     passou: boolean;
     mensagem: string | null;
+    /** Fácil: o que o teste confere. */
+    explicacao?: string;
+    /** Fácil: o erro explicado, quando a mensagem do corretor é conhecida. */
+    didatico?: ErroDidatico | null;
+}
+
+/** O resumo da tarefa concluída: modo, pontos e ajuda. */
+export interface ResumoDaTarefa {
+    modo: ModoDeJogo;
+    pontos: number;
+    com_ajuda: boolean;
+    custo_dicas: number;
+    tentativas: number;
+    multiplicador: number;
 }
 
 export interface ProximaEtapa {
@@ -128,6 +180,8 @@ export interface ProximaEtapa {
 /** Um passo do agente de IA: pensamento, chamada de ferramenta ou resposta. */
 export interface PassoDoAgente {
     n: number;
+    /** Qual pedido ao modelo (1 a 6) gerou este item; vários itens podem ser da mesma rodada. */
+    rodada?: number;
     tipo: 'pensamento' | 'ferramenta' | 'resposta';
     texto?: string;
     ferramenta?: string;
@@ -142,9 +196,17 @@ export interface ExecucaoDoAgente {
     tokens?: { entrada: number; saida: number };
     /** Custo em dólares; 0 no plano gratuito. */
     custo?: number;
-    /** Execução gravada (cota do dia esgotada). */
+    /** Execução gravada (sem chave no servidor ou cota do dia esgotada). */
     gravada?: boolean;
     concluida?: boolean;
+    /** Aviso do servidor sobre a gravação (`sem_chave`, `sem_cota`), em português. */
+    aviso?: string;
+    modelo?: string;
+    passosMax?: number;
+    /** Pedidos ao provedor que o jogador e todo mundo já gastaram hoje. */
+    cota?: { usados: number; limite: number; globalUsados: number; globalLimite: number };
+    /** `concluida`, `limite_de_passos`, `ferramenta_ausente` ou `erro`. */
+    estado?: string;
 }
 
 /** Resultado do SQL: tabela do jogador, plano do EXPLAIN e a mensagem de tempo. */
@@ -166,8 +228,81 @@ export interface RespostaDaTentativa {
     resultados: ResultadoDeTeste[];
     /** Traço (Assembly), execução do agente (IA) ou tabela (SQL), conforme a fase. */
     exemplo: Record<string, unknown> | null;
+    modo?: ModoDeJogo;
+    /** Fácil: erro explicado que vem do programa como um todo (ex.: não montou). */
+    didatico_geral?: ErroDidatico | null;
+    /** O estado da tarefa depois deste envio (modo, tentativas, ajuda, pontos). */
+    estado?: ProgressoDaTarefa;
+    /** Só quando a tarefa está concluída. */
+    resumo?: ResumoDaTarefa | null;
 }
 
 export interface LimitesDaFase {
     tentativas_por_minuto: number;
+}
+
+export interface CartaoDeModo {
+    id: ModoDeJogo;
+    nome: string;
+    para_quem: string;
+    multiplicador: number;
+    muda: string[];
+}
+
+export interface PassoGuiado {
+    etapa: number;
+    titulo: string;
+    explicacao: string;
+    exemplo_minimo: string;
+}
+
+export interface TermoDoGlossario {
+    termo: string;
+    definicao: string;
+}
+
+/** O conteúdo do Fácil para a tarefa (nunca a solução comentada nem os padrões de erro). */
+export interface ConteudoFacil {
+    visao_geral: string;
+    pre_requisitos: string[];
+    passos: PassoGuiado[];
+    glossario: TermoDoGlossario[];
+}
+
+export interface DificuldadeDaTarefa {
+    modo: ModoDeJogo;
+    linguagem: string | null;
+    tem_conteudo: boolean;
+    facil: ConteudoFacil | null;
+    /** Difícil: a restrição extra do enunciado. */
+    desafio_extra: string | null;
+    /** Há guia da linguagem para o modo desta tarefa (no Difícil, nunca). */
+    guia: boolean;
+}
+
+export interface DificuldadeDaFase {
+    /** A preferência do jogador (o seletor). */
+    modo: ModoDeJogo;
+    modos: CartaoDeModo[];
+    tarefas: Record<string, DificuldadeDaTarefa>;
+}
+
+export interface ItemDoGuia {
+    codigo: string;
+    explicacao: string;
+}
+
+export interface GuiaDaLinguagem {
+    linguagem: string;
+    titulo: string;
+    secoes: { titulo: string; itens: ItemDoGuia[] }[];
+    armadilhas: string[];
+    glossario: TermoDoGlossario[];
+}
+
+export interface SolucaoComentada {
+    etapa: number;
+    solucao: string;
+    com_ajuda: boolean;
+    aviso: string;
 }

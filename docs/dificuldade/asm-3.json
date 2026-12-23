@@ -1,0 +1,207 @@
+{
+  "id": "asm-3",
+  "facil": {
+    "visao_geral": "O computador guarda números em binário, mas você quer ver \"1985\" na tela. Um jeito de descobrir os algarismos é o da escola: dividir por 10 e ver o resto. 1985 ÷ 10 dá 198 e sobra 5 (o último algarismo). Repete com 198, e assim por diante. Os algarismos saem de trás para a frente, então você os guarda numa pilha de pratos e depois tira: o último que entrou (o primeiro algarismo) sai primeiro. Depois vêm o zero, o maior número e os negativos.",
+    "pre_requisitos": [
+      "DIV BX divide o par DX:AX por BX; o quociente fica em AX e o resto em DX. Por isso DX precisa estar em 0 antes.",
+      "PUSH e POP: a pilha guarda e devolve valores, o último a entrar é o primeiro a sair.",
+      "INT 21H com AH = 2 escreve na tela o caractere de DL; o caractere do zero é '0' (código 48).",
+      "LOOP repete CX vezes; CX é o contador."
+    ],
+    "codigo_inicial": [
+      "DADOS   SEGMENT                    ; abre o bloco de dados\nVALOR   DW   1985                  ; o número a imprimir (16 bits)\nSINAL   DB   0                     ; 0 = sem sinal; 1 = VALOR é um número com sinal\nDADOS   ENDS                       ; fecha o bloco de dados\nCODIGO  SEGMENT                    ; abre o bloco do programa\n        ASSUME CS:CODIGO, DS:DADOS ; avisa o montador quem é código e quem é dado\n; ETAPA 1 · imprimir em decimal\n; Plano: dividir por 10 várias vezes, guardando cada resto (o último algarismo) na pilha. Depois tirar da pilha: saem na ordem certa.\nINICIO: MOV  AX, DADOS             ; AX recebe o endereço do bloco de dados...\n        MOV  DS, AX                ; ...e DS aponta para ele\n        MOV  AX, VALOR             ; AX = o número a imprimir\n        OR   AX, AX                ; OR de AX com ele mesmo: acende ZF se AX for 0\n        JZ   FIM                   ; se for zero, vai para o fim (o zero será tratado na etapa 2)\n        MOV  BX, 10                ; BX = 10, o divisor\n        XOR  CX, CX                ; CX = 0: vai contar os algarismos\nDIVIDE: XOR  DX, DX                ; zera DX: o DIV divide o par DX:AX\n        DIV  BX                    ; AX = AX / 10 (quociente), DX = resto (o último algarismo)\n        PUSH DX                    ; guarda o resto na pilha\n        ____ CX                    ; LACUNA 1: a cada resto empilhado, some 1 na contagem de algarismos (CX), para saber quantos tirar depois\n        OR   AX, AX                ; o quociente ainda tem algo?\n        JNZ  DIVIDE                ; se sim, divide de novo\nMOSTRA: POP  DX                    ; tira da pilha: sai primeiro o último que entrou (o algarismo da frente)\n        ADD  DL, ____              ; LACUNA 2: o resto é um número de 0 a 9; para virar o caractere, some o caractere do zero (escreva-o entre aspas simples)\n        MOV  AH, 2                 ; função 2: escrever DL\n        INT  21H                   ; escreve o algarismo\n        LOOP MOSTRA                ; repete CX vezes\nFIM:    NOP                        ; (o zero cai aqui, sem imprimir nada, por enquanto)\n        MOV  DL, 13                ; CR: volta o cursor ao começo da linha\n        MOV  AH, 2                 ; função 2 do DOS: escrever o caractere de DL\n        INT  21H                   ; escreve o CR\n        MOV  DL, 10                ; LF: desce uma linha\n        INT  21H                   ; escreve o LF\n        MOV  AH, 4CH               ; função 4CH = encerrar\n        INT  21H                   ; executa\nCODIGO  ENDS                       ; fecha o bloco do programa\n        END  INICIO                ; o programa começa em INICIO\n",
+      "DADOS   SEGMENT                    ; abre o bloco de dados\nVALOR   DW   1985                  ; o número a imprimir (16 bits)\nSINAL   DB   0                     ; 0 = sem sinal; 1 = VALOR é um número com sinal\nDADOS   ENDS                       ; fecha o bloco de dados\nCODIGO  SEGMENT                    ; abre o bloco do programa\n        ASSUME CS:CODIGO, DS:DADOS ; avisa o montador quem é código e quem é dado\n; ETAPA 2 · zero, cem e o maior valor\n; Novidade: o 0 tem de imprimir \"0\", os zeros de 100 não podem sumir e 65.535 tem de caber.\n; Veja a linha marcada com LACUNA: ela veio da etapa 1 e tem um defeito.\nINICIO: MOV  AX, DADOS             ; AX recebe o endereço do bloco de dados...\n        MOV  DS, AX                ; ...e DS aponta para ele\n        MOV  AX, VALOR             ; AX = o número a imprimir\n        OR   AX, AX                ; (programa da etapa 1) acende ZF se AX for 0\n        ____                       ; LACUNA: este desvio mandava o zero embora sem imprimir nada. Rode com VALOR = 0 e veja. Que instrução não faz nada? (começa com N)\n        MOV  BX, 10                ; BX = 10, o divisor\n        XOR  CX, CX                ; CX = 0: vai contar os algarismos\nDIVIDE: XOR  DX, DX                ; zera DX: o DIV divide o par DX:AX\n        DIV  BX                    ; AX = AX / 10 (quociente), DX = resto (o último algarismo)\n        PUSH DX                    ; guarda o resto na pilha\n        INC  CX                    ; mais um algarismo contado\n        OR   AX, AX                ; o quociente ainda tem algo?\n        JNZ  DIVIDE                ; se sim, divide de novo\nMOSTRA: POP  DX                    ; tira da pilha: sai primeiro o último que entrou (o algarismo da frente)\n        ADD  DL, '0'               ; transforma o algarismo 0..9 no caractere '0'..'9'\n        MOV  AH, 2                 ; função 2: escrever DL\n        INT  21H                   ; escreve o algarismo\n        LOOP MOSTRA                ; repete CX vezes\nFIM:    NOP                        ; (o zero cai aqui, sem imprimir nada, por enquanto)\n        MOV  DL, 13                ; CR: volta o cursor ao começo da linha\n        MOV  AH, 2                 ; função 2 do DOS: escrever o caractere de DL\n        INT  21H                   ; escreve o CR\n        MOV  DL, 10                ; LF: desce uma linha\n        INT  21H                   ; escreve o LF\n        MOV  AH, 4CH               ; função 4CH = encerrar\n        INT  21H                   ; executa\nCODIGO  ENDS                       ; fecha o bloco do programa\n        END  INICIO                ; o programa começa em INICIO\n",
+      "DADOS   SEGMENT                    ; abre o bloco de dados\nVALOR   DW   1985                  ; o número a imprimir (16 bits)\nSINAL   DB   0                     ; 0 = sem sinal; 1 = VALOR é um número com sinal\nDADOS   ENDS                       ; fecha o bloco de dados\nCODIGO  SEGMENT                    ; abre o bloco do programa\n        ASSUME CS:CODIGO, DS:DADOS ; avisa o montador quem é código e quem é dado\n; ETAPA 3 · números com sinal\n; Novidade: se SINAL for 1 e o valor for negativo, escreva \"-\" e depois o valor sem sinal.\nINICIO: MOV  AX, DADOS             ; AX recebe o endereço do bloco de dados...\n        MOV  DS, AX                ; ...e DS aponta para ele\n        MOV  AX, VALOR             ; AX = o número\n        CMP  SINAL, 0              ; SINAL é 0 (número sem sinal)?\n        JE   CONVERTE              ; sim: nada de hífen, vai direto converter\n        CMP  AX, ____              ; LACUNA 1: em complemento de dois, quem tem o bit mais alto ligado é negativo. Qual é o primeiro valor negativo de 16 bits, em hexa?\n        JB   CONVERTE              ; menor que 8000H: positivo, converte direto\n        PUSH AX                    ; negativo: guarda o número (a função 2 vai mexer em AX)\n        MOV  DL, '-'               ; DL = o caractere hífen\n        MOV  AH, 2                 ; função 2: escrever DL\n        INT  21H                   ; escreve o hífen\n        POP  AX                    ; recupera o número\n        XOR  AX, ____              ; LACUNA 2: inverter TODOS os bits de 16 (é o primeiro passo para trocar o sinal)\n        ____ AX                    ; LACUNA 3: depois de inverter os bits, soma-se 1 (completa a troca de sinal)\nCONVERTE: MOV BX, 10               ; BX = 10, o divisor\n        XOR  CX, CX                ; CX = 0: conta os algarismos\nDIVIDE: XOR  DX, DX                ; zera DX\n        DIV  BX                    ; AX = quociente, DX = resto\n        PUSH DX                    ; guarda o resto\n        INC  CX                    ; conta o algarismo\n        OR   AX, AX                ; acabou?\n        JNZ  DIVIDE                ; não: continua\nMOSTRA: POP  DX                    ; tira o algarismo da frente\n        ADD  DL, '0'               ; vira caractere\n        MOV  AH, 2                 ; função 2: escrever DL\n        INT  21H                   ; escreve\n        LOOP MOSTRA                ; repete CX vezes\n        MOV  DL, 13                ; CR: volta o cursor ao começo da linha\n        MOV  AH, 2                 ; função 2 do DOS: escrever o caractere de DL\n        INT  21H                   ; escreve o CR\n        MOV  DL, 10                ; LF: desce uma linha\n        INT  21H                   ; escreve o LF\n        MOV  AH, 4CH               ; função 4CH = encerrar\n        INT  21H                   ; executa\nCODIGO  ENDS                       ; fecha o bloco do programa\n        END  INICIO                ; o programa começa em INICIO\n"
+    ],
+    "passos": [
+      {
+        "etapa": 1,
+        "titulo": "Dividir por 10 e ver o resto",
+        "explicacao": "DIV divide DX:AX (os dois juntos) pelo operando. Se DX não estiver em 0, o dividendo fica gigante e a conta estoura. Depois de DIV BX, AX tem o quociente e DX tem o resto, ou seja, o último algarismo.",
+        "exemplo_minimo": "MOV AX, 47\nMOV BX, 10\nXOR DX, DX\nDIV BX   ; AX = 4, DX = 7"
+      },
+      {
+        "etapa": 1,
+        "titulo": "Guardar cada resto na pilha",
+        "explicacao": "Os algarismos saem do último para o primeiro. PUSH DX guarda o resto no topo da pilha. Como o último a entrar é o primeiro a sair, quando você tirar, o algarismo da frente sai primeiro.",
+        "exemplo_minimo": "PUSH DX   ; o resto vai para o topo da pilha"
+      },
+      {
+        "etapa": 1,
+        "titulo": "Contar quantos algarismos",
+        "explicacao": "Para saber quantos POPs fazer, use CX como contador: some 1 a cada algarismo empilhado. Depois o LOOP vai repetir \"tirar da pilha e escrever\" exatamente CX vezes.",
+        "exemplo_minimo": "INC CX   ; mais um algarismo na pilha"
+      },
+      {
+        "etapa": 1,
+        "titulo": "De número para letra",
+        "explicacao": "Um resto 5 é o número cinco, mas na tela você quer o caractere \"5\". Os caracteres dos algarismos estão em sequência, a partir do '0'. Somar '0' ao resto dá o caractere certo. O valor vai em DL para a função 2 do DOS.",
+        "exemplo_minimo": "MOV DL, 'A'\nADD DL, 1   ; 'A' + 1 = 'B': somar a um caractere dá o seguinte"
+      },
+      {
+        "etapa": 1,
+        "titulo": "Pular a linha no fim",
+        "explicacao": "Para a próxima saída começar em outra linha, escreva dois caracteres: 13 (CR, o cursor volta ao começo) e 10 (LF, desce uma linha). Cada um é escrito com a função 2.",
+        "exemplo_minimo": "MOV DL, 13\nMOV AH, 2\nINT 21H"
+      },
+      {
+        "etapa": 2,
+        "titulo": "O zero é um caso especial?",
+        "explicacao": "Um teste \"se for zero, vá embora\" no começo faz o 0 não imprimir nada. Mas o laço de dividir já resolve sozinho: ele roda ao menos uma vez, divide 0 por 10, empilha o resto 0 e imprime \"0\". Mais simples: não trate o zero à parte.",
+        "exemplo_minimo": "; 0 ÷ 10 = 0, resto 0 → imprime \"0\""
+      },
+      {
+        "etapa": 2,
+        "titulo": "Zeros no meio e no fim",
+        "explicacao": "Em 100, os restos são 0, 0 e 1. A pilha devolve 1, 0, 0. Nenhum zero some, desde que o laço só pare quando o QUOCIENTE chegar a zero (e não o resto). A condição de parar é olhar AX depois da divisão.",
+        "exemplo_minimo": "OR AX, AX\nJNZ CONTINUA   ; só continua se o quociente não for zero"
+      },
+      {
+        "etapa": 2,
+        "titulo": "O maior valor sem sinal",
+        "explicacao": "65.535 só cabe em 16 bits sem sinal. DIV com BX de 16 bits (e DX zerado) aguenta isso. Atenção: DIV com um divisor de 8 bits (BL) faria o quociente estourar.",
+        "exemplo_minimo": "MOV BX, 10   ; divisor de 16 bits"
+      },
+      {
+        "etapa": 3,
+        "titulo": "Quando o número é negativo",
+        "explicacao": "Em complemento de dois, o bit mais alto do número indica o sinal. No 16 bits, valores de 8000H em diante são negativos quando SINAL = 1. O programa deve ler SINAL e só considerar o hífen nesse caso (CMP SINAL, 0 compara a variável direto).",
+        "exemplo_minimo": "CMP AL, 80H   ; byte: negativo se >= 80H"
+      },
+      {
+        "etapa": 3,
+        "titulo": "Escrever o hífen e salvar AX",
+        "explicacao": "O hífen é um caractere como os outros: vai em DL e sai pela função 2. Mas a função 2 usa AH, que faz parte de AX, onde está o número. Guarde AX com PUSH antes e recupere com POP depois.",
+        "exemplo_minimo": "PUSH AX\nMOV DL, '-'\nPOP AX"
+      },
+      {
+        "etapa": 3,
+        "titulo": "Trocar o sinal sem NEG",
+        "explicacao": "Aqui não existe NEG. Para trocar o sinal em complemento de dois: inverta todos os bits (XOR com FFFFH) e some 1 (INC). O menor valor, -32.768 (8000H), vira ele mesmo em 16 bits, mas lido sem sinal é 32.768: por isso a impressão funciona.",
+        "exemplo_minimo": "XOR AX, 0FFFFH\nINC AX"
+      }
+    ],
+    "erros_comuns": [
+      {
+        "padrao": "A instrução SUB não é suportada por este montador",
+        "sintoma": "O programa nem começa: aparece a lista das instruções aceitas.",
+        "causa": "Este montador conhece só um conjunto pequeno de instruções, de propósito. SUB, NEG e AND não existem aqui.",
+        "como_corrigir": "Troque por uma instrução da lista (para somar, ADD; para diminuir 1, DEC; para trocar o sinal, XOR com 0FFFFH e depois INC)."
+      },
+      {
+        "padrao": "A pilha está vazia: há um POP ou RET sem o PUSH ou CALL correspondente",
+        "sintoma": "O programa para com erro na linha do POP ou do RET.",
+        "causa": "Há mais POP do que PUSH (ou um RET sem ter sido chamado com CALL).",
+        "como_corrigir": "Conte: cada PUSH precisa de um POP, na ordem inversa. Em laço, o PUSH também precisa estar dentro do laço."
+      },
+      {
+        "padrao": "O programa passou do limite de 10.000 instruções e foi interrompido",
+        "sintoma": "O teste trava e reprova.",
+        "causa": "Há um laço que não termina ou que repete demais (LOOP com CX = 0 repete 65.536 vezes).",
+        "como_corrigir": "Confira o que acontece quando CX começa em zero e se todo laço tem uma saída."
+      },
+      {
+        "padrao": "O rótulo ... não foi definido",
+        "sintoma": "O programa não monta e a mensagem cita o nome que faltou.",
+        "causa": "Um salto ou LOOP aponta para um nome que não existe, geralmente por erro de digitação.",
+        "como_corrigir": "Compare o nome do salto com o rótulo declarado: as letras têm de ser idênticas (maiúsculas e minúsculas valem o mesmo)."
+      },
+      {
+        "padrao": "A instrução NEG não é suportada por este montador",
+        "sintoma": "O programa não monta.",
+        "causa": "NEG não existe neste montador, de propósito.",
+        "como_corrigir": "Troque o sinal com XOR AX, 0FFFFH e depois INC AX."
+      },
+      {
+        "padrao": "DIV precisa de um registrador ou de uma posição de memória, não de uma constante",
+        "sintoma": "O programa não monta (linha do DIV).",
+        "causa": "DIV 10 não existe: o divisor tem de estar em um registrador ou na memória.",
+        "como_corrigir": "Ponha 10 em BX (MOV BX, 10) e use DIV BX."
+      },
+      {
+        "padrao": "Estouro na divisão: o quociente não cabe em AX. Lembre de zerar DX antes do DIV",
+        "sintoma": "O programa para com erro na linha do DIV.",
+        "causa": "DX tinha lixo, e o DIV divide o par DX:AX.",
+        "como_corrigir": "Antes de cada DIV, zere DX (XOR DX, DX), dentro do laço."
+      },
+      {
+        "padrao": "O texto impresso pelo programa não é o esperado.",
+        "sintoma": "O que apareceu na tela não é o número esperado seguido de CR LF.",
+        "causa": "Possíveis causas: esqueceu de somar '0' ao resto (saem símbolos estranhos); empilhou mas contou errado em CX (sai a mais ou a menos); esqueceu CR (13) ou LF (10); tratou o zero à parte.",
+        "como_corrigir": "Teste mentalmente com 1985: restos 5, 8, 9, 1 → tira 1, 9, 8, 5. Confira cada passo."
+      },
+      {
+        "padrao": "O programa passou do limite de 10.000 instruções",
+        "sintoma": "O programa não termina.",
+        "causa": "O DIV com BL, ou um laço cuja condição nunca fica falsa.",
+        "como_corrigir": "Use DIV BX (16 bits) e pare quando o quociente (AX) for zero."
+      }
+    ],
+    "glossario": [
+      {
+        "termo": "registrador",
+        "definicao": "Uma gaveta minúscula dentro do processador, onde ele guarda o número com que está trabalhando agora. AX, BX, CX, DX, SI e DI guardam 16 bits (de 0 a 65.535)."
+      },
+      {
+        "termo": "pilha",
+        "definicao": "Uma pilha de pratos: PUSH coloca um valor no topo e POP tira o do topo. O último que entrou é o primeiro que sai. CALL e RET também usam a pilha para lembrar para onde voltar."
+      },
+      {
+        "termo": "laço (loop)",
+        "definicao": "Um trecho que se repete. LOOP rótulo tira 1 de CX e volta ao rótulo enquanto CX não chegar a zero."
+      },
+      {
+        "termo": "INT 21H",
+        "definicao": "Pede um serviço ao DOS. O número do serviço vai em AH: 2 escreve o caractere que está em DL; 4CH encerra o programa."
+      },
+      {
+        "termo": "hexadecimal",
+        "definicao": "Jeito de escrever números em base 16, com o sufixo H. 0FFFFH é 65.535. Número hexadecimal que começa com letra precisa de um 0 na frente (0FFFFH, e não FFFFH)."
+      },
+      {
+        "termo": "flag",
+        "definicao": "Uma luzinha do processador que acende ou apaga conforme o resultado da última conta (deu zero, passou do limite, deu negativo...). Os saltos condicionais (JC, JE, JA...) olham essas luzinhas."
+      },
+      {
+        "termo": "XOR",
+        "definicao": "Compara bit a bit e deixa 1 só onde os dois são diferentes. Um registrador XOR ele mesmo vira 0, o jeito mais curto de zerar."
+      },
+      {
+        "termo": "complemento de dois",
+        "definicao": "O jeito como o computador escreve números negativos em binário. Em 16 bits, de 8000H em diante são negativos; trocar o sinal é inverter todos os bits e somar 1."
+      },
+      {
+        "termo": "quociente e resto",
+        "definicao": "Em 1985 ÷ 10, o quociente é 198 e o resto é 5. O DIV deixa o quociente em AX e o resto em DX."
+      }
+    ],
+    "solucao_comentada": [
+      "DADOS   SEGMENT                    ; abre o bloco de dados\nVALOR   DW   1985                  ; o número a imprimir (16 bits)\nSINAL   DB   0                     ; 0 = sem sinal; 1 = VALOR é um número com sinal\nDADOS   ENDS                       ; fecha o bloco de dados\nCODIGO  SEGMENT                    ; abre o bloco do programa\n        ASSUME CS:CODIGO, DS:DADOS ; avisa o montador quem é código e quem é dado\n; ETAPA 1 · imprimir em decimal: dividir por 10, empilhar restos, desempilhar\nINICIO: MOV  AX, DADOS             ; AX recebe o endereço do bloco de dados...\n        MOV  DS, AX                ; ...e DS aponta para ele\n        MOV  AX, VALOR             ; AX = o número a imprimir\n        OR   AX, AX                ; OR de AX com ele mesmo: acende ZF se AX for 0\n        JZ   FIM                   ; se for zero, vai para o fim (o zero será tratado na etapa 2)\n        MOV  BX, 10                ; BX = 10, o divisor\n        XOR  CX, CX                ; CX = 0: vai contar os algarismos\nDIVIDE: XOR  DX, DX                ; zera DX: o DIV divide o par DX:AX\n        DIV  BX                    ; AX = AX / 10 (quociente), DX = resto (o último algarismo)\n        PUSH DX                    ; guarda o resto na pilha\n        INC  CX                    ; mais um algarismo contado\n        OR   AX, AX                ; o quociente ainda tem algo?\n        JNZ  DIVIDE                ; se sim, divide de novo\nMOSTRA: POP  DX                    ; tira da pilha: sai primeiro o último que entrou (o algarismo da frente)\n        ADD  DL, '0'               ; transforma o algarismo 0..9 no caractere '0'..'9'\n        MOV  AH, 2                 ; função 2: escrever DL\n        INT  21H                   ; escreve o algarismo\n        LOOP MOSTRA                ; repete CX vezes\nFIM:    NOP                        ; (o zero cai aqui, sem imprimir nada, por enquanto)\n        MOV  DL, 13                ; CR: volta o cursor ao começo da linha\n        MOV  AH, 2                 ; função 2 do DOS: escrever o caractere de DL\n        INT  21H                   ; escreve o CR\n        MOV  DL, 10                ; LF: desce uma linha\n        INT  21H                   ; escreve o LF\n        MOV  AH, 4CH               ; função 4CH = encerrar\n        INT  21H                   ; executa\nCODIGO  ENDS                       ; fecha o bloco do programa\n        END  INICIO                ; o programa começa em INICIO\n",
+      "DADOS   SEGMENT                    ; abre o bloco de dados\nVALOR   DW   1985                  ; o número a imprimir (16 bits)\nSINAL   DB   0                     ; 0 = sem sinal; 1 = VALOR é um número com sinal\nDADOS   ENDS                       ; fecha o bloco de dados\nCODIGO  SEGMENT                    ; abre o bloco do programa\n        ASSUME CS:CODIGO, DS:DADOS ; avisa o montador quem é código e quem é dado\n; ETAPA 2 · zero, cem e o maior valor\nINICIO: MOV  AX, DADOS             ; AX recebe o endereço do bloco de dados...\n        MOV  DS, AX                ; ...e DS aponta para ele\n        MOV  AX, VALOR             ; AX = o número a imprimir\n        MOV  BX, 10                ; BX = 10, o divisor\n        XOR  CX, CX                ; CX = 0: conta os algarismos\nDIVIDE: XOR  DX, DX                ; zera DX (o DIV divide DX:AX)\n        DIV  BX                    ; AX = quociente, DX = resto\n        PUSH DX                    ; guarda o resto\n        INC  CX                    ; conta o algarismo\n        OR   AX, AX                ; quociente zerou?\n        JNZ  DIVIDE                ; não: continua. O laço roda ao menos uma vez, então 0 vira \"0\"\nMOSTRA: POP  DX                    ; tira o algarismo da frente\n        ADD  DL, '0'               ; vira caractere\n        MOV  AH, 2                 ; função 2: escrever DL\n        INT  21H                   ; escreve\n        LOOP MOSTRA                ; repete CX vezes\n        MOV  DL, 13                ; CR: volta o cursor ao começo da linha\n        MOV  AH, 2                 ; função 2 do DOS: escrever o caractere de DL\n        INT  21H                   ; escreve o CR\n        MOV  DL, 10                ; LF: desce uma linha\n        INT  21H                   ; escreve o LF\n        MOV  AH, 4CH               ; função 4CH = encerrar\n        INT  21H                   ; executa\nCODIGO  ENDS                       ; fecha o bloco do programa\n        END  INICIO                ; o programa começa em INICIO\n",
+      "DADOS   SEGMENT                    ; abre o bloco de dados\nVALOR   DW   1985                  ; o número a imprimir (16 bits)\nSINAL   DB   0                     ; 0 = sem sinal; 1 = VALOR é um número com sinal\nDADOS   ENDS                       ; fecha o bloco de dados\nCODIGO  SEGMENT                    ; abre o bloco do programa\n        ASSUME CS:CODIGO, DS:DADOS ; avisa o montador quem é código e quem é dado\n; ETAPA 3 · números com sinal (complemento de dois)\nINICIO: MOV  AX, DADOS             ; AX recebe o endereço do bloco de dados...\n        MOV  DS, AX                ; ...e DS aponta para ele\n        MOV  AX, VALOR             ; AX = o número\n        CMP  SINAL, 0              ; SINAL é 0 (número sem sinal)?\n        JE   CONVERTE              ; sim: nada de hífen, vai direto converter\n        CMP  AX, 8000H             ; com sinal: é negativo? (8000H ou mais = bit mais alto ligado)\n        JB   CONVERTE              ; menor que 8000H: positivo, converte direto\n        PUSH AX                    ; negativo: guarda o número (a função 2 vai mexer em AX)\n        MOV  DL, '-'               ; DL = o caractere hífen\n        MOV  AH, 2                 ; função 2: escrever DL\n        INT  21H                   ; escreve o hífen\n        POP  AX                    ; recupera o número\n        XOR  AX, 0FFFFH            ; inverte todos os bits...\n        INC  AX                    ; ...e soma 1: isso troca o sinal (não existe NEG aqui). -32768 continua 8000H, que vale 32768 sem sinal\nCONVERTE: MOV BX, 10               ; BX = 10, o divisor\n        XOR  CX, CX                ; CX = 0: conta os algarismos\nDIVIDE: XOR  DX, DX                ; zera DX\n        DIV  BX                    ; AX = quociente, DX = resto\n        PUSH DX                    ; guarda o resto\n        INC  CX                    ; conta o algarismo\n        OR   AX, AX                ; acabou?\n        JNZ  DIVIDE                ; não: continua\nMOSTRA: POP  DX                    ; tira o algarismo da frente\n        ADD  DL, '0'               ; vira caractere\n        MOV  AH, 2                 ; função 2: escrever DL\n        INT  21H                   ; escreve\n        LOOP MOSTRA                ; repete CX vezes\n        MOV  DL, 13                ; CR: volta o cursor ao começo da linha\n        MOV  AH, 2                 ; função 2 do DOS: escrever o caractere de DL\n        INT  21H                   ; escreve o CR\n        MOV  DL, 10                ; LF: desce uma linha\n        INT  21H                   ; escreve o LF\n        MOV  AH, 4CH               ; função 4CH = encerrar\n        INT  21H                   ; executa\nCODIGO  ENDS                       ; fecha o bloco do programa\n        END  INICIO                ; o programa começa em INICIO\n"
+    ]
+  },
+  "dificil": {
+    "codigo_inicial": [
+      "DADOS   SEGMENT\nVALOR   DW   1985\nSINAL   DB   0\nDADOS   ENDS\nCODIGO  SEGMENT\n        ASSUME CS:CODIGO, DS:DADOS\nINICIO:\nCODIGO  ENDS\n        END  INICIO\n",
+      "DADOS   SEGMENT\nVALOR   DW   1985\nSINAL   DB   0\nDADOS   ENDS\nCODIGO  SEGMENT\n        ASSUME CS:CODIGO, DS:DADOS\nINICIO:\nCODIGO  ENDS\n        END  INICIO\n",
+      "DADOS   SEGMENT\nVALOR   DW   1985\nSINAL   DB   0\nDADOS   ENDS\nCODIGO  SEGMENT\n        ASSUME CS:CODIGO, DS:DADOS\nINICIO:\nCODIGO  ENDS\n        END  INICIO\n"
+    ],
+    "desafio_extra": "Imprima qualquer valor de 16 bits (inclusive -32.768 com sinal) em no máximo 90 instruções executadas, e termine com a pilha equilibrada.",
+    "restricoes": {
+      "max_tentativas_por_etapa": 6,
+      "asm": {
+        "max_instrucoes_executadas": 90
+      },
+      "sql": {
+        "tempo_ms": 0,
+        "linhas_maximas": 0
+      },
+      "md": {
+        "passos": 0,
+        "cota_pedidos": 0
+      }
+    },
+    "pontos_extra": 100
+  }
+}

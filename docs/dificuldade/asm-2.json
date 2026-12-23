@@ -1,0 +1,211 @@
+{
+  "id": "asm-2",
+  "facil": {
+    "visao_geral": "Pense em duas pessoas, uma em cada ponta de uma fileira de letras. Elas trocam de lugar as letras que estão diante delas e vão andando para o meio, até se encontrarem. Isso inverte o texto, sem copiar para outro lugar. Você vai escrever essa rotina (INVERTE), usá-la para consertar \"olleh\" e \"odnum\" e mostrar \"hello\" e \"mundo\", um por linha. A rotina também não pode bagunçar os registradores de quem a chamou.",
+    "pre_requisitos": [
+      "DB guarda 1 byte por letra; o texto fica na memória, letra após letra.",
+      "SI e DI funcionam como dois dedos; [SI] e [DI] são as letras onde eles apontam.",
+      "CALL chama uma rotina e RET volta; PUSH e POP guardam e devolvem registradores na pilha.",
+      "INT 21H com AH = 2 escreve na tela a letra que está em DL."
+    ],
+    "codigo_inicial": [
+      "DADOS   SEGMENT                    ; abre o bloco de dados\nTEXTO   DB   'olleh'               ; primeiro texto, escrito ao contrário (DB = um byte por letra)\nN       EQU  $-TEXTO               ; N = tamanho do texto (posição atual menos o início)\nTEXTO2  DB   'odnum'               ; segundo texto, também ao contrário\nN2      EQU  $-TEXTO2              ; N2 = tamanho do segundo texto\nDADOS   ENDS                       ; fecha o bloco de dados\nCODIGO  SEGMENT                    ; abre o bloco do programa\n        ASSUME CS:CODIGO, DS:DADOS ; avisa o montador quem é código e quem é dado\n; ETAPA 1 · inverter no lugar\n; Plano: dois dedos, SI na primeira letra e DI na última. Troca as letras e aproxima os dedos até se encontrarem.\nINVERTE PROC NEAR                  ; rotina: recebe SI = início do texto e CX = tamanho\n        MOV  DI, SI                ; DI começa igual a SI...\n        ADD  DI, CX                ; ...e anda CX bytes: cai UMA posição depois da última letra\n        ____ DI                    ; LACUNA 1: ADD DI, CX deixa DI UMA posição depois da última letra. Que instrução recua 1?\nTROCA:  CMP  SI, DI                ; compara o ponteiro da frente com o de trás\n        JAE  FIMTR                 ; se SI chegou em DI ou passou (sem sinal), acabou\n        MOV  AL, [SI]              ; AL guarda a letra da frente\n        ____ AL, [DI]              ; LACUNA 2: troca o conteúdo de AL com a letra do fundo (AL fica com a do fundo e o fundo recebe a da frente)\n        MOV  [SI], AL              ; a letra que era de trás vai para a frente\n        INC  SI                    ; a frente anda 1 para dentro\n        DEC  DI                    ; o fundo anda 1 para dentro\n        JMP  TROCA                 ; repete\nFIMTR:  RET                        ; volta para quem chamou\nINVERTE ENDP                       ; fim da rotina\nINICIO: MOV  AX, DADOS             ; AX recebe o endereço do bloco de dados...\n        MOV  DS, AX                ; ...e DS aponta para ele\n        MOV  SI, OFFSET TEXTO      ; SI = onde começa o texto\n        MOV  CX, N                 ; CX = tamanho do texto\n        ____ INVERTE               ; LACUNA 3: como se chama uma rotina?\n        MOV  AH, 4CH               ; função 4CH do DOS = encerrar o programa\n        INT  21H                   ; pede ao DOS para executar a função\nCODIGO  ENDS                       ; fecha o bloco do programa\n        END  INICIO                ; o programa começa em INICIO\n",
+      "DADOS   SEGMENT                    ; abre o bloco de dados\nTEXTO   DB   'olleh'               ; primeiro texto, escrito ao contrário (DB = um byte por letra)\nN       EQU  $-TEXTO               ; N = tamanho do texto (posição atual menos o início)\nTEXTO2  DB   'odnum'               ; segundo texto, também ao contrário\nN2      EQU  $-TEXTO2              ; N2 = tamanho do segundo texto\nDADOS   ENDS                       ; fecha o bloco de dados\nCODIGO  SEGMENT                    ; abre o bloco do programa\n        ASSUME CS:CODIGO, DS:DADOS ; avisa o montador quem é código e quem é dado\n; ETAPA 2 · todos os tamanhos, inclusive texto vazio\n; Novidade: um texto de zero letras faria DI recuar para antes do início e o JAE se confundiria.\nINVERTE PROC NEAR                  ; rotina: SI = início do texto, CX = tamanho\n        ____ SAI                   ; LACUNA: texto vazio (CX = 0)? Pule já para SAI. Qual instrução pula quando CX é zero?\n        MOV  DI, SI                ; DI começa igual a SI...\n        ADD  DI, CX                ; ...anda CX bytes...\n        DEC  DI                    ; ...e recua 1: aponta para a última letra\nTROCA:  CMP  SI, DI                ; compara a frente com o fundo\n        JAE  FIMTR                 ; se SI >= DI (sem sinal), não há mais o que trocar\n        MOV  AL, [SI]              ; AL guarda a letra da frente\n        XCHG AL, [DI]              ; troca AL com a letra do fundo\n        MOV  [SI], AL              ; a letra do fundo vai para a frente\n        INC  SI                    ; a frente anda para dentro\n        DEC  DI                    ; o fundo anda para dentro\n        JMP  TROCA                 ; repete\nFIMTR:  NOP                        ; (ponto de saída do laço)\nSAI:    RET                        ; volta para quem chamou\nINVERTE ENDP                       ; fim da rotina\nINICIO: MOV  AX, DADOS             ; AX recebe o endereço do bloco de dados...\n        MOV  DS, AX                ; ...e DS aponta para ele\n        MOV  SI, OFFSET TEXTO      ; SI = início do texto\n        MOV  CX, N                 ; CX = tamanho\n        CALL INVERTE               ; inverte o texto\n        MOV  AH, 4CH               ; função 4CH = encerrar\n        INT  21H                   ; executa\nCODIGO  ENDS                       ; fecha o bloco do programa\n        END  INICIO                ; o programa começa em INICIO\n",
+      "DADOS   SEGMENT                    ; abre o bloco de dados\nTEXTO   DB   'olleh'               ; primeiro texto, escrito ao contrário (DB = um byte por letra)\nN       EQU  $-TEXTO               ; N = tamanho do texto (posição atual menos o início)\nTEXTO2  DB   'odnum'               ; segundo texto, também ao contrário\nN2      EQU  $-TEXTO2              ; N2 = tamanho do segundo texto\nDADOS   ENDS                       ; fecha o bloco de dados\nCODIGO  SEGMENT                    ; abre o bloco do programa\n        ASSUME CS:CODIGO, DS:DADOS ; avisa o montador quem é código e quem é dado\n; ETAPA 3 · rotina de verdade\n; Novidade: INVERTE e as outras rotinas devolvem os registradores como receberam, e o programa mostra os dois textos.\nINVERTE PROC NEAR                  ; SI = início, CX = tamanho; devolve SI, DI e CX como recebeu\n        JCXZ SAI                   ; texto vazio: nada a fazer\n        ____ SI                    ; LACUNA 1: guardar SI na pilha antes de mexer nele\n        PUSH DI                    ; guarda DI\n        PUSH CX                    ; guarda CX\n        MOV  DI, SI                ; DI começa em SI...\n        ADD  DI, CX                ; ...anda CX bytes...\n        DEC  DI                    ; ...e recua 1: última letra\nTROCA:  CMP  SI, DI                ; frente contra fundo\n        JAE  FIMTR                 ; se SI >= DI, acabou\n        MOV  AL, [SI]              ; AL = letra da frente\n        XCHG AL, [DI]              ; troca com a letra do fundo\n        MOV  [SI], AL              ; a do fundo vai para a frente\n        INC  SI                    ; a frente anda para dentro\n        DEC  DI                    ; o fundo anda para dentro\n        JMP  TROCA                 ; repete\nFIMTR:  POP  CX                    ; devolve CX (a pilha desfaz na ordem inversa: último a entrar, primeiro a sair)\n        POP  DI                    ; devolve DI\n        ____ SI                    ; LACUNA 2: devolver SI. Atenção à ORDEM: o último que entrou na pilha é o primeiro que sai\nSAI:    RET                        ; volta para quem chamou\nINVERTE ENDP                       ; fim de INVERTE\nIMPRIME PROC NEAR                  ; escreve CX letras a partir de SI\n        JCXZ FIMIM                 ; nada a escrever\n        PUSH SI                    ; guarda SI\n        PUSH CX                    ; guarda CX\n        PUSH AX                    ; guarda AX (a função do DOS usa AH)\n        PUSH DX                    ; guarda DX (a letra vai em DL)\nLE:     MOV  DL, [SI]              ; DL = a letra da vez\n        MOV  AH, 2                 ; função 2 do DOS = escrever o caractere que está em DL\n        INT  21H                   ; escreve\n        INC  SI                    ; próxima letra\n        LOOP LE                    ; repete CX vezes\n        POP  DX                    ; devolve na ordem inversa\n        POP  AX                    ; devolve AX\n        POP  CX                    ; devolve CX\n        POP  SI                    ; devolve SI\nFIMIM:  RET                        ; volta\nIMPRIME ENDP                       ; fim de IMPRIME\nNL      PROC NEAR                  ; pula a linha\n        PUSH AX                    ; guarda AX\n        PUSH DX                    ; guarda DX\n        MOV  DL, 13                ; 13 = CR (volta o cursor ao começo da linha)\n        MOV  AH, 2                 ; função 2: escrever DL\n        INT  21H                   ; escreve o CR\n        MOV  DL, 10                ; 10 = LF (desce uma linha)\n        INT  21H                   ; escreve o LF (AH continua 2)\n        POP  DX                    ; devolve DX\n        POP  AX                    ; devolve AX\n        RET                        ; volta\nNL      ENDP                       ; fim de NL\nINICIO: MOV  AX, DADOS             ; AX recebe o endereço do bloco de dados...\n        MOV  DS, AX                ; ...e DS aponta para ele\n        MOV  SI, OFFSET TEXTO      ; SI = início do primeiro texto\n        MOV  CX, N                 ; CX = tamanho dele\n        CALL INVERTE               ; 'olleh' vira 'hello'\n        ____ IMPRIME               ; LACUNA 3: mostrar o texto já invertido (IMPRIME já existe mais acima)\n        CALL NL                    ; pula a linha\n        MOV  SI, OFFSET TEXTO2     ; SI = início do segundo texto\n        MOV  CX, N2                ; CX = tamanho dele\n        CALL INVERTE               ; 'odnum' vira 'mundo'\n        CALL IMPRIME               ; escreve 'mundo'\n        CALL NL                    ; pula a linha\n        MOV  AH, ____              ; LACUNA 4: o número da função do DOS que encerra o programa (em hexadecimal, termina com H)\n        INT  21H                   ; executa\nCODIGO  ENDS                       ; fecha o bloco do programa\n        END  INICIO                ; o programa começa em INICIO\n"
+    ],
+    "passos": [
+      {
+        "etapa": 1,
+        "titulo": "Dois dedos, uma fileira",
+        "explicacao": "SI começa na primeira letra. DI deve começar na ÚLTIMA. Para chegar lá, soma-se o tamanho (CX) a SI, mas isso cai uma posição depois da última letra (um texto de 5 letras começa em 0 e termina em 4, não em 5). É preciso recuar 1.",
+        "exemplo_minimo": "MOV DI, SI\nADD DI, CX   ; cai uma casa depois do fim\nDEC DI       ; agora aponta o último"
+      },
+      {
+        "etapa": 1,
+        "titulo": "Trocar duas letras sem lugar extra",
+        "explicacao": "Para trocar o que há em duas posições sem um terceiro lugar, use XCHG. Ele troca o conteúdo de dois operandos, mas não aceita memória com memória: um dos lados tem de ser registrador. Carregue a letra da frente em AL, troque AL com a do fundo e escreva AL na frente.",
+        "exemplo_minimo": "MOV AL, [SI]    ; AL = letra da frente\nXCHG AL, [DI]   ; AL = letra do fundo; o fundo recebe a da frente"
+      },
+      {
+        "etapa": 1,
+        "titulo": "Os dedos se encontram",
+        "explicacao": "Depois de cada troca, SI anda 1 para a frente (INC) e DI anda 1 para trás (DEC). Quando SI chega em DI ou passa dele, não há mais o que trocar. CMP SI, DI compara os dois e JAE (\"jump if above or equal\", sem sinal) sai do laço.",
+        "exemplo_minimo": "CMP SI, DI\nJAE ACABOU   ; sai se SI >= DI"
+      },
+      {
+        "etapa": 1,
+        "titulo": "Chamar a rotina",
+        "explicacao": "A rotina espera os dados nos registradores: SI com o início do texto e CX com o tamanho. O programa principal prepara os dois e chama com CALL, e a rotina termina com RET.",
+        "exemplo_minimo": "MOV SI, OFFSET NOME\nMOV CX, TAM\nCALL ROTINA"
+      },
+      {
+        "etapa": 2,
+        "titulo": "Texto vazio quebra o JAE",
+        "explicacao": "Com CX = 0, DI = SI + 0 - 1, que recua para antes do início. Como o JAE trata os endereços como números sem sinal, 0 - 1 vira 65.535 e o laço acha que SI está muito antes de DI e começa a trocar lixo da memória.",
+        "exemplo_minimo": "; SI = 0000h, CX = 0 → DI = FFFFh"
+      },
+      {
+        "etapa": 2,
+        "titulo": "A saída antecipada",
+        "explicacao": "JCXZ rótulo pula para o rótulo se CX for zero. Ponha a primeira linha da rotina e leve ao RET. Assim o texto vazio, de uma letra ou de qualquer tamanho passa pelo mesmo caminho.",
+        "exemplo_minimo": "JCXZ SAI   ; se não há letras, vai direto para o RET"
+      },
+      {
+        "etapa": 3,
+        "titulo": "Respeitar o dono dos registradores",
+        "explicacao": "Quem chama a rotina espera encontrar SI, DI e CX como deixou. Como INVERTE mexe neles, ela guarda cada um com PUSH no começo e devolve com POP no fim. A pilha é de pratos: o último a entrar é o primeiro a sair, então os POPs vêm na ordem inversa dos PUSHs.",
+        "exemplo_minimo": "PUSH SI\nPUSH CX\n; ... trabalho ...\nPOP CX\nPOP SI"
+      },
+      {
+        "etapa": 3,
+        "titulo": "Mostrar o resultado",
+        "explicacao": "Escrever na tela é com INT 21H, função 2, uma letra em DL por vez. Um laço lê cada letra de [SI] e escreve. Para pular linha escreve-se 13 (volta o cursor) e 10 (desce uma linha). Como IMPRIME e NL também usam AX e DX, elas guardam esses registradores da mesma forma.",
+        "exemplo_minimo": "MOV DL, [SI]\nMOV AH, 2\nINT 21H   ; escreve uma letra"
+      },
+      {
+        "etapa": 3,
+        "titulo": "Terminar o programa",
+        "explicacao": "Para encerrar com educação, ponha em AH o número da função 4CH (\"terminar\") e chame INT 21H. Sem isso o processador seguiria executando o que vier depois do programa.",
+        "exemplo_minimo": "MOV AH, 4CH\nINT 21H"
+      }
+    ],
+    "erros_comuns": [
+      {
+        "padrao": "A instrução SUB não é suportada por este montador",
+        "sintoma": "O programa nem começa: aparece a lista das instruções aceitas.",
+        "causa": "Este montador conhece só um conjunto pequeno de instruções, de propósito. SUB, NEG e AND não existem aqui.",
+        "como_corrigir": "Troque por uma instrução da lista (para somar, ADD; para diminuir 1, DEC; para trocar o sinal, XOR com 0FFFFH e depois INC)."
+      },
+      {
+        "padrao": "O rótulo ... não foi definido",
+        "sintoma": "O programa não monta e a mensagem cita o nome que faltou.",
+        "causa": "Um salto ou LOOP aponta para um nome que não existe, geralmente por erro de digitação.",
+        "como_corrigir": "Compare o nome do salto com o rótulo declarado: as letras têm de ser idênticas (maiúsculas e minúsculas valem o mesmo)."
+      },
+      {
+        "padrao": "não aceita duas posições de memória ao mesmo tempo",
+        "sintoma": "O programa não monta (a mensagem cita ADD, XCHG, MOV...).",
+        "causa": "Uma instrução só pode mexer em uma posição da memória por vez.",
+        "como_corrigir": "Passe por um registrador: leia a memória para AL/AX e depois escreva dele."
+      },
+      {
+        "padrao": "Não sei o tamanho do acesso à memória",
+        "sintoma": "O programa não monta.",
+        "causa": "MOV [SI], 0 não diz se é um byte ou uma palavra.",
+        "como_corrigir": "Escreva BYTE PTR ou WORD PTR antes do endereço, ou passe por um registrador (AL para byte, AX para palavra)."
+      },
+      {
+        "padrao": "A pilha está vazia: há um POP ou RET sem o PUSH ou CALL correspondente",
+        "sintoma": "O programa para com erro na linha do POP ou do RET.",
+        "causa": "Há mais POP do que PUSH (ou um RET sem ter sido chamado com CALL).",
+        "como_corrigir": "Conte: cada PUSH precisa de um POP, na ordem inversa. Em laço, o PUSH também precisa estar dentro do laço."
+      },
+      {
+        "padrao": "O programa passou do limite de 10.000 instruções e foi interrompido",
+        "sintoma": "O teste trava e reprova.",
+        "causa": "Há um laço que não termina ou que repete demais (LOOP com CX = 0 repete 65.536 vezes).",
+        "como_corrigir": "Confira o que acontece quando CX começa em zero e se todo laço tem uma saída."
+      },
+      {
+        "padrao": "O conteúdo de TEXTO não ficou como esperado.",
+        "sintoma": "O texto não foi invertido (ou foi invertido pela metade).",
+        "causa": "DI começou uma posição depois da última letra (faltou o DEC DI), ou a troca não passou pelo AL.",
+        "como_corrigir": "Confira que DI aponta a última letra e que a troca é AL ← [SI], troca AL com [DI], [SI] ← AL."
+      },
+      {
+        "padrao": "O programa escreveu na memória fora do lugar permitido.",
+        "sintoma": "Um teste acusa escrita fora dos textos.",
+        "causa": "Com DI uma posição além, a primeira troca grava o byte seguinte ao texto.",
+        "como_corrigir": "Recue DI com DEC depois do ADD."
+      },
+      {
+        "padrao": "Os ponteiros SI e DI não se encontraram no byte do meio",
+        "sintoma": "O teste do texto ímpar reprova.",
+        "causa": "O laço continuou depois de SI e DI se cruzarem ou parou cedo demais.",
+        "como_corrigir": "Use CMP SI, DI com JAE: sai quando SI >= DI."
+      },
+      {
+        "padrao": "Não encontrei a rotina INVERTE: declare-a com PROC.",
+        "sintoma": "Os testes das etapas 2 e 3 reprovam.",
+        "causa": "A rotina se chama de outro jeito, ou foi escrita sem PROC.",
+        "como_corrigir": "O nome precisa ser exatamente INVERTE, declarada como INVERTE PROC NEAR ... INVERTE ENDP."
+      },
+      {
+        "padrao": "O texto impresso pelo programa não é o esperado.",
+        "sintoma": "Os dois textos não aparecem como \"hello\" e \"mundo\", cada um em uma linha.",
+        "causa": "Faltou imprimir um dos textos, a quebra de linha (13 e 10) ou a rotina estraga SI/CX e o segundo texto sai errado.",
+        "como_corrigir": "Imprima na ordem: inverte, imprime, pula linha, repete para TEXTO2. Preserve SI e CX nas rotinas."
+      }
+    ],
+    "glossario": [
+      {
+        "termo": "registrador",
+        "definicao": "Uma gaveta minúscula dentro do processador, onde ele guarda o número com que está trabalhando agora. AX, BX, CX, DX, SI e DI guardam 16 bits (de 0 a 65.535)."
+      },
+      {
+        "termo": "DB",
+        "definicao": "\"Define Byte\": reserva 1 byte para cada item. Um texto como 'olleh' ocupa 1 byte por letra."
+      },
+      {
+        "termo": "[SI]",
+        "definicao": "Os colchetes significam \"o que está guardado no endereço que SI mostra\". SI é o dedo; [SI] é o número para onde o dedo aponta."
+      },
+      {
+        "termo": "OFFSET",
+        "definicao": "Dá o endereço (a posição) de uma variável. MOV SI, OFFSET NUMS coloca em SI o lugar onde NUMS começa."
+      },
+      {
+        "termo": "PROC / ENDP",
+        "definicao": "Abrem e fecham uma rotina (um pedaço de programa com nome, que se usa com CALL e termina com RET)."
+      },
+      {
+        "termo": "CALL e RET",
+        "definicao": "CALL chama uma rotina (guarda na pilha o lugar para onde voltar); RET volta para esse lugar."
+      },
+      {
+        "termo": "pilha",
+        "definicao": "Uma pilha de pratos: PUSH coloca um valor no topo e POP tira o do topo. O último que entrou é o primeiro que sai. CALL e RET também usam a pilha para lembrar para onde voltar."
+      },
+      {
+        "termo": "INT 21H",
+        "definicao": "Pede um serviço ao DOS. O número do serviço vai em AH: 2 escreve o caractere que está em DL; 4CH encerra o programa."
+      },
+      {
+        "termo": "segmento",
+        "definicao": "Um bloco do programa. Aqui há o bloco DADOS (os números e textos) e o bloco CODIGO (as instruções)."
+      },
+      {
+        "termo": "EQU",
+        "definicao": "Dá um nome a um valor que o montador calcula antes do programa rodar (N EQU ($-NUMS)/2 vira o tamanho da lista)."
+      }
+    ],
+    "solucao_comentada": [
+      "DADOS   SEGMENT                    ; abre o bloco de dados\nTEXTO   DB   'olleh'               ; primeiro texto, escrito ao contrário (DB = um byte por letra)\nN       EQU  $-TEXTO               ; N = tamanho do texto (posição atual menos o início)\nTEXTO2  DB   'odnum'               ; segundo texto, também ao contrário\nN2      EQU  $-TEXTO2              ; N2 = tamanho do segundo texto\nDADOS   ENDS                       ; fecha o bloco de dados\nCODIGO  SEGMENT                    ; abre o bloco do programa\n        ASSUME CS:CODIGO, DS:DADOS ; avisa o montador quem é código e quem é dado\n; ETAPA 1 · inverter no lugar\nINVERTE PROC NEAR                  ; rotina: recebe SI = início do texto e CX = tamanho\n        MOV  DI, SI                ; DI começa igual a SI...\n        ADD  DI, CX                ; ...e anda CX bytes: cai UMA posição depois da última letra\n        DEC  DI                    ; recua 1: agora DI aponta para a última letra\nTROCA:  CMP  SI, DI                ; compara o ponteiro da frente com o de trás\n        JAE  FIMTR                 ; se SI chegou em DI ou passou (sem sinal), acabou\n        MOV  AL, [SI]              ; AL guarda a letra da frente\n        XCHG AL, [DI]              ; troca AL com a letra de trás: AL fica com a de trás, e a de trás recebe a da frente\n        MOV  [SI], AL              ; a letra que era de trás vai para a frente\n        INC  SI                    ; a frente anda 1 para dentro\n        DEC  DI                    ; o fundo anda 1 para dentro\n        JMP  TROCA                 ; repete\nFIMTR:  RET                        ; volta para quem chamou\nINVERTE ENDP                       ; fim da rotina\nINICIO: MOV  AX, DADOS             ; AX recebe o endereço do bloco de dados...\n        MOV  DS, AX                ; ...e DS aponta para ele\n        MOV  SI, OFFSET TEXTO      ; SI = onde começa o texto\n        MOV  CX, N                 ; CX = tamanho do texto\n        CALL INVERTE               ; chama a rotina (ela inverte 'olleh' e vira 'hello')\n        MOV  AH, 4CH               ; função 4CH do DOS = encerrar o programa\n        INT  21H                   ; pede ao DOS para executar a função\nCODIGO  ENDS                       ; fecha o bloco do programa\n        END  INICIO                ; o programa começa em INICIO\n",
+      "DADOS   SEGMENT                    ; abre o bloco de dados\nTEXTO   DB   'olleh'               ; primeiro texto, escrito ao contrário (DB = um byte por letra)\nN       EQU  $-TEXTO               ; N = tamanho do texto (posição atual menos o início)\nTEXTO2  DB   'odnum'               ; segundo texto, também ao contrário\nN2      EQU  $-TEXTO2              ; N2 = tamanho do segundo texto\nDADOS   ENDS                       ; fecha o bloco de dados\nCODIGO  SEGMENT                    ; abre o bloco do programa\n        ASSUME CS:CODIGO, DS:DADOS ; avisa o montador quem é código e quem é dado\n; ETAPA 2 · todos os tamanhos, inclusive texto vazio\nINVERTE PROC NEAR                  ; rotina: SI = início do texto, CX = tamanho\n        JCXZ SAI                   ; texto vazio (CX = 0)? Sai já: sem isso, DI recuaria antes do início\n        MOV  DI, SI                ; DI começa igual a SI...\n        ADD  DI, CX                ; ...anda CX bytes...\n        DEC  DI                    ; ...e recua 1: aponta para a última letra\nTROCA:  CMP  SI, DI                ; compara a frente com o fundo\n        JAE  FIMTR                 ; se SI >= DI (sem sinal), não há mais o que trocar\n        MOV  AL, [SI]              ; AL guarda a letra da frente\n        XCHG AL, [DI]              ; troca AL com a letra do fundo\n        MOV  [SI], AL              ; a letra do fundo vai para a frente\n        INC  SI                    ; a frente anda para dentro\n        DEC  DI                    ; o fundo anda para dentro\n        JMP  TROCA                 ; repete\nFIMTR:  NOP                        ; (ponto de saída do laço)\nSAI:    RET                        ; volta para quem chamou\nINVERTE ENDP                       ; fim da rotina\nINICIO: MOV  AX, DADOS             ; AX recebe o endereço do bloco de dados...\n        MOV  DS, AX                ; ...e DS aponta para ele\n        MOV  SI, OFFSET TEXTO      ; SI = início do texto\n        MOV  CX, N                 ; CX = tamanho\n        CALL INVERTE               ; inverte o texto\n        MOV  AH, 4CH               ; função 4CH = encerrar\n        INT  21H                   ; executa\nCODIGO  ENDS                       ; fecha o bloco do programa\n        END  INICIO                ; o programa começa em INICIO\n",
+      "DADOS   SEGMENT                    ; abre o bloco de dados\nTEXTO   DB   'olleh'               ; primeiro texto, escrito ao contrário (DB = um byte por letra)\nN       EQU  $-TEXTO               ; N = tamanho do texto (posição atual menos o início)\nTEXTO2  DB   'odnum'               ; segundo texto, também ao contrário\nN2      EQU  $-TEXTO2              ; N2 = tamanho do segundo texto\nDADOS   ENDS                       ; fecha o bloco de dados\nCODIGO  SEGMENT                    ; abre o bloco do programa\n        ASSUME CS:CODIGO, DS:DADOS ; avisa o montador quem é código e quem é dado\n; ETAPA 3 · rotina de verdade: preserva registradores, mostra os dois textos\nINVERTE PROC NEAR                  ; SI = início, CX = tamanho; devolve SI, DI e CX como recebeu\n        JCXZ SAI                   ; texto vazio: nada a fazer\n        PUSH SI                    ; guarda SI na pilha (a rotina vai mexer nele)\n        PUSH DI                    ; guarda DI\n        PUSH CX                    ; guarda CX\n        MOV  DI, SI                ; DI começa em SI...\n        ADD  DI, CX                ; ...anda CX bytes...\n        DEC  DI                    ; ...e recua 1: última letra\nTROCA:  CMP  SI, DI                ; frente contra fundo\n        JAE  FIMTR                 ; se SI >= DI, acabou\n        MOV  AL, [SI]              ; AL = letra da frente\n        XCHG AL, [DI]              ; troca com a letra do fundo\n        MOV  [SI], AL              ; a do fundo vai para a frente\n        INC  SI                    ; a frente anda para dentro\n        DEC  DI                    ; o fundo anda para dentro\n        JMP  TROCA                 ; repete\nFIMTR:  POP  CX                    ; devolve CX (a pilha desfaz na ordem inversa: último a entrar, primeiro a sair)\n        POP  DI                    ; devolve DI\n        POP  SI                    ; devolve SI\nSAI:    RET                        ; volta para quem chamou\nINVERTE ENDP                       ; fim de INVERTE\nIMPRIME PROC NEAR                  ; escreve CX letras a partir de SI\n        JCXZ FIMIM                 ; nada a escrever\n        PUSH SI                    ; guarda SI\n        PUSH CX                    ; guarda CX\n        PUSH AX                    ; guarda AX (a função do DOS usa AH)\n        PUSH DX                    ; guarda DX (a letra vai em DL)\nLE:     MOV  DL, [SI]              ; DL = a letra da vez\n        MOV  AH, 2                 ; função 2 do DOS = escrever o caractere que está em DL\n        INT  21H                   ; escreve\n        INC  SI                    ; próxima letra\n        LOOP LE                    ; repete CX vezes\n        POP  DX                    ; devolve na ordem inversa\n        POP  AX                    ; devolve AX\n        POP  CX                    ; devolve CX\n        POP  SI                    ; devolve SI\nFIMIM:  RET                        ; volta\nIMPRIME ENDP                       ; fim de IMPRIME\nNL      PROC NEAR                  ; pula a linha\n        PUSH AX                    ; guarda AX\n        PUSH DX                    ; guarda DX\n        MOV  DL, 13                ; 13 = CR (volta o cursor ao começo da linha)\n        MOV  AH, 2                 ; função 2: escrever DL\n        INT  21H                   ; escreve o CR\n        MOV  DL, 10                ; 10 = LF (desce uma linha)\n        INT  21H                   ; escreve o LF (AH continua 2)\n        POP  DX                    ; devolve DX\n        POP  AX                    ; devolve AX\n        RET                        ; volta\nNL      ENDP                       ; fim de NL\nINICIO: MOV  AX, DADOS             ; AX recebe o endereço do bloco de dados...\n        MOV  DS, AX                ; ...e DS aponta para ele\n        MOV  SI, OFFSET TEXTO      ; SI = início do primeiro texto\n        MOV  CX, N                 ; CX = tamanho dele\n        CALL INVERTE               ; 'olleh' vira 'hello'\n        CALL IMPRIME               ; escreve 'hello' (IMPRIME preserva SI e CX)\n        CALL NL                    ; pula a linha\n        MOV  SI, OFFSET TEXTO2     ; SI = início do segundo texto\n        MOV  CX, N2                ; CX = tamanho dele\n        CALL INVERTE               ; 'odnum' vira 'mundo'\n        CALL IMPRIME               ; escreve 'mundo'\n        CALL NL                    ; pula a linha\n        MOV  AH, 4CH               ; função 4CH = encerrar\n        INT  21H                   ; executa\nCODIGO  ENDS                       ; fecha o bloco do programa\n        END  INICIO                ; o programa começa em INICIO\n"
+    ]
+  },
+  "dificil": {
+    "codigo_inicial": [
+      "DADOS   SEGMENT\nTEXTO   DB   'olleh'\nN       EQU  $-TEXTO\nTEXTO2  DB   'odnum'\nN2      EQU  $-TEXTO2\nDADOS   ENDS\nCODIGO  SEGMENT\n        ASSUME CS:CODIGO, DS:DADOS\nINVERTE PROC NEAR\n        RET\nINVERTE ENDP\nINICIO:\nCODIGO  ENDS\n        END  INICIO\n",
+      "DADOS   SEGMENT\nTEXTO   DB   'olleh'\nN       EQU  $-TEXTO\nTEXTO2  DB   'odnum'\nN2      EQU  $-TEXTO2\nDADOS   ENDS\nCODIGO  SEGMENT\n        ASSUME CS:CODIGO, DS:DADOS\nINVERTE PROC NEAR\n        RET\nINVERTE ENDP\nINICIO:\nCODIGO  ENDS\n        END  INICIO\n",
+      "DADOS   SEGMENT\nTEXTO   DB   'olleh'\nN       EQU  $-TEXTO\nTEXTO2  DB   'odnum'\nN2      EQU  $-TEXTO2\nDADOS   ENDS\nCODIGO  SEGMENT\n        ASSUME CS:CODIGO, DS:DADOS\nINVERTE PROC NEAR\n        RET\nINVERTE ENDP\nINICIO:\nCODIGO  ENDS\n        END  INICIO\n"
+    ],
+    "desafio_extra": "Faça tudo (inverter os dois textos e mostrar um por linha) em no máximo 180 instruções executadas, em qualquer teste. Para isso, não repita código à toa e prefira laços curtos.",
+    "restricoes": {
+      "max_tentativas_por_etapa": 6,
+      "asm": {
+        "max_instrucoes_executadas": 180
+      },
+      "sql": {
+        "tempo_ms": 0,
+        "linhas_maximas": 0
+      },
+      "md": {
+        "passos": 0,
+        "cota_pedidos": 0
+      }
+    },
+    "pontos_extra": 90
+  }
+}

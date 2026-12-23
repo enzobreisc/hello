@@ -2,7 +2,7 @@
 
 Jogo sobre a vida de dev: um PC atravessa seis épocas da programação, com quatro tarefas em cada uma. Laravel 13, Inertia, React e TypeScript. Veja `CLAUDE.md` e `docs/estrutura.md` para as decisões.
 
-Esta é a etapa 1 (base local): páginas navegáveis, login de visitante, tabelas e carga das tarefas. Ainda não há correção de tarefas de verdade.
+A versão 1 está jogável de ponta a ponta com as fases de Assembly, SQL e Agentes de IA (veja `docs/qa.md` para o estado da última passada de testes).
 
 ## Como rodar
 

@@ -12,7 +12,7 @@ import Tapume from '../comum/Tapume';
 import Loja2005 from '../viagem3/Loja2005';
 
 /**
- * Ida da ponte 1 (1985 -> 2005), 30 s. Roteiro visual:
+ * Ida da ponte 1 (1985 -> 2005), linha do tempo de 30 s (dura 10.0 s com RITMO_DA_IDA). Roteiro visual:
  * 0-4     o laboratório na chuva; a câmera entra na tela verde do XT.
  * 4-8,5   a tela verde: "A>VIAGEM 2005" e a memória, 256K.
  * 8,5-12,5 a tela vira estrada de noite; os anos passam na beira.

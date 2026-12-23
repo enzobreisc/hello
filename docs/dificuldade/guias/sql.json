@@ -1,0 +1,156 @@
+{
+  "linguagem": "sql",
+  "titulo": "SQL no PostgreSQL em 10 minutos (o que as cinco tarefas usam)",
+  "secoes": [
+    {
+      "titulo": "Tabelas e tipos",
+      "itens": [
+        {
+          "codigo": "CREATE TABLE pedidos (\n  id SERIAL PRIMARY KEY,\n  situacao VARCHAR(10)\n);",
+          "explicacao": "Cria uma tabela. SERIAL é um número que o banco gera sozinho (1, 2, 3...)."
+        },
+        {
+          "codigo": "INT, VARCHAR(10), DATE, TIMESTAMP",
+          "explicacao": "Número inteiro, texto até 10 letras, só data, data com hora."
+        },
+        {
+          "codigo": "NUMERIC(10,2)",
+          "explicacao": "Número decimal exato, 10 dígitos com 2 depois da vírgula: o tipo do dinheiro. Nunca use FLOAT."
+        }
+      ]
+    },
+    {
+      "titulo": "Regras que o banco impõe",
+      "itens": [
+        {
+          "codigo": "NOT NULL",
+          "explicacao": "A coluna não pode ficar vazia."
+        },
+        {
+          "codigo": "DEFAULT 'aberto'",
+          "explicacao": "Valor usado quando ninguém diz nada."
+        },
+        {
+          "codigo": "CHECK (qtd > 0)",
+          "explicacao": "Recusa qualquer linha em que a condição seja falsa."
+        },
+        {
+          "codigo": "UNIQUE (pedido_id, parcela)",
+          "explicacao": "Recusa duas linhas com o mesmo par."
+        },
+        {
+          "codigo": "PRIMARY KEY (pedido_id, produto_id)",
+          "explicacao": "Chave de dois campos: identifica a linha e não deixa o par repetir."
+        },
+        {
+          "codigo": "cliente_id INT REFERENCES clientes (id)",
+          "explicacao": "Chave estrangeira: só aceita um cliente que existe."
+        },
+        {
+          "codigo": "... REFERENCES pedidos (id) ON DELETE CASCADE",
+          "explicacao": "Se o pedido for apagado, as linhas que apontam para ele são apagadas junto. Sem CASCADE, o banco recusa apagar quem tem filhos."
+        }
+      ]
+    },
+    {
+      "titulo": "Consultas: SELECT, JOIN e GROUP BY",
+      "itens": [
+        {
+          "codigo": "SELECT nome FROM clientes WHERE nome = 'Ana' ORDER BY nome;",
+          "explicacao": "Escolhe colunas, de uma tabela, com filtro e ordem. ORDER BY x DESC ordena do maior para o menor."
+        },
+        {
+          "codigo": "FROM clientes c\nJOIN pedidos p ON p.cliente_id = c.id",
+          "explicacao": "Junta duas tabelas pela coluna que as liga. c e p são apelidos."
+        },
+        {
+          "codigo": "LEFT JOIN pedidos p ON p.cliente_id = c.id",
+          "explicacao": "Mantém todos os clientes, mesmo sem pedido (as colunas de p vêm vazias)."
+        },
+        {
+          "codigo": "COUNT(DISTINCT p.id), SUM(i.qtd * i.preco)",
+          "explicacao": "Conta pedidos sem repetir; soma quantidade vezes preço."
+        },
+        {
+          "codigo": "GROUP BY c.id, c.nome",
+          "explicacao": "Uma linha por cliente. Toda coluna do SELECT que não está numa soma/contagem entra no GROUP BY."
+        },
+        {
+          "codigo": "HAVING SUM(x) > 0",
+          "explicacao": "Filtra grupos depois de somar (WHERE filtra antes)."
+        },
+        {
+          "codigo": "COALESCE(SUM(x), 0.00)",
+          "explicacao": "Troca \"sem valor\" (NULL) por 0.00."
+        },
+        {
+          "codigo": "p.criado_em >= '2005-03-01' AND p.criado_em < '2005-04-01'",
+          "explicacao": "O mês inteiro: do início até antes do início do próximo. Pega 23:59:59 do dia 31."
+        }
+      ]
+    },
+    {
+      "titulo": "Índices e EXPLAIN",
+      "itens": [
+        {
+          "codigo": "CREATE INDEX idx_x ON pedidos (cliente_id, criado_em);",
+          "explicacao": "Índice: um \"remissivo\" que ajuda o banco a achar linhas. O PostgreSQL não cria índice para chave estrangeira."
+        },
+        {
+          "codigo": "CREATE INDEX idx_a ON pedidos (criado_em) WHERE situacao = 'aberto';",
+          "explicacao": "Índice parcial: só guarda as linhas do WHERE. Pequeno e barato."
+        },
+        {
+          "codigo": "EXPLAIN\nSELECT id FROM pedidos WHERE situacao = 'aberto'\nORDER BY criado_em LIMIT 20;",
+          "explicacao": "Mostra o plano sem rodar. Seq Scan = leu tudo; Index Scan = usou índice; Sort = ordenou à parte."
+        },
+        {
+          "codigo": "(situacao, criado_em)",
+          "explicacao": "A ordem das colunas no índice importa: primeiro a do filtro de igualdade, depois a da ordem."
+        }
+      ]
+    },
+    {
+      "titulo": "Transações e concorrência",
+      "itens": [
+        {
+          "codigo": "BEGIN;\n...\nCOMMIT;",
+          "explicacao": "Uma transação vale tudo ou nada."
+        },
+        {
+          "codigo": "SELECT estoque FROM produtos\nWHERE id = :produto\nFOR UPDATE;",
+          "explicacao": "Lê e trava a linha: as outras transações esperam o COMMIT."
+        },
+        {
+          "codigo": "UPDATE produtos\nSET estoque = estoque - :qtd\nWHERE id = :produto AND estoque >= :qtd;",
+          "explicacao": "A guarda dentro do próprio UPDATE: se não houver estoque, 0 linhas mudam."
+        },
+        {
+          "codigo": "ALTER TABLE produtos\n  ADD CONSTRAINT estoque_nao_negativo CHECK (estoque >= 0);",
+          "explicacao": "A última defesa fica no banco, para valer mesmo para um UPDATE descuidado."
+        }
+      ]
+    },
+    {
+      "titulo": "Como o jogo corrige",
+      "itens": [
+        {
+          "codigo": "-- preparar (roda uma vez)\n-- compra(:pedido, :produto, :qtd)\n-- pagar(:pagamento)",
+          "explicacao": "Algumas tarefas usam marcas de bloco em comentário. Não apague nem mude os nomes. :qtd e companhia são parâmetros que o corretor troca por números."
+        }
+      ]
+    }
+  ],
+  "armadilhas": [
+    "AUTO_INCREMENT, DATETIME e ENGINE = InnoDB são do MySQL: aqui são SERIAL, TIMESTAMP e nada.",
+    "BETWEEN com datas perde o dia 31 depois da meia-noite: use >= início e < início do mês seguinte.",
+    "COUNT(*) depois de um JOIN conta linhas, não pedidos: use COUNT(DISTINCT id).",
+    "GROUP BY pelo nome junta pessoas diferentes de mesmo nome: agrupe pelo id.",
+    "JOIN comum some com quem não tem par; use LEFT JOIN e ponha o filtro no ON.",
+    "Dinheiro em FLOAT perde centavos: use NUMERIC(10,2).",
+    "ON DELETE CASCADE no lugar errado apaga histórico: use só onde apagar o pai deve levar os filhos.",
+    "Ler o estoque e depois baixar em dois passos abre uma janela para a venda em dobro: trave a linha ou confira dentro do UPDATE.",
+    "Um índice na coluna errada, ou com as colunas na ordem errada, não evita o Seq Scan nem o Sort.",
+    "Cada índice a mais deixa cada INSERT mais lento: crie só os necessários, e prefira o parcial."
+  ]
+}
