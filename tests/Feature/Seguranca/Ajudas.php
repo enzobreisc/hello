@@ -32,7 +32,7 @@ class SegCorretorQueReprova implements Corretor
 /** O Laravel pula a verificação de CSRF quando roda em testes. Aqui ela é ligada de verdade. */
 function segLigarCsrf(): void
 {
-    test()->app->bind(PreventRequestForgery::class, fn ($app) => new class($app, $app->make('encrypter')) extends PreventRequestForgery
+    app()->bind(PreventRequestForgery::class, fn ($app) => new class($app, $app->make('encrypter')) extends PreventRequestForgery
     {
         protected function runningUnitTests()
         {
