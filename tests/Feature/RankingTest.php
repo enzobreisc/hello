@@ -150,6 +150,13 @@ describe('perfil', function () {
             ->and(array_keys($perfil['fases'][0]['tarefas'][0]))->toBe(['id', 'nome', 'modo', 'pontos', 'com_ajuda', 'tempo_s']);
     });
 
+    it('mostra as fases na ordem das épocas, não na ordem dos corretores', function () {
+        jogadorComProgresso('ana', ['asm-1' => 100]);
+        $perfil = app(PerfilDoJogador::class)->montar(Jogador::where('apelido', 'ana')->first());
+
+        expect(array_column($perfil['fases'], 'ano'))->toBe([1985, 2005, 2026]);
+    });
+
     it('abre pelo código público de quem não escolheu apelido', function () {
         $j = Jogador::create([]);
         Progresso::create(['jogador_id' => $j->id, 'tarefa' => 'asm-1', 'concluida_em' => now(), 'pontos' => 100]);
