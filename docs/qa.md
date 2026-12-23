@@ -10,16 +10,19 @@ Depois do QA final, na mesma branch. Um commit por item, sem push.
 | Decisões do QA | Cada item de "A decidir" ganhou decisão e porquê (seção "Decisões", abaixo). Viraram código: a ponte sem a despedida de uma fase não jogada e o fim das pistas em tarefa concluída (tela e servidor, 422 `concluida`) | `MesaTest`, `ModosTest`, `pecas.test.tsx` |
 | ENZ-174, erros do PostgreSQL | `FiltroDeErros`: todo erro do banco descartável vira frase didática em pt-BR pelo SQLSTATE, com no máximo um nome que o próprio jogador escreveu. Nunca sai texto cru, `DETAIL`, esquema, papel, banco, host, porta, cursor interno nem catálogo, mesmo dentro de um valor (`current_schema()::int`) ou de um `RAISE`. Última passada no plano do EXPLAIN e nas mensagens | `FiltroDeErrosTest` (13), `ErrosDoBancoTest` (16 SQLs hostis em sql-3 e sql-4 pela rota, e um 500) |
 | ENZ-173, recuperar senha | Telas "Esqueci a senha" e "Nova senha". Resposta idêntica com e sem conta (o trabalho roda depois da resposta), token de 64 caracteres guardado só como SHA-256, 30 minutos, uso único, pedido novo invalida o anterior, senha nova derruba sessões e "lembrar". 5 pedidos por IP em 15 min (429) e 3 e-mails por endereço por hora (mesma resposta, nada enviado). `MAIL_MAILER=log` no desenvolvimento; em produção, o transporte `resend` (API HTTP), porque o Render grátis bloqueia SMTP de saída; sugerido e não testado com envio real (`docs/contas.md`). Linha 9 na tabela de segurança de `docs/estrutura.md`, com o teste `linha 9` | `RecuperarSenhaTest` (15), `CsrfTest`, `Conta.test.tsx` |
-| ENZ-175, palavrões nos apelidos | `FiltroDeApelidos`: lista curta pt-BR, sem acento, caixa, separador, letra repetida e número no lugar de letra. Palavras curtas só barram como pedaço inteiro (não barra "cuscuz" nem "computador"). Mensagem neutra, a mesma de nome reservado. Apelido já gravado que cai no filtro volta a `dev-xxxxxx` (migração e `php artisan apelidos:limpar`; no banco local, nenhum caiu) | `FiltroDeApelidosTest` (45), `RankingTest` |
+| ENZ-175, palavrões nos apelidos | `FiltroDeApelidos`: lista curta pt-BR, sem acento, caixa, separador, letra repetida e número no lugar de letra. Palavras curtas só barram como pedaço inteiro (não barra "cuscuz" nem "computador"). Mensagem neutra, a mesma de nome reservado. Apelido já gravado que cai no filtro volta a `dev-xxxxxx` (migração e `php artisan apelidos:limpar`; no banco local, nenhum caiu) | `FiltroDeApelidosTest` (60, com palavras comuns que não podem cair: enviado, corporativo, temporada, porão, Pinto), `RankingTest` |
 | ENZ-176, fim da ponte asm→sql | O "fade para o editor" apagava a cena inteira. Agora a câmera entra na janela "Consulta: hello.sql" com o `CREATE TABLE` e o cursor. O fim do final (mesmo defeito) vai à estante com as seis molduras acesas. Mesmo nó, mesmo tempo. Conferido em 1920, 1440, 1024 e 390 px e com movimento reduzido | Visual |
 | ENZ-177, luz e paralaxe | Cada palco da versão 1 diz a hora da cena e uma tinta suave segue a hora (manhã, 19h20 na chuva, 17h40, 18h30). Cenário, elenco e frente andam a distâncias diferentes com o ponteiro. Pacote à parte de 1,5 kB, pedido só sem movimento reduzido (conferido: nem é baixado com `reduce`); o `app` continua com 362,61 kB | `efeitos.test.tsx` (4) |
 | ENZ-178, QA com banco próprio | `php artisan qa:banco` e `qa:servidor` (seção acima). As 24 contas `@exemplo.com` de passadas antigas foram apagadas do `hello`, depois de listar uma por uma; não resta nenhuma | `BancoDeQaTest` (9) |
 
-Suíte no fim: `tsc` sem erro, vitest 664, build sem aviso, `composer test` com `HELLO_EXIGIR_DESCARTAVEL=1` e `DB_DESCARTAVEL_PORT=5432` 893, Pint e Larastan (`--memory-limit=1G`) sem erro.
+Suíte no fim: `tsc` sem erro, vitest 664, build sem aviso, `composer test` com `HELLO_EXIGIR_DESCARTAVEL=1` e `DB_DESCARTAVEL_PORT=5432` 908, Pint e Larastan (`--memory-limit=1G`) sem erro.
 
 No navegador (servidor de QA, som mudo): recuperação de senha de ponta a ponta em 1440 e 390 px (link lido do log, troca, link recusado na segunda vez, entrada com a senha nova); quadros finais da ponte e do final nas quatro larguras; luz e paralaxe ligadas e desligadas com movimento reduzido. Console limpo e nenhum 5xx.
 
 ### O que sobrou
+
+- As duas migrações desta branch (`recuperacoes_de_senha` e a limpeza de apelidos, que não mudou nenhum) já rodaram no banco `hello` compartilhado com a porta 8000. Um `migrate:rollback` a partir da `main` falha até a branch entrar, porque a `main` não tem esses arquivos.
+- Um `php artisan cache:clear` rodado por engano esvaziou a tabela `cache` do `hello`. Ela só guarda contadores de limite de pedidos e travas curtas; nenhum dado de jogo.
 
 - Antes de existir o `qa:servidor`, as passadas de hoje criaram **visitantes sem e-mail** no banco `hello` (cenas, efeitos e o teste do próprio servidor de QA). A regra só deixa apagar contas `@exemplo.com`, então ficaram.
 - Configurar de verdade o envio no Render: conta no Resend (conferir que o plano grátis segue sem cartão), domínio verificado e as variáveis `MAIL_MAILER=resend` e `RESEND_API_KEY`. Sem domínio próprio, o Resend só entrega ao dono da conta.
@@ -45,7 +48,7 @@ php artisan qa:servidor --porta=8010
 
 Os dois comandos derivam o nome do banco do jogo (`hello` vira `hello_qa`) e recusam qualquer banco cujo nome não termine em `_qa` (`BancoDeQa`, com teste em `tests/Unit/BancoDeQaTest.php`). O `qa:servidor` sobe o `artisan serve` com `--no-reload`, porque sem isso o servidor embutido relê o `.env` e volta para o banco do jogo (foi o que aconteceu na primeira tentativa: o visitante de teste caiu no `hello`).
 
-Os testes automáticos (`composer test`) já usam SQLite em memória e o banco descartável; nada disso toca o `hello`.
+Os testes automáticos (`composer test`) usam SQLite em memória e o banco descartável; nada disso toca o `hello`.
 
 ## QA final com a direção nova (23 de dezembro de 2026)
 
