@@ -524,6 +524,8 @@ function Balao({
             data-voz={voz}
             data-rabo={embaixo ? 'cima' : 'baixo'}
             data-abre={ponto.abre}
+            // o rabo em cima, perto da etiqueta do nome: a etiqueta vai para o outro canto
+            data-nome={embaixo && raboX < largura * 0.45 ? 'direita' : undefined}
             data-reduzir={reduzir || undefined}
             onClick={onClick}
         >

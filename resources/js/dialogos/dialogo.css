@@ -736,3 +736,8 @@
 .dialogo-balao[data-abre='esquerda'][data-rabo='cima'] .dialogo-balao__rabo {
     transform: translateX(-50%) scale(-1, -1);
 }
+
+.dialogo-balao[data-nome='direita'] .dialogo-nome {
+    right: 18px;
+    left: auto;
+}
