@@ -16,6 +16,8 @@ describe('filtro de palavrões nos apelidos', function () {
     })->with([
         'cuscuz', 'computador', 'picanha', 'carola', 'pauta', 'escuta', 'disputa', 'reputacao', 'curso', 'acucar', 'bichano',
         'pintor', 'ana', 'dev_maria', 'zilda1985', 'marlene', 'tania', 'gustavo', 'assembly', 'sql_ninja', 'cornucopia',
+        'enviado', 'desviado', 'aviador', 'corporativo', 'temporada', 'temporario', 'porao', 'notario', 'pinto', 'joao_pinto',
+        'vianna', 'deviado', 'otaria',
     ]);
 
     it('o apelido ofensivo leva a mesma mensagem neutra de um nome reservado', function () {
