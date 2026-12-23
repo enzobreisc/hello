@@ -5,9 +5,12 @@ import { Decoration, EditorView, ViewPlugin, drawSelection, highlightSpecialChar
 import type { DecorationSet, ViewUpdate } from '@codemirror/view';
 import { useEffect, useRef } from 'react';
 
+import { linhaTemRecuo, recuarLinhas, selecaoEmVariasLinhas } from './indentacao';
+import { carregarLinguagem, ehLinguagemDeChaves } from './linguagens/carregar';
 import { classeDeDiff, tokenizarSql } from './realce';
 
-export type LinguagemDoEditor = 'asm' | 'sql' | 'md';
+/** `c`, `php` e `js` carregam o realce sob demanda; `asm` não tem cor; `sql` e `md` (diff) são leves e ficam aqui. */
+export type LinguagemDoEditor = 'asm' | 'sql' | 'md' | 'c' | 'php' | 'js';
 
 export interface EditorDeCodigoProps {
     valor: string;
@@ -49,12 +52,16 @@ const decoracaoDestaque = EditorView.decorations.compute([campoDeDestaque], (est
     return Decoration.set([Decoration.line({ class: 'cm-linha-destacada' }).range(linha.from)]);
 });
 
+function pedeMenosMovimento(): boolean {
+    return typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
 function linhaParaPosicao(doc: EditorState['doc'], hl: number): number {
     return hl >= 0 && hl < doc.lines ? doc.line(hl + 1).from : -1;
 }
 
 function realce(linguagem: LinguagemDoEditor): Extension {
-    if (linguagem === 'asm') {
+    if (linguagem === 'asm' || ehLinguagemDeChaves(linguagem)) {
         return [];
     }
     const construir = (view: EditorView): DecorationSet => {
@@ -104,17 +111,20 @@ export default function EditorDeCodigo({ valor, onChange, hl, linguagem, rotulo,
     const retorno = useRef({ onChange, aoExecutar });
     retorno.current = { onChange, aoExecutar };
     const edicao = useRef(new Compartment());
+    const codigo = useRef(new Compartment());
 
     useEffect(() => {
         let soltarTab = false;
         const extensoes: Extension[] = [
             history(),
             highlightSpecialChars(),
-            drawSelection(),
+            // Quem pediu menos movimento não vê o cursor piscar.
+            drawSelection({ cursorBlinkRate: pedeMenosMovimento() ? 0 : 1200 }),
             campoDeDestaque,
             decoracaoDestaque,
             realce(linguagem),
             numeros ? lineNumbers() : [],
+            codigo.current.of([]),
             keymap.of([
                 // A tela ensina Ctrl+Enter. No Mac, "Mod" é Cmd: as duas teclas executam.
                 ...['Mod-Enter', 'Ctrl-Enter'].map((key) => ({
@@ -140,8 +150,22 @@ export default function EditorDeCodigo({ valor, onChange, hl, linguagem, rotulo,
                             soltarTab = false;
                             return false;
                         }
+                        if (selecaoEmVariasLinhas(v) && recuarLinhas(v, 1)) {
+                            return true;
+                        }
                         v.dispatch(v.state.replaceSelection('    '));
                         return true;
+                    },
+                },
+                {
+                    // Só nas linguagens de código; fora do recuo o Shift-Tab sai do editor como em qualquer campo.
+                    key: 'Shift-Tab',
+                    run: (v) => {
+                        if (soltarTab || !ehLinguagemDeChaves(linguagem)) {
+                            soltarTab = false;
+                            return false;
+                        }
+                        return (selecaoEmVariasLinhas(v) || linhaTemRecuo(v)) && recuarLinhas(v, -1);
                     },
                 },
                 ...defaultKeymap,
@@ -165,7 +189,20 @@ export default function EditorDeCodigo({ valor, onChange, hl, linguagem, rotulo,
         const v = new EditorView({ state: estado, parent: raiz.current ?? undefined });
         v.dispatch({ effects: definirDestaque.of(linhaParaPosicao(v.state.doc, hl)) });
         visao.current = v;
+        // C, PHP e JavaScript: o pacote da linguagem chega depois, sem travar a abertura da fase.
+        let vivo = true;
+        if (ehLinguagemDeChaves(linguagem)) {
+            void carregarLinguagem(linguagem).then(
+                (ext) => {
+                    if (vivo) v.dispatch({ effects: codigo.current.reconfigure(ext) });
+                },
+                () => {
+                    // Sem o pacote o editor segue como texto simples: editar e executar não dependem das cores.
+                },
+            );
+        }
         return () => {
+            vivo = false;
             v.destroy();
             visao.current = null;
         };
