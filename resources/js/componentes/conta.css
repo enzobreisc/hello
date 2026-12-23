@@ -239,3 +239,15 @@
         font-size: 28px;
     }
 }
+
+/* Com ranking e perfil o menu tem até cinco botões: em tela estreita a marca fica em cima e o menu embaixo, alinhado à esquerda. */
+@media (max-width: 560px) {
+    .topo {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .topo nav {
+        justify-content: flex-start;
+    }
+}

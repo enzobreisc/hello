@@ -1,0 +1,180 @@
+[
+  {
+    "id": "php-2-demanda",
+    "tarefa": "php-2",
+    "etapa": null,
+    "tipo": "demanda",
+    "canal": "email",
+    "de": {
+      "id": "fausto",
+      "nome": "Dr. Fausto Rodovalho",
+      "papel": "dono de transportadora, cliente",
+      "cor": "#E0D2A8"
+    },
+    "assunto": "Área restrita para os clientes (sem o sobrinho)",
+    "corpo": "Prezado(a) {nome},\n\nQuero uma **área restrita**. O cliente entra com login e senha e acompanha a carga dele. Meu sobrinho fez uma, mas guardou a senha do jeito que a pessoa digitou, e o estagiário dele leu a tabela e sabia a senha de meio mundo.\n\nAqui não. A senha fica embaralhada.\n\nDr. Fausto Rodovalho",
+    "anexos": [
+      {
+        "tipo": "tabela",
+        "titulo": "Tabela que o sobrinho deixou",
+        "colunas": [
+          "login",
+          "senha"
+        ],
+        "linhas": [
+          [
+            "ana",
+            "ana123"
+          ],
+          [
+            "bruno",
+            "transporte"
+          ],
+          [
+            "carla",
+            "(em branco)"
+          ]
+        ]
+      }
+    ],
+    "hora": "seg, 18 de setembro",
+    "pedido": "Faça o login conferir a senha pelo hash do crypt, guardar o id na sessão e ir para o painel.php, sem nunca comparar a senha como texto.",
+    "respostas": [
+      {
+        "id": "php-2-demanda-r1",
+        "texto": "Senha embaralhada, Dr. Fausto. Nem eu vou saber.",
+        "tom": "confiante"
+      },
+      {
+        "id": "php-2-demanda-r2",
+        "texto": "E o sobrinho? Continua mexendo?",
+        "tom": "curioso"
+      },
+      {
+        "id": "php-2-demanda-r3",
+        "texto": "Entendido.",
+        "tom": "seco"
+      }
+    ]
+  },
+  {
+    "id": "php-2-e1",
+    "tarefa": "php-2",
+    "etapa": 1,
+    "tipo": "conversa",
+    "canal": "mensageiro",
+    "de": {
+      "id": "kelly",
+      "nome": "Kelly",
+      "papel": "chefe da agência de sites",
+      "cor": "#E57AC0"
+    },
+    "corpo": "o banco agora guarda só o hash de cada um\nlogin certo vai pro painel, senha errada fica\ncompara texto com texto e eu te faço digitar as 500 senhas de volta",
+    "hora": "00:31",
+    "pedido": "Deixe entrar quem acerta login e senha e recuse a senha errada, conferindo só pelo hash.",
+    "respostas": [
+      {
+        "id": "php-2-e1-r1",
+        "texto": "Refaço a conta do hash e comparo.",
+        "tom": "confiante"
+      },
+      {
+        "id": "php-2-e1-r2",
+        "texto": "Quinhentas senhas? Melhor não.",
+        "tom": "brincalhao"
+      }
+    ]
+  },
+  {
+    "id": "php-2-e2",
+    "tarefa": "php-2",
+    "etapa": 2,
+    "tipo": "cobranca",
+    "canal": "irc",
+    "de": {
+      "id": "tico",
+      "nome": "Tico",
+      "papel": "webdesigner das animações",
+      "cor": "#D7E36A"
+    },
+    "corpo": "testei o login do Fausto\nlogin que não existe: \"usuário não encontrado\"\nsenha errada: \"senha incorreta\"\nagora eu sei quais logins existem, kkk\na carla tem hash vazio e entrou sem senha nenhuma. isso é feature?",
+    "hora": "01:12",
+    "pedido": "Dê a mesma recusa, sem aviso do PHP, para login que não existe, senha errada, campos vazios, campos ausentes e hash vazio.",
+    "respostas": [
+      {
+        "id": "php-2-e2-r1",
+        "texto": "Não é feature. Corrijo agora.",
+        "tom": "seco"
+      },
+      {
+        "id": "php-2-e2-r2",
+        "texto": "Boa, Tico. Uma frase só para todos.",
+        "tom": "caloroso"
+      }
+    ]
+  },
+  {
+    "id": "php-2-e3",
+    "tarefa": "php-2",
+    "etapa": 3,
+    "tipo": "urgencia",
+    "canal": "irc",
+    "de": {
+      "id": "rubao",
+      "nome": "Rubão",
+      "papel": "dono do provedor, mentor",
+      "cor": "#F2A65A"
+    },
+    "corpo": "ATENÇÃO, MADRUGADA! O LOG DO PROVEDOR MOSTRA 3 MIL TENTATIVAS NO LOGIN DA ANA!\num robô chutando senha desde as onze. uma hora ele acerta\ne quem clica em sair continua dentro, já vi\nTRANCA ESSA PORTA, QUE O CHUTE NÃO PARA SOZINHO.",
+    "anexos": [
+      {
+        "tipo": "log",
+        "titulo": "acesso.log (trecho)",
+        "conteudo": "23:02:11 POST /entrar.php login=ana ERRO\n23:02:11 POST /entrar.php login=ana ERRO\n23:02:12 POST /entrar.php login=ana ERRO\n(... 2.997 linhas iguais ...)"
+      }
+    ],
+    "hora": "02:05",
+    "urgencia": "alta",
+    "pedido": "Bloqueie o login depois de 5 falhas em 15 minutos, mesmo com a senha certa, libere depois disso e faça o sair.php apagar a sessão.",
+    "respostas": [
+      {
+        "id": "php-2-e3-r1",
+        "texto": "Cinco chutes e acabou.",
+        "tom": "confiante"
+      },
+      {
+        "id": "php-2-e3-r2",
+        "texto": "Rubão, você nunca dorme?",
+        "tom": "brincalhao"
+      }
+    ]
+  },
+  {
+    "id": "php-2-fim",
+    "tarefa": "php-2",
+    "etapa": null,
+    "tipo": "resposta",
+    "canal": "email",
+    "de": {
+      "id": "fausto",
+      "nome": "Dr. Fausto Rodovalho",
+      "papel": "dono de transportadora, cliente",
+      "cor": "#E0D2A8"
+    },
+    "assunto": "Re: Área restrita para os clientes (sem o sobrinho)",
+    "corpo": "Prezado(a) {nome},\n\nPedi ao meu sobrinho que tentasse entrar como a Ana. Ele tentou a tarde toda e foi almoçar sem conseguir. Considero o serviço aprovado.\n\nAgora quero um livro de visitas. Todo site sério tem.\n\nDr. Fausto Rodovalho",
+    "hora": "ter, 19 de setembro",
+    "respostas": [
+      {
+        "id": "php-2-fim-r1",
+        "texto": "Que bom, Dr. Fausto. Mande lembranças ao sobrinho.",
+        "tom": "caloroso"
+      },
+      {
+        "id": "php-2-fim-r2",
+        "texto": "Livro de visitas anotado.",
+        "tom": "seco"
+      }
+    ]
+  }
+]

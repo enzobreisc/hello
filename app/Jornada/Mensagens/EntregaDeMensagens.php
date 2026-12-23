@@ -20,6 +20,7 @@ class EntregaDeMensagens
     /** Canais que só existem em uma época. `email` existe em duas: ele fica com a época da mensagem anterior. */
     private const ERA_DO_CANAL = [
         'memorando' => 1985, 'bilhete' => 1985, 'telefone' => 1985, 'listagem' => 1985,
+        'fax' => 1989, 'bbs' => 1989,
         'mensageiro' => 2005,
         'chat' => 2026, 'celular' => 2026, 'alerta' => 2026,
     ];
@@ -51,7 +52,9 @@ class EntregaDeMensagens
                 // do jogador chega assim que ele escolhe (escolhida() abaixo).
                 $eDemanda = ! $viuDemanda && ! isset($m['respondeA']);
                 $viuDemanda = $viuDemanda || $eDemanda;
-                $chegou = $eDemanda || $concluida || isset($m['respondeA']);
+                // `respondeA` com tipo `conversa` é a réplica imediata; com outro tipo (elogio...) é a variante do
+                // fechamento, que chega junto com ele e muda só o tom.
+                $chegou = $eDemanda || $concluida || (isset($m['respondeA']) && $m['tipo'] === 'conversa');
             } else {
                 $chegou = $concluida || $m['etapa'] <= min(3, $etapasVencidas + 1);
             }

@@ -1,0 +1,237 @@
+import { Head, Link, useForm } from '@inertiajs/react';
+import type { FormEvent } from 'react';
+
+import Campo from '../componentes/Campo';
+import Layout from '../componentes/Layout';
+import '../componentes/ranking.css';
+import { corDaFase } from '../tema';
+
+interface TarefaDoPerfil {
+    id: string;
+    nome: string;
+    modo: 'facil' | 'normal' | 'dificil';
+    pontos: number;
+    com_ajuda: boolean;
+    tempo_s: number | null;
+}
+
+interface FaseDoPerfil {
+    numero: number;
+    ano: number;
+    arquivo: string;
+    linguagem: string;
+    total: number;
+    feitas: number;
+    tarefas: TarefaDoPerfil[];
+}
+
+interface Props {
+    perfil: {
+        jogador: string;
+        ranking: { posicao: number; pontos: number; tarefas: number } | null;
+        resumo: {
+            tarefas: number;
+            de: number;
+            pontos: number;
+            com_ajuda: number;
+            tempo_s: number;
+        };
+        por_modo: Record<
+            string,
+            {
+                rotulo: string;
+                multiplicador: number;
+                tarefas: number;
+                pontos: number;
+            }
+        >;
+        fases: FaseDoPerfil[];
+    };
+    meu: {
+        apelido: string | null;
+        codigo_publico: string;
+        fora_do_ranking: boolean;
+        visitante: boolean;
+    } | null;
+}
+
+const rotuloDoModo = {
+    facil: 'Fácil',
+    normal: 'Normal',
+    dificil: 'Difícil',
+} as const;
+
+/** 75 → "1 min 15 s"; 3700 → "1 h 02 min". */
+export function formatarTempo(segundos: number | null): string {
+    if (segundos === null || segundos === 0) {
+        return '—';
+    }
+    if (segundos < 60) {
+        return `${segundos} s`;
+    }
+    const min = Math.floor(segundos / 60);
+    if (min < 60) {
+        return `${min} min ${String(segundos % 60).padStart(2, '0')} s`;
+    }
+
+    return `${Math.floor(min / 60)} h ${String(min % 60).padStart(2, '0')} min`;
+}
+
+function Preferencias({ meu }: { meu: NonNullable<Props['meu']> }) {
+    const form = useForm({
+        apelido: meu.apelido ?? '',
+        fora_do_ranking: meu.fora_do_ranking,
+    });
+
+    const enviar = (e: FormEvent) => {
+        e.preventDefault();
+        form.put('/perfil', { preserveScroll: true });
+    };
+
+    return (
+        <form className="preferencias conta-form" onSubmit={enviar} noValidate>
+            <h2>Como você aparece</h2>
+            <Campo
+                rotulo="Apelido público"
+                name="apelido"
+                type="text"
+                autoComplete="off"
+                autoCapitalize="none"
+                maxLength={20}
+                valor={form.data.apelido}
+                onChange={(v) => form.setData('apelido', v.toLowerCase())}
+                erro={form.errors.apelido}
+                ajuda={`Só letras minúsculas sem acento, números, _ e -. Em branco, você aparece como ${meu.codigo_publico}. Seu e-mail e seu nome nunca aparecem.`}
+            />
+            <label className="mostrar">
+                <input
+                    type="checkbox"
+                    checked={form.data.fora_do_ranking}
+                    onChange={(e) => form.setData('fora_do_ranking', e.target.checked)}
+                />
+                Ficar fora do ranking (some da lista e seu perfil público deixa de abrir)
+            </label>
+            <div className="conta-acoes">
+                <button type="submit" className="botao" disabled={form.processing}>
+                    {form.processing ? 'Guardando…' : 'Guardar'}
+                </button>
+            </div>
+        </form>
+    );
+}
+
+export default function Perfil({ perfil, meu }: Props) {
+    const { resumo, ranking } = perfil;
+
+    return (
+        <Layout>
+            <Head title={`Perfil de ${perfil.jogador}`} />
+            <div className="placar">
+                <div className="perfil-topo">
+                    <div>
+                        <p className="suave mono">{meu ? 'seu perfil' : 'perfil'}</p>
+                        <h1>
+                            <span className="mono">{perfil.jogador}</span>
+                        </h1>
+                    </div>
+                    <dl className="perfil-totais">
+                        <div>
+                            <dt>Posição</dt>
+                            <dd>{ranking ? `#${ranking.posicao}` : '—'}</dd>
+                        </div>
+                        <div>
+                            <dt>Pontos</dt>
+                            <dd>{resumo.pontos}</dd>
+                        </div>
+                        <div>
+                            <dt>Tarefas</dt>
+                            <dd>
+                                {resumo.tarefas}/{resumo.de}
+                            </dd>
+                        </div>
+                        <div>
+                            <dt>Tempo jogado</dt>
+                            <dd>{formatarTempo(resumo.tempo_s)}</dd>
+                        </div>
+                    </dl>
+                </div>
+                {!ranking && meu && (
+                    <p className="suave">
+                        {meu.fora_do_ranking ? 'Você está fora do ranking.' : 'Conclua uma tarefa sem ajuda para entrar no ranking.'}
+                    </p>
+                )}
+
+                <section aria-labelledby="por-modo" className="placar">
+                    <h2 id="por-modo">Tarefas por modo</h2>
+                    <ul className="por-modo">
+                        {Object.entries(perfil.por_modo).map(([modo, m]) => (
+                            <li key={modo}>
+                                <span>
+                                    <span className="nome-modo">{m.rotulo}</span>
+                                    <span className="mult">×{String(m.multiplicador).replace('.', ',')}</span>
+                                </span>
+                                <span className="conta">
+                                    {m.tarefas} {m.tarefas === 1 ? 'tarefa' : 'tarefas'}
+                                </span>
+                                <span className="suave">{m.pontos} pontos</span>
+                            </li>
+                        ))}
+                    </ul>
+                    {resumo.com_ajuda > 0 && (
+                        <p className="suave">
+                            {resumo.com_ajuda} {resumo.com_ajuda === 1 ? 'tarefa feita' : 'tarefas feitas'} com a solução à vista: vale 0
+                            ponto e fica fora do ranking.
+                        </p>
+                    )}
+                </section>
+
+                <section aria-labelledby="por-fase" className="placar">
+                    <h2 id="por-fase">Tarefas feitas</h2>
+                    {perfil.fases.every((f) => f.feitas === 0) ? (
+                        <p className="vazio">Nenhuma tarefa concluída ainda.</p>
+                    ) : (
+                        perfil.fases
+                            .filter((f) => f.feitas > 0)
+                            .map((f) => (
+                                <div key={f.numero} className="fase-do-perfil">
+                                    <h3>
+                                        <span className="mono">
+                                            hello
+                                            <span
+                                                style={{
+                                                    color: corDaFase[f.numero],
+                                                }}
+                                            >
+                                                .{f.arquivo.replace(/^hello\./, '')}
+                                            </span>
+                                        </span>
+                                        <span className="suave">
+                                            {f.ano} · {f.feitas}/{f.total}
+                                        </span>
+                                    </h3>
+                                    <ul>
+                                        {f.tarefas.map((t) => (
+                                            <li key={t.id}>
+                                                <span>{t.nome}</span>
+                                                <span className="modo-selo">{t.com_ajuda ? 'com ajuda' : rotuloDoModo[t.modo]}</span>
+                                                <span className="num tempo suave">{formatarTempo(t.tempo_s)}</span>
+                                                <span className={`num ${t.pontos === 0 ? 'sem-ponto' : ''}`}>{t.pontos} pt</span>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </div>
+                            ))
+                    )}
+                    <p className="suave">Tempo = do primeiro envio da tarefa até a aprovação.</p>
+                </section>
+
+                {meu && <Preferencias meu={meu} />}
+                <p>
+                    <Link href="/ranking" className="botao secundario">
+                        Ver o ranking
+                    </Link>
+                </p>
+            </div>
+        </Layout>
+    );
+}

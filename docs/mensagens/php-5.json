@@ -1,0 +1,198 @@
+[
+  {
+    "id": "php-5-demanda",
+    "tarefa": "php-5",
+    "etapa": null,
+    "tipo": "urgencia",
+    "canal": "email",
+    "de": {
+      "id": "fausto",
+      "nome": "Dr. Fausto Rodovalho",
+      "papel": "dono de transportadora, cliente",
+      "cor": "#E0D2A8"
+    },
+    "assunto": "PORTAL DO CLIENTE: o calendário já foi impresso",
+    "corpo": "Prezado(a) {nome},\n\nO portal do cliente sai **antes do Natal**. Uma página só, como eu pedi: cadastro, entrar, painel, meus pedidos, livro de visitas e sair. Já mandei imprimir o endereço no calendário da transportadora.\n\nTudo que vocês consertaram, agora junto. Um site com tudo.\n\nDr. Fausto Rodovalho",
+    "anexos": [
+      {
+        "tipo": "tabela",
+        "titulo": "O que o portal tem (rascunho da Kelly)",
+        "colunas": [
+          "?acao=",
+          "o que faz"
+        ],
+        "linhas": [
+          [
+            "(nenhuma)",
+            "cadastro com cumprimento"
+          ],
+          [
+            "entrar",
+            "login com senha embaralhada"
+          ],
+          [
+            "painel",
+            "só para quem entrou"
+          ],
+          [
+            "pedidos",
+            "os pedidos de quem entrou"
+          ],
+          [
+            "livro",
+            "recados, gravar só com login"
+          ],
+          [
+            "sair",
+            "sai de verdade"
+          ]
+        ]
+      }
+    ],
+    "hora": "seg, 18 de dezembro",
+    "urgencia": "alta",
+    "pedido": "Junte cadastro, login, painel, meus pedidos, livro de visitas e sair num só hello.php, escolhido por ?acao=, sem nenhuma brecha.",
+    "respostas": [
+      {
+        "id": "php-5-demanda-r1",
+        "texto": "Um arquivo só, seis portas. Todas trancadas.",
+        "tom": "confiante"
+      },
+      {
+        "id": "php-5-demanda-r2",
+        "texto": "O calendário já foi impresso? Então é pra ontem.",
+        "tom": "brincalhao"
+      },
+      {
+        "id": "php-5-demanda-r3",
+        "texto": "Eu cuido, Dr. Fausto.",
+        "tom": "caloroso"
+      }
+    ]
+  },
+  {
+    "id": "php-5-e1",
+    "tarefa": "php-5",
+    "etapa": 1,
+    "tipo": "conversa",
+    "canal": "mensageiro",
+    "de": {
+      "id": "kelly",
+      "nome": "Kelly",
+      "papel": "chefe da agência de sites",
+      "cor": "#E57AC0"
+    },
+    "corpo": "começa pelo que já existe: cadastro, entrar, painel e o livro\ncada um tem de funcionar igualzinho às tarefas que você fechou\nsó que agora, se um cair, cai o portal inteiro",
+    "hora": "00:10",
+    "pedido": "Faça o cadastro, o login com o painel e o livro de visitas funcionarem no portal como nas tarefas anteriores.",
+    "respostas": [
+      {
+        "id": "php-5-e1-r1",
+        "texto": "Igualzinho. Começando pelo cadastro.",
+        "tom": "seco"
+      },
+      {
+        "id": "php-5-e1-r2",
+        "texto": "Se cair, cai comigo junto.",
+        "tom": "brincalhao"
+      }
+    ]
+  },
+  {
+    "id": "php-5-e2",
+    "tarefa": "php-5",
+    "etapa": 2,
+    "tipo": "cobranca",
+    "canal": "irc",
+    "de": {
+      "id": "tico",
+      "nome": "Tico",
+      "papel": "webdesigner das animações",
+      "cor": "#D7E36A"
+    },
+    "corpo": "entrei no painel sem login, só mudando a URL\nnos meus pedidos apareceram os da Ana. eu não sou a Ana\nmandei sem campo nenhum e saiu Notice: Undefined index\ne ?acao=festa mostrou a página em branco. festa sem página não é festa",
+    "hora": "01:30",
+    "pedido": "Mande quem não entrou para ?acao=entrar, mostre os pedidos só de quem entrou, não gere aviso com campos ausentes e responda 404 com 'Página não encontrada.' a qualquer outra ação.",
+    "respostas": [
+      {
+        "id": "php-5-e2-r1",
+        "texto": "Sem login, sem painel.",
+        "tom": "seco"
+      },
+      {
+        "id": "php-5-e2-r2",
+        "texto": "Tico, você não é a Ana. Vou garantir.",
+        "tom": "brincalhao"
+      }
+    ]
+  },
+  {
+    "id": "php-5-e3",
+    "tarefa": "php-5",
+    "etapa": 3,
+    "tipo": "urgencia",
+    "canal": "irc",
+    "de": {
+      "id": "rubao",
+      "nome": "Rubão",
+      "papel": "dono do provedor, mentor",
+      "cor": "#F2A65A"
+    },
+    "corpo": "ÚLTIMA DA NOITE! O ATAQUE DE TESTE COMEÇOU!\no Tico mandou cliente=ana escondido no formulário e assinou um recado como \"Dr. Fausto\"\nclicou em sair e voltou pro painel com a mesma sessão\ne os acentos do portal estão saindo tortos. ENTROU ALGUÉM, MAS QUEM?",
+    "hora": "02:15",
+    "urgencia": "alta",
+    "pedido": "Ignore qualquer cliente ou autor enviado pelo navegador e use só o da sessão, faça o sair apagar a sessão e responda sempre com o charset ISO-8859-1.",
+    "respostas": [
+      {
+        "id": "php-5-e3-r1",
+        "texto": "Quem entrou é quem a sessão diz.",
+        "tom": "confiante"
+      },
+      {
+        "id": "php-5-e3-r2",
+        "texto": "Rubão, o ataque é de teste, certo?",
+        "tom": "curioso"
+      }
+    ]
+  },
+  {
+    "id": "php-5-fim",
+    "tarefa": "php-5",
+    "etapa": null,
+    "tipo": "elogio",
+    "canal": "email",
+    "de": {
+      "id": "kelly",
+      "nome": "Kelly",
+      "papel": "chefe da agência de sites",
+      "cor": "#E57AC0"
+    },
+    "assunto": "Portal no ar (e um panetone)",
+    "corpo": "{nome},\n\nO ataque de teste deu errado do jeito certo: o Tico tentou tudo e só conseguiu ser ele mesmo. O portal entrou no ar às 23:58 e o Dr. Fausto mandou um panetone.\n\nToma o seu crachá. Digitei o seu nome errado de propósito, para você lembrar de conferir a entrada do usuário.\n\nKelly",
+    "anexos": [
+      {
+        "tipo": "imagem",
+        "titulo": "Crachá da agência",
+        "descricao": "Crachá plastificado da agência com o nome do jogador digitado errado de propósito e a foto ainda por colar."
+      }
+    ],
+    "hora": "ter, 19 de dezembro",
+    "respostas": [
+      {
+        "id": "php-5-fim-r1",
+        "texto": "Vou conferir até o nome no crachá.",
+        "tom": "brincalhao"
+      },
+      {
+        "id": "php-5-fim-r2",
+        "texto": "Valeu, Kelly. Por tudo.",
+        "tom": "caloroso"
+      },
+      {
+        "id": "php-5-fim-r3",
+        "texto": "Guarda um pedaço do panetone.",
+        "tom": "seco"
+      }
+    ]
+  }
+]
