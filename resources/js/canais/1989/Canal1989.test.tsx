@@ -7,7 +7,7 @@ import { canal } from './index';
 
 // As conversas de verdade, de docs/mensagens/c-*.json: o teste confere o canal com o texto que o jogo vai usar.
 const doDisco = import.meta.glob<MensagemDeTarefa[]>('../../../../docs/mensagens/c-*.json', { eager: true, import: 'default' });
-const conversa = (id: string) => Object.entries(doDisco).find(([caminho]) => caminho.endsWith(`/${id}.json`))![1];
+const conversa = (id: string) => Object.entries(doDisco).find(([caminho]) => caminho.endsWith(`/${id}.json`))![1].filter((m) => m.respondeA === undefined);
 
 const C1 = conversa('c-1');
 const [MEMO, BBS, LIGACAO, FAX, BILHETE] = C1;

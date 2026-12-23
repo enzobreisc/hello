@@ -5,7 +5,7 @@ import type { MensagemDeTarefa } from '../tipos';
 import Notificacao1989 from './Notificacao1989';
 
 const doDisco = import.meta.glob<MensagemDeTarefa[]>('../../../../docs/mensagens/c-1.json', { eager: true, import: 'default' });
-const [MEMO, BBS, LIGACAO, FAX, BILHETE] = Object.values(doDisco)[0];
+const [MEMO, BBS, LIGACAO, FAX, BILHETE] = Object.values(doDisco)[0].filter((m) => m.respondeA === undefined);
 
 describe('Aviso de mensagem nova (1989)', () => {
     it('chama pelo meio certo e abre a mensagem', () => {
