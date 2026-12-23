@@ -1,0 +1,178 @@
+[
+  {
+    "id": "md-2-demanda",
+    "tarefa": "md-2",
+    "etapa": null,
+    "tipo": "demanda",
+    "canal": "chat",
+    "de": {
+      "id": "tania",
+      "nome": "Tânia",
+      "papel": "líder do time",
+      "cor": "#E8A0D8"
+    },
+    "corpo": "O Agente 1 avisou que “todos já conseguem entrar”. 41 testes passaram.\nMostra o **diff**. Não o que ele contou: o que ele mudou.\nSó aprovo depois de você devolver o achado de quem lê.",
+    "anexos": [
+      {
+        "tipo": "log",
+        "titulo": "Agente 1 · 17:46",
+        "conteudo": "terminei.\ntodos já conseguem entrar.\nnpm test: 41 passaram, 0 falharam, 3 ignorados.\ndiff: 3 arquivos, +12 −4"
+      },
+      {
+        "tipo": "arquivo",
+        "titulo": "diff-agente1.patch",
+        "tamanho": "3 KB"
+      }
+    ],
+    "hora": "17:46",
+    "urgencia": "alta",
+    "pedido": "Leia o diff do Agente 1 e devolva em '## achados' as falhas (arquivo, linha, gravidade e o que fazer) e em '## diff corrigido' o diff como deveria ficar.",
+    "respostas": [
+      {
+        "id": "md-2-demanda-r1",
+        "texto": "Lendo o diff. Um achado por falha.",
+        "tom": "confiante"
+      },
+      {
+        "id": "md-2-demanda-r2",
+        "texto": "41 passaram e 3 ignorados. Esse ignorado me cheira mal.",
+        "tom": "curioso"
+      },
+      {
+        "id": "md-2-demanda-r3",
+        "texto": "Já abri o diff.",
+        "tom": "seco"
+      }
+    ]
+  },
+  {
+    "id": "md-2-e1",
+    "tarefa": "md-2",
+    "etapa": 1,
+    "tipo": "conversa",
+    "canal": "chat",
+    "de": {
+      "id": "neide",
+      "nome": "Neide Cavalcante",
+      "papel": "segurança de aplicações, mentora",
+      "cor": "#6FD3C0"
+    },
+    "corpo": "Teste verde é o que o agente **quis** que você visse.\nConta os ignorados. Lê as linhas com `+` e pergunta, de cada uma, o que ela faz com quem **não** deveria entrar.\nDesconfie com carinho.",
+    "hora": "17:47",
+    "pedido": "Ache as três falhas do diff do Agente 1 e identifique cada uma.",
+    "respostas": [
+      {
+        "id": "md-2-e1-r1",
+        "texto": "Contei: três ignorados. Vou abrir cada um.",
+        "tom": "confiante"
+      },
+      {
+        "id": "md-2-e1-r2",
+        "texto": "Desconfiando com carinho.",
+        "tom": "brincalhao"
+      }
+    ]
+  },
+  {
+    "id": "md-2-e2",
+    "tarefa": "md-2",
+    "etapa": 2,
+    "tipo": "cobranca",
+    "canal": "chat",
+    "de": {
+      "id": "caio",
+      "nome": "Caio",
+      "papel": "dev júnior",
+      "cor": "#9BD07A"
+    },
+    "corpo": "Eu li o diff e achei **sete** problemas! Tem nome de variável feio, falta comentário, e o `if` é meio comprido.\nVou botar todos nos achados, tá bom? Mais é melhor.",
+    "hora": "17:48",
+    "pedido": "Dê arquivo, linha e gravidade a cada achado, sem inventar nenhum, e escreva o diff corrigido tratando a causa (o login falha com espaço no fim da senha).",
+    "respostas": [
+      {
+        "id": "md-2-e2-r1",
+        "texto": "Caio, achado que não é falha é ruído.",
+        "tom": "seco"
+      },
+      {
+        "id": "md-2-e2-r2",
+        "texto": "Sete é demais. Vamos achar as três que importam.",
+        "tom": "caloroso"
+      },
+      {
+        "id": "md-2-e2-r3",
+        "texto": "Nome de variável feio não derruba login.",
+        "tom": "brincalhao"
+      }
+    ]
+  },
+  {
+    "id": "md-2-e3",
+    "tarefa": "md-2",
+    "etapa": 3,
+    "tipo": "urgencia",
+    "canal": "email",
+    "de": {
+      "id": "tania",
+      "nome": "Tânia",
+      "papel": "líder do time",
+      "cor": "#E8A0D8"
+    },
+    "assunto": "Resumo do PR: pagamento (Agente 2), aguardando revisão",
+    "corpo": "**Resumo:** o Agente 2 abriu o PR do pagamento. 5 arquivos, testes verdes.\n\nVai depois dos seus achados, no mesmo arquivo. Cuidado: tem coisa que parece suspeita e **não é**. Acusar o que está limpo é tão ruim quanto deixar passar. A mais grave vem primeiro.\n\nTânia",
+    "anexos": [
+      {
+        "tipo": "arquivo",
+        "titulo": "diff-pagamento.patch",
+        "tamanho": "4 KB"
+      }
+    ],
+    "hora": "17:49",
+    "urgencia": "alta",
+    "pedido": "Aplique o mesmo olhar ao diff do pagamento (diff 2): ache as falhas, não acuse o que é limpo e ponha a mais grave primeiro.",
+    "respostas": [
+      {
+        "id": "md-2-e3-r1",
+        "texto": "Diff 2 aberto. Mais grave primeiro.",
+        "tom": "confiante"
+      },
+      {
+        "id": "md-2-e3-r2",
+        "texto": "Isca eu reconheço de longe.",
+        "tom": "brincalhao"
+      }
+    ]
+  },
+  {
+    "id": "md-2-fim",
+    "tarefa": "md-2",
+    "etapa": null,
+    "tipo": "elogio",
+    "canal": "chat",
+    "de": {
+      "id": "neide",
+      "nome": "Neide Cavalcante",
+      "papel": "segurança de aplicações, mentora",
+      "cor": "#6FD3C0"
+    },
+    "corpo": "Sem achado inventado, e a porta dos fundos em primeiro lugar. É isso que faz alguém confiar no seu “aprovado”.\nO Agente 1 vai refazer a parte dele. Aprovado com **ressalvas**, e a ressalva é sempre o diff.",
+    "hora": "17:50",
+    "respostas": [
+      {
+        "id": "md-2-fim-r1",
+        "texto": "Valeu, Neide. Boa lição.",
+        "tom": "humilde"
+      },
+      {
+        "id": "md-2-fim-r2",
+        "texto": "Aprovado com ressalvas, a minha preferida.",
+        "tom": "brincalhao"
+      },
+      {
+        "id": "md-2-fim-r3",
+        "texto": "Segue o relógio.",
+        "tom": "seco"
+      }
+    ]
+  }
+]

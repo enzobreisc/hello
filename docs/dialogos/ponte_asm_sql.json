@@ -102,7 +102,7 @@
       "cena": "saida",
       "falante": "narracao",
       "emocao": "neutro",
-      "texto": "Dezembro de 1985. Uma produtora pediu ao laboratório para fechar as contas do festival de rock que parou o Rio em janeiro: cinco bandas, cinco vendas, uma nota só.",
+      "texto": "Dezembro de 1985. Dona Zilda, a produtora, pediu ao laboratório para fechar as contas do festival de rock que parou o Rio em janeiro: cinco bandas, cinco vendas, uma nota só.",
       "efeito": {
         "tipo": "som",
         "valor": "chuva no vidro, o XT zumbindo"
@@ -224,7 +224,7 @@
       "cena": "chegada",
       "falante": "narracao",
       "emocao": "neutro",
-      "texto": "Maio de 2005. Primeiro emprego, numa loja virtual de utensílios. O celular vibra: \"SISTEMA PARADO. CLIENTE LIGANDO. DIA DOS NAMORADOS QUINTA. VENHA.\"",
+      "texto": "Maio de 2005. Primeiro emprego, numa loja virtual de utensílios. O celular vibra: \"SISTEMA PARADO. CLIENTE LIGANDO. DIA DOS NAMORADOS VEM AÍ. VENHA.\"",
       "efeito": {
         "tipo": "som",
         "valor": "vibração de celular na mesa, ventilador de teto"

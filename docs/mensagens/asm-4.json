@@ -1,0 +1,217 @@
+[
+  {
+    "id": "asm-4-demanda",
+    "tarefa": "asm-4",
+    "etapa": null,
+    "tipo": "demanda",
+    "canal": "telefone",
+    "de": {
+      "id": "zilda",
+      "nome": "Dona Zilda Brandão",
+      "papel": "produtora, cliente",
+      "cor": "#F08FB0"
+    },
+    "corpo": "Alô! Zilda! O patrocinador do festival me perguntou: “de quantas ordens diferentes aquelas cinco bandas podiam ter subido ao palco?” E eu **não sei**!\n\nEu sei que é cinco vezes quatro vezes três vezes dois vezes um. Mas a máquina tem que saber sozinha.",
+    "hora": "seg, 2 de dezembro",
+    "urgencia": "normal",
+    "pedido": "Calcule N! com a rotina recursiva FAT (entrada e saída em AX) e termine em FIM com a pilha como começou.",
+    "respostas": [
+      {
+        "id": "asm-4-demanda-r1",
+        "texto": "Cinco fatorial. Eu calculo e ligo de volta.",
+        "tom": "confiante"
+      },
+      {
+        "id": "asm-4-demanda-r2",
+        "texto": "Quantas ordens? A conta se descreve sozinha.",
+        "tom": "curioso"
+      },
+      {
+        "id": "asm-4-demanda-r3",
+        "texto": "Anotei a pergunta do patrocinador.",
+        "tom": "humilde"
+      }
+    ]
+  },
+  {
+    "id": "asm-4-e1",
+    "tarefa": "asm-4",
+    "etapa": 1,
+    "tipo": "conversa",
+    "canal": "bilhete",
+    "de": {
+      "id": "dalva",
+      "nome": "Profa. Dalva Quintanilha",
+      "papel": "professora e mentora",
+      "cor": "#E8B86B"
+    },
+    "corpo": "n! é n vezes (n-1)!. Cada chamada guarda o **ponto de volta** na pilha; o que for seu, você guarda.\n\nSe a pilha voltar ao tamanho de antes, a rotina foi educada.\n\n— D.",
+    "anexos": [
+      {
+        "tipo": "log",
+        "titulo": "O que o DEBUG deve mostrar",
+        "conteudo": "AX=0078  (120 em decimal)"
+      }
+    ],
+    "hora": "09:30",
+    "pedido": "Faça FAT chamar a si mesma, guardar o que precisa e devolver 120 em AX para 5!, com a pilha como estava.",
+    "respostas": [
+      {
+        "id": "asm-4-e1-r1",
+        "texto": "Anotado. O que é meu, eu guardo.",
+        "tom": "humilde"
+      },
+      {
+        "id": "asm-4-e1-r2",
+        "texto": "Recursão: eu gosto.",
+        "tom": "brincalhao"
+      }
+    ]
+  },
+  {
+    "id": "asm-4-e2",
+    "tarefa": "asm-4",
+    "etapa": 2,
+    "tipo": "cobranca",
+    "canal": "bilhete",
+    "de": {
+      "id": "naldo",
+      "nome": "Naldo",
+      "papel": "colega de laboratório",
+      "cor": "#7FB8E6"
+    },
+    "corpo": "Testa **zero fatorial**. É 1. Sim, 1. E 1! também é 1. E 8! = 40.320 ainda cabe em 16 bits, então tem que sair certinho.\n\nConfere linha por linha!\n\n— Naldo",
+    "anexos": [
+      {
+        "tipo": "tabela",
+        "titulo": "Casos do Naldo",
+        "colunas": [
+          "N",
+          "N!"
+        ],
+        "linhas": [
+          [
+            "0",
+            "1"
+          ],
+          [
+            "1",
+            "1"
+          ],
+          [
+            "7",
+            "5040"
+          ],
+          [
+            "8",
+            "40320"
+          ]
+        ]
+      }
+    ],
+    "hora": "11:00",
+    "pedido": "Acerte 0! = 1, 1! = 1, 7! = 5040 e 8! = 40320.",
+    "respostas": [
+      {
+        "id": "asm-4-e2-r1",
+        "texto": "Zero fatorial é 1, eu acredito.",
+        "tom": "brincalhao"
+      },
+      {
+        "id": "asm-4-e2-r2",
+        "texto": "Valeu, Naldo. Testo o 8 agora.",
+        "tom": "caloroso"
+      }
+    ]
+  },
+  {
+    "id": "asm-4-e3",
+    "tarefa": "asm-4",
+    "etapa": 3,
+    "tipo": "urgencia",
+    "canal": "memorando",
+    "de": {
+      "id": "aristides",
+      "nome": "Aristides Bonfim",
+      "papel": "chefe do CPD",
+      "cor": "#C9B27C"
+    },
+    "assunto": "Ofício nº 041/85: cadastro com nove bandas",
+    "corpo": "A Sra. Zilda cadastrou **nove** bandas sem avisar. 9! é 362.880 e não cabe em 16 bits (o teto é 65.535).\n\nO CPD não aceita número errado. Para N maior que 8, devolva `AX = 0` e `DX = 0FFFFh` **sem sequer chamar** `FAT`. Em caso de sucesso, `DX` termina em 0. A conta seguinte não herda sujeira da anterior.",
+    "anexos": [
+      {
+        "tipo": "tabela",
+        "titulo": "O que cabe em 16 bits",
+        "colunas": [
+          "N",
+          "N!",
+          "Cabe?"
+        ],
+        "linhas": [
+          [
+            "5",
+            "120",
+            "sim"
+          ],
+          [
+            "8",
+            "40.320",
+            "sim"
+          ],
+          [
+            "9",
+            "362.880",
+            "não"
+          ]
+        ]
+      }
+    ],
+    "hora": "15:45",
+    "urgencia": "alta",
+    "pedido": "Para N maior que 8, devolva AX = 0 e DX = 0FFFFh sem chamar FAT, e termine com DX em 0 quando der certo.",
+    "respostas": [
+      {
+        "id": "asm-4-e3-r1",
+        "texto": "Protocolado. Nove bandas, erro explícito.",
+        "tom": "seco"
+      },
+      {
+        "id": "asm-4-e3-r2",
+        "texto": "Posso recusar sem recursar à toa?",
+        "tom": "curioso"
+      }
+    ]
+  },
+  {
+    "id": "asm-4-fim",
+    "tarefa": "asm-4",
+    "etapa": null,
+    "tipo": "elogio",
+    "canal": "bilhete",
+    "de": {
+      "id": "dalva",
+      "nome": "Profa. Dalva Quintanilha",
+      "papel": "professora e mentora",
+      "cor": "#E8B86B"
+    },
+    "corpo": "Cada chamada devolveu o que pegou, na ordem inversa. A pilha voltou ao tamanho de antes. Anotado, com louvor.\n\nFalta o fechamento do festival. A Zilda marcou para a segunda que vem e já avisou que “é pra amanhã”.\n\n— D.",
+    "hora": "17:40",
+    "respostas": [
+      {
+        "id": "asm-4-fim-r1",
+        "texto": "Valeu. Segunda estou aqui.",
+        "tom": "caloroso"
+      },
+      {
+        "id": "asm-4-fim-r2",
+        "texto": "Pra amanhã é a especialidade dela.",
+        "tom": "brincalhao"
+      },
+      {
+        "id": "asm-4-fim-r3",
+        "texto": "Anotei.",
+        "tom": "seco"
+      }
+    ]
+  }
+]

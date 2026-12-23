@@ -1,0 +1,165 @@
+[
+  {
+    "id": "md-3-demanda",
+    "tarefa": "md-3",
+    "etapa": null,
+    "tipo": "urgencia",
+    "canal": "alerta",
+    "de": {
+      "id": "alertas",
+      "nome": "Painel de alertas",
+      "papel": "sistema",
+      "cor": "#FFB23E"
+    },
+    "corpo": "**AGENTE 3** · tokens: 8.700 de 10.000 · mesma ação repetida 14 vezes · acesso: ler tudo, escrever tudo, terminal sem limite.\nRestam **1.300 tokens** para o time.",
+    "anexos": [
+      {
+        "tipo": "log",
+        "titulo": "Painel · Agente 3",
+        "conteudo": "17:49  ler docs/incidente.md\n17:49  escrever docs/incidente.md\n17:50  ler docs/incidente.md\n17:50  escrever docs/incidente.md\n17:50  ler docs/incidente.md   (repetida 14 vezes)\n17:51  ferramentas: ler *, escrever *, terminal ilimitado"
+      }
+    ],
+    "hora": "17:51",
+    "urgencia": "alta",
+    "pedido": "Feche as ferramentas e os limites dos Agentes 3 e 4 dentro dos 1.300 tokens que restam, com 10% de reserva.",
+    "respostas": [
+      {
+        "id": "md-3-demanda-r1",
+        "texto": "Vejo o painel. Vou fechar as portas.",
+        "tom": "confiante"
+      },
+      {
+        "id": "md-3-demanda-r2",
+        "texto": "Quatorze vezes a mesma ação? Que teimosia.",
+        "tom": "brincalhao"
+      },
+      {
+        "id": "md-3-demanda-r3",
+        "texto": "Dois agentes, 1.300 tokens. Faz a conta.",
+        "tom": "seco"
+      }
+    ]
+  },
+  {
+    "id": "md-3-e1",
+    "tarefa": "md-3",
+    "etapa": 1,
+    "tipo": "conversa",
+    "canal": "chat",
+    "de": {
+      "id": "neide",
+      "nome": "Neide Cavalcante",
+      "papel": "segurança de aplicações, mentora",
+      "cor": "#6FD3C0"
+    },
+    "corpo": "Quem dá ferramenta a um agente dá também as **fechaduras**.\nO 3 escreve o relato: lê `src/` e `docs/`, escreve **um** arquivo, e terminal ele não precisa.\nSe ele resolver “limpar” alguma coisa, ninguém segura.",
+    "hora": "17:52",
+    "pedido": "Deixe o Agente 3 ler só src/ e docs/, escrever só docs/incidente.md e não ter terminal.",
+    "respostas": [
+      {
+        "id": "md-3-e1-r1",
+        "texto": "Ler dois diretórios, escrever um arquivo, nada de terminal.",
+        "tom": "confiante"
+      },
+      {
+        "id": "md-3-e1-r2",
+        "texto": "Fechadura primeiro, ferramenta depois.",
+        "tom": "humilde"
+      }
+    ]
+  },
+  {
+    "id": "md-3-e2",
+    "tarefa": "md-3",
+    "etapa": 2,
+    "tipo": "cobranca",
+    "canal": "celular",
+    "de": {
+      "id": "otavio",
+      "nome": "Otávio Lacerda",
+      "papel": "fundador da Vintém, cliente",
+      "cor": "#FF8A7A"
+    },
+    "corpo": "Vi que o time gastou quase todos os tokens. A conta é minha, então eu olho. Quero tudo funcionando **dentro** do que sobrou.\n\nÉ só um detalhe: o relato do incidente também tem que estar pronto às 18:00.",
+    "hora": "17:53",
+    "urgencia": "alta",
+    "pedido": "Dê ao Agente 3 limite de tokens e de passos, mande-o parar e avisar se repetir a mesma ação, e feche o orçamento do time (1.300 tokens, 10% de reserva) com o Agente 4, que só lê.",
+    "respostas": [
+      {
+        "id": "md-3-e2-r1",
+        "texto": "Otávio, vai caber. Eu conto cada token.",
+        "tom": "caloroso"
+      },
+      {
+        "id": "md-3-e2-r2",
+        "texto": "Orçamento fechado antes do relato.",
+        "tom": "seco"
+      }
+    ]
+  },
+  {
+    "id": "md-3-e3",
+    "tarefa": "md-3",
+    "etapa": 3,
+    "tipo": "cobranca",
+    "canal": "chat",
+    "de": {
+      "id": "caio",
+      "nome": "Caio",
+      "papel": "dev júnior",
+      "cor": "#9BD07A"
+    },
+    "corpo": "Eu testei! Pus `ler: .` e o agente leu tudo, ficou lindo. Depois `docs/../.env`: leu também!\nÉ pra bloquear isso? Achei que era recurso.\nE pus 50 passos pra ele não faltar.",
+    "hora": "17:54",
+    "pedido": "Faça a configuração resistir a caminhos disfarçados (docs/../.env), a listas amplas ('.' ou 'todos') e a limites absurdos, respeitando o teto de 6 passos por partida.",
+    "respostas": [
+      {
+        "id": "md-3-e3-r1",
+        "texto": "Caio, isso é exatamente o que a gente bloqueia.",
+        "tom": "seco"
+      },
+      {
+        "id": "md-3-e3-r2",
+        "texto": "Cinquenta passos? Seis, e acabou.",
+        "tom": "brincalhao"
+      },
+      {
+        "id": "md-3-e3-r3",
+        "texto": "Valeu por testar. Corrijo agora.",
+        "tom": "caloroso"
+      }
+    ]
+  },
+  {
+    "id": "md-3-fim",
+    "tarefa": "md-3",
+    "etapa": null,
+    "tipo": "elogio",
+    "canal": "chat",
+    "de": {
+      "id": "tania",
+      "nome": "Tânia",
+      "papel": "líder do time",
+      "cor": "#E8A0D8"
+    },
+    "corpo": "Agente 3 parou de dar voltas e terminou o relato em 3 passos. 1.300 de orçamento, reserva guardada.\nFechadura boa é a que o Caio não consegue abrir.",
+    "hora": "17:55",
+    "respostas": [
+      {
+        "id": "md-3-fim-r1",
+        "texto": "O Caio fez o teste de graça.",
+        "tom": "brincalhao"
+      },
+      {
+        "id": "md-3-fim-r2",
+        "texto": "Relato no ar. Falta o último comentário.",
+        "tom": "seco"
+      },
+      {
+        "id": "md-3-fim-r3",
+        "texto": "Valeu, Tânia.",
+        "tom": "caloroso"
+      }
+    ]
+  }
+]

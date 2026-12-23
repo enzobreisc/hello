@@ -1,0 +1,204 @@
+[
+  {
+    "id": "asm-2-demanda",
+    "tarefa": "asm-2",
+    "etapa": null,
+    "tipo": "demanda",
+    "canal": "memorando",
+    "de": {
+      "id": "aristides",
+      "nome": "Aristides Bonfim",
+      "papel": "chefe do CPD",
+      "cor": "#C9B27C"
+    },
+    "assunto": "Serviço nº 002/85: etiquetas de trás para a frente",
+    "corpo": "A impressora matricial da Sra. Zilda grava as letras ao contrário nas etiquetas de agradecimento aos patrocinadores. A máquina dela tem poucos KB de sobra: **não há lugar para uma cópia do texto**.\n\nEscreva a rotina `INVERTE`. Protocole na saída.\n\nA. Bonfim, chefe do CPD",
+    "anexos": [
+      {
+        "tipo": "codigo",
+        "titulo": "Dados do serviço (listagem)",
+        "linguagem": "asm",
+        "conteudo": "TEXTO   DB   'olleh'\nTEXTO2  DB   'odnum'"
+      }
+    ],
+    "hora": "seg, 11 de fevereiro",
+    "urgencia": "normal",
+    "pedido": "Escreva a rotina INVERTE (texto em SI, tamanho em CX), que inverte os bytes no próprio lugar, e use-a em TEXTO e TEXTO2, mostrando um por linha.",
+    "respostas": [
+      {
+        "id": "asm-2-demanda-r1",
+        "texto": "Protocolado. Sem cópia, entendi.",
+        "tom": "seco"
+      },
+      {
+        "id": "asm-2-demanda-r2",
+        "texto": "Posso usar a pilha, chefe?",
+        "tom": "curioso"
+      },
+      {
+        "id": "asm-2-demanda-r3",
+        "texto": "Já peguei o caderno.",
+        "tom": "humilde"
+      }
+    ]
+  },
+  {
+    "id": "asm-2-e1",
+    "tarefa": "asm-2",
+    "etapa": 1,
+    "tipo": "conversa",
+    "canal": "bilhete",
+    "de": {
+      "id": "naldo",
+      "nome": "Naldo",
+      "papel": "colega de laboratório",
+      "cor": "#7FB8E6"
+    },
+    "corpo": "Eu fiz o meu inverter copiando o texto pra outro lugar. A Zilda **não tem** outro lugar.\n\nDica de veterano: um dedo em cada ponta, e os dois se encontram no meio. Confere linha por linha!\n\n— Naldo\n\nUsei a sua palavra pra testar. E “mundo”, porque eu sou original.",
+    "anexos": [
+      {
+        "tipo": "log",
+        "titulo": "Memória antes e depois",
+        "conteudo": "Antes:   6F 6C 6C 65 68   olleh\nDepois:  68 65 6C 6C 6F   hello"
+      }
+    ],
+    "hora": "08:50",
+    "pedido": "Faça TEXTO passar de 'olleh' para 'hello' sem usar outra área de memória.",
+    "respostas": [
+      {
+        "id": "asm-2-e1-r1",
+        "texto": "Dois dedos. Valeu, Naldo.",
+        "tom": "caloroso"
+      },
+      {
+        "id": "asm-2-e1-r2",
+        "texto": "Mundo? Eu também sou original, vai ver.",
+        "tom": "brincalhao"
+      }
+    ]
+  },
+  {
+    "id": "asm-2-e2",
+    "tarefa": "asm-2",
+    "etapa": 2,
+    "tipo": "cobranca",
+    "canal": "telefone",
+    "de": {
+      "id": "zilda",
+      "nome": "Dona Zilda Brandão",
+      "papel": "produtora, cliente",
+      "cor": "#F08FB0"
+    },
+    "corpo": "Alô, é a Zilda! Testei com “hello” e foi lindo. Mas o patrocinador chamado X só tem **uma letra** no nome! E teve etiqueta de três, de quatro letras, e uma que saiu em branco!\n\nEu não entendo de máquina, entendo de patrocinador. Todos os nomes têm que sair certos.",
+    "anexos": [
+      {
+        "tipo": "tabela",
+        "titulo": "Nomes que a Zilda tem",
+        "colunas": [
+          "Tamanho",
+          "Exemplo",
+          "Esperado"
+        ],
+        "linhas": [
+          [
+            "par",
+            "ab",
+            "ba"
+          ],
+          [
+            "ímpar",
+            "abc",
+            "cba"
+          ],
+          [
+            "uma letra",
+            "X",
+            "X"
+          ],
+          [
+            "vazio",
+            "(nada)",
+            "(nada)"
+          ]
+        ]
+      }
+    ],
+    "hora": "10:40",
+    "urgencia": "normal",
+    "pedido": "Faça a rotina funcionar com tamanho par, ímpar, de uma letra e vazio (tamanho zero).",
+    "respostas": [
+      {
+        "id": "asm-2-e2-r1",
+        "texto": "Vazio também. Já anotei.",
+        "tom": "confiante"
+      },
+      {
+        "id": "asm-2-e2-r2",
+        "texto": "Uma letra só? Que patrocinador econômico.",
+        "tom": "brincalhao"
+      }
+    ]
+  },
+  {
+    "id": "asm-2-e3",
+    "tarefa": "asm-2",
+    "etapa": 3,
+    "tipo": "urgencia",
+    "canal": "memorando",
+    "de": {
+      "id": "aristides",
+      "nome": "Aristides Bonfim",
+      "papel": "chefe do CPD",
+      "cor": "#C9B27C"
+    },
+    "assunto": "Ofício nº 009/85: rotina do CPD",
+    "corpo": "A rotina `INVERTE` será reaproveitada por outros serviços do CPD. Portanto: devolve `SI`, `DI` e `CX` **como recebeu**, serve para os dois textos e o programa mostra o resultado na tela.\n\nRotina que estraga o que não é dela não será protocolada.",
+    "hora": "14:10",
+    "urgencia": "alta",
+    "pedido": "Devolva SI, DI e CX como recebeu, use a rotina nos dois textos e mostre os dois, um por linha.",
+    "respostas": [
+      {
+        "id": "asm-2-e3-r1",
+        "texto": "Registradores devolvidos como chegaram.",
+        "tom": "seco"
+      },
+      {
+        "id": "asm-2-e3-r2",
+        "texto": "Entendido, chefe. Rotina de verdade.",
+        "tom": "humilde"
+      }
+    ]
+  },
+  {
+    "id": "asm-2-fim",
+    "tarefa": "asm-2",
+    "etapa": null,
+    "tipo": "elogio",
+    "canal": "bilhete",
+    "de": {
+      "id": "dalva",
+      "nome": "Profa. Dalva Quintanilha",
+      "papel": "professora e mentora",
+      "cor": "#E8B86B"
+    },
+    "corpo": "`hello` e `mundo`, um por linha. Duas inversões voltam ao original: a conta fecha.\n\nAnotei: “sabe desfazer o que fez”. É mais raro do que parece.\n\nO Naldo pagou o café. Perdeu a aposta e não quer falar do assunto.\n\n— D.",
+    "hora": "17:20",
+    "respostas": [
+      {
+        "id": "asm-2-fim-r1",
+        "texto": "Valeu. Diga ao Naldo que o café estava bom.",
+        "tom": "brincalhao"
+      },
+      {
+        "id": "asm-2-fim-r2",
+        "texto": "Anotado.",
+        "tom": "seco"
+      },
+      {
+        "id": "asm-2-fim-r3",
+        "texto": "Foi a dica dos dois dedos. Dê o crédito a ele.",
+        "tom": "caloroso"
+      }
+    ]
+  }
+]

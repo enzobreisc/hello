@@ -1,0 +1,186 @@
+[
+  {
+    "id": "sql-3-demanda",
+    "tarefa": "sql-3",
+    "etapa": null,
+    "tipo": "demanda",
+    "canal": "mensageiro",
+    "de": {
+      "id": "marlene",
+      "nome": "Dona Marlene",
+      "papel": "dona da loja, chefe",
+      "cor": "#7CCB8A"
+    },
+    "corpo": "Marlene diz:\nmeu bem! a tela de PEDIDOS ABERTOS está **lenta**\no atendimento usa o dia inteiro e hoje começou a semana do Dia dos Namorados\nele lê a tabela INTEIRA pra mostrar 20 linhas, o Gustavo falou\nconserta antes que o telefone toque!!",
+    "anexos": [
+      {
+        "tipo": "log",
+        "titulo": "EXPLAIN da tela hoje (50 mil pedidos)",
+        "conteudo": "Limit  (cost=2987.77..2987.82 rows=20)\n  ->  Sort  (cost=2987.77..3112.77 rows=50000)\n        Sort Key: criado_em\n        ->  Seq Scan on pedidos  (cost=0.00..1137.00 rows=50000)\n              Filter: (situacao = 'aberto')"
+      }
+    ],
+    "hora": "seg, 6 de junho",
+    "urgencia": "alta",
+    "pedido": "Faça a lista dos 20 pedidos abertos mais antigos deixar de usar Seq Scan e Sort, sem mudar a consulta nem o resultado.",
+    "respostas": [
+      {
+        "id": "sql-3-demanda-r1",
+        "texto": "Já vi o plano. Seq Scan e Sort: vamos tirar.",
+        "tom": "confiante"
+      },
+      {
+        "id": "sql-3-demanda-r2",
+        "texto": "Vinte linhas e lê tudo? Que desperdício.",
+        "tom": "brincalhao"
+      },
+      {
+        "id": "sql-3-demanda-r3",
+        "texto": "Fica tranquila, dona Marlene.",
+        "tom": "caloroso"
+      }
+    ]
+  },
+  {
+    "id": "sql-3-e1",
+    "tarefa": "sql-3",
+    "etapa": 1,
+    "tipo": "conversa",
+    "canal": "mensageiro",
+    "de": {
+      "id": "anselmo",
+      "nome": "Seu Anselmo",
+      "papel": "DBA aposentado, mentor",
+      "cor": "#B49CE8"
+    },
+    "corpo": "Anselmo diz:\nPlano antes de índice. Leia o **EXPLAIN**: ele conta o que o banco pretende fazer.\nSe aparece Seq Scan, ele vai ler tudo. Se aparece Sort, ele ordena à parte.\nO gerente só acredita quando vê o plano mudar. Eu também.",
+    "hora": "09:20",
+    "pedido": "Faça o plano da lista de abertos deixar de ter Seq Scan e Sort, com o mesmo resultado.",
+    "respostas": [
+      {
+        "id": "sql-3-e1-r1",
+        "texto": "Entendi. Vou ler o plano antes e depois.",
+        "tom": "humilde"
+      },
+      {
+        "id": "sql-3-e1-r2",
+        "texto": "EXPLAIN é a minha lanterna.",
+        "tom": "brincalhao"
+      }
+    ]
+  },
+  {
+    "id": "sql-3-e2",
+    "tarefa": "sql-3",
+    "etapa": 2,
+    "tipo": "cobranca",
+    "canal": "email",
+    "de": {
+      "id": "marlene",
+      "nome": "Dona Marlene",
+      "papel": "dona da loja, chefe",
+      "cor": "#7CCB8A"
+    },
+    "assunto": "A tela ganhou mais duas coisas",
+    "corpo": "Meu bem, o atendimento adorou, mas agora quer **mais**. Querem a lista dos mais recentes primeiro, a terceira página e os pedidos de um cliente só.\n\nSe cada uma ficar lenta, é a mesma reclamação de novo.\n\nMarlene",
+    "anexos": [
+      {
+        "tipo": "tabela",
+        "titulo": "As três variações",
+        "colunas": [
+          "Tela",
+          "O que mostra"
+        ],
+        "linhas": [
+          [
+            "mais recentes",
+            "20 abertos, do mais novo ao mais velho"
+          ],
+          [
+            "página 3",
+            "20 abertos, pulando 40"
+          ],
+          [
+            "por cliente",
+            "pedidos de um cliente"
+          ]
+        ]
+      }
+    ],
+    "hora": "11:45",
+    "urgencia": "normal",
+    "pedido": "Deixe também sem Seq Scan nem Sort a ordem invertida, a terceira página e os pedidos de um cliente.",
+    "respostas": [
+      {
+        "id": "sql-3-e2-r1",
+        "texto": "Três telas, três planos. Já testo.",
+        "tom": "confiante"
+      },
+      {
+        "id": "sql-3-e2-r2",
+        "texto": "Quer mais? O atendimento é guloso.",
+        "tom": "brincalhao"
+      }
+    ]
+  },
+  {
+    "id": "sql-3-e3",
+    "tarefa": "sql-3",
+    "etapa": 3,
+    "tipo": "urgencia",
+    "canal": "mensageiro",
+    "de": {
+      "id": "anselmo",
+      "nome": "Seu Anselmo",
+      "papel": "DBA aposentado, mentor",
+      "cor": "#B49CE8"
+    },
+    "corpo": "Anselmo diz:\nCada índice a mais **cobra** em todo INSERT, e a loja vende o dia inteiro.\nSó os abertos são consultados o dia todo: uns 2% da tabela. Então o índice deles precisa ser pequeno.\nMáximo de três índices novos. Cada um tem de merecer.",
+    "hora": "14:40",
+    "urgencia": "alta",
+    "pedido": "Use um índice parcial só dos pedidos abertos e no máximo 3 índices novos, lendo poucas páginas.",
+    "respostas": [
+      {
+        "id": "sql-3-e3-r1",
+        "texto": "Índice só dos abertos. Faz sentido.",
+        "tom": "confiante"
+      },
+      {
+        "id": "sql-3-e3-r2",
+        "texto": "Máximo de três. Vou escolher bem.",
+        "tom": "humilde"
+      }
+    ]
+  },
+  {
+    "id": "sql-3-fim",
+    "tarefa": "sql-3",
+    "etapa": null,
+    "tipo": "elogio",
+    "canal": "mensageiro",
+    "de": {
+      "id": "gustavo",
+      "nome": "Gustavo",
+      "papel": "estagiário",
+      "cor": "#6AA8FF"
+    },
+    "corpo": "Gustavo diz:\nplano limpo, sem Seq Scan nem Sort. o atendimento achou que o servidor foi trocado\neu tinha apostado no índice em TODAS as colunas. perdi o café\nEm Linux isso era um comando. Aqui foi um EXPLAIN. evoluí",
+    "hora": "17:20",
+    "respostas": [
+      {
+        "id": "sql-3-fim-r1",
+        "texto": "O café é meu. Pago amanhã.",
+        "tom": "brincalhao"
+      },
+      {
+        "id": "sql-3-fim-r2",
+        "texto": "Valeu, Gustavo.",
+        "tom": "caloroso"
+      },
+      {
+        "id": "sql-3-fim-r3",
+        "texto": "Índice em tudo é tão ruim quanto índice em nada.",
+        "tom": "seco"
+      }
+    ]
+  }
+]

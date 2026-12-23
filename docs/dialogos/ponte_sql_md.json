@@ -223,7 +223,7 @@
       "cena": "chegada",
       "falante": "narracao",
       "emocao": "neutro",
-      "texto": "Dezembro de 2026, sexta, 17h20. Escritório de luz LED e uma tela de reunião: \"login parou\". O cliente apresenta às 18h.",
+      "texto": "Dezembro de 2026, sexta, 17h40. Escritório de luz LED e uma tela de reunião: \"login parou\". O cliente apresenta às 18h.",
       "efeito": {
         "tipo": "som",
         "valor": "ar-condicionado, notificação de mensagem, teclado macio"

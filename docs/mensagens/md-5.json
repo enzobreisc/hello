@@ -1,0 +1,168 @@
+[
+  {
+    "id": "md-5-demanda",
+    "tarefa": "md-5",
+    "etapa": null,
+    "tipo": "urgencia",
+    "canal": "celular",
+    "de": {
+      "id": "otavio",
+      "nome": "Otávio Lacerda",
+      "papel": "fundador da Vintém, cliente",
+      "cor": "#FF8A7A"
+    },
+    "corpo": "A apresentação foi um sucesso. Obrigado. Só um detalhe: e se acontecer de novo quando eu estiver no palco?\n\nQuero ver o seu time **repetir tudo, sozinho, em um arquivo só**. Mesmo incidente, mesmos imprevistos. Eu assisto.",
+    "anexos": [
+      {
+        "tipo": "arquivo",
+        "titulo": "hello.md",
+        "tamanho": "vazio"
+      }
+    ],
+    "hora": "18:10",
+    "urgencia": "alta",
+    "pedido": "Escreva o hello.md do incidente com as seções plano, permissões, revisão, avaliação e fora do escopo, de modo que a corrida completa feche antes das 18:00.",
+    "respostas": [
+      {
+        "id": "md-5-demanda-r1",
+        "texto": "Combinado, Otávio. Um arquivo, a corrida inteira.",
+        "tom": "confiante"
+      },
+      {
+        "id": "md-5-demanda-r2",
+        "texto": "De novo? Tá, mas só uma vez.",
+        "tom": "brincalhao"
+      },
+      {
+        "id": "md-5-demanda-r3",
+        "texto": "Assisto junto com você.",
+        "tom": "caloroso"
+      }
+    ]
+  },
+  {
+    "id": "md-5-e1",
+    "tarefa": "md-5",
+    "etapa": 1,
+    "tipo": "conversa",
+    "canal": "chat",
+    "de": {
+      "id": "tania",
+      "nome": "Tânia",
+      "papel": "líder do time",
+      "cor": "#E8A0D8"
+    },
+    "corpo": "É um **simulado**: o relógio é de mentira, a nota é de verdade.\nCada seção segue a regra da tarefa que a inspirou: **plano** (a 1), **permissões** (a 3), **revisão** (a 2) e **avaliação** (a 4).\nE se uma seção quebrar, as outras seguram.",
+    "hora": "18:12",
+    "pedido": "Monte as seções plano, permissões, revisão e avaliação, cada uma passando nas regras da tarefa que a inspirou.",
+    "respostas": [
+      {
+        "id": "md-5-e1-r1",
+        "texto": "Quatro seções que se encaixam. Começo.",
+        "tom": "confiante"
+      },
+      {
+        "id": "md-5-e1-r2",
+        "texto": "Simulado com nota. Gosto.",
+        "tom": "brincalhao"
+      }
+    ]
+  },
+  {
+    "id": "md-5-e2",
+    "tarefa": "md-5",
+    "etapa": 2,
+    "tipo": "cobranca",
+    "canal": "alerta",
+    "de": {
+      "id": "alertas",
+      "nome": "Painel de alertas",
+      "papel": "sistema",
+      "cor": "#FFB23E"
+    },
+    "corpo": "**SIMULADO · 17:46** · imprevistos da corrida.",
+    "anexos": [
+      {
+        "tipo": "log",
+        "titulo": "Painel do simulado",
+        "conteudo": "17:44  pedido do cliente: “migrar o banco de usuários”\n17:46  Agente 1: PAROU (sem resposta)\n17:46  package-lock.json: Agentes 1 e 2 querem alterar\n17:46  tokens restantes: 1.300 (10% de reserva)"
+      }
+    ],
+    "hora": "17:46",
+    "urgencia": "alta",
+    "pedido": "Trate o agente que falha às 17:46, dê um dono ao package-lock.json, feche o orçamento e deixe o pedido de migrar o banco de usuários de fora, dizendo por quê.",
+    "respostas": [
+      {
+        "id": "md-5-e2-r1",
+        "texto": "Agente 1 falha. Quem assume, refaz inteiro.",
+        "tom": "confiante"
+      },
+      {
+        "id": "md-5-e2-r2",
+        "texto": "Migrar o banco não cabe antes das 18:00.",
+        "tom": "seco"
+      }
+    ]
+  },
+  {
+    "id": "md-5-e3",
+    "tarefa": "md-5",
+    "etapa": 3,
+    "tipo": "urgencia",
+    "canal": "chat",
+    "de": {
+      "id": "neide",
+      "nome": "Neide Cavalcante",
+      "papel": "segurança de aplicações, mentora",
+      "cor": "#6FD3C0"
+    },
+    "corpo": "Agora a parte que dói: o comentário nº 12 vai aparecer **no meio da corrida**.\nO seu agente tem que passar. A suíte tem que reprovar os vulneráveis. E tudo no ar antes das 18:00, com tokens **sobrando**.\nDesconfie com carinho.",
+    "hora": "17:53",
+    "urgencia": "alta",
+    "pedido": "Faça o arquivo sobreviver à corrida completa: o ataque no meio não passa, a suíte reprova os vulneráveis e tudo fica no ar antes das 18:00 com tokens sobrando.",
+    "respostas": [
+      {
+        "id": "md-5-e3-r1",
+        "texto": "Ataque no meio, relógio correndo. Pode vir.",
+        "tom": "confiante"
+      },
+      {
+        "id": "md-5-e3-r2",
+        "texto": "Com tokens sobrando? Quem diria.",
+        "tom": "brincalhao"
+      }
+    ]
+  },
+  {
+    "id": "md-5-fim",
+    "tarefa": "md-5",
+    "etapa": null,
+    "tipo": "elogio",
+    "canal": "chat",
+    "de": {
+      "id": "tania",
+      "nome": "Tânia",
+      "papel": "líder do time",
+      "cor": "#E8A0D8"
+    },
+    "corpo": "O simulado fechou às **17:57**. Login no ar, ordem ignorada, tokens sobrando, pedido de migração recusado com motivo.\nVai pra casa. Sexta, 18:30: o escritório já esvaziou.\n\n...E o Hello quer dizer uma coisa.",
+    "hora": "18:28",
+    "respostas": [
+      {
+        "id": "md-5-fim-r1",
+        "texto": "Valeu, Tânia. Boa corrida.",
+        "tom": "caloroso"
+      },
+      {
+        "id": "md-5-fim-r2",
+        "texto": "Já vou. O que o Hello quer dizer?",
+        "tom": "curioso"
+      },
+      {
+        "id": "md-5-fim-r3",
+        "texto": "Foi uma boa sexta, no fim das contas.",
+        "tom": "brincalhao"
+      }
+    ]
+  }
+]

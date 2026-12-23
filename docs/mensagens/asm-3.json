@@ -1,0 +1,234 @@
+[
+  {
+    "id": "asm-3-demanda",
+    "tarefa": "asm-3",
+    "etapa": null,
+    "tipo": "demanda",
+    "canal": "telefone",
+    "de": {
+      "id": "zilda",
+      "nome": "Dona Zilda Brandão",
+      "papel": "produtora, cliente",
+      "cor": "#F08FB0"
+    },
+    "corpo": "Alô, laboratório! A Zilda! Eu preciso **ver o número na tela**. Mil novecentos e oitenta e cinco, não um quadradinho esquisito!\n\nE os saldos do mês: quando eu devolvo ingresso, dá negativo, e eu quero o tracinho na frente. Dá pra fazer?",
+    "anexos": [
+      {
+        "tipo": "tabela",
+        "titulo": "O que a Zilda quer ver",
+        "colunas": [
+          "Valor",
+          "Na tela"
+        ],
+        "linhas": [
+          [
+            "1985",
+            "1985"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "saldo de devolução",
+            "-250"
+          ]
+        ]
+      }
+    ],
+    "hora": "ter, 19 de março",
+    "urgencia": "normal",
+    "pedido": "Mostre o número de VALOR em decimal, com hífen se for negativo (SINAL = 1), seguido de CR LF, e termine.",
+    "respostas": [
+      {
+        "id": "asm-3-demanda-r1",
+        "texto": "Dá, dona Zilda. Um caractere por vez.",
+        "tom": "confiante"
+      },
+      {
+        "id": "asm-3-demanda-r2",
+        "texto": "Tracinho na frente. Anotado.",
+        "tom": "caloroso"
+      },
+      {
+        "id": "asm-3-demanda-r3",
+        "texto": "Quadradinho esquisito? Que susto.",
+        "tom": "brincalhao"
+      }
+    ]
+  },
+  {
+    "id": "asm-3-e1",
+    "tarefa": "asm-3",
+    "etapa": 1,
+    "tipo": "conversa",
+    "canal": "bilhete",
+    "de": {
+      "id": "dalva",
+      "nome": "Profa. Dalva Quintanilha",
+      "papel": "professora e mentora",
+      "cor": "#E8B86B"
+    },
+    "corpo": "O DOS imprime **um** caractere por vez. Cada algarismo é o resto de uma divisão por 10, e o último resto é o primeiro a aparecer.\n\nQuem entra por último sai primeiro. Onde a máquina guarda isso?\n\n— D.",
+    "hora": "09:10",
+    "pedido": "Imprima 1985: divida por 10, guarde os restos e imprima cada algarismo na ordem certa, deixando a pilha equilibrada.",
+    "respostas": [
+      {
+        "id": "asm-3-e1-r1",
+        "texto": "Na pilha. Vou empilhar os restos.",
+        "tom": "confiante"
+      },
+      {
+        "id": "asm-3-e1-r2",
+        "texto": "Anotei a pergunta.",
+        "tom": "humilde"
+      }
+    ]
+  },
+  {
+    "id": "asm-3-e2",
+    "tarefa": "asm-3",
+    "etapa": 2,
+    "tipo": "cobranca",
+    "canal": "bilhete",
+    "de": {
+      "id": "naldo",
+      "nome": "Naldo",
+      "papel": "colega de laboratório",
+      "cor": "#7FB8E6"
+    },
+    "corpo": "Testei o seu 1985. Lindo! Aí testei **zero**: não imprimiu nada, a Zilda ficaria olhando uma tela vazia. E o cem virou “1”.\n\nDica: o maior número sem sinal é 65.535. Confere!\n\n— Naldo",
+    "anexos": [
+      {
+        "tipo": "tabela",
+        "titulo": "O que o Naldo testou",
+        "colunas": [
+          "VALOR",
+          "Saiu",
+          "Esperado"
+        ],
+        "linhas": [
+          [
+            "0",
+            "(nada)",
+            "0"
+          ],
+          [
+            "100",
+            "1",
+            "100"
+          ],
+          [
+            "65535",
+            "?",
+            "65535"
+          ]
+        ]
+      }
+    ],
+    "hora": "11:30",
+    "pedido": "Faça funcionar o zero, os zeros no meio e no fim (como 100) e o maior valor sem sinal, 65.535.",
+    "respostas": [
+      {
+        "id": "asm-3-e2-r1",
+        "texto": "Zero não é nada, é zero. Corrigindo.",
+        "tom": "brincalhao"
+      },
+      {
+        "id": "asm-3-e2-r2",
+        "texto": "Valeu. Eu testo o 65.535 agora.",
+        "tom": "caloroso"
+      }
+    ]
+  },
+  {
+    "id": "asm-3-e3",
+    "tarefa": "asm-3",
+    "etapa": 3,
+    "tipo": "urgencia",
+    "canal": "memorando",
+    "de": {
+      "id": "aristides",
+      "nome": "Aristides Bonfim",
+      "papel": "chefe do CPD",
+      "cor": "#C9B27C"
+    },
+    "assunto": "Ofício nº 013/85: saldos negativos",
+    "corpo": "Os saldos de devolução chegam em complemento de dois. Com `SINAL` igual a 1 e valor negativo, imprima o hífen antes do número.\n\nO CPD exige que funcione para **todos** os valores de 16 bits, inclusive o menor de todos (`8000h`, -32.768).\n\nProtocole.",
+    "anexos": [
+      {
+        "tipo": "tabela",
+        "titulo": "Casos do ofício",
+        "colunas": [
+          "VALOR",
+          "SINAL",
+          "Na tela"
+        ],
+        "linhas": [
+          [
+            "0FFFFh",
+            "0",
+            "65535"
+          ],
+          [
+            "0FFFFh",
+            "1",
+            "-1"
+          ],
+          [
+            "8000h",
+            "1",
+            "-32768"
+          ]
+        ]
+      }
+    ],
+    "hora": "15:00",
+    "urgencia": "alta",
+    "pedido": "Com SINAL igual a 1, imprima o hífen antes do número negativo, inclusive -32.768, o menor valor de 16 bits.",
+    "respostas": [
+      {
+        "id": "asm-3-e3-r1",
+        "texto": "Todos os valores. Protocolado.",
+        "tom": "seco"
+      },
+      {
+        "id": "asm-3-e3-r2",
+        "texto": "O menor de todos é o mais difícil, né?",
+        "tom": "curioso"
+      }
+    ]
+  },
+  {
+    "id": "asm-3-fim",
+    "tarefa": "asm-3",
+    "etapa": null,
+    "tipo": "cobranca",
+    "canal": "telefone",
+    "de": {
+      "id": "zilda",
+      "nome": "Dona Zilda Brandão",
+      "papel": "produtora, cliente",
+      "cor": "#F08FB0"
+    },
+    "corpo": "Saiu “1985” e saiu o tracinho! Mas olha, uma **bronca**: por que demorou? O mês quase acabou! Brincadeirinha, bateu tudo!\n\nAgora eu vou querer mais coisa, viu? Eu aviso.",
+    "hora": "17:30",
+    "respostas": [
+      {
+        "id": "asm-3-fim-r1",
+        "texto": "Valeu, dona Zilda. Pode avisar.",
+        "tom": "caloroso"
+      },
+      {
+        "id": "asm-3-fim-r2",
+        "texto": "O mês acabou, mas o número saiu.",
+        "tom": "brincalhao"
+      },
+      {
+        "id": "asm-3-fim-r3",
+        "texto": "Bateu tudo. É o que importa.",
+        "tom": "seco"
+      }
+    ]
+  }
+]

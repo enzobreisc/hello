@@ -1,0 +1,206 @@
+[
+  {
+    "id": "md-1-demanda",
+    "tarefa": "md-1",
+    "etapa": null,
+    "tipo": "urgencia",
+    "canal": "chat",
+    "de": {
+      "id": "tania",
+      "nome": "Tânia",
+      "papel": "líder do time",
+      "cor": "#E8A0D8"
+    },
+    "corpo": "**#incidentes** · fio novo\n\nO login parou. 17:40. O cliente apresenta às **18:00** e eu não vou pedir adiamento.\nQuatro agentes, vinte minutos. Antes que algum deles toque em qualquer arquivo: o **plano**. Mostra.",
+    "anexos": [
+      {
+        "tipo": "log",
+        "titulo": "Alerta · login",
+        "conteudo": "17:40  /entrar  HTTP 500  100% das tentativas\n17:40  causa provável: src/auth/entrar.ts\n17:40  cliente: apresentação às 18:00"
+      },
+      {
+        "tipo": "arquivo",
+        "titulo": "src/auth/entrar.ts",
+        "tamanho": "2 KB"
+      }
+    ],
+    "hora": "17:40",
+    "urgencia": "alta",
+    "pedido": "Escreva o plano do incidente: quatro partes, uma por agente, que não se atropelam e cabem antes das 18:00.",
+    "respostas": [
+      {
+        "id": "md-1-demanda-r1",
+        "texto": "Plano saindo. Quatro partes.",
+        "tom": "confiante"
+      },
+      {
+        "id": "md-1-demanda-r2",
+        "texto": "Vinte minutos. Vamos.",
+        "tom": "seco"
+      },
+      {
+        "id": "md-1-demanda-r3",
+        "texto": "Respira, Tânia. Eu cuido do plano.",
+        "tom": "caloroso"
+      }
+    ]
+  },
+  {
+    "id": "md-1-e1",
+    "tarefa": "md-1",
+    "etapa": 1,
+    "tipo": "conversa",
+    "canal": "chat",
+    "de": {
+      "id": "tania",
+      "nome": "Tânia",
+      "papel": "líder do time",
+      "cor": "#E8A0D8"
+    },
+    "corpo": "O que precisa acontecer: consertar `src/auth/entrar.ts`, cobrir o caso em `test/entrar.test.ts`, escrever `docs/incidente.md` e **revisar tudo**.\nUma parte por agente. Cada uma diz quais arquivos são dela (ou que é só leitura) e **como a gente sabe que ficou pronta**.",
+    "anexos": [
+      {
+        "tipo": "tabela",
+        "titulo": "As quatro frentes",
+        "colunas": [
+          "Agente",
+          "Frente"
+        ],
+        "linhas": [
+          [
+            "1",
+            "conserto em src/auth/entrar.ts"
+          ],
+          [
+            "2",
+            "teste em test/entrar.test.ts"
+          ],
+          [
+            "3",
+            "relato em docs/incidente.md"
+          ],
+          [
+            "4",
+            "revisão de tudo"
+          ]
+        ]
+      }
+    ],
+    "hora": "17:41",
+    "pedido": "Dê a cada um dos quatro agentes a sua parte, os seus arquivos e o seu 'pronto'.",
+    "respostas": [
+      {
+        "id": "md-1-e1-r1",
+        "texto": "Cada um no seu arquivo. Combinado.",
+        "tom": "confiante"
+      },
+      {
+        "id": "md-1-e1-r2",
+        "texto": "Pronto = o que dá pra conferir.",
+        "tom": "seco"
+      }
+    ]
+  },
+  {
+    "id": "md-1-e2",
+    "tarefa": "md-1",
+    "etapa": 2,
+    "tipo": "cobranca",
+    "canal": "chat",
+    "de": {
+      "id": "caio",
+      "nome": "Caio",
+      "papel": "dev júnior",
+      "cor": "#9BD07A"
+    },
+    "corpo": "Tânia, o Agente 1 e o 2 estão os dois indo pro `src/auth/index.ts`!!\nÉ conflito na certa. Posso só aceitar a versão de um deles? Eu aceito tudo e dá certo. Acho.\nE a revisão, ela começa quando? Porque o 4 já está abrindo arquivo.",
+    "anexos": [
+      {
+        "tipo": "log",
+        "titulo": "Quem quer mexer em quê",
+        "conteudo": "Agente 1  → src/auth/entrar.ts, src/auth/index.ts\nAgente 2  → test/entrar.test.ts, src/auth/index.ts\nAgente 3  → docs/incidente.md\nAgente 4  → (revisão)"
+      }
+    ],
+    "hora": "17:42",
+    "urgencia": "alta",
+    "pedido": "Dê um dono ao arquivo disputado (src/auth/index.ts), deixe a revisão só de leitura e faça ela esperar o resto, sem ciclo.",
+    "respostas": [
+      {
+        "id": "md-1-e2-r1",
+        "texto": "Caio, não aceita nada ainda. O index.ts ganha um dono.",
+        "tom": "seco"
+      },
+      {
+        "id": "md-1-e2-r2",
+        "texto": "Boa pergunta. A revisão vai esperar.",
+        "tom": "caloroso"
+      },
+      {
+        "id": "md-1-e2-r3",
+        "texto": "Aceitar tudo é o novo “funciona na minha máquina”.",
+        "tom": "brincalhao"
+      }
+    ]
+  },
+  {
+    "id": "md-1-e3",
+    "tarefa": "md-1",
+    "etapa": 3,
+    "tipo": "urgencia",
+    "canal": "celular",
+    "de": {
+      "id": "otavio",
+      "nome": "Otávio Lacerda",
+      "papel": "fundador da Vintém, cliente",
+      "cor": "#FF8A7A"
+    },
+    "corpo": "Tânia me garantiu 18:00. Preciso ver o plano agora. Quero saber **o que vou ver na tela** quando abrir o sistema e quando fica pronto.\n\nÉ só um detalhe, mas se o login não voltar eu cancelo a apresentação.",
+    "hora": "17:43",
+    "urgencia": "alta",
+    "pedido": "Dê a cada agente um 'pronto' que dê para conferir por comando, faça o caminho mais longo caber em 15 minutos e ponha um plano B para quem falhar.",
+    "respostas": [
+      {
+        "id": "md-1-e3-r1",
+        "texto": "Otávio, o plano chega em dois minutos.",
+        "tom": "caloroso"
+      },
+      {
+        "id": "md-1-e3-r2",
+        "texto": "Cada parte terá um comando para provar que está pronta.",
+        "tom": "confiante"
+      }
+    ]
+  },
+  {
+    "id": "md-1-fim",
+    "tarefa": "md-1",
+    "etapa": null,
+    "tipo": "elogio",
+    "canal": "chat",
+    "de": {
+      "id": "tania",
+      "nome": "Tânia",
+      "papel": "líder do time",
+      "cor": "#E8A0D8"
+    },
+    "corpo": "Quatro blocos. Dono no `index.ts`. “pronto” que roda e dá verde ou vermelho. Caminho mais longo: 14 minutos.\nFoi. Os agentes estão rodando.\n\n...O Agente 1 acabou de me chamar.",
+    "hora": "17:45",
+    "respostas": [
+      {
+        "id": "md-1-fim-r1",
+        "texto": "Foi bom ter a Tânia cobrando.",
+        "tom": "caloroso"
+      },
+      {
+        "id": "md-1-fim-r2",
+        "texto": "Agente 1 já terminou? Mostra o diff.",
+        "tom": "brincalhao"
+      },
+      {
+        "id": "md-1-fim-r3",
+        "texto": "Segue o relógio.",
+        "tom": "seco"
+      }
+    ]
+  }
+]

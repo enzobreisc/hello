@@ -1,0 +1,233 @@
+[
+  {
+    "id": "asm-1-demanda",
+    "tarefa": "asm-1",
+    "etapa": null,
+    "tipo": "demanda",
+    "canal": "memorando",
+    "de": {
+      "id": "aristides",
+      "nome": "Aristides Bonfim",
+      "papel": "chefe do CPD",
+      "cor": "#C9B27C"
+    },
+    "assunto": "Serviço nº 001/85: soma das vendas da Sra. Zilda Brandão",
+    "corpo": "Ao(À) programador(a) {nome}.\n\nA Sra. Zilda Brandão, produtora, comprou um micro compatível com o PC e não tem quem o ensine a somar. O CPD cede o laboratório.\n\n**Serviço:** somar a lista de vendas de ingressos em `AX`.\n\nSem protocolo, não houve pedido. Protocole a conclusão.\n\nA. Bonfim, chefe do CPD",
+    "anexos": [
+      {
+        "tipo": "codigo",
+        "titulo": "Dados do serviço (listagem)",
+        "linguagem": "asm",
+        "conteudo": "DADOS   SEGMENT\n NUMS    DW   12, 7, 30, 1, 5\n N       EQU  ($-NUMS)/2\nDADOS   ENDS"
+      },
+      {
+        "tipo": "imagem",
+        "titulo": "Carimbo do protocolo",
+        "descricao": "Carimbo azul no canto do formulário contínuo, com as bordas picotadas: PROTOCOLADO, 16 JAN 85, CPD."
+      }
+    ],
+    "hora": "qua, 16 de janeiro",
+    "urgencia": "normal",
+    "pedido": "Some os números de NUMS em AX e pare em FIM.",
+    "respostas": [
+      {
+        "id": "asm-1-demanda-r1",
+        "texto": "Protocolado. Começo agora.",
+        "tom": "seco"
+      },
+      {
+        "id": "asm-1-demanda-r2",
+        "texto": "Bom dia, chefe! Quanto tempo eu tenho?",
+        "tom": "curioso"
+      },
+      {
+        "id": "asm-1-demanda-r3",
+        "texto": "Pode deixar. Vou anotar tudo.",
+        "tom": "humilde"
+      }
+    ]
+  },
+  {
+    "id": "asm-1-e1",
+    "tarefa": "asm-1",
+    "etapa": 1,
+    "tipo": "conversa",
+    "canal": "bilhete",
+    "de": {
+      "id": "dalva",
+      "nome": "Profa. Dalva Quintanilha",
+      "papel": "professora e mentora",
+      "cor": "#E8B86B"
+    },
+    "corpo": "Comece pelo exemplo: 12 + 7 + 30 + 1 + 5. Se o DEBUG não mostrar `AX=0037`, anote onde a conta saiu do trilho.\n\nPalavra de 16 bits ocupa **dois** bytes. Anotou?\n\n— D.\n\nP.S. O Hello diz “memória: 256K” a quem entra. Finja que é impressionante.",
+    "anexos": [
+      {
+        "tipo": "log",
+        "titulo": "O que o DEBUG deve mostrar",
+        "conteudo": "-G 16\nAX=0037  BX=0000  CX=0000  DX=0000  SP=0000  BP=0000  SI=000A  DI=0000"
+      }
+    ],
+    "hora": "09:40",
+    "pedido": "Faça a soma da lista de exemplo chegar em AX, lendo palavra por palavra.",
+    "respostas": [
+      {
+        "id": "asm-1-e1-r1",
+        "texto": "Anotado. Dois bytes por palavra.",
+        "tom": "humilde"
+      },
+      {
+        "id": "asm-1-e1-r2",
+        "texto": "Já sei onde isso pode dar errado.",
+        "tom": "confiante"
+      }
+    ]
+  },
+  {
+    "id": "asm-1-e2",
+    "tarefa": "asm-1",
+    "etapa": 2,
+    "tipo": "cobranca",
+    "canal": "telefone",
+    "de": {
+      "id": "zilda",
+      "nome": "Dona Zilda Brandão",
+      "papel": "produtora, cliente",
+      "cor": "#F08FB0"
+    },
+    "corpo": "Alô? Laboratório? É a Zilda, do Rio, a cobrar, mas é rápido! Funcionou, funcionou!\n\nSó que a moça do caixa digitou uma lista vazia ontem e a máquina ficou rodando a tarde **inteira**. Eu não entendo de máquina, entendo de bilheteria, mas isso não pode, né?\n\nE se vier um item só? E se vier tudo zero?",
+    "anexos": [
+      {
+        "tipo": "tabela",
+        "titulo": "Casos que a Zilda lembrou",
+        "colunas": [
+          "Lista",
+          "Total esperado"
+        ],
+        "linhas": [
+          [
+            "(vazia)",
+            "0"
+          ],
+          [
+            "7",
+            "7"
+          ],
+          [
+            "0, 0, 0",
+            "0"
+          ]
+        ]
+      }
+    ],
+    "hora": "11:15",
+    "urgencia": "alta",
+    "pedido": "Faça o programa terminar certo com lista vazia, com um item só e com itens zero.",
+    "respostas": [
+      {
+        "id": "asm-1-e2-r1",
+        "texto": "Lista vazia: já entendi o problema.",
+        "tom": "confiante"
+      },
+      {
+        "id": "asm-1-e2-r2",
+        "texto": "A tarde inteira? Coitada da máquina.",
+        "tom": "brincalhao"
+      },
+      {
+        "id": "asm-1-e2-r3",
+        "texto": "Pode desligar a cobrança, eu resolvo.",
+        "tom": "caloroso"
+      }
+    ]
+  },
+  {
+    "id": "asm-1-e3",
+    "tarefa": "asm-1",
+    "etapa": 3,
+    "tipo": "urgencia",
+    "canal": "memorando",
+    "de": {
+      "id": "aristides",
+      "nome": "Aristides Bonfim",
+      "papel": "chefe do CPD",
+      "cor": "#C9B27C"
+    },
+    "assunto": "Ofício nº 004/85: totais acima de 65.535",
+    "corpo": "A Sra. Zilda informa que em noite de casa cheia o total passa de 65.535. O visor do caixa volta a zero **e ninguém percebe**.\n\nO CPD não assina total errado. Determino que o total pare em 65.535 (`0FFFFh`) e não dê a volta.\n\nProtocole.",
+    "anexos": [
+      {
+        "tipo": "tabela",
+        "titulo": "Como o visor se comporta hoje",
+        "colunas": [
+          "Vendas",
+          "Visor (errado)",
+          "Esperado"
+        ],
+        "linhas": [
+          [
+            "65.535",
+            "65535",
+            "65535"
+          ],
+          [
+            "65.536",
+            "0",
+            "65535"
+          ],
+          [
+            "70.000",
+            "4464",
+            "65535"
+          ]
+        ]
+      }
+    ],
+    "hora": "15:30",
+    "urgencia": "alta",
+    "pedido": "Se a soma passar de 65.535, deixe AX travado em 0FFFFh em vez de dar a volta.",
+    "respostas": [
+      {
+        "id": "asm-1-e3-r1",
+        "texto": "Protocolado. Trava em 0FFFFh.",
+        "tom": "seco"
+      },
+      {
+        "id": "asm-1-e3-r2",
+        "texto": "Entendido. Posso testar com mil itens?",
+        "tom": "curioso"
+      }
+    ]
+  },
+  {
+    "id": "asm-1-fim",
+    "tarefa": "asm-1",
+    "etapa": null,
+    "tipo": "elogio",
+    "canal": "telefone",
+    "de": {
+      "id": "zilda",
+      "nome": "Dona Zilda Brandão",
+      "papel": "produtora, cliente",
+      "cor": "#F08FB0"
+    },
+    "corpo": "Passou de sessenta e cinco mil e o visor **não zerou**! Vou contar ao patrocinador que o meu micro é mais sério que o dele.\n\nTchau, tchau, que a ligação está cara! Ah, as etiquetas saem ao contrário. Depois a gente fala.",
+    "hora": "17:50",
+    "respostas": [
+      {
+        "id": "asm-1-fim-r1",
+        "texto": "Que bom! Quando a senhora quiser, ligue.",
+        "tom": "caloroso"
+      },
+      {
+        "id": "asm-1-fim-r2",
+        "texto": "Ao contrário? Manda que eu vejo.",
+        "tom": "curioso"
+      },
+      {
+        "id": "asm-1-fim-r3",
+        "texto": "De nada. Fiz o que o caderno mandou.",
+        "tom": "brincalhao"
+      }
+    ]
+  }
+]

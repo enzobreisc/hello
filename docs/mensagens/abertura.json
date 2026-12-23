@@ -1,0 +1,120 @@
+[
+  {
+    "id": "abertura-m1",
+    "tarefa": "abertura",
+    "etapa": null,
+    "tipo": "demanda",
+    "canal": "memorando",
+    "de": {
+      "id": "aristides",
+      "nome": "Aristides Bonfim",
+      "papel": "chefe do CPD",
+      "cor": "#C9B27C"
+    },
+    "assunto": "Admissão em caráter de experiência",
+    "corpo": "Ao(À) programador(a) {nome}.\n\nFica admitido(a) no laboratório de computação, a título de experiência. Horário: das 8h às 18h. É **proibido comer** perto do XT. Todo serviço entra por memorando e sai com carimbo.\n\nSem protocolo, não houve pedido.\n\nA. Bonfim, chefe do CPD",
+    "anexos": [
+      {
+        "tipo": "imagem",
+        "titulo": "Livro de ponto",
+        "descricao": "Folha do livro de ponto, pautada à mão, com a primeira linha ainda em branco, esperando a sua assinatura."
+      }
+    ],
+    "hora": "qua, 16 de janeiro",
+    "urgencia": "normal",
+    "pedido": "Assine o livro de ponto e fique de olho na mesa: o primeiro serviço chega hoje.",
+    "respostas": [
+      {
+        "id": "abertura-m1-r1",
+        "texto": "Assinado. Valeu pela confiança.",
+        "tom": "caloroso"
+      },
+      {
+        "id": "abertura-m1-r2",
+        "texto": "Protocolado.",
+        "tom": "seco"
+      }
+    ]
+  },
+  {
+    "id": "abertura-m2",
+    "tarefa": "abertura",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "bilhete",
+    "de": {
+      "id": "dalva",
+      "nome": "Profa. Dalva Quintanilha",
+      "papel": "professora e mentora",
+      "cor": "#E8B86B"
+    },
+    "corpo": "A chave do laboratório está **dentro da caneca**. A máquina é velha, mas é sua. Quando aparecer um problema, anote o que a máquina sente.\n\nAnotou? Então existe.\n\n— Dalva",
+    "hora": "08:10",
+    "respostas": [
+      {
+        "id": "abertura-m2-r1",
+        "texto": "Anotado. Sempre.",
+        "tom": "humilde"
+      },
+      {
+        "id": "abertura-m2-r2",
+        "texto": "Dentro da caneca? Original.",
+        "tom": "brincalhao"
+      }
+    ]
+  },
+  {
+    "id": "abertura-m3",
+    "tarefa": "abertura",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "bilhete",
+    "de": {
+      "id": "naldo",
+      "nome": "Naldo",
+      "papel": "colega de laboratório",
+      "cor": "#7FB8E6"
+    },
+    "corpo": "Boas-vindas à mesa do fundo, a que tem a goteira. A minha é a do lado, a que **não** tem.\n\nSe algum dia a máquina disser “memória: 256K” com orgulho, não ria. Ele fica sentido.\n\n— Naldo",
+    "hora": "08:25",
+    "respostas": [
+      {
+        "id": "abertura-m3-r1",
+        "texto": "Valeu. Vou levar um guarda-chuva.",
+        "tom": "brincalhao"
+      },
+      {
+        "id": "abertura-m3-r2",
+        "texto": "Ele fica sentido? Quem?",
+        "tom": "curioso"
+      }
+    ]
+  },
+  {
+    "id": "abertura-m4",
+    "tarefa": "abertura",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "bilhete",
+    "de": {
+      "id": "tadeu",
+      "nome": "Seu Tadeu",
+      "papel": "dono da loja de componentes",
+      "cor": "#D9825B"
+    },
+    "corpo": "Sua fita de impressora chegou. **Quase.** Passa lá no sábado que eu guardo um banquinho.\n\n— Tadeu, tá no estoque",
+    "hora": "08:40",
+    "respostas": [
+      {
+        "id": "abertura-m4-r1",
+        "texto": "Sábado eu passo.",
+        "tom": "seco"
+      },
+      {
+        "id": "abertura-m4-r2",
+        "texto": "Quase chegou? Gosto de suspense.",
+        "tom": "brincalhao"
+      }
+    ]
+  }
+]
