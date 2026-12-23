@@ -73,12 +73,16 @@ export class MotorPhp {
         (globalThis as unknown as { __helloSql: (b: string, i: number) => string }).__helloSql = (b, i) => banco.executar(b, i === 1);
         const entrada = JSON.stringify({ metodo: req.metodo, get: mapa(req.get), post: mapa(req.post), cookies: mapa(req.cookies), sessao: req.sessao, agora: req.agora });
         const script = `<?php\n$__ENTRADA='${btoa(entrada)}';\n$__CODIGO='${lat1(paraLatin1(codigo))}';\n$__MEM='${this.memoriaMb}M';\n${PRELUDIO_PHP}`;
+        let travou = false;
         try {
             await php.run(script);
-        } finally {
             await php.refresh();
+        } catch {
+            travou = true;
         }
         const i = this.saida.lastIndexOf('@@HELLO@@');
+        // Depois de uma morte do PHP (memória, erro fatal do motor) a instância não é confiável: a próxima requisição recarrega.
+        if (travou || i < 0) this.pronto = null;
         if (i < 0) {
             // O PHP morreu antes de terminar (por exemplo, passou do limite de memória).
             return { corpo: `${this.saida}\nFatal error: o script parou antes do fim (provavelmente passou do limite de memória de ${this.memoriaMb} MB).`, cabecalhos: [], status: 500, avisos: [], sql: [], contagens: { crypt: 0, htmlspecialchars: 0, sql: 0, sqlSelect: 0, contentType: 0 }, sessao: req.sessao, sessaoViva: false, destruida: false, fatal: true };
