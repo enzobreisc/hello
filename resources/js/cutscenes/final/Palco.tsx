@@ -87,7 +87,8 @@ function Chegada({ evento, reduzir, calmo }: { evento: PalcoProps['evento']; red
     const camadasVisiveis = !calmo && n >= 15 && n <= 20;
     const fim = r.no === 'fim';
     // c01: a câmera vai até a estante enquanto a luz passa pelas molduras
-    const ajustado = !r.zoom && r.objeto && /moldura/i.test(r.objeto) ? { ...r, objeto: null, zoom: 'molduras' } : r;
+    // fim ("Seis PCs depois…"): em vez de apagar tudo, a câmera volta à estante com as seis molduras acesas
+    const ajustado = fim ? { ...r, zoom: 'molduras' } : !r.zoom && r.objeto && /moldura/i.test(r.objeto) ? { ...r, objeto: null, zoom: 'molduras' } : r;
 
     let monitor;
     if (calmo || n >= 26) monitor = <Prompt alvo={alvos.alvo} />;
@@ -107,8 +108,7 @@ function Chegada({ evento, reduzir, calmo }: { evento: PalcoProps['evento']; red
             alvos={alvos}
             focos={FOCOS}
             ambiente="ar"
-            calmo={calmo}
-            apagar={fim ? '#2B2740' : null}
+            calmo={calmo && !fim}
             lugares={LUGARES_FINAL}
             frente={<DevDe2026 alvo={alvos.alvo} />}
         >
@@ -122,7 +122,7 @@ function Chegada({ evento, reduzir, calmo }: { evento: PalcoProps['evento']; red
                 agentes={['aprovado', 'aprovado', 'aprovado', 'aprovado']}
                 // a Lia é retrato da conversa (LUGARES_FINAL), não figura do cenário
                 lia={calmo}
-                estante={<Molduras acender={n === 1 || calmo} chave={r.chave} destaque={falando !== null ? falando : null} />}
+                estante={<Molduras acender={n === 1 || calmo || fim} chave={r.chave} destaque={falando !== null ? falando : null} />}
                 camadas={
                     <g style={{ opacity: camadasVisiveis ? 1 : 0, transition: `opacity ${reduzir ? 1 : 2.4}s ease` }}>
                         {quantas > 0 && <Camadas quantas={quantas} falando={falando} />}

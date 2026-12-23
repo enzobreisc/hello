@@ -24,6 +24,8 @@ const FOCOS_LAB: Record<string, Foco> = {
 const FOCOS_LOJA: Record<string, Foco> = {
     quadro: { x: 946, y: 168, s: 2.3 },
     tela: { x: 640, y: 360, s: 1.7 },
+    // o quadro final: a janela "Consulta: hello.sql" enche a tela, acima da caixa do diálogo
+    editor: { x: 572, y: 372, s: 1.9 },
 };
 
 /** Conversa no laboratório: Naldo do lado da janela, Dalva do lado do calendário; o XT no meio. */
@@ -62,6 +64,9 @@ const DIRECAO_CHEGADA: Direcao = {
     c16: { tremer: 'tela', interjeicao: '???' },
     c27: { interjeicao: 'DECIMAL!' },
     c30: { zoom: 'tela', som: 'teclado' },
+    // "fade para o editor": em vez de apagar tudo (o quadro ficava preto em tela cheia), a câmera entra na janela
+    // da consulta, com o CREATE TABLE e o cursor piscando. Mesmo nó, mesmo tempo: a cena não fica mais longa.
+    fim: { zoom: 'editor' },
 };
 
 /**
@@ -156,7 +161,7 @@ function Chegada({ evento, reduzir, calmo }: { evento: PalcoProps['evento']; red
     const quadro = calmo || n >= 24;
     const tela: TelaDaLoja = calmo || n >= 30 ? 'create' : n >= 24 ? 'sql' : n >= 14 ? 'planilha' : 'erros';
     const vibra = !calmo && n <= 2;
-    const apagar = r.pausa && /fade/i.test(r.pausa) ? '#07090D' : null;
+    const paraOEditor = !!(r.pausa && /fade/i.test(r.pausa));
     return (
         <Estagio
             rotulo="Escritório da loja virtual de utensílios nos fundos de um galpão, em maio de 2005, perto do Dia dos Namorados"
@@ -166,8 +171,7 @@ function Chegada({ evento, reduzir, calmo }: { evento: PalcoProps['evento']; red
             focos={FOCOS_LOJA}
             objetos={{ celular: <TorpedoNamorados />, xerox: <Xerox /> }}
             ambiente="ventilador"
-            apagar={apagar}
-            calmo={calmo}
+            calmo={calmo && !paraOEditor}
             lugares={LUGARES_LOJA_2005}
             frente={<DevDe2005 alvo={alvos.alvo} />}
         >
