@@ -13,7 +13,7 @@ Cada arquivo é uma **lista** de `MensagemDeTarefa` (`resources/js/canais/tipos.
 | `pontes.json` | O que chega entre as fases na versão 1: `ponte_asm_sql` (1985 → 2005) e `ponte_sql_md` (2005 → 2026). A época de cada mensagem é a do remetente. |
 | `validar.py` | Confere tudo. |
 
-## Cada tarefa tem cinco mensagens, nesta ordem
+## Cada tarefa tem cinco mensagens base, nesta ordem (mais as réplicas, ver `respondeA`)
 
 | `id` | `etapa` | `tipo` | O que é |
 | --- | --- | --- | --- |
@@ -50,9 +50,12 @@ Sai com código 1 se houver erro. Confere esquema, remetentes contra o elenco of
 - **Abertura e pontes**: a abertura abre a primeira fase; a ponte (`pontes.json`) abre a fase seguinte. A ponte se divide em grupos por época (canal exclusivo de uma época define a época; `email` herda a da mensagem anterior), e cada grupo usa o canal da sua época.
 - **Lidas e respostas**: tabela `estado_de_mensagens` (`POST /mensagens/lidas`, `POST /mensagens/{id}/resposta`). A primeira resposta vale. O nome do jogador fica em `jogadores.nome` (`PATCH /jogador/nome`).
 
-## `respondeA`
+## `respondeA`: réplicas e fechamento com tom
 
 Campo opcional de `MensagemDeTarefa`: o id da mensagem que esta responde.
 
-- Resposta do jogador (montada pelo front, nunca vem do arquivo): `id` igual ao da resposta escolhida e `respondeA` igual ao id da mensagem do remetente.
-- **Réplica do remetente** (vem do arquivo, opcional): `respondeA` é o id de uma resposta do jogador (`<mensagem>-r2`). Ela só chega a quem escolheu essa resposta, logo depois da escolha (ou no fechamento, se tiver `etapa` ou for depois da demanda). É assim que a resposta muda só o tom: o resultado nunca muda. Nenhum arquivo traz réplicas ainda, e `validar.py` ainda não conhece o campo (acrescente `respondeA` em `chaves`).
+- **Resposta do jogador** (montada pelo front, nunca vem do arquivo): `id` igual ao da resposta escolhida e `respondeA` igual ao id da mensagem do remetente.
+- **Réplica imediata** (vem do arquivo): `tipo: "conversa"`, `etapa: null`, `respondeA` é o id de uma resposta do jogador (`asm-1-demanda-r1`), id `<tarefa>-demanda-r1-rep`. Chega logo depois que o jogador escolhe a resposta, na voz do remetente, curta (até 280 caracteres), sem `pedido`, `respostas` nem anexos.
+- **Variante do fechamento** (vem do arquivo): `tipo: "elogio"` (ou `cobranca`, `resposta`), `respondeA` igual à resposta escolhida, id `<tarefa>-fim-r1`. Chega junto com o fechamento, depois dele, e só para quem escolheu aquela resposta: é um P.S. que muda só o tom, nunca o resultado.
+- Cada resposta da demanda tem uma réplica e uma variante. Quem não respondeu recebe a conversa de cinco mensagens como sempre.
+- Ordem no arquivo: a réplica logo depois da mensagem que ela responde; as variantes depois do `-fim`. O `validar.py` confere tudo isso (e avisa quando uma resposta da demanda fica sem réplica ou sem variante).

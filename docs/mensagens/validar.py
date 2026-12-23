@@ -183,7 +183,7 @@ def validar_anexo(arq, mid, a, r):
 
 def validar_mensagem(arq, tarefa, m, ids, r):
     mid = m.get("id", "?")
-    chaves = {"id", "tarefa", "etapa", "tipo", "canal", "de", "assunto", "corpo", "anexos", "hora", "urgencia", "pedido", "respostas"}
+    chaves = {"id", "tarefa", "etapa", "tipo", "canal", "de", "assunto", "corpo", "anexos", "hora", "urgencia", "pedido", "respostas", "respondeA"}
     for k in set(m) - chaves:
         r.erro(arq, f"{mid}: campo desconhecido {k!r}")
     for k in ("id", "tarefa", "etapa", "tipo", "canal", "de", "corpo", "hora"):
@@ -293,6 +293,51 @@ def blob_da_tarefa(t):
     return "\n".join(partes).lower()
 
 
+MAX_REPLICA = 280
+
+
+def validar_replicas(arq, tid, lista, base, extras, r):
+    """`respondeA` é o id de uma resposta do jogador numa mensagem anterior da mesma tarefa.
+
+    Réplica imediata: tipo conversa, chega logo depois que o jogador escolhe a resposta.
+    Variante do fechamento: tipo elogio, cobranca ou resposta, chega com o fechamento e só muda o tom.
+    Nenhuma das duas pede nada, nem tem respostas, e cada resposta tem no máximo uma de cada.
+    """
+    posicao = {m.get("id"): i for i, m in enumerate(lista)}
+    respostas = {x["id"]: m for m in base for x in (m.get("respostas") or []) if isinstance(x, dict) and "id" in x}
+    vistas = set()
+    for m in extras:
+        mid = m.get("id")
+        alvo = m.get("respondeA")
+        if alvo not in respostas:
+            r.erro(arq, f"{mid}: respondeA {alvo!r} não é resposta de nenhuma mensagem de {tid}")
+            continue
+        if posicao[mid] < posicao[respostas[alvo]["id"]]:
+            r.erro(arq, f"{mid}: a réplica vem antes da mensagem que ela responde")
+        for proibido in ("pedido", "respostas", "anexos"):
+            if proibido in m:
+                r.erro(arq, f"{mid}: réplica não tem '{proibido}'")
+        if m.get("etapa") is not None:
+            r.erro(arq, f"{mid}: réplica tem etapa null")
+        fechamento = m.get("tipo") != "conversa"
+        if fechamento and m.get("tipo") not in ("elogio", "cobranca", "resposta"):
+            r.erro(arq, f"{mid}: tipo de réplica: conversa (imediata) ou elogio, cobranca, resposta (fechamento)")
+        if fechamento and posicao[mid] < posicao[f"{tid}-fim"]:
+            r.erro(arq, f"{mid}: a variante do fechamento vem depois do fechamento")
+        if not fechamento and posicao[mid] > posicao[f"{tid}-fim"]:
+            r.erro(arq, f"{mid}: a réplica imediata vem logo depois da mensagem que ela responde")
+        if len(m.get("corpo", "")) > MAX_REPLICA:
+            r.erro(arq, f"{mid}: réplica com mais de {MAX_REPLICA} caracteres; é curta")
+        if (alvo, fechamento) in vistas:
+            r.erro(arq, f"{mid}: já existe {'variante do fechamento' if fechamento else 'réplica'} para {alvo}")
+        vistas.add((alvo, fechamento))
+    for mid_base in (f"{tid}-demanda",):
+        for x in next(m for m in base if m.get("id") == mid_base).get("respostas") or []:
+            for fechamento in (False, True):
+                if (x["id"], fechamento) not in vistas:
+                    r.aviso(arq, f"{x['id']}: sem {'variante do fechamento' if fechamento else 'réplica'} do remetente")
+
+
 def validar_tarefa(arq, tid, lista, r, tarefas):
     era = ERA_DA_TAREFA[tid.split("-")[0]]
     if not isinstance(lista, list) or not lista:
@@ -303,11 +348,15 @@ def validar_tarefa(arq, tid, lista, r, tarefas):
         if e not in (era, None):
             r.erro(arq, f"{m.get('id')}: remetente de {e} em tarefa de {era}")
     esperados = [f"{tid}-demanda", f"{tid}-e1", f"{tid}-e2", f"{tid}-e3", f"{tid}-fim"]
-    atuais = [m.get("id") for m in lista]
+    # Réplicas do remetente (`respondeA`) ficam fora da estrutura das cinco mensagens e são conferidas à parte.
+    extras = [m for m in lista if isinstance(m, dict) and "respondeA" in m]
+    base = [m for m in lista if not (isinstance(m, dict) and "respondeA" in m)]
+    atuais = [m.get("id") for m in base]
     if atuais != esperados:
         r.erro(arq, f"ordem/ids esperados {esperados}, achei {atuais}")
         return
-    d, e1, e2, e3, fim = lista
+    validar_replicas(arq, tid, lista, base, extras, r)
+    d, e1, e2, e3, fim = base
     if d.get("etapa") is not None or d.get("tipo") not in ("demanda", "urgencia"):
         r.erro(arq, f"{d['id']}: a demanda tem etapa null e tipo demanda ou urgencia")
     if tid.endswith("-5") and d.get("tipo") != "urgencia":
@@ -328,7 +377,7 @@ def validar_tarefa(arq, tid, lista, r, tarefas):
             r.erro(arq, f"{m['id']}: falta de 2 a 3 respostas do jogador")
     if not fim.get("respostas"):
         r.aviso(arq, f"{fim['id']}: o fechamento ficou sem respostas")
-    if len({m.get("canal") for m in lista}) < 2:
+    if len({m.get("canal") for m in base}) < 2:
         r.aviso(arq, "a conversa usa um canal só; varie (memorando + bilhete + telefone etc.)")
     if len({m["de"]["id"] for m in lista}) < 2:
         r.aviso(arq, "a conversa tem um remetente só")
@@ -340,7 +389,7 @@ def validar_tarefa(arq, tid, lista, r, tarefas):
     for (tt, et), ancoras in A.items():
         if tt != tid:
             continue
-        m = d if et is None else lista[et]
+        m = d if et is None else base[et]
         pedido = m.get("pedido", "").lower()
         for a in ancoras:
             if a.lower() not in pedido:

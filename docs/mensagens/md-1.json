@@ -46,6 +46,54 @@
     ]
   },
   {
+    "id": "md-1-demanda-r1-rep",
+    "tarefa": "md-1",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "chat",
+    "de": {
+      "id": "tania",
+      "nome": "Tânia",
+      "papel": "líder do time",
+      "cor": "#E8A0D8"
+    },
+    "corpo": "ok. quatro partes. quero ver os donos.",
+    "hora": "17:41",
+    "respondeA": "md-1-demanda-r1"
+  },
+  {
+    "id": "md-1-demanda-r2-rep",
+    "tarefa": "md-1",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "chat",
+    "de": {
+      "id": "tania",
+      "nome": "Tânia",
+      "papel": "líder do time",
+      "cor": "#E8A0D8"
+    },
+    "corpo": "vamos. relógio rodando.",
+    "hora": "17:42",
+    "respondeA": "md-1-demanda-r2"
+  },
+  {
+    "id": "md-1-demanda-r3-rep",
+    "tarefa": "md-1",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "chat",
+    "de": {
+      "id": "tania",
+      "nome": "Tânia",
+      "papel": "líder do time",
+      "cor": "#E8A0D8"
+    },
+    "corpo": "respirei. obrigada. agora vai.",
+    "hora": "17:43",
+    "respondeA": "md-1-demanda-r3"
+  },
+  {
     "id": "md-1-e1",
     "tarefa": "md-1",
     "etapa": 1,
@@ -202,5 +250,53 @@
         "tom": "seco"
       }
     ]
+  },
+  {
+    "id": "md-1-fim-r1",
+    "tarefa": "md-1",
+    "etapa": null,
+    "tipo": "elogio",
+    "canal": "chat",
+    "de": {
+      "id": "tania",
+      "nome": "Tânia",
+      "papel": "líder do time",
+      "cor": "#E8A0D8"
+    },
+    "corpo": "e obrigada por dizer \"quatro partes\" sem enrolar. ajudou a eu parar de tremer.",
+    "hora": "17:46",
+    "respondeA": "md-1-demanda-r1"
+  },
+  {
+    "id": "md-1-fim-r2",
+    "tarefa": "md-1",
+    "etapa": null,
+    "tipo": "elogio",
+    "canal": "chat",
+    "de": {
+      "id": "tania",
+      "nome": "Tânia",
+      "papel": "líder do time",
+      "cor": "#E8A0D8"
+    },
+    "corpo": "vinte minutos, você disse, e cumpriu. anota que eu devo uma.",
+    "hora": "17:47",
+    "respondeA": "md-1-demanda-r2"
+  },
+  {
+    "id": "md-1-fim-r3",
+    "tarefa": "md-1",
+    "etapa": null,
+    "tipo": "elogio",
+    "canal": "chat",
+    "de": {
+      "id": "tania",
+      "nome": "Tânia",
+      "papel": "líder do time",
+      "cor": "#E8A0D8"
+    },
+    "corpo": "você mandou eu respirar e eu respirei, no meio do incidente. me lembra de agradecer de novo.",
+    "hora": "17:48",
+    "respondeA": "md-1-demanda-r3"
   }
 ]

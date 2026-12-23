@@ -41,6 +41,54 @@
     ]
   },
   {
+    "id": "md-5-demanda-r1-rep",
+    "tarefa": "md-5",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "celular",
+    "de": {
+      "id": "otavio",
+      "nome": "Otávio Lacerda",
+      "papel": "fundador da Vintém, cliente",
+      "cor": "#FF8A7A"
+    },
+    "corpo": "Obrigado. Eu assisto.",
+    "hora": "18:11",
+    "respondeA": "md-5-demanda-r1"
+  },
+  {
+    "id": "md-5-demanda-r2-rep",
+    "tarefa": "md-5",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "celular",
+    "de": {
+      "id": "otavio",
+      "nome": "Otávio Lacerda",
+      "papel": "fundador da Vintém, cliente",
+      "cor": "#FF8A7A"
+    },
+    "corpo": "Só uma vez, prometo. Palavra de quem ainda vai subir no palco.",
+    "hora": "18:12",
+    "respondeA": "md-5-demanda-r2"
+  },
+  {
+    "id": "md-5-demanda-r3-rep",
+    "tarefa": "md-5",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "celular",
+    "de": {
+      "id": "otavio",
+      "nome": "Otávio Lacerda",
+      "papel": "fundador da Vintém, cliente",
+      "cor": "#FF8A7A"
+    },
+    "corpo": "Ótimo. Assistir junto é melhor do que aprovar sozinho.",
+    "hora": "18:13",
+    "respondeA": "md-5-demanda-r3"
+  },
+  {
     "id": "md-5-e1",
     "tarefa": "md-5",
     "etapa": 1,
@@ -164,5 +212,53 @@
         "tom": "brincalhao"
       }
     ]
+  },
+  {
+    "id": "md-5-fim-r1",
+    "tarefa": "md-5",
+    "etapa": null,
+    "tipo": "elogio",
+    "canal": "chat",
+    "de": {
+      "id": "tania",
+      "nome": "Tânia",
+      "papel": "líder do time",
+      "cor": "#E8A0D8"
+    },
+    "corpo": "um arquivo, a corrida inteira: você prometeu e entregou. o otávio ainda não acredita.",
+    "hora": "18:29",
+    "respondeA": "md-5-demanda-r1"
+  },
+  {
+    "id": "md-5-fim-r2",
+    "tarefa": "md-5",
+    "etapa": null,
+    "tipo": "elogio",
+    "canal": "chat",
+    "de": {
+      "id": "tania",
+      "nome": "Tânia",
+      "papel": "líder do time",
+      "cor": "#E8A0D8"
+    },
+    "corpo": "\"só uma vez\", você disse. foi uma vez só mesmo. time bom é assim.",
+    "hora": "18:30",
+    "respondeA": "md-5-demanda-r2"
+  },
+  {
+    "id": "md-5-fim-r3",
+    "tarefa": "md-5",
+    "etapa": null,
+    "tipo": "elogio",
+    "canal": "chat",
+    "de": {
+      "id": "tania",
+      "nome": "Tânia",
+      "papel": "líder do time",
+      "cor": "#E8A0D8"
+    },
+    "corpo": "o otávio assistiu com você do lado. isso valeu mais que o verde do teste.",
+    "hora": "18:31",
+    "respondeA": "md-5-demanda-r3"
   }
 ]

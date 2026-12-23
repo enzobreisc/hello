@@ -132,7 +132,8 @@ export function useMesa(mesa: MesaDoServidor | null, fase: number, tarefaId: str
             const antes = new Set((a[alvo] ?? []).map((m) => m.id));
             const chegaram = nova.filter((m) => !antes.has(m.id) && doRemetente(m));
             if (chegaram.length > 0 && alvo === tarefaId) {
-                const ultima = chegaram[chegaram.length - 1];
+                // O aviso é da mensagem principal (a etapa, o fechamento), não da variante de tom que vem junto.
+                const ultima = [...chegaram].reverse().find((m) => !m.respondeA) ?? chegaram[chegaram.length - 1];
                 setNovaId(ultima.id);
                 setAvisoId(ultima.id);
             }
@@ -205,11 +206,18 @@ export function useMesa(mesa: MesaDoServidor | null, fase: number, tarefaId: str
             setRespostas((a) => ({ ...a, [mensagemId]: respostaId }));
             void guardarResposta(conversaDaVisao, mensagemId, respostaId).then((nova) => {
                 if (!nova) return;
+                const antes = new Set(doGrupo.map((m) => m.id));
+                const replica = nova.find((m) => !antes.has(m.id) && m.respondeA === respostaId);
                 if (visao.tipo === 'chegada') setGrupos((g) => reagrupar(g, nova));
                 else setPorTarefa((a) => ({ ...a, [tarefaId]: nova }));
+                // A réplica do remetente chega como qualquer mensagem nova, com a animação do canal.
+                if (replica) {
+                    setNovaId(replica.id);
+                    setAtivaId(replica.id);
+                }
             });
         },
-        [respostas, conversaDaVisao, visao.tipo, tarefaId],
+        [respostas, conversaDaVisao, visao.tipo, tarefaId, doGrupo],
     );
 
     const salvarNome = useCallback((novo: string) => {
