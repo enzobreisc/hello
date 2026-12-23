@@ -15,7 +15,9 @@ function cabecalhoObrigatorios($resposta): void
         ->assertHeader('Referrer-Policy', 'strict-origin-when-cross-origin')
         ->assertHeader('Cross-Origin-Opener-Policy', 'same-origin');
 
-    expect($resposta->headers->get('Permissions-Policy'))->toContain('camera=()')->toContain('microphone=()')->toContain('geolocation=()');
+    expect($resposta->headers->get('Permissions-Policy'))->toContain('camera=()')->toContain('microphone=()')->toContain('geolocation=()')
+        // FLoC não existe mais: o Chrome avisa no console de toda página quando o recurso aparece.
+        ->not->toContain('interest-cohort');
 
     $csp = (string) $resposta->headers->get('Content-Security-Policy');
     expect($csp)->toContain("default-src 'self'")
