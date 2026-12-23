@@ -1,19 +1,19 @@
 import { Head } from '@inertiajs/react';
 import { usePage } from '@inertiajs/react';
+import { lazy, Suspense, useEffect, useRef } from 'react';
 
 import Layout from '../componentes/Layout';
 import { configDaFase } from '../fase/epocas';
+import { carregarCanal } from '../canais/registro';
 import LayoutAssembly from '../fase/LayoutAssembly';
-import LayoutC from '../fase/LayoutC';
 import LayoutIa from '../fase/LayoutIa';
-import LayoutJs from '../fase/LayoutJs';
-import LayoutPhp from '../fase/LayoutPhp';
 import LayoutSql from '../fase/LayoutSql';
 import AvisoDaMesa from '../fase/mesa/AvisoDaMesa';
 import { ContextoDaMesa } from '../fase/mesa/contexto';
 import MesaDaEra from '../fase/mesa/MesaDaEra';
 import type { MesaDoServidor } from '../fase/mesa/tipos';
 import { useMesa } from '../fase/mesa/useMesa';
+import { useSaida } from '../fase/mesa/useSaida';
 import { useJogo } from '../fase/useJogo';
 import type { DificuldadeDaFase, FaseDoJogo, LimitesDaFase, ProgressoDoJogador, PropsCompartilhadas } from '../tipos';
 
@@ -29,6 +29,11 @@ interface Props {
     /** '/viagem/N' (viagem ou ponte) ou '/final'. */
     proxima: string;
 }
+
+// As fases da versão 2 (C, PHP e JavaScript) rodam no navegador e trazem o executor junto: ficam num pacote próprio.
+const LayoutC = lazy(() => import('../fase/LayoutC'));
+const LayoutPhp = lazy(() => import('../fase/LayoutPhp'));
+const LayoutJs = lazy(() => import('../fase/LayoutJs'));
 
 const LAYOUTS = { 1: LayoutAssembly, 2: LayoutC, 3: LayoutPhp, 4: LayoutSql, 5: LayoutJs, 6: LayoutIa } as const;
 
@@ -55,16 +60,42 @@ function FaseJogavel({ fase, progresso, proxima, Tela, logado, dificuldade, mesa
     const jogo = useJogo(fase, progresso, dificuldade);
     const config = configDaFase(fase.numero)!;
     const mesa = useMesa(daMesa, fase.numero, jogo.tarefa.id, jogo.resposta, nomeDoPerfil);
+    const { montada, saindo } = useSaida(mesa.temMesa && mesa.aberta);
+    // Na saída a mesa mostra o último quadro aberto, e não o estado já fechado.
+    const ultimaAberta = useRef(mesa);
+    if (mesa.aberta) ultimaAberta.current = mesa;
+    const quemAbriu = useRef<HTMLElement | null>(null);
+    const erasDaMesa = mesa.eras.join(',');
+
+    // Os canais das épocas desta fase começam a descer já, antes da mesa pedir.
+    useEffect(() => {
+        erasDaMesa.split(',').forEach((e) => void carregarCanal(Number(e)));
+    }, [erasDaMesa]);
+
+    // O foco volta a quem abriu a mesa (ou ao botão da conversa) quando ela termina de sair.
+    useEffect(() => {
+        if (mesa.aberta) {
+            const ativo = document.activeElement;
+            quemAbriu.current = ativo instanceof HTMLElement && ativo !== document.body && !ativo.closest('.mesa') ? ativo : quemAbriu.current;
+            return;
+        }
+        if (montada) return;
+        const alvo = quemAbriu.current?.isConnected ? quemAbriu.current : document.querySelector<HTMLElement>('.pedido-conversa');
+        quemAbriu.current = null;
+        alvo?.focus({ preventScroll: true });
+    }, [mesa.aberta, montada]);
 
     return (
         <ContextoDaMesa.Provider value={mesa.temConversa ? mesa : null}>
             <Head title={`Fase ${fase.numero} · ${fase.linguagem}`} />
             {/* Com a mesa aberta, o código fica parado por baixo: nada dele recebe foco nem leitor de tela. */}
             <div inert={mesa.aberta && mesa.temMesa}>
-                <Tela fase={fase} jogo={jogo} config={config} proxima={proxima} logado={logado} />
+                <Suspense fallback={<div className="fase" data-epoca={config.epoca} aria-busy="true" />}>
+                    <Tela fase={fase} jogo={jogo} config={config} proxima={proxima} logado={logado} />
+                </Suspense>
             </div>
-            {mesa.temMesa && mesa.aberta && <MesaDaEra mesa={mesa} />}
-            {mesa.temMesa && !mesa.aberta && <AvisoDaMesa mesa={mesa} />}
+            {montada && <MesaDaEra mesa={saindo ? ultimaAberta.current : mesa} saindo={saindo} />}
+            {mesa.temMesa && !mesa.aberta && !saindo && <AvisoDaMesa mesa={mesa} />}
         </ContextoDaMesa.Provider>
     );
 }

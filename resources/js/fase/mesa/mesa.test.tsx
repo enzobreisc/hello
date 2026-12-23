@@ -130,12 +130,15 @@ describe('useMesa', () => {
 });
 
 describe('MesaDaEra', () => {
-    it('mostra o canal da época e o botão para o código', () => {
+    it('mostra o canal da época e o botão para o código', async () => {
         const { result } = montar(mesa());
         render(<MesaDaEra mesa={result.current} />);
         expect(screen.getByRole('dialog', { name: 'Mesa do dev, 1985' })).toBeInTheDocument();
         expect(screen.getByRole('button', { name: /Ir para o código/ })).toBeInTheDocument();
-        fireEvent.click(screen.getByRole('button', { name: /Seu nome nas mensagens: Ana/ }));
+        // O canal desce num pacote próprio: primeiro a mesa mostra só a cor dela, depois o canal.
+        expect(await screen.findByText('Pilha da mesa')).toBeInTheDocument();
+        // O nome acessível contém o texto visível ("você é Ana").
+        fireEvent.click(screen.getByRole('button', { name: /você é Ana.*editar o seu nome/ }));
         expect(screen.getByLabelText('seu nome')).toHaveValue('Ana');
     });
 });
@@ -149,5 +152,16 @@ describe('canal geral', () => {
         expect(container.querySelector('img')).toBeNull();
         expect(screen.getByText('negrito').tagName).toBe('STRONG');
         expect(screen.getByText(/Você respondeu/)).toBeInTheDocument();
+    });
+
+    it('saindo: não aceita "Seguir" nem Esc de novo (a saída não chama seguir duas vezes)', () => {
+        const { result } = montar(mesa());
+        const seguir = vi.fn();
+        render(<MesaDaEra mesa={{ ...result.current, seguir }} saindo />);
+        const dialogo = screen.getByRole('dialog', { hidden: true });
+        expect(dialogo).toHaveClass('mesa-saindo');
+        fireEvent.click(screen.getByRole('button', { name: /Ir para o código/, hidden: true }));
+        fireEvent.keyDown(dialogo, { key: 'Escape' });
+        expect(seguir).not.toHaveBeenCalled();
     });
 });
