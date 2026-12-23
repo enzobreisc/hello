@@ -31,6 +31,8 @@ export interface Lugares {
     hello: { x: number; y: number; lado?: 'esquerda' | 'direita'; foco?: { x: number; y: number; s?: number } };
     /** Outro ponto da tela do PC, do outro lado: o balão do Hello vai para lá quando o lado dele tem gente. */
     helloAlt?: { x: number; y: number; lado: 'esquerda' | 'direita' };
+    /** Com gente dos dois lados: ponto embaixo da tela do PC, e o balão desce sobre a bancada. */
+    helloCheio?: { x: number; y: number };
     voce?: { x: number; y: number };
     /** Lado preferido de cada pessoa ("a Dalva fica do lado da janela"). */
     preferidos?: Record<string, 'esquerda' | 'direita'>;
@@ -42,6 +44,8 @@ export interface PontoNaTela {
     y: number;
     /** Para que lado o balão abre a partir do ponto ('centro': para cima). */
     abre: 'esquerda' | 'direita' | 'centro';
+    /** O balão desce a partir do ponto (o rabo fica em cima), em vez de subir. */
+    abaixo?: boolean;
 }
 
 export interface Projecao {
@@ -240,6 +244,7 @@ export function pontosNoQuadro(atores: readonly AtorDaCena[], lugares: Lugares):
     const ocupado = (lado?: string) => Object.values(ondeEsta).includes(lado as 'esquerda');
     const alt = lugares.helloAlt;
     if (alt && ocupado(lugares.hello.lado) && !ocupado(alt.lado)) pontos.hello = { x: alt.x, y: alt.y, abre: alt.lado };
+    else if (lugares.helloCheio && ocupado('esquerda') && ocupado('direita')) pontos.hello = { ...lugares.helloCheio, abre: 'centro', abaixo: true };
     for (const a of atores) {
         const lado = ondeEsta[a.id];
         if (!lado) continue;

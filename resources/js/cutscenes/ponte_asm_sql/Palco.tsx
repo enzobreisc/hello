@@ -31,6 +31,7 @@ export const LUGARES_LAB_1985: Lugares = {
     esquerda: { x: 430, y: 524 },
     direita: { x: 1100, y: 524 },
     hello: { x: 762, y: 214, lado: 'esquerda', foco: { x: 840, y: 330, s: 1.12 } },
+    helloCheio: { x: 830, y: 420 },
     preferidos: { naldo: 'esquerda', dalva: 'direita' },
 };
 

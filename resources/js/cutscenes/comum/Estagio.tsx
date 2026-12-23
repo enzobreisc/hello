@@ -213,7 +213,7 @@ export default function Estagio({
             const ator = id !== 'hello' && id !== 'voce';
             const qx = tx + s * p.x + (ator ? px : 0);
             const qy = ty + s * p.y + (ator ? py : 0);
-            pontos[id] = { x: caixa.x + caixa.k * qx, y: caixa.y + caixa.k * qy, abre: p.abre };
+            pontos[id] = { ...p, x: caixa.x + caixa.k * qx, y: caixa.y + caixa.k * qy };
         }
         publicar({ largura: w, altura: h, pontos });
         // eslint-disable-next-line react-hooks/exhaustive-deps

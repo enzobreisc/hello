@@ -125,6 +125,11 @@ describe('lugares no palco', () => {
         expect(pontosNoQuadro(atores, LUGARES).hello).toMatchObject({ x: 700, abre: 'esquerda' });
     });
 
+    it('com gente dos dois lados, o balão do Hello desce da tela do PC sobre a bancada', () => {
+        const cheio = { ...LUGARES, helloAlt: undefined, helloCheio: { x: 800, y: 420 } };
+        expect(pontosNoQuadro(atores, cheio).hello).toEqual({ x: 800, y: 420, abre: 'centro', abaixo: true });
+    });
+
     it('a dupla enquadra as duas cabeças sem passar do zoom suave', () => {
         const f = focoDoPlano('dupla', ['naldo', 'dalva'], distribuir(atores, LUGARES), LUGARES)!;
         expect(f.x).toBe(700);

@@ -509,7 +509,7 @@ function Balao({
     else left = ponto.x - largura / 2;
     left = Math.min(W - MARGEM - largura, Math.max(MARGEM, left));
     let top = ponto.y - folga - alturaDoBalao;
-    const embaixo = top < TOPO;
+    const embaixo = !!ponto.abaixo || top < TOPO;
     if (embaixo) top = Math.min(H - MARGEM - alturaDoBalao, ponto.y + folga);
     top = Math.max(TOPO, top);
     // o rabicho nasce na borda do balão mais perto de quem fala
