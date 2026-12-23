@@ -1,0 +1,211 @@
+{
+  "id": "sql-2",
+  "facil": {
+    "visao_geral": "Pense em um caderno de contas de fim de mês: para cada cliente, quantos pedidos fez em março de 2005 e quanto gastou, do maior gasto para o menor. Cada pedido é uma \"nota\" que tem vários itens, então o banco precisa juntar três tabelas (clientes, pedidos e itens). As armadilhas do caderno: contar o mesmo pedido várias vezes, ignorar o dia 31, incluir cancelados e esquecer quem não comprou nada.",
+    "pre_requisitos": [
+      "SELECT escolhe colunas; FROM diz a tabela; WHERE filtra linhas; ORDER BY ordena.",
+      "JOIN junta duas tabelas pela coluna que as liga (pedidos.cliente_id = clientes.id).",
+      "COUNT conta, SUM soma; GROUP BY define \"para cada quê\".",
+      "Datas em texto: '2005-03-01' é 1º de março de 2005 às 00:00:00."
+    ],
+    "codigo_inicial": [
+      "-- ETAPA 1 · total por cliente\n-- Plano: junte cliente → pedidos → itens, filtre março de 2005, some quantidade x preço e agrupe por cliente.\nSELECT c.nome,                                 -- o nome do cliente\n       COUNT(____ p.id) AS pedidos,            -- LACUNA 1: palavra que conta cada pedido UMA vez, mesmo com vários itens\n       SUM(i.qtd * i.preco) AS total           -- soma de quantidade x preço de todos os itens\nFROM clientes c                                -- parte da lista de clientes\nJOIN pedidos p ON p.cliente_id = c.id          -- junta cada cliente aos pedidos dele\nJOIN itens   i ON i.pedido_id  = p.id          -- e cada pedido aos itens dele\nWHERE p.criado_em >= '2005-03-01'              -- a partir da meia-noite de 1º de março...\n  AND p.criado_em <  '____'                    -- LACUNA 3: o fim do mês é o início do mês SEGUINTE, que fica de fora (formato AAAA-MM-DD)\nGROUP BY c.____, c.nome                       -- LACUNA 2: agrupe pelo identificador do cliente; assim duas Anas diferentes não se juntam\nORDER BY total ____;                           -- LACUNA 4: do MAIOR para o menor (qual palavra inverte a ordem?)\n",
+      "-- ETAPA 2 · bordas do mês, cancelados e homônimos\n-- Novidade: pedido cancelado não conta; o último segundo de março entra; a meia-noite de abril não.\nSELECT c.nome,                                 -- o nome do cliente\n       COUNT(DISTINCT p.id) AS pedidos,        -- pedidos distintos\n       SUM(i.qtd * i.preco) AS total           -- soma dos itens\nFROM clientes c                                -- clientes\nJOIN pedidos p ON p.cliente_id = c.id          -- seus pedidos\nJOIN itens   i ON i.pedido_id  = p.id          -- itens dos pedidos\nWHERE p.criado_em ____ '2005-03-01'              -- LACUNA 2: início de março ENTRA (maior ou igual)\n  AND p.criado_em <  '2005-04-01'              -- início de abril (de fora): vale tudo até 23:59:59 do dia 31\n  AND p.situacao ____ 'cancelado'                -- LACUNA 1: o sinal de \"diferente de\" (cancelados não contam)\nGROUP BY c.id, c.nome                          -- agrupa pelo id: dois clientes chamados Ana continuam em linhas separadas\nORDER BY total DESC;                           -- do maior para o menor\n",
+      "-- ETAPA 3 · quem não comprou aparece com zero\n-- Novidade: o filtro de data e de cancelados passa para dentro do JOIN (ON), senão elimina quem não comprou.\nSELECT c.nome,                                 -- o nome do cliente\n       COUNT(DISTINCT p.id) AS pedidos,        -- pedidos distintos (0 se não houver)\n       ____(SUM(i.qtd * i.preco), 0.00) AS total -- LACUNA 2: função que troca \"sem valor\" (NULL) por 0.00\nFROM clientes c                                -- TODOS os clientes entram\n____ JOIN pedidos p ON p.cliente_id = c.id     -- LACUNA 1: mantém o cliente mesmo sem pedido (junção que preserva a tabela da esquerda)\n                   AND p.criado_em >= '2005-03-01' -- o filtro de data fica no ON, para não eliminar o cliente\n                   AND p.criado_em <  '2005-04-01' -- fim exclusivo: início de abril\n                   AND p.situacao <> 'cancelado'   -- cancelados não entram\nLEFT JOIN itens i ON i.pedido_id = p.id        -- itens dos pedidos que sobraram\nGROUP BY c.id, c.nome                          -- uma linha por cliente\nORDER BY total DESC, ____;                   -- LACUNA 3: no empate de total, ordem alfabética: por qual coluna?\n"
+    ],
+    "passos": [
+      {
+        "etapa": 1,
+        "titulo": "Juntar três tabelas em fila",
+        "explicacao": "Comece em clientes. Junte pedidos pelo cliente_id e, depois, itens pelo pedido_id. A cada ligação cresce o número de linhas: um pedido com 3 itens vira 3 linhas, mesmo sendo um só pedido.",
+        "exemplo_minimo": "FROM alunos a\nJOIN notas n ON n.aluno_id = a.id"
+      },
+      {
+        "etapa": 1,
+        "titulo": "Contar cada pedido uma vez só",
+        "explicacao": "Como o pedido virou várias linhas (uma por item), COUNT(*) contaria o pedido várias vezes. COUNT(DISTINCT p.id) conta cada pedido distinto uma vez só.",
+        "exemplo_minimo": "COUNT(DISTINCT n.id)   -- notas distintas"
+      },
+      {
+        "etapa": 1,
+        "titulo": "Somar o que foi gasto",
+        "explicacao": "Cada item gasta quantidade vezes preço. SUM soma isso para todo o grupo (todas as linhas do cliente).",
+        "exemplo_minimo": "SUM(n.qtd * n.valor)"
+      },
+      {
+        "etapa": 1,
+        "titulo": "Agrupar por cliente, pelo id",
+        "explicacao": "GROUP BY diz \"uma linha por quê\". Agrupe pelo id do cliente (e inclua o nome na lista, porque o SELECT exige): se agrupasse só pelo nome, duas Anas diferentes virariam uma.",
+        "exemplo_minimo": "GROUP BY a.id, a.nome"
+      },
+      {
+        "etapa": 1,
+        "titulo": "O mês inteiro, sem errar o fim",
+        "explicacao": "Um dia tem horas: o pedido das 23:59:59 do dia 31 tem de entrar. Em vez de \"até 31\", use \"antes do dia 1 do mês seguinte\": criado_em >= início AND criado_em < início do próximo mês. Funciona para qualquer horário.",
+        "exemplo_minimo": "WHERE dia >= '2005-06-01' AND dia < '2005-07-01'"
+      },
+      {
+        "etapa": 2,
+        "titulo": "Cancelado não conta",
+        "explicacao": "Acrescente uma condição que exclua os pedidos cancelados. O sinal de \"diferente\" em SQL é <> (menor ou maior).",
+        "exemplo_minimo": "WHERE situacao <> 'perdido'"
+      },
+      {
+        "etapa": 2,
+        "titulo": "Duas Anas, duas linhas",
+        "explicacao": "Agrupar pelo id (e não só pelo nome) já separa clientes homônimos. Confira que seu GROUP BY tem a coluna id.",
+        "exemplo_minimo": "GROUP BY a.id, a.nome"
+      },
+      {
+        "etapa": 3,
+        "titulo": "Quem não comprou também aparece",
+        "explicacao": "JOIN comum só mantém quem tem par nas duas tabelas. Para manter TODOS os clientes, mesmo sem pedido, use LEFT JOIN: as colunas dos pedidos vêm vazias (NULL) para quem não comprou.",
+        "exemplo_minimo": "FROM alunos a\nLEFT JOIN notas n ON n.aluno_id = a.id"
+      },
+      {
+        "etapa": 3,
+        "titulo": "O filtro vai para dentro do JOIN",
+        "explicacao": "Se o filtro de março ficar no WHERE, ele descarta as linhas vazias do LEFT JOIN e o cliente some de novo. Ponha as condições do pedido (data e situação) junto do ON, ligadas por AND.",
+        "exemplo_minimo": "LEFT JOIN notas n ON n.aluno_id = a.id AND n.valor > 0"
+      },
+      {
+        "etapa": 3,
+        "titulo": "Trocar o \"nada\" por zero e desempatar",
+        "explicacao": "SUM de nada dá NULL, e o relatório pede 0.00. COALESCE(valor, 0) devolve o primeiro que não for NULL. E para o empate de totais, acrescente um segundo critério no ORDER BY, depois de uma vírgula.",
+        "exemplo_minimo": "COALESCE(SUM(x), 0)\nORDER BY total DESC, nome"
+      }
+    ],
+    "erros_comuns": [
+      {
+        "padrao": "must appear in the GROUP BY clause or be used in an aggregate function",
+        "sintoma": "Seu SQL falhou (42803).",
+        "causa": "Uma coluna do SELECT não está em GROUP BY nem dentro de COUNT/SUM.",
+        "como_corrigir": "Ponha a coluna em GROUP BY, ou faça uma soma/contagem dela."
+      },
+      {
+        "padrao": "relation \"...\" does not exist",
+        "sintoma": "Seu SQL falhou (42P01).",
+        "causa": "O nome da tabela está escrito diferente do que existe (cliente em vez de clientes).",
+        "como_corrigir": "Confira o nome da tabela no enunciado; os nomes valem no plural, como no banco."
+      },
+      {
+        "padrao": "syntax error at or near",
+        "sintoma": "Seu SQL falhou (42601) e a mensagem cita uma palavra.",
+        "causa": "Quase sempre uma vírgula faltando ou sobrando, um parêntese aberto, ou uma palavra escrita errada na linha anterior à citada.",
+        "como_corrigir": "Olhe a palavra citada e a linha de cima. Em CREATE TABLE, toda coluna termina com vírgula, menos a última."
+      },
+      {
+        "padrao": "Seu SQL falhou: Escreva um único comando SELECT.",
+        "sintoma": "Todos os testes reprovam com essa mensagem.",
+        "causa": "O texto tem mais de um comando (por exemplo, um segundo comando depois do ponto e vírgula).",
+        "como_corrigir": "Deixe só o SELECT, terminando com um único ponto e vírgula."
+      },
+      {
+        "padrao": "As colunas do relatório devem ser nome, pedidos e total, nessa ordem.",
+        "sintoma": "Os testes reprovam logo de início.",
+        "causa": "Os apelidos (AS) das colunas estão diferentes do pedido.",
+        "como_corrigir": "Use exatamente: nome, pedidos, total, nessa ordem."
+      },
+      {
+        "padrao": "Um pedido com vários itens foi contado mais de uma vez.",
+        "sintoma": "Os totais de pedidos estão altos demais.",
+        "causa": "COUNT(*) conta linhas, e cada item é uma linha.",
+        "como_corrigir": "COUNT(DISTINCT p.id)."
+      },
+      {
+        "padrao": "O último segundo de março ficou de fora.",
+        "sintoma": "O teste de borda reprova.",
+        "causa": "O filtro usa BETWEEN ... AND '2005-03-31', que equivale a 31/03 às 00:00:00.",
+        "como_corrigir": "Use >= '2005-03-01' e < '2005-04-01'."
+      },
+      {
+        "padrao": "Um pedido cancelado foi contado.",
+        "sintoma": "O teste dos cancelados reprova.",
+        "causa": "Faltou p.situacao <> 'cancelado'.",
+        "como_corrigir": "Acrescente a condição (dentro do ON, se usar LEFT JOIN)."
+      },
+      {
+        "padrao": "Clientes com o mesmo nome foram juntados.",
+        "sintoma": "O teste dos homônimos reprova.",
+        "causa": "GROUP BY apenas pelo nome.",
+        "como_corrigir": "GROUP BY c.id, c.nome."
+      },
+      {
+        "padrao": "Quem não comprou no mês não aparece com 0 pedidos e total 0.00.",
+        "sintoma": "A etapa 3 reprova.",
+        "causa": "JOIN comum no lugar de LEFT JOIN, ou o filtro de data no WHERE.",
+        "como_corrigir": "LEFT JOIN com o filtro no ON, e COALESCE na soma."
+      },
+      {
+        "padrao": "O total não vai do maior para o menor.",
+        "sintoma": "O teste da ordem reprova.",
+        "causa": "Faltou DESC, ou ordenou por outra coluna.",
+        "como_corrigir": "ORDER BY total DESC, c.nome."
+      }
+    ],
+    "glossario": [
+      {
+        "termo": "JOIN",
+        "definicao": "Junta linhas de duas tabelas que se ligam por uma coluna (p.cliente_id = c.id). JOIN comum só traz quem tem par; LEFT JOIN traz também quem não tem."
+      },
+      {
+        "termo": "LEFT JOIN",
+        "definicao": "Mantém todas as linhas da tabela da esquerda, mesmo as sem par na da direita (as colunas da direita vêm vazias, NULL)."
+      },
+      {
+        "termo": "GROUP BY",
+        "definicao": "Agrupa linhas iguais para somar ou contar por grupo. Toda coluna do SELECT que não está numa soma ou contagem precisa estar no GROUP BY."
+      },
+      {
+        "termo": "COUNT / SUM",
+        "definicao": "COUNT conta linhas; SUM soma valores; ambos trabalham por grupo. COUNT(DISTINCT x) conta cada x uma vez só."
+      },
+      {
+        "termo": "COALESCE",
+        "definicao": "Devolve o primeiro valor que não é NULL. COALESCE(SUM(x), 0) troca \"sem soma\" por 0."
+      },
+      {
+        "termo": "DISTINCT",
+        "definicao": "Remove repetições. COUNT(DISTINCT p.id) conta cada valor de p.id uma única vez."
+      },
+      {
+        "termo": "NULL",
+        "definicao": "\"Sem valor\". Não é zero. A soma de nada é NULL, e COALESCE troca por 0."
+      },
+      {
+        "termo": "homônimos",
+        "definicao": "Pessoas diferentes com o mesmo nome. Por isso o grupo é pelo id, que é único."
+      }
+    ],
+    "solucao_comentada": [
+      "-- ETAPA 1 · total por cliente\nSELECT c.nome,                                 -- o nome do cliente\n       COUNT(DISTINCT p.id) AS pedidos,        -- quantos pedidos distintos (DISTINCT: um pedido com 3 itens conta 1, não 3)\n       SUM(i.qtd * i.preco) AS total           -- soma de quantidade x preço de todos os itens\nFROM clientes c                                -- parte da lista de clientes\nJOIN pedidos p ON p.cliente_id = c.id          -- junta cada cliente aos pedidos dele\nJOIN itens   i ON i.pedido_id  = p.id          -- e cada pedido aos itens dele\nWHERE p.criado_em >= '2005-03-01'              -- a partir da meia-noite de 1º de março...\n  AND p.criado_em <  '2005-04-01'              -- ...até antes da meia-noite de 1º de abril (pega o último segundo de março)\nGROUP BY c.id, c.nome                          -- uma linha por cliente (pelo id, para dois clientes de mesmo nome não se juntarem)\nORDER BY total DESC;                           -- do maior total para o menor\n",
+      "-- ETAPA 2 · bordas do mês, cancelados e homônimos\nSELECT c.nome,                                 -- o nome do cliente\n       COUNT(DISTINCT p.id) AS pedidos,        -- pedidos distintos\n       SUM(i.qtd * i.preco) AS total           -- soma dos itens\nFROM clientes c                                -- clientes\nJOIN pedidos p ON p.cliente_id = c.id          -- seus pedidos\nJOIN itens   i ON i.pedido_id  = p.id          -- itens dos pedidos\nWHERE p.criado_em >= '2005-03-01'              -- início de março (inclusive)\n  AND p.criado_em <  '2005-04-01'              -- início de abril (de fora): vale tudo até 23:59:59 do dia 31\n  AND p.situacao <> 'cancelado'                -- cancelado não entra\nGROUP BY c.id, c.nome                          -- agrupa pelo id: dois clientes chamados Ana continuam em linhas separadas\nORDER BY total DESC;                           -- do maior para o menor\n",
+      "-- ETAPA 3 · quem não comprou aparece com zero, e a ordem é completa\nSELECT c.nome,                                 -- o nome do cliente\n       COUNT(DISTINCT p.id) AS pedidos,        -- pedidos distintos (0 se não houver)\n       COALESCE(SUM(i.qtd * i.preco), 0.00) AS total -- COALESCE troca o \"nada\" (NULL) por 0.00\nFROM clientes c                                -- TODOS os clientes entram\nLEFT JOIN pedidos p ON p.cliente_id = c.id     -- LEFT JOIN: mantém o cliente mesmo sem pedido\n                   AND p.criado_em >= '2005-03-01' -- o filtro de data fica no ON, para não eliminar o cliente\n                   AND p.criado_em <  '2005-04-01' -- fim exclusivo: início de abril\n                   AND p.situacao <> 'cancelado'   -- cancelados não entram\nLEFT JOIN itens i ON i.pedido_id = p.id        -- itens dos pedidos que sobraram\nGROUP BY c.id, c.nome                          -- uma linha por cliente\nORDER BY total DESC, c.nome;                   -- maior total primeiro; no empate, ordem alfabética\n"
+    ]
+  },
+  "dificil": {
+    "codigo_inicial": [
+      "",
+      "",
+      ""
+    ],
+    "desafio_extra": "Escreva o relatório com no máximo 600 caracteres de SQL e devolvendo só as linhas necessárias (no máximo 10 linhas na massa de teste), sem subconsultas.",
+    "restricoes": {
+      "max_tentativas_por_etapa": 6,
+      "asm": {
+        "max_instrucoes_executadas": 0
+      },
+      "sql": {
+        "tempo_ms": 500,
+        "linhas_maximas": 10,
+        "comandos_maximos": 0,
+        "tamanho_maximo": 600
+      },
+      "md": {
+        "passos": 0,
+        "cota_pedidos": 0
+      }
+    },
+    "pontos_extra": 70
+  }
+}

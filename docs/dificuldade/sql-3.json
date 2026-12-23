@@ -1,0 +1,183 @@
+{
+  "id": "sql-3",
+  "facil": {
+    "visao_geral": "Imagine procurar, num caderno de mil páginas de pedidos, os 20 mais antigos que ainda estão abertos. Sem ajuda, você lê o caderno inteiro (isso é o \"Seq Scan\") e depois reordena (o \"Sort\"). Com um índice remissivo, você vai direto às páginas certas, já na ordem. Sua tarefa: criar os índices certos para que a consulta, e duas variações dela, não leiam a tabela toda nem ordenem à parte, sem mudar a consulta e usando poucos índices.",
+    "pre_requisitos": [
+      "EXPLAIN antes de um SELECT mostra o plano, o \"roteiro\" que o banco vai seguir, sem rodar a consulta.",
+      "Seq Scan é ler a tabela inteira; Index Scan é usar um índice; Sort é ordenar à parte.",
+      "Um índice é uma estrutura auxiliar ordenada por uma ou mais colunas.",
+      "Uma consulta tem filtro (WHERE), ordem (ORDER BY) e limite (LIMIT)."
+    ],
+    "codigo_inicial": [
+      "-- ETAPA 1 · fazer o plano usar índice\n-- Plano: um índice é um \"índice remissivo\". Se ele já guarda as linhas na ordem que a consulta pede, o banco não lê a tabela toda nem ordena.\n-- Antes: rode só o EXPLAIN e veja \"Seq Scan\" e \"Sort\". Depois crie o índice e veja de novo.\nCREATE INDEX idx_pedidos_abertos               -- nome do índice\n  ON pedidos (____, criado_em);            -- LACUNA 1: primeiro a coluna do filtro (WHERE), depois a coluna da ordem (ORDER BY)\n\nEXPLAIN                                        -- mostra o plano em vez de rodar a consulta\nSELECT id, criado_em\nFROM pedidos\nWHERE situacao = 'aberto'\nORDER BY criado_em\nLIMIT 20;\n",
+      "-- ETAPA 2 · outras telas, outras consultas\n-- Novidade: a tela ganhou \"mais recentes primeiro\", \"terceira página\" e \"pedidos de um cliente\". Todas precisam de plano sem Seq Scan nem Sort.\nCREATE INDEX idx_pedidos_abertos               -- serve à lista de abertos, nos dois sentidos (do mais antigo e do mais novo)\n  ON pedidos (situacao, criado_em);\n\nCREATE INDEX idx_pedidos_cliente               -- para \"pedidos de um cliente, do mais novo para o mais antigo\"\n  ON pedidos (____, criado_em);          -- LACUNA 1: para \"pedidos de UM cliente por data\": filtra por cliente e já entrega ordenado\n\nEXPLAIN\nSELECT id, criado_em\nFROM pedidos\nWHERE situacao = 'aberto'\nORDER BY criado_em\nLIMIT 20;\n",
+      "-- ETAPA 3 · índice pequeno e barato\n-- Novidade: no dia a dia só se consultam os pedidos abertos (2% da tabela). Um índice só deles é pequeno, rápido e barato de manter.\nCREATE INDEX idx_pedidos_abertos               -- índice PARCIAL: só guarda as linhas que passam no WHERE\n  ON pedidos (____)                            -- LACUNA 2: como a situação já é conhecida pelo filtro, o índice só precisa da coluna de ordem\n  ____ situacao = 'aberto';                    -- LACUNA 1: a palavra que filtra o índice (índice PARCIAL: só guarda as linhas que passam)\n\nCREATE INDEX idx_pedidos_cliente               -- pedidos de um cliente, por data\n  ON pedidos (cliente_id, criado_em);\n\nEXPLAIN\nSELECT id, criado_em\nFROM pedidos\nWHERE situacao = 'aberto'\nORDER BY criado_em\nLIMIT 20;\n"
+    ],
+    "passos": [
+      {
+        "etapa": 1,
+        "titulo": "Ler o plano",
+        "explicacao": "Rode a consulta com EXPLAIN na frente. Aparecem linhas como \"Limit\", \"Sort\", \"Seq Scan on pedidos\". O que importa: Seq Scan (leu a tabela toda) e Sort (ordenou depois). O objetivo é um plano com \"Index Scan\" ou parecido, sem essas duas.",
+        "exemplo_minimo": "EXPLAIN SELECT * FROM pedidos;"
+      },
+      {
+        "etapa": 1,
+        "titulo": "Um índice que serve ao filtro E à ordem",
+        "explicacao": "A consulta filtra por situacao e ordena por criado_em. Um índice nas duas colunas, nessa ordem, já guarda as linhas agrupadas por situação e, dentro de cada situação, por data. O banco vai ao grupo 'aberto' e lê só os primeiros 20, na ordem.",
+        "exemplo_minimo": "CREATE INDEX idx_x ON tabela (coluna_do_filtro, coluna_da_ordem);"
+      },
+      {
+        "etapa": 1,
+        "titulo": "Conferir o resultado",
+        "explicacao": "Depois de criar o índice, rode de novo o EXPLAIN: o plano deve mostrar \"Index Scan\" (ou \"Index Only Scan\"). A consulta em si não muda, e o resultado também não.",
+        "exemplo_minimo": "EXPLAIN SELECT ...;"
+      },
+      {
+        "etapa": 2,
+        "titulo": "Ordem invertida: o mesmo índice",
+        "explicacao": "Um índice pode ser lido de trás para a frente. A tela \"mais recentes primeiro\" (ORDER BY criado_em DESC) usa o mesmo índice da etapa anterior, sem ordenar. Confira com EXPLAIN.",
+        "exemplo_minimo": "-- ORDER BY data DESC pode usar o índice em data"
+      },
+      {
+        "etapa": 2,
+        "titulo": "Página 3: OFFSET",
+        "explicacao": "\"Página 3\" é ORDER BY ... LIMIT 20 OFFSET 40. O banco ainda precisa pular 40 linhas, mas pulando pelo índice, sem ordenar. Mesmo índice.",
+        "exemplo_minimo": "LIMIT 20 OFFSET 40"
+      },
+      {
+        "etapa": 2,
+        "titulo": "Pedidos de um cliente",
+        "explicacao": "Outra consulta: WHERE cliente_id = X ORDER BY criado_em. Precisa de um índice que comece por cliente_id e termine em criado_em. O primeiro índice (situação, data) não serve: o filtro agora é outro.",
+        "exemplo_minimo": "CREATE INDEX idx_y ON tabela (cliente_id, criado_em);"
+      },
+      {
+        "etapa": 3,
+        "titulo": "Índice parcial: só o que se consulta",
+        "explicacao": "Só 2% dos pedidos estão abertos, e é só deles que a tela fala. Um índice com WHERE guarda apenas essas linhas: fica pequeno (menos páginas para ler) e mais barato (INSERT só mexe nele quando o pedido é aberto). A condição do índice tem de ser a mesma do WHERE da consulta.",
+        "exemplo_minimo": "CREATE INDEX idx_z ON tabela (coluna) WHERE tipo = 'importante';"
+      },
+      {
+        "etapa": 3,
+        "titulo": "O orçamento de índices",
+        "explicacao": "Cada índice acelera leitura mas deixa cada INSERT um pouco mais lento. O limite é 3 índices novos. Troque o índice completo pelo parcial (em vez de somar mais um) e mantenha o do cliente. Para trocar, comece por um DROP INDEX ou escreva direto a versão final.",
+        "exemplo_minimo": "DROP INDEX nome_do_indice;"
+      }
+    ],
+    "erros_comuns": [
+      {
+        "padrao": "relation \"...\" does not exist",
+        "sintoma": "Seu SQL falhou (42P01).",
+        "causa": "O nome da tabela está escrito diferente do que existe (cliente em vez de clientes).",
+        "como_corrigir": "Confira o nome da tabela no enunciado; os nomes valem no plural, como no banco."
+      },
+      {
+        "padrao": "relation \"...\" already exists",
+        "sintoma": "Seu SQL falhou (42P07).",
+        "causa": "Um índice (ou tabela) com esse nome já existe: o nome precisa ser único no esquema.",
+        "como_corrigir": "Dê um nome diferente ao índice."
+      },
+      {
+        "padrao": "syntax error at or near",
+        "sintoma": "Seu SQL falhou (42601) e a mensagem cita uma palavra.",
+        "causa": "Quase sempre uma vírgula faltando ou sobrando, um parêntese aberto, ou uma palavra escrita errada na linha anterior à citada.",
+        "como_corrigir": "Olhe a palavra citada e a linha de cima. Em CREATE TABLE, toda coluna termina com vírgula, menos a última."
+      },
+      {
+        "padrao": "O plano ainda tem Seq Scan em pedidos.",
+        "sintoma": "A etapa 1 reprova.",
+        "causa": "Ainda não há índice, ou o índice é de outra coluna e não serve ao filtro.",
+        "como_corrigir": "Crie um índice que comece pela coluna do WHERE."
+      },
+      {
+        "padrao": "O plano ainda tem Sort.",
+        "sintoma": "O banco usa índice no filtro mas ordena à parte.",
+        "causa": "O índice só tem a coluna do filtro (situacao), não a da ordem.",
+        "como_corrigir": "Acrescente criado_em ao índice, depois de situacao."
+      },
+      {
+        "padrao": "O plano (os pedidos de um cliente) ainda lê a tabela inteira (Seq Scan).",
+        "sintoma": "A etapa 2 reprova.",
+        "causa": "Falta um índice que comece por cliente_id.",
+        "como_corrigir": "CREATE INDEX ... ON pedidos (cliente_id, criado_em)."
+      },
+      {
+        "padrao": "O índice da lista de abertos guarda a tabela toda: use um índice parcial (WHERE).",
+        "sintoma": "A etapa 3 reprova no teste do índice parcial.",
+        "causa": "O índice não tem cláusula WHERE.",
+        "como_corrigir": "CREATE INDEX ... ON pedidos (criado_em) WHERE situacao = 'aberto'."
+      },
+      {
+        "padrao": "A tabela pedidos tem índices demais (o máximo é 3 além da chave primária).",
+        "sintoma": "O teste dos índices reprova.",
+        "causa": "Foram criados mais de 3 índices.",
+        "como_corrigir": "Junte funções: o parcial dos abertos e o de cliente bastam. Remova os extras."
+      },
+      {
+        "padrao": "A consulta ainda lê páginas demais (o máximo é 40).",
+        "sintoma": "O teste de leitura reprova.",
+        "causa": "O índice completo é grande demais, ou o plano ainda varre muito.",
+        "como_corrigir": "Use o índice parcial: só os 2% dos abertos entram."
+      }
+    ],
+    "glossario": [
+      {
+        "termo": "EXPLAIN",
+        "definicao": "Mostra o plano: como o banco pretende executar a consulta. \"Seq Scan\" lê a tabela inteira; \"Index Scan\" usa um índice; \"Sort\" ordena à parte."
+      },
+      {
+        "termo": "índice (INDEX)",
+        "definicao": "Um \"índice remissivo\" de livro: uma estrutura auxiliar que ajuda o banco a achar linhas sem ler a tabela inteira. O PostgreSQL não cria índice sozinho para chave estrangeira."
+      },
+      {
+        "termo": "Seq Scan",
+        "definicao": "O banco lê a tabela inteira, linha por linha. Aceitável em tabela pequena, ruim em tabela grande."
+      },
+      {
+        "termo": "Index Scan",
+        "definicao": "O banco usa um índice para ir direto às linhas que interessam."
+      },
+      {
+        "termo": "Sort",
+        "definicao": "Ordenar o resultado à parte, depois de lê-lo. Um índice na ordem certa evita isso."
+      },
+      {
+        "termo": "índice parcial",
+        "definicao": "Índice com WHERE: só guarda as linhas que satisfazem a condição. Menor e mais barato de manter."
+      },
+      {
+        "termo": "página",
+        "definicao": "O bloco em que o banco lê e grava dados no disco. Quanto menos páginas a consulta toca, mais rápida ela é."
+      }
+    ],
+    "solucao_comentada": [
+      "-- ETAPA 1 · fazer o plano usar índice\nCREATE INDEX idx_pedidos_abertos               -- nome do índice\n  ON pedidos (situacao, criado_em);            -- índice pelas duas colunas: o filtro (situacao) e a ordem (criado_em) já saem prontos\n\nEXPLAIN                                        -- mostra o plano em vez de rodar a consulta\nSELECT id, criado_em\nFROM pedidos\nWHERE situacao = 'aberto'\nORDER BY criado_em\nLIMIT 20;\n",
+      "-- ETAPA 2 · outras telas, outras consultas\nCREATE INDEX idx_pedidos_abertos               -- serve à lista de abertos, nos dois sentidos (do mais antigo e do mais novo)\n  ON pedidos (situacao, criado_em);\n\nCREATE INDEX idx_pedidos_cliente               -- para \"pedidos de um cliente, do mais novo para o mais antigo\"\n  ON pedidos (cliente_id, criado_em);          -- filtra por cliente e já entrega ordenado por data\n\nEXPLAIN\nSELECT id, criado_em\nFROM pedidos\nWHERE situacao = 'aberto'\nORDER BY criado_em\nLIMIT 20;\n",
+      "-- ETAPA 3 · índice pequeno e barato\nCREATE INDEX idx_pedidos_abertos               -- índice PARCIAL: só guarda as linhas que passam no WHERE\n  ON pedidos (criado_em)                       -- só a data: a situação já é conhecida\n  WHERE situacao = 'aberto';                   -- só os ~2% de pedidos abertos entram no índice\n\nCREATE INDEX idx_pedidos_cliente               -- pedidos de um cliente, por data\n  ON pedidos (cliente_id, criado_em);\n\nEXPLAIN\nSELECT id, criado_em\nFROM pedidos\nWHERE situacao = 'aberto'\nORDER BY criado_em\nLIMIT 20;\n"
+    ]
+  },
+  "dificil": {
+    "codigo_inicial": [
+      "EXPLAIN\nSELECT id, criado_em\nFROM pedidos\nWHERE situacao = 'aberto'\nORDER BY criado_em\nLIMIT 20;\n",
+      "EXPLAIN\nSELECT id, criado_em\nFROM pedidos\nWHERE situacao = 'aberto'\nORDER BY criado_em\nLIMIT 20;\n",
+      "EXPLAIN\nSELECT id, criado_em\nFROM pedidos\nWHERE situacao = 'aberto'\nORDER BY criado_em\nLIMIT 20;\n"
+    ],
+    "desafio_extra": "Resolva com no máximo 400 caracteres de SQL e no máximo 4 comandos, e com a resposta do plano cabendo em 20 linhas, sem nenhum índice a mais do que o necessário (o limite é 3).",
+    "restricoes": {
+      "max_tentativas_por_etapa": 5,
+      "asm": {
+        "max_instrucoes_executadas": 0
+      },
+      "sql": {
+        "tempo_ms": 1000,
+        "linhas_maximas": 20,
+        "comandos_maximos": 4,
+        "tamanho_maximo": 400
+      },
+      "md": {
+        "passos": 0,
+        "cota_pedidos": 0
+      }
+    },
+    "pontos_extra": 90
+  }
+}

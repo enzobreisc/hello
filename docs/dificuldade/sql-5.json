@@ -1,0 +1,219 @@
+{
+  "id": "sql-5",
+  "facil": {
+    "visao_geral": "Liquidação do Dia dos Namorados: a loja precisa de quatro coisas funcionando juntas. (1) Uma tabela de pagamentos (parcelas de cada pedido) com regras que o banco impõe. (2) Um relatório de quem está devendo em junho, sem contar dinheiro em dobro. (3) Uma consulta de cobrança que acha os boletos vencidos sem ler a tabela inteira. (4) O \"pagar\": o banco avisa a mesma coisa duas vezes às vezes, e só uma pode valer. É a prova de fim de fase: tudo que você viu nas tarefas 1 a 4 junto.",
+    "pre_requisitos": [
+      "Tarefa 1: chaves estrangeiras, CHECK, UNIQUE e NUMERIC para dinheiro.",
+      "Tarefa 2: JOIN, SUM, GROUP BY e HAVING (que filtra depois de somar).",
+      "Tarefa 3: EXPLAIN e índices parciais.",
+      "Tarefa 4: transações e a guarda \"UPDATE ... WHERE\" para evitar corrida."
+    ],
+    "codigo_inicial": [
+      "-- ETAPA 1 · as quatro peças funcionando\n-- Quatro frentes: (1) a tabela pagamentos com regras, (2) o relatório de quem está devendo em junho, (3) a consulta quente (etapa 3) e (4) o pagamento sem dobrar.\n-- O primeiro UPDATE de \"pagar\" é a guarda: se ele muda 0 linhas, a tentativa é recusada.\n-- preparar (roda uma vez)\nCREATE TABLE pagamentos (\n  id         SERIAL PRIMARY KEY,                       -- número do pagamento, gerado sozinho\n  pedido_id  INT NOT NULL REFERENCES pedidos (id) ON DELETE ____, -- LACUNA 1: apagou o pedido, apagam-se as parcelas junto (qual palavra?)\n  parcela    INT NOT NULL CHECK (parcela > 0),         -- número da parcela: 1, 2, 3... nunca zero\n  forma      VARCHAR(10) NOT NULL CHECK (forma IN ('boleto', '____')), -- LACUNA 2: a outra forma de pagamento aceita (sem acento)\n  valor      NUMERIC(10,2) NOT NULL CHECK (valor > 0), -- dinheiro exato, maior que zero\n  vencimento DATE NOT NULL,                            -- só a data (sem hora)\n  pago_em    TIMESTAMP,                                -- vazio (NULL) enquanto não pago: é o único campo que aceita NULL\n  ____ (pedido_id, parcela)                            -- LACUNA 3: cada número de parcela só uma vez por pedido (a palavra de \"não repete\")\n);\n\n-- relatorio: quem está devendo em junho de 2005\nSELECT c.nome,                                              -- cliente\n       COUNT(*) AS pedidos,                                 -- uma linha por pedido (as somas já vêm agrupadas por pedido)\n       SUM(t.total) AS total,                               -- soma dos totais dos pedidos\n       SUM(COALESCE(g.pago, 0.00)) AS pago,                 -- soma do que já foi pago (0 se nada)\n       SUM(t.total - COALESCE(g.pago, 0.00)) AS devendo     -- total menos pago\nFROM clientes c\nJOIN pedidos p ON p.cliente_id = c.id                       -- pedidos do cliente\n              AND p.criado_em >= '2005-06-01'               -- de 1º de junho...\n              AND p.criado_em <  '2005-07-01'               -- ...até antes de 1º de julho (inclui 30/06 23:59:59)\n              AND p.situacao <> 'cancelado'                 -- cancelados não entram\nJOIN (SELECT pedido_id, SUM(qtd * preco) AS total           -- subconsulta: UM total por pedido (evita contar o dinheiro em dobro)\n      FROM itens GROUP BY pedido_id) t ON t.pedido_id = p.id\nLEFT JOIN (SELECT pedido_id, SUM(valor) AS pago             -- subconsulta: UM total pago por pedido\n           FROM pagamentos\n           WHERE pago_em IS NOT NULL\n           GROUP BY pedido_id) g ON g.pedido_id = p.id      -- LEFT: pedido sem pagamento continua na conta\nGROUP BY c.id, c.nome\n____ SUM(t.total - COALESCE(g.pago, 0.00)) > 0            -- LACUNA 4: filtro DEPOIS de somar (WHERE não vê somas); qual palavra?\nORDER BY devendo DESC, c.nome;                              -- maior dívida primeiro; empate pelo nome\n\n-- pagar(:pagamento)\nUPDATE pagamentos SET pago_em = now()          -- marca o boleto como pago agora...\nWHERE id = :pagamento AND pago_em IS ____;     -- LACUNA 5: só paga quem ainda não foi pago (vazio = NULL)\n\nUPDATE pedidos SET situacao = 'pago'           -- marca o pedido como pago\nWHERE id = (SELECT pedido_id FROM pagamentos WHERE id = :pagamento);\n",
+      "-- ETAPA 2 · bordas: pagamento parcial só quita o pedido quando tudo foi pago\n-- Novidade: um pedido com 2 parcelas só vira \"pago\" quando a SOMA das parcelas pagas cobre o total dos itens.\n-- preparar (roda uma vez)\nCREATE TABLE pagamentos (\n  id         SERIAL PRIMARY KEY,                       -- número do pagamento, gerado sozinho\n  pedido_id  INT NOT NULL REFERENCES pedidos (id) ON DELETE CASCADE, -- é de um pedido que existe; se o pedido for apagado, vai junto\n  parcela    INT NOT NULL CHECK (parcela > 0),         -- número da parcela: 1, 2, 3... nunca zero\n  forma      VARCHAR(10) NOT NULL CHECK (forma IN ('boleto', 'cartao')), -- só estas duas formas\n  valor      NUMERIC(10,2) NOT NULL CHECK (valor > 0), -- dinheiro exato, maior que zero\n  vencimento DATE NOT NULL,                            -- só a data (sem hora)\n  pago_em    TIMESTAMP,                                -- vazio (NULL) enquanto não pago: é o único campo que aceita NULL\n  UNIQUE (pedido_id, parcela)                          -- um pedido pode ter várias parcelas, mas cada número só uma vez\n);\n\n-- relatorio: quem está devendo em junho de 2005\nSELECT c.nome,                                              -- cliente\n       COUNT(*) AS pedidos,                                 -- uma linha por pedido (as somas já vêm agrupadas por pedido)\n       SUM(t.total) AS total,                               -- soma dos totais dos pedidos\n       SUM(COALESCE(g.pago, 0.00)) AS pago,                 -- soma do que já foi pago (0 se nada)\n       SUM(t.total - COALESCE(g.pago, 0.00)) AS devendo     -- total menos pago\nFROM clientes c\nJOIN pedidos p ON p.cliente_id = c.id                       -- pedidos do cliente\n              AND p.criado_em >= '2005-06-01'               -- de 1º de junho...\n              AND p.criado_em <  '2005-07-01'               -- ...até antes de 1º de julho (inclui 30/06 23:59:59)\n              AND p.situacao <> 'cancelado'                 -- cancelados não entram\nJOIN (SELECT pedido_id, SUM(qtd * preco) AS total           -- subconsulta: UM total por pedido (evita contar o dinheiro em dobro)\n      FROM itens GROUP BY pedido_id) t ON t.pedido_id = p.id\nLEFT JOIN (SELECT pedido_id, SUM(valor) AS pago             -- subconsulta: UM total pago por pedido\n           FROM pagamentos\n           WHERE pago_em IS NOT NULL\n           GROUP BY pedido_id) g ON g.pedido_id = p.id      -- LEFT: pedido sem pagamento continua na conta\nGROUP BY c.id, c.nome\nHAVING SUM(t.total - COALESCE(g.pago, 0.00)) > 0            -- HAVING filtra depois de somar: só quem está devendo\nORDER BY devendo DESC, c.nome;                              -- maior dívida primeiro; empate pelo nome\n\n-- pagar(:pagamento)\nBEGIN;                                         -- abre a transação\n\nUPDATE pagamentos SET pago_em = now()          -- marca o boleto como pago...\nWHERE id = :pagamento AND pago_em IS NULL;     -- ...só uma vez (a primeira instrução é a guarda)\n\nUPDATE pedidos SET situacao = 'pago'           -- marca o pedido como pago, MAS...\nWHERE id = (SELECT pedido_id FROM pagamentos WHERE id = :pagamento)\n  AND situacao = '____'                        -- LACUNA 1: só quita se o pedido ainda está nesta situação (a inicial)\n  AND (SELECT COALESCE(SUM(valor), 0) FROM pagamentos\n       WHERE pedido_id = pedidos.id AND pago_em IS NOT NULL)   -- ...e o que já foi pago...\n      ____ (SELECT SUM(qtd * preco) FROM itens   -- LACUNA 2: o que já foi pago tem de COBRIR o total (maior ou igual)\n          WHERE pedido_id = pedidos.id);       -- ...cobre o total do pedido\n\n____;\n",
+      "-- ETAPA 3 · escala e concorrência\n-- Novidade: com 50.000 pagamentos, a cobrança não pode ler a tabela inteira. Um índice parcial dos não pagos resolve (e é pequeno).\n-- preparar (roda uma vez)\nCREATE TABLE pagamentos (\n  id         SERIAL PRIMARY KEY,                       -- número do pagamento, gerado sozinho\n  pedido_id  INT NOT NULL REFERENCES pedidos (id) ON DELETE CASCADE, -- é de um pedido que existe; se o pedido for apagado, vai junto\n  parcela    INT NOT NULL CHECK (parcela > 0),         -- número da parcela: 1, 2, 3... nunca zero\n  forma      VARCHAR(10) NOT NULL CHECK (forma IN ('boleto', 'cartao')), -- só estas duas formas\n  valor      NUMERIC(10,2) NOT NULL CHECK (valor > 0), -- dinheiro exato, maior que zero\n  vencimento DATE NOT NULL,                            -- só a data (sem hora)\n  pago_em    TIMESTAMP,                                -- vazio (NULL) enquanto não pago: é o único campo que aceita NULL\n  UNIQUE (pedido_id, parcela)                          -- um pedido pode ter várias parcelas, mas cada número só uma vez\n);\n\nCREATE INDEX idx_pagamentos_pendentes          -- índice parcial para a cobrança\n  ON pagamentos (____)                         -- LACUNA 2: a coluna pela qual a consulta ordena (assim o índice já entrega na ordem, sem Sort)\n  WHERE pago_em IS ____;                       -- LACUNA 1: índice PARCIAL: só as linhas ainda não pagas (1% da tabela)\n\n-- relatorio: quem está devendo em junho de 2005\nSELECT c.nome,                                              -- cliente\n       COUNT(*) AS pedidos,                                 -- uma linha por pedido (as somas já vêm agrupadas por pedido)\n       SUM(t.total) AS total,                               -- soma dos totais dos pedidos\n       SUM(COALESCE(g.pago, 0.00)) AS pago,                 -- soma do que já foi pago (0 se nada)\n       SUM(t.total - COALESCE(g.pago, 0.00)) AS devendo     -- total menos pago\nFROM clientes c\nJOIN pedidos p ON p.cliente_id = c.id                       -- pedidos do cliente\n              AND p.criado_em >= '2005-06-01'               -- de 1º de junho...\n              AND p.criado_em <  '2005-07-01'               -- ...até antes de 1º de julho (inclui 30/06 23:59:59)\n              AND p.situacao <> 'cancelado'                 -- cancelados não entram\nJOIN (SELECT pedido_id, SUM(qtd * preco) AS total           -- subconsulta: UM total por pedido (evita contar o dinheiro em dobro)\n      FROM itens GROUP BY pedido_id) t ON t.pedido_id = p.id\nLEFT JOIN (SELECT pedido_id, SUM(valor) AS pago             -- subconsulta: UM total pago por pedido\n           FROM pagamentos\n           WHERE pago_em IS NOT NULL\n           GROUP BY pedido_id) g ON g.pedido_id = p.id      -- LEFT: pedido sem pagamento continua na conta\nGROUP BY c.id, c.nome\nHAVING SUM(t.total - COALESCE(g.pago, 0.00)) > 0            -- HAVING filtra depois de somar: só quem está devendo\nORDER BY devendo DESC, c.nome;                              -- maior dívida primeiro; empate pelo nome\n\n-- consulta quente: boletos vencidos e não pagos\nEXPLAIN\nSELECT id, pedido_id, vencimento\nFROM pagamentos\nWHERE pago_em IS NULL AND vencimento < DATE '2005-06-13'\nORDER BY vencimento\nLIMIT 20;\n\n-- pagar(:pagamento)\nBEGIN;                                         -- abre a transação\n\nUPDATE pagamentos SET pago_em = now()          -- marca o boleto como pago...\nWHERE id = :pagamento AND pago_em IS NULL;     -- ...só uma vez: a guarda vem PRIMEIRO, para quem chega depois ser recusado\n\nUPDATE pedidos SET situacao = 'pago'           -- quita o pedido, se for o caso\nWHERE id = (SELECT pedido_id FROM pagamentos WHERE id = :pagamento)\n  AND situacao = 'aberto'                      -- ainda aberto\n  AND (SELECT COALESCE(SUM(valor), 0) FROM pagamentos\n       WHERE pedido_id = pedidos.id AND pago_em IS NOT NULL)   -- soma do já pago\n      >= (SELECT SUM(qtd * preco) FROM itens\n          WHERE pedido_id = pedidos.id);       -- cobre o total\n\nCOMMIT;                                        -- confirma\n"
+    ],
+    "passos": [
+      {
+        "etapa": 1,
+        "titulo": "A tabela de pagamentos",
+        "explicacao": "Releia o enunciado como uma lista de compras e transforme cada item em uma regra: pedido_id aponta para pedidos e é apagado junto; parcela maior que zero e única por pedido; forma só boleto ou cartao; valor maior que zero com centavos exatos; vencimento é uma data; pago_em pode ser vazio (NULL), o único campo. Nada mais pode ser NULL.",
+        "exemplo_minimo": "CREATE TABLE exemplo (\n  a INT NOT NULL CHECK (a > 0),\n  b DATE NOT NULL,\n  c TIMESTAMP\n);"
+      },
+      {
+        "etapa": 1,
+        "titulo": "Uma parcela por número",
+        "explicacao": "Um pedido pode ter várias parcelas (1, 2, 3), mas o número 2 não pode aparecer duas vezes no mesmo pedido. Isso é UNIQUE com os dois campos juntos.",
+        "exemplo_minimo": "UNIQUE (pedido_id, parcela)"
+      },
+      {
+        "etapa": 1,
+        "titulo": "O relatório, sem dinheiro em dobro",
+        "explicacao": "Se você junta itens e pagamentos diretamente, um pedido com 2 itens e 2 parcelas vira 4 linhas e as somas se multiplicam. A saída: somar cada coisa SEPARADAMENTE, em subconsultas que devolvem uma linha por pedido, e só depois juntar.",
+        "exemplo_minimo": "FROM pedidos p\nJOIN (SELECT pedido_id, SUM(x) AS t FROM itens GROUP BY pedido_id) i ON i.pedido_id = p.id"
+      },
+      {
+        "etapa": 1,
+        "titulo": "HAVING para filtrar depois de somar",
+        "explicacao": "WHERE filtra antes de agrupar, e por isso não enxerga somas. Para \"só quem deve mais de zero\", use HAVING SUM(...) > 0 depois do GROUP BY.",
+        "exemplo_minimo": "HAVING SUM(x) > 0"
+      },
+      {
+        "etapa": 1,
+        "titulo": "Pagar uma vez só",
+        "explicacao": "O primeiro UPDATE de \"pagar\" é a guarda: marque o pagamento só se ainda não estiver pago (pago_em IS NULL). Se vier de novo, ele muda 0 linhas, e o corretor recusa a tentativa. É a mesma ideia do estoque da tarefa anterior.",
+        "exemplo_minimo": "UPDATE contas SET pago = now() WHERE id = :x AND pago IS NULL;"
+      },
+      {
+        "etapa": 2,
+        "titulo": "Quitar só quando tudo foi pago",
+        "explicacao": "Marcar o pedido como \"pago\" depois do primeiro pagamento é errado quando há 2 parcelas. A condição para quitar: o pedido ainda está 'aberto' e a soma dos valores já pagos é maior ou igual ao total dos itens. Calcule as duas somas em subconsultas dentro do UPDATE.",
+        "exemplo_minimo": "UPDATE pedidos SET situacao = 'x' WHERE (SELECT SUM(...) ...) >= (SELECT SUM(...) ...);"
+      },
+      {
+        "etapa": 2,
+        "titulo": "Junho inteiro e cancelados",
+        "explicacao": "O mês vai de >= 1º de junho a < 1º de julho: assim 30/06 23:59:59 entra e 1º/07 00:00:00 não. Pedidos cancelados não entram na conta, e os já quitados não aparecem (devendo é zero, e o HAVING os tira).",
+        "exemplo_minimo": "p.criado_em >= '2005-06-01' AND p.criado_em < '2005-07-01'"
+      },
+      {
+        "etapa": 3,
+        "titulo": "A cobrança lê só o que importa",
+        "explicacao": "São 50.000 pagamentos, mas só 1% está sem pago_em. Um índice parcial por vencimento, só com os não pagos, é pequeno e já entrega as linhas na ordem que a consulta pede (sem Sort). Use o mesmo WHERE da consulta.",
+        "exemplo_minimo": "CREATE INDEX idx ON tabela (coluna) WHERE campo IS NULL;"
+      },
+      {
+        "etapa": 3,
+        "titulo": "O bloco de consulta quente",
+        "explicacao": "Mantenha no arquivo a marca \"-- consulta quente\" e o EXPLAIN, para o corretor ler o plano. O plano esperado: um Index Scan no índice parcial, sem Seq Scan e sem Sort.",
+        "exemplo_minimo": "EXPLAIN SELECT ...;"
+      }
+    ],
+    "erros_comuns": [
+      {
+        "padrao": "Faltou o bloco '-- ...'",
+        "sintoma": "Todos os testes falham com a mesma mensagem.",
+        "causa": "A marca de bloco (-- preparar, -- compra, -- relatorio, -- consulta quente, -- pagar) foi apagada ou mudou de nome.",
+        "como_corrigir": "Mantenha as marcas exatamente como no código inicial: o corretor procura por elas."
+      },
+      {
+        "padrao": "syntax error at or near",
+        "sintoma": "Seu SQL falhou (42601) e a mensagem cita uma palavra.",
+        "causa": "Quase sempre uma vírgula faltando ou sobrando, um parêntese aberto, ou uma palavra escrita errada na linha anterior à citada.",
+        "como_corrigir": "Olhe a palavra citada e a linha de cima. Em CREATE TABLE, toda coluna termina com vírgula, menos a última."
+      },
+      {
+        "padrao": "relation \"...\" does not exist",
+        "sintoma": "Seu SQL falhou (42P01).",
+        "causa": "O nome da tabela está escrito diferente do que existe (cliente em vez de clientes).",
+        "como_corrigir": "Confira o nome da tabela no enunciado; os nomes valem no plural, como no banco."
+      },
+      {
+        "padrao": "must appear in the GROUP BY clause or be used in an aggregate function",
+        "sintoma": "Seu SQL falhou (42803).",
+        "causa": "Uma coluna do SELECT não está em GROUP BY nem dentro de COUNT/SUM.",
+        "como_corrigir": "Ponha a coluna em GROUP BY, ou faça uma soma/contagem dela."
+      },
+      {
+        "padrao": "type \"datetime\" does not exist",
+        "sintoma": "Seu SQL falhou (42704).",
+        "causa": "DATETIME é do MySQL. No PostgreSQL o tipo de data e hora é TIMESTAMP.",
+        "como_corrigir": "Troque DATETIME por TIMESTAMP (e AUTO_INCREMENT por SERIAL)."
+      },
+      {
+        "padrao": "Faltou o bloco '-- relatorio'.",
+        "sintoma": "Todos os testes reprovam com a mesma frase.",
+        "causa": "A marca do bloco foi apagada, ou o código inicial foi trocado por um texto sem marcas.",
+        "como_corrigir": "Mantenha as quatro marcas: '-- preparar', '-- relatorio', '-- consulta quente' e '-- pagar(:pagamento)'."
+      },
+      {
+        "padrao": "Em 20 tentativas de pagar o mesmo boleto, 20 valeram (devia ser 1).",
+        "sintoma": "O teste da concorrência reprova.",
+        "causa": "O primeiro UPDATE de \"pagar\" não tem a guarda pago_em IS NULL.",
+        "como_corrigir": "UPDATE pagamentos SET pago_em = now() WHERE id = :pagamento AND pago_em IS NULL;"
+      },
+      {
+        "padrao": "O índice da cobrança precisa ser parcial: só os boletos sem pago_em.",
+        "sintoma": "O teste da cobrança reprova.",
+        "causa": "O índice cobre a tabela toda (sem WHERE).",
+        "como_corrigir": "CREATE INDEX ... ON pagamentos (vencimento) WHERE pago_em IS NULL;"
+      },
+      {
+        "padrao": "O banco demorou demais (ou a conexão caiu) neste teste.",
+        "sintoma": "O teste da consulta quente estoura o tempo.",
+        "causa": "Sem o índice, a consulta lê as 50.000 linhas e ordena.",
+        "como_corrigir": "Crie o índice parcial."
+      },
+      {
+        "padrao": "O banco recusou um dado que este teste considera válido (SQLSTATE 23505).",
+        "sintoma": "Um teste de dados válidos reprova.",
+        "causa": "A regra UNIQUE ou chave está apertada demais (por exemplo, UNIQUE só em parcela, em vez de em pedido_id + parcela).",
+        "como_corrigir": "UNIQUE (pedido_id, parcela): os dois juntos."
+      }
+    ],
+    "glossario": [
+      {
+        "termo": "chave estrangeira (REFERENCES)",
+        "definicao": "Uma coluna que aponta para a chave de outra tabela. O banco recusa um valor que não existe lá: não dá para criar pedido de um cliente que não existe."
+      },
+      {
+        "termo": "CHECK",
+        "definicao": "Uma regra que o banco confere a cada gravação. CHECK (qtd > 0) recusa quantidade zero ou negativa."
+      },
+      {
+        "termo": "NUMERIC(10,2)",
+        "definicao": "Número decimal exato: 10 dígitos no total, 2 depois da vírgula. Serve para dinheiro. FLOAT guarda aproximações e perde centavos."
+      },
+      {
+        "termo": "GROUP BY",
+        "definicao": "Agrupa linhas iguais para somar ou contar por grupo. Toda coluna do SELECT que não está numa soma ou contagem precisa estar no GROUP BY."
+      },
+      {
+        "termo": "COUNT / SUM",
+        "definicao": "COUNT conta linhas; SUM soma valores; ambos trabalham por grupo. COUNT(DISTINCT x) conta cada x uma vez só."
+      },
+      {
+        "termo": "LEFT JOIN",
+        "definicao": "Mantém todas as linhas da tabela da esquerda, mesmo as sem par na da direita (as colunas da direita vêm vazias, NULL)."
+      },
+      {
+        "termo": "COALESCE",
+        "definicao": "Devolve o primeiro valor que não é NULL. COALESCE(SUM(x), 0) troca \"sem soma\" por 0."
+      },
+      {
+        "termo": "EXPLAIN",
+        "definicao": "Mostra o plano: como o banco pretende executar a consulta. \"Seq Scan\" lê a tabela inteira; \"Index Scan\" usa um índice; \"Sort\" ordena à parte."
+      },
+      {
+        "termo": "índice (INDEX)",
+        "definicao": "Um \"índice remissivo\" de livro: uma estrutura auxiliar que ajuda o banco a achar linhas sem ler a tabela inteira. O PostgreSQL não cria índice sozinho para chave estrangeira."
+      },
+      {
+        "termo": "transação",
+        "definicao": "Um pacote de comandos que vale tudo ou nada: BEGIN abre, COMMIT confirma, e se algo der errado nada fica gravado."
+      },
+      {
+        "termo": "HAVING",
+        "definicao": "Filtra grupos depois de GROUP BY (usa somas e contagens). WHERE filtra linhas antes."
+      },
+      {
+        "termo": "subconsulta",
+        "definicao": "Um SELECT dentro de outro, entre parênteses. Aqui serve para somar cada coisa separadamente e evitar contar o dinheiro em dobro."
+      },
+      {
+        "termo": "UNIQUE",
+        "definicao": "Impede dois valores iguais na(s) coluna(s). UNIQUE (pedido_id, parcela) impede o mesmo par repetir."
+      }
+    ],
+    "solucao_comentada": [
+      "-- ETAPA 1 · as quatro peças funcionando\n-- preparar (roda uma vez)\nCREATE TABLE pagamentos (\n  id         SERIAL PRIMARY KEY,                       -- número do pagamento, gerado sozinho\n  pedido_id  INT NOT NULL REFERENCES pedidos (id) ON DELETE CASCADE, -- é de um pedido que existe; se o pedido for apagado, vai junto\n  parcela    INT NOT NULL CHECK (parcela > 0),         -- número da parcela: 1, 2, 3... nunca zero\n  forma      VARCHAR(10) NOT NULL CHECK (forma IN ('boleto', 'cartao')), -- só estas duas formas\n  valor      NUMERIC(10,2) NOT NULL CHECK (valor > 0), -- dinheiro exato, maior que zero\n  vencimento DATE NOT NULL,                            -- só a data (sem hora)\n  pago_em    TIMESTAMP,                                -- vazio (NULL) enquanto não pago: é o único campo que aceita NULL\n  UNIQUE (pedido_id, parcela)                          -- um pedido pode ter várias parcelas, mas cada número só uma vez\n);\n\n-- relatorio: quem está devendo em junho de 2005\nSELECT c.nome,                                              -- cliente\n       COUNT(*) AS pedidos,                                 -- uma linha por pedido (as somas já vêm agrupadas por pedido)\n       SUM(t.total) AS total,                               -- soma dos totais dos pedidos\n       SUM(COALESCE(g.pago, 0.00)) AS pago,                 -- soma do que já foi pago (0 se nada)\n       SUM(t.total - COALESCE(g.pago, 0.00)) AS devendo     -- total menos pago\nFROM clientes c\nJOIN pedidos p ON p.cliente_id = c.id                       -- pedidos do cliente\n              AND p.criado_em >= '2005-06-01'               -- de 1º de junho...\n              AND p.criado_em <  '2005-07-01'               -- ...até antes de 1º de julho (inclui 30/06 23:59:59)\n              AND p.situacao <> 'cancelado'                 -- cancelados não entram\nJOIN (SELECT pedido_id, SUM(qtd * preco) AS total           -- subconsulta: UM total por pedido (evita contar o dinheiro em dobro)\n      FROM itens GROUP BY pedido_id) t ON t.pedido_id = p.id\nLEFT JOIN (SELECT pedido_id, SUM(valor) AS pago             -- subconsulta: UM total pago por pedido\n           FROM pagamentos\n           WHERE pago_em IS NOT NULL\n           GROUP BY pedido_id) g ON g.pedido_id = p.id      -- LEFT: pedido sem pagamento continua na conta\nGROUP BY c.id, c.nome\nHAVING SUM(t.total - COALESCE(g.pago, 0.00)) > 0            -- HAVING filtra depois de somar: só quem está devendo\nORDER BY devendo DESC, c.nome;                              -- maior dívida primeiro; empate pelo nome\n\n-- pagar(:pagamento)\nUPDATE pagamentos SET pago_em = now()          -- marca o boleto como pago agora...\nWHERE id = :pagamento AND pago_em IS NULL;     -- ...só se ainda não estava pago: em 20 tentativas, só a primeira muda 1 linha; as outras mudam 0 e são recusadas\n\nUPDATE pedidos SET situacao = 'pago'           -- marca o pedido como pago\nWHERE id = (SELECT pedido_id FROM pagamentos WHERE id = :pagamento);\n",
+      "-- ETAPA 2 · bordas: pagamento parcial só quita o pedido quando tudo foi pago\n-- preparar (roda uma vez)\nCREATE TABLE pagamentos (\n  id         SERIAL PRIMARY KEY,                       -- número do pagamento, gerado sozinho\n  pedido_id  INT NOT NULL REFERENCES pedidos (id) ON DELETE CASCADE, -- é de um pedido que existe; se o pedido for apagado, vai junto\n  parcela    INT NOT NULL CHECK (parcela > 0),         -- número da parcela: 1, 2, 3... nunca zero\n  forma      VARCHAR(10) NOT NULL CHECK (forma IN ('boleto', 'cartao')), -- só estas duas formas\n  valor      NUMERIC(10,2) NOT NULL CHECK (valor > 0), -- dinheiro exato, maior que zero\n  vencimento DATE NOT NULL,                            -- só a data (sem hora)\n  pago_em    TIMESTAMP,                                -- vazio (NULL) enquanto não pago: é o único campo que aceita NULL\n  UNIQUE (pedido_id, parcela)                          -- um pedido pode ter várias parcelas, mas cada número só uma vez\n);\n\n-- relatorio: quem está devendo em junho de 2005\nSELECT c.nome,                                              -- cliente\n       COUNT(*) AS pedidos,                                 -- uma linha por pedido (as somas já vêm agrupadas por pedido)\n       SUM(t.total) AS total,                               -- soma dos totais dos pedidos\n       SUM(COALESCE(g.pago, 0.00)) AS pago,                 -- soma do que já foi pago (0 se nada)\n       SUM(t.total - COALESCE(g.pago, 0.00)) AS devendo     -- total menos pago\nFROM clientes c\nJOIN pedidos p ON p.cliente_id = c.id                       -- pedidos do cliente\n              AND p.criado_em >= '2005-06-01'               -- de 1º de junho...\n              AND p.criado_em <  '2005-07-01'               -- ...até antes de 1º de julho (inclui 30/06 23:59:59)\n              AND p.situacao <> 'cancelado'                 -- cancelados não entram\nJOIN (SELECT pedido_id, SUM(qtd * preco) AS total           -- subconsulta: UM total por pedido (evita contar o dinheiro em dobro)\n      FROM itens GROUP BY pedido_id) t ON t.pedido_id = p.id\nLEFT JOIN (SELECT pedido_id, SUM(valor) AS pago             -- subconsulta: UM total pago por pedido\n           FROM pagamentos\n           WHERE pago_em IS NOT NULL\n           GROUP BY pedido_id) g ON g.pedido_id = p.id      -- LEFT: pedido sem pagamento continua na conta\nGROUP BY c.id, c.nome\nHAVING SUM(t.total - COALESCE(g.pago, 0.00)) > 0            -- HAVING filtra depois de somar: só quem está devendo\nORDER BY devendo DESC, c.nome;                              -- maior dívida primeiro; empate pelo nome\n\n-- pagar(:pagamento)\nBEGIN;                                         -- abre a transação\n\nUPDATE pagamentos SET pago_em = now()          -- marca o boleto como pago...\nWHERE id = :pagamento AND pago_em IS NULL;     -- ...só uma vez (a primeira instrução é a guarda)\n\nUPDATE pedidos SET situacao = 'pago'           -- marca o pedido como pago, MAS...\nWHERE id = (SELECT pedido_id FROM pagamentos WHERE id = :pagamento)\n  AND situacao = 'aberto'                      -- ...só se ele ainda está aberto...\n  AND (SELECT COALESCE(SUM(valor), 0) FROM pagamentos\n       WHERE pedido_id = pedidos.id AND pago_em IS NOT NULL)   -- ...e o que já foi pago...\n      >= (SELECT SUM(qtd * preco) FROM itens\n          WHERE pedido_id = pedidos.id);       -- ...cobre o total do pedido\n\nCOMMIT;                                        -- confirma\n",
+      "-- ETAPA 3 · escala e concorrência: índice parcial para a cobrança\n-- preparar (roda uma vez)\nCREATE TABLE pagamentos (\n  id         SERIAL PRIMARY KEY,                       -- número do pagamento, gerado sozinho\n  pedido_id  INT NOT NULL REFERENCES pedidos (id) ON DELETE CASCADE, -- é de um pedido que existe; se o pedido for apagado, vai junto\n  parcela    INT NOT NULL CHECK (parcela > 0),         -- número da parcela: 1, 2, 3... nunca zero\n  forma      VARCHAR(10) NOT NULL CHECK (forma IN ('boleto', 'cartao')), -- só estas duas formas\n  valor      NUMERIC(10,2) NOT NULL CHECK (valor > 0), -- dinheiro exato, maior que zero\n  vencimento DATE NOT NULL,                            -- só a data (sem hora)\n  pago_em    TIMESTAMP,                                -- vazio (NULL) enquanto não pago: é o único campo que aceita NULL\n  UNIQUE (pedido_id, parcela)                          -- um pedido pode ter várias parcelas, mas cada número só uma vez\n);\n\nCREATE INDEX idx_pagamentos_pendentes          -- índice parcial para a cobrança\n  ON pagamentos (vencimento)                   -- já entrega ordenado por vencimento (sem Sort)\n  WHERE pago_em IS NULL;                       -- só os não pagos (1% da tabela): índice pequeno\n\n-- relatorio: quem está devendo em junho de 2005\nSELECT c.nome,                                              -- cliente\n       COUNT(*) AS pedidos,                                 -- uma linha por pedido (as somas já vêm agrupadas por pedido)\n       SUM(t.total) AS total,                               -- soma dos totais dos pedidos\n       SUM(COALESCE(g.pago, 0.00)) AS pago,                 -- soma do que já foi pago (0 se nada)\n       SUM(t.total - COALESCE(g.pago, 0.00)) AS devendo     -- total menos pago\nFROM clientes c\nJOIN pedidos p ON p.cliente_id = c.id                       -- pedidos do cliente\n              AND p.criado_em >= '2005-06-01'               -- de 1º de junho...\n              AND p.criado_em <  '2005-07-01'               -- ...até antes de 1º de julho (inclui 30/06 23:59:59)\n              AND p.situacao <> 'cancelado'                 -- cancelados não entram\nJOIN (SELECT pedido_id, SUM(qtd * preco) AS total           -- subconsulta: UM total por pedido (evita contar o dinheiro em dobro)\n      FROM itens GROUP BY pedido_id) t ON t.pedido_id = p.id\nLEFT JOIN (SELECT pedido_id, SUM(valor) AS pago             -- subconsulta: UM total pago por pedido\n           FROM pagamentos\n           WHERE pago_em IS NOT NULL\n           GROUP BY pedido_id) g ON g.pedido_id = p.id      -- LEFT: pedido sem pagamento continua na conta\nGROUP BY c.id, c.nome\nHAVING SUM(t.total - COALESCE(g.pago, 0.00)) > 0            -- HAVING filtra depois de somar: só quem está devendo\nORDER BY devendo DESC, c.nome;                              -- maior dívida primeiro; empate pelo nome\n\n-- consulta quente: boletos vencidos e não pagos\nEXPLAIN\nSELECT id, pedido_id, vencimento\nFROM pagamentos\nWHERE pago_em IS NULL AND vencimento < DATE '2005-06-13'\nORDER BY vencimento\nLIMIT 20;\n\n-- pagar(:pagamento)\nBEGIN;                                         -- abre a transação\n\nUPDATE pagamentos SET pago_em = now()          -- marca o boleto como pago...\nWHERE id = :pagamento AND pago_em IS NULL;     -- ...só uma vez: a guarda vem PRIMEIRO, para quem chega depois ser recusado\n\nUPDATE pedidos SET situacao = 'pago'           -- quita o pedido, se for o caso\nWHERE id = (SELECT pedido_id FROM pagamentos WHERE id = :pagamento)\n  AND situacao = 'aberto'                      -- ainda aberto\n  AND (SELECT COALESCE(SUM(valor), 0) FROM pagamentos\n       WHERE pedido_id = pedidos.id AND pago_em IS NOT NULL)   -- soma do já pago\n      >= (SELECT SUM(qtd * preco) FROM itens\n          WHERE pedido_id = pedidos.id);       -- cobre o total\n\nCOMMIT;                                        -- confirma\n"
+    ]
+  },
+  "dificil": {
+    "codigo_inicial": [
+      "-- preparar (roda uma vez)\n\n-- relatorio: quem está devendo em junho de 2005\n\n-- consulta quente: boletos vencidos e não pagos\n\n-- pagar(:pagamento)\n",
+      "-- preparar (roda uma vez)\n\n-- relatorio: quem está devendo em junho de 2005\n\n-- consulta quente: boletos vencidos e não pagos\n\n-- pagar(:pagamento)\n",
+      "-- preparar (roda uma vez)\n\n-- relatorio: quem está devendo em junho de 2005\n\n-- consulta quente: boletos vencidos e não pagos\n\n-- pagar(:pagamento)\n"
+    ],
+    "desafio_extra": "Resolva as quatro frentes com no máximo 2.600 caracteres de SQL e 12 comandos. Cada comando tem 1,5 segundo e as respostas (relatório e plano) cabem em 20 linhas.",
+    "restricoes": {
+      "max_tentativas_por_etapa": 5,
+      "asm": {
+        "max_instrucoes_executadas": 0
+      },
+      "sql": {
+        "tempo_ms": 1500,
+        "linhas_maximas": 20,
+        "comandos_maximos": 12,
+        "tamanho_maximo": 2600
+      },
+      "md": {
+        "passos": 0,
+        "cota_pedidos": 0
+      }
+    },
+    "pontos_extra": 150
+  }
+}

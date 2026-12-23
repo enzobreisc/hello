@@ -1,0 +1,203 @@
+{
+  "id": "sql-1",
+  "facil": {
+    "visao_geral": "Uma loja virtual troca a planilha de pedidos por um banco de dados. Já existem as \"listas\" de clientes e de produtos (tabelas). Falta o pedido (de quem é, quando foi, em que situação está) e os itens do pedido (o que foi comprado, quantas unidades e a que preço, na hora). O banco funciona como um porteiro rígido: você diz as regras uma vez (\"nenhum pedido sem cliente\", \"quantidade acima de zero\") e ele recusa tudo que as desrespeitar.",
+    "pre_requisitos": [
+      "Uma tabela tem colunas (tipo e nome de cada campo) e cada linha é um registro.",
+      "Chave primária identifica cada linha de forma única; chave estrangeira aponta para a chave de outra tabela.",
+      "Um pedido tem vários produtos e um produto está em vários pedidos: a ligação vira uma tabela própria (itens).",
+      "No PostgreSQL, números automáticos usam SERIAL e data e hora usam TIMESTAMP."
+    ],
+    "codigo_inicial": [
+      "-- ETAPA 1 · ligar as tabelas\n-- Plano: um pedido é de UM cliente; um item liga UM pedido a UM produto e guarda o preço pago na hora.\n-- Troque cada ____ pelo que falta. As tabelas clientes e produtos já existem.\nCREATE TABLE pedidos (\n  id         SERIAL PRIMARY KEY,                      -- número do pedido, gerado sozinho (1, 2, 3...)\n  cliente_id INT NOT NULL ____ clientes (id),   -- LACUNA 1: a palavra que liga esta coluna à tabela clientes (chave estrangeira)\n  situacao   VARCHAR(10) NOT NULL DEFAULT 'aberto',   -- se ninguém disser a situação, o pedido nasce 'aberto'\n  criado_em  TIMESTAMP NOT NULL DEFAULT now()         -- data e hora; now() = o momento do INSERT\n);\n\nCREATE TABLE itens (\n  pedido_id  INT NOT NULL REFERENCES pedidos (id),    -- cada item pertence a um pedido que existe\n  produto_id INT NOT NULL REFERENCES produtos (id),   -- e a um produto que existe\n  qtd        INT NOT NULL,                            -- quantas unidades\n  preco      ____(10,2) NOT NULL,                  -- LACUNA 2: o tipo de dinheiro exato (nunca FLOAT!), com 10 dígitos e 2 casas\n  PRIMARY KEY (pedido_id, ____)                      -- LACUNA 3: a chave tem dois campos; qual é o outro? Assim o mesmo produto não repete no mesmo pedido\n);\n",
+      "-- ETAPA 2 · regras que o banco impõe\n-- Novidade: o banco passa a recusar valores impossíveis (CHECK) sozinho, sem depender do programa.\nCREATE TABLE pedidos (\n  id         SERIAL PRIMARY KEY,                      -- número do pedido\n  cliente_id INT NOT NULL REFERENCES clientes (id),   -- o pedido é de um cliente que existe\n  situacao   VARCHAR(10) NOT NULL DEFAULT 'aberto'    -- nasce 'aberto'\n             CHECK (situacao ____ ('aberto', 'pago', 'enviado', 'cancelado')), -- LACUNA 1: a palavra para \"está entre estes valores\"\n  criado_em  TIMESTAMP NOT NULL DEFAULT now()         -- momento do pedido\n);\n\nCREATE TABLE itens (\n  pedido_id  INT NOT NULL REFERENCES pedidos (id),    -- o item é de um pedido que existe\n  produto_id INT NOT NULL REFERENCES produtos (id),   -- e de um produto que existe\n  qtd        INT NOT NULL CHECK (qtd ____ 0),            -- LACUNA 2: a quantidade tem de ser MAIOR que zero (qual sinal?)\n  preco      NUMERIC(10,2) NOT NULL CHECK (preco ____ 0), -- LACUNA 3: preço não pode ser negativo (zero pode)\n  PRIMARY KEY (pedido_id, produto_id)                 -- o produto aparece uma vez por pedido\n);\n",
+      "-- ETAPA 3 · apagar com segurança e índices\n-- Novidade: o cliente com pedido NÃO pode ser apagado (aqui, sem cascata), mas apagar um pedido leva os itens, e as chaves ganham índice.\nCREATE TABLE pedidos (\n  id         SERIAL PRIMARY KEY,                      -- número do pedido\n  cliente_id INT NOT NULL REFERENCES clientes (id),   -- sem CASCADE aqui: apagar cliente que tem pedido é RECUSADO\n  situacao   VARCHAR(10) NOT NULL DEFAULT 'aberto'    -- nasce 'aberto'\n             CHECK (situacao IN ('aberto', 'pago', 'enviado', 'cancelado')), -- só estes quatro valores\n  criado_em  TIMESTAMP NOT NULL DEFAULT now()         -- momento do pedido\n);\n\nCREATE TABLE itens (\n  pedido_id  INT NOT NULL REFERENCES pedidos (id) ON DELETE ____, -- LACUNA 1: apagar o pedido leva os itens junto: o nome dessa palavra é \"em cascata\"\n  produto_id INT NOT NULL REFERENCES produtos (id),   -- sem CASCADE: produto vendido não se apaga\n  qtd        INT NOT NULL CHECK (qtd > 0),            -- maior que zero\n  preco      NUMERIC(10,2) NOT NULL CHECK (preco >= 0), -- dinheiro exato\n  PRIMARY KEY (pedido_id, produto_id)                 -- o produto aparece uma vez por pedido\n);\n\nCREATE INDEX idx_pedidos_cliente ON pedidos (____); -- LACUNA 2: o índice vai na coluna que aponta para o cliente\nCREATE INDEX idx_itens_produto   ON itens (____);   -- LACUNA 3: e este na coluna que aponta para o produto\n"
+    ],
+    "passos": [
+      {
+        "etapa": 1,
+        "titulo": "Quem aponta para quem",
+        "explicacao": "Pedido é de um cliente, então a tabela de pedidos tem uma coluna cliente_id que aponta para clientes(id). Para o banco recusar um pedido de um cliente que não existe, escreva REFERENCES tabela (coluna) na própria coluna. Isso é uma chave estrangeira.",
+        "exemplo_minimo": "CREATE TABLE notas (\n  aluno_id INT REFERENCES alunos (id)\n);"
+      },
+      {
+        "etapa": 1,
+        "titulo": "Tabela de ligação: pedido e produto",
+        "explicacao": "Um pedido tem vários produtos e um produto está em vários pedidos. Isso se resolve com uma tabela do meio, itens, com uma linha por produto em cada pedido. A chave dela é feita de DOIS campos juntos: o par (pedido_id, produto_id) não pode repetir.",
+        "exemplo_minimo": "PRIMARY KEY (aluno_id, turma_id)"
+      },
+      {
+        "etapa": 1,
+        "titulo": "O preço guardado na hora",
+        "explicacao": "Se o produto encarece amanhã, a nota de ontem não pode mudar. Por isso o item guarda o preço da hora da compra numa coluna própria, em vez de olhar a tabela de produtos. Para dinheiro use NUMERIC(10,2): exato, 2 casas. FLOAT perde centavos.",
+        "exemplo_minimo": "preco NUMERIC(8,2)   -- até 999.999,99"
+      },
+      {
+        "etapa": 1,
+        "titulo": "Nascer \"aberto\"",
+        "explicacao": "DEFAULT define o valor usado quando ninguém diz nada. Faça a situação do pedido começar como 'aberto'. NOT NULL proíbe deixar o campo vazio.",
+        "exemplo_minimo": "status VARCHAR(10) NOT NULL DEFAULT 'novo'"
+      },
+      {
+        "etapa": 2,
+        "titulo": "CHECK: a regra dentro da tabela",
+        "explicacao": "CHECK (condição) faz o banco recusar qualquer linha em que a condição seja falsa. Serve para valores impossíveis: quantidade zero ou negativa, preço negativo, situação fora da lista.",
+        "exemplo_minimo": "CHECK (idade >= 0)"
+      },
+      {
+        "etapa": 2,
+        "titulo": "Uma lista fixa de valores",
+        "explicacao": "Para aceitar só algumas palavras, use IN: CHECK (coluna IN ('a', 'b', 'c')). A situação do pedido só pode ser aberto, pago, enviado ou cancelado.",
+        "exemplo_minimo": "CHECK (cor IN ('verde', 'azul'))"
+      },
+      {
+        "etapa": 2,
+        "titulo": "Dinheiro nunca perde centavo",
+        "explicacao": "NUMERIC(10,2) guarda 12,35 como 12,35 (nunca 12,3499999). O CHECK de preço evita valor negativo, mas o zero pode ser válido (um brinde).",
+        "exemplo_minimo": "preco NUMERIC(10,2) CHECK (preco >= 0)"
+      },
+      {
+        "etapa": 3,
+        "titulo": "Apagar o que tem filhos",
+        "explicacao": "Por padrão o banco RECUSA apagar uma linha que outra tabela ainda aponta. É o que queremos para o cliente que tem pedidos: não escreva nada de especial na ligação pedidos → clientes. Já para os itens de um pedido, queremos que sumam juntos: ON DELETE CASCADE na ligação itens → pedidos.",
+        "exemplo_minimo": "pedido_id INT REFERENCES pedidos (id) ON DELETE CASCADE"
+      },
+      {
+        "etapa": 3,
+        "titulo": "Índice para chave estrangeira",
+        "explicacao": "O PostgreSQL cria índice sozinho para a chave primária, mas NÃO para chave estrangeira. Sem índice, \"todos os pedidos do cliente 7\" lê a tabela inteira. CREATE INDEX nome ON tabela (coluna) resolve. Crie um para a coluna do cliente e outro para a do produto.",
+        "exemplo_minimo": "CREATE INDEX idx_notas_aluno ON notas (aluno_id);"
+      }
+    ],
+    "erros_comuns": [
+      {
+        "padrao": "syntax error at or near",
+        "sintoma": "Seu SQL falhou (42601) e a mensagem cita uma palavra.",
+        "causa": "Quase sempre uma vírgula faltando ou sobrando, um parêntese aberto, ou uma palavra escrita errada na linha anterior à citada.",
+        "como_corrigir": "Olhe a palavra citada e a linha de cima. Em CREATE TABLE, toda coluna termina com vírgula, menos a última."
+      },
+      {
+        "padrao": "relation \"...\" does not exist",
+        "sintoma": "Seu SQL falhou (42P01).",
+        "causa": "O nome da tabela está escrito diferente do que existe (cliente em vez de clientes).",
+        "como_corrigir": "Confira o nome da tabela no enunciado; os nomes valem no plural, como no banco."
+      },
+      {
+        "padrao": "type \"datetime\" does not exist",
+        "sintoma": "Seu SQL falhou (42704).",
+        "causa": "DATETIME é do MySQL. No PostgreSQL o tipo de data e hora é TIMESTAMP.",
+        "como_corrigir": "Troque DATETIME por TIMESTAMP (e AUTO_INCREMENT por SERIAL)."
+      },
+      {
+        "padrao": "syntax error at or near \"AUTO_INCREMENT\"",
+        "sintoma": "Seu SQL falhou (42601).",
+        "causa": "AUTO_INCREMENT é do MySQL. No PostgreSQL o número automático é SERIAL.",
+        "como_corrigir": "Troque por \"id SERIAL PRIMARY KEY\"."
+      },
+      {
+        "padrao": "Falta a chave estrangeira de pedidos.cliente_id para clientes.",
+        "sintoma": "O teste \"as três ligações existem\" reprova.",
+        "causa": "A coluna cliente_id continua como INT simples, sem REFERENCES.",
+        "como_corrigir": "cliente_id INT NOT NULL REFERENCES clientes (id)."
+      },
+      {
+        "padrao": "O banco aceitou o mesmo produto duas vezes no pedido, e devia recusar.",
+        "sintoma": "O teste de repetição reprova.",
+        "causa": "Faltou a chave primária de dois campos em itens.",
+        "como_corrigir": "PRIMARY KEY (pedido_id, produto_id) dentro de itens."
+      },
+      {
+        "padrao": "O banco aceitou quantidade zero, e devia recusar.",
+        "sintoma": "A etapa 2 reprova.",
+        "causa": "Faltou o CHECK da quantidade.",
+        "como_corrigir": "qtd INT NOT NULL CHECK (qtd > 0)."
+      },
+      {
+        "padrao": "O pedido novo não nasce 'aberto'.",
+        "sintoma": "O teste da situação inicial reprova.",
+        "causa": "Faltou o DEFAULT, ou o texto está com acento ou maiúscula diferente.",
+        "como_corrigir": "situacao VARCHAR(10) NOT NULL DEFAULT 'aberto'."
+      },
+      {
+        "padrao": "O banco recusou um dado que este teste considera válido (SQLSTATE 23503)",
+        "sintoma": "A etapa 3 reprova no teste de apagar o pedido.",
+        "causa": "Faltou ON DELETE CASCADE em itens.pedido_id.",
+        "como_corrigir": "Acrescente ON DELETE CASCADE na ligação itens → pedidos (e só nela)."
+      },
+      {
+        "padrao": "Falta um índice em pedidos começando por cliente_id.",
+        "sintoma": "O teste dos índices reprova.",
+        "causa": "Faltou CREATE INDEX para a chave estrangeira.",
+        "como_corrigir": "CREATE INDEX idx_pedidos_cliente ON pedidos (cliente_id); e outro para itens (produto_id)."
+      }
+    ],
+    "glossario": [
+      {
+        "termo": "tabela",
+        "definicao": "Uma \"planilha\" do banco: colunas (campos) e linhas (registros). pedidos, itens, clientes e produtos são tabelas."
+      },
+      {
+        "termo": "chave primária (PRIMARY KEY)",
+        "definicao": "A coluna (ou combinação de colunas) que identifica cada linha de forma única, como o número do CPF numa pessoa. Não pode repetir nem ficar vazia."
+      },
+      {
+        "termo": "chave estrangeira (REFERENCES)",
+        "definicao": "Uma coluna que aponta para a chave de outra tabela. O banco recusa um valor que não existe lá: não dá para criar pedido de um cliente que não existe."
+      },
+      {
+        "termo": "NOT NULL",
+        "definicao": "Proíbe deixar a coluna vazia. NULL é \"sem valor\" (diferente de zero ou de texto vazio)."
+      },
+      {
+        "termo": "CHECK",
+        "definicao": "Uma regra que o banco confere a cada gravação. CHECK (qtd > 0) recusa quantidade zero ou negativa."
+      },
+      {
+        "termo": "DEFAULT",
+        "definicao": "O valor usado quando quem grava não diz nada. DEFAULT 'aberto' faz o pedido nascer aberto."
+      },
+      {
+        "termo": "NUMERIC(10,2)",
+        "definicao": "Número decimal exato: 10 dígitos no total, 2 depois da vírgula. Serve para dinheiro. FLOAT guarda aproximações e perde centavos."
+      },
+      {
+        "termo": "ON DELETE CASCADE",
+        "definicao": "\"Apagar em cascata\": ao apagar o pedido, os itens dele são apagados juntos. Sem isso (ou com RESTRICT), o banco recusa apagar o que ainda tem filhos."
+      },
+      {
+        "termo": "índice (INDEX)",
+        "definicao": "Um \"índice remissivo\" de livro: uma estrutura auxiliar que ajuda o banco a achar linhas sem ler a tabela inteira. O PostgreSQL não cria índice sozinho para chave estrangeira."
+      }
+    ],
+    "solucao_comentada": [
+      "-- ETAPA 1 · ligar as tabelas\nCREATE TABLE pedidos (\n  id         SERIAL PRIMARY KEY,                      -- número do pedido, gerado sozinho (1, 2, 3...)\n  cliente_id INT NOT NULL REFERENCES clientes (id),   -- todo pedido é de um cliente que existe: REFERENCES cria a ligação (chave estrangeira)\n  situacao   VARCHAR(10) NOT NULL DEFAULT 'aberto',   -- se ninguém disser a situação, o pedido nasce 'aberto'\n  criado_em  TIMESTAMP NOT NULL DEFAULT now()         -- data e hora; now() = o momento do INSERT\n);\n\nCREATE TABLE itens (\n  pedido_id  INT NOT NULL REFERENCES pedidos (id),    -- cada item pertence a um pedido que existe\n  produto_id INT NOT NULL REFERENCES produtos (id),   -- e a um produto que existe\n  qtd        INT NOT NULL,                            -- quantas unidades\n  preco      NUMERIC(10,2) NOT NULL,                  -- preço pago NA HORA da compra, guardado aqui (NUMERIC = dinheiro exato, 2 casas)\n  PRIMARY KEY (pedido_id, produto_id)                 -- chave feita de dois campos: o mesmo produto não repete no mesmo pedido\n);\n",
+      "-- ETAPA 2 · regras que o banco impõe\nCREATE TABLE pedidos (\n  id         SERIAL PRIMARY KEY,                      -- número do pedido\n  cliente_id INT NOT NULL REFERENCES clientes (id),   -- o pedido é de um cliente que existe\n  situacao   VARCHAR(10) NOT NULL DEFAULT 'aberto'    -- nasce 'aberto'\n             CHECK (situacao IN ('aberto', 'pago', 'enviado', 'cancelado')), -- CHECK recusa qualquer outro valor\n  criado_em  TIMESTAMP NOT NULL DEFAULT now()         -- momento do pedido\n);\n\nCREATE TABLE itens (\n  pedido_id  INT NOT NULL REFERENCES pedidos (id),    -- o item é de um pedido que existe\n  produto_id INT NOT NULL REFERENCES produtos (id),   -- e de um produto que existe\n  qtd        INT NOT NULL CHECK (qtd > 0),            -- quantidade tem de ser maior que zero\n  preco      NUMERIC(10,2) NOT NULL CHECK (preco >= 0), -- preço pago: exato, com centavos, nunca negativo\n  PRIMARY KEY (pedido_id, produto_id)                 -- o produto aparece uma vez por pedido\n);\n",
+      "-- ETAPA 3 · apagar com segurança e índices\nCREATE TABLE pedidos (\n  id         SERIAL PRIMARY KEY,                      -- número do pedido\n  cliente_id INT NOT NULL REFERENCES clientes (id),   -- sem CASCADE aqui: apagar cliente que tem pedido é RECUSADO\n  situacao   VARCHAR(10) NOT NULL DEFAULT 'aberto'    -- nasce 'aberto'\n             CHECK (situacao IN ('aberto', 'pago', 'enviado', 'cancelado')), -- só estes quatro valores\n  criado_em  TIMESTAMP NOT NULL DEFAULT now()         -- momento do pedido\n);\n\nCREATE TABLE itens (\n  pedido_id  INT NOT NULL REFERENCES pedidos (id) ON DELETE CASCADE, -- apagar o pedido leva os itens junto\n  produto_id INT NOT NULL REFERENCES produtos (id),   -- sem CASCADE: produto vendido não se apaga\n  qtd        INT NOT NULL CHECK (qtd > 0),            -- maior que zero\n  preco      NUMERIC(10,2) NOT NULL CHECK (preco >= 0), -- dinheiro exato\n  PRIMARY KEY (pedido_id, produto_id)                 -- o produto aparece uma vez por pedido\n);\n\nCREATE INDEX idx_pedidos_cliente ON pedidos (cliente_id); -- o PostgreSQL não cria índice sozinho para chave estrangeira: este acelera \"pedidos do cliente X\"\nCREATE INDEX idx_itens_produto   ON itens (produto_id);   -- e este acelera \"itens do produto Y\"\n"
+    ]
+  },
+  "dificil": {
+    "codigo_inicial": [
+      "-- clientes(id, nome, email) e produtos(id, nome, preco, estoque) já existem\n",
+      "-- clientes(id, nome, email) e produtos(id, nome, preco, estoque) já existem\n",
+      "-- clientes(id, nome, email) e produtos(id, nome, preco, estoque) já existem\n"
+    ],
+    "desafio_extra": "Modele tudo (pedidos, itens e os dois índices) com no máximo 900 caracteres de SQL e no máximo 6 comandos, sem nenhuma coluna a mais além das necessárias.",
+    "restricoes": {
+      "max_tentativas_por_etapa": 6,
+      "asm": {
+        "max_instrucoes_executadas": 0
+      },
+      "sql": {
+        "tempo_ms": 500,
+        "linhas_maximas": 0,
+        "comandos_maximos": 6,
+        "tamanho_maximo": 900
+      },
+      "md": {
+        "passos": 0,
+        "cota_pedidos": 0
+      }
+    },
+    "pontos_extra": 60
+  }
+}
