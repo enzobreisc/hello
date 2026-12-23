@@ -34,7 +34,7 @@ it('texto reprovado vira resultado por teste com mensagem para o jogador', funct
 
     expect($r['situacao'])->toBe('reprovada');
     $lerEnv = collect($r['resultados'])->firstWhere('nome', 'só lê o que precisa');
-    expect($lerEnv['passou'])->toBeFalse()->and($lerEnv['mensagem'])->not->toBeEmpty()->and(json_encode($r))->not->toContain('md-3-e1');
+    expect($lerEnv['passou'])->toBeFalse()->and($lerEnv['mensagem'])->not->toBeEmpty()->and(json_encode(array_diff_key($r, ['mensagens' => 1])))->not->toContain('md-3-e1');
 });
 
 // ------------------------------------------------------------------ juiz

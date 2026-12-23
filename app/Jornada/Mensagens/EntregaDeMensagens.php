@@ -163,7 +163,12 @@ class EntregaDeMensagens
         ];
     }
 
-    /** Mensagens de réplica (`respondeA`) só existem para quem escolheu aquela resposta. */
+    /**
+     * Mensagens de réplica (`respondeA`) só existem para quem escolheu aquela resposta.
+     *
+     * @param  array<string, mixed>  $m
+     * @param  array<string, string>  $respostas
+     */
     private function escolhida(array $m, array $respostas): bool
     {
         return ! isset($m['respondeA']) || in_array($m['respondeA'], $respostas, true);
