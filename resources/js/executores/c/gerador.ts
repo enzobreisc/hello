@@ -124,7 +124,7 @@ function armazenar(t: Tipo, a: string, v: string): string {
     }
 }
 
-function valorZero(t: Tipo): string {
+function valorZero(_t: Tipo): string {
     return '0';
 }
 
@@ -226,7 +226,7 @@ export class Gerador {
         // Tabela de funções para ponteiros.
         const corpoGlobais = this.initsGlobais.join('\n');
         const fonte = `"use strict";
-const {$L8,$LU8,$L16,$LU16,$L32,$L64,$LF32,$LF64,$S8,$S16,$S32,$S64,$SF32,$SF64,DIV:$DIV,MOD:$MOD,DIVU:$DIVU,MODU:$MODU,DIVL:$DIVL,MODL:$MODL,BITL:$BITL,tick:$tick,entrarQuadro:$eq,sairQuadro:$sq}=$R;
+const {L8:$L8,LU8:$LU8,L16:$L16,LU16:$LU16,L32:$L32,L64:$L64,LF32:$LF32,LF64:$LF64,S8:$S8,S16:$S16,S32:$S32,S64:$S64,SF32:$SF32,SF64:$SF64,DIV:$DIV,MOD:$MOD,DIVU:$DIVU,MODU:$MODU,DIVL:$DIVL,MODL:$MODL,BITL:$BITL,tick:$tick,entrarQuadro:$eq,sairQuadro:$sq}=$R;
 const $B=$R.bi;
 let $l=0;
 $R.linha=()=>$l;
@@ -572,7 +572,7 @@ return {${usuarias.map((f) => `${JSON.stringify(f.nome)}:${this.nomeJs(f.nome)}`
                 for (let i = 0; i < n; i++) saida.push(`$S8(${addr}+${i},${i < init.bytes.length ? init.bytes[i] : 0});`);
                 return saida;
             }
-            if (init.k !== 'lista') erro('um vetor se inicializa com { ... }', linha);
+            if (init.k !== 'lista') return erro('um vetor se inicializa com { ... }', linha);
             const saida: string[] = [];
             const tam = tamanhoDe(t.de);
             const n = t.n ?? init.itens.length;
@@ -644,7 +644,6 @@ return {${usuarias.map((f) => `${JSON.stringify(f.nome)}:${this.nomeJs(f.nome)}`
     }
 
     private expr(e: Expr): Val {
-        this.linhaAtual = e.linha;
         switch (e.k) {
             case 'num':
                 return { c: e.tipo.k === 'float' ? String(e.v) : e.tipo.k === 'int' && !e.tipo.sinal && e.tipo.bytes === 4 ? String(e.v >>> 0) : String(e.v), t: e.tipo, k: e.tipo.k === 'int' ? e.v : undefined };
@@ -702,7 +701,6 @@ return {${usuarias.map((f) => `${JSON.stringify(f.nome)}:${this.nomeJs(f.nome)}`
         }
     }
 
-    private linhaAtual = 0;
 
     private constanteCast(k: number, t: Extract<Tipo, { k: 'int' }>): number {
         if (t.bytes === 1) return t.sinal ? (k << 24) >> 24 : k & 255;

@@ -83,9 +83,12 @@ class Parser {
     private readonly typedefs = new Map<string, Tipo>();
     private readonly structs = new Map<string, DefStruct>();
     private readonly constantes = new Map<string, number>();
-    private anonimo = 0;
 
-    constructor(private readonly toks: Token[]) {}
+    constructor(private readonly toks: Token[]) {
+        for (const [nome, t] of [['size_t', UINT], ['ssize_t', INT], ['ptrdiff_t', INT], ['wchar_t', INT], ['time_t', INT], ['clock_t', INT], ['FILE', VOID], ['int8_t', CHAR], ['uint8_t', UCHAR], ['int16_t', SHORT], ['uint16_t', USHORT], ['int32_t', INT], ['uint32_t', UINT], ['int64_t', LLONG], ['uint64_t', ULLONG]] as const) {
+            this.typedefs.set(nome, t);
+        }
+    }
 
     // ---------- utilitários ----------
     private get atual(): Token {
@@ -598,7 +601,7 @@ class Parser {
     };
 
     private binaria(minimo: number): Expr {
-        let a = this.unaria();
+        let a = this.cast();
         for (;;) {
             const tk = this.atual;
             const prec = tk.t === 'op' ? Parser.PRECEDENCIA[tk.v] : undefined;
@@ -631,7 +634,7 @@ class Parser {
             }
             return { k: 'sizeofE', e: this.unaria(), linha: tk.linha };
         }
-        return this.cast();
+        return this.posfixa();
     }
 
     private cast(): Expr {
@@ -643,7 +646,7 @@ class Parser {
             if (this.ehOp('{')) this.falhar('literais compostos (C99) não são suportados');
             return { k: 'cast', tipo, e: this.cast(), linha };
         }
-        return this.posfixa();
+        return this.unaria();
     }
 
     private posfixa(): Expr {

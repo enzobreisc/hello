@@ -53,6 +53,7 @@ export class Runtime {
 
     // regiões
     estaticoFim = BASE;
+    private estaticoBase = BASE;
     private heapIni = 0;
     private heapPtr = 0;
     private heapFim = 0;
@@ -140,7 +141,17 @@ export class Runtime {
     }
 
     // ---------- janela vigiada (c-2: conta leituras de v[]) ----------
+    private recentes = [-1, -1, -1, -1];
+    private prox = 0;
+    /** Conta leituras novas: reler um dos 4 últimos endereços lidos (v[l] usado em várias contas) não é outra leitura. */
+    private contarVigiada(a: number): void {
+        if (this.recentes.includes(a)) return;
+        this.leiturasVigiadas++;
+        this.recentes[this.prox] = a;
+        this.prox = (this.prox + 1) & 3;
+    }
     vigiar(ini: number, fim: number): void {
+        this.recentes = [-1, -1, -1, -1];
         this.vigIni = ini;
         this.vigFim = fim;
         this.leiturasVigiadas = 0;
@@ -168,7 +179,7 @@ export class Runtime {
     };
     readonly L32 = (a: number): number => {
         if ((this.SH[a] & this.SH[a + 3] & 1) === 0) this.acessoInvalido(a, 4, false);
-        if (a >= this.vigIni && a < this.vigFim) this.leiturasVigiadas++;
+        if (a >= this.vigIni && a < this.vigFim) this.contarVigiada(a);
         return (a & 3) === 0 ? this.I32[a >> 2] : this.DV.getInt32(a, true);
     };
     readonly L64 = (a: number): number => {
@@ -301,7 +312,9 @@ export class Runtime {
 
     /** Depois de reservar dados estáticos e antes do primeiro malloc: fixa onde o monte começa. */
     iniciarMonte(): void {
-        this.heapIni = (this.estaticoFim + 4095) & ~4095;
+        // Folga para os textos que o corretor põe na memória durante os testes (zerada a cada reinício).
+        this.estaticoBase = this.estaticoFim;
+        this.heapIni = (this.estaticoFim + 4 * 1024 * 1024 + 4095) & ~4095;
         this.heapPtr = this.heapIni;
         this.heapFim = this.pilhaMin - 4096;
         this.usadoAteAgora = this.heapIni;
@@ -343,6 +356,13 @@ export class Runtime {
         this.blocos.set(a, { tam: n, vivo: true });
         this.vivos++;
         this.bytesVivos += n;
+        return a;
+    }
+
+    /** Bloco do monte criado pelo corretor: conta como vivo, mas não entra nas chamadas a malloc. */
+    alocarDoTeste(n: number): number {
+        const a = this.criarBloco(n, true);
+        if (a === 0) this.falha('O corretor ficou sem memória para montar o teste.', 'execucao');
         return a;
     }
 
@@ -466,6 +486,9 @@ export class Runtime {
 
     // ---------- reinício entre testes ----------
     reiniciarMonte(): void {
+        this.SH.fill(0, this.estaticoBase, this.estaticoFim);
+        this.U8.fill(0, this.estaticoBase, this.estaticoFim);
+        this.estaticoFim = this.estaticoBase;
         this.SH.fill(0, this.heapIni, this.usadoAteAgora);
         this.U8.fill(0, this.heapIni, this.usadoAteAgora);
         this.heapPtr = this.heapIni;
