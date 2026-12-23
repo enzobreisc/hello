@@ -16,22 +16,52 @@ export function paraLatin1(s: string): string {
 const b64 = (bin: string) => btoa(bin);
 const deB64 = (s: string) => atob(s);
 
-/** Divide em comandos respeitando aspas e comentários; o MySQL do PHP de 2000 só aceitava um por mysql_query. */
-export function comandosDe(sql: string): string[] {
+/** Lê um literal de texto do MySQL (aspas simples ou duplas, com \\ e aspa dobrada) a partir de `i`. */
+export function lerLiteralMySql(sql: string, i: number): { valor: string; fim: number } | null {
+    const q = sql[i];
+    if (q !== "'" && q !== '"') return null;
+    let valor = '';
+    let j = i + 1;
+    const esc: Record<string, string> = { n: '\n', r: '\r', t: '\t', '0': '\0', Z: '\x1a', b: '\b' };
+    while (j < sql.length) {
+        const c = sql[j];
+        if (c === '\\' && j + 1 < sql.length) {
+            const n = sql[j + 1];
+            valor += esc[n] ?? n;
+            j += 2;
+        } else if (c === q && sql[j + 1] === q) {
+            valor += q;
+            j += 2;
+        } else if (c === q) {
+            return { valor, fim: j + 1 };
+        } else {
+            valor += c;
+            j++;
+        }
+    }
+    return null; // literal sem fechar
+}
+
+/**
+ * Traduz o SQL de 2000 (MySQL 3: aspas escapadas com barra, um comando por chamada) para o SQLite do banco de
+ * mentira, e divide em comandos. `null` no lugar de um comando = erro de sintaxe, com o trecho perto do erro.
+ */
+export function comandosDe(sql: string): { comandos: string[]; erroPerto: string | null } {
     const out: string[] = [];
     let atual = '';
     let i = 0;
     while (i < sql.length) {
         const c = sql[i];
-        if (c === "'" || c === '"' || c === '`') {
-            let j = i + 1;
-            while (j < sql.length) {
-                if (sql[j] === c && sql[j + 1] === c) j += 2;
-                else if (sql[j] === c) break;
-                else j++;
-            }
-            atual += sql.slice(i, j + 1);
-            i = j + 1;
+        if (c === "'" || c === '"') {
+            const l = lerLiteralMySql(sql, i);
+            if (!l) return { comandos: out, erroPerto: sql.slice(i) };
+            atual += "'" + l.valor.replace(/'/g, "''") + "'";
+            i = l.fim;
+        } else if (c === '`') {
+            const f = sql.indexOf('`', i + 1);
+            if (f < 0) return { comandos: out, erroPerto: sql.slice(i) };
+            atual += '"' + sql.slice(i + 1, f) + '"';
+            i = f + 1;
         } else if (c === '-' && sql[i + 1] === '-' && /\s/.test(sql[i + 2] ?? ' ')) {
             while (i < sql.length && sql[i] !== '\n') i++;
         } else if (c === '#') {
@@ -49,7 +79,7 @@ export function comandosDe(sql: string): string[] {
         }
     }
     out.push(atual);
-    return out.map((x) => x.trim()).filter((x) => x !== '');
+    return { comandos: out.map((x) => x.trim()).filter((x) => x !== ''), erroPerto: null };
 }
 
 const ESQUEMA = `
@@ -94,7 +124,8 @@ export class BancoSql {
             erro: `You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '${perto.slice(0, 40)}' at line 1`,
         });
         if (this.falhar && !interno) return JSON.stringify({ ok: false, erro: 'MySQL server has gone away' });
-        const cmds = comandosDe(sql);
+        const { comandos: cmds, erroPerto } = comandosDe(sql);
+        if (erroPerto !== null) return JSON.stringify(erroSintaxe(erroPerto));
         if (cmds.length !== 1) return JSON.stringify(erroSintaxe(cmds.length === 0 ? '' : cmds[1]));
         try {
             const r = this.db.exec(cmds[0]);

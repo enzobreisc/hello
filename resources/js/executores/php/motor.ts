@@ -27,9 +27,11 @@ export interface RespostaPhp {
     status: number;
     avisos: string[];
     sql: string[];
-    contagens: { crypt: number; htmlspecialchars: number; sql: number; sqlSelect: number };
+    contagens: { crypt: number; htmlspecialchars: number; sql: number; sqlSelect: number; contentType: number };
     sessao: Record<string, string>;
     sessaoViva: boolean;
+    /** `session_destroy()` foi chamado nesta requisição. */
+    destruida: boolean;
     fatal: boolean;
 }
 
@@ -79,7 +81,7 @@ export class MotorPhp {
         const i = this.saida.lastIndexOf('@@HELLO@@');
         if (i < 0) {
             // O PHP morreu antes de terminar (por exemplo, passou do limite de memória).
-            return { corpo: `${this.saida}\nFatal error: o script parou antes do fim (provavelmente passou do limite de memória de ${this.memoriaMb} MB).`, cabecalhos: [], status: 500, avisos: [], sql: [], contagens: { crypt: 0, htmlspecialchars: 0, sql: 0, sqlSelect: 0 }, sessao: req.sessao, sessaoViva: false, fatal: true };
+            return { corpo: `${this.saida}\nFatal error: o script parou antes do fim (provavelmente passou do limite de memória de ${this.memoriaMb} MB).`, cabecalhos: [], status: 500, avisos: [], sql: [], contagens: { crypt: 0, htmlspecialchars: 0, sql: 0, sqlSelect: 0, contentType: 0 }, sessao: req.sessao, sessaoViva: false, destruida: false, fatal: true };
         }
         const j = JSON.parse(this.saida.slice(i + 9)) as {
             corpo: string;
@@ -90,6 +92,7 @@ export class MotorPhp {
             cont: RespostaPhp['contagens'];
             sessao: Record<string, string> | never[];
             sessaoViva: boolean;
+            destruida: boolean;
             fatal: boolean;
         };
         const deB64 = (s: string) => deLat1(s);
@@ -102,6 +105,7 @@ export class MotorPhp {
             contagens: j.cont,
             sessao: Array.isArray(j.sessao) ? {} : j.sessao,
             sessaoViva: j.sessaoViva,
+            destruida: j.destruida,
             fatal: j.fatal,
         };
     }

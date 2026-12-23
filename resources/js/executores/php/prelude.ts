@@ -21,7 +21,7 @@ $_SERVER = $HTTP_SERVER_VARS = array('REQUEST_METHOD' => $__E['metodo'], 'REMOTE
 $__cab = array();
 $__avisos = array();
 $__sqlLog = array();
-$__cont = array('crypt' => 0, 'htmlspecialchars' => 0, 'sql' => 0, 'sqlSelect' => 0);
+$__cont = array('crypt' => 0, 'htmlspecialchars' => 0, 'sql' => 0, 'sqlSelect' => 0, 'contentType' => 0);
 $__sessaoAtiva = false;
 $__sessaoRegistradas = array();
 $__sessaoDestruida = false;
@@ -33,6 +33,7 @@ $__codigoHttp = 200;
 
 function __h_erro($no, $msg, $arq = '', $linha = 0) {
   global $__avisos;
+  if (!(error_reporting() & $no)) return true;
   $tipos = array(E_WARNING => 'Warning', E_USER_WARNING => 'Warning', E_NOTICE => 'Notice', E_USER_NOTICE => 'Notice', E_DEPRECATED => 'Deprecated', E_USER_DEPRECATED => 'Deprecated');
   $__avisos[] = (isset($tipos[$no]) ? $tipos[$no] : 'Error') . ': ' . $msg . ' na linha ' . $linha;
   return true;
@@ -40,12 +41,13 @@ function __h_erro($no, $msg, $arq = '', $linha = 0) {
 
 // ---------- funções de sistema vigiadas ----------
 function __h_header($s, $trocar = true, $codigo = 0) {
-  global $__cab, $__codigoHttp, $__avisos;
+  global $__cab, $__codigoHttp, $__avisos, $__cont;
   if (ob_get_length() > 0) {
     $__avisos[] = 'Warning: Cannot modify header information - headers already sent by (output started at hello.php)';
     return;
   }
   if (preg_match('/^HTTP\/\d\.\d\s+(\d{3})/i', $s, $m)) { $__codigoHttp = (int)$m[1]; $__cab[] = $s; return; }
+  if (stripos($s, 'Content-Type:') === 0) $__cont['contentType']++;
   if ($codigo > 0) $__codigoHttp = (int)$codigo;
   if (stripos($s, 'Location:') === 0 && $__codigoHttp == 200) $__codigoHttp = 302;
   if ($trocar) {
@@ -63,7 +65,8 @@ function __h_session_start() {
   if ($__sessaoAtiva) return true;
   if (ob_get_length() > 0) { $__avisos[] = 'Warning: session_start(): Session cannot be started after headers have already been sent'; return false; }
   $__sessaoAtiva = true;
-  $_SESSION = $HTTP_SESSION_VARS = array();
+  $GLOBALS['_SESSION'] = array();
+  $GLOBALS['HTTP_SESSION_VARS'] = &$GLOBALS['_SESSION'];
   foreach ($__sessaoDados as $k => $v) {
     $val = unserialize(base64_decode($v));
     $_SESSION[$k] = $val;
@@ -130,7 +133,7 @@ function mysql_insert_id() { global $__mysqlUltimo; return $__mysqlUltimo['id'];
 function mysql_error() { global $__mysqlErro; return $__mysqlErro; }
 function mysql_errno() { global $__mysqlErrno; return $__mysqlErrno; }
 function mysql_free_result($r) { return true; }
-function mysql_escape_string($s) { return str_replace("'", "''", str_replace("\0", '', (string)$s)); }
+function mysql_escape_string($s) { return strtr((string)$s, array("\0" => '\\0', "\n" => '\\n', "\r" => '\\r', '\\' => '\\\\', "'" => "\\'", '"' => '\\"', "\x1a" => '\\Z')); }
 function mysql_real_escape_string($s, $l = null) { return mysql_escape_string($s); }
 
 // ---------- funções do jogo (php-2 e php-5): usam o banco sem entrar no registro do jogador ----------
@@ -180,7 +183,7 @@ function __h_reescrever($src) {
   return $o;
 }
 function __h_nada() { return null; }
-class __HExit extends Exception { public function __construct($m = '') { parent::__construct(''); if (is_string($m)) echo $m; } }
+class __HExit extends Error { public function __construct($m = '') { parent::__construct(''); if (is_string($m)) echo $m; } }
 
 // ---------- fim da requisição ----------
 function __h_fim() {
@@ -198,7 +201,7 @@ function __h_fim() {
     if (isset($_SESSION) && is_array($_SESSION)) { foreach ($_SESSION as $k => $v) { if (!isset($sessao[$k]) && !array_key_exists($k, $__sessaoRegistradas)) $sessao[$k] = base64_encode(serialize($v)); } }
   }
   $b = function ($l) { $o = array(); foreach ($l as $s) $o[] = base64_encode($s); return $o; };
-  echo "\n@@HELLO@@" . json_encode(array('corpo' => base64_encode($corpo), 'cabecalhos' => $b($__cab), 'status' => $__codigoHttp, 'avisos' => $b($__avisos), 'sql' => $b($__sqlLog), 'cont' => $__cont, 'sessao' => $sessao, 'sessaoViva' => $__sessaoAtiva && !$__sessaoDestruida, 'fatal' => (bool)$__fatal));
+  echo "\n@@HELLO@@" . json_encode(array('corpo' => base64_encode($corpo), 'cabecalhos' => $b($__cab), 'status' => $__codigoHttp, 'avisos' => $b($__avisos), 'sql' => $b($__sqlLog), 'cont' => $__cont, 'sessao' => $sessao, 'sessaoViva' => $__sessaoAtiva && !$__sessaoDestruida, 'destruida' => $__sessaoDestruida, 'fatal' => (bool)$__fatal));
 }
 $__fatal = null;
 set_error_handler('__h_erro');
