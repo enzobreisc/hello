@@ -10,21 +10,21 @@
     "sonora": "Teclado mecânico, telefone ocupado, chiado de modem discando, ventilador de servidor e rádio baixinho."
   },
   "saida": {
-    "local": "Laboratório da universidade, fim de 1989",
+    "local": "Laboratório da universidade, quinta, 21 de dezembro de 1989, 19:30, véspera do recesso",
     "ambientacao": {
-      "visual": "Laboratório vazio de fim de ano, pilha de disquetes de 5¼ e o PC com Turbo C, luz amarela atravessando a janela.",
-      "sonora": "Ventilador de teto e motor do disquete girando. Passos da monitora saindo."
+      "visual": "Laboratório de fim de ano, PC com Turbo C mostrando as três linhas da apuração, pilha de disquetes de 5¼ e um disquete com etiqueta à mão em cima da mesa.",
+      "sonora": "Ventilador de teto e motor do disquete girando. Passos da monitora saindo com a pasta."
     }
   },
   "fase_origem": 2,
   "referencia_tarefa": [
-    "c-4"
+    "c-5"
   ],
   "missao": {
     "titulo": "Responder um formulário sem deixar o nome virar HTML",
     "briefing_no": "c24",
     "recompensa": {
-      "texto": "O disquete 'hello.c, NÃO FORMATAR', com a etiqueta escrita à mão.",
+      "texto": "O disquete 'hello.c, NÃO FORMATAR', que a Vânia deixou na mesa, com a etiqueta escrita à mão.",
       "no": "s08"
     }
   },
@@ -80,7 +80,7 @@
       "cena": "saida",
       "falante": "narracao",
       "emocao": "neutro",
-      "texto": "Fim de 1989. O laboratório está vazio e o ventilador de teto gira sozinho. O último erro de memória acabou de ser achado.",
+      "texto": "Quinta, 21 de dezembro de 1989, 19:30. Véspera do recesso. A noite de 15 de novembro acabou de ser refeita no programa novo.",
       "efeito": {
         "tipo": "som",
         "valor": "ventilador, disquete girando"
@@ -91,23 +91,23 @@
       "id": "s02",
       "cena": "saida",
       "falante": "hello",
-      "emocao": "animado",
-      "texto": "achei os dois: lia p->prox depois do free(p), e ninguém dava free no nome. por isso travava às vezes e vazava sempre.",
+      "emocao": "empolgado",
+      "texto": "5 + 5. 3 + 7. 1 + 9. e nenhum bloco vivo no fim. bateu voto por voto!!",
       "acao": "Letras minúsculas, apressadas.",
       "efeito": {
         "tipo": "interjeicao",
         "valor": "!"
       },
-      "ref_tarefa": "c-4",
+      "ref_tarefa": "c-5",
       "vai_para": "s03"
     },
     {
       "id": "s03",
       "cena": "saida",
       "falante": "vania",
-      "emocao": "debochado",
-      "texto": "Dois erros, uma lição: quem aloca, libera, e quem libera não lê depois. Eu vou programar em C no banco do Seu Orestes, de gravata.",
-      "acao": "Estala os dedos e fecha o compilador.",
+      "emocao": "orgulhoso",
+      "texto": "O juiz assinou. Quem aloca, libera; quem libera não lê depois. Ano que vem eu levo isso para o banco, de gravata.",
+      "acao": "Fecha o compilador e pega a pasta de disquetes.",
       "vai_para": "esc1"
     },
     {
@@ -160,12 +160,24 @@
       "id": "s08",
       "cena": "saida",
       "falante": "vania",
-      "emocao": "orgulhoso",
-      "texto": "Leva isto: um disquete de 5¼, etiqueta à mão, \"hello.c, NÃO FORMATAR\". Nunca dei isso a ninguém.",
-      "acao": "Estende o disquete com as duas mãos.",
+      "emocao": "sincero",
+      "texto": "Deixei uma coisa na tua mesa: \"hello.c, NÃO FORMATAR\". Não é pedido. É herança.",
+      "acao": "Aponta a mesa com o queixo, já com a mão na porta.",
       "efeito": {
         "tipo": "objeto",
-        "valor": "disquete com etiqueta escrita à caneta"
+        "valor": "disquete de 5¼ na mesa, etiqueta escrita à caneta"
+      },
+      "vai_para": "s09"
+    },
+    {
+      "id": "s09",
+      "cena": "saida",
+      "falante": "hello",
+      "emocao": "sincero",
+      "texto": "ela escreveu meu nome com caneta. ninguém tinha escrito meu nome com caneta.",
+      "efeito": {
+        "tipo": "zoom",
+        "valor": "na etiqueta"
       },
       "vai_para": "s11"
     },
@@ -174,10 +186,10 @@
       "cena": "saida",
       "falante": "narracao",
       "emocao": "neutro",
-      "texto": "Os anos passam: o disquete vira CD, o CD vira modem de 56 mil, a luz do ventilador vira janela de agência.",
+      "texto": "Onze anos num salto: o disquete vira CD, o CD vira modem de 56 mil, o laboratório vira uma casa velha com cheiro de pizza.",
       "efeito": {
         "tipo": "tela",
-        "valor": "fusão: mesa do laboratório vira mesa de escritório"
+        "valor": "fusão: mesa do laboratório vira mesa de agência"
       },
       "vai_para": "c01"
     },
@@ -186,7 +198,7 @@
       "cena": "chegada",
       "falante": "narracao",
       "emocao": "neutro",
-      "texto": "Agosto de 2000. Agência de sites numa casa velha de São Paulo: pizza fria, monitor de tubo, modem no telefone fixo.",
+      "texto": "Segunda, 14 de agosto de 2000. Agência de sites numa casa velha de São Paulo: pizza fria, monitor de tubo, modem no telefone fixo.",
       "efeito": {
         "tipo": "som",
         "valor": "teclado, telefone ocupado, ventilador de servidor"
@@ -252,8 +264,8 @@
       "id": "c20",
       "cena": "chegada",
       "falante": "kelly",
-      "emocao": "serio",
-      "texto": "Chega de história. O cliente novo quer um \"Fale conosco\" em PHP. A versão 4 saiu em maio e eu migrei na segunda e me arrependi na terça.",
+      "emocao": "cansado",
+      "texto": "Chega de história. Primeiro serviço: o \"Fale conosco\" da Transportadora Rodovalho, em PHP 4, que saiu em maio. O Dr. Fausto quer um site com tudo.",
       "vai_para": "c23"
     },
     {
@@ -284,6 +296,15 @@
         "tipo": "tremer",
         "valor": "a tela inteira"
       },
+      "vai_para": "c30"
+    },
+    {
+      "id": "c30",
+      "cena": "chegada",
+      "falante": "rubao",
+      "emocao": "sincero",
+      "texto": "O SEGREDO DA BBS ERA O ANÚNCIO: \"ENTROU ALGUÉM!\". NA WEB NINGUÉM AVISA. MAS EU ESTOU AQUI. ENTROU ALGUÉM!",
+      "acao": "Fala baixo, só dessa vez.",
       "vai_para": "c29"
     },
     {
@@ -296,15 +317,6 @@
         "tipo": "piscar",
         "valor": "cursor"
       },
-      "vai_para": "c30"
-    },
-    {
-      "id": "c30",
-      "cena": "chegada",
-      "falante": "rubao",
-      "emocao": "sincero",
-      "texto": "O SEGREDO DA BBS ERA O ANÚNCIO: \"ENTROU ALGUÉM!\". NA WEB NINGUÉM AVISA. MAS EU ESTOU AQUI. ENTROU ALGUÉM!",
-      "acao": "Fala baixo, só dessa vez.",
       "vai_para": "q1"
     },
     {

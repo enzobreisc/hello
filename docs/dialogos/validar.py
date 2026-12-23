@@ -23,8 +23,8 @@ PASTA = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().par
 # Cadeia de épocas, tirada dos protótipos (Abertura, Viagem1..5, Final).
 ARQUIVOS = {
     "abertura": dict(tipo="abertura", de=1984, para=1985, ref=[], gancho="asm-1", fase_origem=0),
-    "viagem1": dict(tipo="viagem", de=1985, para=1989, ref=["asm-4"], gancho="c-1", fase_origem=1),
-    "viagem2": dict(tipo="viagem", de=1989, para=2000, ref=["c-4"], gancho="php-1", fase_origem=2),
+    "viagem1": dict(tipo="viagem", de=1985, para=1989, ref=["asm-5"], gancho="c-1", fase_origem=1),
+    "viagem2": dict(tipo="viagem", de=1989, para=2000, ref=["c-5"], gancho="php-1", fase_origem=2),
     "viagem3": dict(tipo="viagem", de=2000, para=2005, ref=["php-5"], gancho="sql-1", fase_origem=3),
     "viagem4": dict(tipo="viagem", de=2005, para=2015, ref=["sql-5"], gancho="js-1", fase_origem=4),
     "viagem5": dict(tipo="viagem", de=2015, para=2026, ref=["js-5"], gancho="md-1", fase_origem=5),

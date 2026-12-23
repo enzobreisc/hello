@@ -76,7 +76,7 @@ function Saida({ evento, reduzir }: { evento: PalcoProps['evento']; reduzir: boo
     useLaco('chuva');
     const no = r.no;
     const apagou = passou(no, 's15');
-    const base = ['AX=0078', '= 120', 'A>'];
+    const base = ['ROCK IN RIO 85', 'TOTAL: 65000', 'ORDENS: 120', 'A>'];
     const tela = telaDoHello(r, base, '256K', true);
     return (
         <div className="hp-entra">
@@ -91,7 +91,7 @@ function Saida({ evento, reduzir }: { evento: PalcoProps['evento']; reduzir: boo
                 fusao={r.fusao}
                 sobre={
                     r.objeto === 'folha' && (
-                        <Objeto chave={r.no ?? 'folha'} reduzir={reduzir} rotulo="Folha do caderno da professora, com a palavra existe">
+                        <Objeto chave={r.no ?? 'folha'} reduzir={reduzir} rotulo="Folha do caderno da professora: existe de um lado, versão 2, anotada do outro">
                             <svg viewBox="0 0 400 300">
                                 <rect width="400" height="300" rx="4" fill="#FBF7EA" />
                                 {Array.from({ length: 11 }, (_, i) => (
@@ -105,6 +105,10 @@ function Saida({ evento, reduzir }: { evento: PalcoProps['evento']; reduzir: boo
                                 <text x="300" y="250" fontFamily="'IBM Plex Mono', monospace" fontSize="16" fill="#2F4A7D">
                                     D.Q. 12/85
                                 </text>
+                                {/* o verso, visto pela transparência do papel: "versão 2, anotada" */}
+                                <text x="200" y="92" textAnchor="middle" fontFamily="'IBM Plex Mono', monospace" fontSize="22" fill="#2F4A7D" opacity={0.28} transform="scale(-1 1) translate(-400 0)">
+                                    versão 2, anotada
+                                </text>
                             </svg>
                         </Objeto>
                     )
@@ -113,10 +117,10 @@ function Saida({ evento, reduzir }: { evento: PalcoProps['evento']; reduzir: boo
                 <Laboratorio
                     ano={1985}
                     luz="chuva"
-                    hora={[18, 10]}
+                    hora={[17, 58]}
                     mes="DEZ"
                     breu={apagou ? 0.85 : 0}
-                    tela={<Tela id="v1-saida" {...TELA_LAB[1985]} fundo="#07130B" cor="#4FD977" tamanho={32} linhas={tela.linhas} cursor={tela.cursor} tremendo={tela.tremendo} brilho={tela.brilho} />}
+                    tela={<Tela id="v1-saida" {...TELA_LAB[1985]} fundo="#07130B" cor="#4FD977" tamanho={28} linhas={tela.linhas} cursor={tela.cursor} tremendo={tela.tremendo} brilho={tela.brilho} />}
                     personagens={
                         <>
                             {r.falante === 'hello' && [1, 0.72, 0.5].map((k) => <circle key={k} cx={870} cy={280} r={230 * k} fill="#5CFF8F" opacity={0.05} />)}
@@ -127,7 +131,7 @@ function Saida({ evento, reduzir }: { evento: PalcoProps['evento']; reduzir: boo
                     }
                     naMesa={
                         <g transform="translate(380 470) rotate(-3)">
-                            <Caderno x={0} y={0} w={230} h={96} linhas={['asm-1  soma     ok', 'asm-2  inverte  ok', 'asm-3  decimal  ok', 'asm-4  fatorial ok']} />
+                            <Caderno x={0} y={0} w={230} h={108} linhas={['asm-1  soma     ok', 'asm-2  inverte  ok', 'asm-3  decimal  ok', 'asm-4  fatorial ok', 'asm-5  festival ok']} />
                         </g>
                     }
                 />
@@ -147,7 +151,7 @@ function Chegada({ evento, reduzir }: { evento: PalcoProps['evento']; reduzir: b
     return (
         <div className="hp-entra">
             <Quadro
-                rotulo="Laboratório em dezembro de 1989, fim de tarde, ventilador de teto, disquetes na mesa e quadro-negro"
+                rotulo="Laboratório em novembro de 1989, fim de tarde, ventilador de teto, disquetes na mesa e quadro-negro"
                 reduzir={reduzir}
                 camera={r.camera}
                 luz={r.luz}
@@ -186,7 +190,7 @@ function Chegada({ evento, reduzir }: { evento: PalcoProps['evento']; reduzir: b
                     ano={1989}
                     luz="tarde"
                     hora={[17, 40]}
-                    mes="DEZ"
+                    mes="NOV"
                     quadro={missao ? 'realloc' : 'C'}
                     radioTocando={!passou(no, 'c02')}
                     tela={

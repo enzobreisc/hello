@@ -79,19 +79,18 @@ function useLaco(nome: 'ventilador' | 'ventoinha') {
     }, [ligado, nome]);
 }
 
-const CONSERTO = ['q = p->prox;', 'free(p->nome);', 'free(p);', 'p = q;', '', '/* 0 bytes perdidos */'];
+const APURACAO = ['C:\\TC>APURA', '5 + 5', '3 + 7', '1 + 9', '', 'blocos vivos: 0'];
 
 function Saida({ evento, reduzir }: { evento: PalcoProps['evento']; reduzir: boolean }) {
     const r = useReacao(evento, MAPA_SAIDA);
     useLaco('ventilador');
     const no = r.no;
     const fechou = passou(no, 's11');
-    const deuDisquete = passou(no, 's08');
-    const t = telaDoHello(r, CONSERTO, '640k', false);
+    const t = telaDoHello(r, APURACAO, '640k', false);
     return (
         <div className="hp-entra">
             <Quadro
-                rotulo="Laboratório vazio no fim de 1989, com o ventilador de teto girando e a pilha de disquetes"
+                rotulo="Laboratório na véspera do recesso de 1989, com o ventilador de teto girando, a apuração na tela e um disquete na mesa"
                 reduzir={reduzir}
                 camera={r.camera}
                 luz={r.luz}
@@ -101,7 +100,7 @@ function Saida({ evento, reduzir }: { evento: PalcoProps['evento']; reduzir: boo
                 fusao={r.fusao}
                 sobre={
                     r.objeto === 'disquete' && (
-                        <Objeto chave={r.no ?? 'disquete'} reduzir={reduzir} rotulo="Disquete de 5¼ com a etiqueta hello.c, NÃO FORMATAR">
+                        <Objeto chave={r.no ?? 'disquete'} reduzir={reduzir} rotulo="Disquete de 5¼ deixado na mesa, com a etiqueta hello.c, NÃO FORMATAR">
                             <svg viewBox="-130 -130 260 260">
                                 <g transform="rotate(-6)">
                                     <Disquete525 x={0} y={0} etiqueta="hello.c, NÃO FORMATAR" escala={1.15} />
@@ -114,11 +113,11 @@ function Saida({ evento, reduzir }: { evento: PalcoProps['evento']; reduzir: boo
                 <Laboratorio
                     ano={1989}
                     luz="fim"
-                    hora={[18, 50]}
+                    hora={[19, 30]}
                     mes="DEZ"
                     quadro="free(p);"
                     breu={fechou ? 0.6 : 0}
-                    tela={<TelaTurbo {...TELA_LAB[1989]} titulo="LISTA.C" linhas={t.linhas.slice(-6)} status="0 erros  0 avisos" destaque={2} brilho={t.brilho} tremendo={t.tremendo} />}
+                    tela={<TelaTurbo {...TELA_LAB[1989]} titulo="APURA.C" linhas={t.linhas.slice(-6)} status="0 erros  0 avisos" destaque={5} brilho={t.brilho} tremendo={t.tremendo} />}
                     personagens={
                         <>
                             {r.falante === 'hello' && [1, 0.72, 0.5].map((k) => <circle key={k} cx={840} cy={280} r={240 * k} fill="#FFFF55" opacity={0.04} />)}
@@ -126,12 +125,19 @@ function Saida({ evento, reduzir }: { evento: PalcoProps['evento']; reduzir: boo
                                 <Figura id="vania" x={1110} y={640} escala={0.9} roupa="#3E7D4A" pele="#C98F6B" cabelo="liso" corCabelo="#2B2A25" frente oculos falando={r.falante === 'vania'}>
                                     {/* a pasta de disquetes debaixo do braço */}
                                     <rect x="-170" y="-240" width="90" height="74" rx="4" fill="#2F4A7D" transform="rotate(-6)" />
-                                    {!deuDisquete && <rect x="-160" y="-262" width="50" height="24" fill="#2B2A25" transform="rotate(-6)" />}
                                 </Figura>
                             )}
                         </>
                     }
-                    naMesa={<CaixaDeDisquetes x={190} y={452} etiquetas={['TC DISCO 1', 'VETOR.C', 'LISTA.C', 'EXEMPLOS']} />}
+                    naMesa={
+                        <>
+                            <CaixaDeDisquetes x={190} y={452} etiquetas={['TC DISCO 1', 'VETOR.C', 'LISTA.C', 'APURA.C']} />
+                            {/* o disquete que a Vânia deixou na mesa (c-5-fim) */}
+                            <g transform="translate(560 500) rotate(-8)">
+                                <Disquete525 x={0} y={0} etiqueta="hello.c, NÃO FORMATAR" escala={0.42} />
+                            </g>
+                        </>
+                    }
                 />
             </Quadro>
         </div>
