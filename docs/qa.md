@@ -1,3 +1,48 @@
+# hello.\*: QA
+
+## Fases 2, 3 e 5 ligadas ao jogo (23 de dezembro de 2026)
+
+Cards ENZ-180, ENZ-181 e ENZ-185. C (1989), PHP (2000) e JavaScript (2015) agora são parte da rota padrão: `HELLO_FASES_ATIVAS` sem valor liga as seis fases, com as viagens 1 a 5 e o final. A rota da versão 1 continua em `HELLO_FASES_ATIVAS=1,4,6`.
+
+| Item | O que mudou | Testes |
+| --- | --- | --- |
+| Rota das seis fases | Padrão da config = `1,2,3,4,5,6`. Os testes de servidor partem de `1,4,6` no `TestCase`; quem testa a versão 2 liga as fases. Um teste joga as seis fases pelo Laravel (casos, selo, tentativas de C, PHP e JS; viagens 1 a 5; final; "Continuar a jornada" em cada passo) | `JornadaDasSeisEpocasTest` (4) |
+| Regra da versão 2 na tela e nos testes | Aviso fixo no enunciado das três fases ("corrigida no seu navegador… fora do ranking"), nota no resumo da tarefa, seção "Fases corrigidas no navegador" no perfil (à parte dos totais do ranking). O rótulo "Testes escondidos" da tela de PHP era falso e saiu. `NadaEscondidoVaiAoNavegadorTest` diz as duas regras: versão 1 nada vai ao navegador; versão 2 os testes vão, o resultado vale só como progresso e fora do ranking, e a solução nunca sai | `NadaEscondidoVaiAoNavegadorTest` (10), `RankingTest` |
+| Canal certo por época e por mensagem | `EntregaDeMensagens::CANAIS_DA_ERA` e `eraDoCanal`: antes um canal valia uma época só (memorando = 1985, mensageiro = 2005), então a mesa de 1989 e de 2000 se achava mal. Agora canal exclusivo decide sozinho, canal de várias épocas fica na época da conversa e, na mudança de época, vale a mais recente que não passa da chegada. `validar.py` confere a tabela do PHP contra a dele; `docs/mensagens/README.md` atualizado | `EraDoCanalTest` (11), `validar.py` |
+| Mesa das épocas 1989, 2000 e 2015 | Já estavam ligadas e sob demanda (um pacote por época: `1989-*.js`, `2000-*.js`, `2015-*.js`). Conferido no navegador: demanda, etapas, réplica gravada, fechamento e nome do jogador ("Marina" entra nos e-mails de 2000) | `registro`, `Canal*.test.tsx` |
+| Viagens | Achado: a viagem 4 dizia "12 de junho de 2005, Dia dos Namorados", mas a cena desenhava Natal (guirlanda, luzinhas, "ENTREGAS ATÉ 23/12"). Agora é o Dia dos Namorados. A viagem 3 chamava a cena de "novembro" e o roteiro de "maio": ficou maio. Teste novo: cada viagem N sai do ano da fase N e chega no da N+1 | `JornadaDasSeisEpocasTest` |
+| PHP em WebAssembly no build e no CI | `npm run wasm:php` entra no job `front` do CI (antes do `tsc`) e o `vitest` também entrou; produção usa `npm run build:producao`. O script agora falha também se o nome do `.wasm` não bate com o `MANIFESTO.json` (hash errado: saída 1, conferido). Documentado em `docs/v2-navegador.md` | à mão (hash adulterado) |
+| Binário faltando | Sem `public/wasm/php/`, a fase de PHP mostra "Correção indisponível. O PHP não carregou… nada foi enviado e nenhuma tentativa foi gasta". Achado: antes a tela mandava ao servidor uma tentativa toda reprovada (gastaria tentativa no Difícil). Agora não envia | `ponte.test.ts`, navegador |
+| Achado grave: `php-5` estourava 2 s | O teste `php-5-e2-t3` faz 14 requisições a ~150 ms e passava dos 2 s do teste no navegador (em Node, no vitest, passava). O Worker agora avisa a cada requisição terminada e o relógio de 2 s recomeça; requisição presa continua morrendo em 2 s | `executorEmWorker.test.ts` |
+
+### Jogadas no navegador, digitando as soluções de `tarefas.v2.json`
+
+Navegador do Orca (Chromium), som sempre mudo (`hello.som` = 0, nenhum clique em som), servidor de QA na porta 8010 ligado a `hello_qa`. Um visitante novo por modo; as 5 tarefas de cada fase, a solução de `solucao` colada no editor (`inserttext`, o CodeMirror não deixa preencher como campo) e "Executar" de verdade (Worker real). As 45 passaram:
+
+| Fase | Fácil (x0,5) | Normal (x1) | Difícil (x1,5, com pontos extras) |
+| --- | --- | --- | --- |
+| 2 · C (`c-1` a `c-5`) | 50, 50, 50, 50, 75 | 100, 100, 100, 100, 150 | 300, 280, 290, 300, 525 |
+| 3 · PHP (`php-1` a `php-5`) | 50, 50, 50, 50, 75 (`php-5` só depois da correção acima) | 100, 100, 100, 100, 150 | 250, 310, 310, 310, 425 |
+| 5 · JavaScript (`js-1` a `js-5`) | 50, 50, 50, 50, 75 | 100, 100, 100, 100, 150 | 270, 290, 300, 280, 525 |
+
+Conferido no banco: as 15 linhas de cada visitante têm `conta_no_ranking = false`, o modo certo e os pontos acima; o ranking não as conta e o perfil mostra "hello.c 5/5 · 275 pt" (e as outras) em "Fases corrigidas no navegador". As soluções de `tarefas.v2.json` cumprem o desafio extra do Difícil nas três linguagens. Refazer uma tarefa já feita não muda os pontos.
+
+Viagens 1 a 5 abertas no navegador; a 2 (laboratório de 1989) e a 3 (agência de 2000) conferem com o roteiro; a 4 foi corrigida e conferida.
+
+Suíte no fim: `tsc` sem erro, vitest 666, build sem aviso, `composer test` com `HELLO_EXIGIR_DESCARTAVEL=1` e `DB_DESCARTAVEL_PORT=5432` 924, Pint e Larastan (`--memory-limit=1G`) sem erro, os validadores de `docs/` sem erro.
+
+### O que sobrou
+
+- **Não há mensagens de ponte para as viagens 1 a 5.** Só `ponte_asm_sql` e `ponte_sql_md` existem em `pontes.json`. Na rota das seis fases a mesa abre direto na demanda da fase nova; as cenas de viagem fazem a transição. A tabela de canais já está pronta para quando essas mensagens forem escritas (ex.: 1989 para 2000 usaria `fax` e depois `email`).
+- O flag `natal` de `Loja2005` ficou sem cena que o use.
+- Só Chromium (o navegador do Orca). Safari, Firefox, leitor de tela e celular de verdade não foram vistos. Cada requisição de PHP leva ~150 ms nesta máquina; numa máquina bem mais lenta, o limite de 2 s por requisição pode apertar.
+- O texto foi colado no editor de uma vez, não tecla a tecla.
+- Produção: não há `Dockerfile` ainda; o passo de build está documentado e testado no CI, mas ninguém publicou no Render. `public/wasm/php/` precisa ir no contêiner.
+- O perfil público também mostra o progresso do navegador (só contagem e pontos, com o aviso de que não é ranking). Se não for desejado, é um `filter` no `PerfilDoJogador`.
+- O banco `hello_qa` ficou com os visitantes desta passada (`@exemplo.com` não foi usado; são visitantes sem e-mail). `php artisan qa:banco` zera.
+
+---
+
 # hello.\*: QA da versão 1
 
 ## Fechamento da versão 1 (23 de dezembro de 2026)
