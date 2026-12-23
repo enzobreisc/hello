@@ -82,7 +82,7 @@ export function Papo(props: PapoProps) {
                 <ul className="c5-contatos" aria-label="Contatos">
                     {contatos.length === 0 && <li className="c5-lista__vazia">Ninguém do trabalho está conectado.</li>}
                     {contatos.map((c) => {
-                        const status = statusDe(c, visiveis);
+                        const status = c.id === quemDigita ? 'disponivel' : statusDe(c, visiveis);
                         const novas = naoLidasDe(c);
                         return (
                             <li key={c.id}>
@@ -125,8 +125,8 @@ export function Papo(props: PapoProps) {
                         {...props}
                         contato={contato}
                         mensagens={conversas.get(contato.id) ?? []}
-                        todas={mensagens}
                         digitando={quemDigita === contato.id}
+                        todas={visiveis}
                     />
                 ) : (
                     <p className="c5-conversa__vazia">Escolha um contato para conversar.</p>
@@ -144,7 +144,7 @@ interface ConversaProps extends PapoProps {
 
 function Conversa({ contato, mensagens, todas, digitando, nomeDoJogador, respondidas, podeResponder, cutucadas, onChamarAtencao, onResponder, onAbrirAnexo }: ConversaProps) {
     const fim = useRef<HTMLDivElement>(null);
-    const status = statusDe(contato, todas);
+    const status = digitando ? 'disponivel' : statusDe(contato, todas);
     const minhas = cutucadas.filter((c) => c.contatoId === contato.id);
     // A última mensagem recebida com respostas ainda abertas recebe os botões.
     const paraResponder = [...mensagens].reverse().find((m) => !ehDoJogador(m) && (m.respostas?.length ?? 0) > 0);
@@ -200,6 +200,7 @@ function Conversa({ contato, mensagens, todas, digitando, nomeDoJogador, respond
             </ol>
             <div ref={fim} />
             </div>
+            <div className="c5-conversa__rodape">
             <p className="c5-conversa__digitando" aria-live="polite">
                 {digitando ? (
                     <>
@@ -207,11 +208,10 @@ function Conversa({ contato, mensagens, todas, digitando, nomeDoJogador, respond
                     </>
                 ) : (
                     <span className="c5-suave">
-                        {mensagens.length > 0 ? `Última mensagem recebida às ${[...mensagens].reverse().find((m) => !ehDoJogador(m))?.hora ?? ''}.` : ' '}
+                        {mensagens.length > 0 ? `Recebida às ${[...mensagens].reverse().find((m) => !ehDoJogador(m))?.hora ?? ''}.` : ' '}
                     </span>
                 )}
             </p>
-            <div className="c5-conversa__ferramentas">
                 <button type="button" className="c5-botao c5-botao--atencao" onClick={() => onChamarAtencao(contato.id)}>
                     <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
                         <path d="M3 5 1 8l2 3M13 5l2 3-2 3" fill="none" stroke="#8C1D1D" strokeWidth="1.5" />
@@ -260,8 +260,8 @@ function FalaDaMensagem({
             <Fala quem={`${minha ? nomeDoJogador : apelido(contato.nome)} diz:`} hora={m.hora} minha={minha} corpo={m.corpo} cor={minha ? undefined : contato.cor} />
             {m.anexos?.map((a, i) => (
                 <li key={i} className="c5-sistema c5-transferencia">
-                    <IconeAnexo tipo={a.tipo} />
-                    <span>
+                    <span className="c5-transferencia__texto">
+                        <IconeAnexo tipo={a.tipo} />{' '}
                         {minha ? 'Você enviou' : `${apelido(contato.nome)} enviou`} o arquivo <strong>{a.titulo}</strong>.
                     </span>
                     <button type="button" className="c5-link" onClick={(e) => onAbrirAnexo(a, e.currentTarget)}>

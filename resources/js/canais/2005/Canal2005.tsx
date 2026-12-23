@@ -240,7 +240,6 @@ export default function Canal2005(props: CanalProps) {
             </div>
             <div className="c5-lado c5-lado--dir">
                 <Ventilador />
-                <Caneca />
                 <CelularNaMesa
                     naoLidos={torpedosNaoLidos}
                     chegando={celularChegando}
@@ -249,6 +248,7 @@ export default function Canal2005(props: CanalProps) {
                 />
             </div>
             <PeDoMonitor />
+            <Caneca />
 
             <div className="c5-monitor">
                 <PostIts />
