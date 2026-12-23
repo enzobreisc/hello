@@ -42,6 +42,54 @@
     ]
   },
   {
+    "id": "js-1-demanda-r1-rep",
+    "tarefa": "js-1",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "quadro",
+    "de": {
+      "id": "bia",
+      "nome": "Bia",
+      "papel": "tech lead",
+      "cor": "#F28E8E"
+    },
+    "corpo": "Onze pedidos por palavra é o que vimos no log. Pegue o card, e o PR pequeno é com você.",
+    "hora": "seg, 29 de junho",
+    "respondeA": "js-1-demanda-r1"
+  },
+  {
+    "id": "js-1-demanda-r2-rep",
+    "tarefa": "js-1",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "quadro",
+    "de": {
+      "id": "bia",
+      "nome": "Bia",
+      "papel": "tech lead",
+      "cor": "#F28E8E"
+    },
+    "corpo": "Pequeno do jeito certo: uma função, um teste, nenhuma biblioteca. Se crescer, a gente conversa.",
+    "hora": "seg, 29 de junho",
+    "respondeA": "js-1-demanda-r2"
+  },
+  {
+    "id": "js-1-demanda-r3-rep",
+    "tarefa": "js-1",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "quadro",
+    "de": {
+      "id": "bia",
+      "nome": "Bia",
+      "papel": "tech lead",
+      "cor": "#F28E8E"
+    },
+    "corpo": "É isso. Cada letra nova adia a anterior. Só o último pedido chega ao servidor.",
+    "hora": "seg, 29 de junho",
+    "respondeA": "js-1-demanda-r3"
+  },
+  {
     "id": "js-1-e1",
     "tarefa": "js-1",
     "etapa": 1,
@@ -167,5 +215,53 @@
         "tom": "caloroso"
       }
     ]
+  },
+  {
+    "id": "js-1-fim-r1",
+    "tarefa": "js-1",
+    "etapa": null,
+    "tipo": "elogio",
+    "canal": "chat",
+    "de": {
+      "id": "bia",
+      "nome": "Bia",
+      "papel": "tech lead",
+      "cor": "#F28E8E"
+    },
+    "corpo": "Pegou agora, e o servidor agradeceu. Primeira vez que o log fica em paz numa segunda.",
+    "hora": "17:59",
+    "respondeA": "js-1-demanda-r1"
+  },
+  {
+    "id": "js-1-fim-r2",
+    "tarefa": "js-1",
+    "etapa": null,
+    "tipo": "elogio",
+    "canal": "chat",
+    "de": {
+      "id": "bia",
+      "nome": "Bia",
+      "papel": "tech lead",
+      "cor": "#F28E8E"
+    },
+    "corpo": "Pequeno do jeito certo, como você viu. A Carol quer saber se dá para fazer a próxima campanha caber num PR assim.",
+    "hora": "18:00",
+    "respondeA": "js-1-demanda-r2"
+  },
+  {
+    "id": "js-1-fim-r3",
+    "tarefa": "js-1",
+    "etapa": null,
+    "tipo": "elogio",
+    "canal": "chat",
+    "de": {
+      "id": "bia",
+      "nome": "Bia",
+      "papel": "tech lead",
+      "cor": "#F28E8E"
+    },
+    "corpo": "Cada letra adia a anterior, exatamente. Guardei a sua pergunta no card, que o Leo ia fazer a mesma.",
+    "hora": "18:01",
+    "respondeA": "js-1-demanda-r3"
   }
 ]

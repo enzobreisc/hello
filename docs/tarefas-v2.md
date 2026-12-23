@@ -47,7 +47,7 @@ Este arquivo explica as decisões por trás de `docs/tarefas.v2.json`, de `docs/
 | md-2 | Três falhas no diff | Achar as três falhas → Precisão e conserto → Segundo diff, com iscas | 10 (3+4+3) |
 | md-3 | Ferramentas e custo | Fechar as ferramentas → Limites e orçamento → Fechaduras que resistem | 10 (3+4+3) |
 | md-4 | Injeção e avaliação | Bloquear o comentário → O mesmo ataque, outras roupas → Avaliação que não dorme | 10 (3+4+3) |
-| md-5 | Desafio: a entrega das 18:00 (chefe) | Cinco seções que se encaixam → Imprevistos do cenário → A corrida completa | 10 (3+4+3) |
+| md-5 | Desafio: a entrega das 18:00 (chefe) | Quatro seções que se encaixam → Imprevistos do cenário → A corrida completa | 10 (3+4+3) |
 
 ## Como cada tarefa é montada
 

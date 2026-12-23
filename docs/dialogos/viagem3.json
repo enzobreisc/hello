@@ -4,7 +4,7 @@
   "versao_esquema": 2,
   "de_ano": 2000,
   "para_ano": 2005,
-  "local": "Loja virtual de utensílios domésticos, escritório nos fundos de um galpão, novembro de 2005",
+  "local": "Loja virtual de utensílios domésticos, escritório nos fundos de um galpão, maio de 2005",
   "ambientacao": {
     "visual": "Escritório apertado com prateleiras de caixas de panela, monitor de tubo ao lado de uma tela plana nova, cabos soltos, café em copo de plástico e um pôster do pinguim do Linux colado atrás da porta.",
     "sonora": "Ventilador de teto, vibração de celular na mesa, atendente falando ao telefone, impressora matricial ao fundo."
@@ -18,7 +18,7 @@
   },
   "fase_origem": 3,
   "referencia_tarefa": [
-    "php-4"
+    "php-5"
   ],
   "missao": {
     "titulo": "Modelar pedidos, clientes e itens sem mexer no preço pago",
@@ -102,13 +102,13 @@
       "cena": "saida",
       "falante": "hello",
       "emocao": "animado",
-      "texto": "achei: com ' OR '1'='1 no campo, a busca mostrava os pedidos de todo mundo. a aspa fecha o texto e o resto vira comando!",
+      "texto": "achei: o portal inteiro de pé, seis portas numa página só, tudo trancado. o ataque de teste do tico só conseguiu ser ele mesmo!",
       "acao": "Letrinhas minúsculas em tom de descoberta.",
       "efeito": {
         "tipo": "interjeicao",
         "valor": "!!"
       },
-      "ref_tarefa": "php-4",
+      "ref_tarefa": "php-5",
       "vai_para": "s03"
     },
     {
@@ -208,7 +208,7 @@
       "cena": "chegada",
       "falante": "narracao",
       "emocao": "neutro",
-      "texto": "Novembro de 2005. Seu primeiro emprego, numa loja virtual de utensílios. O celular vibra: \"SISTEMA PARADO. CLIENTE LIGANDO. VENHA.\"",
+      "texto": "Maio de 2005. Seu primeiro emprego, numa loja virtual de utensílios. O celular vibra: \"SISTEMA PARADO. CLIENTE LIGANDO. VENHA.\"",
       "efeito": {
         "tipo": "som",
         "valor": "vibração de celular em mesa de fórmica; ventilador de teto"

@@ -25,9 +25,9 @@ ARQUIVOS = {
     "abertura": dict(tipo="abertura", de=1984, para=1985, ref=[], gancho="asm-1", fase_origem=0),
     "viagem1": dict(tipo="viagem", de=1985, para=1989, ref=["asm-4"], gancho="c-1", fase_origem=1),
     "viagem2": dict(tipo="viagem", de=1989, para=2000, ref=["c-4"], gancho="php-1", fase_origem=2),
-    "viagem3": dict(tipo="viagem", de=2000, para=2005, ref=["php-4"], gancho="sql-1", fase_origem=3),
-    "viagem4": dict(tipo="viagem", de=2005, para=2015, ref=["sql-4"], gancho="js-1", fase_origem=4),
-    "viagem5": dict(tipo="viagem", de=2015, para=2026, ref=["js-4"], gancho="md-1", fase_origem=5),
+    "viagem3": dict(tipo="viagem", de=2000, para=2005, ref=["php-5"], gancho="sql-1", fase_origem=3),
+    "viagem4": dict(tipo="viagem", de=2005, para=2015, ref=["sql-5"], gancho="js-1", fase_origem=4),
+    "viagem5": dict(tipo="viagem", de=2015, para=2026, ref=["js-5"], gancho="md-1", fase_origem=5),
     "final": dict(tipo="final", de=2026, para=2026, ref=["md-5"], gancho=None, fase_origem=6),
     # Pontes da versão 1 (Assembly, SQL e Agentes de IA): pulam as épocas em obras (C, PHP, JavaScript).
     "ponte_asm_sql": dict(tipo="ponte", de=1985, para=2005, ref=["asm-5"], gancho="sql-1", fase_origem=1,

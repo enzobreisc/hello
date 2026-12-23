@@ -10,21 +10,21 @@
     "sonora": "Teclado mecânico, máquina de café, fone vazando música, conversa abafada de reunião em pé."
   },
   "saida": {
-    "local": "Escritório da loja virtual, véspera de Natal de 2005",
+    "local": "Escritório da loja virtual, domingo, 12 de junho de 2005, Dia dos Namorados",
     "ambientacao": {
-      "visual": "Escritório apertado com caixas de panela, tela plana, impressora matricial e guirlanda de Natal torta pendurada na janela.",
-      "sonora": "Impressora matricial, rádio com música de Natal, ventilador de teto."
+      "visual": "Escritório apertado com caixas de panela, tela plana, impressora matricial e um balão de coração murcho pendurado na janela.",
+      "sonora": "Impressora matricial, rádio com música romântica baixinha, ventilador de teto."
     }
   },
   "fase_origem": 4,
   "referencia_tarefa": [
-    "sql-4"
+    "sql-5"
   ],
   "missao": {
     "titulo": "Debounce do zero",
     "briefing_no": "c19",
     "recompensa": {
-      "texto": "A panela de pressão do litígio, com o nome do jogador gravado na tampa.",
+      "texto": "Um boleto emoldurado, com a frase 'pago uma só vez'.",
       "no": "s09"
     }
   },
@@ -76,7 +76,7 @@
       "id": "leo",
       "nome": "Leo",
       "papel": "Dev front-end que só fala em framework novo",
-      "cor": "#B79CFF",
+      "cor": "#7AD0E0",
       "humor_padrao": "empolgado",
       "voz": "Entusiasmado, vive do que saiu ontem. Defende a cadeira ergonômica com o mesmo fervor.",
       "bordao": "Já viu esse framework novo?",
@@ -90,10 +90,10 @@
       "cena": "saida",
       "falante": "narracao",
       "emocao": "neutro",
-      "texto": "Véspera de Natal de 2005. A loja vendeu a última panela de pressão duas vezes, para duas pessoas.",
+      "texto": "Domingo, 12 de junho de 2005, Dia dos Namorados. A liquidação acabou, e a loja ficou com caixas de papelão e boletos por todo lado.",
       "efeito": {
         "tipo": "som",
-        "valor": "impressora matricial cuspindo duas notas iguais"
+        "valor": "impressora matricial cuspindo boletos"
       },
       "vai_para": "s02"
     },
@@ -102,8 +102,8 @@
       "cena": "saida",
       "falante": "marlene",
       "emocao": "panico",
-      "texto": "Duas freguesas, uma panela, dois pagamentos confirmados! Meu bem, nem no balcão isso aconteceu!",
-      "acao": "Segura uma panela em cada mão.",
+      "texto": "Vinte pagamentos no mesmo boleto e só um passou! Meu bem, nem no balcão isso aconteceu!",
+      "acao": "Segura um boleto em cada mão.",
       "efeito": {
         "tipo": "tremer",
         "valor": "a sala inteira"
@@ -115,12 +115,12 @@
       "cena": "saida",
       "falante": "hello",
       "emocao": "animado",
-      "texto": "achei: as duas vendas liam estoque 1 ao mesmo tempo e as duas tiravam 1. a saída é trancar a linha: SELECT ... FOR UPDATE, numa transação.",
+      "texto": "achei: o relatório contava dinheiro em dobro porque juntava listas de tamanhos diferentes. agora cada fato é contado uma vez, e o boleto paga uma só vez.",
       "efeito": {
         "tipo": "interjeicao",
         "valor": "!"
       },
-      "ref_tarefa": "sql-4",
+      "ref_tarefa": "sql-5",
       "vai_para": "s04"
     },
     {
@@ -128,7 +128,7 @@
       "cena": "saida",
       "falante": "gustavo",
       "emocao": "animado",
-      "texto": "Em Linux isso era um comando. Em SQL é uma cláusula. Evoluí!",
+      "texto": "Em Linux isso era um comando. Em SQL é uma conta que fecha. Evoluí!",
       "acao": "Ergue o copo de café como troféu.",
       "vai_para": "s09"
     },
@@ -137,11 +137,11 @@
       "cena": "saida",
       "falante": "marlene",
       "emocao": "orgulhoso",
-      "texto": "Leve esta panela, a que foi vendida duas vezes. Mandei gravar o seu nome na tampa.",
-      "acao": "Entrega a panela com as duas mãos.",
+      "texto": "Leve este boleto quitado, emoldurado. Está escrito 'pago uma só vez'.",
+      "acao": "Entrega a moldura com as duas mãos.",
       "efeito": {
         "tipo": "objeto",
-        "valor": "panela de pressão com o nome gravado na tampa"
+        "valor": "boleto emoldurado, carimbo de pago"
       },
       "vai_para": "s12"
     },
@@ -150,10 +150,10 @@
       "cena": "saida",
       "falante": "narracao",
       "emocao": "neutro",
-      "texto": "Dez anos passam numa tampa de panela: o celular de teclinha vira tela de vidro, a loja vira aplicativo, o balcão vira mesa de coworking.",
+      "texto": "Dez anos passam numa moldura de boleto: o celular de teclinha vira tela de vidro, a loja vira aplicativo, o balcão vira mesa de coworking.",
       "efeito": {
         "tipo": "tela",
-        "valor": "fusão: panela vira caneca de café"
+        "valor": "fusão: moldura vira caneca de café"
       },
       "vai_para": "c01"
     },

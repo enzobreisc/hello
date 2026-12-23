@@ -43,6 +43,54 @@
     ]
   },
   {
+    "id": "c-2-demanda-r1-rep",
+    "tarefa": "c-2",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "memorando",
+    "de": {
+      "id": "orestes",
+      "nome": "Seu Orestes",
+      "papel": "chefe do CPD do banco",
+      "cor": "#D6A15E"
+    },
+    "corpo": "Recebido, então. Saiu hoje ou não saiu. Cartão a gente separava em dois maços e conferia na mão.\n\nOrestes, CPD",
+    "hora": "seg, 18 de dezembro",
+    "respondeA": "c-2-demanda-r1"
+  },
+  {
+    "id": "c-2-demanda-r2-rep",
+    "tarefa": "c-2",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "memorando",
+    "de": {
+      "id": "orestes",
+      "nome": "Seu Orestes",
+      "papel": "chefe do CPD do banco",
+      "cor": "#D6A15E"
+    },
+    "corpo": "Muda. Cada bairro traz o seu total, e o fiscal confere um por um. Pergunte antes de supor.\n\nOrestes, CPD",
+    "hora": "seg, 18 de dezembro",
+    "respondeA": "c-2-demanda-r2"
+  },
+  {
+    "id": "c-2-demanda-r3-rep",
+    "tarefa": "c-2",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "memorando",
+    "de": {
+      "id": "orestes",
+      "nome": "Seu Orestes",
+      "papel": "chefe do CPD do banco",
+      "cor": "#D6A15E"
+    },
+    "corpo": "Conferir com a Vânia é metade da conferência. A outra metade é o fiscal, e ele não conversa.\n\nOrestes, CPD",
+    "hora": "seg, 18 de dezembro",
+    "respondeA": "c-2-demanda-r3"
+  },
+  {
     "id": "c-2-e1",
     "tarefa": "c-2",
     "etapa": 1,
@@ -175,5 +223,53 @@
         "tom": "caloroso"
       }
     ]
+  },
+  {
+    "id": "c-2-fim-r1",
+    "tarefa": "c-2",
+    "etapa": null,
+    "tipo": "elogio",
+    "canal": "bbs",
+    "de": {
+      "id": "beto",
+      "nome": "Beto",
+      "papel": "colega de laboratório",
+      "cor": "#E6A0E0"
+    },
+    "corpo": "P.S. Você disse \"sai hoje\" e saiu hoje. Eu juro que larguei o Pascal por uma tarde para montar a lista de teste. Não repita isso.\n— Beto",
+    "hora": "17:03",
+    "respondeA": "c-2-demanda-r1"
+  },
+  {
+    "id": "c-2-fim-r2",
+    "tarefa": "c-2",
+    "etapa": null,
+    "tipo": "elogio",
+    "canal": "bbs",
+    "de": {
+      "id": "beto",
+      "nome": "Beto",
+      "papel": "colega de laboratório",
+      "cor": "#E6A0E0"
+    },
+    "corpo": "P.S. Perguntei ao fiscal se o alvo muda de bairro. Muda. Eu não ia saber, e você perguntou antes. Anotei.\n— Beto",
+    "hora": "17:04",
+    "respondeA": "c-2-demanda-r2"
+  },
+  {
+    "id": "c-2-fim-r3",
+    "tarefa": "c-2",
+    "etapa": null,
+    "tipo": "elogio",
+    "canal": "bbs",
+    "de": {
+      "id": "beto",
+      "nome": "Beto",
+      "papel": "colega de laboratório",
+      "cor": "#E6A0E0"
+    },
+    "corpo": "P.S. A Vânia disse que você ia conferir com ela antes de mandar. Eu conferi com ninguém, e deu certo do mesmo jeito. Não conta pra ela.\n— Beto",
+    "hora": "17:05",
+    "respondeA": "c-2-demanda-r3"
   }
 ]

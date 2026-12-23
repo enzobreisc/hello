@@ -43,6 +43,54 @@
     ]
   },
   {
+    "id": "c-1-demanda-r1-rep",
+    "tarefa": "c-1",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "memorando",
+    "de": {
+      "id": "orestes",
+      "nome": "Seu Orestes",
+      "papel": "chefe do CPD do banco",
+      "cor": "#D6A15E"
+    },
+    "corpo": "Recebido é palavra de cartório. Gostei. Comece pelo incluir() e não saia dele até o vetor crescer sem reclamar.\n\nOrestes, CPD",
+    "hora": "seg, 6 de novembro",
+    "respondeA": "c-1-demanda-r1"
+  },
+  {
+    "id": "c-1-demanda-r2-rep",
+    "tarefa": "c-1",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "memorando",
+    "de": {
+      "id": "orestes",
+      "nome": "Seu Orestes",
+      "papel": "chefe do CPD do banco",
+      "cor": "#D6A15E"
+    },
+    "corpo": "Ninguém sabe, e esse é o defeito do problema. Calcule para mais e esteja errado: boletim não se conta antes, como cartão se contava.\n\nOrestes, CPD",
+    "hora": "seg, 6 de novembro",
+    "respondeA": "c-1-demanda-r2"
+  },
+  {
+    "id": "c-1-demanda-r3-rep",
+    "tarefa": "c-1",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "memorando",
+    "de": {
+      "id": "orestes",
+      "nome": "Seu Orestes",
+      "papel": "chefe do CPD do banco",
+      "cor": "#D6A15E"
+    },
+    "corpo": "Cartão não crescia, mas também nunca dava erro de memória. Quero o vetor que cresça sem reclamar.\n\nOrestes, CPD",
+    "hora": "seg, 6 de novembro",
+    "respondeA": "c-1-demanda-r3"
+  },
+  {
     "id": "c-1-e1",
     "tarefa": "c-1",
     "etapa": 1,
@@ -175,5 +223,53 @@
         "tom": "caloroso"
       }
     ]
+  },
+  {
+    "id": "c-1-fim-r1",
+    "tarefa": "c-1",
+    "etapa": null,
+    "tipo": "elogio",
+    "canal": "bilhete",
+    "de": {
+      "id": "vania",
+      "nome": "Vânia",
+      "papel": "monitora do laboratório, mentora",
+      "cor": "#A8D8B9"
+    },
+    "corpo": "P.S. O Seu Orestes disse que você respondeu \"Recebido\" como quem assina protocolo. Ele ficou contente. Eu teria perguntado mais, mas funcionou.\n— V.",
+    "hora": "16:11",
+    "respondeA": "c-1-demanda-r1"
+  },
+  {
+    "id": "c-1-fim-r2",
+    "tarefa": "c-1",
+    "etapa": null,
+    "tipo": "elogio",
+    "canal": "bilhete",
+    "de": {
+      "id": "vania",
+      "nome": "Vânia",
+      "papel": "monitora do laboratório, mentora",
+      "cor": "#A8D8B9"
+    },
+    "corpo": "P.S. Ele não soube dizer quantos boletins vêm, e você perguntou mesmo assim. Quem pergunta o que ninguém sabe acaba escrevendo código que não depende da resposta.\n— V.",
+    "hora": "16:12",
+    "respondeA": "c-1-demanda-r2"
+  },
+  {
+    "id": "c-1-fim-r3",
+    "tarefa": "c-1",
+    "etapa": null,
+    "tipo": "elogio",
+    "canal": "bilhete",
+    "de": {
+      "id": "vania",
+      "nome": "Vânia",
+      "papel": "monitora do laboratório, mentora",
+      "cor": "#A8D8B9"
+    },
+    "corpo": "P.S. O Seu Orestes riu da história do cartão. Foi a primeira vez que eu vi. Anote a data no caderno do laboratório.\n— V.",
+    "hora": "16:13",
+    "respondeA": "c-1-demanda-r3"
   }
 ]

@@ -108,8 +108,7 @@ ELENCO = {
     ],
 }
 
-# 2015 (versão 2). A cor do Leo é a de docs/dialogos/viagem5.json; viagem4.json ainda usa #B79CFF, que é o roxo
-# do Hello de 2026 (ver DIVERGENCIAS_DE_COR e docs/historia.md, seção 12).
+# 2015 (versão 2). A cor do Leo é a de docs/dialogos/viagem4.json e viagem5.json; #B79CFF é o roxo do Hello de 2026.
 ELENCO[2015] = [
     R("bia", "Bia", "tech lead", "#F28E8E"),
     R("leo", "Leo", "dev front-end", "#7AD0E0"),
@@ -117,8 +116,8 @@ ELENCO[2015] = [
     R("armando", "Seu Armando", "dev sênior, mentor", "#A5D67B"),
     R("hello", "Hello", "o PC, bot do chat", "#FFD84A"),
 ]
-# (arquivo de docs/dialogos, id): cor que diverge do elenco e está registrada como divergência conhecida.
-DIVERGENCIAS_DE_COR = {("viagem4.json", "leo"): "#B79CFF"}
+# (arquivo de docs/dialogos, id): cor que diverge do elenco e está registrada como divergência conhecida (nenhuma hoje).
+DIVERGENCIAS_DE_COR = {}
 
 # Âncoras: trechos que o `pedido` precisa trazer (enunciado e testes de docs/tarefas.v2.json).
 # Chave (tarefa, etapa); etapa None é a demanda.

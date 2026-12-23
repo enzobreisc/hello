@@ -43,6 +43,54 @@
     ]
   },
   {
+    "id": "c-5-demanda-r1-rep",
+    "tarefa": "c-5",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "fax",
+    "de": {
+      "id": "orestes",
+      "nome": "Seu Orestes",
+      "papel": "chefe do CPD do banco",
+      "cor": "#D6A15E"
+    },
+    "corpo": "URGENTE é palavra de fax. Antes do recesso, então. Reveja os testes das quatro peças antes de juntar.\n\nOrestes, CPD",
+    "hora": "qui, 21 de dezembro",
+    "respondeA": "c-5-demanda-r1"
+  },
+  {
+    "id": "c-5-demanda-r2-rep",
+    "tarefa": "c-5",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "fax",
+    "de": {
+      "id": "orestes",
+      "nome": "Seu Orestes",
+      "papel": "chefe do CPD do banco",
+      "cor": "#D6A15E"
+    },
+    "corpo": "Rever é o certo. Junte só o que você já viu funcionar. O juiz não conversa com quem corre.\n\nOrestes, CPD",
+    "hora": "qui, 21 de dezembro",
+    "respondeA": "c-5-demanda-r2"
+  },
+  {
+    "id": "c-5-demanda-r3-rep",
+    "tarefa": "c-5",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "fax",
+    "de": {
+      "id": "orestes",
+      "nome": "Seu Orestes",
+      "papel": "chefe do CPD do banco",
+      "cor": "#D6A15E"
+    },
+    "corpo": "Em disquete na gaveta da Vânia, na pasta dos cartões. Pergunte a ela como abrir sem trocar a etiqueta.\n\nOrestes, CPD",
+    "hora": "qui, 21 de dezembro",
+    "respondeA": "c-5-demanda-r3"
+  },
+  {
     "id": "c-5-e1",
     "tarefa": "c-5",
     "etapa": 1,
@@ -181,5 +229,53 @@
         "tom": "humilde"
       }
     ]
+  },
+  {
+    "id": "c-5-fim-r1",
+    "tarefa": "c-5",
+    "etapa": null,
+    "tipo": "elogio",
+    "canal": "bilhete",
+    "de": {
+      "id": "vania",
+      "nome": "Vânia",
+      "papel": "monitora do laboratório, mentora",
+      "cor": "#A8D8B9"
+    },
+    "corpo": "P.S. Antes do recesso, você disse. O Seu Orestes riscou a data no calendário do laboratório com caneta vermelha. Não está nada nervoso.\n— V.",
+    "hora": "19:31",
+    "respondeA": "c-5-demanda-r1"
+  },
+  {
+    "id": "c-5-fim-r2",
+    "tarefa": "c-5",
+    "etapa": null,
+    "tipo": "elogio",
+    "canal": "bilhete",
+    "de": {
+      "id": "vania",
+      "nome": "Vânia",
+      "papel": "monitora do laboratório, mentora",
+      "cor": "#A8D8B9"
+    },
+    "corpo": "P.S. Você disse que ia rever as quatro peças. Eu vi o caderno aberto na mesa. Dá para notar quando alguém revê de verdade.\n— V.",
+    "hora": "19:32",
+    "respondeA": "c-5-demanda-r2"
+  },
+  {
+    "id": "c-5-fim-r3",
+    "tarefa": "c-5",
+    "etapa": null,
+    "tipo": "elogio",
+    "canal": "bilhete",
+    "de": {
+      "id": "vania",
+      "nome": "Vânia",
+      "papel": "monitora do laboratório, mentora",
+      "cor": "#A8D8B9"
+    },
+    "corpo": "P.S. Os boletins guardados estão num disquete na minha gaveta. Eu devia ter avisado. Fica a resposta para a próxima.\n— V.",
+    "hora": "19:33",
+    "respondeA": "c-5-demanda-r3"
   }
 ]

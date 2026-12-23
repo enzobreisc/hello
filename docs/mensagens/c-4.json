@@ -43,6 +43,54 @@
     ]
   },
   {
+    "id": "c-4-demanda-r1-rep",
+    "tarefa": "c-4",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "fax",
+    "de": {
+      "id": "orestes",
+      "nome": "Seu Orestes",
+      "papel": "chefe do CPD do banco",
+      "cor": "#D6A15E"
+    },
+    "corpo": "Madrugada, quando o laboratório já fechou e o fiscal dorme. É isso que torna o defeito difícil de achar.\n\nOrestes, CPD",
+    "hora": "qua, 20 de dezembro",
+    "respondeA": "c-4-demanda-r1"
+  },
+  {
+    "id": "c-4-demanda-r2-rep",
+    "tarefa": "c-4",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "fax",
+    "de": {
+      "id": "orestes",
+      "nome": "Seu Orestes",
+      "papel": "chefe do CPD do banco",
+      "cor": "#D6A15E"
+    },
+    "corpo": "Dois, diz a Vânia. Eu fico com um e meio. Ache os dois e eu mudo de ideia.\n\nOrestes, CPD",
+    "hora": "qua, 20 de dezembro",
+    "respondeA": "c-4-demanda-r2"
+  },
+  {
+    "id": "c-4-demanda-r3-rep",
+    "tarefa": "c-4",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "fax",
+    "de": {
+      "id": "orestes",
+      "nome": "Seu Orestes",
+      "papel": "chefe do CPD do banco",
+      "cor": "#D6A15E"
+    },
+    "corpo": "Apostou, e a Vânia anotou no caderno dela. Se estiver certo, o café é meu. Se não estiver, é da Vânia.\n\nOrestes, CPD",
+    "hora": "qua, 20 de dezembro",
+    "respondeA": "c-4-demanda-r3"
+  },
+  {
     "id": "c-4-e1",
     "tarefa": "c-4",
     "etapa": 1,
@@ -180,5 +228,53 @@
         "tom": "humilde"
       }
     ]
+  },
+  {
+    "id": "c-4-fim-r1",
+    "tarefa": "c-4",
+    "etapa": null,
+    "tipo": "elogio",
+    "canal": "bilhete",
+    "de": {
+      "id": "vania",
+      "nome": "Vânia",
+      "papel": "monitora do laboratório, mentora",
+      "cor": "#A8D8B9"
+    },
+    "corpo": "P.S. Apostei com o Beto que você ia perguntar a hora da trava. Ganhei o café.\n— V.",
+    "hora": "17:46",
+    "respondeA": "c-4-demanda-r1"
+  },
+  {
+    "id": "c-4-fim-r2",
+    "tarefa": "c-4",
+    "etapa": null,
+    "tipo": "elogio",
+    "canal": "bilhete",
+    "de": {
+      "id": "vania",
+      "nome": "Vânia",
+      "papel": "monitora do laboratório, mentora",
+      "cor": "#A8D8B9"
+    },
+    "corpo": "P.S. \"Recebido. Vou atrás dos dois.\" O Seu Orestes colou o recado na gaveta dos cartões. Defeito achado é coisa séria.\n— V.",
+    "hora": "17:47",
+    "respondeA": "c-4-demanda-r2"
+  },
+  {
+    "id": "c-4-fim-r3",
+    "tarefa": "c-4",
+    "etapa": null,
+    "tipo": "elogio",
+    "canal": "bilhete",
+    "de": {
+      "id": "vania",
+      "nome": "Vânia",
+      "papel": "monitora do laboratório, mentora",
+      "cor": "#A8D8B9"
+    },
+    "corpo": "P.S. O free na ordem errada era um dos dois, e você acertou. O outro estava escondido. Eu avisei que eram dois.\n— V.",
+    "hora": "17:48",
+    "respondeA": "c-4-demanda-r3"
   }
 ]

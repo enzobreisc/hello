@@ -43,6 +43,54 @@
     ]
   },
   {
+    "id": "c-3-demanda-r1-rep",
+    "tarefa": "c-3",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "fax",
+    "de": {
+      "id": "orestes",
+      "nome": "Seu Orestes",
+      "papel": "chefe do CPD do banco",
+      "cor": "#D6A15E"
+    },
+    "corpo": "Recebido. Só as setas, nenhum nó novo. O PC do cartório não perdoa quem copia.\n\nOrestes, CPD",
+    "hora": "ter, 19 de dezembro",
+    "respondeA": "c-3-demanda-r1"
+  },
+  {
+    "id": "c-3-demanda-r2-rep",
+    "tarefa": "c-3",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "fax",
+    "de": {
+      "id": "orestes",
+      "nome": "Seu Orestes",
+      "papel": "chefe do CPD do banco",
+      "cor": "#D6A15E"
+    },
+    "corpo": "Os 640K cabem os boletins de uma noite, com folga, se ninguém copiar a lista. Conte os nós, não os bytes.\n\nOrestes, CPD",
+    "hora": "ter, 19 de dezembro",
+    "respondeA": "c-3-demanda-r2"
+  },
+  {
+    "id": "c-3-demanda-r3-rep",
+    "tarefa": "c-3",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "fax",
+    "de": {
+      "id": "orestes",
+      "nome": "Seu Orestes",
+      "papel": "chefe do CPD do banco",
+      "cor": "#D6A15E"
+    },
+    "corpo": "Desenhar antes de mexer é o que a Vânia faz. Eu também fazia, com lápis, em cima do maço de cartões.\n\nOrestes, CPD",
+    "hora": "ter, 19 de dezembro",
+    "respondeA": "c-3-demanda-r3"
+  },
+  {
     "id": "c-3-e1",
     "tarefa": "c-3",
     "etapa": 1,
@@ -169,5 +217,53 @@
         "tom": "seco"
       }
     ]
+  },
+  {
+    "id": "c-3-fim-r1",
+    "tarefa": "c-3",
+    "etapa": null,
+    "tipo": "elogio",
+    "canal": "memorando",
+    "de": {
+      "id": "orestes",
+      "nome": "Seu Orestes",
+      "papel": "chefe do CPD do banco",
+      "cor": "#D6A15E"
+    },
+    "corpo": "P.S. Deixei um lápis na sua mesa do laboratório. Quem só mexe nas setas merece um lápis.\n\nOrestes, CPD",
+    "hora": "qua, 20 de dezembro",
+    "respondeA": "c-3-demanda-r1"
+  },
+  {
+    "id": "c-3-fim-r2",
+    "tarefa": "c-3",
+    "etapa": null,
+    "tipo": "elogio",
+    "canal": "memorando",
+    "de": {
+      "id": "orestes",
+      "nome": "Seu Orestes",
+      "papel": "chefe do CPD do banco",
+      "cor": "#D6A15E"
+    },
+    "corpo": "P.S. Cabem os boletins de uma noite, e sobra para um disquete de nada. A pergunta foi boa.\n\nOrestes, CPD",
+    "hora": "qua, 20 de dezembro",
+    "respondeA": "c-3-demanda-r2"
+  },
+  {
+    "id": "c-3-fim-r3",
+    "tarefa": "c-3",
+    "etapa": null,
+    "tipo": "elogio",
+    "canal": "memorando",
+    "de": {
+      "id": "orestes",
+      "nome": "Seu Orestes",
+      "papel": "chefe do CPD do banco",
+      "cor": "#D6A15E"
+    },
+    "corpo": "P.S. A Vânia confirmou que você desenhou a lista antes de mexer. Com lápis, como eu fazia. Isso é ofício.\n\nOrestes, CPD",
+    "hora": "qua, 20 de dezembro",
+    "respondeA": "c-3-demanda-r3"
   }
 ]

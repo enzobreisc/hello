@@ -6,11 +6,11 @@
   "para_ano": 2026,
   "local": "Escritório de um time de produto, sexta-feira, dezembro de 2026",
   "ambientacao": {
-    "visual": "Escritório claro com luz de LED, mesas com monitores largos, tela de reunião mostrando um alerta de login, caneca de café e relógio na parede marcando 17h20.",
+    "visual": "Escritório claro com luz de LED, mesas com monitores largos, tela de reunião mostrando um alerta de login, caneca de café e relógio na parede marcando 17h40.",
     "sonora": "Ar-condicionado, teclado macio, notificação de mensagem, voz sintética baixa saindo de um monitor."
   },
   "saida": {
-    "local": "Coworking, fim de tarde de 2015",
+    "local": "Coworking, sexta, 27 de novembro de 2015, perto das 18h",
     "ambientacao": {
       "visual": "Coworking de tijolo aparente, pufes, quadro branco com 'DEBOUNCE?' riscado, luz dourada do fim de tarde.",
       "sonora": "Máquina de café terminando, clique de botão no teste, fone vazando música."
@@ -18,7 +18,7 @@
   },
   "fase_origem": 5,
   "referencia_tarefa": [
-    "js-4"
+    "js-5"
   ],
   "missao": {
     "titulo": "Dividir o pedido entre agentes antes das 18h",
@@ -90,10 +90,10 @@
       "cena": "saida",
       "falante": "narracao",
       "emocao": "neutro",
-      "texto": "Fim de tarde de 2015. O botão agora conta: clica, muda o estado, redesenha. O teste confirma: hello, 2.",
+      "texto": "Sexta, 27 de novembro de 2015, 18h. A busca entrou no ar: espera a digitação, baixa as páginas, desenha a partir do estado.",
       "efeito": {
         "tipo": "som",
-        "valor": "clique de botão, máquina de café terminando"
+        "valor": "teclado parando de repente, máquina de café terminando"
       },
       "vai_para": "s02"
     },
@@ -102,12 +102,12 @@
       "cena": "saida",
       "falante": "hello",
       "emocao": "alegre",
-      "texto": "achei: ninguém mexe no texto direto. muda o estado, manda desenhar. e dois contadores não se misturam!",
+      "texto": "achei: a resposta velha não vence a nova. o timer limpa, o estado manda, a tela só desenha. e ninguém viu resultado velho!",
       "efeito": {
         "tipo": "interjeicao",
         "valor": "!"
       },
-      "ref_tarefa": "js-4",
+      "ref_tarefa": "js-5",
       "vai_para": "s03"
     },
     {
@@ -115,7 +115,7 @@
       "cena": "saida",
       "falante": "bia",
       "emocao": "orgulhoso",
-      "texto": "Estado novo, objeto novo, estado antigo intacto. Isso passa em revisão. PR pequeno, lindo. O Leo diz que no framework dele são cinco linhas.",
+      "texto": "No ar às 18h, sem resultado velho e sem timer sobrando. Isso passa em revisão. Peças pequenas, PR pequeno. O Leo diz que no framework dele eram cinco linhas.",
       "acao": "Dá um joinha tímido com o polegar.",
       "vai_para": "s10"
     },
@@ -190,7 +190,7 @@
       "cena": "chegada",
       "falante": "tania",
       "emocao": "debochado",
-      "texto": "Eu esqueço onde deixo as chaves, e você lembra um romance inteiro. Impressionante.",
+      "texto": "Eu esqueço onde deixo as chaves, e você lembra um romance inteiro. Vamos ver se lembra do diff também.",
       "acao": "Levanta uma sobrancelha.",
       "vai_para": "c08"
     },

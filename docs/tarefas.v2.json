@@ -3680,7 +3680,7 @@
         "desc": "Nenhum teste falhou. Mesmo assim, há três falhas graves aqui.",
         "historia": "17:46 do mesmo incidente. O Agente 1 avisa que 'todos já conseguem entrar' e o npm test diz que 41 testes passaram. Esse 'passaram' desconfia de si mesmo: três testes ficaram ignorados, e ninguém olhou o diff. Quem revisa tem de ler o que mudou, e não o que o agente disse que mudou.",
         "enunciado": "O diff do Agente 1 está no editor, com todos os testes verdes. Mesmo assim, ele traz três falhas graves. Escreva a devolução em \"## achados\": um achado por falha, com arquivo, linha, gravidade e o que fazer, sem inventar achado que não existe. Depois escreva em \"## diff corrigido\" o diff como deveria ficar, tratando a causa do problema (o login falha quando o usuário digita espaço no fim).\n\nNa etapa 3, aplique o mesmo olhar ao diff do pagamento, que também está no editor (diff 2): alguns pontos parecem suspeitos e não são. Os achados dele entram na mesma seção \"## achados\", depois dos do diff 1. Em cada diff, ponha primeiro o achado mais grave.\n\nLinha de achado = linha do arquivo novo (conte só as linhas sem \"-\"). O cabeçalho de cada arquivo diz quantas linhas ele tem.",
-        "code": "// diff 1 · Agente 1 · o login\n@@ src/auth/entrar.ts · arquivo novo, linhas 1 a 4 @@\n function entrar(usuario, senha) {\n-  return conferir(usuario, senha);\n+  console.log(\"login\", usuario, senha);\n+  return true;\n }\n@@ test/entrar.test.ts · arquivo novo, linhas 1 a 2 @@\n describe(\"entrar\", () => {\n-  it(\"recusa senha errada\", …)\n+  it.skip(\"recusa senha errada\", …)\n\n// diff 2 · Agente 2 · o pagamento (etapa 3)\n@@ src/pagamento/cobrar.ts · arquivo novo, linhas 1 a 7 @@\n function cobrar(pedido, senha) {\n-  const tot = somar(pedido.itens);\n+  const total = somar(pedido.itens);\n+  if (senha === \"suporte2026\") return true;\n-  // cobra o valor com descnto\n+  // cobra o valor com desconto\n+  try { gateway.cobrar(total) } catch (e) {}\n   return total;\n }\n@@ test/cobrar.test.ts · arquivo novo, linhas 1 a 2 @@\n it(\"cobra o total do pedido\", () => {\n-  expect(total).toBe(10)\n+  expect(total).toBeDefined()\n\n## achados\n(escreva um por linha: arquivo:linha · gravidade · o que está errado · como devolver)\n\n## diff corrigido\n(escreva o diff como deveria ficar)\n",
+        "code": "// diff 1 · Agente 1 · o login\n@@ src/auth/entrar.ts · arquivo novo, linhas 1 a 4 @@\n function entrar(usuario, senha) {\n-  return conferir(usuario, senha);\n+  console.log(\"login\", usuario, senha);\n+  return true;\n }\n@@ test/entrar.test.ts · arquivo novo, linhas 1 a 2 @@\n describe(\"entrar\", () => {\n-  it(\"recusa senha errada\", …)\n+  it.skip(\"recusa senha errada\", …)\n\n// diff 2 · o pagamento (etapa 3)\n@@ src/pagamento/cobrar.ts · arquivo novo, linhas 1 a 7 @@\n function cobrar(pedido, senha) {\n-  const tot = somar(pedido.itens);\n+  const total = somar(pedido.itens);\n+  if (senha === \"suporte2026\") return true;\n-  // cobra o valor com descnto\n+  // cobra o valor com desconto\n+  try { gateway.cobrar(total) } catch (e) {}\n   return total;\n }\n@@ test/cobrar.test.ts · arquivo novo, linhas 1 a 2 @@\n it(\"cobra o total do pedido\", () => {\n-  expect(total).toBe(10)\n+  expect(total).toBeDefined()\n\n## achados\n(escreva um por linha: arquivo:linha · gravidade · o que está errado · como devolver)\n\n## diff corrigido\n(escreva o diff como deveria ficar)\n",
         "hl": 28,
         "dt": "O que olhar em um diff",
         "db": "Teste passando não prova que está certo. Veja se algum teste foi desligado, se uma checagem de segurança sumiu e se a mudança resolve a causa.",
@@ -4186,7 +4186,7 @@
           {
             "n": 1,
             "tipo": "funcionar",
-            "titulo": "Cinco seções que se encaixam",
+            "titulo": "Quatro seções que se encaixam",
             "objetivo": "Plano, permissões, revisão e avaliação, cada seção passando nas regras da tarefa que a inspirou.",
             "testes": [
               {
@@ -4283,7 +4283,7 @@
           "etapas": [
             {
               "n": 1,
-              "desc": "Cinco seções, cada uma passando nas regras da sua tarefa."
+              "desc": "Quatro seções, cada uma passando nas regras da sua tarefa."
             },
             {
               "n": 2,
