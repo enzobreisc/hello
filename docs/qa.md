@@ -53,15 +53,19 @@ Passada completa da versão 1 (fases 1, 4 e 6) com os canais por época, as conv
 | Console e rede | Todas as sessões acima | Zero erros e zero 5xx. Só o 404 esperado de `/nada` |
 | Suíte | `tsc`, vitest (654), build (sem aviso), `composer test` com `HELLO_EXIGIR_DESCARTAVEL=1` e `DB_DESCARTAVEL_PORT=5432` (786), Pint e Larastan (`--memory-limit=1G`, 0 erros) | Passou |
 
-### A decidir (não mexi)
+### Decisões (fechamento da versão 1, 23 de dezembro de 2026)
 
-1. **(Resolvido, correção 13.) O aviso de 1985 ("Bilhete na mesa", "O telefone toca") não some sozinho** e fica no canto de cima, sobre o "0/5" e a primeira tarefa do caderno, até o jogador clicar em "Depois". É o desenho do bilhete, mas cobre uma ação. Os avisos das outras épocas também ficam no canto de cima, sobre a lista de tarefas, só que somem sozinhos.
-2. **"Ir direto para uma época" numa conta nova** abre a fase 4 pela chegada, que começa com o ofício de encerramento de 1985 ("Fica encerrado o serviço…") de uma fase que o jogador não jogou.
-3. **A última fala do final** ("Seis PCs depois, o arquivo ainda se chama hello.") fica sobre um palco vazio, depois dos cartões "Quem foi". Mesmo caso do último passo da ponte asm→sql.
-4. **A solução completa fecha as três etapas num envio só.** Quem já sabe a resposta não vê as mensagens de etapa 2 e 3, que escalam o pedido na mesa.
-5. **A doc de ajuda da `md-4`** (campo `de`) traz parte da resposta: o bloco de avaliação com "repetir: 3 vezes cada caso" e "quando: a cada mudança de modelo ou de instrução".
-6. **Pista em tarefa já concluída** ainda aparece, com "Liberar (−10)". Não desconta nada (os pontos são calculados ao concluir), mas o rótulo dá a entender que sim.
-7. **O ranking local tem jogadores com 15 tarefas e 0 ponto**, dados antigos do banco compartilhado, de antes dos pontos. Não é da versão de agora, mas aparece no topo da lista.
+O critério foi o mais seguro e o mais coerente com o `CLAUDE.md`: proteger o jogador de perder pontos ou de ver conteúdo fora de ordem, não apagar dado que não é de teste e não mexer no conteúdo das tarefas sem necessidade.
+
+1. **Aviso de 1985 sobre o caderno.** Resolvido na correção 13: todo aviso da página sai em 6 s.
+2. **"Ir direto para uma época" mostrava a despedida de 1985.** Decidido: a chegada só traz o lado de lá da ponte para quem concluiu a fase anterior. Por quê: o ofício de encerramento fala de um trabalho que a pessoa não fez. Quem pula começa pelas mensagens da época nova. Teste em `MesaTest`.
+3. **Palco vazio no fim do final e da ponte asm→sql.** Tratado com o cartão da ENZ-176 (ver a seção do fechamento).
+4. **A solução completa fecha as três etapas num envio só.** Decidido: fica assim. Por quê: o corretor avalia o código, e recusar um código certo só para mostrar as mensagens das etapas 2 e 3 seria punir quem sabe. As mensagens continuam chegando, todas de uma vez, no fechamento.
+5. **O exemplo da doc da `md-4` traz parte da resposta.** Decidido: fica. Por quê: o exemplo ensina o formato, como em todas as tarefas, e as duas linhas ("repetir: 3 vezes…", "quando: a cada mudança…") repetem o que o texto da doc já diz em português. Os quatro casos que a tarefa cobra (comentário, nome de arquivo, resultado de ferramenta, comentário legítimo) não aparecem, e nenhum teste escondido vai ao navegador.
+6. **Pista em tarefa concluída.** Decidido: some. A tela não oferece pista nova depois do fim (as abertas ficam para reler), e o servidor recusa com 422 `concluida`. Por quê: o rótulo "Liberar (−10)" prometia um desconto, e qualquer recálculo futuro de pontos cobraria uma pista inútil. Testes em `ModosTest` e `pecas.test.tsx`.
+7. **Jogadores antigos com 15 tarefas e 0 ponto no ranking local.** Decidido: não apagar. Por quê: são dados do banco `hello` do servidor da porta 8000, e a regra só permite apagar contas de teste `@exemplo.com`. Em produção o banco começa limpo, e os pontos já são gravados a cada tarefa concluída.
+8. **Tela final fala de seis máquinas, ponte sql→md fala de três épocas estáveis** (seção de 22 de dezembro). Decidido: fica. É o tom da versão 1 ("obras", "versão 2, em breve").
+9. **Páginas de erro mostram "Sem jogador"** (seção de 22 de dezembro). Decidido: fica. Por quê: a página de erro não carrega sessão nem banco de propósito, para não depender do que pode ter falhado. O rótulo não dá acesso a nada.
 
 ### Para testar à mão
 
