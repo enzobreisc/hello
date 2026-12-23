@@ -1,5 +1,7 @@
 import type { PalcoProps } from '../palco';
-import Escritorio2026, { type EstadoDeAgente } from '../viagem5/Escritorio2026';
+import Escritorio2026, { DevDe2026, type EstadoDeAgente } from '../viagem5/Escritorio2026';
+import { LUGARES_2026 } from '../ponte_sql_md/Palco';
+import type { Lugares } from '../comum/conversa';
 import { FOCOS_2026 } from '../viagem5/Palco';
 import Camadas, { RotulosDasCamadas } from './Camadas';
 import Estagio, { useAlvos, type Foco } from '../comum/Estagio';
@@ -10,12 +12,20 @@ import './final.css';
 import Ida from './Ida';
 import Molduras from './Molduras';
 import { Cracha } from './objetos';
+import { BoletoNaParede, CrachaPendurado, FolhaExiste } from '../comum/extras';
 import { Conversa2026, Prompt, Recado, Testes, Ticket } from './telas';
 
 const FOCOS: Record<string, Foco> = {
     ...FOCOS_2026,
     estante: { x: 610, y: 150, s: 1.6 },
     molduras: { x: 610, y: 150, s: 1.6 },
+};
+
+/** No fim do dia, a Lia senta perto da janela, mais baixa que os adultos; a Tânia, se voltar, fica do outro lado. */
+const LUGARES_FINAL: Lugares = {
+    ...LUGARES_2026,
+    esquerda: { x: 235, y: 602, altura: 320 },
+    preferidos: { lia: 'esquerda', tania: 'direita', caio: 'direita' },
 };
 
 /** Recados c15 a c19: quem fala e de que época é a faixa. */
@@ -49,8 +59,11 @@ function Saida({ evento, reduzir }: { evento: PalcoProps['evento']; reduzir: boo
             focos={FOCOS}
             objetos={{ cracha: <Cracha /> }}
             ambiente="ar"
+            lugares={LUGARES_2026}
+            frente={<DevDe2026 alvo={alvos.alvo} />}
         >
             <Escritorio2026
+                devNaFrente
                 alvo={alvos.alvo}
                 helloFala={r.falante === 'hello'}
                 minutos={17 * 60 + 50 + Math.min(7, n)}
@@ -58,6 +71,7 @@ function Saida({ evento, reduzir }: { evento: PalcoProps['evento']; reduzir: boo
                 reuniao={noAr ? 'no-ar' : 'parou'}
                 agentes={['aprovado', 'aprovado', 'aprovado', revisor]}
                 monitor={n >= 5 ? <Testes alvo={alvos.alvo} noAr={noAr} /> : <Ticket bloqueado={n >= 4} />}
+                extras={n >= 11 ? <CrachaPendurado x={990} y={200} /> : null}
             />
         </Estagio>
     );
@@ -95,15 +109,19 @@ function Chegada({ evento, reduzir, calmo }: { evento: PalcoProps['evento']; red
             ambiente="ar"
             calmo={calmo}
             apagar={fim ? '#2B2740' : null}
+            lugares={LUGARES_FINAL}
+            frente={<DevDe2026 alvo={alvos.alvo} />}
         >
             <Escritorio2026
+                devNaFrente
                 alvo={alvos.alvo}
                 helloFala={r.falante === 'hello'}
                 minutos={18 * 60 + 30 + Math.floor(Math.max(0, n - 1) / 3)}
                 luz="por-do-sol"
                 reuniao="desligada"
                 agentes={['aprovado', 'aprovado', 'aprovado', 'aprovado']}
-                lia
+                // a Lia é retrato da conversa (LUGARES_FINAL), não figura do cenário
+                lia={calmo}
                 estante={<Molduras acender={n === 1 || calmo} chave={r.chave} destaque={falando !== null ? falando : null} />}
                 camadas={
                     <g style={{ opacity: camadasVisiveis ? 1 : 0, transition: `opacity ${reduzir ? 1 : 2.4}s ease` }}>
@@ -111,6 +129,14 @@ function Chegada({ evento, reduzir, calmo }: { evento: PalcoProps['evento']; red
                     </g>
                 }
                 monitor={monitor}
+                extras={
+                    /* as três recompensas da versão 1, na parede do fim do dia */
+                    <>
+                        <FolhaExiste x={1066} y={292} />
+                        <BoletoNaParede x={1140} y={300} escala={0.62} />
+                        <CrachaPendurado x={1236} y={286} />
+                    </>
+                }
             />
             <g style={{ opacity: camadasVisiveis ? 1 : 0, transition: `opacity ${reduzir ? 1 : 2.4}s ease` }}>
                 {quantas > 0 && <RotulosDasCamadas quantas={quantas} />}

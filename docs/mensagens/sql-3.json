@@ -41,6 +41,54 @@
     ]
   },
   {
+    "id": "sql-3-demanda-r1-rep",
+    "tarefa": "sql-3",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "mensageiro",
+    "de": {
+      "id": "marlene",
+      "nome": "Dona Marlene",
+      "papel": "dona da loja, chefe",
+      "cor": "#7CCB8A"
+    },
+    "corpo": "Marlene diz:\nvocê já viu?? então eu fico quieta\nmentira, não fico. conserta logo!",
+    "hora": "seg, 6 de junho",
+    "respondeA": "sql-3-demanda-r1"
+  },
+  {
+    "id": "sql-3-demanda-r2-rep",
+    "tarefa": "sql-3",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "mensageiro",
+    "de": {
+      "id": "marlene",
+      "nome": "Dona Marlene",
+      "papel": "dona da loja, chefe",
+      "cor": "#7CCB8A"
+    },
+    "corpo": "Marlene diz:\ndesperdício é o meu nome hoje\no gustavo está rindo da minha cara",
+    "hora": "seg, 6 de junho",
+    "respondeA": "sql-3-demanda-r2"
+  },
+  {
+    "id": "sql-3-demanda-r3-rep",
+    "tarefa": "sql-3",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "mensageiro",
+    "de": {
+      "id": "marlene",
+      "nome": "Dona Marlene",
+      "papel": "dona da loja, chefe",
+      "cor": "#7CCB8A"
+    },
+    "corpo": "Marlene diz:\ntranquila eu? meu bem, estou no terceiro café\nmas obrigada por avisar",
+    "hora": "seg, 6 de junho",
+    "respondeA": "sql-3-demanda-r3"
+  },
+  {
     "id": "sql-3-e1",
     "tarefa": "sql-3",
     "etapa": 1,
@@ -182,5 +230,53 @@
         "tom": "seco"
       }
     ]
+  },
+  {
+    "id": "sql-3-fim-r1",
+    "tarefa": "sql-3",
+    "etapa": null,
+    "tipo": "elogio",
+    "canal": "mensageiro",
+    "de": {
+      "id": "hello",
+      "nome": "Hello",
+      "papel": "o PC",
+      "cor": "#FF9A5C"
+    },
+    "corpo": "hello diz:\nvocê falou que já tinha visto o plano. confirmo: tinha mesmo.\nisso eu anoto na memória.",
+    "hora": "17:21",
+    "respondeA": "sql-3-demanda-r1"
+  },
+  {
+    "id": "sql-3-fim-r2",
+    "tarefa": "sql-3",
+    "etapa": null,
+    "tipo": "elogio",
+    "canal": "mensageiro",
+    "de": {
+      "id": "hello",
+      "nome": "Hello",
+      "papel": "o PC",
+      "cor": "#FF9A5C"
+    },
+    "corpo": "hello diz:\ndesperdício, você falou. a marlene guardou a frase e vai usar na reunião.",
+    "hora": "17:22",
+    "respondeA": "sql-3-demanda-r2"
+  },
+  {
+    "id": "sql-3-fim-r3",
+    "tarefa": "sql-3",
+    "etapa": null,
+    "tipo": "elogio",
+    "canal": "mensageiro",
+    "de": {
+      "id": "hello",
+      "nome": "Hello",
+      "papel": "o PC",
+      "cor": "#FF9A5C"
+    },
+    "corpo": "hello diz:\na marlene tomou o terceiro café e dormiu bem. o mérito é seu.",
+    "hora": "17:23",
+    "respondeA": "sql-3-demanda-r3"
   }
 ]

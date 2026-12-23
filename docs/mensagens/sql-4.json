@@ -50,6 +50,54 @@
     ]
   },
   {
+    "id": "sql-4-demanda-r1-rep",
+    "tarefa": "sql-4",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "mensageiro",
+    "de": {
+      "id": "marlene",
+      "nome": "Dona Marlene",
+      "papel": "dona da loja, chefe",
+      "cor": "#7CCB8A"
+    },
+    "corpo": "Marlene diz:\namanhã às oito a loja abre\nse o estoque der negativo eu mesma sento no balcão",
+    "hora": "sáb, 11 de junho",
+    "respondeA": "sql-4-demanda-r1"
+  },
+  {
+    "id": "sql-4-demanda-r2-rep",
+    "tarefa": "sql-4",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "mensageiro",
+    "de": {
+      "id": "marlene",
+      "nome": "Dona Marlene",
+      "papel": "dona da loja, chefe",
+      "cor": "#7CCB8A"
+    },
+    "corpo": "Marlene diz:\nisso! duas pessoas, uma panela\nquem chega primeiro leva, o outro leva um pedido de desculpas",
+    "hora": "sáb, 11 de junho",
+    "respondeA": "sql-4-demanda-r2"
+  },
+  {
+    "id": "sql-4-demanda-r3-rep",
+    "tarefa": "sql-4",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "mensageiro",
+    "de": {
+      "id": "marlene",
+      "nome": "Dona Marlene",
+      "papel": "dona da loja, chefe",
+      "cor": "#7CCB8A"
+    },
+    "corpo": "Marlene diz:\nque o banco decida direito, então\neu só sei decidir quando o freguês já saiu",
+    "hora": "sáb, 11 de junho",
+    "respondeA": "sql-4-demanda-r3"
+  },
+  {
     "id": "sql-4-e1",
     "tarefa": "sql-4",
     "etapa": 1,
@@ -166,5 +214,53 @@
         "tom": "seco"
       }
     ]
+  },
+  {
+    "id": "sql-4-fim-r1",
+    "tarefa": "sql-4",
+    "etapa": null,
+    "tipo": "elogio",
+    "canal": "mensageiro",
+    "de": {
+      "id": "marlene",
+      "nome": "Dona Marlene",
+      "papel": "dona da loja, chefe",
+      "cor": "#7CCB8A"
+    },
+    "corpo": "Marlene diz:\nvocê falou antes da loja abrir e foi antes da loja abrir\nvou lembrar disso",
+    "hora": "17:31",
+    "respondeA": "sql-4-demanda-r1"
+  },
+  {
+    "id": "sql-4-fim-r2",
+    "tarefa": "sql-4",
+    "etapa": null,
+    "tipo": "elogio",
+    "canal": "mensageiro",
+    "de": {
+      "id": "marlene",
+      "nome": "Dona Marlene",
+      "papel": "dona da loja, chefe",
+      "cor": "#7CCB8A"
+    },
+    "corpo": "Marlene diz:\nduas pessoas, uma panela: você explicou melhor que o curso de vendas",
+    "hora": "17:32",
+    "respondeA": "sql-4-demanda-r2"
+  },
+  {
+    "id": "sql-4-fim-r3",
+    "tarefa": "sql-4",
+    "etapa": null,
+    "tipo": "elogio",
+    "canal": "mensageiro",
+    "de": {
+      "id": "marlene",
+      "nome": "Dona Marlene",
+      "papel": "dona da loja, chefe",
+      "cor": "#7CCB8A"
+    },
+    "corpo": "Marlene diz:\ncalma foi o que você me deu\ndevolvo em café na quinta",
+    "hora": "17:33",
+    "respondeA": "sql-4-demanda-r3"
   }
 ]

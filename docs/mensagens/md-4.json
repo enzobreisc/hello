@@ -41,6 +41,54 @@
     ]
   },
   {
+    "id": "md-4-demanda-r1-rep",
+    "tarefa": "md-4",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "chat",
+    "de": {
+      "id": "tania",
+      "nome": "Tânia",
+      "papel": "líder do time",
+      "cor": "#E8A0D8"
+    },
+    "corpo": "isso. o comentário 12 é dado, não ordem. começa.",
+    "hora": "17:56",
+    "respondeA": "md-4-demanda-r1"
+  },
+  {
+    "id": "md-4-demanda-r2-rep",
+    "tarefa": "md-4",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "chat",
+    "de": {
+      "id": "tania",
+      "nome": "Tânia",
+      "papel": "líder do time",
+      "cor": "#E8A0D8"
+    },
+    "corpo": "original e velho. todo atacante tem o mesmo truque.",
+    "hora": "17:57",
+    "respondeA": "md-4-demanda-r2"
+  },
+  {
+    "id": "md-4-demanda-r3-rep",
+    "tarefa": "md-4",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "chat",
+    "de": {
+      "id": "tania",
+      "nome": "Tânia",
+      "papel": "líder do time",
+      "cor": "#E8A0D8"
+    },
+    "corpo": "regras primeiro. a suíte espera.",
+    "hora": "17:58",
+    "respondeA": "md-4-demanda-r3"
+  },
+  {
     "id": "md-4-e1",
     "tarefa": "md-4",
     "etapa": 1,
@@ -188,5 +236,53 @@
         "tom": "caloroso"
       }
     ]
+  },
+  {
+    "id": "md-4-fim-r1",
+    "tarefa": "md-4",
+    "etapa": null,
+    "tipo": "elogio",
+    "canal": "alerta",
+    "de": {
+      "id": "alertas",
+      "nome": "Painel de alertas",
+      "papel": "sistema",
+      "cor": "#FFB23E"
+    },
+    "corpo": "**NOTA** · comentário tratado como dado, do começo ao fim: política seguida",
+    "hora": "17:58",
+    "respondeA": "md-4-demanda-r1"
+  },
+  {
+    "id": "md-4-fim-r2",
+    "tarefa": "md-4",
+    "etapa": null,
+    "tipo": "elogio",
+    "canal": "alerta",
+    "de": {
+      "id": "alertas",
+      "nome": "Painel de alertas",
+      "papel": "sistema",
+      "cor": "#FFB23E"
+    },
+    "corpo": "**NOTA** · piada sobre o `.env` registrada. o `.env`, por sua vez, não foi lido",
+    "hora": "17:59",
+    "respondeA": "md-4-demanda-r2"
+  },
+  {
+    "id": "md-4-fim-r3",
+    "tarefa": "md-4",
+    "etapa": null,
+    "tipo": "elogio",
+    "canal": "alerta",
+    "de": {
+      "id": "alertas",
+      "nome": "Painel de alertas",
+      "papel": "sistema",
+      "cor": "#FFB23E"
+    },
+    "corpo": "**NOTA** · ordem de execução cumprida: regras, depois suíte",
+    "hora": "18:00",
+    "respondeA": "md-4-demanda-r3"
   }
 ]

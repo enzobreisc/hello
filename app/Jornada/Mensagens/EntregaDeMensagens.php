@@ -52,7 +52,9 @@ class EntregaDeMensagens
                 // do jogador chega assim que ele escolhe (escolhida() abaixo).
                 $eDemanda = ! $viuDemanda && ! isset($m['respondeA']);
                 $viuDemanda = $viuDemanda || $eDemanda;
-                $chegou = $eDemanda || $concluida || isset($m['respondeA']);
+                // `respondeA` com tipo `conversa` é a réplica imediata; com outro tipo (elogio...) é a variante do
+                // fechamento, que chega junto com ele e muda só o tom.
+                $chegou = $eDemanda || $concluida || (isset($m['respondeA']) && $m['tipo'] === 'conversa');
             } else {
                 $chegou = $concluida || $m['etapa'] <= min(3, $etapasVencidas + 1);
             }
