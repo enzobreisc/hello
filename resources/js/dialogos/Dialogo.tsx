@@ -1,10 +1,12 @@
-import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState } from 'react';
 import type { CSSProperties, KeyboardEvent as TeclaDoReact, ReactNode } from 'react';
 
 import { VisualmenteOculto } from '../componentes';
 import BotaoSom from '../cutscenes/comum/BotaoSom';
+import { ContextoDaConversa, type Conversa, type PontoNaTela, type Projecao } from '../cutscenes/comum/conversa';
 import CartaoQuemFoi from './CartaoQuemFoi';
 import './dialogo.css';
+import { caminhoDaCena, enquadrar } from './enquadramento';
 import Retrato from './retratos/Retrato';
 import {
     corLegivelSobre,
@@ -100,6 +102,15 @@ function DialogoAtivo({
         instantaneo: reduzirMovimento,
         atrasoMs: pausa ? PAUSA_MS : 0,
     });
+
+    // Câmera da conversa: quem está em cena e o plano. O palco que sabe onde cada um fica publica a projeção.
+    const caminho = useMemo(() => caminhoDaCena(estado.historico, nos, no), [estado.historico, nos, no]);
+    const enquadramento = useMemo(() => enquadrar(roteiro, caminho, no), [roteiro, caminho, no]);
+    const [projecao, setProjecao] = useState<Projecao | null>(null);
+    const conversa = useMemo<Conversa>(
+        () => ({ ...enquadramento, falando: !maquina.completo && !oculto, reduzir: reduzirMovimento, publicar: setProjecao }),
+        [enquadramento, maquina.completo, oculto, reduzirMovimento],
+    );
 
     // Callbacks do pai sem refazer os efeitos a cada renderização.
     const chamadas = useRef({ onNo, onProgresso, onMudancaDeCena, onFim });
@@ -263,8 +274,43 @@ function DialogoAtivo({
 
     const estiloDaCaixa = { '--cor-falante': cor } as CSSProperties;
 
+    // Em cena: o balão encosta em quem fala; a narração vira legenda. Sem projeção, a caixa de baixo de sempre.
+    const emCena = projecao !== null && !oculto;
+    const ancora = enquadramento.plano === 'tela' ? 'hello' : falante;
+    const ponto = emCena && falante !== 'narracao' ? projecao.pontos[ancora] : undefined;
+    const ano = no.cena === 'saida' ? roteiro.de_ano : roteiro.para_ano;
+    const vozDoHello = ancora === 'hello' ? (ano <= 1989 ? 'fosforo' : ano <= 2010 ? 'mensageiro' : 'agente') : undefined;
+
+    const corpoDaFala = (
+        <>
+            {nome ? (
+                <span className="dialogo-nome" style={{ background: cor, color: corLegivelSobre(cor) }}>
+                    {nome}
+                </span>
+            ) : null}
+            {interjeicao && !animar ? <p className="dialogo-interjeicao-fixa">{interjeicao.valor}</p> : null}
+            {no.acao ? (
+                <p className="dialogo-acao">
+                    <em>{no.acao}</em>
+                </p>
+            ) : null}
+            {/* Digitar caractere por caractere não deve ser lido: o leitor recebe a fala inteira de uma vez. */}
+            <p className="dialogo-texto" data-testid="dialogo-texto" aria-hidden="true">
+                {maquina.visivel}
+            </p>
+            <VisualmenteOculto role="status">{textoParaLeitor}</VisualmenteOculto>
+        </>
+    );
+    const botaoAvancar = (
+        <button type="button" className="dialogo-avancar" disabled={estado.terminou}>
+            {textoDoBotao}
+            <span aria-hidden="true"> ▶</span>
+        </button>
+    );
+
     return (
-        <section className="dialogo" aria-label="Diálogo" data-oculto={oculto || undefined}>
+        <ContextoDaConversa.Provider value={conversa}>
+        <section className="dialogo" aria-label="Diálogo" data-oculto={oculto || undefined} data-modo={emCena ? 'cena' : undefined}>
             <div
                 className="dialogo-tela"
                 data-tremer={tem('tremer') ? paridade : undefined}
@@ -277,6 +323,25 @@ function DialogoAtivo({
                     <div key={`interjeicao-${no.id}`} className="dialogo-interjeicao" aria-hidden="true">
                         {interjeicao.valor}
                     </div>
+                ) : null}
+
+                {/* Em cena, um clique em qualquer ponto do quadro avança. */}
+                {emCena ? <div className="dialogo-clique" aria-hidden="true" onClick={avancar} /> : null}
+
+                {ponto && projecao ? (
+                    <Balao
+                        key={`${no.cena}-${ancora}`}
+                        ponto={ponto}
+                        projecao={projecao}
+                        cor={cor}
+                        voz={vozDoHello}
+                        chave={no.id}
+                        reduzir={reduzirMovimento}
+                        onClick={avancar}
+                    >
+                        {corpoDaFala}
+                        {botaoAvancar}
+                    </Balao>
                 ) : null}
 
                 {!oculto ? (
@@ -310,52 +375,31 @@ function DialogoAtivo({
                             </div>
                         ) : null}
 
-                        {/* O clique em qualquer ponto da caixa avança; o botão "Continuar" é o caminho do teclado. */}
-                        <div
-                            className="dialogo-caixa"
-                            style={estiloDaCaixa}
-                            data-falante={falante === 'narracao' ? 'narracao' : falante === 'voce' ? 'voce' : 'personagem'}
-                            data-emocao={no.emocao}
-                            onClick={avancar}
-                        >
-                            {comRetrato && personagem ? (
-                                <div className="dialogo-retrato">
-                                    <Retrato
-                                        personagemId={personagem.id}
-                                        nome={personagem.nome}
-                                        cor={personagem.cor}
-                                        emocao={no.emocao}
-                                        falando={!maquina.completo}
-                                        tamanho={112}
-                                    />
-                                </div>
-                            ) : null}
-                            <div className="dialogo-corpo">
-                                {nome ? (
-                                    <span
-                                        className="dialogo-nome"
-                                        style={{ background: cor, color: corLegivelSobre(cor) }}
-                                    >
-                                        {nome}
-                                    </span>
+                        {ponto ? null : (
+                            /* O clique em qualquer ponto da caixa avança; o botão "Continuar" é o caminho do teclado. */
+                            <div
+                                className="dialogo-caixa"
+                                style={estiloDaCaixa}
+                                data-falante={falante === 'narracao' ? 'narracao' : falante === 'voce' ? 'voce' : 'personagem'}
+                                data-emocao={no.emocao}
+                                onClick={avancar}
+                            >
+                                {comRetrato && personagem && !emCena ? (
+                                    <div className="dialogo-retrato">
+                                        <Retrato
+                                            personagemId={personagem.id}
+                                            nome={personagem.nome}
+                                            cor={personagem.cor}
+                                            emocao={no.emocao}
+                                            falando={!maquina.completo}
+                                            tamanho={112}
+                                        />
+                                    </div>
                                 ) : null}
-                                {interjeicao && !animar ? <p className="dialogo-interjeicao-fixa">{interjeicao.valor}</p> : null}
-                                {no.acao ? (
-                                    <p className="dialogo-acao">
-                                        <em>{no.acao}</em>
-                                    </p>
-                                ) : null}
-                                {/* Digitar caractere por caractere não deve ser lido: o leitor recebe a fala inteira de uma vez. */}
-                                <p className="dialogo-texto" data-testid="dialogo-texto" aria-hidden="true">
-                                    {maquina.visivel}
-                                </p>
-                                <VisualmenteOculto role="status">{textoParaLeitor}</VisualmenteOculto>
+                                <div className="dialogo-corpo">{corpoDaFala}</div>
+                                {botaoAvancar}
                             </div>
-                            <button type="button" className="dialogo-avancar" disabled={estado.terminou}>
-                                {textoDoBotao}
-                                <span aria-hidden="true"> ▶</span>
-                            </button>
-                        </div>
+                        )}
                     </div>
                 ) : null}
             </div>
@@ -410,5 +454,83 @@ function DialogoAtivo({
                 </div>
             ) : null}
         </section>
+        </ContextoDaConversa.Provider>
+    );
+}
+
+const MARGEM = 16;
+/** Faixa de cima reservada aos controles do canto. */
+const TOPO = 84;
+
+/**
+ * Balão preso a quem fala. Abre para o lado de dentro do quadro a partir da cabeça (ou da tela do PC)
+ * e nunca sai da janela: se não couber em cima, desce, e o rabicho continua apontando para quem fala.
+ */
+function Balao({
+    ponto,
+    projecao,
+    cor,
+    voz,
+    chave,
+    reduzir,
+    onClick,
+    children,
+}: {
+    ponto: PontoNaTela;
+    projecao: Projecao;
+    cor: string;
+    voz?: 'fosforo' | 'mensageiro' | 'agente';
+    chave: string;
+    reduzir: boolean;
+    onClick(): void;
+    children: ReactNode;
+}) {
+    const ref = useRef<HTMLDivElement>(null);
+    const { largura: W, altura: H } = projecao;
+    const largura = Math.round(Math.min(620, Math.max(300, W * 0.32), W - MARGEM * 2));
+    const [alturaDoBalao, setAlturaDoBalao] = useState(180);
+
+    useLayoutEffect(() => {
+        const el = ref.current;
+        if (!el) return;
+        const medir = () => setAlturaDoBalao(el.offsetHeight);
+        medir();
+        const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(medir) : null;
+        ro?.observe(el);
+        return () => ro?.disconnect();
+    }, []);
+
+    const folga = 26;
+    let left: number;
+    if (ponto.abre === 'direita') left = ponto.x + 8;
+    else if (ponto.abre === 'esquerda') left = ponto.x - 8 - largura;
+    else left = ponto.x - largura / 2;
+    left = Math.min(W - MARGEM - largura, Math.max(MARGEM, left));
+    let top = ponto.y - folga - alturaDoBalao;
+    const embaixo = top < TOPO;
+    if (embaixo) top = Math.min(H - MARGEM - alturaDoBalao, ponto.y + folga);
+    top = Math.max(TOPO, top);
+    // o rabicho nasce na borda do balão mais perto de quem fala
+    const raboX = Math.min(largura - 34, Math.max(34, ponto.x - left));
+
+    const estilo = { left, top, width: largura, '--cor-falante': cor, '--rabo-x': `${raboX}px` } as CSSProperties;
+    return (
+        <div
+            ref={ref}
+            className="dialogo-balao"
+            style={estilo}
+            data-voz={voz}
+            data-rabo={embaixo ? 'cima' : 'baixo'}
+            data-abre={ponto.abre}
+            data-reduzir={reduzir || undefined}
+            onClick={onClick}
+        >
+            <div key={chave} className="dialogo-balao__fala">
+                {children}
+            </div>
+            <svg className="dialogo-balao__rabo" viewBox="0 0 40 30" aria-hidden="true" focusable="false">
+                <path d="M2 0 C10 10 14 20 8 30 C22 22 30 12 38 0" />
+            </svg>
+        </div>
     );
 }

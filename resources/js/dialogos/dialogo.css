@@ -480,3 +480,259 @@
     min-height: 420px;
     background: #07090d;
 }
+
+/* ======================================================================
+   Conversa em cena (o palco publica onde cada um está): balão preso a quem
+   fala, legenda para a narração, e o Hello falando pelo meio da época.
+   ====================================================================== */
+
+.dialogo-clique {
+    position: absolute;
+    inset: 0;
+    cursor: pointer;
+}
+
+.dialogo[data-modo='cena'] .dialogo-frente {
+    pointer-events: none;
+}
+
+.dialogo[data-modo='cena'] .dialogo-frente > * {
+    pointer-events: auto;
+}
+
+/* --- Balão --- */
+.dialogo-balao {
+    --b-fundo: var(--hello-cor-papel, #f2f0e8);
+    --b-tinta: var(--hello-cor-tinta, #101218);
+    --b-borda: var(--hello-cor-tinta, #101218);
+    --b-suave: var(--hello-cor-linha, #343846);
+    position: absolute;
+    z-index: 2;
+    padding: 22px 22px 14px;
+    border: 3px solid var(--b-borda);
+    border-radius: var(--hello-raio-icone, 24px);
+    background: var(--b-fundo);
+    color: var(--b-tinta);
+    box-shadow: 0 6px 0 rgb(7 9 13 / 0.38);
+    cursor: pointer;
+    transition: left 0.45s cubic-bezier(0.45, 0, 0.3, 1), top 0.45s cubic-bezier(0.45, 0, 0.3, 1);
+    animation: dialogo-balao-entra 0.32s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+
+.dialogo-balao[data-reduzir] {
+    transition: none;
+    animation: dialogo-balao-aparece 0.2s ease both;
+}
+
+@keyframes dialogo-balao-entra {
+    from { opacity: 0; transform: translateY(10px) scale(0.92); }
+    to { opacity: 1; transform: none; }
+}
+
+@keyframes dialogo-balao-aparece {
+    from { opacity: 0; }
+}
+
+/* a fala nova entra sem refazer o balão (o mesmo falante segue falando) */
+.dialogo-balao__fala {
+    display: flex;
+    flex-direction: column;
+    animation: dialogo-balao-aparece 0.18s ease both;
+}
+
+.dialogo-balao .dialogo-nome {
+    position: absolute;
+    top: -17px;
+    left: 18px;
+    padding: 2px 12px;
+    border: 2px solid var(--b-borda);
+    border-radius: var(--hello-raio-cartao, 8px);
+    font-size: 16px;
+}
+
+.dialogo-balao .dialogo-acao {
+    color: var(--b-suave);
+    font-size: clamp(15px, 0.55vw + 8px, 19px);
+}
+
+.dialogo-balao .dialogo-texto {
+    min-height: 0;
+    font-weight: 500;
+    font-size: clamp(19px, 0.85vw + 8px, 30px);
+    line-height: 1.36;
+}
+
+.dialogo-balao .dialogo-avancar {
+    align-self: flex-end;
+    min-height: 44px;
+    margin-top: 10px;
+    padding: 0 14px;
+    border: 2px solid var(--b-borda);
+    font-size: 15px;
+}
+
+.dialogo-balao .dialogo-interjeicao-fixa {
+    color: var(--b-borda);
+}
+
+/* rabicho: aberto em cima, para o traço não cortar o balão */
+.dialogo-balao__rabo {
+    position: absolute;
+    left: var(--rabo-x, 50%);
+    top: calc(100% - 3px);
+    width: 40px;
+    height: 30px;
+    overflow: visible;
+    transform: translateX(-50%);
+}
+
+.dialogo-balao__rabo path {
+    fill: var(--b-fundo);
+    stroke: var(--b-borda);
+    stroke-width: 3;
+    stroke-linejoin: round;
+}
+
+.dialogo-balao[data-rabo='cima'] .dialogo-balao__rabo {
+    top: auto;
+    bottom: calc(100% - 3px);
+    transform: translateX(-50%) scaleY(-1);
+}
+
+/* 1985: o Hello fala em fósforo, do jeito que aparece na tela */
+.dialogo-balao[data-voz='fosforo'] {
+    --b-fundo: #07130b;
+    --b-tinta: #8ff0ac;
+    --b-borda: #4fd977;
+    --b-suave: #4fd977;
+    border-radius: var(--hello-raio-monitor, 18px);
+    box-shadow: 0 0 0 6px rgb(7 19 11 / 0.55), 0 6px 0 rgb(7 9 13 / 0.38);
+}
+
+.dialogo-balao[data-voz='fosforo'] .dialogo-texto {
+    font: 400 clamp(26px, 1.1vw + 12px, 40px) / 1.1 var(--hello-fonte-retro, 'VT323', monospace);
+    text-shadow: 0 0 8px rgb(92 255 143 / 0.35);
+}
+
+.dialogo-balao[data-voz='fosforo'] .dialogo-nome {
+    font-family: var(--hello-fonte-retro, 'VT323', monospace);
+    font-size: 22px;
+    font-weight: 400;
+    color: #07130b !important;
+}
+
+.dialogo-balao[data-voz='fosforo'] .dialogo-avancar {
+    background: #4fd977;
+    color: #07130b;
+}
+
+/* 2005: o Hello é um contato do mensageiro, numa janelinha com barra de título */
+.dialogo-balao[data-voz='mensageiro'] {
+    --b-fundo: #f1efe8;
+    --b-tinta: #101218;
+    --b-borda: #2d6ca2;
+    --b-suave: #4a5a6a;
+    padding-top: 46px;
+    border-width: 2px;
+    border-radius: var(--hello-raio-cta, 6px);
+    font-family: var(--hello-fonte-tahoma, Tahoma, Verdana, sans-serif);
+    overflow: visible;
+}
+
+.dialogo-balao[data-voz='mensageiro'] .dialogo-nome {
+    top: 0;
+    left: 0;
+    right: 0;
+    padding: 5px 12px;
+    border: 0;
+    border-radius: 3px 3px 0 0;
+    background: linear-gradient(#3d7db5, #2d6ca2) !important;
+    color: #ffffff !important;
+    font: 700 15px var(--hello-fonte-tahoma, Tahoma, Verdana, sans-serif);
+}
+
+.dialogo-balao[data-voz='mensageiro'] .dialogo-nome::after {
+    content: ' diz:';
+    font-weight: 400;
+}
+
+.dialogo-balao[data-voz='mensageiro'] .dialogo-texto {
+    font: 400 clamp(18px, 0.7vw + 9px, 26px) / 1.4 var(--hello-fonte-tahoma, Tahoma, Verdana, sans-serif);
+}
+
+.dialogo-balao[data-voz='mensageiro'] .dialogo-avancar {
+    border-color: #2d6ca2;
+    background: #ff9a5c;
+    font-family: var(--hello-fonte-tahoma, Tahoma, Verdana, sans-serif);
+    border-radius: 3px;
+}
+
+/* 2026: o Hello é o agente do time, em mono, no painel escuro */
+.dialogo-balao[data-voz='agente'] {
+    --b-fundo: #14161d;
+    --b-tinta: #d5d2e2;
+    --b-borda: #b79cff;
+    --b-suave: #b9bcc8;
+    border-width: 2px;
+    border-radius: var(--hello-raio-modal, 14px);
+}
+
+.dialogo-balao[data-voz='agente'] .dialogo-nome {
+    font-family: var(--hello-fonte-mono, 'IBM Plex Mono', monospace);
+    font-weight: 600;
+    text-transform: lowercase;
+}
+
+.dialogo-balao[data-voz='agente'] .dialogo-texto {
+    font: 400 clamp(18px, 0.75vw + 8px, 28px) / 1.45 var(--hello-fonte-mono, 'IBM Plex Mono', monospace);
+}
+
+/* --- Narração em cena: legenda, não caixa --- */
+.dialogo[data-modo='cena'] .dialogo-caixa[data-falante='narracao'] {
+    align-self: flex-start;
+    max-width: min(760px, 62vw);
+    min-height: 0;
+    padding: 14px 20px 12px 22px;
+    border: 0;
+    border-left: 5px solid var(--d-ambar);
+    border-radius: var(--hello-raio-botao, 4px);
+    background: rgb(16 18 24 / 0.9);
+    box-shadow: 0 6px 0 rgb(0 0 0 / 0.3);
+}
+
+.dialogo[data-modo='cena'] .dialogo-caixa[data-falante='narracao'] .dialogo-texto {
+    min-height: 0;
+    color: var(--d-texto);
+    font-size: clamp(18px, 0.75vw + 9px, 28px);
+}
+
+.dialogo[data-modo='cena'] .dialogo-caixa[data-falante='narracao'] .dialogo-avancar {
+    align-self: flex-end;
+}
+
+/* as respostas são a sua voz: âmbar, de baixo, no meio */
+.dialogo[data-modo='cena'] .dialogo-escolhas {
+    align-self: center;
+    width: min(620px, 100%);
+}
+
+.dialogo[data-modo='cena'] .dialogo-escolha {
+    font-size: clamp(17px, 0.6vw + 9px, 24px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dialogo-balao,
+    .dialogo-balao__fala {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* quem fala está à direita do balão: o rabicho vira para lá */
+.dialogo-balao[data-abre='esquerda'] .dialogo-balao__rabo {
+    transform: translateX(-50%) scaleX(-1);
+}
+
+.dialogo-balao[data-abre='esquerda'][data-rabo='cima'] .dialogo-balao__rabo {
+    transform: translateX(-50%) scale(-1, -1);
+}
