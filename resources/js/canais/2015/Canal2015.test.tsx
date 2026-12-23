@@ -96,6 +96,10 @@ describe('Canal de 2015', () => {
         const etapas = within(cartao).getByRole('region', { name: 'Etapas' });
         expect(within(etapas).getAllByRole('listitem').map((li) => li.hasAttribute('data-feito'))).toEqual([true, false]);
         expect(within(cartao).getByLabelText('Anexo: acesso.log, sexta, 10:14')).toHaveTextContent('GET /busca?q=eletr 503');
+        fireEvent.click(within(cartao).getByRole('button', { name: 'Fechar cartão' }));
+        expect(screen.queryByRole('article', { name: /^Cartão:/ })).toBeNull();
+        fireEvent.click(screen.getByRole('button', { name: /^Cartão js-1/ }));
+        expect(screen.getByRole('article', { name: /^Cartão:/ })).toBeInTheDocument();
         unmount();
         montar({ ativaId: DEMANDA.id });
         expect(within(screen.getByRole('region', { name: 'Coluna Feito' })).getByRole('button', { name: /Cartão js-1.*3 de 3 etapas/ })).toBeInTheDocument();

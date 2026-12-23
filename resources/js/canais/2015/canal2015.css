@@ -1160,7 +1160,7 @@ li[data-selo='novo'] .c15-caixa-assunto {
     flex-direction: column;
     gap: 8px;
     margin: 0;
-    padding: 0;
+    padding: 4px 0 2px;
     overflow-y: auto;
     list-style: none;
 }
@@ -1250,7 +1250,28 @@ li[data-selo='novo'] .c15-caixa-assunto {
     border-radius: var(--c15-raio);
 }
 
+.c15 .c15-fechar {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 44px;
+    height: 44px;
+    background: transparent;
+    border: 0;
+    border-radius: var(--c15-raio);
+    color: var(--c15-contorno);
+    font-size: 24px;
+    line-height: 1;
+}
+
+.c15-fechar:hover {
+    background: var(--c15-nav-barra);
+    color: var(--c15-tinta);
+}
+
 .c15-cartao-aberto header {
+    position: relative;
+    padding-right: 40px;
     display: grid;
     gap: 6px;
     justify-items: start;
@@ -1347,8 +1368,8 @@ li[data-selo='novo'] .c15-caixa-assunto {
 .c15-caneca-lugar {
     display: none;
     position: absolute;
-    left: 56px;
-    bottom: 6px;
+    left: 6px;
+    bottom: 8px;
     z-index: 2;
     height: 52px;
 }

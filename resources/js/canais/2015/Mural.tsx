@@ -1,3 +1,5 @@
+import { useState } from 'react';
+
 import type { MensagemDeTarefa } from '../tipos';
 import { Anexos } from './Anexos';
 import type { Mesa } from './mesa';
@@ -25,7 +27,9 @@ export default function Mural({ mensagens, todas, mesa }: { mensagens: MensagemD
     const titulo = capa ? (capa.assunto ?? resumo(capa.corpo, 48)) : '';
     const tarefa = capa?.tarefa ?? '';
     const naoLidas = doQuadro.filter((m) => selo(m, mesa.lidas) === 'novo').length;
-    const aberto = doQuadro.some((m) => m.id === mesa.ativaId);
+    // Fechar o cartão vale até o jogador abrir outra mensagem (o contrato não tem "fechar").
+    const [fechadoEm, setFechadoEm] = useState<string | null>(null);
+    const aberto = doQuadro.some((m) => m.id === mesa.ativaId) && fechadoEm !== mesa.ativaId;
     const alvo = doQuadro.find((m) => selo(m, mesa.lidas) === 'novo') ?? doQuadro.at(-1) ?? capa;
     const urgente = todas.some((m) => !doJogador(m.de) && m.urgencia === 'alta' && m.tipo === 'urgencia');
     const chegada = doQuadro.map((m) => mesa.chegadaDe(m.id)).find(Boolean) ?? undefined;
@@ -54,7 +58,10 @@ export default function Mural({ mensagens, todas, mesa }: { mensagens: MensagemD
                                             data-chegada={chegada}
                                             data-novo={naoLidas > 0 || undefined}
                                             aria-current={aberto ? 'true' : undefined}
-                                            onClick={() => mesa.abrir(alvo.id)}
+                                            onClick={() => {
+                                                setFechadoEm(null);
+                                                mesa.abrir(alvo.id);
+                                            }}
                                             aria-label={`Cartão ${tarefa}: ${titulo}, coluna ${c.nome}, ${feitos} de ${lista.length} etapas${naoLidas ? `, ${naoLidas} ${naoLidas === 1 ? 'novidade' : 'novidades'}` : ''}`}
                                         >
                                             <span className="c15-cartao-faixa" aria-hidden="true" />
@@ -89,7 +96,7 @@ export default function Mural({ mensagens, todas, mesa }: { mensagens: MensagemD
                     ))}
                 </div>
 
-                {aberto && capa && <CartaoAberto capa={capa} doQuadro={doQuadro} titulo={titulo} todas={todas} mesa={mesa} />}
+                {aberto && capa && <CartaoAberto capa={capa} doQuadro={doQuadro} titulo={titulo} todas={todas} mesa={mesa} onFechar={() => setFechadoEm(mesa.ativaId)} />}
             </div>
         </div>
     );
@@ -101,12 +108,14 @@ function CartaoAberto({
     titulo,
     todas,
     mesa,
+    onFechar,
 }: {
     capa: MensagemDeTarefa;
     doQuadro: MensagemDeTarefa[];
     titulo: string;
     todas: MensagemDeTarefa[];
     mesa: Mesa;
+    onFechar(): void;
 }) {
     const lista = listaDoCartao(todas);
     const autor = remetente(capa.de);
@@ -116,6 +125,9 @@ function CartaoAberto({
     return (
         <article className="c15-cartao-aberto" aria-label={`Cartão: ${titulo}`} data-chegada={ativa ? (mesa.chegadaDe(ativa.id) ?? undefined) : undefined}>
             <header>
+                <button type="button" className="c15-fechar" onClick={onFechar} aria-label="Fechar cartão">
+                    ×
+                </button>
                 <span className="c15-tag">{capa.tarefa}</span>
                 <h3>{titulo}</h3>
                 <p className="c15-suave">
