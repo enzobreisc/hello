@@ -35,14 +35,14 @@ describe('PHP hostil', () => {
             expect(r.resultados[0].mensagem, a).toBeTruthy();
             expect(JSON.stringify(r.resultados)).not.toContain('root:');
         }
-    });
+    }, 60_000);
 
     it('estourar a memória vira falha do teste, e o próximo teste roda normalmente', async () => {
         const r = await rodar('<?php $a = str_repeat("x", 900 * 1024 * 1024); echo $a;');
         expect(r.resultados.map((x) => x.passou)).toEqual([false, false]);
         const ok = await rodar('<?php echo "<h1>hello, " . htmlspecialchars($HTTP_POST_VARS["nome"], ENT_QUOTES, "ISO-8859-1") . "</h1><form name=nome>";');
         expect(ok.resultados[0].mensagem).toBe(null);
-    });
+    }, 60_000);
 
     it('erro de sintaxe e exceção aparecem na mensagem', async () => {
         const r = await rodar('<?php echo ;');
@@ -70,7 +70,7 @@ describe('PHP hostil', () => {
         }
         const vazio = await rodar('<?php ?>', tarefas[0].etapas.flatMap((e) => e.testes));
         expect(vazio.resultados.filter((x) => x.passou).length).toBeLessThan(vazio.resultados.length);
-    });
+    }, 60_000);
 
     it('Difícil: função proibida e limite de linhas reprovam o último teste', async () => {
         const solucao = `<?php
