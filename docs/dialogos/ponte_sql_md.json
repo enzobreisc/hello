@@ -97,7 +97,7 @@
       "cena": "saida",
       "falante": "narracao",
       "emocao": "neutro",
-      "texto": "13 de junho de 2005, segunda. O Dia dos Namorados passou: sobraram caixas de kit jantar a dois, boletos por todo lado e uma planilha que ninguém quer abrir.",
+      "texto": "13 de junho de 2005, segunda. O Dia dos Namorados passou: sobraram caixas de papelão, boletos por todo lado e uma planilha que ninguém quer abrir.",
       "efeito": {
         "tipo": "som",
         "valor": "impressora matricial, rádio com música romântica baixinha"
@@ -145,7 +145,7 @@
       "cena": "saida",
       "falante": "marlene",
       "emocao": "curioso",
-      "texto": "O que o senhor quer de presente de Dia dos Namorados atrasado?",
+      "texto": "O que você quer de presente de Dia dos Namorados atrasado?",
       "escolhas": [
         {
           "texto": "Um dia sem torpedo do sistema parado.",

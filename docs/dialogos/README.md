@@ -14,7 +14,7 @@ Cada época termina e começa com uma **cena de diálogo**, no estilo de convers
 | `viagem3.json` | 2000 → 2005 | `php-4` Corrigir a injeção | `sql-1` |
 | `viagem4.json` | 2005 → 2015 | `sql-4` Venda em dobro | `js-1` |
 | `viagem5.json` | 2015 → 2026 | `js-4` Componente com estado | `md-1` |
-| `final.json` | 2026 | `md-4` Injeção e avaliação | nenhum |
+| `final.json` | 2026 | `md-5` A entrega das 18:00 (chefe) | nenhum |
 | `ponte_asm_sql.json` | 1985 → 2005 | `asm-5` O fechamento do festival (chefe) | `sql-1` |
 | `ponte_sql_md.json` | 2005 → 2026 | `sql-5` A liquidação do Dia dos Namorados (chefe) | `md-1` |
 
