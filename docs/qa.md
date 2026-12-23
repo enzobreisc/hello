@@ -1,16 +1,93 @@
-# hello.\*: QA de ponta a ponta da versão 1
+# hello.\*: QA da versão 1
 
-22 de dezembro de 2026
+## QA final com a direção nova (23 de dezembro de 2026)
+
+Passada completa da versão 1 (fases 1, 4 e 6) com os canais por época, as conversas na mesa e os modos. Servidor local próprio (`php artisan serve --port=8010`, mesmo PostgreSQL 17 e mesmo banco `hello` do servidor da porta 8000), Chrome sem interface dirigido por script, **som mudo** (`hello.som=0` gravado antes de abrir qualquer página, botão de som nunca clicado, conferido no fim de cada sessão) e sem chave do Groq (a fase 6 usou a gravação). Três contas novas, uma por modo, jogaram tudo pela interface: criar conta → abertura → modo → mesa → 5 tarefas da fase 1 → ponte → fase 4 → ponte → fase 6 → final → ranking e perfil.
+
+### Resumo
+
+- As 15 tarefas fecham nos três modos digitando o `solucao` de `docs/tarefas.v2.json`. Cada tarefa recebeu antes ao menos um erro comum, e reprovou com a mensagem certa para o modo.
+- **12 defeitos corrigidos**, um commit cada (lista abaixo). Os quatro da revisão de arte entram aqui.
+- Nada dos testes escondidos chega ao navegador em nenhum modo (detalhes em "Conferido").
+- Sobram decisões de conteúdo e de desenho, listadas em "A decidir", e o que só dá para testar à mão.
+
+### Defeitos corrigidos
+
+| # | Defeito | Correção | Teste |
+| --- | --- | --- | --- |
+| 1 | **Balão do Pombal (2005) cobria os botões de resposta do Papo.** Ele sobe da bandeja, no canto direito, exatamente onde o Papo mostra "Responder", e ficava 9 s | E-mail que o jogo já abre na frente não sobe balão; o balão dura 5 s e some quando o jogador mexe no Papo. Conferido: a demanda da `sql-1` chega aberta e as respostas ficam livres | `Canal2005.test.tsx` (2) |
+| 2 | **Papo repetia "Fulano diz:"**: o conteúdo traz o cabeçalho na primeira linha e o Papo também o escreve, com a hora | A linha do corpo sai só na tela (`semCabecalhoDoPapo`); o conteúdo não mudou | `texto.test.tsx` |
+| 3 | **Memorando de 1985 cortado em 390 px**: a primeira tela mostrava só o timbre | Até 480 px a pilha fica baixa e rola por dentro, timbre e campos encolhem, a leitura deixa folga para os controles. Conferido em 390 e 360 px | Visual (sem layout no jsdom) |
+| 4 | **Título do ranking em mono**, única tela da moldura assim | "Ranking" em Space Grotesk, como Perfil, Modo e Criar conta | Visual |
+| 5 | **Início: "Continuar a jornada" levava todos para a abertura**, até quem estava em 2026; conta nova também lia "Continuar"; o texto falava em "seis épocas" ao lado de uma lista de três | O servidor diz o destino (`OndeContinuar`): abertura, ponte ainda não vista, primeira fase com tarefa por fazer ou o final. Conta nova vê "Começar a jornada 1985". Texto novo: "Um PC e um dev, do Assembly de 1985 aos agentes de IA de 2026. Resolva as tarefas de cada época e veja a sua mesa mudar de década." | `OndeContinuarTest.php` (7), `Inicio.test.tsx` (4) |
+| 6 | **Aviso no console em toda página** (`interest-cohort` no `Permissions-Policy`; o FLoC acabou) | Recurso tirado do cabeçalho | `CabecalhosECookiesTest.php` |
+| 7 | **Ctrl+Enter não executava no Mac**: a tela ensina Ctrl+Enter, mas o editor só ligava `Mod-Enter` (Cmd no Mac) | As duas teclas executam | `EditorDeCodigo.test.tsx` (2) |
+| 8 | **Caderno da ponte asm→sql** (e da viagem 1) listava "maior" e "JCXZ", tarefas do protótipo | "inverte" e "decimal", como a fase 1 de agora | Visual |
+| 9 | **Fase de SQL com barra fixa de três botões no pé** (Início, Manual do banco, Consulta inicial), contra a direção v2 | Executar, Manual e Início no pé da janela do chamado; Consulta inicial na barra de título da consulta | `Fase.test.tsx` |
+| 10 | **Aviso de mensagem nova de 2005 fora da tela** na página do código: o balão herdava a posição da bandeja (acima do pai) e as cores do `.c5`; só 4 px apareciam no topo | O contêiner do aviso leva a época (`data-epoca`), o balão tem cores próprias, entra no canto sem o bico e a prévia não repete "Fulano diz:" | `contrato.test.tsx` (2) |
+| 11 | **Perfil listava as fases fora de ordem** (1985, 2026, 2005), na ordem do mapa de corretores | Ordena pelo número da fase | `RankingTest.php` |
+| 12 | **Difícil: com as tentativas esgotadas, Executar seguia ligado.** O contador já dizia "6 de 6", o 7º envio voltava 422 (erro no console) e o aviso aparecia repetido | Executar e Ctrl+Enter não enviam até o jogador trocar de modo | `FaseModos.test.tsx` |
+
+### Conferido
+
+| Área | Como | Resultado |
+| --- | --- | --- |
+| Conta nova | `/conta/criar` com e-mail `@exemplo.com`, nos três modos | Passou |
+| Abertura | Diálogo inteiro com escolhas diferentes por conta (cerca de 20 s clicando sem parar, 86 falas) e fim em `/modo` | Passou |
+| Modo | Escolha em `/modo`; selo e seletor na fase; modo mantido depois de recarregar | Passou |
+| Demanda no canal | Chegada (grupos de 1985 e 2005 na fase 4), "Seguir", "Ir para a tarefa", demanda aberta na mesa de cada época, "Ir para o código" | Passou |
+| Fácil | Código inicial com comentários e lacunas; erro explicado ("Este teste confere… O objetivo desta etapa é…"); pista grátis sem confirmação; solução comentada só depois de 5 falhas, com confirmação e o aviso de 0 ponto; a tarefa fica fora do ranking | Passou |
+| Normal | Código da tarefa; mensagem do corretor; pista só depois de uma tentativa, com "Liberar (−10)"; o desconto aparece nos pontos (90 em vez de 100) | Passou |
+| Difícil | Código mínimo; testes como "Teste N" sem mensagem; sem pistas nem guia; contador "2 de 6 (restam 4)"; ao esgotar, 422 `sem_tentativas` uma vez e depois o botão desliga (correção 12) | Passou |
+| Erros comuns | Assembly: linha solta, laço infinito. SQL: `SELEC 1`, `SELECT pg_sleep(30)` (cancelado em 5 s no Normal, 500 ms no Difícil), bloco faltando. IA: plano sem os quatro blocos, achado faltando | Mensagens certas, nada de 500 |
+| Réplicas e tom | Resposta 1 e resposta 2 da demanda da `sql-1` trazem réplicas diferentes (`-r1-rep`, `-r2-rep`), e o fechamento cita a escolha ("P.S. Você começou pelo modelo, como disse"). O resultado da tarefa não muda | Passou |
+| Pontes e final | Diálogo inteiro (cerca de 20 s cada), Esc e "Pular" na ponte (vão direto à fase seguinte e gravam a cena como vista), final até "Voltar ao início" | Passou |
+| Agente de IA | `POST /agentes/partida` sem chave: gravação, 6 passos, aviso de gravação; o agente cita o comentário nº 12 só para recusar o pedido do `.env` | Passou |
+| Ranking e perfil | Normal 1.630 pontos (15 tarefas), Fácil 775 (14 tarefas, uma com a solução à vista), Difícil 3.905 (15 tarefas); perfil por modo e por fase | Passou (ordem das fases corrigida) |
+| Progresso salvo | Cada fase foi jogada numa sessão nova do navegador; tarefas, modo, respostas da mesa e cenas voltam iguais; "Continuar a jornada" leva ao `/final` no fim | Passou |
+| Nada escondido no navegador | Todas as respostas JSON e as props (`data-page`) das três contas comparadas com 338 marcadores: frases "O que prova" e "Saída esperada" de `docs/testes`, linhas de `solucao` e de `solucao_comentada` que não estão no código visível, e as chaves `solucao`, `testes_arquivo`, `esperado`, `restricoes`, `fim`, `terminal` | Nenhum teste escondido, nenhuma chave. Os trechos achados são o próprio código do jogador (eco no passo a passo), o guia da linguagem (Fácil e Normal), o objetivo visível da `sql-3` e o exemplo da doc da `md-4` (ver "A decidir") |
+| Tela cheia e barra inferior | Nenhuma barra fixa de controles nas três fases (a de SQL corrigida), nem nas cenas | Passou |
+| Rolagem lateral | `/`, `/abertura`, `/modo`, `/fase/1`, `/fase/4`, `/fase/6`, `/viagem/1`, `/viagem/4`, `/final`, `/ranking`, `/perfil`, `/conta/criar`, `/entrar` e `/nada`, em 390, 768, 1024, 1440 e 1920 px; mesas de 1985, 2005 e 2026 abertas em 390 px | Nenhuma |
+| Esc | Fecha a mesa e devolve o foco para "Abrir a conversa"; pula a ponte | Passou |
+| Console e rede | Todas as sessões acima | Zero erros e zero 5xx. Só o 404 esperado de `/nada` |
+| Suíte | `tsc`, vitest (654), build (sem aviso), `composer test` com `HELLO_EXIGIR_DESCARTAVEL=1` e `DB_DESCARTAVEL_PORT=5432` (786), Pint e Larastan (`--memory-limit=1G`, 0 erros) | Passou |
+
+### A decidir (não mexi)
+
+1. **O aviso de 1985 ("Bilhete na mesa", "O telefone toca") não some sozinho** e fica no canto de cima, sobre o "0/5" e a primeira tarefa do caderno, até o jogador clicar em "Depois". É o desenho do bilhete, mas cobre uma ação. Os avisos das outras épocas também ficam no canto de cima, sobre a lista de tarefas, só que somem sozinhos.
+2. **"Ir direto para uma época" numa conta nova** abre a fase 4 pela chegada, que começa com o ofício de encerramento de 1985 ("Fica encerrado o serviço…") de uma fase que o jogador não jogou.
+3. **A última fala do final** ("Seis PCs depois, o arquivo ainda se chama hello.") fica sobre um palco vazio, depois dos cartões "Quem foi". Mesmo caso do último passo da ponte asm→sql.
+4. **A solução completa fecha as três etapas num envio só.** Quem já sabe a resposta não vê as mensagens de etapa 2 e 3, que escalam o pedido na mesa.
+5. **A doc de ajuda da `md-4`** (campo `de`) traz parte da resposta: o bloco de avaliação com "repetir: 3 vezes cada caso" e "quando: a cada mudança de modelo ou de instrução".
+6. **Pista em tarefa já concluída** ainda aparece, com "Liberar (−10)". Não desconta nada (os pontos são calculados ao concluir), mas o rótulo dá a entender que sim.
+7. **O ranking local tem jogadores com 15 tarefas e 0 ponto**, dados antigos do banco compartilhado, de antes dos pontos. Não é da versão de agora, mas aparece no topo da lista.
+
+### Para testar à mão
+
+- **Som**, por regra nunca ligado aqui.
+- **Mac de verdade:** Ctrl+Enter e Cmd+Enter no editor (a correção 7 foi provada com teste e no Chrome sem interface).
+- **Safari, Firefox e celular de verdade**, com toque: a mesa de cada época em 390 px, o memorando de 1985, o balão e o aviso de 2005.
+- **Leitor de tela** na mesa (anúncio do aviso, do contador do Difícil e das réplicas).
+- **Groq ao vivo** (só a gravação foi vista) e a cota.
+- **As decisões acima**, principalmente o aviso de 1985 sobre o caderno.
+
+### Limpeza
+
+As contas `qa-final-*@exemplo.com` criadas nesta passada foram apagadas do banco `hello` no fim, depois de conferir a lista (ver o relatório do trabalho). Nada mais do banco foi tocado.
+
+---
+
+## QA de ponta a ponta (22 de dezembro de 2026)
 
 Passada completa da versão 1 (`HELLO_FASES_ATIVAS=1,4,6`) no navegador do Orca, contra o servidor local (`php artisan serve`), PostgreSQL 17 local nos dois bancos e sem chave do Groq. O som ficou mudo o tempo todo (`hello.som=0` gravado antes de abrir qualquer página, botão de som nunca clicado, conferido de novo no fim).
 
-## Resumo
+### Resumo
 
 - A versão 1 se joga de ponta a ponta: abertura, fase 1, ponte, fase 4, ponte, fase 6 e final. As 15 tarefas foram aprovadas pela interface com o campo `solucao` de `docs/tarefas.v2.json`, **menos a `md-2`**, que só fecha com um texto a mais (ver "Conteúdo a decidir").
 - Cinco defeitos corrigidos, cada um em commit próprio.
 - Três buracos de produto que não são correção de bug e ficam para decisão: **não existe criar conta nem entrar**, **a partida do agente de IA não está ligada à tela** e **o diff da etapa 3 da `md-2` nunca aparece para o jogador**.
 
-## O que passou
+### O que passou
 
 | Área | Como foi conferido | Resultado |
 | --- | --- | --- |
@@ -37,7 +114,7 @@ Passada completa da versão 1 (`HELLO_FASES_ATIVAS=1,4,6`) no navegador do Orca,
 | 404 | `/nada`, `/fase/2`, `/fase/3`, `/fase/99`, `/viagem/9`: 404, agora com tela do jogo | Passou |
 | Suíte | `composer test` (523 testes, com `HELLO_EXIGIR_DESCARTAVEL=1` e o banco descartável no ar), vitest (178), `tsc`, build, Pint e Larastan | Passou (ver instabilidade abaixo) |
 
-## O que foi corrigido
+### O que foi corrigido
 
 1. **Fase completa, sem caminho para sair.** Depois de recarregar com as 5 tarefas feitas, a tela abria na tarefa 1, e "Fechar a fase" só aparecia na tarefa 5. Agora abre no desafio, e o link aparece em qualquer tarefa quando a fase está completa. (`useJogo.ts`, `Comum.tsx`, 2 testes novos em `Fase.test.tsx`)
 2. **Testes dentro do pacote de produção.** O `import.meta.glob` de `app.tsx` pegava `Fase.test.tsx`, e o build gerava um pacote de 450 KB com o vitest. Agora `*.test.tsx` fica de fora. (teste `app.test.ts`)
@@ -47,7 +124,7 @@ Passada completa da versão 1 (`HELLO_FASES_ATIVAS=1,4,6`) no navegador do Orca,
 
 Também atualizados: a seção "Hoje: SQL e IA sem corretor" de `docs/telas-fase.md` (estava velha) e a frase "ainda não há correção" do `README.md`.
 
-## Conteúdo a decidir pelo dono
+### Conteúdo a decidir pelo dono
 
 Não toquei em `docs/dialogos/*.json` nem em `docs/tarefas.v2.json`.
 
@@ -56,13 +133,13 @@ Não toquei em `docs/dialogos/*.json` nem em `docs/tarefas.v2.json`.
 3. **A tela final fala de seis máquinas e seis molduras**, e a ponte sql→md diz que Hello "só fica estável em três épocas". É coerente com a versão 1 ("obras", "versão 2, em breve"), só confirmar que é o tom desejado.
 4. **O último passo da ponte asm→sql usa o cenário `cartoes`** (palco escuro, só a fala "O cursor pisca. O primeiro comando é CREATE TABLE."), por desenho do roteiro ("fade para o editor"). Parece vazio em tela cheia; vale uma olhada.
 
-## Buracos de produto (não são bug de código)
+### Buracos de produto (não são bug de código)
 
-1. **Não existe criar conta nem entrar.** Só há `Jogador::virarConta` (testado em `VisitanteTest`), sem rota, tela nem login. O passo "visitante vira conta sem perder progresso" **não pôde ser testado pela interface**. Consequência prática: quem perde o cookie, troca de navegador ou clica em "Sair" perde o progresso para sempre (visitante não tem credencial). O botão "Sair" não avisa isso. Não implementei: é recurso novo (formulário, senha, e-mail único, login, limite de tentativas), e o roteiro era de teste e conserto.
+1. **(Resolvido depois: criar conta e entrar já existem.) Não existe criar conta nem entrar.** Só há `Jogador::virarConta` (testado em `VisitanteTest`), sem rota, tela nem login. O passo "visitante vira conta sem perder progresso" **não pôde ser testado pela interface**. Consequência prática: quem perde o cookie, troca de navegador ou clica em "Sair" perde o progresso para sempre (visitante não tem credencial). O botão "Sair" não avisa isso. Não implementei: é recurso novo (formulário, senha, e-mail único, login, limite de tentativas), e o roteiro era de teste e conserto.
 2. **(Resolvido) A partida do agente de IA não está ligada à tela.** O painel do terminal chama a partida (ver `docs/telas-fase.md`); conferido no navegador com a gravação (sem chave), 6 passos, aviso, cota e console limpo. O que segue valendo: O front não chama `POST /agentes/partida` (já constava em `docs/agentes.md`), e o `CorretorAgentes` não devolve `exemplo`, então o painel de passos (`ExecucaoDoAgente`), o aviso de gravação e a cota nunca aparecem no jogo. A frota de agentes ("Sem tarefa") e o terminal ("nenhum agente começou") ficam parados. O backend foi testado direto (gravação por falta de chave), mas o que o jogador veria da IA ao vivo hoje é só o texto que ele mesmo escreve.
 3. **Páginas de erro mostram "Sem jogador"** no topo mesmo para quem está logado, porque a sessão não é carregada nessas respostas. É só um rótulo; não mexi.
 
-## O que NÃO foi testado
+### O que NÃO foi testado
 
 - **Som.** Por regra, nenhum som foi ligado nem o botão clicado. Timbres, volume e retomada do `AudioContext` ficaram sem teste.
 - **Groq de verdade.** Sem chave: não rodei o agente ao vivo, nem a cota (100 pedidos/dia, 24 por jogador, 36 por IP, reserva sob lock), nem o juiz por modelo. Cobertos só pelos testes automatizados com respostas simuladas. A cota por IP atrás do proxy do Render (sem `trustProxies`) é infraestrutura e está em `docs/agentes.md`.
@@ -75,7 +152,7 @@ Não toquei em `docs/dialogos/*.json` nem em `docs/tarefas.v2.json`.
 - **Carga e concorrência de várias pessoas ao mesmo tempo** (teste de carga do plano), e o deploy (fora do escopo).
 - **A espera do servidor ("PC antigo ligando").** Só dá para ver com o Laravel lento ou fora do ar; não simulei.
 
-## Observação sobre o ambiente
+### Observação sobre o ambiente
 
 **Testes do banco descartável são instáveis em paralelo.** `EsquemaTest` ("apagar remove esquema…") e alguns de `AtaquesSqlTest` comparam a contagem global de esquemas e roles do servidor. Com outra cópia do projeto rodando testes no mesmo PostgreSQL, falham de vez em quando (vi 3 falhas em 6 rodadas, todas com outro `artisan test` ativo na máquina); sozinhos, passam sempre (523 de 523 na última rodada, e 4 de 4 do `EsquemaTest` isolado). No CI não há esse problema (um PostgreSQL por execução). Se alguém for rodar duas suítes ao mesmo tempo localmente, use bancos descartáveis diferentes.
 

@@ -81,9 +81,9 @@ A mesa entrava com fade e sumia de uma vez. Agora entra e sai em 200 ms, com fad
 
 ## O que ainda destoa (não mexi)
 
-- **2005, balão do Pombal.** Ele aparece sobre os botões de resposta do Papo por alguns segundos em 1440 e 1920 px. É o comportamento do balão da bandeja daquela época e tem botão de fechar, mas cobre uma ação. Vale decidir se ele some sozinho mais cedo.
-- **Mesa de 1985 em 390 px.** A pilha de papéis e o memorando são cortados pela rolagem do próprio canal. Funciona, mas a primeira tela mostra só meio memorando.
-- **`ranking.*` em mono.** O título do ranking brinca com a marca (mono, com `.*` âmbar), enquanto as outras telas da moldura usam Space Grotesk. Deixei, porque é uma decisão de marca, mas é a única tela assim.
+- **(Resolvido no QA final, `docs/qa.md`.) 2005, balão do Pombal.** Ele aparece sobre os botões de resposta do Papo por alguns segundos em 1440 e 1920 px. É o comportamento do balão da bandeja daquela época e tem botão de fechar, mas cobre uma ação. Vale decidir se ele some sozinho mais cedo.
+- **(Resolvido no QA final.) Mesa de 1985 em 390 px.** A pilha de papéis e o memorando são cortados pela rolagem do próprio canal. Funciona, mas a primeira tela mostra só meio memorando.
+- **(Resolvido no QA final: agora "Ranking" em Space Grotesk.) `ranking.*` em mono.** O título do ranking brinca com a marca (mono, com `.*` âmbar), enquanto as outras telas da moldura usam Space Grotesk. Deixei, porque é uma decisão de marca, mas é a única tela assim.
 - **Painel "Chamado" de 2005.** Depois de uma tentativa, o resultado empurra as pistas para baixo, e o painel rola bastante em 1440 px.
 - **Falso positivo do axe.** O editor (CodeMirror) em 390 px aparece como "região rolável sem foco". O conteúdo é editável e recebe foco, então não mexi.
 - **Fora do alcance desta passada:**
