@@ -26,10 +26,17 @@ return [
         1 => CorretorAssembly::class,
         6 => CorretorAgentes::class,
         4 => CorretorSql::class,
-        // Versão 2: C (fase 2) e PHP (fase 3) rodam no navegador em WebAssembly/Web Worker (docs/v2-navegador.md).
+    ],
+
+    /*
+    | Fases da versão 2 corrigidas NO NAVEGADOR (docs/v2-navegador.md). Ficam num mapa à parte de propósito: o
+    | ranking só conta fases com corretor no servidor (`corretores`), e estas valem só como progresso. Só existem
+    | se a fase estiver em HELLO_FASES_ATIVAS.
+    */
+    'corretores_navegador' => [
+        // C (2) e PHP (3): o navegador roda em WebAssembly/Web Worker (docs/v2-navegador.md).
         2 => CorretorDoNavegador::class,
         3 => CorretorDoNavegador::class,
-        // Versão 2: JavaScript roda no navegador (docs/v2-navegador.md). Só vale se a fase 5 estiver em HELLO_FASES_ATIVAS.
         5 => CorretorDoNavegador::class,
     ],
 
