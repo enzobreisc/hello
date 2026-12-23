@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import devBruto from '../../../../design/svg/dev-2005.svg?raw';
 import quartoBruto from '../../../../design/svg/quarto-2005.svg?raw';
 import telaBruto from '../../../../design/svg/tela-2005.svg?raw';
@@ -27,6 +28,8 @@ export default function Loja2005({
     namorados = false,
     celularVibra = false,
     imprimindo = false,
+    devNaFrente = false,
+    extras,
 }: {
     alvo?: Alvos['alvo'];
     helloFala: boolean;
@@ -38,6 +41,10 @@ export default function Loja2005({
     namorados?: boolean;
     celularVibra?: boolean;
     imprimindo?: boolean;
+    /** O palco desenha o dev por cima das pessoas da conversa (DevDe2005); aqui ele não aparece. */
+    devNaFrente?: boolean;
+    /** Detalhes que o palco acrescenta à sala (post-its, calendário, pilhas), entre a parede e o dev. */
+    extras?: ReactNode;
 }) {
     return (
         <g>
@@ -425,11 +432,20 @@ export default function Loja2005({
                 )}
             </g>
 
-            {/* dev */}
-            <g ref={alvo?.('cadeira')}>
-                <g className="pp-digita">
-                    <Camada svg={DEV} />
-                </g>
+            {extras}
+
+            {/* dev (na conversa, ele vem para a frente das pessoas: o palco o desenha por cima, com DevDe2005) */}
+            {devNaFrente ? null : <DevDe2005 alvo={alvo} />}
+        </g>
+    );
+}
+
+/** O dev de 2005, de costas, digitando. */
+export function DevDe2005({ alvo }: { alvo?: (nome: string) => (el: Element | null) => void }) {
+    return (
+        <g ref={alvo?.('cadeira')}>
+            <g className="pp-digita">
+                <Camada svg={DEV} />
             </g>
         </g>
     );

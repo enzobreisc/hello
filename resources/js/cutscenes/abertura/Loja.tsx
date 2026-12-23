@@ -11,6 +11,8 @@ export interface LojaProps {
     radioTocando: boolean;
     cadernoFechado: boolean;
     acesa: boolean;
+    /** Na conversa em cena, Tadeu e Dalva são retratos do palco: a loja não desenha as figuras. */
+    semPessoas?: boolean;
 }
 
 const componentes = (() => {
@@ -28,7 +30,7 @@ const componentes = (() => {
 const ROTULOS = ['10K', '220Ω', '1K', '4K7', '100µF', '47nF', 'LED', '555', '7805', 'BC548', '2N3055', '1N4007'];
 
 /** Loja de componentes no centro de São Paulo, fim de 1984 (saída da abertura). */
-export default function Loja({ falante, dalvaEntrou, dalvaNoBalcao, sinoKey, radioTocando, cadernoFechado, acesa }: LojaProps) {
+export default function Loja({ falante, dalvaEntrou, dalvaNoBalcao, sinoKey, radioTocando, cadernoFechado, acesa, semPessoas = false }: LojaProps) {
     return (
         <g>
             {/* parede dos fundos e gaveteiros com etiqueta à mão */}
@@ -109,6 +111,8 @@ export default function Loja({ falante, dalvaEntrou, dalvaNoBalcao, sinoKey, rad
             <style>{'@keyframes hp-sino{0%{transform:rotate(0)}15%{transform:rotate(22deg)}35%{transform:rotate(-16deg)}55%{transform:rotate(10deg)}75%{transform:rotate(-5deg)}100%{transform:rotate(0)}}'}</style>
 
             {/* personagens atrás do balcão */}
+            {semPessoas ? null : (
+            <>
             <Figura id="tadeu" x={520} y={640} escala={0.95} roupa="#F5F0E0" pele="#C98F6B" cabelo="careca" corCabelo="#4A2E1C" frente bigode falando={falante === 'tadeu'}>
                 <rect x="-80" y="-170" width="160" height="12" fill="#2F4A7D" />
                 <path d="M-40 -232L0 -190L40 -232" fill="none" stroke="#B5AE97" strokeWidth="6" />
@@ -120,6 +124,8 @@ export default function Loja({ falante, dalvaEntrou, dalvaNoBalcao, sinoKey, rad
                         <rect x="66" y="-150" width="4" height="76" fill="#8A5A34" transform="rotate(-8)" />
                     </Figura>
                 </g>
+            )}
+            </>
             )}
 
             {/* balcão de vidro com componentes dentro */}

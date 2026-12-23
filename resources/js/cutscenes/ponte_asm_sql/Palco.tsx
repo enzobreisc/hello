@@ -1,15 +1,16 @@
 import '../comum/quadro.css';
 
-import Figura from '../comum/Figura';
 import Laboratorio, { TELA_LAB } from '../comum/Laboratorio';
 import Tela from '../comum/Tela';
 import { Caderno } from '../comum/objetos';
+import { Cacto, Folhinha, PilhaDeFormulario, PostIt } from '../comum/extras';
+import type { Lugares } from '../comum/conversa';
 import Estagio, { useAlvos, type Foco } from '../comum/Estagio';
 import { useNumeroDoNo } from '../comum/useNumeroDoNo';
 import { PlacaDeObra } from '../comum/Tapume';
 import { comDirecao, useReacoes, type Direcao } from '../comum/reacoes';
 import type { PalcoProps } from '../palco';
-import Loja2005, { type TelaDaLoja } from '../viagem3/Loja2005';
+import Loja2005, { DevDe2005, type TelaDaLoja } from '../viagem3/Loja2005';
 import { Xerox } from '../viagem3/objetos';
 import Ida from './Ida';
 import { FolhaDupla, TorpedoNamorados } from './objetos';
@@ -25,11 +26,30 @@ const FOCOS_LOJA: Record<string, Foco> = {
     tela: { x: 640, y: 360, s: 1.7 },
 };
 
+/** Conversa no laboratório: Naldo do lado da janela, Dalva do lado do calendário; o XT no meio. */
+export const LUGARES_LAB_1985: Lugares = {
+    esquerda: { x: 430, y: 524 },
+    direita: { x: 1100, y: 524 },
+    hello: { x: 762, y: 214, lado: 'esquerda', foco: { x: 840, y: 330, s: 1.12 } },
+    helloCheio: { x: 830, y: 420 },
+    preferidos: { naldo: 'esquerda', dalva: 'direita' },
+};
+
+/** Conversa na loja de 2005: quem chega fica à esquerda, perto das caixas; o segundo, atrás da impressora. */
+export const LUGARES_LOJA_2005: Lugares = {
+    esquerda: { x: 300, y: 604 },
+    direita: { x: 1135, y: 604 },
+    hello: { x: 826, y: 262, lado: 'direita', foco: { x: 700, y: 380, s: 1.12 } },
+    helloAlt: { x: 452, y: 262, lado: 'esquerda' },
+    helloCheio: { x: 640, y: 540 },
+    voce: { x: 905, y: 470 },
+    preferidos: { marlene: 'esquerda', gustavo: 'direita' },
+};
+
 /** O roteiro das pontes não traz efeitos: a câmera e os closes ficam por conta do palco. */
 const DIRECAO_SAIDA: Direcao = {
     s03: { zoom: 'tela', som: 'teclado' },
     s04: { piscar: 'tela' },
-    s05: { zoom: 'caderno' },
     s10: { zoom: 'tela' },
     s16: { objeto: 'folha' },
     s17: { piscar: 'tela' },
@@ -37,11 +57,9 @@ const DIRECAO_SAIDA: Direcao = {
 const DIRECAO_CHEGADA: Direcao = {
     c01: { som: 'celular vibra' },
     c02: { som: 'celular' },
-    c03: { zoom: 'tela' },
     c04: { piscar: 'tela' },
     c14: { zoom: 'tela' },
     c16: { tremer: 'tela', interjeicao: '???' },
-    c24: { zoom: 'quadro' },
     c27: { interjeicao: 'DECIMAL!' },
     c30: { zoom: 'tela', som: 'teclado' },
 };
@@ -75,6 +93,7 @@ function Saida({ evento, reduzir }: { evento: PalcoProps['evento']; reduzir: boo
             objetos={{ folha: <FolhaDupla />, 'placa de obra': <PlacaDeObra letra="C" cor="#C9C6BC" ano={1989} /> }}
             ambiente="chuva"
             apagar={fusao ? 'rgba(7,9,13,0.45)' : null}
+            lugares={LUGARES_LAB_1985}
         >
             <g className={reduzir ? 'hp-reduzir' : undefined}>
                 <Laboratorio
@@ -101,37 +120,18 @@ function Saida({ evento, reduzir }: { evento: PalcoProps['evento']; reduzir: boo
                     personagens={
                         <>
                             {helloFala && [1, 0.72, 0.5].map((k) => <circle key={k} cx={870} cy={280} r={230 * k} fill="#5CFF8F" opacity={0.05} />)}
-                            <Figura
-                                id="naldo"
-                                x={500}
-                                y={640}
-                                escala={0.82}
-                                roupa="#7FB8E6"
-                                listras="#F5F0E0"
-                                cabelo="curto"
-                                corCabelo="#2B2A25"
-                                pele="#A86F4C"
-                                frente
-                                falando={r.falante === 'naldo'}
-                            />
-                            <Figura
-                                id="dalva"
-                                x={1110}
-                                y={640}
-                                escala={0.9}
-                                roupa="#22334F"
-                                pele="#E0B48F"
-                                cabelo="coque"
-                                corCabelo="#C9C6BC"
-                                frente
-                                oculos
-                                falando={r.falante === 'dalva'}
-                            >
-                                {n >= 16 ? null : <rect x="70" y="-160" width="70" height="92" rx="3" fill="#FBF7EA" transform="rotate(-10)" />}
-                            </Figura>
                         </>
                     }
                     naMesa={
+                        <>
+                        {/* onze meses depois, o cacto do laboratório tem braço e flor */}
+                        <Cacto x={62} y={522} idade={3} />
+                        {/* o relatório do festival, impresso: a pilha cresce com as três linhas */}
+                        <PilhaDeFormulario x={118} y={518} folhas={n >= 3 ? 9 : 4} />
+                        {/* um bilhete por tarefa do ano, colados no gabinete */}
+                        <PostIt x={688} y={440} largura={60} texto={['asm-1', 'ok']} />
+                        <PostIt x={752} y={446} largura={60} giro={4} cor="#F2C94C" texto={['asm-2', 'asm-3']} />
+                        {n >= 3 ? <PostIt x={816} y={438} largura={60} giro={-7} cor="#A8D8B9" texto={['asm-5', 'ok!']} /> : null}
                         <g transform="translate(380 470) rotate(-3)">
                             <Caderno
                                 x={0}
@@ -141,6 +141,7 @@ function Saida({ evento, reduzir }: { evento: PalcoProps['evento']; reduzir: boo
                                 linhas={['asm-1  soma     ok', 'asm-2  maior    ok', 'asm-3  JCXZ     ok', 'asm-4  fatorial ok', n >= 12 ? 'obras: 89, 2000' : 'asm-5  festival ok']}
                             />
                         </g>
+                        </>
                     }
                 />
             </g>
@@ -167,8 +168,25 @@ function Chegada({ evento, reduzir, calmo }: { evento: PalcoProps['evento']; red
             ambiente="ventilador"
             apagar={apagar}
             calmo={calmo}
+            lugares={LUGARES_LOJA_2005}
+            frente={<DevDe2005 alvo={alvos.alvo} />}
         >
-            <Loja2005 alvo={alvos.alvo} helloFala={r.falante === 'hello'} tela={tela} quadro={quadro} celularVibra={vibra} namorados imprimindo={n >= 5 && n <= 8} />
+            <Loja2005
+                devNaFrente
+                alvo={alvos.alvo}
+                helloFala={r.falante === 'hello'}
+                tela={tela}
+                quadro={quadro}
+                celularVibra={vibra}
+                namorados
+                imprimindo={n >= 5 && n <= 8}
+                extras={
+                    <>
+                        <Folhinha x={150} y={612} escala={0.62} mes="MAIO" dia={3} ano={2005} cor="#2D6CA2" />
+                        {n >= 27 ? <PostIt x={772} y={424} giro={7} texto={['DECIMAL', 'nunca', 'FLOAT']} /> : null}
+                    </>
+                }
+            />
         </Estagio>
     );
 }

@@ -195,7 +195,7 @@
       "cena": "chegada",
       "falante": "lia",
       "emocao": "curioso",
-      "texto": "Mãe, por que o arquivo se chama sempre hello?",
+      "texto": "Por que o arquivo se chama sempre hello?",
       "acao": "Balança as pernas na cadeira alta, esperando o fim do expediente.",
       "vai_para": "c06"
     },
@@ -296,14 +296,15 @@
     {
       "id": "c23",
       "cena": "chegada",
-      "falante": "hello",
-      "emocao": "surpreso",
-      "texto": "quanta memória eu tenho? perdi a conta, mas lembro de todo mundo. impressionante, né? ...ei, esse é o meu bordão.",
+      "falante": "tania",
+      "emocao": "debochado",
+      "texto": "Perdeu a conta da memória e lembra de todo mundo. Impressionante, né?",
       "efeito": {
-        "tipo": "interjeicao",
-        "valor": "!"
+        "tipo": "camera",
+        "valor": "plano de reação: a Lia segura o riso"
       },
-      "vai_para": "esc3"
+      "vai_para": "esc3",
+      "acao": "Volta pela porta, de casaco, para buscar a Lia, e pisca para o monitor."
     },
     {
       "id": "esc3",
@@ -334,8 +335,8 @@
       "id": "c25a",
       "cena": "chegada",
       "falante": "hello",
-      "emocao": "alegre",
-      "texto": "caderno anotado. existe.",
+      "emocao": "brincalhao",
+      "texto": "ei, esse é o meu bordão. ...começamos, sim. caderno anotado: existe.",
       "vai_para": "c26"
     },
     {
@@ -344,7 +345,7 @@
       "falante": "hello",
       "emocao": "animado",
       "texto": "A>_",
-      "acao": "O prompt do primeiro dia, desta vez devolvido a ela.",
+      "acao": "O cursor resmunga e pisca: o prompt do primeiro dia, desta vez devolvido à Lia.",
       "efeito": {
         "tipo": "piscar",
         "valor": "cursor"

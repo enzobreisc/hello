@@ -48,6 +48,8 @@ export default function Escritorio2026({
     lia = false,
     estante,
     camadas,
+    devNaFrente = false,
+    extras,
 }: {
     alvo?: Alvos['alvo'];
     helloFala: boolean;
@@ -64,6 +66,10 @@ export default function Escritorio2026({
     estante?: ReactNode;
     /** Faixas de outras épocas na parede, por trás de tudo o que é de 2026 (Final). */
     camadas?: ReactNode;
+    /** O palco desenha o dev por cima das pessoas da conversa (DevDe2026); aqui ele não aparece. */
+    devNaFrente?: boolean;
+    /** Detalhes que o palco acrescenta à sala (post-its, planta, calendário), entre a parede e o dev. */
+    extras?: ReactNode;
 }) {
     const raiz = useRef<SVGGElement>(null);
     useLayoutEffect(() => {
@@ -237,10 +243,19 @@ export default function Escritorio2026({
                 </g>
             )}
 
-            {/* dev de cabelo grisalho */}
-            <g ref={alvo?.('cadeira')}>
-                <Camada svg={DEV} />
-            </g>
+            {extras}
+
+            {/* dev de cabelo grisalho (na conversa, o palco o desenha por cima das pessoas, com DevDe2026) */}
+            {devNaFrente ? null : <DevDe2026 alvo={alvo} />}
+        </g>
+    );
+}
+
+/** O dev de 2026, de cabelo grisalho, de costas. */
+export function DevDe2026({ alvo }: { alvo?: (nome: string) => (el: Element | null) => void }) {
+    return (
+        <g ref={alvo?.('cadeira')}>
+            <Camada svg={DEV} />
         </g>
     );
 }
