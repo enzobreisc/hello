@@ -3,6 +3,7 @@
 use App\Agentes\Http\PartidaController;
 use App\Contas\Http\ContaController;
 use App\Contas\Http\EntradaController;
+use App\Contas\Http\RankingController;
 use App\Contas\Http\VisitanteController;
 use App\Correcao\Http\TentativaController;
 use App\Dificuldade\Http\GuiaController;
@@ -43,7 +44,7 @@ Route::get('/final', [PaginasController::class, 'final'])->name('final');
 Route::get('/modo', [ModoController::class, 'mostrar'])->name('modo');
 Route::post('/modo', [ModoController::class, 'atualizar'])->middleware('throttle:60,1')->name('modo.atualizar');
 
-Route::post('/visitante', [VisitanteController::class, 'entrar'])->name('visitante.entrar');
+Route::post('/visitante', [VisitanteController::class, 'entrar'])->middleware('throttle:20,1')->name('visitante.entrar');
 Route::post('/sair', [VisitanteController::class, 'sair'])->name('sair');
 
 // Contas. O limite por minuto é da rota; o de erros de senha (por e-mail e IP) é da classe Entrada.
@@ -79,3 +80,12 @@ Route::post('/roteiros/{roteiro}/progresso', [ProgressoController::class, 'store
 Route::post('/agentes/partida', [PartidaController::class, 'store'])
     ->middleware(['auth', 'throttle:6,1'])
     ->name('agentes.partida');
+
+// Ranking e perfis. A leitura é aberta a todos (só apelido e números); mudar o próprio perfil exige jogador.
+Route::get('/ranking', [RankingController::class, 'ranking'])->middleware('throttle:60,1')->name('ranking');
+Route::get('/jogador/{identificador}', [RankingController::class, 'perfil'])
+    ->where('identificador', '[a-z0-9_-]{3,20}')
+    ->middleware('throttle:60,1')
+    ->name('jogador.perfil');
+Route::get('/perfil', [RankingController::class, 'meu'])->middleware('throttle:60,1')->name('perfil');
+Route::put('/perfil', [RankingController::class, 'atualizar'])->middleware(['auth', 'throttle:20,1'])->name('perfil.atualizar');
