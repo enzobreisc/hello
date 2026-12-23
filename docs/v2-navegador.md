@@ -62,8 +62,8 @@ de JavaScript (`new Function`) sobre uma **memória linear de verdade** (`ArrayB
   mensagens de erro de compilação com a linha e uma frase no estilo do clang.
 * **Testes:** 47 (`c-1`…`c-5`, 3 etapas cada) em `c/testes/c1.ts…c5.ts`, ids iguais aos de `docs/tarefas.v2.json`.
 
-**Limites conhecidos do C:** não há `float` com precisão de máquina (é `double` do JavaScript, `float` é arredondado); `long long` é um `double` exato até 2^53;
-sem `scanf`, arquivos, `setjmp`, `goto` entre funções, bit-fields, `varargs` definidos pelo jogador, `union` com ponto flutuante sobreposto a inteiro;
+**Limites conhecidos do C:** `float` é arredondado para 32 bits (`Math.fround`) e `double` é o do JavaScript; `long long` é um `double` exato até 2^53;
+sem `scanf`, arquivos, `setjmp`, `goto` (recusado de propósito), bit-fields, `varargs` definidos pelo jogador, `union` com ponto flutuante sobreposto a inteiro;
 `printf` não implementa `%n`, `%a` nem localidade. Fora do conjunto que as 5 tarefas usam, não foi testado. Comportamento indefinido do C (que o gcc deixaria passar) aqui costuma **parar com erro** — de propósito.
 
 ## PHP: php-wasm + SQLite de mentira
