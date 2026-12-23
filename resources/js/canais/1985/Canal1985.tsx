@@ -9,7 +9,7 @@ import { Bilhete, FormularioContinuo, Ligacao, carimboDa } from './papeis';
 import { resumo, textoPlano } from './texto';
 
 /** Quanto a impressora fica trabalhando depois que um memorando chega. */
-export const TEMPO_DE_IMPRESSAO = 2600;
+export const TEMPO_DE_IMPRESSAO = 3600;
 
 /** Quebra um texto em linhas de até `largura` colunas, para a tela de 80 colunas... bem, de 22. */
 export function quebrar(texto: string, largura: number): string[] {

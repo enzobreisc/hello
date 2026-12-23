@@ -37,6 +37,7 @@ export default function Bancada() {
     const [aviso, setAviso] = useState<string | null>(tudo ? null : (base[0]?.id ?? null));
     const [reduzir, setReduzir] = useState(params.has('reduzir'));
     const [nome, setNome] = useState('Ana');
+    const [recolhido, setRecolhido] = useState(false);
 
     // As respostas do jogador entram logo depois da mensagem que responderam.
     const mensagens = useMemo(() => {
@@ -106,6 +107,11 @@ export default function Bancada() {
                 </div>
             )}
             <div className="bancada-controles" aria-label="Controles da bancada">
+                <button type="button" onClick={() => setRecolhido(!recolhido)} aria-expanded={!recolhido}>
+                    {recolhido ? 'Bancada' : 'Recolher'}
+                </button>
+                {!recolhido && (
+                    <>
                 {Object.keys(todas).length > 1 && (
                     <select value={chave} onChange={(e) => setChave(e.target.value)} aria-label="Conversa">
                         {Object.keys(todas).map((k) => (
@@ -113,7 +119,7 @@ export default function Bancada() {
                         ))}
                     </select>
                 )}
-                <button type="button" onClick={proxima} disabled={chegadas >= base.length}>
+                <button type="button" className="bancada-proxima" onClick={proxima} disabled={chegadas >= base.length}>
                     Chegar a próxima ({chegadas}/{base.length})
                 </button>
                 <button type="button" onClick={reiniciar}>
@@ -125,6 +131,8 @@ export default function Bancada() {
                 <label>
                     Nome <input type="text" value={nome} onChange={(e) => setNome(e.target.value)} />
                 </label>
+                    </>
+                )}
             </div>
         </div>
     );

@@ -40,7 +40,7 @@ export default function Notificacao1985({ mensagem: m, reduzirMovimento, onAbrir
                     {c && <span className={`c85-aviso-carimbo c85-carimbo-${c.classe}`}>{c.texto}</span>}
                 </p>
                 <p className="c85-aviso-de">
-                    {r ? `${r.nome}, ${r.papel}` : m.de.nome} · {m.hora.split('·').pop()?.trim()}
+                    {r ? `${r.nome}, ${r.papel}` : m.de.nome} <span className="c85-aviso-hora">· {m.hora.split('·').pop()?.trim()}</span>
                 </p>
                 <p className="c85-aviso-resumo">{m.assunto ?? resumo(m.corpo, 70)}</p>
             </div>
