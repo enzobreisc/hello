@@ -5,7 +5,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { comRespostasDoJogador } from '../conversa';
 import type { CanalProps, MensagemDeTarefa } from '../tipos';
 import { type Chegada, NOME_DO_PAPEL, chegadaDo, doJogador, papelDa, remetente, respondida, selo } from './modelo';
-import { Caderno, Caneca, Folhinha, IconeDoPapel, Impressora, Micro, Telefone } from './objetos';
+import { Caderno, Caneca, Folhinha, MESES, IconeDoPapel, Impressora, Micro, Telefone } from './objetos';
 import { Bilhete, FormularioContinuo, Ligacao, carimboDa } from './papeis';
 import { resumo, textoPlano } from './texto';
 
@@ -35,12 +35,13 @@ export function telaDoMicro(mensagens: readonly MensagemDeTarefa[], ativa: Mensa
     return ['A>TYPE PEDIDO', ...quebrar(fonte.pedido.toUpperCase(), 18)].slice(0, 6);
 }
 
-function diaDaFolhinha(mensagens: readonly MensagemDeTarefa[]): number {
+/** O dia da última mensagem datada ("qua, 16 de janeiro"). Sem data, a folhinha fica em março sem dia marcado. */
+export function diaDaFolhinha(mensagens: readonly MensagemDeTarefa[]): { dia: number; mes: number } {
     for (const m of [...mensagens].reverse()) {
-        const achado = /(\d{1,2}) de março/.exec(m.hora);
-        if (achado) return Number(achado[1]);
+        const achado = new RegExp(`(\\d{1,2}) de (${MESES.join('|')})`).exec(m.hora);
+        if (achado) return { dia: Number(achado[1]), mes: MESES.indexOf(achado[2]) };
     }
-    return 0;
+    return { dia: 0, mes: 2 };
 }
 
 /** A mesa do dev em 1985: o micro, a impressora, o telefone e a pilha de papéis que chegaram. */
@@ -89,7 +90,7 @@ export default function Canal1985({
             <div className="c85-fundo">
                 <div className="c85-parede" aria-hidden="true" />
                 <div className="c85-folhinha-lugar">
-                    <Folhinha dia={diaDaFolhinha(mensagens)} />
+                    <Folhinha {...diaDaFolhinha(mensagens)} />
                 </div>
                 <div className="c85-tampo-fundo" aria-hidden="true" />
                 <div className="c85-objetos">

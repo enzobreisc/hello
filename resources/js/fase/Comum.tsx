@@ -135,6 +135,12 @@ export function Enunciado({ tarefa, jogo }: { tarefa: TarefaDoJogo; jogo?: Jogo 
                         Pedido de {de?.nome ?? 'você'}
                     </p>
                     <p className="enunciado-texto">{pedido.pedido}</p>
+                    {mesa?.pedidoDaDemanda && (
+                        <details className="pedido-demanda">
+                            <summary>A demanda inteira</summary>
+                            <p>{mesa.pedidoDaDemanda}</p>
+                        </details>
+                    )}
                     <button type="button" className="pedido-conversa" onClick={() => mesa?.abrirMesa()} aria-haspopup="dialog">
                         Abrir a conversa
                         {mesa && mesa.naoLidas > 0 && <b aria-label={`${mesa.naoLidas} mensagens não lidas`}>{mesa.naoLidas}</b>}

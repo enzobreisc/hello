@@ -241,6 +241,11 @@ export function useMesa(mesa: MesaDoServidor | null, fase: number, tarefaId: str
         nome,
         naoLidas,
         pedido: comPedido ? personalizar(comPedido, nome) : null,
+        /** O pedido da demanda inteira, para quando o da etapa atual é outro. */
+        pedidoDaDemanda: (() => {
+            const d = demandaDe(lista);
+            return d?.pedido && d.id !== comPedido?.id ? personalizar(d, nome).pedido! : null;
+        })(),
         aviso,
         eUltimoGrupo: visao.tipo !== 'chegada' || visao.i >= grupos.length - 1,
         dispensarAviso: () => setAvisoId(null),

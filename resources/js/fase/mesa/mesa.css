@@ -189,3 +189,18 @@
         animation: none;
     }
 }
+
+.fase .pedido-demanda {
+    margin-top: 8px;
+    font-size: 0.9em;
+}
+
+.fase .pedido-demanda summary {
+    cursor: pointer;
+    min-height: 24px;
+    opacity: 0.85;
+}
+
+.fase .pedido-demanda p {
+    margin: 4px 0 0;
+}
