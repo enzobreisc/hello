@@ -1,0 +1,191 @@
+{
+  "id": "c-2",
+  "facil": {
+    "visao_geral": "Você recebe uma lista de números em ordem crescente e precisa imprimir todos os pares que somam o alvo, cada um uma vez só. Pense em dois amigos andando um de cada ponta de uma fila de quadros ordenados por preço: se a soma dos dois preços é pouca, o da ponta barata avança; se é muita, o da ponta cara recua. A lista só é percorrida uma vez, e os números repetidos não podem gerar pares repetidos. No fim, os valores gigantes (que estourariam o int) também precisam funcionar.",
+    "pre_requisitos": [
+      "v[0], v[1]... são as posições da lista; o primeiro item é o 0, e o último é n - 1.",
+      "while (condição) { ... } repete enquanto a condição for verdadeira.",
+      "printf(\"%d + %d\\n\", a, b) escreve dois inteiros e pula a linha.",
+      "Um int tem limite (INT_MAX, cerca de 2 bilhões); passar dele dá resultados errados.",
+      "&& só continua se os dois lados forem verdadeiros, e para no primeiro que for falso."
+    ],
+    "codigo_inicial": [
+      "/* Etapa 1 · Pares que somam o alvo, sem repetir.\n   A lista v está em ORDEM CRESCENTE. Truque: um dedo (l) no menor número e outro dedo (r) no maior.\n     - soma pequena demais -> o dedo da esquerda anda para a direita (número maior);\n     - soma grande demais  -> o dedo da direita anda para a esquerda (número menor);\n     - soma certa          -> imprima o par e pule os valores repetidos.\n   Troque cada ____. */\nvoid pares(const int *v, int n, int alvo)\n{\n    int l = 0, r = ____;               /* l na primeira posição; r na última (n - 1) */\n\n    while (l < r) {\n        int soma = v[l] + v[r];\n\n        if (soma < alvo) l++;          /* pequena demais */\n        else if (soma > alvo) ____;    /* grande demais: o dedo da direita volta um passo */\n        else {\n            printf(\"%d + %d\\n\", v[l], v[r]);\n            /* Pule todos os valores iguais ao que acabou de usar, em cada lado. */\n            while (v[l] == v[l + ____]) l++;\n            l++;\n            while (v[r] == v[r - 1]) r--;\n            r--;\n        }\n    }\n}\n",
+      "/* Etapa 2 · Listas pequenas e estranhas.\n   Na etapa 1 o pulo lia v[l + 1] sem olhar se ainda estava dentro da lista. Com 5 5 5 5 5 o dedo anda\n   até depois do fim e lê memória que não é sua. Conserte: o teste \"l < r\" tem de vir ANTES de ler v[l].\n   Troque cada ____. */\nvoid pares(const int *v, int n, int alvo)\n{\n    int l = 0, r = n - 1;\n\n    while (l < r) {                    /* lista vazia (r = -1) e de um item (l = r = 0) nem entram aqui */\n        int soma = v[l] + v[r];\n\n        if (soma < alvo) l++;\n        else if (soma > alvo) r--;\n        else {\n            printf(\"%d + %d\\n\", v[l], v[r]);\n            /* do { ... } while: anda UM passo e só repete se ainda estiver na lista E o valor se repetir. */\n            do l++; while (____ && v[l] == v[l - 1]);\n            do r--; while (l < r && v[r] == v[r + ____]);\n        }\n    }\n}\n",
+      "/* Etapa 3 · Grande e no limite do int.\n   Um int guarda no máximo 2.147.483.647. Somar 1 + 2.147.483.647 não cabe: o resultado \"dá a volta\" e\n   fica negativo, e o programa acusa um par que não existe. Faça a soma num tipo maior. Troque cada ____. */\nvoid pares(const int *v, int n, int alvo)\n{\n    int l = 0, r = n - 1;\n\n    while (l < r) {\n        /* long long tem 64 bits. Converta UM dos lados antes de somar: o outro acompanha. */\n        long long soma = (____)v[l] + v[r];\n\n        if (soma < alvo) l++;\n        else if (soma > alvo) r--;\n        else {\n            printf(\"%d + %d\\n\", v[l], v[r]);\n            do l++; while (l < r && v[l] == v[l - 1]);\n            do r--; while (l < r && v[r] == v[r + 1]);\n        }\n    }\n}\n"
+    ],
+    "passos": [
+      {
+        "etapa": 1,
+        "titulo": "Dois dedos, um em cada ponta",
+        "explicacao": "Como a lista é crescente, o menor número está na posição 0 e o maior na posição n - 1. Chame as posições de l (esquerda) e r (direita). Repetimos enquanto l < r, ou seja, enquanto os dois dedos ainda não se encontraram.",
+        "exemplo_minimo": "int l = 0;\nint r = n - 1;\nwhile (l < r) {\n  /* compare v[l] com v[r] */\n}"
+      },
+      {
+        "etapa": 1,
+        "titulo": "Soma pequena, soma grande",
+        "explicacao": "Some os dois números dos dedos. Se der menos que o alvo, só aumentando o menor número a soma pode crescer: l anda para a direita (l++). Se der mais, o maior precisa diminuir: r anda para a esquerda (r--). Nunca é preciso testar todos os pares, por isso a lista é percorrida uma única vez.",
+        "exemplo_minimo": "/* alvo 10, lista 1 3 7 9:\n   1 + 9 = 10  -> par!\n   3 + 7 = 10  -> par! */"
+      },
+      {
+        "etapa": 1,
+        "titulo": "Imprimir o par",
+        "explicacao": "Com a soma certa, escreva o par com o menor primeiro: 'a + b' com a <= b. Como l vem antes de r em uma lista crescente, v[l] <= v[r] sempre. O texto de formato do printf é \"%d + %d\\n\".",
+        "exemplo_minimo": "printf(\"%d + %d\\n\", 2, 8);   /* escreve: 2 + 8 */"
+      },
+      {
+        "etapa": 1,
+        "titulo": "Pular os repetidos",
+        "explicacao": "Se a lista é 1 1 9 9 9 e o alvo é 10, o par 1 + 9 existe de muitas formas, mas deve sair uma vez só. Depois de imprimir, mova l para frente enquanto o valor for igual ao que acabou de usar, e r para trás enquanto o valor for igual. Só então continue.",
+        "exemplo_minimo": "/* lista 4 4 4 6: depois de usar o primeiro 4,\n   l precisa passar por todos os 4 */"
+      },
+      {
+        "etapa": 2,
+        "titulo": "Os casos vazios saem de graça",
+        "explicacao": "Com n = 0, r começa em -1, e l < r já é falso: o laço não roda. Com n = 1, l e r são 0, e l < r também é falso. Não precisa de if especial, desde que você nunca leia v[l] antes de testar l < r.",
+        "exemplo_minimo": "int n = 0;\nint r = n - 1;   /* -1, e 0 < -1 é falso */"
+      },
+      {
+        "etapa": 2,
+        "titulo": "Nunca ler fora da lista",
+        "explicacao": "Pular repetidos com while (v[l] == v[l + 1]) funciona até a lista ser toda igual: o dedo passa do fim e lê memória que não é da lista (isso pode dar valores aleatórios ou derrubar o programa). A regra: antes de ler um item, confirme que a posição ainda está dentro da lista.",
+        "exemplo_minimo": "/* ruim: lê v[n] se todos forem iguais */\nwhile (v[i] == v[i + 1]) i++;"
+      },
+      {
+        "etapa": 2,
+        "titulo": "do ... while: andar primeiro, olhar depois",
+        "explicacao": "do { ... } while (condição) executa uma vez e só então testa a condição. Serve bem aqui: sempre damos um passo (l++), e só continuamos andando enquanto ainda estamos dentro da lista (l < r) e o valor repete o anterior. Com &&, quando l < r é falso, o v[l] nem chega a ser lido.",
+        "exemplo_minimo": "do i++; while (i < n && v[i] == v[i - 1]);"
+      },
+      {
+        "etapa": 2,
+        "titulo": "Negativos e zeros",
+        "explicacao": "Nada muda para números negativos ou zeros: a lista continua crescente e a mesma lógica vale. O par -3 + 13 vem antes de 0 + 10 porque -3 é menor que 0.",
+        "exemplo_minimo": "/* lista -3 0 0 3 10 13, alvo 10: -3 + 13 e 0 + 10 */"
+      },
+      {
+        "etapa": 3,
+        "titulo": "O int dá a volta",
+        "explicacao": "O maior int é 2.147.483.647. Somar 1 e esse número deveria dar 2.147.483.648, mas o int não guarda isso: o resultado vira -2.147.483.648 (o menor int). Se o alvo for exatamente esse valor, o seu programa acusaria um par que não existe.",
+        "exemplo_minimo": "int a = 2147483647;\nint b = a + 1;   /* b fica -2147483648 */"
+      },
+      {
+        "etapa": 3,
+        "titulo": "long long: um tipo de 64 bits",
+        "explicacao": "Um long long guarda números muito maiores. Para somar sem estourar, converta um dos lados antes da conta com (long long): o outro é promovido junto. Comparar long long com o int do alvo é seguro, porque o int cabe no long long.",
+        "exemplo_minimo": "long long s = (long long)a + b;   /* nunca estoura com dois int */"
+      },
+      {
+        "etapa": 3,
+        "titulo": "Uma passada só, mesmo com cem mil itens",
+        "explicacao": "Cada passo move l ou r uma casa, e eles nunca voltam. Em uma lista de n itens, no máximo n passos: cem mil itens cabem em milissegundos. Se você usar um laço dentro do outro (testando todos os pares), são dez bilhões de contas e o tempo estoura.",
+        "exemplo_minimo": "/* 100.000 itens: no máximo 100.000 passos, e não 100.000 x 100.000 */"
+      }
+    ],
+    "erros_comuns": [
+      {
+        "padrao": "expected ';' after expression",
+        "sintoma": "Erro de compilação em uma linha que parece certa.",
+        "causa": "Faltou o ; no fim da linha anterior (por exemplo, depois do printf).",
+        "como_corrigir": "Todo comando termina com ponto e vírgula; confira a linha acima da mencionada."
+      },
+      {
+        "padrao": "mixing declarations and code is a C99 extension",
+        "sintoma": "Aviso ou erro de compilação em uma linha que declara variável no meio da função.",
+        "causa": "Em C89 (o C de 1989), as variáveis precisam ser declaradas no começo do bloco, antes de qualquer comando.",
+        "como_corrigir": "Mova a declaração (int soma; ou long long soma;) para o início do bloco { ... } e atribua depois."
+      },
+      {
+        "padrao": "leu fora de v[0..n-1]",
+        "sintoma": "O teste da lista toda igual ou da lista vazia falha ou derruba o programa.",
+        "causa": "O pulo dos repetidos leu v[l + 1] ou v[r - 1] depois do fim (ou antes do começo) da lista.",
+        "como_corrigir": "Use do l++; while (l < r && v[l] == v[l - 1]); — o l < r vem antes de ler a lista."
+      },
+      {
+        "padrao": "tempo esgotado (2 s)",
+        "sintoma": "O programa trava e o corretor desiste depois de 2 segundos.",
+        "causa": "Depois de imprimir o par, nenhum dedo se moveu, e o laço repete o mesmo par para sempre.",
+        "como_corrigir": "Depois de imprimir, avance l e retroceda r (com o pulo dos repetidos)."
+      },
+      {
+        "padrao": "saída '1 + 2147483647",
+        "sintoma": "O teste da soma que dá a volta falha: aparece um par que não deveria existir.",
+        "causa": "A soma foi feita em int e estourou, ficando igual ao alvo por acaso.",
+        "como_corrigir": "Declare long long soma = (long long)v[l] + v[r];"
+      },
+      {
+        "padrao": "1 + 9 impresso duas vezes",
+        "sintoma": "A lista com repetidos imprime o mesmo par mais de uma vez.",
+        "causa": "Depois de imprimir, apenas l++ e r-- foram feitos, sem pular os valores iguais.",
+        "como_corrigir": "Pule todos os valores iguais ao usado, nos dois lados."
+      }
+    ],
+    "glossario": [
+      {
+        "termo": "dois ponteiros (dois dedos)",
+        "definicao": "Técnica de percorrer uma lista por duas pontas ao mesmo tempo, aproximando-as."
+      },
+      {
+        "termo": "lista ordenada",
+        "definicao": "Lista em que cada número é maior ou igual ao anterior."
+      },
+      {
+        "termo": "índice",
+        "definicao": "A posição de um item na lista, começando em 0."
+      },
+      {
+        "termo": "int",
+        "definicao": "Tipo inteiro do C. Em 32 bits vai de cerca de -2 bilhões a +2 bilhões."
+      },
+      {
+        "termo": "estouro (overflow)",
+        "definicao": "Resultado de uma conta que não cabe no tipo, e que \"dá a volta\" para o outro extremo."
+      },
+      {
+        "termo": "long long",
+        "definicao": "Inteiro de 64 bits: guarda números muito maiores que o int."
+      },
+      {
+        "termo": "INT_MAX / INT_MIN",
+        "definicao": "O maior e o menor valor que um int guarda (limits.h)."
+      },
+      {
+        "termo": "do ... while",
+        "definicao": "Laço que executa o corpo uma vez antes de testar a condição."
+      },
+      {
+        "termo": "O(n)",
+        "definicao": "Custo proporcional ao tamanho da lista: dobrou a lista, dobrou o trabalho."
+      }
+    ],
+    "solucao_comentada": [
+      "/* Etapa 1 · Achar os pares sem repetir valores iguais. */\nvoid pares(const int *v, int n, int alvo)\n{\n    /* l começa no menor (esquerda), r no maior (direita). */\n    int l = 0, r = n - 1;\n\n    while (l < r) {\n        int soma = v[l] + v[r];\n\n        /* Soma pequena demais: o menor número precisa subir. */\n        if (soma < alvo) l++;\n        /* Soma grande demais: o maior número precisa descer. */\n        else if (soma > alvo) r--;\n        else {\n            /* Achou um par: imprima 'a + b'. */\n            printf(\"%d + %d\\n\", v[l], v[r]);\n            /* Pule TODOS os valores iguais ao que acabou de usar, nos dois lados. */\n            while (v[l] == v[l + 1]) l++;\n            l++;\n            while (v[r] == v[r - 1]) r--;\n            r--;\n        }\n    }\n}\n",
+      "/* Etapa 2 · Listas pequenas e estranhas: nunca ler fora de v[0..n-1]. */\nvoid pares(const int *v, int n, int alvo)\n{\n    int l = 0, r = n - 1;\n\n    /* l < r já resolve lista vazia (r = -1) e de um item (l = r). */\n    while (l < r) {\n        int soma = v[l] + v[r];\n\n        if (soma < alvo) l++;\n        else if (soma > alvo) r--;\n        else {\n            printf(\"%d + %d\\n\", v[l], v[r]);\n            /* do ... while anda ao menos um passo e só continua enquanto l < r e o valor repete.\n               O teste \"l < r\" vem ANTES de ler v[l], então nunca lemos fora da lista. */\n            do l++; while (l < r && v[l] == v[l - 1]);\n            do r--; while (l < r && v[r] == v[r + 1]);\n        }\n    }\n}\n",
+      "/* Etapa 3 · Grande e no limite do int. */\nvoid pares(const int *v, int n, int alvo)\n{\n    int l = 0, r = n - 1;\n\n    while (l < r) {\n        /* A soma de dois int pode passar de INT_MAX e \"dar a volta\" (virar negativa).\n           Em long long (64 bits) ela nunca estoura com dois int. */\n        long long soma = (long long)v[l] + v[r];\n\n        /* Comparar long long com int é seguro: o int é promovido. */\n        if (soma < alvo) l++;\n        else if (soma > alvo) r--;\n        else {\n            printf(\"%d + %d\\n\", v[l], v[r]);\n            do l++; while (l < r && v[l] == v[l - 1]);\n            do r--; while (l < r && v[r] == v[r + 1]);\n        }\n    }\n}\n"
+    ]
+  },
+  "dificil": {
+    "codigo_inicial": [
+      "void pares(const int *v, int n, int alvo)\n{\n}\n",
+      "void pares(const int *v, int n, int alvo)\n{\n}\n",
+      "void pares(const int *v, int n, int alvo)\n{\n}\n"
+    ],
+    "desafio_extra": "Resolva em uma única passada, sem arrays ou memória extra (nada de malloc), sem a função abs, e com no máximo 22 linhas de código (sem comentários nem linhas em branco). Os 100.000 itens do teste precisam terminar em menos de meio segundo.",
+    "restricoes": {
+      "max_tentativas_por_etapa": 6,
+      "c": {
+        "max_leituras_v": 100000,
+        "funcoes_proibidas": [
+          "malloc",
+          "calloc",
+          "realloc",
+          "abs",
+          "qsort"
+        ],
+        "max_linhas_codigo": 22,
+        "tempo_ms": 500
+      }
+    },
+    "pontos_extra": 130
+  }
+}

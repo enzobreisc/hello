@@ -1,0 +1,203 @@
+{
+  "id": "js-5",
+  "facil": {
+    "visao_geral": "Você vai montar a caixa de busca de pessoas de 2015: a pessoa digita, o programa espera ela parar, procura em todas as páginas do servidor, baixa as fotos de duas em duas e mostra os nomes. É a linha de montagem de um restaurante: o garçom (debounce) só leva o pedido quando o cliente termina de falar, a cozinha (fila) prepara no máximo dois pratos por vez, e se o cliente muda de ideia no meio, o prato antigo é descartado ao chegar. Cada peça é uma das tarefas anteriores; o desafio é ligá-las com cuidado, sem deixar nada correndo depois que a busca é destruída.",
+    "pre_requisitos": [
+      "Debounce (js-1): só a última chamada vale, depois de esperar sem novas chamadas.",
+      "Fila com limite (js-2) e pedir com nova tentativa (js-3), que vão para dentro da Busca.",
+      "Uma classe com estado e um método desenhar (js-4): a tela sai sempre do estado.",
+      "O evento 'input' dispara a cada tecla digitada, e e.target.value traz o texto atual do campo.",
+      "Em 2015 não há outro jeito de esperar Promises além de .then."
+    ],
+    "codigo_inicial": [
+      "/* Etapa 1 · A busca de ponta a ponta.\n   Peças que você já fez: debounce (esperar a pessoa parar de digitar), pedir (fetch) e a junção das páginas.\n   Aqui elas se ligam: digitou -> espera 300 ms -> busca todas as páginas -> mostra os nomes.\n   Regra do estado: a tela é desenhada SEMPRE a partir de this.estado, e o estado nunca é alterado no lugar.\n   Troque cada ____. */\nfunction debounce(fn, ms) {\n  let espera;\n  return function (...args) {\n    clearTimeout(espera);\n    espera = setTimeout(() => fn.apply(this, args), ms);\n  };\n}\n\nfunction pedir(url) {\n  return fetch(url).then(r => r.json());\n}\n\nclass Busca {\n  constructor(raiz, api) {\n    this.raiz = raiz;                           /* o campo onde a pessoa digita */\n    this.lista = api.lista;                     /* o lugar onde a lista aparece */\n    this.estado = { termo: '', carregando: false, erro: null, pessoas: [] };\n    /* Só busca 300 ms depois da última tecla. */\n    this.buscar = debounce(termo => this.carregar(termo), ____);\n    /* 'input' é o evento de \"digitou\"; e.target.value é o que está escrito no campo. */\n    raiz.addEventListener('input', e => this.buscar(e.target.____));\n    this.desenhar();\n  }\n\n  mudar(parte) {\n    this.estado = Object.assign({}, this.estado, parte);      /* objeto NOVO, nunca o mesmo alterado */\n    this.desenhar();\n  }\n\n  carregar(termo) {\n    this.mudar({ termo, carregando: true, erro: null });\n    this.todas(termo).then(pessoas => this.mudar({ carregando: false, ____ }));\n  }\n\n  todas(termo) {\n    let lista = [];\n    const pagina = n =>\n      pedir('/api/pessoas?pagina=' + n + '&q=' + encodeURIComponent(termo))\n        .then(({ itens, ultima }) => {\n          lista = lista.concat(itens);\n          return ultima ? lista : pagina(n + 1);\n        });\n    return pagina(1);\n  }\n\n  desenhar() {\n    const e = this.estado;\n    /* textContent: texto, nunca HTML. map pega o nome de cada pessoa; join junta com \", \". */\n    this.lista.textContent = e.carregando ? 'Buscando...' : e.pessoas.map(p => p.____).join(', ');\n  }\n}\n",
+      "/* Etapa 2 · Vazio, erro e fotos.\n   Termo vazio limpa a lista SEM pedir nada. Se a busca falhar, mostre uma mensagem simples. Depois da lista, baixe a\n   foto de cada pessoa, no máximo 2 por vez (emFila da tarefa 2); se uma foto falhar, a pessoa fica sem foto e a lista\n   continua. Troque cada ____. */\nconst pausa = ms => new Promise(ok => setTimeout(ok, ms));\n\nfunction debounce(fn, ms) {\n  let espera;\n  return function (...args) {\n    clearTimeout(espera);\n    espera = setTimeout(() => fn.apply(this, args), ms);\n  };\n}\n\n/* Da tarefa 2: no máximo \"limite\" tarefas ao mesmo tempo, resultados na ordem. */\nfunction emFila(tarefas, limite) {\n  return new Promise(resolver => {\n    const saida = [];\n    let proxima = 0, ativas = 0, concluidas = 0;\n    if (tarefas.length === 0) return resolver(saida);\n    function iniciar() {\n      while (ativas < limite && proxima < tarefas.length) {\n        const n = proxima++;\n        ativas++;\n        tarefas[n]().then(valor => {\n          saida[n] = valor;\n          ativas--;\n          concluidas++;\n          if (concluidas === tarefas.length) resolver(saida);\n          else iniciar();\n        });\n      }\n    }\n    iniciar();\n  });\n}\n\n/* Da tarefa 3: até 3 tentativas, com espera de 500 ms e 1.000 ms; 4xx (menos 429) não repete. */\nfunction pedir(url, tentativa = 1) {\n  return fetch(url)\n    .then(r => {\n      if (r.ok) return r.json();\n      const e = new Error(String(r.status));\n      e.definitivo = r.status >= 400 && r.status < 500 && r.status !== 429;\n      throw e;\n    })\n    .catch(erro => {\n      if (erro.definitivo || tentativa >= 3) throw erro;\n      return pausa(500 * Math.pow(2, tentativa - 1)).then(() => pedir(url, tentativa + 1));\n    });\n}\n\nclass Busca {\n  constructor(raiz, api) {\n    this.raiz = raiz;\n    this.lista = api.lista;\n    this.estado = { termo: '', carregando: false, erro: null, pessoas: [] };\n    this.buscar = debounce(termo => this.carregar(termo), 300);\n    raiz.addEventListener('input', e => this.buscar(e.target.value));\n    this.desenhar();\n  }\n\n  mudar(parte) {\n    this.estado = Object.assign({}, this.estado, parte);\n    this.desenhar();\n  }\n\n  carregar(termo) {\n    termo = termo.trim();\n    /* Termo vazio: limpa a lista e NÃO faz pedido nenhum. */\n    if (termo ____ '') return this.mudar({ termo, carregando: false, erro: null, pessoas: [] });\n    this.mudar({ termo, carregando: true, erro: null });\n    this.todas(termo)\n      /* Depois da lista, uma foto por pessoa, 2 por vez. Foto que falha: a pessoa fica sem foto (o .then da falha devolve p). */\n      .then(pessoas => emFila(pessoas.map(p => () => pedir('/api/foto/' + p.id).then(\n        f => Object.assign({}, p, { foto: f.____ }),\n        () => ____)), 2))\n      .then(pessoas => this.mudar({ carregando: false, pessoas }))\n      /* Qualquer falha da lista: mensagem simples para a pessoa. */\n      .catch(() => this.mudar({ carregando: false, erro: '____' }));\n  }\n\n  todas(termo) {\n    let lista = [];\n    const pagina = n => n > 100 ? Promise.reject(new Error('limite de paginas')) :\n      pedir('/api/pessoas?pagina=' + n + '&q=' + encodeURIComponent(termo))\n        .then(({ itens, ultima }) => {\n          lista = lista.concat(itens);\n          return ultima ? lista : pagina(n + 1);\n        });\n    return pagina(1);\n  }\n\n  desenhar() {\n    const e = this.estado;\n    this.lista.textContent = e.erro ? e.erro : e.carregando ? 'Buscando...' : e.pessoas.map(p => p.nome).join(', ');\n  }\n}\n",
+      "/* Etapa 3 · Corrida, limpeza e HTML.\n   Se a pessoa digita de novo antes de a busca anterior terminar, o resultado ANTIGO pode chegar depois do novo e\n   sobrescrever a tela. A cura: cada busca recebe um número, e só a do número mais recente pode desenhar.\n   destruir() desliga tudo: o debounce, o ouvinte e qualquer desenho futuro. Troque cada ____. */\nconst pausa = ms => new Promise(ok => setTimeout(ok, ms));\n\n/* debounce completo (tarefa 1): cancelar() esquece a espera pendente. */\nfunction debounce(fn, ms) {\n  let espera, ultimo = null;\n  function disparar() {\n    const u = ultimo;\n    espera = undefined;\n    ultimo = null;\n    if (u) fn.apply(u.ctx, u.args);\n  }\n  function debounced(...args) {\n    ultimo = { ctx: this, args };\n    clearTimeout(espera);\n    espera = setTimeout(disparar, ms);\n  }\n  debounced.cancelar = function () { clearTimeout(espera); espera = undefined; ultimo = null; };\n  debounced.agora = function () { clearTimeout(espera); disparar(); };\n  return debounced;\n}\n\nfunction emFila(tarefas, limite, opcoes) {\n  opcoes = opcoes || {};\n  if (!(Number.isInteger(limite) && limite >= 1)) return Promise.reject(new TypeError('limite invalido'));\n  return new Promise((resolver, rejeitar) => {\n    const saida = new Array(tarefas.length);\n    let proxima = 0, ativas = 0, concluidas = 0, parou = false;\n    if (tarefas.length === 0) return resolver(saida);\n    function iniciar() {\n      while (!parou && ativas < limite && proxima < tarefas.length) {\n        const n = proxima++;\n        let p;\n        ativas++;\n        try { p = Promise.resolve(tarefas[n]()); } catch (e) { p = Promise.reject(e); }\n        p.then(\n          valor => { saida[n] = opcoes.continuarNoErro ? { ok: true, valor } : valor; },\n          erro => {\n            if (opcoes.continuarNoErro) saida[n] = { ok: false, erro };\n            else if (!parou) { parou = true; rejeitar(erro); }\n          }\n        ).then(() => {\n          ativas--; concluidas++;\n          if (parou) return;\n          if (concluidas === tarefas.length) resolver(saida); else iniciar();\n        });\n      }\n    }\n    iniciar();\n  });\n}\n\nfunction pedir(url, tentativa = 1) {\n  return fetch(url)\n    .then(r => {\n      if (r.ok) return r.json();\n      const e = new Error(String(r.status));\n      e.definitivo = r.status >= 400 && r.status < 500 && r.status !== 429;\n      throw e;\n    })\n    .catch(erro => {\n      if (erro.definitivo || tentativa >= 3) throw erro;\n      return pausa(500 * Math.pow(2, tentativa - 1)).then(() => pedir(url, tentativa + 1));\n    });\n}\n\nclass Busca {\n  constructor(raiz, api) {\n    this.raiz = raiz;\n    this.lista = api && api.lista ? api.lista : raiz;\n    this.estado = { termo: '', carregando: false, erro: null, pessoas: [] };\n    this.rodada = 0;          /* número da busca mais recente: uma busca velha descobre que ficou para trás */\n    this.vivo = true;         /* vira false em destruir() */\n    this.buscar = debounce(termo => this.carregar(termo), 300);\n    this.aoDigitar = e => this.buscar(e.target.value);   /* guardada para poder ser removida */\n    raiz.addEventListener('input', this.aoDigitar);\n    this.desenhar();\n  }\n\n  mudar(parte) {\n    this.estado = Object.assign({}, this.estado, parte);\n    this.desenhar();\n  }\n\n  carregar(termo) {\n    const minha = ____this.rodada;        /* esta busca é a número \"minha\" */\n    termo = termo.trim();\n    if (termo === '') return this.mudar({ termo, carregando: false, erro: null, pessoas: [] });\n    this.mudar({ termo, carregando: true, erro: null });\n    this.todas(termo)\n      .then(pessoas => emFila(pessoas.map(p => () => pedir('/api/foto/' + p.id).then(\n        f => Object.assign({}, p, { foto: f.url }), () => p)), 2))\n      /* Só desenha se ainda estiver vivo E esta ainda for a busca mais recente. Senão, o resultado velho é descartado. */\n      .then(pessoas => { if (this.vivo && minha === ____) this.mudar({ carregando: false, pessoas }); })\n      .catch(() => { if (this.vivo && minha === this.rodada) this.mudar({ carregando: false, erro: 'Não foi possível buscar agora.' }); });\n  }\n\n  todas(termo) {\n    let lista = [];\n    const pagina = n => n > 100 ? Promise.reject(new Error('limite de paginas')) :\n      pedir('/api/pessoas?pagina=' + n + '&q=' + encodeURIComponent(termo))\n        .then(({ itens, ultima }) => { lista = lista.concat(itens); return ultima ? lista : pagina(n + 1); });\n    return pagina(1);\n  }\n\n  desenhar() {\n    const e = this.estado;\n    this.lista.textContent = e.erro ? e.erro : e.carregando ? 'Buscando...' : e.pessoas.map(p => p.nome).join(', ');\n  }\n\n  /* destruir(): nenhuma tecla futura, nenhuma resposta pendente, nenhum timer. */\n  destruir() {\n    this.vivo = ____;\n    this.buscar.____();\n    this.raiz.removeEventListener('input', this.aoDigitar);\n  }\n}\n"
+    ],
+    "passos": [
+      {
+        "etapa": 1,
+        "titulo": "O desenho do conjunto",
+        "explicacao": "Ligue as peças em ordem: o campo avisa (evento input), o debounce espera 300 ms, carregar(termo) busca todas as páginas, e o resultado vai para o estado, que é desenhado na tela. Escreva primeiro só o esqueleto: constructor com o ouvinte, carregar e desenhar. As peças menores (pedir, junção das páginas) você já tem das tarefas anteriores.",
+        "exemplo_minimo": "/* input -> debounce 300 ms -> carregar(termo) -> estado -> desenhar() */"
+      },
+      {
+        "etapa": 1,
+        "titulo": "O ouvinte de input e o debounce",
+        "explicacao": "Crie this.buscar = debounce(termo => this.carregar(termo), 300) no constructor. Depois ligue o campo: raiz.addEventListener('input', e => this.buscar(e.target.value)). A seta mantém o this da Busca, e e.target.value é o texto atual do campo.",
+        "exemplo_minimo": "campo.addEventListener('input', e => console.log(e.target.value));"
+      },
+      {
+        "etapa": 1,
+        "titulo": "Todas as páginas, com o termo na URL",
+        "explicacao": "A URL de cada página é /api/pessoas?pagina=N&q=TERMO. Termos podem ter espaços e símbolos, então use encodeURIComponent(termo) para a URL ficar válida. Pegue a página 1; se a resposta não for a última, peça a 2, e assim por diante, juntando os itens com concat.",
+        "exemplo_minimo": "encodeURIComponent('ana maria');   /* 'ana%20maria' */"
+      },
+      {
+        "etapa": 1,
+        "titulo": "Estado e tela: Buscando... e a lista",
+        "explicacao": "O estado tem { termo, carregando, erro, pessoas }. mudar(parte) cria um estado novo e chama desenhar(). Enquanto carregando é verdadeiro, a tela mostra 'Buscando...'; quando termina, mostra os nomes separados por vírgula. Use textContent: nomes são texto, nunca HTML.",
+        "exemplo_minimo": "pessoas.map(p => p.nome).join(', ');   /* 'Ana, Bia, Caio' */"
+      },
+      {
+        "etapa": 2,
+        "titulo": "Campo vazio: limpar sem pedir",
+        "explicacao": "Se a pessoa apagou tudo (ou só deixou espaços), não faz sentido buscar. Use termo.trim(); se der texto vazio, ponha pessoas: [] no estado e saia com return, sem nenhum pedido ao servidor.",
+        "exemplo_minimo": "if (termo.trim() === '') { /* limpa e sai */ }"
+      },
+      {
+        "etapa": 2,
+        "titulo": "Quando a busca falha",
+        "explicacao": "Se pedir desistir depois das tentativas (503 três vezes, por exemplo), a promessa é rejeitada. Termine a corrente com um .catch que ponha carregando: false e erro: 'Não foi possível buscar agora.' no estado. A tela desenha a mensagem no lugar da lista.",
+        "exemplo_minimo": ".catch(() => this.mudar({ carregando: false, erro: 'Não foi possível buscar agora.' }));"
+      },
+      {
+        "etapa": 2,
+        "titulo": "Fotos: no máximo duas por vez",
+        "explicacao": "Depois da lista, cada pessoa precisa de uma foto, em /api/foto/ID, que devolve { url }. Monte uma lista de tarefas (uma função por pessoa) e entregue à emFila da tarefa 2 com limite 2. Cada tarefa devolve a pessoa com a foto: Object.assign({}, p, { foto: f.url }).",
+        "exemplo_minimo": "pessoas.map(p => () => pedir('/api/foto/' + p.id).then(f => Object.assign({}, p, { foto: f.url })))"
+      },
+      {
+        "etapa": 2,
+        "titulo": "Foto que falha não derruba a lista",
+        "explicacao": "Se a foto de uma pessoa der 404, a emFila (sem continuarNoErro) rejeitaria tudo. Dê um segundo argumento ao .then da foto, que devolve a pessoa sem foto: pedir(...).then(ok, () => p). Assim a promessa daquela tarefa não falha, e a lista inteira continua.",
+        "exemplo_minimo": "pedir(url).then(f => comFoto, () => semFoto);"
+      },
+      {
+        "etapa": 3,
+        "titulo": "A corrida: respostas fora de ordem",
+        "explicacao": "A pessoa digita 'ana', e 350 ms depois 'ab'. A busca 'ana' demora 500 ms; a de 'ab' leva 50 ms. A de 'ab' chega primeiro, e depois chega a de 'ana' e sobrescreve a tela com a resposta velha. É a corrida entre respostas. Se você só desenha o que chega, a tela fica errada.",
+        "exemplo_minimo": "/* 0 ms digita 'ana' -> 650 ms digita 'ab' -> resposta 'ab' (700) -> resposta 'ana' (800)  ✗ */"
+      },
+      {
+        "etapa": 3,
+        "titulo": "Um número para cada busca",
+        "explicacao": "A cura: um contador this.rodada. Cada carregar() faz const minha = ++this.rodada e guarda o seu número. Na hora de desenhar o resultado, compare: se minha !== this.rodada, existe uma busca mais nova, e este resultado é descartado sem desenhar nada.",
+        "exemplo_minimo": "const minha = ++this.rodada;\n/* ... mais tarde ... */\nif (minha === this.rodada) { /* só esta desenha */ }"
+      },
+      {
+        "etapa": 3,
+        "titulo": "destruir(): desligar tudo",
+        "explicacao": "Quando a Busca sai de cena, três coisas precisam parar: o debounce pendente (cancelar()), o ouvinte do campo (removeEventListener, com a função guardada em this.aoDigitar) e qualquer desenho de respostas que ainda cheguem (uma variável this.vivo que vira false, conferida antes de desenhar). Nenhum timer pode sobrar.",
+        "exemplo_minimo": "this.vivo = false;\nthis.buscar.cancelar();\nthis.raiz.removeEventListener('input', this.aoDigitar);"
+      },
+      {
+        "etapa": 3,
+        "titulo": "Nomes são texto, nunca HTML",
+        "explicacao": "Uma pessoa pode se chamar <img src=x onerror=alert(1)>. Se o nome for escrito com innerHTML, o navegador cria uma imagem de verdade e roda o alert: um ataque XSS. Com textContent, o nome aparece literalmente. Já está certo se você nunca usou innerHTML.",
+        "exemplo_minimo": "lista.textContent = nomes.join(', ');"
+      }
+    ],
+    "erros_comuns": [
+      {
+        "padrao": "TypeError: Cannot read properties of undefined (reading 'lista')",
+        "sintoma": "Erro ao criar a Busca.",
+        "causa": "O segundo argumento (api) não foi passado, ou foi chamado como new Busca(raiz) sem o objeto com a lista.",
+        "como_corrigir": "Use new Busca(raiz, { lista }) e this.lista = api.lista."
+      },
+      {
+        "padrao": "primeiro pedido: /api/pessoas?pagina=1&q=a",
+        "sintoma": "O teste do debounce vê um pedido para cada tecla.",
+        "causa": "O ouvinte chama carregar direto, sem passar pelo debounce.",
+        "como_corrigir": "O ouvinte chama this.buscar(valor), e buscar é o debounce de 300 ms."
+      },
+      {
+        "padrao": "TypeError: Cannot set properties of undefined (setting 'textContent')",
+        "sintoma": "Erro ao desenhar.",
+        "causa": "this.lista não existe (esqueceu de guardar api.lista no constructor).",
+        "como_corrigir": "No constructor: this.lista = api.lista;."
+      },
+      {
+        "padrao": "máximo de fotos juntas: veio 5, esperado 2",
+        "sintoma": "O teste das fotos acusa fotos demais ao mesmo tempo.",
+        "causa": "As fotos foram baixadas com Promise.all (ou map direto) em vez da emFila com limite 2.",
+        "como_corrigir": "Use emFila(tarefas, 2) com uma função por pessoa."
+      },
+      {
+        "padrao": "a lista final: veio os nomes de ana, esperado os de ab",
+        "sintoma": "O teste da corrida mostra a resposta velha na tela.",
+        "causa": "Não há número de busca, e a resposta de 'ana' chegou depois e sobrescreveu.",
+        "como_corrigir": "Compare minha com this.rodada antes de desenhar."
+      },
+      {
+        "padrao": "timers pendentes: 1",
+        "sintoma": "O teste do destruir acusa timer sobrando.",
+        "causa": "destruir() não chamou this.buscar.cancelar().",
+        "como_corrigir": "Chame cancelar() no debounce dentro de destruir()."
+      },
+      {
+        "padrao": "innerHTML devia ter &lt;img",
+        "sintoma": "O teste do nome hostil falha.",
+        "causa": "O nome foi escrito com innerHTML.",
+        "como_corrigir": "Use textContent."
+      }
+    ],
+    "glossario": [
+      {
+        "termo": "debounce",
+        "definicao": "Esperar a pessoa parar de digitar antes de buscar."
+      },
+      {
+        "termo": "paginação",
+        "definicao": "Entrega de uma lista grande em partes de 20 itens."
+      },
+      {
+        "termo": "corrida (race condition)",
+        "definicao": "Quando o resultado depende de qual resposta chega primeiro, e a ordem nem sempre é a esperada."
+      },
+      {
+        "termo": "estado",
+        "definicao": "Os dados que descrevem a tela agora: termo, carregando, erro e pessoas."
+      },
+      {
+        "termo": "imutável",
+        "definicao": "Não alterar um objeto no lugar; criar um novo a cada mudança."
+      },
+      {
+        "termo": "encodeURIComponent",
+        "definicao": "Transforma um texto para poder ir em um endereço (espaço vira %20)."
+      },
+      {
+        "termo": "XSS",
+        "definicao": "Ataque em que um texto digitado vira código na página."
+      },
+      {
+        "termo": "ouvinte",
+        "definicao": "Função chamada pelo navegador quando acontece um evento, como digitar."
+      },
+      {
+        "termo": "fila com limite",
+        "definicao": "Executar tarefas com no máximo N em andamento ao mesmo tempo."
+      }
+    ],
+    "solucao_comentada": [
+      "/* Etapa 1 · A busca de ponta a ponta: digitar, esperar, pedir todas as páginas e mostrar. */\n\n/* Da tarefa 1: só a última digitação vale, depois de esperar ms sem nova tecla. */\nfunction debounce(fn, ms) {\n  let espera;\n  return function (...args) {\n    clearTimeout(espera);\n    espera = setTimeout(() => fn.apply(this, args), ms);\n  };\n}\n\n/* Da tarefa 3 (versão curta desta etapa): pede e devolve o JSON. */\nfunction pedir(url) {\n  return fetch(url).then(r => r.json());\n}\n\nclass Busca {\n  constructor(raiz, api) {\n    this.raiz = raiz;\n    /* api.lista é o elemento onde a lista aparece. */\n    this.lista = api.lista;\n    this.estado = { termo: '', carregando: false, erro: null, pessoas: [] };\n    /* Só dispara a busca 300 ms depois da última tecla. */\n    this.buscar = debounce(termo => this.carregar(termo), 300);\n    raiz.addEventListener('input', e => this.buscar(e.target.value));\n    this.desenhar();\n  }\n\n  /* Nunca altera o estado no lugar: cria um objeto novo e redesenha. */\n  mudar(parte) {\n    this.estado = Object.assign({}, this.estado, parte);\n    this.desenhar();\n  }\n\n  carregar(termo) {\n    this.mudar({ termo, carregando: true, erro: null });\n    this.todas(termo).then(pessoas => this.mudar({ carregando: false, pessoas }));\n  }\n\n  /* Da tarefa 3: junta as páginas, uma depois da outra, até ultima: true. */\n  todas(termo) {\n    let lista = [];\n    const pagina = n =>\n      pedir('/api/pessoas?pagina=' + n + '&q=' + encodeURIComponent(termo))\n        .then(({ itens, ultima }) => {\n          lista = lista.concat(itens);\n          return ultima ? lista : pagina(n + 1);\n        });\n    return pagina(1);\n  }\n\n  /* A tela sai SEMPRE do estado. textContent escreve texto, nunca HTML. */\n  desenhar() {\n    const e = this.estado;\n    this.lista.textContent = e.carregando ? 'Buscando...' : e.pessoas.map(p => p.nome).join(', ');\n  }\n}\n",
+      "/* Etapa 2 · Vazio, erro e fotos (no máximo 2 por vez). */\nconst pausa = ms => new Promise(ok => setTimeout(ok, ms));\n\nfunction debounce(fn, ms) {\n  let espera;\n  return function (...args) {\n    clearTimeout(espera);\n    espera = setTimeout(() => fn.apply(this, args), ms);\n  };\n}\n\n/* Da tarefa 2: no máximo \"limite\" tarefas ao mesmo tempo, resultados na ordem. */\nfunction emFila(tarefas, limite) {\n  return new Promise(resolver => {\n    const saida = [];\n    let proxima = 0, ativas = 0, concluidas = 0;\n    if (tarefas.length === 0) return resolver(saida);\n    function iniciar() {\n      while (ativas < limite && proxima < tarefas.length) {\n        const n = proxima++;\n        ativas++;\n        tarefas[n]().then(valor => {\n          saida[n] = valor;\n          ativas--;\n          concluidas++;\n          if (concluidas === tarefas.length) resolver(saida);\n          else iniciar();\n        });\n      }\n    }\n    iniciar();\n  });\n}\n\n/* Da tarefa 3: até 3 tentativas, com espera de 500 ms e 1.000 ms; 4xx (menos 429) não repete. */\nfunction pedir(url, tentativa = 1) {\n  return fetch(url)\n    .then(r => {\n      if (r.ok) return r.json();\n      const e = new Error(String(r.status));\n      e.definitivo = r.status >= 400 && r.status < 500 && r.status !== 429;\n      throw e;\n    })\n    .catch(erro => {\n      if (erro.definitivo || tentativa >= 3) throw erro;\n      return pausa(500 * Math.pow(2, tentativa - 1)).then(() => pedir(url, tentativa + 1));\n    });\n}\n\nclass Busca {\n  constructor(raiz, api) {\n    this.raiz = raiz;\n    this.lista = api.lista;\n    this.estado = { termo: '', carregando: false, erro: null, pessoas: [] };\n    this.buscar = debounce(termo => this.carregar(termo), 300);\n    raiz.addEventListener('input', e => this.buscar(e.target.value));\n    this.desenhar();\n  }\n\n  mudar(parte) {\n    this.estado = Object.assign({}, this.estado, parte);\n    this.desenhar();\n  }\n\n  carregar(termo) {\n    termo = termo.trim();\n    /* Termo vazio: limpa a lista e NÃO faz pedido nenhum. */\n    if (termo === '') return this.mudar({ termo, carregando: false, erro: null, pessoas: [] });\n    this.mudar({ termo, carregando: true, erro: null });\n    this.todas(termo)\n      /* Depois da lista, uma foto por pessoa, 2 por vez. Foto que falha: a pessoa fica sem foto (o .then da falha devolve p). */\n      .then(pessoas => emFila(pessoas.map(p => () => pedir('/api/foto/' + p.id).then(\n        f => Object.assign({}, p, { foto: f.url }),\n        () => p)), 2))\n      .then(pessoas => this.mudar({ carregando: false, pessoas }))\n      /* Qualquer falha da lista: mensagem simples para a pessoa. */\n      .catch(() => this.mudar({ carregando: false, erro: 'Não foi possível buscar agora.' }));\n  }\n\n  todas(termo) {\n    let lista = [];\n    const pagina = n => n > 100 ? Promise.reject(new Error('limite de paginas')) :\n      pedir('/api/pessoas?pagina=' + n + '&q=' + encodeURIComponent(termo))\n        .then(({ itens, ultima }) => {\n          lista = lista.concat(itens);\n          return ultima ? lista : pagina(n + 1);\n        });\n    return pagina(1);\n  }\n\n  desenhar() {\n    const e = this.estado;\n    this.lista.textContent = e.erro ? e.erro : e.carregando ? 'Buscando...' : e.pessoas.map(p => p.nome).join(', ');\n  }\n}\n",
+      "/* Etapa 3 · Corrida, limpeza e HTML: resposta velha não vence, destruir() cancela tudo. */\nconst pausa = ms => new Promise(ok => setTimeout(ok, ms));\n\n/* debounce completo (tarefa 1): cancelar() esquece a espera pendente. */\nfunction debounce(fn, ms) {\n  let espera, ultimo = null;\n  function disparar() {\n    const u = ultimo;\n    espera = undefined;\n    ultimo = null;\n    if (u) fn.apply(u.ctx, u.args);\n  }\n  function debounced(...args) {\n    ultimo = { ctx: this, args };\n    clearTimeout(espera);\n    espera = setTimeout(disparar, ms);\n  }\n  debounced.cancelar = function () { clearTimeout(espera); espera = undefined; ultimo = null; };\n  debounced.agora = function () { clearTimeout(espera); disparar(); };\n  return debounced;\n}\n\nfunction emFila(tarefas, limite, opcoes) {\n  opcoes = opcoes || {};\n  if (!(Number.isInteger(limite) && limite >= 1)) return Promise.reject(new TypeError('limite invalido'));\n  return new Promise((resolver, rejeitar) => {\n    const saida = new Array(tarefas.length);\n    let proxima = 0, ativas = 0, concluidas = 0, parou = false;\n    if (tarefas.length === 0) return resolver(saida);\n    function iniciar() {\n      while (!parou && ativas < limite && proxima < tarefas.length) {\n        const n = proxima++;\n        let p;\n        ativas++;\n        try { p = Promise.resolve(tarefas[n]()); } catch (e) { p = Promise.reject(e); }\n        p.then(\n          valor => { saida[n] = opcoes.continuarNoErro ? { ok: true, valor } : valor; },\n          erro => {\n            if (opcoes.continuarNoErro) saida[n] = { ok: false, erro };\n            else if (!parou) { parou = true; rejeitar(erro); }\n          }\n        ).then(() => {\n          ativas--; concluidas++;\n          if (parou) return;\n          if (concluidas === tarefas.length) resolver(saida); else iniciar();\n        });\n      }\n    }\n    iniciar();\n  });\n}\n\nfunction pedir(url, tentativa = 1) {\n  return fetch(url)\n    .then(r => {\n      if (r.ok) return r.json();\n      const e = new Error(String(r.status));\n      e.definitivo = r.status >= 400 && r.status < 500 && r.status !== 429;\n      throw e;\n    })\n    .catch(erro => {\n      if (erro.definitivo || tentativa >= 3) throw erro;\n      return pausa(500 * Math.pow(2, tentativa - 1)).then(() => pedir(url, tentativa + 1));\n    });\n}\n\nclass Busca {\n  constructor(raiz, api) {\n    this.raiz = raiz;\n    this.lista = api && api.lista ? api.lista : raiz;\n    this.estado = { termo: '', carregando: false, erro: null, pessoas: [] };\n    this.rodada = 0;          /* número da busca mais recente: uma busca velha descobre que ficou para trás */\n    this.vivo = true;         /* vira false em destruir() */\n    this.buscar = debounce(termo => this.carregar(termo), 300);\n    this.aoDigitar = e => this.buscar(e.target.value);   /* guardada para poder ser removida */\n    raiz.addEventListener('input', this.aoDigitar);\n    this.desenhar();\n  }\n\n  mudar(parte) {\n    this.estado = Object.assign({}, this.estado, parte);\n    this.desenhar();\n  }\n\n  carregar(termo) {\n    const minha = ++this.rodada;        /* esta busca é a número \"minha\" */\n    termo = termo.trim();\n    if (termo === '') return this.mudar({ termo, carregando: false, erro: null, pessoas: [] });\n    this.mudar({ termo, carregando: true, erro: null });\n    this.todas(termo)\n      .then(pessoas => emFila(pessoas.map(p => () => pedir('/api/foto/' + p.id).then(\n        f => Object.assign({}, p, { foto: f.url }), () => p)), 2))\n      /* Só desenha se ainda estiver vivo E esta ainda for a busca mais recente. Senão, o resultado velho é descartado. */\n      .then(pessoas => { if (this.vivo && minha === this.rodada) this.mudar({ carregando: false, pessoas }); })\n      .catch(() => { if (this.vivo && minha === this.rodada) this.mudar({ carregando: false, erro: 'Não foi possível buscar agora.' }); });\n  }\n\n  todas(termo) {\n    let lista = [];\n    const pagina = n => n > 100 ? Promise.reject(new Error('limite de paginas')) :\n      pedir('/api/pessoas?pagina=' + n + '&q=' + encodeURIComponent(termo))\n        .then(({ itens, ultima }) => { lista = lista.concat(itens); return ultima ? lista : pagina(n + 1); });\n    return pagina(1);\n  }\n\n  desenhar() {\n    const e = this.estado;\n    this.lista.textContent = e.erro ? e.erro : e.carregando ? 'Buscando...' : e.pessoas.map(p => p.nome).join(', ');\n  }\n\n  /* destruir(): nenhuma tecla futura, nenhuma resposta pendente, nenhum timer. */\n  destruir() {\n    this.vivo = false;\n    this.buscar.cancelar();\n    this.raiz.removeEventListener('input', this.aoDigitar);\n  }\n}\n"
+    ]
+  },
+  "dificil": {
+    "codigo_inicial": [
+      "class Busca {\n  constructor(raiz, api) {\n  }\n}\n",
+      "class Busca {\n  constructor(raiz, api) {\n  }\n}\n",
+      "class Busca {\n  constructor(raiz, api) {\n  }\n\n  destruir() {\n  }\n}\n"
+    ],
+    "desafio_extra": "Busca sem desperdício: nenhum pedido de página ou de foto desnecessário quando o termo é vazio ou a Busca é destruída antes dos 300 ms, no máximo 2 fotos em andamento em qualquer instante, nenhum timer ou ouvinte sobrando depois de destruir(), e no máximo 130 linhas de código no total (sem comentários nem linhas em branco), reaproveitando as funções das tarefas anteriores.",
+    "restricoes": {
+      "max_tentativas_por_etapa": 8,
+      "js": {
+        "max_fotos_simultaneas": 2,
+        "timers_pendentes_final": 0,
+        "ouvintes_finais": 0,
+        "pedidos_com_termo_vazio": 0,
+        "funcoes_proibidas": [
+          "innerHTML",
+          "Promise.all"
+        ],
+        "max_linhas_codigo": 130,
+        "tempo_ms": 2000
+      }
+    },
+    "pontos_extra": 300
+  }
+}

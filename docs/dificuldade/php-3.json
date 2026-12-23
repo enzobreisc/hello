@@ -1,0 +1,184 @@
+{
+  "id": "php-3",
+  "facil": {
+    "visao_geral": "Você vai fazer o livro de visitas do site: as pessoas deixam recados, e a página os mostra do mais novo para o mais velho, 10 por página. É um mural de recepção: qualquer pessoa pode colar um bilhete, e o gerente precisa garantir que nenhum bilhete vire ordem para o prédio. Dois cuidados: o que a pessoa digita nunca pode ser entendido como código na página (XSS) nem como comando para o banco de dados (injeção de SQL). No fim, a paginação aguenta páginas absurdas sem quebrar.",
+    "pre_requisitos": [
+      "Um banco de dados guarda tabelas; mysql_query('SELECT ...') faz uma pergunta e mysql_fetch_array($r) tira uma linha por vez do resultado (no ano 2000 era assim).",
+      "htmlspecialchars troca < > & aspas por códigos que aparecem como texto.",
+      "Uma string entre aspas simples tem uma pessoa escrita dentro; uma aspa digitada pode fechá-la.",
+      "$HTTP_GET_VARS traz o que vem no endereço (?pagina=2); $HTTP_POST_VARS, o que vem do formulário.",
+      "(int)$x converte texto em número inteiro; \"abc\" vira 0."
+    ],
+    "codigo_inicial": [
+      "<?php\n  /* Etapa 1 · Mostrar os recados sem deixar nenhum virar código.\n     mysql_query('...') pergunta ao banco e devolve um \"resultado\"; mysql_fetch_array($r) tira UMA linha dele por vez\n     (e devolve false quando acabam). Cada linha é uma \"gaveta\" com etiquetas: $v['nome'], $v['recado'].\n     Tudo que um visitante escreveu é DADO: tem de aparecer como texto. Troque cada ____. */\n\n  /* ORDER BY id DESC = do mais novo para o mais velho. */\n  $r = mysql_query('SELECT nome, recado FROM visitas ORDER BY id ____');\n\n  while ($v = mysql_fetch_array($r)) {\n    /* htmlspecialchars troca < > & \" ' por códigos que aparecem como texto. */\n    $nome   = ____($v['nome'], ENT_QUOTES, 'ISO-8859-1');\n    $recado = htmlspecialchars($v['____'], ENT_QUOTES, 'ISO-8859-1');\n    echo \"<b>$nome</b><br>$recado<hr>\";\n  }\n?>\n",
+      "<?php\n  /* Etapa 2 · Textos difíceis, quebras de linha e livro vazio.\n     nl2br() troca cada quebra de linha por <br /> (o HTML ignora quebras comuns). A ordem importa: primeiro\n     escapa, depois nl2br. Se fosse ao contrário, o <br /> seria escapado e apareceria como texto. Troque cada ____. */\n  $r = mysql_query('SELECT nome, recado FROM visitas ORDER BY id DESC');\n  $achou = 0;                                    /* vira 1 se aparecer ao menos um recado */\n\n  while ($v = mysql_fetch_array($r)) {\n    $achou = ____;\n    $nome   = htmlspecialchars($v['nome'], ENT_QUOTES, 'ISO-8859-1');\n    $recado = ____(htmlspecialchars($v['recado'], ENT_QUOTES, 'ISO-8859-1'));\n    echo \"<b>$nome</b><br>$recado<hr>\";\n  }\n\n  if (!$achou) {\n    echo '<p>____</p>';                          /* a frase exata: Ninguém escreveu ainda. */\n  }\n?>\n",
+      "<?php\n  /* Etapa 3 · Gravar sem injeção e paginar.\n     Para gravar o que a pessoa digitou, ele entra dentro de um comando SQL. Se o texto tiver uma aspa, ele pode\n     \"fechar\" o texto do comando e escrever outro comando por conta própria (injeção de SQL). A defesa do ano 2000:\n     mysql_escape_string() põe uma barra antes de aspas e barras, e o texto vira só um VALOR.\n     Troque cada ____. */\n  $pagina = isset($HTTP_GET_VARS['pagina']) ? (int)$HTTP_GET_VARS['pagina'] : 1;   /* (int): \"abc\" vira 0 */\n  if ($pagina < ____) $pagina = 1;\n  $ini = ($pagina - 1) * 10;                     /* quantos recados pular */\n\n  if (isset($HTTP_POST_VARS['nome']) && isset($HTTP_POST_VARS['recado'])) {\n    $n = trim($HTTP_POST_VARS['nome']);\n    $m = substr(trim($HTTP_POST_VARS['recado']), 0, ____);          /* no máximo 500 caracteres */\n    if ($n == '' || $m == '') {\n      echo '<p>Preencha o nome e o recado.</p>';\n    } else {\n      mysql_query(\"INSERT INTO visitas (nome, recado) VALUES ('\" .\n        ____($n) . \"', '\" . mysql_escape_string($m) . \"')\");\n    }\n  }\n\n  /* LIMIT pula, quantos: só 10 recados por página. */\n  $r = mysql_query(\"SELECT nome, recado FROM visitas ORDER BY id DESC LIMIT $ini, 10\");\n  $achou = 0;\n  while ($v = mysql_fetch_array($r)) {\n    $achou = 1;\n    $nome   = htmlspecialchars($v['nome'], ENT_QUOTES, 'ISO-8859-1');\n    $recado = nl2br(htmlspecialchars($v['recado'], ENT_QUOTES, 'ISO-8859-1'));\n    echo \"<b>$nome</b><br>$recado<hr>\";\n  }\n  if (!$achou) {\n    echo $pagina > 1 ? '<p>Página inexistente.</p>' : '<p>Ninguém escreveu ainda.</p>';\n  }\n?>\n"
+    ],
+    "passos": [
+      {
+        "etapa": 1,
+        "titulo": "Perguntar ao banco e andar pelas linhas",
+        "explicacao": "mysql_query('SELECT nome, recado FROM visitas') envia a pergunta e devolve um resultado. mysql_fetch_array($r) entrega UMA linha por vez, como uma gaveta com etiquetas ($v['nome']); quando as linhas acabam, devolve false. Por isso o laço é while ($v = mysql_fetch_array($r)).",
+        "exemplo_minimo": "while ($linha = mysql_fetch_array($r)) {\n  echo $linha['nome'];\n}"
+      },
+      {
+        "etapa": 1,
+        "titulo": "Do mais novo para o mais velho",
+        "explicacao": "Cada recado recebe um id que só cresce. ORDER BY id DESC (descendente) coloca o maior id, o mais novo, primeiro. Sem ORDER BY o banco não promete ordem nenhuma.",
+        "exemplo_minimo": "SELECT nome FROM visitas ORDER BY id DESC"
+      },
+      {
+        "etapa": 1,
+        "titulo": "XSS: o recado que vira código",
+        "explicacao": "Se alguém escrever <script>...</script> como recado e você o imprimir direto, o navegador de todo visitante vai RODAR esse script (XSS). A regra: tudo que veio de fora e vai para a página passa por htmlspecialchars primeiro, que troca < por &lt;, > por &gt; e assim por diante.",
+        "exemplo_minimo": "echo htmlspecialchars('<b>oi</b>', ENT_QUOTES, 'ISO-8859-1');   /* &lt;b&gt;oi&lt;/b&gt; */"
+      },
+      {
+        "etapa": 1,
+        "titulo": "Nome também é dado de fora",
+        "explicacao": "É comum lembrar de escapar o recado e esquecer o nome (o campo parece inocente). Qualquer coluna escrita por visitantes precisa do mesmo tratamento. Guarde as versões seguras em variáveis ($nome, $recado) e use só elas no echo.",
+        "exemplo_minimo": "$nome = htmlspecialchars($v['nome'], ENT_QUOTES, 'ISO-8859-1');"
+      },
+      {
+        "etapa": 2,
+        "titulo": "Aspas, & e imagens quebradas",
+        "explicacao": "Textos como <img src=x onerror=alert(1)> ou \"onmouseover=\"... tentam rodar código por atributos. htmlspecialchars com ENT_QUOTES troca as aspas também, e tudo aparece como texto. O & vira &amp; uma única vez: se o recado já tinha \"&amp;\", ele aparece como \"&amp;\" na tela, e não como \"&\".",
+        "exemplo_minimo": "/* 'a & b' vira 'a &amp; b' no HTML; o navegador mostra 'a & b' */"
+      },
+      {
+        "etapa": 2,
+        "titulo": "Quebras de linha com nl2br",
+        "explicacao": "HTML ignora as quebras de linha de um texto comum. nl2br() troca cada quebra por <br /> para o texto aparecer em linhas. A ordem importa: primeiro htmlspecialchars, depois nl2br. Se você fizesse ao contrário, o <br /> seria escapado e apareceria literalmente.",
+        "exemplo_minimo": "$recado = nl2br(htmlspecialchars($texto, ENT_QUOTES, 'ISO-8859-1'));"
+      },
+      {
+        "etapa": 2,
+        "titulo": "Livro vazio",
+        "explicacao": "Se não há recado nenhum, o while nem executa, e a página fica em branco. Use uma variável marcador ($achou = 0), ligue-a com 1 dentro do while e, no fim, se continuar 0, escreva \"Ninguém escreveu ainda.\".",
+        "exemplo_minimo": "$achou = 0;\nwhile (...) { $achou = 1; }\nif (!$achou) { echo '...'; }"
+      },
+      {
+        "etapa": 3,
+        "titulo": "Injeção de SQL: o texto que escapa das aspas",
+        "explicacao": "Para gravar, o recado vai dentro de um comando: INSERT ... VALUES ('texto'). Se o texto for '); DROP TABLE visitas; -- , a aspa fecha o valor e o resto vira comando novo, e a tabela some. A defesa é fazer o texto virar só um VALOR, nunca parte do comando.",
+        "exemplo_minimo": "/* digitado:  '); DROP TABLE visitas; --\n   sem proteção, o banco lê TRÊS coisas */"
+      },
+      {
+        "etapa": 3,
+        "titulo": "mysql_escape_string: barra antes das aspas",
+        "explicacao": "mysql_escape_string(texto) coloca uma barra invertida antes de aspas, barras e quebras: ' vira \\'. O banco entende \\' como uma aspa comum dentro do texto, e não como o fim dele. O texto é gravado exatamente como foi digitado. Aplique em cada valor que entra no comando.",
+        "exemplo_minimo": "$seguro = mysql_escape_string($texto);\n/* ' vira \\' */"
+      },
+      {
+        "etapa": 3,
+        "titulo": "Validar e limitar antes de gravar",
+        "explicacao": "Recuse nome vazio e recado vazio (depois do trim) com a mensagem \"Preencha o nome e o recado.\", e corte o recado em 500 caracteres com substr(texto, 0, 500). Faça isto ANTES do INSERT.",
+        "exemplo_minimo": "$m = substr(trim($texto), 0, 500);"
+      },
+      {
+        "etapa": 3,
+        "titulo": "Paginação: LIMIT e uma página que pode ser qualquer coisa",
+        "explicacao": "LIMIT pula, quantos faz o banco entregar só uma fatia: página 3 pula 20 e traz 10. O número da página vem do endereço e pode ser lixo (abc), negativo ou gigante. (int) vira número ('abc' vira 0), e se for menor que 1, use 1. O número que você usa no SQL foi calculado por você, então é seguro. Página sem recados (mas maior que 1) mostra \"Página inexistente.\".",
+        "exemplo_minimo": "$pagina = (int)$HTTP_GET_VARS['pagina'];\nif ($pagina < 1) $pagina = 1;\n$pula = ($pagina - 1) * 10;"
+      }
+    ],
+    "erros_comuns": [
+      {
+        "padrao": "Warning: Undefined array key \"pagina\"",
+        "sintoma": "Aviso na primeira visita ao livro.",
+        "causa": "$HTTP_GET_VARS['pagina'] foi lido sem isset (nem todo mundo manda ?pagina=).",
+        "como_corrigir": "isset($HTTP_GET_VARS['pagina']) ? (int)$HTTP_GET_VARS['pagina'] : 1."
+      },
+      {
+        "padrao": "Fatal error: Uncaught Error: Call to undefined function mysql_query()",
+        "sintoma": "Erro ao rodar fora do jogo, no PHP moderno.",
+        "causa": "As funções mysql_* foram removidas do PHP moderno; no jogo elas existem como em 2000.",
+        "como_corrigir": "Rode dentro do jogo; não troque por outra função da linguagem moderna."
+      },
+      {
+        "padrao": "o corpo contém '<script'",
+        "sintoma": "O teste do script diz que a etiqueta ainda está ativa.",
+        "causa": "O recado foi impresso sem htmlspecialchars.",
+        "como_corrigir": "Passe todo texto vindo do banco por htmlspecialchars antes do echo."
+      },
+      {
+        "padrao": "'5 &amp;amp; 6' esperado, veio '5 &amp;amp;amp; 6'",
+        "sintoma": "O & aparece torto: \"&amp;\" na tela onde devia ser só \"&\".",
+        "causa": "O texto foi escapado duas vezes (por exemplo, escapou ao gravar e de novo ao mostrar).",
+        "como_corrigir": "Grave o texto como foi digitado e escape UMA vez, na hora de mostrar."
+      },
+      {
+        "padrao": "a tabela visitas sumiu / You have an error in your SQL syntax",
+        "sintoma": "O teste da injeção quebra o comando ou apaga a tabela.",
+        "causa": "O recado foi colocado no INSERT sem mysql_escape_string.",
+        "como_corrigir": "Aplique mysql_escape_string em cada valor e cerque-o por aspas simples no comando."
+      },
+      {
+        "padrao": "Página inexistente",
+        "sintoma": "A página 9999 mostra uma tela em branco ou \"Ninguém escreveu ainda\".",
+        "causa": "Não distinguiu \"livro vazio\" (página 1) de \"página que não existe\" (página maior que 1 sem recados).",
+        "como_corrigir": "Se não achou nada e $pagina > 1, escreva 'Página inexistente.'."
+      }
+    ],
+    "glossario": [
+      {
+        "termo": "XSS",
+        "definicao": "Ataque em que um texto digitado vira código na página de quem a visita."
+      },
+      {
+        "termo": "injeção de SQL",
+        "definicao": "Ataque em que um texto digitado vira parte do comando enviado ao banco."
+      },
+      {
+        "termo": "mysql_query",
+        "definicao": "Função de 2000 que manda um comando SQL ao banco MySQL."
+      },
+      {
+        "termo": "mysql_fetch_array",
+        "definicao": "Função de 2000 que entrega uma linha do resultado por vez."
+      },
+      {
+        "termo": "mysql_escape_string",
+        "definicao": "Função de 2000 que põe uma barra antes de aspas e barras, para o texto virar só um valor."
+      },
+      {
+        "termo": "htmlspecialchars",
+        "definicao": "Troca os símbolos do HTML por códigos para o texto aparecer como texto."
+      },
+      {
+        "termo": "nl2br",
+        "definicao": "Troca cada quebra de linha por <br />."
+      },
+      {
+        "termo": "LIMIT",
+        "definicao": "Parte do SELECT que pede só uma fatia das linhas (LIMIT pula, quantos)."
+      },
+      {
+        "termo": "paginação",
+        "definicao": "Mostrar uma lista longa em páginas de poucos itens."
+      }
+    ],
+    "solucao_comentada": [
+      "<?php\n  /* Etapa 1 · Mostrar os recados sem deixar nenhum virar código. */\n\n  /* mysql_query devolve um \"resultado\"; mysql_fetch_array tira uma linha dele por vez (ou false no fim). */\n  $r = mysql_query('SELECT nome, recado FROM visitas ORDER BY id DESC');\n\n  while ($v = mysql_fetch_array($r)) {\n    /* htmlspecialchars troca < > & \" ' por códigos: o texto aparece como texto, nunca como etiqueta. */\n    $nome   = htmlspecialchars($v['nome'], ENT_QUOTES, 'ISO-8859-1');\n    $recado = htmlspecialchars($v['recado'], ENT_QUOTES, 'ISO-8859-1');\n    echo \"<b>$nome</b><br>$recado<hr>\";\n  }\n?>\n",
+      "<?php\n  /* Etapa 2 · Textos difíceis, quebras de linha e livro vazio. */\n  $r = mysql_query('SELECT nome, recado FROM visitas ORDER BY id DESC');\n  $achou = 0;                            /* vira 1 se existir ao menos um recado */\n\n  while ($v = mysql_fetch_array($r)) {\n    $achou = 1;\n    $nome   = htmlspecialchars($v['nome'], ENT_QUOTES, 'ISO-8859-1');\n    /* Escapa PRIMEIRO, e só depois nl2br troca as quebras de linha por <br />: se fosse o contrário,\n       o <br /> seria escapado e apareceria como texto. O & escapado uma vez só vira &amp;. */\n    $recado = nl2br(htmlspecialchars($v['recado'], ENT_QUOTES, 'ISO-8859-1'));\n    echo \"<b>$nome</b><br>$recado<hr>\";\n  }\n\n  /* Nenhum recado: avise com um texto amigável. */\n  if (!$achou) {\n    echo '<p>Ninguém escreveu ainda.</p>';\n  }\n?>\n",
+      "<?php\n  /* Etapa 3 · Gravar sem injeção e paginar de 10 em 10. */\n\n  /* 'pagina' pode vir como lixo (\"abc\"), negativo ou enorme. (int) vira número: \"abc\" vira 0, e abaixo de 1 vira 1. */\n  $pagina = isset($HTTP_GET_VARS['pagina']) ? (int)$HTTP_GET_VARS['pagina'] : 1;\n  if ($pagina < 1) $pagina = 1;\n  $ini = ($pagina - 1) * 10;             /* quantos recados pular: página 3 pula 20 */\n\n  /* Chegou um recado novo por POST? */\n  if (isset($HTTP_POST_VARS['nome']) && isset($HTTP_POST_VARS['recado'])) {\n    $n = trim($HTTP_POST_VARS['nome']);\n    $m = substr(trim($HTTP_POST_VARS['recado']), 0, 500);       /* no máximo 500 caracteres */\n    if ($n == '' || $m == '') {\n      echo '<p>Preencha o nome e o recado.</p>';\n    } else {\n      /* mysql_escape_string põe uma barra antes de aspas e barras: o texto vira só um VALOR dentro das aspas,\n         e nunca consegue fechá-las para escrever um comando novo. */\n      mysql_query(\"INSERT INTO visitas (nome, recado) VALUES ('\" .\n        mysql_escape_string($n) . \"', '\" . mysql_escape_string($m) . \"')\");\n    }\n  }\n\n  /* LIMIT pula,quantos: só 10 recados por página. $ini é um número calculado por nós (seguro). */\n  $r = mysql_query(\"SELECT nome, recado FROM visitas ORDER BY id DESC LIMIT $ini, 10\");\n  $achou = 0;\n  while ($v = mysql_fetch_array($r)) {\n    $achou = 1;\n    $nome   = htmlspecialchars($v['nome'], ENT_QUOTES, 'ISO-8859-1');\n    $recado = nl2br(htmlspecialchars($v['recado'], ENT_QUOTES, 'ISO-8859-1'));\n    echo \"<b>$nome</b><br>$recado<hr>\";\n  }\n  if (!$achou) {\n    echo $pagina > 1 ? '<p>Página inexistente.</p>' : '<p>Ninguém escreveu ainda.</p>';\n  }\n?>\n"
+    ]
+  },
+  "dificil": {
+    "codigo_inicial": [
+      "<?php\n  $r = mysql_query(\"SELECT nome, recado FROM visitas\");\n\n?>\n",
+      "<?php\n  $r = mysql_query(\"SELECT nome, recado FROM visitas\");\n\n?>\n",
+      "<?php\n  $r = mysql_query(\"SELECT nome, recado FROM visitas\");\n\n?>\n"
+    ],
+    "desafio_extra": "Livro sem brechas e sem excesso: uma única consulta SELECT por página (nada de contar tudo antes), nenhuma consulta com texto digitado sem mysql_escape_string, exatamente uma chamada a htmlspecialchars por campo mostrado, no máximo 35 linhas de código (sem comentários nem linhas em branco) e nenhum aviso do PHP.",
+    "restricoes": {
+      "max_tentativas_por_etapa": 6,
+      "php": {
+        "max_consultas_select_por_pagina": 1,
+        "max_linhas_codigo": 35,
+        "tempo_ms": 2000
+      }
+    },
+    "pontos_extra": 160
+  }
+}

@@ -1,0 +1,191 @@
+{
+  "id": "c-4",
+  "facil": {
+    "visao_geral": "Aqui o programa já existe, mas tem dois defeitos de memória. É como desmontar um prédio: se você derruba o corredor antes de anotar onde fica o próximo andar, perde o caminho (e pode até se machucar); e se esquece o cofre de cada apartamento, o dinheiro fica trancado para sempre. Você vai corrigir limpar() para devolver cada nó e cada nome, e vai escrever duas funções novas: uma que pode ser chamada duas vezes sem problema e outra que tira um nó do meio da lista.",
+    "pre_requisitos": [
+      "malloc pede um bloco de memória e free o devolve; cada malloc deve ter exatamente um free.",
+      "Depois do free, o bloco não pode mais ser lido nem escrito (nem o p->prox daquele nó).",
+      "free(NULL) é permitido e não faz nada.",
+      "struct no ** é o endereço de uma variável do tipo struct no *; serve para mudar o ponteiro original.",
+      "strcmp(a, b) devolve 0 quando os textos são iguais."
+    ],
+    "codigo_inicial": [
+      "/* Etapa 1 · Corrigir limpar().\n   Cada nó guarda um nome que veio de OUTRO malloc: são dois blocos por nó (o nó e o nome). Dois erros no código original:\n     (1) ele lê p->prox depois de dar free(p), isto é, lê uma casa que já foi devolvida;\n     (2) ele nunca libera o nome, e a memória do nome fica sem dono.\n   Troque cada ____. */\nstruct no {\n    char *nome;          /* veio de malloc */\n    struct no *prox;\n};\n\nvoid limpar(struct no *p)\n{\n    struct no *prox;\n\n    while (p != NULL) {\n        /* Guarde o próximo ANTES de liberar o nó. */\n        prox = p->____;\n        /* O nome está DENTRO do nó, então libere-o primeiro; depois o nó. */\n        free(p->____);\n        free(p);\n        p = ____;\n    }\n}\n",
+      "/* Etapa 2 · Casos fora do comum.\n   Sua limpar() já devia aguentar: lista vazia, um nome NULL no meio, e cem mil nós. Confira cada caso\n   e complete só o que faltar. */\nstruct no {\n    char *nome;          /* veio de malloc */\n    struct no *prox;\n};\n\nvoid limpar(struct no *p)\n{\n    struct no *prox;\n\n    while (p != ____) {              /* lista vazia: p já é NULL, e o laço nem começa */\n        prox = p->prox;\n        /* free(NULL) é permitido e não faz nada, então um nome NULL não precisa de if. */\n        free(p->nome);\n        free(p);\n        p = prox;\n    }\n}\n/* Pergunta para pensar: por que um laço funciona com cem mil nós, e uma função recursiva poderia estourar a pilha? */\n",
+      "/* Etapa 3 · limpar_seguro e remover.\n   limpar_seguro(&cab) recebe o ENDEREÇO da variável que guarda a cabeça (struct no **), para poder zerá-la.\n   remover(&cab, nome) tira o primeiro nó com aquele nome, religando a lista. Troque cada ____. */\nstruct no {\n    char *nome;          /* veio de malloc */\n    struct no *prox;\n};\n\nvoid limpar(struct no *p)\n{\n    struct no *prox;\n\n    while (p != NULL) {\n        prox = p->prox;\n        free(p->nome);\n        free(p);\n        p = prox;\n    }\n}\n\nvoid limpar_seguro(struct no **cab)\n{\n    limpar(*cab);                    /* *cab é a cabeça de verdade */\n    *cab = ____;                     /* depois do free, o endereço velho não vale: zere */\n}\n\nint remover(struct no **cab, const char *nome)\n{\n    struct no *p, *ant = NULL;       /* ant: o nó de trás */\n\n    for (p = *cab; p != NULL; ant = p, p = p->prox) {\n        /* nome pode ser NULL: só compare se existir. strcmp devolve 0 quando os textos são iguais. */\n        if (p->nome != NULL && strcmp(p->nome, nome) == ____) {\n            /* Religue ANTES de liberar. Sem anterior, o removido era a cabeça. */\n            if (ant == NULL) *cab = p->prox;\n            else ant->prox = ____;\n            free(p->nome);\n            free(p);\n            return 1;\n        }\n    }\n    return ____;                     /* não achou */\n}\n"
+    ],
+    "passos": [
+      {
+        "etapa": 1,
+        "titulo": "Dois blocos por nó",
+        "explicacao": "Cada nó nasceu de um malloc, e o texto do nome nasceu de outro malloc. O nó só guarda o endereço do nome. Se você liberar o nó e esquecer o nome, o nome continua ocupando memória e nenhum endereço aponta para ele: é um vazamento. Cada bloco precisa do seu próprio free.",
+        "exemplo_minimo": "struct no *n = malloc(sizeof *n);\nn->nome = malloc(10);   /* 2 blocos: precisa de 2 free */"
+      },
+      {
+        "etapa": 1,
+        "titulo": "Depois do free, o bloco não é mais seu",
+        "explicacao": "free(p) devolve o bloco ao computador. Ele pode ser preenchido com lixo, ou entregue a outra parte do programa. Ler p->prox depois do free é ler uma casa que já não é sua: às vezes dá certo, às vezes trava, e é por isso que o erro só aparece \"de vez em quando\".",
+        "exemplo_minimo": "free(p);\nx = p->prox;   /* ERRADO: leu depois do free */"
+      },
+      {
+        "etapa": 1,
+        "titulo": "Anote o próximo antes de demolir",
+        "explicacao": "A solução é a mesma da tarefa de inverter: guardar o endereço do próximo nó em uma variável (prox) antes de liberar o atual. Só depois você libera e anda para o que foi guardado.",
+        "exemplo_minimo": "prox = p->prox;\n/* ...free(p)... */\np = prox;"
+      },
+      {
+        "etapa": 1,
+        "titulo": "Primeiro o que está dentro, depois o que está fora",
+        "explicacao": "O nome está dentro do nó (o nó guarda o endereço dele). Se você liberar o nó primeiro, perde o endereço do nome e não consegue mais liberá-lo. A ordem é sempre: libera o nome, depois o nó.",
+        "exemplo_minimo": "free(p->nome);   /* conteúdo */\nfree(p);         /* depois, a caixa */"
+      },
+      {
+        "etapa": 2,
+        "titulo": "Lista vazia e nome NULL",
+        "explicacao": "Com a lista vazia (p é NULL) o laço não executa e nada acontece: correto, e sem free nenhum. Um nome pode ser NULL (nunca recebeu texto): free(NULL) é permitido e não faz nada, então o seu código não precisa de if. O que não pode é \"olhar dentro\" de um NULL (p->nome[0], por exemplo).",
+        "exemplo_minimo": "char *nome = NULL;\nfree(nome);   /* permitido: não faz nada */"
+      },
+      {
+        "etapa": 2,
+        "titulo": "Cem mil nós: laço, não recursão",
+        "explicacao": "Se limpar chamasse a si mesma para o próximo nó, cada nó gastaria um pedaço da pilha e cem mil nós a estourariam. O laço while usa sempre as mesmas variáveis, não importa o tamanho da lista.",
+        "exemplo_minimo": "while (p != NULL) {\n  /* ... */\n}"
+      },
+      {
+        "etapa": 2,
+        "titulo": "Contar os free",
+        "explicacao": "O teste conta: três nós com nomes dão exatamente 6 free, nem a mais nem a menos. Se der a mais, você liberou o mesmo bloco duas vezes (erro grave); se der a menos, sobrou memória sem dono.",
+        "exemplo_minimo": "/* 3 nós + 3 nomes = 6 blocos = 6 free */"
+      },
+      {
+        "etapa": 3,
+        "titulo": "Ponteiro duplo: o endereço da cabeça",
+        "explicacao": "Se limpar_seguro recebesse a cabeça (struct no *), ela só poderia zerar a sua cópia. Recebendo struct no ** (o endereço da variável que guarda a cabeça), ela altera a variável original. *cab é a cabeça; cab é onde a cabeça mora. É como entregar o endereço de uma caixa de correio, e não uma carta.",
+        "exemplo_minimo": "void zerar(int *x) { *x = 0; }   /* mexe na variável de quem chamou */\nint a = 5;\nzerar(&a);                        /* a vale 0 */"
+      },
+      {
+        "etapa": 3,
+        "titulo": "Zerar depois do free",
+        "explicacao": "Depois de limpar(*cab), a variável da cabeça ainda guarda o endereço de um bloco que já não existe. Ponha NULL nela. Na segunda chamada, limpar(NULL) não faz nada, e não há free duplicado. Um free duplicado do mesmo bloco é um erro sério.",
+        "exemplo_minimo": "limpar(*cab);\n*cab = NULL;"
+      },
+      {
+        "etapa": 3,
+        "titulo": "Remover o primeiro nó com um nome",
+        "explicacao": "Percorra a lista guardando também o nó de trás (ant). Ao achar o nome (strcmp igual a 0), religue a lista: se não há anterior, a cabeça passa a ser o seguinte; senão, o anterior passa a apontar para o seguinte. Só então libere o nome e o nó. Devolva 1 se removeu e 0 se não achou.",
+        "exemplo_minimo": "ant->prox = p->prox;   /* o de trás pula o removido */"
+      },
+      {
+        "etapa": 3,
+        "titulo": "Remover sem estragar nada",
+        "explicacao": "Se o nome não existe, não altere nada e devolva 0. Se o nome do nó for NULL, pule-o (comparar NULL com strcmp trava o programa). Remova o do começo, do meio e do fim: os três caminhos precisam religar os engates antes de liberar.",
+        "exemplo_minimo": "if (p->nome != NULL && strcmp(p->nome, nome) == 0) { /* achou */ }"
+      }
+    ],
+    "erros_comuns": [
+      {
+        "padrao": "AddressSanitizer: heap-use-after-free",
+        "sintoma": "O programa para dizendo READ of size 8 em limpar (ou \"leu memória depois do free\" no teste).",
+        "causa": "Depois de free(p), o código leu p->prox. O nó já foi devolvido.",
+        "como_corrigir": "Guarde prox = p->prox antes do free, e use prox para andar."
+      },
+      {
+        "padrao": "blocos vivos = 3",
+        "sintoma": "O teste de vazamento diz que sobraram blocos vivos (um por nó).",
+        "causa": "Os nomes não foram liberados: cada nome é um bloco próprio.",
+        "como_corrigir": "Adicione free(p->nome); antes de free(p);."
+      },
+      {
+        "padrao": "AddressSanitizer: attempting double-free",
+        "sintoma": "A segunda chamada de limpar_seguro derruba o programa.",
+        "causa": "A cabeça não foi zerada depois da primeira limpeza, e a segunda tentou liberar os mesmos blocos.",
+        "como_corrigir": "Depois de limpar(*cab), faça *cab = NULL;."
+      },
+      {
+        "padrao": "incompatible pointer types passing 'struct no *' to parameter of type 'struct no **'",
+        "sintoma": "Aviso/erro ao chamar limpar_seguro ou remover.",
+        "causa": "Passou a cabeça (cab) em vez do endereço dela (&cab).",
+        "como_corrigir": "Chame limpar_seguro(&cab); e remover(&cab, \"nome\");."
+      },
+      {
+        "padrao": "variable 's' is uninitialized when used here",
+        "sintoma": "Aviso do compilador, e depois o programa cai.",
+        "causa": "Um ponteiro foi usado sem receber um endereço de verdade (nem de malloc).",
+        "como_corrigir": "Inicialize com NULL ou aponte para um bloco alocado antes de usar."
+      },
+      {
+        "padrao": "AddressSanitizer: SEGV on unknown address 0x000000000000",
+        "sintoma": "remover cai ao encontrar um nome NULL, ou limpar cai com um nó NULL.",
+        "causa": "strcmp foi chamado com um nome NULL, ou algum p->... foi lido com p NULL.",
+        "como_corrigir": "Teste p->nome != NULL antes do strcmp e p != NULL antes de qualquer p->."
+      }
+    ],
+    "glossario": [
+      {
+        "termo": "vazamento de memória",
+        "definicao": "Memória pedida e nunca devolvida, sem nenhum endereço que a alcance."
+      },
+      {
+        "termo": "uso depois do free",
+        "definicao": "Ler ou escrever em um bloco que já foi devolvido; o resultado é imprevisível."
+      },
+      {
+        "termo": "free duplo (double free)",
+        "definicao": "Chamar free duas vezes no mesmo bloco; é um erro sério."
+      },
+      {
+        "termo": "ponteiro duplo (**)",
+        "definicao": "Endereço de uma variável que guarda um endereço; permite alterar o ponteiro de quem chamou."
+      },
+      {
+        "termo": "NULL",
+        "definicao": "Endereço de ninguém; free(NULL) é seguro."
+      },
+      {
+        "termo": "strcmp",
+        "definicao": "Compara dois textos; devolve 0 se forem iguais."
+      },
+      {
+        "termo": "nó",
+        "definicao": "Elemento da lista: guarda dados e o endereço do próximo."
+      },
+      {
+        "termo": "cabeça da lista",
+        "definicao": "O primeiro nó, por onde se alcança todos os outros."
+      },
+      {
+        "termo": "bloco vivo",
+        "definicao": "Bloco que foi pedido e ainda não devolvido."
+      }
+    ],
+    "solucao_comentada": [
+      "/* Etapa 1 · Os dois erros de limpar. */\nstruct no {\n    char *nome;          /* veio de malloc */\n    struct no *prox;\n};\n\nvoid limpar(struct no *p)\n{\n    struct no *prox;     /* guarda o próximo nó antes de liberar o atual */\n\n    while (p != NULL) {\n        /* Erro 1 (leitura depois do free): o endereço do próximo precisa ser lido ANTES do free(p). */\n        prox = p->prox;\n        /* Erro 2 (memória sem dono): o nome é outro bloco, e vai embora antes do nó que o guardava. */\n        free(p->nome);\n        free(p);\n        p = prox;\n    }\n}\n",
+      "/* Etapa 2 · Listas fora do comum: vazia, nome NULL e cem mil nós. */\nstruct no {\n    char *nome;          /* veio de malloc */\n    struct no *prox;\n};\n\nvoid limpar(struct no *p)\n{\n    struct no *prox;\n\n    /* Lista vazia: p é NULL e o laço nem começa (0 free). */\n    while (p != NULL) {\n        prox = p->prox;\n        /* free(NULL) é permitido e não faz nada: um nome NULL não precisa de if. Mas nunca \"olhe dentro\" dele. */\n        free(p->nome);\n        free(p);\n        /* Um laço (e não recursão) gasta pilha constante: cem mil nós passam sem problema. */\n        p = prox;\n    }\n}\n",
+      "/* Etapa 3 · Limpar duas vezes e remover um nó. */\nstruct no {\n    char *nome;          /* veio de malloc */\n    struct no *prox;\n};\n\nvoid limpar(struct no *p)\n{\n    struct no *prox;\n\n    while (p != NULL) {\n        prox = p->prox;\n        free(p->nome);\n        free(p);\n        p = prox;\n    }\n}\n\n/* Recebe o ENDEREÇO da cabeça (struct no **) para poder trocá-la por NULL. */\nvoid limpar_seguro(struct no **cab)\n{\n    limpar(*cab);\n    /* Depois do free o endereço velho não vale mais: zere-o. Uma segunda chamada vê NULL e não faz nada. */\n    *cab = NULL;\n}\n\nint remover(struct no **cab, const char *nome)\n{\n    struct no *p, *ant = NULL;     /* ant: o nó anterior ao que estamos olhando */\n\n    for (p = *cab; p != NULL; ant = p, p = p->prox) {\n        /* Um nome pode ser NULL: só compare se existir. */\n        if (p->nome != NULL && strcmp(p->nome, nome) == 0) {\n            /* Religue ANTES de liberar: o anterior (ou a cabeça) passa a apontar para o seguinte. */\n            if (ant == NULL) *cab = p->prox;\n            else ant->prox = p->prox;\n            free(p->nome);\n            free(p);\n            return 1;     /* tirou o primeiro com esse nome */\n        }\n    }\n    return 0;             /* não achou; nada foi alterado */\n}\n"
+    ]
+  },
+  "dificil": {
+    "codigo_inicial": [
+      "struct no {\n    char *nome;          /* veio de malloc */\n    struct no *prox;\n};\n\nvoid limpar(struct no *p)\n{\n}\n",
+      "struct no {\n    char *nome;          /* veio de malloc */\n    struct no *prox;\n};\n\nvoid limpar(struct no *p)\n{\n}\n",
+      "struct no {\n    char *nome;\n    struct no *prox;\n};\n\nvoid limpar(struct no *p)\n{\n}\n\nvoid limpar_seguro(struct no **cab)\n{\n}\n\nint remover(struct no **cab, const char *nome)\n{\n}\n"
+    ],
+    "desafio_extra": "Faça tudo com zero bloco vivo no fim, exatamente um free por malloc, sem nenhuma chamada recursiva, sem usar strdup, malloc ou realloc dentro das suas funções, e com no máximo 36 linhas de código (sem comentários nem linhas em branco). Os cem mil nós devem ser liberados em menos de meio segundo.",
+    "restricoes": {
+      "max_tentativas_por_etapa": 6,
+      "c": {
+        "blocos_vivos_final": 0,
+        "max_chamadas_free_duplicado": 0,
+        "funcoes_proibidas": [
+          "malloc",
+          "calloc",
+          "realloc",
+          "strdup"
+        ],
+        "max_linhas_codigo": 36,
+        "tempo_ms": 500
+      }
+    },
+    "pontos_extra": 150
+  }
+}

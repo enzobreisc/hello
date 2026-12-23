@@ -1,0 +1,221 @@
+{
+  "id": "c-1",
+  "facil": {
+    "visao_geral": "Você vai escrever o vetor de uma caixa de ovos mágica: um bloco de memória que aumenta sozinho quando enche. Em 1989 o cartório recebe boletins de urna sem saber quantos virão, então o programa não pode fixar um tamanho. A parte difícil é o que acontece quando o computador responde \"não tenho mais memória\": os números que já entraram não podem se perder. No fim, o vetor também aprende a encolher e a se devolver inteiro.",
+    "pre_requisitos": [
+      "Um ponteiro (int *v) guarda o endereço de um bloco de memória, como o número da casa em uma rua.",
+      "v[0], v[1], v[2]... são as posições do bloco; o primeiro item é o 0.",
+      "a->n é o jeito de ler o campo n de uma struct quando só temos o endereço dela (a é um ponteiro).",
+      "malloc pede memória ao computador e free devolve; realloc pede um bloco de outro tamanho."
+    ],
+    "codigo_inicial": [
+      "/* Etapa 1 · Um vetor que cresce.\n   Pense numa caixa de ovos que aumenta sozinha:\n     v   = onde a caixa está na memória (um ponteiro: o \"endereço\" dela)\n     n   = quantos ovos já estão dentro\n     cap = quantos ovos cabem (a capacidade)\n   Troque cada ____ pelo que falta. */\ntypedef struct { int *v; int n, cap; } Vetor;\n\nint incluir(Vetor *a, int x)\n{\n    /* 1) A caixa encheu? Isso acontece quando n chega em cap. */\n    if (a->n ____ a->cap) {\n        /* 2) Capacidade nova: começa com 2; depois, sempre o DOBRO da atual. */\n        a->cap = a->cap ? ____ : 2;\n        /* 3) Peça ao realloc uma caixa maior. Cabem cap números, e cada int ocupa sizeof(int) bytes. */\n        a->v = realloc(a->v, ____ * sizeof(int));\n    }\n    /* 4) Guarde x na primeira posição livre (a posição de número n)... */\n    a->v[____] = x;\n    /* 5) ...e conte mais um ovo. */\n    a->n = a->n + 1;\n    return 1;\n}\n",
+      "/* Etapa 2 · Quando a memória acaba.\n   O realloc pode dizer \"não consegui\" devolvendo NULL. Se isso acontecer, o vetor tem de continuar\n   exatamente como estava, com todos os números. Troque cada ____. */\ntypedef struct { int *v; int n, cap; } Vetor;\n\nint incluir(Vetor *a, int x)\n{\n    int cap, *novo;                      /* variáveis de rascunho: nada do vetor muda por enquanto */\n\n    if (a->n == a->cap) {\n        /* Calcule a capacidade que VOCÊ quer, mas só no rascunho (cap), sem mexer em a->cap. */\n        cap = a->cap ? a->cap * 2 : 2;\n        /* O resultado do realloc vai para o rascunho \"novo\", e NÃO para a->v. */\n        ____ = realloc(a->v, (size_t)cap * sizeof(int));\n        /* Se veio NULL, deu errado: avise com 0 e não toque em mais nada. */\n        if (novo == ____) return 0;\n        /* Deu certo: agora sim troque o endereço e a capacidade do vetor. */\n        a->v = ____;\n        a->cap = cap;\n    }\n    a->v[a->n++] = x;\n    return 1;\n}\n",
+      "/* Etapa 3 · Escala e limites.\n   Agora faltam três coisas: (a) recusar tamanhos que estourariam a conta do int,\n   (b) tirar_ultimo, que devolve memória quando sobra pouco, e (c) liberar. Troque cada ____. */\ntypedef struct { int *v; int n, cap; } Vetor;\n\nint incluir(Vetor *a, int x)\n{\n    int cap, *novo;\n\n    if (a->n == a->cap) {\n        /* (a) Dobrar e multiplicar por sizeof(int) tem de caber num int. Maior que isto, recuse: */\n        if (a->cap > INT_MAX / 2 / (int)sizeof(int)) return ____;\n        cap = a->cap ? a->cap * 2 : 2;\n        novo = realloc(a->v, (size_t)cap * sizeof(int));\n        if (novo == NULL) return 0;\n        a->v = novo;\n        a->cap = cap;\n    }\n    a->v[a->n++] = x;\n    return 1;\n}\n\nint tirar_ultimo(Vetor *a, int *x)\n{\n    int *novo;\n\n    /* (b) Vazio: não há o que tirar. */\n    if (a->n == 0) return 0;\n    /* Diminua n e entregue o item que estava na última posição, no lugar onde x aponta. */\n    *x = a->v[____ a->n];\n    /* Sobrou no máximo 1/4 da capacidade (e a capacidade é maior que 2)? Devolva metade da memória. */\n    if (a->cap > 2 && a->n <= a->cap / ____) {\n        novo = realloc(a->v, (size_t)(a->cap / 2) * sizeof(int));\n        if (novo != NULL) {          /* encolher é só economia: se falhar, tudo bem */\n            a->v = novo;\n            a->cap /= 2;\n        }\n    }\n    return 1;\n}\n\nvoid liberar(Vetor *a)\n{\n    /* (c) Devolva o bloco e zere tudo, para ninguém usar um endereço que já não vale. */\n    ____(a->v);\n    a->v = NULL;\n    a->n = a->cap = 0;\n}\n"
+    ],
+    "passos": [
+      {
+        "etapa": 1,
+        "titulo": "Ponteiro: o endereço da casa",
+        "explicacao": "Memória é uma rua enorme de casas numeradas. Um ponteiro (int *p) não guarda um número qualquer: guarda o endereço de uma casa. Com p[0], p[1], p[2] você entra nas casas seguidas a partir dele. Na struct Vetor, v é esse endereço, n conta quantos itens existem e cap quantos cabem.",
+        "exemplo_minimo": "int *p = malloc(3 * sizeof(int));\np[0] = 10;\np[1] = 20;\np[2] = 30;"
+      },
+      {
+        "etapa": 1,
+        "titulo": "A seta ->: entrar na struct pelo endereço",
+        "explicacao": "A função recebe Vetor *a, ou seja, o endereço de um Vetor (assim ela altera o original, não uma cópia). Para chegar em um campo por esse endereço, use a seta: a->n, a->cap, a->v. Ponto (a.n) só serve quando você tem o Vetor em si, e não o endereço dele.",
+        "exemplo_minimo": "Vetor caixa = { NULL, 0, 0 };\nVetor *a = &caixa;   /* a guarda o endereço de caixa */\na->n = 3;            /* mexe em caixa.n */"
+      },
+      {
+        "etapa": 1,
+        "titulo": "malloc e realloc: pedir uma caixa e trocar por uma maior",
+        "explicacao": "malloc(bytes) pede um bloco novo. realloc(bloco, bytes) troca o bloco por outro de tamanho diferente e leva os números junto. Se o bloco ainda não existe (NULL), o realloc funciona como malloc, por isso o primeiro incluir pode usá-lo também. O tamanho em bytes é a quantidade de itens vezes sizeof(int).",
+        "exemplo_minimo": "int *p = NULL;               /* ainda sem caixa */\np = realloc(p, 2 * sizeof(int));  /* agora cabem 2 */\np = realloc(p, 4 * sizeof(int));  /* agora cabem 4, os 2 primeiros continuam lá */"
+      },
+      {
+        "etapa": 1,
+        "titulo": "Dobrar quando enche",
+        "explicacao": "Quando n chega em cap, a caixa está cheia. A capacidade nova é o dobro (2, 4, 8, 16...), com 2 como primeiro tamanho. O operador condicional ?: escolhe entre dois valores: \"se cap não for zero, use o dobro; senão, use 2\".",
+        "exemplo_minimo": "cap = cap ? cap * 2 : 2;   /* 0 -> 2, 2 -> 4, 4 -> 8 */"
+      },
+      {
+        "etapa": 1,
+        "titulo": "Guardar o número e contar",
+        "explicacao": "Com espaço garantido, o número vai na primeira posição livre, que é a de número n (se há 3 itens, eles ocupam 0, 1 e 2; a posição 3 está livre). Depois, n sobe um. n++ faz as duas coisas em uma linha: usa o n atual e só depois soma 1.",
+        "exemplo_minimo": "v[n++] = x;     /* o mesmo que: v[n] = x; n = n + 1; */"
+      },
+      {
+        "etapa": 2,
+        "titulo": "O realloc pode dizer \"não\"",
+        "explicacao": "Se o computador não tem uma caixa maior disponível, o realloc devolve NULL (\"endereço nenhum\") e a caixa antiga continua valendo, com todos os números. É como pedir um apartamento maior: se não houver, você continua no que já tem.",
+        "exemplo_minimo": "int *novo = realloc(p, 1000000);\nif (novo == NULL) {\n    /* sem memória: p continua válido */\n}"
+      },
+      {
+        "etapa": 2,
+        "titulo": "Por que não escrever p = realloc(p, ...)",
+        "explicacao": "Se o realloc falhar, p = NULL apaga o único endereço que você tinha da caixa antiga: os números continuam na memória, mas ninguém sabe onde (vazamento, e o vetor perde tudo). Por isso o resultado vai primeiro para uma variável de rascunho; só se ela não for NULL você troca o endereço.",
+        "exemplo_minimo": "int *novo = realloc(p, tamanho);\nif (novo != NULL)\n    p = novo;"
+      },
+      {
+        "etapa": 2,
+        "titulo": "Só mexer no vetor depois que deu certo",
+        "explicacao": "Calcule a capacidade nova numa variável própria (cap), e só copie para a->cap depois do realloc dar certo. Se você muda a->cap antes e o realloc falha, o vetor passa a acreditar que a caixa é maior do que é, e o próximo incluir escreve fora dela.",
+        "exemplo_minimo": "int cap = a->cap * 2;   /* só um rascunho */\n/* ...realloc... */\n/* só aqui: a->cap = cap; */"
+      },
+      {
+        "etapa": 2,
+        "titulo": "Avisar a falha sem estragar nada",
+        "explicacao": "A função devolve 1 quando guardou e 0 quando não deu. No caminho da falha, devolva 0 antes de tocar em a->v, a->cap ou a->n. Teste mentalmente: se faltar memória na quinta inclusão, o vetor tem de continuar com os 4 itens e a capacidade 4.",
+        "exemplo_minimo": "if (novo == NULL) return 0;"
+      },
+      {
+        "etapa": 3,
+        "titulo": "Por que dobrar, e não somar 1",
+        "explicacao": "Pedir uma caixa só 1 maior a cada inclusão faria 100.000 chamadas ao realloc para 100.000 itens, cada uma talvez copiando tudo de novo. Dobrando, bastam 17 ou 18 chamadas: o trabalho médio por inclusão fica pequeno e constante. É como trocar de mala quando enche: pegue uma do dobro do tamanho, não uma só um pouco maior.",
+        "exemplo_minimo": "/* 2, 4, 8, 16, ... 131072: 17 pedidos para chegar a cem mil itens */"
+      },
+      {
+        "etapa": 3,
+        "titulo": "Contas que estouram o int",
+        "explicacao": "Um int não guarda qualquer número: o maior valor é INT_MAX (cerca de 2 bilhões). cap * 2 pode passar disso e virar um número negativo, e cap * sizeof(int) pode passar do que cabe em 32 bits. Antes de dobrar, confira se o resultado ainda cabe; se não couber, devolva 0 sem nem chamar o realloc. Dica: compare dividindo, que nunca estoura.",
+        "exemplo_minimo": "if (cap > INT_MAX / 2) return 0;    /* cap * 2 não caberia */"
+      },
+      {
+        "etapa": 3,
+        "titulo": "tirar_ultimo e o quarto cheio",
+        "explicacao": "tirar_ultimo diminui n e entrega o item que estava na última posição pelo ponteiro x (*x = ...). Se depois disso sobrou no máximo um quarto da capacidade, devolva metade da memória (nunca deixando a capacidade abaixo de 2). Esperar chegar a 1/4, e não à metade, evita o vai-e-volta de crescer e encolher a cada item.",
+        "exemplo_minimo": "*x = v[--n];     /* primeiro diminui n, depois lê a posição n */"
+      },
+      {
+        "etapa": 3,
+        "titulo": "liberar: devolver e esquecer",
+        "explicacao": "free(ponteiro) devolve o bloco ao computador. Depois dele, o endereço velho não vale mais: ponha NULL no lugar e zere n e cap, assim ninguém usa o bloco por engano e uma segunda chamada não causa problema (free(NULL) não faz nada).",
+        "exemplo_minimo": "free(p);\np = NULL;"
+      }
+    ],
+    "erros_comuns": [
+      {
+        "padrao": "member reference type 'Vetor *' is a pointer; did you mean to use '->'?",
+        "sintoma": "Erro de compilação apontando a.n ou a.cap.",
+        "causa": "a é o endereço de um Vetor (Vetor *a), e o ponto só vale para o Vetor em si.",
+        "como_corrigir": "Troque o ponto pela seta: a->n, a->cap, a->v."
+      },
+      {
+        "padrao": "expected ';' after expression",
+        "sintoma": "O compilador reclama de uma linha que parece certa, geralmente a de cima do erro.",
+        "causa": "Faltou o ponto e vírgula no fim da linha anterior (por exemplo, depois do realloc).",
+        "como_corrigir": "Olhe a linha mencionada e a anterior; todo comando em C termina com ;."
+      },
+      {
+        "padrao": "use of undeclared identifier",
+        "sintoma": "O compilador diz que um nome não existe.",
+        "causa": "Digitou diferente do que declarou (cap/capacidade, novo/nova) ou usou uma variável sem declarar no começo da função (em C89 as variáveis vêm antes dos comandos).",
+        "como_corrigir": "Confira o nome letra por letra e declare a variável no topo do bloco: int cap, *novo;"
+      },
+      {
+        "padrao": "incompatible pointer to integer conversion returning 'int *' from a function with result type 'int'",
+        "sintoma": "Erro de compilação em um return.",
+        "causa": "incluir devolve int (1 ou 0), mas o return mandou o ponteiro novo.",
+        "como_corrigir": "Devolva 1 quando guardou e 0 quando falhou; o ponteiro fica em a->v."
+      },
+      {
+        "padrao": "AddressSanitizer: heap-buffer-overflow",
+        "sintoma": "O programa para ao escrever depois do fim da caixa, ou a lista fica com valores estranhos.",
+        "causa": "A capacidade (cap) foi atualizada com um valor maior do que o do bloco que o realloc realmente entregou, ou o realloc não foi chamado antes de escrever.",
+        "como_corrigir": "Peça o realloc com o mesmo número que vai guardar em a->cap, e só escreva em v[n] depois que n < cap."
+      },
+      {
+        "padrao": "SEGV on unknown address 0x000000000000",
+        "sintoma": "O programa cai na primeira inclusão.",
+        "causa": "v ainda é NULL e você escreveu em v[0] sem antes alocar o primeiro bloco.",
+        "como_corrigir": "Comece com cap 0 e deixe o if (n == cap) alocar o primeiro bloco de 2 itens."
+      },
+      {
+        "padrao": "blocos vivos",
+        "sintoma": "Teste de falta de memória falha dizendo que há blocos vivos, ou que o vetor perdeu os itens.",
+        "causa": "a->v = realloc(a->v, ...) joga fora o endereço antigo quando o realloc devolve NULL.",
+        "como_corrigir": "Guarde o resultado em outra variável, confira NULL e só então troque a->v."
+      },
+      {
+        "padrao": "attempting double-free",
+        "sintoma": "Falha ao liberar o vetor.",
+        "causa": "O mesmo bloco foi liberado duas vezes (por exemplo, liberar chamada em duas funções).",
+        "como_corrigir": "Depois de free(a->v), ponha a->v = NULL; free(NULL) é permitido e não faz nada."
+      }
+    ],
+    "glossario": [
+      {
+        "termo": "ponteiro",
+        "definicao": "Variável que guarda o endereço de outra coisa na memória, como o número da casa em uma rua."
+      },
+      {
+        "termo": "malloc",
+        "definicao": "Pede ao computador um bloco de memória com o tamanho (em bytes) que você indicar."
+      },
+      {
+        "termo": "realloc",
+        "definicao": "Troca um bloco por outro de tamanho diferente, levando o conteúdo junto. Devolve NULL se não conseguir."
+      },
+      {
+        "termo": "free",
+        "definicao": "Devolve um bloco ao computador. Depois dele, o endereço não vale mais."
+      },
+      {
+        "termo": "NULL",
+        "definicao": "O endereço \"de ninguém\". Serve para dizer \"ainda não tenho bloco\" ou \"falhou\"."
+      },
+      {
+        "termo": "sizeof",
+        "definicao": "Diz quantos bytes um tipo ocupa. sizeof(int) costuma ser 4."
+      },
+      {
+        "termo": "capacidade (cap)",
+        "definicao": "Quantos itens cabem no bloco atual, mesmo que ele ainda não esteja cheio."
+      },
+      {
+        "termo": "vazamento de memória",
+        "definicao": "Memória pedida que ninguém mais consegue devolver, porque o endereço dela foi perdido."
+      },
+      {
+        "termo": "estouro (overflow)",
+        "definicao": "Conta cujo resultado não cabe no tipo (por exemplo, um int que passa de INT_MAX e vira negativo)."
+      },
+      {
+        "termo": "size_t",
+        "definicao": "Tipo sem sinal que o C usa para tamanhos de memória."
+      },
+      {
+        "termo": "seta (->)",
+        "definicao": "Atalho para ler um campo de uma struct a partir do endereço dela: a->n é o mesmo que (*a).n."
+      }
+    ],
+    "solucao_comentada": [
+      "/* Etapa 1: crescer sem perder nada. */\n\n/* Um Vetor guarda: v (o bloco de memória), n (quantos itens há) e cap (quantos cabem). */\ntypedef struct { int *v; int n, cap; } Vetor;\n\nint incluir(Vetor *a, int x)\n{\n    /* Cheio? Então o bloco precisa crescer antes de guardar o novo número. */\n    if (a->n == a->cap) {\n        /* Primeiro bloco: 2 lugares. Depois, sempre o dobro (2, 4, 8, 16...). */\n        a->cap = a->cap ? a->cap * 2 : 2;\n        /* realloc devolve o bloco maior, com os números antigos copiados. Guardamos o endereço novo em a->v. */\n        a->v = realloc(a->v, a->cap * sizeof(int));\n    }\n    /* Põe o número na primeira posição livre e já conta mais um item. */\n    a->v[a->n++] = x;\n    /* Devolve 1: deu certo. */\n    return 1;\n}\n",
+      "/* Etapa 2: falta de memória sem perder o que já entrou. */\ntypedef struct { int *v; int n, cap; } Vetor;\n\nint incluir(Vetor *a, int x)\n{\n    /* cap: a capacidade que queremos; novo: guarda o resultado do realloc SEM tocar no vetor ainda. */\n    int cap, *novo;\n\n    if (a->n == a->cap) {\n        /* Calcula a capacidade nova numa variável própria: a->cap só muda se der certo. */\n        cap = a->cap ? a->cap * 2 : 2;\n        /* O resultado vai para \"novo\", e não para a->v: se falhar, a->v ainda aponta para o bloco antigo. */\n        novo = realloc(a->v, (size_t)cap * sizeof(int));\n        /* NULL = não coube. Avisa com 0 e deixa o vetor exatamente como estava. */\n        if (novo == NULL) return 0;\n        /* Deu certo: agora sim troca o ponteiro e a capacidade. */\n        a->v = novo;\n        a->cap = cap;\n    }\n    a->v[a->n++] = x;\n    return 1;\n}\n",
+      "/* Etapa 3: poucos realloc, encolher, liberar e recusar tamanhos gigantes. */\ntypedef struct { int *v; int n, cap; } Vetor;\n\nint incluir(Vetor *a, int x)\n{\n    int cap, *novo;\n\n    if (a->n == a->cap) {\n        /* Conta de segurança: dobrar a capacidade e multiplicar por sizeof(int) tem de caber num int. */\n        if (a->cap > INT_MAX / 2 / (int)sizeof(int)) return 0;\n        cap = a->cap ? a->cap * 2 : 2;\n        /* (size_t) antes da conta: o produto é feito em tamanho de memória, não em int. */\n        novo = realloc(a->v, (size_t)cap * sizeof(int));\n        if (novo == NULL) return 0;\n        a->v = novo;\n        a->cap = cap;\n    }\n    a->v[a->n++] = x;\n    return 1;\n}\n\nint tirar_ultimo(Vetor *a, int *x)\n{\n    int *novo;\n\n    /* Vetor vazio: não há o que tirar. */\n    if (a->n == 0) return 0;\n    /* --a->n diminui o contador primeiro; o último item vai para onde x aponta. */\n    *x = a->v[--a->n];\n    /* Sobrou no máximo um quarto? Então devolve metade da memória (nunca abaixo de 2). */\n    if (a->cap > 2 && a->n <= a->cap / 4) {\n        novo = realloc(a->v, (size_t)(a->cap / 2) * sizeof(int));\n        /* Encolher é só economia: se falhar, o vetor segue como estava e tudo bem. */\n        if (novo != NULL) {\n            a->v = novo;\n            a->cap /= 2;\n        }\n    }\n    return 1;\n}\n\nvoid liberar(Vetor *a)\n{\n    /* Devolve o bloco, e zera tudo para ninguém usar o endereço velho. */\n    free(a->v);\n    a->v = NULL;\n    a->n = a->cap = 0;\n}\n"
+    ]
+  },
+  "dificil": {
+    "codigo_inicial": [
+      "typedef struct { int *v; int n, cap; } Vetor;\n\nint incluir(Vetor *a, int x)\n{\n}\n",
+      "typedef struct { int *v; int n, cap; } Vetor;\n\nint incluir(Vetor *a, int x)\n{\n}\n",
+      "typedef struct { int *v; int n, cap; } Vetor;\n\nint incluir(Vetor *a, int x)\n{\n}\n\nint tirar_ultimo(Vetor *a, int *x)\n{\n}\n\nvoid liberar(Vetor *a)\n{\n}\n"
+    ],
+    "desafio_extra": "Faça o vetor de 1989 sem desperdício: no máximo 18 chamadas ao realloc para 100.000 inclusões, nenhum bloco vivo no fim, nada de memcpy, memmove ou calloc (só malloc, realloc e free) e no máximo 40 linhas de código, sem contar comentários e linhas em branco.",
+    "restricoes": {
+      "max_tentativas_por_etapa": 6,
+      "c": {
+        "max_chamadas_realloc": 18,
+        "blocos_vivos_final": 0,
+        "max_linhas_codigo": 40,
+        "funcoes_proibidas": [
+          "memcpy",
+          "memmove",
+          "calloc"
+        ],
+        "tempo_ms": 1000
+      }
+    },
+    "pontos_extra": 150
+  }
+}

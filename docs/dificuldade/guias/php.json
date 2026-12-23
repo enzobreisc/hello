@@ -1,0 +1,198 @@
+{
+  "linguagem": "php",
+  "titulo": "PHP de 2000 em 10 minutos: formulário, sessão, banco, injeção e XSS",
+  "secoes": [
+    {
+      "titulo": "O PHP de 2000: o que existia (e o que ainda não)",
+      "itens": [
+        {
+          "codigo": "$HTTP_POST_VARS['nome']\n$HTTP_GET_VARS['pagina']",
+          "explicacao": "Os campos do formulário e do endereço chegavam nessas duas \"gavetas\" (arrays). O $_POST e o $_GET de hoje só vieram depois, no PHP 4.1 (2001)."
+        },
+        {
+          "codigo": "mysql_query(\"SELECT ...\");",
+          "explicacao": "Em 2000 só havia as funções mysql_*: mysql_query manda o comando ao MySQL e devolve um resultado (ou false se falhar). Não existia PDO nem mysqli, e os prepared statements ainda não eram parte do dia a dia."
+        },
+        {
+          "codigo": "while ($l = mysql_fetch_array($r)) {\n  echo $l['nome'];\n}",
+          "explicacao": "mysql_fetch_array tira UMA linha por vez do resultado, como uma gaveta com etiquetas; quando as linhas acabam, devolve false e o laço termina."
+        },
+        {
+          "codigo": "session_start();\nsession_register('id');",
+          "explicacao": "A sessão lembra variáveis entre páginas. session_register('id') pede para guardar $id (o PHP antigo recolocava as variáveis sozinho na página seguinte, o register_globals)."
+        },
+        {
+          "codigo": "crypt($senha, $hash)",
+          "explicacao": "Em 2000 o jeito de guardar senha era crypt (um embaralhamento de mão única). Não existiam password_hash nem password_verify."
+        }
+      ]
+    },
+    {
+      "titulo": "Formulário: ler, validar e mostrar",
+      "itens": [
+        {
+          "codigo": "isset($HTTP_POST_VARS['nome'])",
+          "explicacao": "Diz se o campo chegou. Ler um campo que não veio dá aviso (\"Undefined array key\"); confira antes."
+        },
+        {
+          "codigo": "$nome = trim($HTTP_POST_VARS['nome']);\nif ($nome == '') { echo 'Escreva o seu nome.'; }",
+          "explicacao": "trim corta espaços das pontas: \"   \" vira \"\" e é tratado como vazio."
+        },
+        {
+          "codigo": "substr($nome, 0, 50)",
+          "explicacao": "Pega só os primeiros 50 caracteres: o jeito de limitar um campo."
+        },
+        {
+          "codigo": "echo \"hello, \" . $nome;",
+          "explicacao": "O ponto (.) junta textos. Cuidado: se $nome tiver HTML, ele vai para a página (veja XSS abaixo)."
+        }
+      ]
+    },
+    {
+      "titulo": "Sessão e login",
+      "itens": [
+        {
+          "codigo": "session_start();",
+          "explicacao": "Sempre a PRIMEIRA coisa da página, antes de qualquer echo."
+        },
+        {
+          "codigo": "if ($u && crypt($senha, $u['hash']) === $u['hash']) { ... }",
+          "explicacao": "Para conferir a senha, refaça o crypt usando o hash guardado como \"tempero\". Se der igual, a senha está certa. Nunca guarde a senha em texto."
+        },
+        {
+          "codigo": "header('Location: painel.php');\nexit;",
+          "explicacao": "Redireciona. O exit logo depois evita que o resto da página rode para quem não devia."
+        },
+        {
+          "codigo": "session_unset();\nsession_destroy();",
+          "explicacao": "Sair: limpa as variáveis e apaga a sessão no servidor; só limpar não basta."
+        },
+        {
+          "codigo": "echo 'Login ou senha errados.';",
+          "explicacao": "A MESMA frase para usuário inexistente e senha errada: a mensagem não pode ajudar quem tenta adivinhar."
+        }
+      ]
+    },
+    {
+      "titulo": "Banco de dados e injeção de SQL",
+      "itens": [
+        {
+          "codigo": "\"... WHERE cliente = '$cliente'\"",
+          "explicacao": "PERIGO: se $cliente for ' OR '1'='1, a aspa fecha o texto e o resto vira comando. É a injeção de SQL."
+        },
+        {
+          "codigo": "mysql_escape_string($cliente)",
+          "explicacao": "Põe uma barra antes de aspas e barras (' vira \\'). O texto vira só um valor. Aplique em CADA texto que entra no comando e mantenha as aspas simples em volta."
+        },
+        {
+          "codigo": "$sql .= ' AND numero = ' . (int)$HTTP_POST_VARS['numero'];",
+          "explicacao": "Número sem aspas no comando: converta com (int); \"101 OR 1=1\" vira 101."
+        },
+        {
+          "codigo": "$ok = array('numero' => 'numero', 'total' => 'total');\n$col = isset($ok[$pedido]) ? $ok[$pedido] : 'numero';",
+          "explicacao": "Nome de coluna (ORDER BY) não se escapa: só se aceita o que está numa lista permitida."
+        },
+        {
+          "codigo": "$r = mysql_query($sql);\nif (!$r) { echo 'Não foi possível buscar agora.'; exit; }",
+          "explicacao": "Se falhar, mensagem genérica. Mostrar o SQL ou o erro do banco ensina o invasor."
+        }
+      ]
+    },
+    {
+      "titulo": "XSS: o texto que vira código na página",
+      "itens": [
+        {
+          "codigo": "echo htmlspecialchars($recado, ENT_QUOTES, 'ISO-8859-1');",
+          "explicacao": "Troca < > & e aspas por códigos (&lt; &gt; &amp; &quot;): o navegador mostra como TEXTO. Faça em tudo que veio de fora e vai para a tela, inclusive nome."
+        },
+        {
+          "codigo": "nl2br(htmlspecialchars($t))",
+          "explicacao": "nl2br troca quebras de linha por <br />. A ordem importa: primeiro escapa, depois nl2br."
+        },
+        {
+          "codigo": "header('Content-Type: text/html; charset=ISO-8859-1');",
+          "explicacao": "Diz ao navegador o alfabeto da página (em 2000, ISO-8859-1), senão acentos viram lixo."
+        }
+      ]
+    },
+    {
+      "titulo": "Como o jogo corrige PHP",
+      "itens": [
+        {
+          "codigo": "Warning: Undefined array key \"campo\"",
+          "explicacao": "Qualquer aviso do PHP no corpo da página reprova o teste. Use isset."
+        },
+        {
+          "codigo": "registro de comandos SQL",
+          "explicacao": "Além da tela, o jogo guarda cada comando enviado ao banco, para conferir se um texto digitado entrou solto."
+        }
+      ]
+    }
+  ],
+  "armadilhas": [
+    "Ler $HTTP_POST_VARS['x'] sem isset: dá aviso e reprova o teste.",
+    "Esquecer htmlspecialchars no NOME (só no recado): todo campo vindo de gente precisa dele.",
+    "Escapar duas vezes (ao gravar e ao mostrar): o & aparece como &amp;amp;. Grave como veio e escape UMA vez, na hora de mostrar.",
+    "Montar SQL colando o texto sem mysql_escape_string, ou usá-la sem as aspas simples em volta do valor.",
+    "Esquecer o exit depois de header('Location: ...'): a página continua rodando.",
+    "Chamar header() depois de qualquer echo ou espaço antes do <?php: \"headers already sent\".",
+    "Mensagens diferentes para \"usuário não existe\" e \"senha errada\": ajudam quem ataca.",
+    "Confiar em campo do formulário (cliente, cliente_id, nome) para decidir de quem são os dados: o dono vem da SESSÃO.",
+    "session_unset() sem session_destroy(): o cookie velho ainda vale.",
+    "Usar PDO, $_POST ou password_hash porque \"é mais moderno\": em 2000 não existiam e o jogo não os entrega."
+  ],
+  "glossario": [
+    {
+      "termo": "XSS",
+      "definicao": "Ataque em que um texto digitado vira código na página de quem a visita."
+    },
+    {
+      "termo": "injeção de SQL",
+      "definicao": "Ataque em que um texto digitado vira parte do comando enviado ao banco."
+    },
+    {
+      "termo": "sessão",
+      "definicao": "Memória do servidor sobre um visitante entre uma página e outra."
+    },
+    {
+      "termo": "cookie",
+      "definicao": "Bilhete que o navegador guarda e devolve a cada página, com o número da sessão."
+    },
+    {
+      "termo": "hash",
+      "definicao": "A senha embaralhada (de mão única) que fica guardada no lugar da senha."
+    },
+    {
+      "termo": "crypt",
+      "definicao": "Função de 2000 que embaralha uma senha; refazê-la com o hash guardado confere a senha."
+    },
+    {
+      "termo": "mysql_query",
+      "definicao": "Função de 2000 que manda um comando ao banco MySQL e devolve um resultado."
+    },
+    {
+      "termo": "mysql_fetch_array",
+      "definicao": "Função de 2000 que entrega uma linha do resultado por vez."
+    },
+    {
+      "termo": "mysql_escape_string",
+      "definicao": "Função de 2000 que protege aspas e barras de um texto antes de ir ao SQL."
+    },
+    {
+      "termo": "htmlspecialchars",
+      "definicao": "Troca os símbolos do HTML por códigos para o texto aparecer como texto."
+    },
+    {
+      "termo": "lista permitida",
+      "definicao": "Lista fechada do que se aceita; qualquer outra coisa é trocada pelo padrão."
+    },
+    {
+      "termo": "Location",
+      "definicao": "Cabeçalho que manda o navegador ir para outra página."
+    },
+    {
+      "termo": "charset",
+      "definicao": "Alfabeto em que a página está escrita; em 2000, ISO-8859-1."
+    }
+  ]
+}
