@@ -30,7 +30,7 @@ export default function Bancada() {
 
     const [chegadas, setChegadas] = useState(tudo ? base.length : pedidas);
     const [respostas, setRespostas] = useState<MensagemDeTarefa[]>([]);
-    const [ativaId, setAtivaId] = useState<string | null>(tudo ? (abrirInicial ?? null) : null);
+    const [ativaId, setAtivaId] = useState<string | null>(abrirInicial);
     const [lidas, setLidas] = useState<Set<string>>(
         () => new Set(tudo ? [...base.slice(0, -2).map((m) => m.id), ...(abrirInicial ? [abrirInicial] : [])] : base.slice(0, pedidas - 1).map((m) => m.id)),
     );

@@ -238,6 +238,11 @@ export function Disquetes() {
             {/* frente da caixa */}
             <rect x="40" y="118" width="220" height="76" fill="#8B8470" />
             <rect x="40" y="118" width="220" height="8" fill="#B5AE97" />
+            <rect x="40" y="186" width="220" height="8" fill="#6B6656" />
+            <rect x="104" y="140" width="92" height="30" fill="#F5F0E0" />
+            <text x="150" y="161" textAnchor="middle" fontFamily="'IBM Plex Mono', monospace" fontSize="15" fontWeight="600" fill="#2F4A7D">
+                LAB · 89
+            </text>
             {/* livro do sebo, deitado embaixo */}
             <rect x="6" y="196" width="290" height="40" fill="#7D2F3A" />
             <rect x="6" y="196" width="290" height="7" fill="#5E3B32" />
