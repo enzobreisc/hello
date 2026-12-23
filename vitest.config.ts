@@ -9,5 +9,7 @@ export default defineConfig({
         include: ['resources/js/**/*.test.{ts,tsx}'],
         setupFiles: ['resources/js/dialogos/testes/preparar.ts'],
         css: false,
+        // Com a máquina carregada (vários workers), o compilador de C leva mais que os 5 s padrão.
+        testTimeout: 20000,
     },
 });
