@@ -75,7 +75,7 @@ function Saida({ evento, reduzir }: { evento: PalcoProps['evento']; reduzir: boo
     const r = useReacao(evento, MAPA_SAIDA);
     useLaco('chuva');
     const no = r.no;
-    const apagou = passou(no, 's14');
+    const apagou = passou(no, 's15');
     const base = ['AX=0078', '= 120', 'A>'];
     const tela = telaDoHello(r, base, '256K', true);
     return (

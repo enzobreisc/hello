@@ -31,8 +31,12 @@ export function useAlvos() {
 
 export type Alvos = ReturnType<typeof useAlvos>;
 
-/** Escala de "cobrir": o quadro de 1280 × 800 preenche o espaço do palco, cortando as sobras. */
-function useEscala() {
+/**
+ * Escala de "cobrir": o quadro de 1280 × 800 preenche o espaço do palco, cortando as sobras.
+ * Com `noTopo` (cenas de fala), o corte sai da parte de baixo, onde fica a caixa de fala, e o alto do cenário
+ * (molduras, quadros, relógio) nunca se perde em telas largas; na 'ida' o corte é igual em cima e embaixo.
+ */
+function useEscala(noTopo: boolean) {
     const ref = useRef<HTMLDivElement>(null);
     const [caixa, setCaixa] = useState({ k: 1, x: 0, y: 0 });
     useLayoutEffect(() => {
@@ -43,13 +47,13 @@ function useEscala() {
             const h = el.clientHeight;
             if (!w || !h) return;
             const k = Math.max(w / LARGURA, h / ALTURA);
-            setCaixa({ k, x: (w - LARGURA * k) / 2, y: (h - ALTURA * k) / 2 });
+            setCaixa({ k, x: (w - LARGURA * k) / 2, y: noTopo ? 0 : (h - ALTURA * k) / 2 });
         };
         medir();
         const ro = new ResizeObserver(medir);
         ro.observe(el);
         return () => ro.disconnect();
-    }, []);
+    }, [noTopo]);
     return { ref, caixa };
 }
 
@@ -109,7 +113,7 @@ export default function Estagio({
     raizRef,
     calmo = false,
 }: EstagioProps) {
-    const { ref, caixa } = useEscala();
+    const { ref, caixa } = useEscala(reagir);
     const camera = useRef<HTMLDivElement>(null);
     const balao = useRef<HTMLDivElement>(null);
     const somLigado = useSomLigado();

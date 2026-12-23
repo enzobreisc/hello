@@ -1,7 +1,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
-import { FalhaDeApi, enviarTentativa, novaChave, pedirPista } from './api';
-import type { FaseDoJogo, PassoDoAgente, ProgressoDaTarefa, ProgressoDoJogador, RespostaDaTentativa, ResumoDePistas, TarefaDoJogo } from '../tipos';
+import { router } from '@inertiajs/react';
+
+import { FalhaDeApi, enviarTentativa, escolherModo, novaChave, pedirPista, pedirSolucao } from './api';
+import { modoValido } from './modos';
+import type { DificuldadeDaFase, DificuldadeDaTarefa, FaseDoJogo, ModoDeJogo, PassoDoAgente, ProgressoDaTarefa, ProgressoDoJogador, RespostaDaTentativa, ResumoDePistas, SolucaoComentada, TarefaDoJogo } from '../tipos';
 
 export type SituacaoDoEnvio =
     | { tipo: 'ocioso' }
@@ -11,17 +14,28 @@ export type SituacaoDoEnvio =
 
 const SEM_DICAS: ResumoDePistas = { liberadas: [], total: 0, proxima: null, tentativas: 0, gasto: 0 };
 
-function lerRascunho(tarefa: TarefaDoJogo): string {
+/**
+ * Onde o rascunho de uma tarefa fica no navegador. No Normal é a chave de sempre; no Fácil e no Difícil ela leva o
+ * modo, para o rascunho de um modo nunca aparecer em outro. Ela NÃO muda de etapa para etapa: vencer uma etapa não
+ * pode esconder o programa que o jogador já escreveu. O código inicial da etapa seguinte só entra por "Código inicial"
+ * ou "Carregar etapa N".
+ */
+export function chaveDoRascunho(tarefa: TarefaDoJogo, modo: ModoDeJogo): string {
+    const base = `hello:codigo:${tarefa.id}:v${tarefa.versao}`;
+    return modo === 'normal' ? base : `${base}:${modo}`;
+}
+
+function lerRascunho(tarefa: TarefaDoJogo, modo: ModoDeJogo): string {
     try {
-        return window.localStorage.getItem(`hello:codigo:${tarefa.id}:v${tarefa.versao}`) ?? tarefa.code;
+        return window.localStorage.getItem(chaveDoRascunho(tarefa, modo)) ?? tarefa.code;
     } catch {
         return tarefa.code;
     }
 }
 
-function guardarRascunho(tarefa: TarefaDoJogo, codigo: string): void {
+function guardarRascunho(tarefa: TarefaDoJogo, modo: ModoDeJogo, codigo: string): void {
     try {
-        const chave = `hello:codigo:${tarefa.id}:v${tarefa.versao}`;
+        const chave = chaveDoRascunho(tarefa, modo);
         if (codigo === tarefa.code) {
             window.localStorage.removeItem(chave);
         } else {
@@ -35,7 +49,8 @@ function guardarRascunho(tarefa: TarefaDoJogo, codigo: string): void {
 /** Primeira tarefa ainda não concluída; se todas estão feitas, a primeira. */
 function tarefaInicial(fase: FaseDoJogo, progresso: ProgressoDoJogador | null): number {
     const i = fase.tarefas.findIndex((t) => !progresso?.tarefas[t.id]?.concluida);
-    return i < 0 ? 0 : i;
+    // Fase toda feita: abre no desafio, onde fica o caminho para fechar a fase.
+    return i < 0 ? fase.tarefas.length - 1 : i;
 }
 
 export interface Jogo {
@@ -65,10 +80,27 @@ export interface Jogo {
     liberarPista: () => Promise<void>;
     docAberto: boolean;
     setDocAberto: (a: boolean) => void;
+    /** O modo que vale agora nesta tarefa (decidido no servidor). */
+    modo: ModoDeJogo;
+    /** A preferência do jogador: o que o seletor mostra e vale nas próximas tarefas. */
+    preferencia: ModoDeJogo;
+    /** O conteúdo de dificuldade desta tarefa (passos, glossário, desafio extra). */
+    dificuldade: DificuldadeDaTarefa | null;
+    /** A etapa em andamento e se ela já foi iniciada (modo travado). */
+    etapaAtual: number;
+    travado: boolean;
+    trocarModo: (modo: ModoDeJogo) => Promise<void>;
+    modoErro: string | null;
+    solucao: SolucaoComentada | null;
+    solucaoErro: string | null;
+    verSolucao: () => Promise<void>;
+    /** Depois de vencer uma etapa, o código inicial da próxima só entra quando o jogador pede. */
+    etapaNova: number | null;
+    carregarEtapa: () => void;
 }
 
 /** O estado do jogo na página da fase: tarefa atual, código de cada tarefa, envio, progresso e pistas. */
-export function useJogo(fase: FaseDoJogo, inicial: ProgressoDoJogador | null): Jogo {
+export function useJogo(fase: FaseDoJogo, inicial: ProgressoDoJogador | null, dif?: DificuldadeDaFase | null): Jogo {
     const [indice, setIndice] = useState(() => tarefaInicial(fase, inicial));
     const [codigos, setCodigos] = useState<Record<string, string>>({});
     const [progresso, setProgresso] = useState<Record<string, ProgressoDaTarefa>>(inicial?.tarefas ?? {});
@@ -78,20 +110,33 @@ export function useJogo(fase: FaseDoJogo, inicial: ProgressoDoJogador | null): J
     const [pistaErro, setPistaErro] = useState<string | null>(null);
     const [docAberto, setDocAberto] = useState(false);
     const [passosAoVivo, setPassosAoVivo] = useState<PassoDoAgente[]>([]);
+    const [modoErro, setModoErro] = useState<string | null>(null);
+    const [solucoes, setSolucoes] = useState<Record<string, SolucaoComentada>>({});
+    const [solucaoErro, setSolucaoErro] = useState<string | null>(null);
     // A mesma chave volta a ser usada se o envio falhou por rede com o mesmo código: sem tentativa dobrada.
     const pendente = useRef<{ tarefa: string; codigo: string; chave: string } | null>(null);
     const ocupado = useRef(false);
+    // "Carregar etapa N": quando a página nova chegar, o código inicial dela entra no editor.
+    const querCarregar = useRef(false);
+
+    // O servidor manda de novo o progresso depois de uma troca de modo: ele é a verdade.
+    useEffect(() => {
+        setProgresso(inicial?.tarefas ?? {});
+    }, [inicial]);
 
     const tarefa = fase.tarefas[indice];
+    const preferencia = modoValido(dif?.modo);
+    const modo = modoValido(progresso[tarefa.id]?.modo ?? dif?.tarefas[tarefa.id]?.modo);
+    const chave = chaveDoRascunho(tarefa, modo);
 
-    const codigo = codigos[tarefa.id] ?? lerRascunho(tarefa);
+    const codigo = codigos[chave] ?? lerRascunho(tarefa, modo);
 
     const setCodigo = useCallback(
         (c: string) => {
-            setCodigos((atual) => ({ ...atual, [tarefa.id]: c }));
-            guardarRascunho(tarefa, c);
+            setCodigos((atual) => ({ ...atual, [chave]: c }));
+            guardarRascunho(tarefa, modo, c);
         },
-        [tarefa],
+        [tarefa, modo, chave],
     );
 
     useEffect(() => {
@@ -106,6 +151,8 @@ export function useJogo(fase: FaseDoJogo, inicial: ProgressoDoJogador | null): J
             setIndice(i);
             setEnvio({ tipo: 'ocioso' });
             setPistaErro(null);
+            setModoErro(null);
+            setSolucaoErro(null);
             setDocAberto(false);
         },
         [fase.tarefas.length],
@@ -133,9 +180,11 @@ export function useJogo(fase: FaseDoJogo, inicial: ProgressoDoJogador | null): J
                     ...a,
                     [tarefa.id]: {
                         ...antes,
+                        // O servidor manda o estado do modo (tentativas, ajuda, pontos, etapa): vale o dele.
+                        ...(r.estado ?? {}),
                         concluida: antes.concluida || r.concluida,
                         etapas: r.concluida ? r.etapas_total : Math.max(antes.etapas, r.etapas_concluidas),
-                        dicas: { ...antes.dicas, tentativas: antes.dicas.tentativas + 1 },
+                        dicas: r.estado?.dicas ?? { ...antes.dicas, tentativas: antes.dicas.tentativas + 1 },
                     },
                 };
             });
@@ -145,6 +194,8 @@ export function useJogo(fase: FaseDoJogo, inicial: ProgressoDoJogador | null): J
             // Só rede mantém a chave; resposta do servidor (mesmo de erro) fecha aquele envio.
             if (falha.tipo !== 'rede') pendente.current = null;
             if (falha.tipo === 'limite' && falha.esperar) setEspera(falha.esperar);
+            // Tentativas esgotadas: o servidor sabe quantas sobraram; busca o estado de novo.
+            if (falha.tipo === 'sem_tentativas') router.reload?.({ only: ['progresso', 'dificuldade'] });
             setEnvio({ tipo: 'falha', falha });
         } finally {
             ocupado.current = false;
@@ -167,6 +218,44 @@ export function useJogo(fase: FaseDoJogo, inicial: ProgressoDoJogador | null): J
         }
     }, [tarefa.id]);
 
+    useEffect(() => {
+        if (querCarregar.current) {
+            querCarregar.current = false;
+            setCodigo(tarefa.code);
+        }
+        // Só quando o código inicial servido muda (a página nova chegou).
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [tarefa.code]);
+
+    const trocarModo = useCallback(
+        async (novo: ModoDeJogo) => {
+            setModoErro(null);
+            try {
+                await escolherModo(novo, tarefa.id);
+                // O servidor refaz a página no modo novo (código inicial, guia, testes).
+                router.reload?.({ only: ['fase', 'progresso', 'dificuldade'] });
+            } catch (e) {
+                setModoErro(e instanceof FalhaDeApi ? e.message : 'Não foi possível trocar de modo.');
+            }
+        },
+        [tarefa.id],
+    );
+
+    const verSolucao = useCallback(async () => {
+        setSolucaoErro(null);
+        try {
+            const r = await pedirSolucao(tarefa.id);
+            setSolucoes((a) => ({ ...a, [tarefa.id]: r }));
+            setProgresso((a) => ({ ...a, [tarefa.id]: { ...(a[tarefa.id] ?? { concluida: false, etapas: 0, dicas: SEM_DICAS }), com_ajuda: true } }));
+        } catch (e) {
+            setSolucaoErro(e instanceof FalhaDeApi ? e.message : 'Não foi possível abrir a solução comentada.');
+        }
+    }, [tarefa.id]);
+
+    const etapaAtual = progresso[tarefa.id]?.etapa ?? 1;
+    const etapaDoCodigo = inicial?.tarefas[tarefa.id]?.etapa ?? etapaAtual;
+    const etapaNova = modo !== 'normal' && !progresso[tarefa.id]?.concluida && etapaAtual > etapaDoCodigo ? etapaAtual : null;
+
     const concluidas = useMemo(() => fase.tarefas.filter((t) => progresso[t.id]?.concluida).length, [fase.tarefas, progresso]);
 
     return {
@@ -175,6 +264,21 @@ export function useJogo(fase: FaseDoJogo, inicial: ProgressoDoJogador | null): J
         codigo,
         setCodigo,
         voltarAoInicial: () => setCodigo(tarefa.code),
+        modo,
+        preferencia,
+        dificuldade: dif?.tarefas[tarefa.id] ?? null,
+        etapaAtual,
+        travado: progresso[tarefa.id]?.travado === true,
+        trocarModo,
+        modoErro,
+        solucao: solucoes[tarefa.id] ?? null,
+        solucaoErro,
+        verSolucao,
+        etapaNova,
+        carregarEtapa: () => {
+            querCarregar.current = true;
+            router.reload?.({ only: ['fase', 'progresso', 'dificuldade'] });
+        },
         irPara,
         proximaTarefa: () => irPara(indice + 1),
         progressoDe,

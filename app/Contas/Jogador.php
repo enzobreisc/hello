@@ -2,6 +2,7 @@
 
 namespace App\Contas;
 
+use App\Dificuldade\Modo;
 use App\Support\TimestampsEmPortugues;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 
@@ -13,6 +14,7 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
  * @property string|null $nome
  * @property string|null $email
  * @property string|null $password
+ * @property Modo $modo
  */
 class Jogador extends Authenticatable
 {
@@ -20,8 +22,11 @@ class Jogador extends Authenticatable
 
     protected $table = 'jogadores';
 
+    /** @var array<string, mixed> */
+    protected $attributes = ['modo' => 'normal'];
+
     /** @var list<string> */
-    protected $fillable = ['nome', 'email', 'password'];
+    protected $fillable = ['nome', 'email', 'password', 'modo'];
 
     /** @var list<string> */
     protected $hidden = ['password', 'remember_token'];
@@ -29,7 +34,7 @@ class Jogador extends Authenticatable
     /** @return array<string, string> */
     protected function casts(): array
     {
-        return ['password' => 'hashed'];
+        return ['password' => 'hashed', 'modo' => Modo::class];
     }
 
     public function ehVisitante(): bool

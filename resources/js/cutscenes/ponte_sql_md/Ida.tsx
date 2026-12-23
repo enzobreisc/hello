@@ -10,7 +10,7 @@ import Escritorio2026 from '../viagem5/Escritorio2026';
 import { Conversa } from '../viagem5/telas';
 
 /**
- * Ida da ponte 2 (2005 -> 2026), 32 s. Roteiro visual:
+ * Ida da ponte 2 (2005 -> 2026), linha do tempo de 32 s (dura 10.7 s com RITMO_DA_IDA). Roteiro visual:
  * 0-4      a loja depois do Dia dos Namorados; a câmera entra na tela plana.
  * 4-8      a tela do banco: "memória: 512 mega".
  * 8-12     a tela vira estrada; os anos de 2006 a 2014 passam na beira.

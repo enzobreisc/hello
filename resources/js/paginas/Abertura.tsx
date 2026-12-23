@@ -9,7 +9,7 @@ import type { PropsCompartilhadas } from '../tipos';
 export default function Abertura({
     roteiro,
     progresso,
-    primeiraFase,
+    primeiraFase: _primeiraFase,
 }: {
     roteiro: Roteiro;
     progresso: ProgressoSalvo | null;
@@ -29,7 +29,7 @@ export default function Abertura({
                 reduzirMovimento={reduzirMovimento}
                 salvarProgresso={jogador !== null}
                 rotuloFinal="Começar Assembly"
-                onFim={() => router.visit(`/fase/${primeiraFase}`)}
+                onFim={() => router.visit('/modo')}
             />
             {/* O servidor do plano gratuito dorme: se a próxima página demorar, o PC de 1985 conta a memória até ela chegar. */}
             <EsperaPorDemora reduzirMovimento={reduzirMovimento} />

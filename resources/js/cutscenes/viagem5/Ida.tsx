@@ -8,7 +8,7 @@ import Escritorio2026, { COR_AGENTE } from './Escritorio2026';
 import { Plano } from './telas';
 
 /**
- * Ida da viagem 5 (2015 -> 2026), 34 s. Roteiro visual:
+ * Ida da viagem 5 (2015 -> 2026), linha do tempo de 34 s (dura 11.3 s com RITMO_DA_IDA). Roteiro visual:
  * 0-3,5    fim de tarde no coworking; a câmera entra no monitor.
  * 3,5-9,5  o editor começa a completar as linhas: primeiro uma, depois blocos inteiros.
  * 9,5-15,5 o código vira conversa; as palavras viram tokens e enchem a janela de contexto.

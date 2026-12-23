@@ -3,8 +3,10 @@
 namespace App\Montador;
 
 use App\Correcao\CorretorComExemplo;
+use App\Correcao\CorretorRestringivel;
 use App\Correcao\ResultadoDeTeste;
 use App\Correcao\Tentativa;
+use App\Dificuldade\Restricoes;
 use App\Jornada\Tarefa;
 use Throwable;
 
@@ -13,8 +15,24 @@ use Throwable;
  * escondidos de cada etapa e devolve, por teste, só o nome e se passou. O jogador é hostil:
  * o código dele só chega ao Lexer e à Maquina, que não têm acesso a arquivos, shell nem eval.
  */
-final class CorretorAssembly implements CorretorComExemplo
+final class CorretorAssembly implements CorretorComExemplo, CorretorRestringivel
 {
+    private ?Restricoes $restricoes = null;
+
+    public function comRestricoes(Restricoes $restricoes): static
+    {
+        $copia = clone $this;
+        $copia->restricoes = $restricoes;
+
+        return $copia;
+    }
+
+    /** O limite de instruções: o do Difícil só pode ser menor que o da fase. */
+    private function limite(): int
+    {
+        return $this->restricoes?->instrucoes(Maquina::LIMITE_PADRAO) ?? Maquina::LIMITE_PADRAO;
+    }
+
     /** @return list<ResultadoDeTeste> */
     public function corrigir(Tentativa $tentativa, Tarefa $tarefa): array
     {
@@ -30,7 +48,7 @@ final class CorretorAssembly implements CorretorComExemplo
             );
         }
 
-        $bancada = new Bancada($programa);
+        $bancada = new Bancada($programa, $this->limite());
         $resultados = [];
         foreach ($testes as $teste) {
             $caso = CatalogoDeTestes::caso($teste['id']);
@@ -63,7 +81,7 @@ final class CorretorAssembly implements CorretorComExemplo
         try {
             $imagem = Montador::montar(Parser::analisar(self::limpar($tentativa->codigo)));
 
-            return (new Maquina($imagem))->executar()->traco->paraArray();
+            return (new Maquina($imagem, [], $this->limite()))->executar()->traco->paraArray();
         } catch (ErroDoMontador $e) {
             return Traco::deErroDeMontagem($e);
         } catch (Throwable $e) {

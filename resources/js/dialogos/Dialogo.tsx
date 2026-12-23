@@ -173,11 +173,19 @@ function DialogoAtivo({
         [no, mostraEscolhas, irPara],
     );
 
-    // Teclado: Enter, Espaço ou → avançam; 1 a 3 escolhem; ↑ e ↓ andam pelas opções; Esc fecha o histórico.
+    // Teclado: Enter, Espaço ou → avançam; 1 a 3 escolhem; ↑ e ↓ andam pelas opções; H abre o histórico; Esc fecha o histórico ou pula tudo.
     const botoesDeEscolha = useRef<Array<HTMLButtonElement | null>>([]);
     useEffect(() => {
         const aoTeclar = (e: KeyboardEvent) => {
             if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) {
+                return;
+            }
+            const alvo = e.target instanceof Element ? e.target : null;
+            const digitando = alvo?.closest('input, textarea, select, [contenteditable="true"]');
+            // H abre e fecha o histórico das falas.
+            if ((e.key === 'h' || e.key === 'H') && !digitando) {
+                e.preventDefault();
+                setHistoricoAberto((v) => !v);
                 return;
             }
             if (historicoAberto) {
@@ -189,7 +197,13 @@ function DialogoAtivo({
             if (oculto || estado.terminou) {
                 return;
             }
-            const alvo = e.target instanceof Element ? e.target : null;
+            // Esc pula tudo (na ida, a animação trata o Esc sozinha). Sobre uma escolha, só tira o foco dela.
+            if (e.key === 'Escape') {
+                if (!alvo?.closest('.dialogo-escolha')) {
+                    encerrar();
+                }
+                return;
+            }
             const interativo = alvo?.closest('button, a, input, textarea, select, [role="button"], [contenteditable="true"]');
 
             if (mostraEscolhas && ehNoDeEscolha(no)) {
@@ -220,7 +234,7 @@ function DialogoAtivo({
         };
         window.addEventListener('keydown', aoTeclar);
         return () => window.removeEventListener('keydown', aoTeclar);
-    }, [historicoAberto, oculto, estado.terminou, mostraEscolhas, no, escolher, avancar]);
+    }, [historicoAberto, oculto, estado.terminou, mostraEscolhas, no, escolher, avancar, encerrar]);
 
     // As opções acabaram de aparecer: o foco vai para a primeira.
     useEffect(() => {
@@ -346,21 +360,37 @@ function DialogoAtivo({
                 ) : null}
             </div>
 
-            <div className="dialogo-barra">
+            <div className="dialogo-controles">
                 {/* O único botão de som do jogo: vale para todas as cenas e fica aqui também durante a ida. */}
-                <BotaoSom />
+                <BotaoSom icone />
                 <button
                     type="button"
-                    className="dialogo-ferramenta"
+                    className="dialogo-ferramenta dialogo-ferramenta--historico"
+                    aria-label="Histórico das falas"
+                    aria-keyshortcuts="H"
                     aria-expanded={historicoAberto}
                     aria-controls="dialogo-historico"
+                    title="Histórico (H)"
                     onClick={() => setHistoricoAberto((v) => !v)}
                 >
-                    Histórico
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path d="M5 6h14M5 12h14M5 18h9" />
+                    </svg>
                 </button>
-                <button type="button" className="dialogo-ferramenta" onClick={encerrar} disabled={estado.terminou}>
-                    Pular tudo
-                </button>
+                {/* Durante a ida, quem pula é a própria animação (faixa de baixo e Esc). */}
+                {!oculto ? (
+                    <button
+                        type="button"
+                        className="dialogo-ferramenta"
+                        aria-label="Pular tudo"
+                        aria-keyshortcuts="Escape"
+                        title="Pular (Esc)"
+                        onClick={encerrar}
+                        disabled={estado.terminou}
+                    >
+                        Pular
+                    </button>
+                ) : null}
             </div>
 
             {historicoAberto ? (

@@ -75,3 +75,21 @@ Um por linguagem (`asm`, `sql`, `md`, `c`, `php`, `js`):
   "armadilhas": [ "Lista curta dos erros que mais prendem quem esqueceu a linguagem" ]
 }
 ```
+
+## Decisões do sistema (servidor e front)
+
+Registradas na implementação; o texto completo está em `docs/modos.md`.
+
+1. **O modo de uma etapa fica preso ao primeiro registro dela.** A etapa atual é a melhor etapa vencida mais um. Enviar código, abrir pista ou ver a solução naquela etapa prende o modo ao do último registro. Trocar no meio devolve 409, e a regra é do servidor: o botão desligado é só cortesia. Entre uma etapa e outra, e antes da primeira ação, o modo troca livre.
+2. **Saída do Difícil.** Se as tentativas da etapa acabam (`max_tentativas_por_etapa`, 10 se o arquivo não diz), o envio é recusado com 422 e **não grava tentativa**. Nesse ponto a trava solta e o jogador desce de modo para continuar a mesma tarefa.
+3. **Pontos.** Base 100 (150 no desafio de fase, em `config('hello.pontos')`). `com_ajuda ? 0 : round(max(0, base − custo das pistas) × multiplicador) + pontos_extra` (este só no Difícil). O modo que vale é **o mais fácil usado em qualquer envio ou pista da tarefa**, para não ganhar x1,5 depois de um começo no Fácil. Pistas custam 0 (Fácil), 10, 25 e 50 (Normal). Ficam em `progressos.modo`, `progressos.com_ajuda` e `progressos.pontos`; o ranking lê esses campos.
+4. **Falhas para a solução comentada** contam qualquer envio da etapa que não a venceu, em qualquer modo (5, em `config('hello.dificuldade.falhas_para_solucao')`). A solução entregue é só a da etapa atual, por `POST /tarefas/{id}/solucao`, e cada pedido vira uma linha em `solucoes_vistas`.
+5. **Arquivo ausente ou quebrado** (`docs/dificuldade/<id>.json`, guias): o jogo cai para o comportamento normal só na parte que dependia do conteúdo (código inicial, passos, guia, desafio extra, solução). As regras do modo que não dependem de conteúdo seguem valendo (pistas, nomes de teste, tentativas, pontos).
+6. **Restrições só apertam.** Valor 0 ou ausente usa o padrão da fase, e valor maior que o padrão é ignorado (`Restricoes::apertar`). Chegam ao corretor pela interface `CorretorRestringivel`, só no Difícil. No `md`, `passos` e `cota_pedidos` apertam o teto de passos da partida do agente (`PartidaController` aceita `tarefa`); a correção por texto não gasta passos.
+7. **Campo opcional novo em `facil`:** `testes_explicados` (mapa `id do teste → frase`). Sem ele, a explicação de cada teste no Fácil é "Este teste confere: <nome>. O objetivo desta etapa é: <objetivo>". Nunca saem de `docs/testes/*.md`, que descrevem os testes escondidos.
+8. **Nomes de chave de resposta** evitam as palavras que `NadaEscondidoVaiAoNavegadorTest` proíbe (`ajuda_final_disponivel`, `custo_dicas`).
+9. **`...` nos padrões de erro** vale por "qualquer coisa" (`O rótulo ... não foi definido`), como nos arquivos de conteúdo já escritos. Também vale `/regex/i`.
+10. **`restricoes.sql`** também aceita `comandos_maximos` e `tamanho_maximo` (os arquivos de SQL já trazem), com a mesma regra: só apertam.
+11. **Rascunho do editor** é guardado por tarefa e modo, não por etapa: vencer uma etapa nunca esconde o programa escrito. O código inicial da etapa seguinte só entra por "Código inicial" ou "Carregar etapa N".
+12. **Pontos:** `pontos_total` no progresso é o total do jogador em todas as fases; `pontos_da_fase` é só o da fase aberta.
+13. **Tentativas antigas** (antes desta migration) têm `etapas_ok = 0`, então um jogador com progresso anterior volta a ver a etapa 1 como atual. O jogo ainda não foi ao ar; se houver dados reais, é preciso preencher `etapas_ok` a partir de `resultados`.

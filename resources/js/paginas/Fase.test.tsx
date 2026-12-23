@@ -111,6 +111,19 @@ describe('Página da fase (Assembly)', () => {
         expect(link).toHaveAttribute('href', '/viagem/1');
     });
 
+    it('ao recarregar com as 5 tarefas feitas, abre no desafio e oferece "Fechar a fase"', () => {
+        render(<Fase fase={fase} progresso={progresso(5)} limites={{ tentativas_por_minuto: 30 }} proxima="/viagem/1" />);
+        expect(screen.getByText('Tarefa 5 de 5')).toBeInTheDocument();
+        expect(screen.getByRole('link', { name: 'Fechar a fase' })).toHaveAttribute('href', '/viagem/1');
+    });
+
+    it('com a fase completa, "Fechar a fase" aparece em qualquer tarefa aberta', () => {
+        render(<Fase fase={fase} progresso={progresso(5)} limites={{ tentativas_por_minuto: 30 }} proxima="/viagem/1" />);
+        fireEvent.click(screen.getByRole('button', { name: /Tarefa 2/ }));
+        expect(screen.getByText('Tarefa 2 de 5')).toBeInTheDocument();
+        expect(screen.getByRole('link', { name: 'Fechar a fase' })).toHaveAttribute('href', '/viagem/1');
+    });
+
     it('pede pista com confirmação e mostra o texto liberado', async () => {
         const espiao = vi.spyOn(globalThis, 'fetch').mockResolvedValue(
             resposta({ nivel: 1, dicas: { ...vazio, tentativas: 1, gasto: 10, proxima: null, liberadas: [{ nivel: 1, rotulo: 'Dica sutil', custo: 10, texto: 'Olhe o CX.' }] } }),
@@ -137,5 +150,38 @@ describe('Página da fase (Assembly)', () => {
         render(<Fase fase={fase} progresso={progresso(0)} limites={{ tentativas_por_minuto: 30 }} proxima="/viagem/1" />);
         await waitFor(() => expect(screen.getByTestId('editor')).toBeInTheDocument());
         expect(screen.getByRole('button', { name: 'Código inicial' })).toBeDisabled();
+    });
+});
+
+describe('Página da fase (IA): a partida do agente', () => {
+    const faseIa: FaseDoJogo = {
+        numero: 6,
+        ano: 2026,
+        linguagem: 'Agentes de IA',
+        arquivo: 'hello.md',
+        versao: 1,
+        tarefas: [1, 2, 3, 4, 5].map((n) => tarefa(n, { id: `md-${n}`, fase: 6, tela: { hora: '17:40', tok: '8.700', ags: [] } })),
+    };
+
+    it('o painel do terminal pede a partida real e mostra os passos e o aviso de gravação', async () => {
+        const eventos = [
+            ['inicio', { origem: 'gravada', modelo: 'm', cenario: 'incidente-login', passos_max: 6, gravado_em: '2026-12-22' }],
+            ['aviso', { codigo: 'sem_chave', mensagem: 'Sem chave neste servidor. Você está vendo uma execução gravada.' }],
+            ['passo', { n: 1 }],
+            ['ferramenta', { n: 1, nome: 'listar_arquivos', argumentos: [] }],
+            ['resultado', { n: 1, nome: 'listar_arquivos', permitida: true, texto: 'src/', motivo: null }],
+            ['fim', { origem: 'gravada', modelo: 'm', passos: 1, tokens_entrada: 10, tokens_saida: 5, estado: 'concluida', relato: '', custo: 0 }],
+        ] as const;
+        const corpo = eventos.map(([t, d]) => `event: ${t}\ndata: ${JSON.stringify(d)}\n\n`).join('');
+        const espiao = vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response(corpo, { status: 200, headers: { 'Content-Type': 'text/event-stream' } }));
+        vi.stubGlobal('matchMedia', (c: string) => ({ matches: true, media: c, addEventListener: () => undefined, removeEventListener: () => undefined }));
+
+        render(<Fase fase={faseIa} progresso={progresso(0)} limites={{ tentativas_por_minuto: 30 }} proxima="/final" />);
+        fireEvent.click(screen.getByRole('button', { name: 'Ver o agente trabalhar' }));
+
+        expect(await screen.findByText(/Você está vendo uma execução gravada/)).toBeInTheDocument();
+        expect(await screen.findByText('listar_arquivos')).toBeInTheDocument();
+        expect(espiao.mock.calls[0][0]).toBe('/agentes/partida');
+        vi.unstubAllGlobals();
     });
 });

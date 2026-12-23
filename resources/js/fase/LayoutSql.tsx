@@ -61,7 +61,7 @@ export default function LayoutSql({ fase, jogo, config, proxima, logado }: Props
                     <h2 className="janela-titulo">Chamado {jogo.indice + 1}</h2>
                     <div className="janela-corpo rolagem">
                         <Aviso jogo={jogo} logado={logado} />
-                    <Enunciado tarefa={tarefa} />
+                    <Enunciado tarefa={tarefa} jogo={jogo} />
                         <Acompanhamento jogo={jogo} logado={logado} />
                     </div>
                 </section>

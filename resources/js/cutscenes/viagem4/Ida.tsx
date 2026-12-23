@@ -7,7 +7,7 @@ import Loja2005 from '../viagem3/Loja2005';
 import Coworking2015 from './Coworking2015';
 
 /**
- * Ida da viagem 4 (2005 -> 2015), 32 s. Roteiro visual:
+ * Ida da viagem 4 (2005 -> 2015), linha do tempo de 32 s (dura 10.7 s com RITMO_DA_IDA). Roteiro visual:
  * 0-4     véspera de Natal na loja; a câmera entra na tela plana.
  * 4-10    as linhas da tabela se soltam e viram cartões de um mural de rede social.
  * 10-16   o mural encolhe para dentro de um celular de tela de vidro; toques e avisos.

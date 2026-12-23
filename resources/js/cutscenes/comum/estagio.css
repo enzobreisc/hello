@@ -480,6 +480,8 @@
 [data-reduzir] .pp-vibra,
 [data-reduzir] .pp-sobe-desce,
 [data-reduzir] .pp-pulsa,
+[data-reduzir] .pp-respira,
+[data-reduzir] .pp-alerta,
 [data-reduzir] .pp-balanca {
     animation: none;
 }
