@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
 import { casosDe, dificuldadeDe, referenciaDe, rodar, tarefaJs } from './apoio';
 
@@ -7,6 +7,9 @@ const IDS = ['js-1', 'js-2', 'js-3', 'js-4', 'js-5'];
 function falhas(s: Awaited<ReturnType<typeof rodar>>): string[] {
     return s.resultados.filter((r) => !r.passou).map((r) => `${r.id}: ${r.mensagem}`);
 }
+
+// Com a suíte inteira rodando em paralelo, as soluções parciais de js-3 passam de 5 s: o tempo é só do teste, não do executor.
+vi.setConfig({ testTimeout: 30_000 });
 
 describe.each(IDS)('%s', (id) => {
     it('tem um caso para cada teste da tarefa', () => {

@@ -1,0 +1,171 @@
+[
+  {
+    "id": "js-1-demanda",
+    "tarefa": "js-1",
+    "etapa": null,
+    "tipo": "demanda",
+    "canal": "quadro",
+    "de": {
+      "id": "bia",
+      "nome": "Bia",
+      "papel": "tech lead",
+      "cor": "#F28E8E"
+    },
+    "assunto": "Busca dispara a cada letra",
+    "corpo": "Card novo, seu nome nele.\n\nSexta a campanha da Carol entrou no ar e a busca do site chamou o servidor **a cada letra**. Quem digitou `eletricista` fez onze pedidos. O servidor caiu duas vezes antes do almoço.\n\nQuero que a busca espere a pessoa parar de digitar. Sem biblioteca: é uma função e um teste. Isso é um PR pequeno.",
+    "anexos": [
+      {
+        "tipo": "log",
+        "titulo": "acesso.log, sexta, 10:14",
+        "conteudo": "GET /busca?q=e        200  41ms\nGET /busca?q=el       200  44ms\nGET /busca?q=ele      200  52ms\nGET /busca?q=elet     200  97ms\nGET /busca?q=eletr    503  --\nGET /busca?q=eletri   503  --\nGET /busca?q=eletric  503  --"
+      }
+    ],
+    "hora": "seg, 29 de junho",
+    "urgencia": "normal",
+    "pedido": "Escreva debounce(fn, ms): várias chamadas seguidas viram uma só, com os argumentos e o this da última, depois de ms milissegundos sem nenhuma nova chamada.",
+    "respostas": [
+      {
+        "id": "js-1-demanda-r1",
+        "texto": "Onze pedidos por palavra. Pego agora.",
+        "tom": "confiante"
+      },
+      {
+        "id": "js-1-demanda-r2",
+        "texto": "PR pequeno mesmo, ou pequeno do seu jeito?",
+        "tom": "brincalhao"
+      },
+      {
+        "id": "js-1-demanda-r3",
+        "texto": "Cada letra nova cancela a anterior, é isso?",
+        "tom": "curioso"
+      }
+    ]
+  },
+  {
+    "id": "js-1-e1",
+    "tarefa": "js-1",
+    "etapa": 1,
+    "tipo": "conversa",
+    "canal": "chat",
+    "de": {
+      "id": "leo",
+      "nome": "Leo",
+      "papel": "dev front-end",
+      "cor": "#7AD0E0"
+    },
+    "corpo": "Já viu esse framework novo? Tem debounce pronto, uma linha.\n\nOk, ok, sem framework. Testei a sua: digitei `hello` e foram **cinco** pedidos. Só que todos chegaram 300 ms atrasados.\n\nAtrasar não é juntar.",
+    "hora": "10:20",
+    "pedido": "Faça só a última chamada rodar: ela espera o tempo todo depois da última, e cada chamada nova adia o disparo.",
+    "respostas": [
+      {
+        "id": "js-1-e1-r1",
+        "texto": "Atrasar não é juntar. Vou guardar essa.",
+        "tom": "humilde"
+      },
+      {
+        "id": "js-1-e1-r2",
+        "texto": "Cinco pedidos atrasados. Já sei qual timer ficou vivo.",
+        "tom": "confiante"
+      },
+      {
+        "id": "js-1-e1-r3",
+        "texto": "Uma linha no framework e trinta de dependência.",
+        "tom": "brincalhao"
+      }
+    ]
+  },
+  {
+    "id": "js-1-e2",
+    "tarefa": "js-1",
+    "etapa": 2,
+    "tipo": "conversa",
+    "canal": "email",
+    "de": {
+      "id": "armando",
+      "nome": "Seu Armando",
+      "papel": "dev sênior, mentor",
+      "cor": "#A5D67B"
+    },
+    "assunto": "Re: Busca dispara a cada letra",
+    "corpo": "Li o seu PR. Funciona para quem digita uma vez só.\n\nTrês perguntas, sem resposta junto:\n1. Ponha a função dentro de um objeto e pergunte a ela quem é o `this`.\n2. Digite, pare, digite de novo. Quantas vezes disparou?\n3. E com espera **zero**?\n\nEm 1998 eu perdi uma tarde com a pergunta 1. Não precisa perder a sua.\n\nArmando",
+    "hora": "11:05",
+    "pedido": "Mantenha o this e os argumentos da última chamada, dispare de novo a cada rajada e funcione também com espera zero.",
+    "respostas": [
+      {
+        "id": "js-1-e2-r1",
+        "texto": "A 1 eu já sabia. A 3 me pegou.",
+        "tom": "humilde"
+      },
+      {
+        "id": "js-1-e2-r2",
+        "texto": "Uma tarde de 1998 é uma boa história de almoço.",
+        "tom": "caloroso"
+      },
+      {
+        "id": "js-1-e2-r3",
+        "texto": "Por que a espera zero não é igual a chamar direto?",
+        "tom": "curioso"
+      }
+    ]
+  },
+  {
+    "id": "js-1-e3",
+    "tarefa": "js-1",
+    "etapa": 3,
+    "tipo": "cobranca",
+    "canal": "celular",
+    "de": {
+      "id": "carol",
+      "nome": "Carol",
+      "papel": "marketing, cliente interna",
+      "cor": "#F2A56B"
+    },
+    "corpo": "Oi!! Coloquei um **X** pra limpar a busca e um Enter que busca na hora, sem esperar. O X tem que esquecer o que a pessoa digitou. É só um botão, né?\n\nAh, e se a busca der erro uma vez, ela não pode parar de funcionar pro resto do dia.",
+    "hora": "15:42",
+    "pedido": "Adicione cancelar() e agora(), que dispara uma vez só, sem deixar um erro em fn estragar o resto nem sobrar nenhum timer pendente.",
+    "respostas": [
+      {
+        "id": "js-1-e3-r1",
+        "texto": "São dois botões, Carol.",
+        "tom": "seco"
+      },
+      {
+        "id": "js-1-e3-r2",
+        "texto": "Dá. Hoje ainda.",
+        "tom": "confiante"
+      },
+      {
+        "id": "js-1-e3-r3",
+        "texto": "O X esquece, o Enter não espera. Entendi.",
+        "tom": "caloroso"
+      }
+    ]
+  },
+  {
+    "id": "js-1-fim",
+    "tarefa": "js-1",
+    "etapa": null,
+    "tipo": "elogio",
+    "canal": "chat",
+    "de": {
+      "id": "bia",
+      "nome": "Bia",
+      "papel": "tech lead",
+      "cor": "#F28E8E"
+    },
+    "corpo": "Merge feito.\n\nCampanha de hoje: **um pedido por busca**, em vez de onze. O servidor nem percebeu que era segunda-feira.\n\nIsso, sim, é um PR pequeno.",
+    "hora": "17:58",
+    "respostas": [
+      {
+        "id": "js-1-fim-r1",
+        "texto": "Onze pra um. Vou pôr no currículo.",
+        "tom": "brincalhao"
+      },
+      {
+        "id": "js-1-fim-r2",
+        "texto": "Valeu pela revisão rápida.",
+        "tom": "caloroso"
+      }
+    ]
+  }
+]

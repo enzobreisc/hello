@@ -43,7 +43,7 @@ class CasosController
             'modo' => $modo->value,
             'tempo_ms' => 2000,
             'casos' => $casos,
-            'testes' => collect($definicao->etapasParaNavegador())->flatMap(fn (array $e) => $e['testes'])->values()->all(),
+            'testes' => array_merge(...array_map(fn (array $e): array => array_values((array) $e['testes']), $definicao->etapasParaNavegador())),
             'restricoes' => $modo === Modo::Dificil ? $pacote->restricoes($definicao->id, PacoteDeCasos::LINGUAGEM_DA_FASE[$definicao->fase] ?? 'js') : null,
             'selo' => $selos->emitir($jogadorId, $definicao->id, $definicao->versao, $modo->value),
             // Corrigida no navegador: conta como progresso, não como ranking.

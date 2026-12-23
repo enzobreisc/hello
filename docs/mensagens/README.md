@@ -11,6 +11,7 @@ Cada arquivo é uma **lista** de `MensagemDeTarefa` (`resources/js/canais/tipos.
 | `php-1.json` a `php-5.json` | 2000 (versão 2). Canais: `email` (o Carteiro), `mensageiro` (o Psiu) e `irc` (a sala `#agencia`). |
 | `sql-1.json` a `sql-5.json` | 2005. Canais: `email`, `mensageiro`. |
 | `md-1.json` a `md-5.json` | 2026. Canais: `chat`, `celular`, `email`, `alerta`. |
+| `js-1.json` a `js-5.json` | 2015 (versão 2). Canais: `chat`, `email`, `quadro` (cartão no quadro de tarefas do time), `celular`. |
 | `abertura.json` | O primeiro dia (16 de janeiro de 1985): admissão e bilhetes. `tarefa` é `abertura`. |
 | `pontes.json` | O que chega entre as fases na versão 1: `ponte_asm_sql` (1985 → 2005) e `ponte_sql_md` (2005 → 2026). A época de cada mensagem é a do remetente. |
 | `validar.py` | Confere tudo. |
@@ -43,7 +44,7 @@ O `pedido` de cada mensagem é **uma frase** que diz o que fazer e bate com o en
 python3 docs/mensagens/validar.py
 ```
 
-Sai com código 1 se houver erro. Confere as 15 tarefas da versão 1 e as da versão 2 já escritas (`c-*` de 1989 e `php-*` de 2000): esquema, remetentes contra o elenco oficial (e contra `docs/dialogos/`), canais por época, a estrutura de cinco mensagens, as âncoras do `pedido`, anacronismo, marcas e pessoas reais, emoji, tamanho e gênero das respostas.
+Sai com código 1 se houver erro. Confere as 15 tarefas da versão 1 e as da versão 2 já escritas (`c-*` de 1989, `php-*` de 2000 e `js-*` de 2015): esquema, remetentes contra o elenco oficial (e contra `docs/dialogos/`), canais por época, a estrutura de cinco mensagens, as âncoras do `pedido`, anacronismo, marcas e pessoas reais, emoji, tamanho e gênero das respostas.
 
 ## Como a fase usa as mensagens
 

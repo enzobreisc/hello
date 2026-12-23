@@ -161,6 +161,20 @@ A agência de sites numa casa velha de São Paulo, de agosto a dezembro de 2000.
 
 Na tela (`resources/js/canais/2000/`), os nomes são inventados: o cliente de e-mail é o **Carteiro**, o mensageiro é o **Psiu** e a sala de bate-papo é a **#agencia**.
 
+### 2015 (versão 2)
+
+A Mão na Roda é uma startup inventada de São Paulo: um site e um app que acham prestadores do bairro (eletricista, diarista, professor particular). O time trabalha num coworking de mesas compridas. As mensagens estão em `docs/mensagens/js-*.json`.
+
+| Papel | Nome | Bordão | Voz e função | Inspiração | Canal |
+| --- | --- | --- | --- | --- | --- |
+| Chefe | Bia | "Isso é um PR pequeno." | Tech lead. Rápida, irônica, direta. Abre o card no quadro e fecha no chat. | Tech leads de startups brasileiras de meados dos anos 2010 | quadro, chat |
+| Rival-amigo | Leo | "Já viu esse framework novo?" | Dev front-end. Acha o defeito testando do jeito errado e jura que o framework resolveria. | O dev front-end que troca de ferramenta a cada seis meses | chat |
+| Cliente impossível | Carol | "É só um botão." | Marketing. Vende antes de existir, testa no ônibus, escreve em caixa alta quando dá certo. | Times de marketing de startup que pedem "só um botão" | e-mail, celular |
+| Mentor | Seu Armando | "Quem testa o seu teste?" | Dev sênior que sobreviveu a todas as modas. Escreve e-mail com perguntas numeradas e assina embaixo. | Devs veteranos que viram cada framework nascer e morrer | e-mail |
+| Guia | Hello | "memória: 8 giga. impressionante, né?" | O PC, que posta no chat do time como bot. Minúsculas. | O arquivo `hello` | chat |
+
+Cores: Bia `#F28E8E`, Leo `#7AD0E0`, Carol `#F2A56B`, Seu Armando `#A5D67B`, Hello `#FFD84A`.
+
 ### 1989, 2000 e 2015 (versão 2, esboço; nomes podem mudar)
 
 | Época | Chefe | Rival-amigo | Cliente impossível | Mentor |
@@ -298,6 +312,16 @@ Para a escrita ficar coerente, estas são as datas das conversas. As do Rock in 
 | `md-1` a `md-4` | sexta, 11 de dezembro de 2026, 17:40 a 17:57 | sexta |
 | `md-5` | a mesma sexta, simulado às 18:10 (o relógio do simulado volta às 17:40) | sexta |
 
+Versão 2 (já escritas):
+
+| Tarefa | Data | Dia da semana |
+| --- | --- | --- |
+| `js-1` | 29 de junho de 2015 | segunda |
+| `js-2` | 9 de julho de 2015 | quinta |
+| `js-3` | 4 de agosto de 2015 | terça |
+| `js-4` | 20 de agosto de 2015 | quinta |
+| `js-5` | 27 de novembro de 2015 | sexta |
+
 ## 10. Decisões de coerência
 
 - **O simulado de `md-5`.** `md-1` a `md-4` acontecem entre 17:40 e 17:57. `md-5` repete o incidente **depois**, às 18:10: o cliente quer ver o time refazer tudo em um arquivo só, com os mesmos imprevistos. Por isso as horas das mensagens de `md-5` mostram o relógio do simulado (17:46, 17:53), não o real. O Final começa lembrando que o relógio voltou às 17:53, pouco antes de o comentário nº 12 aparecer.
@@ -351,10 +375,11 @@ A versão 1 está alinhada. O que segue é da rota da versão 2 e fica para quan
 - `viagem3` chega em novembro de 2005 e `viagem4` sai na véspera de Natal de 2005 com uma panela de pressão vendida duas vezes; a história de `sql-1` a `sql-5` é de maio a junho, com o kit jantar a dois. `viagem1` dá a Dalva uma folha só com "existe"; a ponte dá "existe" e "versão 2, anotada".
 - `viagem1` narra "três dias" na sala vazia entre 1985 e 1989.
 - `viagem5` (c05) faz a Tânia dizer "Impressionante." antes de o Final lhe dar o bordão.
-- `c-1` a `c-5` falam de um cartório eleitoral e datam `c-5` em 15 de novembro, antes de `c-4`; a bíblia põe o CPD do banco do Seu Orestes. `php-1` a `php-5` espalham a história por Porto Alegre, Recife, Curitiba e Salvador e começam em março, enquanto a bíblia e `viagem2` põem a agência da Kelly, em São Paulo, a partir de agosto. `js-1` está em março de 2015, e `viagem4` chega em junho.
+- `c-1` a `c-5` falam de um cartório eleitoral e datam `c-5` em 15 de novembro, antes de `c-4`; a bíblia põe o CPD do banco do Seu Orestes. `php-1` a `php-5` espalham a história por Porto Alegre, Recife, Curitiba e Salvador e começam em março, enquanto a bíblia e `viagem2` põem a agência da Kelly, em São Paulo, a partir de agosto. Em `js-*`, o campo `historia` põe `js-1` em março de 2015 e cada tarefa numa empresa diferente; as mensagens seguem `viagem4` (fim de junho) e põem as cinco na Mão na Roda, de 29 de junho a 27 de novembro.
 - O `code` de `md-2` rotula o diff do pagamento como "Agente 2", que em `md-1` escreve o teste. Não alterado (campo de código); a mensagem `md-2-e3` evita o número.
 - O título da etapa 1 de `md-5` diz "Cinco seções", mas o objetivo e os testes dela cobrem quatro; a quinta (fora do escopo) é da etapa 2. `docs/testes/md-5.md` e a etapa 2 de `md-5` também divergem em um minuto (revisão às 17:58 contra login às 17:57).
 - Na rota da versão 1, o Final traz recados de Vânia, Rubão e Bia, de épocas que o jogador não viveu; o Hello avisa que são das máquinas "atrás do tapume". A fala "Seis PCs depois" do fecho segue poética.
+- O Leo tem duas cores nos diálogos: `#B79CFF` em `viagem4.json` e `#7AD0E0` em `viagem5.json`. O elenco usa `#7AD0E0`, porque `#B79CFF` é o roxo de `.md` e do Hello de 2026. `docs/mensagens/validar.py` aceita a cor antiga só em `viagem4.json` (`DIVERGENCIAS_DE_COR`) até o roteiro ser acertado.
 
 ## 13. O que mudou nesta revisão
 

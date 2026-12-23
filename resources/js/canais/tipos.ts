@@ -1,7 +1,7 @@
 import type { ComponentType } from 'react';
 
-/** Épocas com canal próprio. As da versão 2 entram com o mesmo contrato: 1989 e 2000 já têm; 2015 vem depois. */
-export type EraDoCanal = 1985 | 1989 | 2000 | 2005 | 2026;
+/** Épocas com canal próprio. Todas as seis seguem o mesmo contrato. */
+export type EraDoCanal = 1985 | 1989 | 2000 | 2005 | 2015 | 2026;
 
 export type TipoDeMensagem = 'demanda' | 'cobranca' | 'resposta' | 'elogio' | 'urgencia' | 'conversa';
 

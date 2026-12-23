@@ -1,0 +1,208 @@
+[
+  {
+    "id": "js-2-demanda",
+    "tarefa": "js-2",
+    "etapa": null,
+    "tipo": "demanda",
+    "canal": "email",
+    "de": {
+      "id": "carol",
+      "nome": "Carol",
+      "papel": "marketing, cliente interna",
+      "cor": "#F2A56B"
+    },
+    "assunto": "Os 6 relatórios (pra hoje, juro que é o último pedido)",
+    "corpo": "Oi!\n\nPreciso dos **seis relatórios** da campanha de julho no painel, com um botão **Baixar tudo**. Hoje ele baixa dois e os outros quatro dão erro. A diretoria quer na reunião das 16h, na ordem da planilha, senão ninguém acha nada.\n\nÉ só um botão!\n\nBeijo,\nCarol",
+    "anexos": [
+      {
+        "tipo": "tabela",
+        "titulo": "Relatórios da campanha de julho",
+        "colunas": [
+          "#",
+          "relatório",
+          "tamanho"
+        ],
+        "linhas": [
+          [
+            "1",
+            "cliques por bairro",
+            "1,2 MB"
+          ],
+          [
+            "2",
+            "buscas sem resultado",
+            "340 KB"
+          ],
+          [
+            "3",
+            "cadastros novos",
+            "880 KB"
+          ],
+          [
+            "4",
+            "avaliações",
+            "2,1 MB"
+          ],
+          [
+            "5",
+            "custo por clique",
+            "95 KB"
+          ],
+          [
+            "6",
+            "resumo da semana",
+            "60 KB"
+          ]
+        ]
+      }
+    ],
+    "hora": "qui, 9 de julho",
+    "urgencia": "normal",
+    "pedido": "Escreva emFila(tarefas, limite): rode no máximo limite tarefas ao mesmo tempo e devolva os resultados na ordem original.",
+    "respostas": [
+      {
+        "id": "js-2-demanda-r1",
+        "texto": "O último pedido de hoje, então.",
+        "tom": "brincalhao"
+      },
+      {
+        "id": "js-2-demanda-r2",
+        "texto": "Na ordem da planilha. Fechado.",
+        "tom": "confiante"
+      },
+      {
+        "id": "js-2-demanda-r3",
+        "texto": "Por que o servidor recusa os outros quatro?",
+        "tom": "curioso"
+      }
+    ]
+  },
+  {
+    "id": "js-2-e1",
+    "tarefa": "js-2",
+    "etapa": 1,
+    "tipo": "conversa",
+    "canal": "chat",
+    "de": {
+      "id": "leo",
+      "nome": "Leo",
+      "papel": "dev front-end",
+      "cor": "#7AD0E0"
+    },
+    "corpo": "Fiz com `Promise.all`, abriu as seis juntas e o servidor recusou quatro. Ele aceita **duas conexões** por cliente, nem uma a mais.\n\nE quando o 6, que é pequeno, termina antes do 1, o painel mostra o resumo no lugar dos cliques. A Carol vai surtar.",
+    "hora": "10:12",
+    "pedido": "Baixe os seis relatórios nunca mais de 2 juntas, aproveitando cada vaga que abre, com os resultados na ordem original.",
+    "respostas": [
+      {
+        "id": "js-2-e1-r1",
+        "texto": "Duas vagas, seis downloads. Quem termina chama o próximo.",
+        "tom": "confiante"
+      },
+      {
+        "id": "js-2-e1-r2",
+        "texto": "O Promise.all espera todas, mas não segura nenhuma.",
+        "tom": "curioso"
+      },
+      {
+        "id": "js-2-e1-r3",
+        "texto": "Melhor eu achar isso do que a Carol.",
+        "tom": "brincalhao"
+      }
+    ]
+  },
+  {
+    "id": "js-2-e2",
+    "tarefa": "js-2",
+    "etapa": 2,
+    "tipo": "conversa",
+    "canal": "email",
+    "de": {
+      "id": "armando",
+      "nome": "Seu Armando",
+      "papel": "dev sênior, mentor",
+      "cor": "#A5D67B"
+    },
+    "assunto": "Re: Os 6 relatórios",
+    "corpo": "Antes do merge, perguntas de quem já viu fila quebrar:\n\n- E se a lista vier **vazia**?\n- E se o limite for maior que a lista?\n- Limite 1 tem que ser exatamente uma de cada vez.\n- E se alguém passar `0`, `-1` ou `'dois'`? Fila que aceita qualquer coisa vira fila que trava.\n\nArmando",
+    "hora": "13:30",
+    "pedido": "Trate lista vazia, limite maior que a lista e limite 1 sequencial, e rejeite com TypeError o limite inválido.",
+    "respostas": [
+      {
+        "id": "js-2-e2-r1",
+        "texto": "O 'dois' por extenso é maldade.",
+        "tom": "brincalhao"
+      },
+      {
+        "id": "js-2-e2-r2",
+        "texto": "Lista vazia volta vazia, e limite estranho é erro. Certo.",
+        "tom": "confiante"
+      },
+      {
+        "id": "js-2-e2-r3",
+        "texto": "Já vi essa fila travar, sim.",
+        "tom": "humilde"
+      }
+    ]
+  },
+  {
+    "id": "js-2-e3",
+    "tarefa": "js-2",
+    "etapa": 3,
+    "tipo": "urgencia",
+    "canal": "chat",
+    "de": {
+      "id": "bia",
+      "nome": "Bia",
+      "papel": "tech lead",
+      "cor": "#F28E8E"
+    },
+    "corpo": "O relatório 4 deu 500 e a fila **continuou abrindo** os outros. Quero que pare na primeira falha.\n\nMas a Carol prefere receber cinco a nenhum. Então: uma opção `continuarNoErro`.\n\nE eu rodei com mil tarefas que terminam na hora. Estourou a pilha. Reunião às 16h.",
+    "hora": "14:51",
+    "urgencia": "alta",
+    "pedido": "Pare de iniciar tarefas na primeira falha, aceite a opção continuarNoErro e aguente mil tarefas sem estourar a pilha.",
+    "respostas": [
+      {
+        "id": "js-2-e3-r1",
+        "texto": "Parar, continuar e mil. Antes das 16h.",
+        "tom": "confiante"
+      },
+      {
+        "id": "js-2-e3-r2",
+        "texto": "Mil tarefas? Quem baixa mil relatórios?",
+        "tom": "curioso"
+      },
+      {
+        "id": "js-2-e3-r3",
+        "texto": "Desculpa, a pilha foi descuido meu.",
+        "tom": "humilde"
+      }
+    ]
+  },
+  {
+    "id": "js-2-fim",
+    "tarefa": "js-2",
+    "etapa": null,
+    "tipo": "elogio",
+    "canal": "celular",
+    "de": {
+      "id": "carol",
+      "nome": "Carol",
+      "papel": "marketing, cliente interna",
+      "cor": "#F2A56B"
+    },
+    "corpo": "BAIXOU OS SEIS!!! Na ordem!\n\nMostrei pra diretoria e ninguém percebeu que era difícil. Isso é bom, né? Acho que é bom.",
+    "hora": "16:07",
+    "respostas": [
+      {
+        "id": "js-2-fim-r1",
+        "texto": "É ótimo. Era pra ninguém perceber mesmo.",
+        "tom": "caloroso"
+      },
+      {
+        "id": "js-2-fim-r2",
+        "texto": "Na ordem da planilha, como pedido.",
+        "tom": "seco"
+      }
+    ]
+  }
+]
