@@ -1,0 +1,158 @@
+[
+  {
+    "id": "js-4-demanda",
+    "tarefa": "js-4",
+    "etapa": null,
+    "tipo": "demanda",
+    "canal": "celular",
+    "de": {
+      "id": "carol",
+      "nome": "Carol",
+      "papel": "marketing, cliente interna",
+      "cor": "#F2A56B"
+    },
+    "corpo": "Ideia!! Um botão no perfil de cada prestador que conta quantas pessoas deram oi. Aparece **hello, 3**, tipo assim.\n\nO Leo disse que no framework dele são cinco linhas. Então é rapidinho, né? É só um botão.",
+    "hora": "qui, 20 de agosto",
+    "pedido": "Escreva a classe Contador(raiz), que desenha 'hello, N' sempre a partir do estado, começa em 0 e soma 1 a cada clique.",
+    "respostas": [
+      {
+        "id": "js-4-demanda-r1",
+        "texto": "Cinco linhas no framework dele. Aqui a gente testa.",
+        "tom": "seco"
+      },
+      {
+        "id": "js-4-demanda-r2",
+        "texto": "Hello, 3 ficou bonito. Topo.",
+        "tom": "caloroso"
+      },
+      {
+        "id": "js-4-demanda-r3",
+        "texto": "O que acontece com o número quando a página recarrega?",
+        "tom": "curioso"
+      }
+    ]
+  },
+  {
+    "id": "js-4-e1",
+    "tarefa": "js-4",
+    "etapa": 1,
+    "tipo": "conversa",
+    "canal": "quadro",
+    "de": {
+      "id": "bia",
+      "nome": "Bia",
+      "papel": "tech lead",
+      "cor": "#F28E8E"
+    },
+    "assunto": "Botão hello, N no perfil",
+    "corpo": "Virou card. Regra da casa: **a tela é função do estado**. Ninguém mexe no texto direto.\n\nNo seu primeiro rascunho o número sobe e a tela fica parada em `hello, 0`. O estado mudou e ninguém mandou desenhar.",
+    "hora": "09:40",
+    "pedido": "Garanta que o contador começa em 0 e redesenha a tela a partir do estado: um clique soma um, e dois cliques somam dois.",
+    "respostas": [
+      {
+        "id": "js-4-e1-r1",
+        "texto": "Mudou o estado, manda desenhar. Anotado.",
+        "tom": "confiante"
+      },
+      {
+        "id": "js-4-e1-r2",
+        "texto": "Pensei que a tela se atualizava sozinha.",
+        "tom": "humilde"
+      }
+    ]
+  },
+  {
+    "id": "js-4-e2",
+    "tarefa": "js-4",
+    "etapa": 2,
+    "tipo": "conversa",
+    "canal": "chat",
+    "de": {
+      "id": "leo",
+      "nome": "Leo",
+      "papel": "dev front-end",
+      "cor": "#7AD0E0"
+    },
+    "corpo": "Pus **dois** botões na mesma página pra testar. Cliquei no primeiro e o segundo contou também.\n\nE guardei o estado antigo numa variável pra comparar: ele mudou junto. Estado que muda sozinho é fantasma.\n\nNo framework novo isso não acontece. Acho.",
+    "hora": "11:15",
+    "pedido": "Garanta que dois contadores não se misturam, que o estado antigo não muda e que uma parte desconhecida não apaga o resto: sem mudança, sem redesenho.",
+    "respostas": [
+      {
+        "id": "js-4-e2-r1",
+        "texto": "Fantasma no estado. Vou caçar.",
+        "tom": "brincalhao"
+      },
+      {
+        "id": "js-4-e2-r2",
+        "texto": "Objeto novo a cada mudança. Entendi o porquê.",
+        "tom": "confiante"
+      },
+      {
+        "id": "js-4-e2-r3",
+        "texto": "Os dois botões dividiam o quê?",
+        "tom": "curioso"
+      }
+    ]
+  },
+  {
+    "id": "js-4-e3",
+    "tarefa": "js-4",
+    "etapa": 3,
+    "tipo": "conversa",
+    "canal": "email",
+    "de": {
+      "id": "armando",
+      "nome": "Seu Armando",
+      "papel": "dev sênior, mentor",
+      "cor": "#A5D67B"
+    },
+    "assunto": "Quem testa o teste?",
+    "corpo": "Duas coisas que só aparecem quando o site cresce:\n\n- Quem tira o ouvinte de clique quando o perfil sai da tela?\n- E se um prestador se chamar `<b>Zé</b>`?\n\nE a pergunta que eu faço a todo mundo desde o tempo do disquete: **quem testa o seu teste?** Um teste que passa em código errado é enfeite.\n\nArmando",
+    "hora": "14:02",
+    "pedido": "Faça destruir() remover o clique, mostre o rótulo como texto e escreva testar(Contador), que passa na sua classe e pega as versões com defeito.",
+    "respostas": [
+      {
+        "id": "js-4-e3-r1",
+        "texto": "Teste que passa em código errado é enfeite. Anotado.",
+        "tom": "humilde"
+      },
+      {
+        "id": "js-4-e3-r2",
+        "texto": "O Zé com negrito ia ficar elegante.",
+        "tom": "brincalhao"
+      },
+      {
+        "id": "js-4-e3-r3",
+        "texto": "Vou escrever o teste antes de mexer no resto.",
+        "tom": "confiante"
+      }
+    ]
+  },
+  {
+    "id": "js-4-fim",
+    "tarefa": "js-4",
+    "etapa": null,
+    "tipo": "elogio",
+    "canal": "chat",
+    "de": {
+      "id": "bia",
+      "nome": "Bia",
+      "papel": "tech lead",
+      "cor": "#F28E8E"
+    },
+    "corpo": "Estado novo, objeto novo, estado antigo intacto. Isso passa em revisão.\n\nE o seu teste pegou **três defeitos** no componente do Leo. Ele disse que no framework dele eram cinco linhas. Eram cinco linhas com três defeitos.",
+    "hora": "17:30",
+    "respostas": [
+      {
+        "id": "js-4-fim-r1",
+        "texto": "Pede pro Leo não ficar bravo.",
+        "tom": "caloroso"
+      },
+      {
+        "id": "js-4-fim-r2",
+        "texto": "Cinco linhas, três defeitos. Média boa.",
+        "tom": "brincalhao"
+      }
+    ]
+  }
+]

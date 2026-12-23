@@ -1,0 +1,165 @@
+[
+  {
+    "id": "js-3-demanda",
+    "tarefa": "js-3",
+    "etapa": null,
+    "tipo": "demanda",
+    "canal": "quadro",
+    "de": {
+      "id": "bia",
+      "nome": "Bia",
+      "papel": "tech lead",
+      "cor": "#F28E8E"
+    },
+    "assunto": "Lista de prestadores: todas as páginas",
+    "corpo": "A Carol precisa da lista **inteira** de prestadores para a newsletter de agosto.\n\nA API devolve 20 por página e, à tarde, responde 503 de vez em quando. Hoje o primeiro 503 derruba tudo e quem clica de novo baixa tudo de novo.\n\nQuero a camada de rede que sabe a diferença entre o erro que passa sozinho e o que não passa nunca.",
+    "hora": "ter, 4 de agosto",
+    "urgencia": "normal",
+    "pedido": "Escreva pedir(url), que tenta de novo até 3 vezes quando o servidor falha, e todas(), que junta os itens de todas as páginas na ordem.",
+    "respostas": [
+      {
+        "id": "js-3-demanda-r1",
+        "texto": "Erro que passa e erro que não passa. Gostei.",
+        "tom": "curioso"
+      },
+      {
+        "id": "js-3-demanda-r2",
+        "texto": "Fica comigo. Hoje sai.",
+        "tom": "confiante"
+      },
+      {
+        "id": "js-3-demanda-r3",
+        "texto": "Clicar de novo baixar tudo de novo é o clássico.",
+        "tom": "brincalhao"
+      }
+    ]
+  },
+  {
+    "id": "js-3-e1",
+    "tarefa": "js-3",
+    "etapa": 1,
+    "tipo": "conversa",
+    "canal": "chat",
+    "de": {
+      "id": "hello",
+      "nome": "Hello",
+      "papel": "o PC, bot do chat",
+      "cor": "#FFD84A"
+    },
+    "corpo": "achei: a página 2 voltou 503 e o `fetch` achou tudo normal. ele só reclama quando a rede cai.\n\ntrês páginas, 57 pessoas. impressionante, né?\n\n...não é impressionante. eu sei.",
+    "hora": "10:03",
+    "pedido": "Junte as 3 páginas em uma lista de 57 pessoas, pedindo as páginas na ordem e tentando de novo quando vier 503.",
+    "respostas": [
+      {
+        "id": "js-3-e1-r1",
+        "texto": "É impressionante sim, Hello.",
+        "tom": "caloroso"
+      },
+      {
+        "id": "js-3-e1-r2",
+        "texto": "Então quem confere o status sou eu.",
+        "tom": "confiante"
+      },
+      {
+        "id": "js-3-e1-r3",
+        "texto": "Por que o 503 não conta como erro?",
+        "tom": "curioso"
+      }
+    ]
+  },
+  {
+    "id": "js-3-e2",
+    "tarefa": "js-3",
+    "etapa": 2,
+    "tipo": "conversa",
+    "canal": "email",
+    "de": {
+      "id": "armando",
+      "nome": "Seu Armando",
+      "papel": "dev sênior, mentor",
+      "cor": "#A5D67B"
+    },
+    "assunto": "Nem todo erro passa",
+    "corpo": "Insistir é bom até a terceira vez. Depois é teimosia.\n\nE nem todo erro merece insistência: um **404** não vai virar 200 porque você pediu com jeito. Resposta que não é JSON também não.\n\nConfira ainda a API com uma página só e a página vazia do fim. Já vi lista sumir por isso.\n\nArmando",
+    "hora": "11:47",
+    "pedido": "Desista na terceira tentativa, não repita o 404 nem a resposta que não é JSON, e aceite uma página só ou uma página vazia.",
+    "respostas": [
+      {
+        "id": "js-3-e2-r1",
+        "texto": "Teimosia tem limite. Três, então.",
+        "tom": "brincalhao"
+      },
+      {
+        "id": "js-3-e2-r2",
+        "texto": "O 404 eu estava repetindo. Corrijo.",
+        "tom": "humilde"
+      },
+      {
+        "id": "js-3-e2-r3",
+        "texto": "E o 429? Também é teimosia?",
+        "tom": "curioso"
+      }
+    ]
+  },
+  {
+    "id": "js-3-e3",
+    "tarefa": "js-3",
+    "etapa": 3,
+    "tipo": "cobranca",
+    "canal": "chat",
+    "de": {
+      "id": "leo",
+      "nome": "Leo",
+      "papel": "dev front-end",
+      "cor": "#7AD0E0"
+    },
+    "corpo": "Dois achados, um pior que o outro:\n\n1. A API do parceiro manda `Retry-After: 2` e a gente tenta de novo na hora. Ele bloqueia a gente por uma hora.\n2. O servidor de testes nunca diz `ultima: true`. Deixei rodando no almoço e voltei na página **4.000**.\n\nO framework novo resolve isso. Mentira, não resolve.",
+    "hora": "14:20",
+    "pedido": "Espere 500 ms e depois 1.000 ms entre as tentativas, obedeça o Retry-After e desista com 'limite de paginas' depois de 100 páginas.",
+    "respostas": [
+      {
+        "id": "js-3-e3-r1",
+        "texto": "Página 4.000 é recorde do time.",
+        "tom": "brincalhao"
+      },
+      {
+        "id": "js-3-e3-r2",
+        "texto": "Esperar com educação e saber a hora de parar.",
+        "tom": "confiante"
+      },
+      {
+        "id": "js-3-e3-r3",
+        "texto": "Valeu por achar antes do parceiro.",
+        "tom": "caloroso"
+      }
+    ]
+  },
+  {
+    "id": "js-3-fim",
+    "tarefa": "js-3",
+    "etapa": null,
+    "tipo": "elogio",
+    "canal": "email",
+    "de": {
+      "id": "carol",
+      "nome": "Carol",
+      "papel": "marketing, cliente interna",
+      "cor": "#F2A56B"
+    },
+    "assunto": "A newsletter saiu!!",
+    "corpo": "57 prestadores na lista, nenhum repetido, nenhum faltando! A newsletter saiu às 17h e o servidor nem piscou.\n\nO Seu Armando disse que você \"espera com educação\". Não entendi, mas parece elogio.\n\nCarol",
+    "hora": "17:12",
+    "respostas": [
+      {
+        "id": "js-3-fim-r1",
+        "texto": "É elogio, sim. Dos bons.",
+        "tom": "caloroso"
+      },
+      {
+        "id": "js-3-fim-r2",
+        "texto": "57 de 57. Pode conferir.",
+        "tom": "seco"
+      }
+    ]
+  }
+]
