@@ -2068,3 +2068,85 @@
         gap: 10px;
     }
 }
+
+/* ---------- Telefone e telas abaixo de 768 px: uma coluna, sem rolagem lateral ---------- */
+
+@container c5 (max-width: 767px) {
+    /* Sem a mesa em volta: a tela do monitor ocupa tudo, e a conversa é uma pilha de janelas que rola para baixo. */
+    .c5-parede,
+    .c5-tampo,
+    .c5-lado,
+    .c5-moldura-base,
+    .c5-postit,
+    .c5-papel-de-parede,
+    .c5-obj--pe,
+    .c5-obj--caneca {
+        display: none;
+    }
+
+    .c5-monitor {
+        inset: 0;
+        padding: 0;
+        border-radius: 0;
+        box-shadow: none;
+        background: none;
+    }
+
+    .c5-tela {
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    .c5-area {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: minmax(0, 1fr);
+        gap: 8px;
+        padding: 8px;
+        overflow: hidden;
+    }
+
+    /* Um programa por vez, como na barra de tarefas: Pombal (e-mail) ou Papo (contatos e conversa). */
+    .c5-area:has(.c5-janela--correio.c5-janela--ativa) .c5-papo,
+    .c5-area:not(:has(.c5-janela--correio.c5-janela--ativa)) .c5-janela--correio {
+        display: none;
+    }
+
+    .c5-janela {
+        min-width: 0;
+    }
+
+    .c5-janela--contatos {
+        max-height: 32cqh;
+    }
+
+    /* Lista de e-mails: sem as colunas de ícones, só remetente, assunto e hora. */
+    .c5-lista__cabecalho,
+    .c5-linha {
+        grid-template-columns: minmax(80px, 0.8fr) minmax(0, 1.6fr) 58px;
+    }
+
+    .c5-lista__cabecalho > :nth-child(-n + 3),
+    .c5-linha > :nth-child(-n + 3) {
+        display: none;
+    }
+
+    .c5-barra {
+        gap: 4px;
+        padding: 0 4px;
+        min-width: 0;
+    }
+
+    .c5-barra__hello,
+    .c5-bandeja__icone {
+        display: none;
+    }
+
+    .c5-barra__tarefas {
+        min-width: 0;
+        flex: 1;
+    }
+
+    .c5-barra__tarefa {
+        min-width: 0;
+    }
+}

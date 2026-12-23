@@ -48,6 +48,54 @@
     ]
   },
   {
+    "id": "asm-1-demanda-r1-rep",
+    "tarefa": "asm-1",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "memorando",
+    "de": {
+      "id": "aristides",
+      "nome": "Aristides Bonfim",
+      "papel": "chefe do CPD",
+      "cor": "#C9B27C"
+    },
+    "corpo": "Registrado. Ofício bom é o curto. Aguardo a conclusão.\n\nA. Bonfim",
+    "hora": "qua, 16 de janeiro",
+    "respondeA": "asm-1-demanda-r1"
+  },
+  {
+    "id": "asm-1-demanda-r2-rep",
+    "tarefa": "asm-1",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "memorando",
+    "de": {
+      "id": "aristides",
+      "nome": "Aristides Bonfim",
+      "papel": "chefe do CPD",
+      "cor": "#C9B27C"
+    },
+    "corpo": "Até o fim do expediente. O CPD gosta de quem pergunta antes de errar.\n\nA. Bonfim",
+    "hora": "qua, 16 de janeiro",
+    "respondeA": "asm-1-demanda-r2"
+  },
+  {
+    "id": "asm-1-demanda-r3-rep",
+    "tarefa": "asm-1",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "memorando",
+    "de": {
+      "id": "aristides",
+      "nome": "Aristides Bonfim",
+      "papel": "chefe do CPD",
+      "cor": "#C9B27C"
+    },
+    "corpo": "Anotar é metade do ofício. A outra metade é protocolar.\n\nA. Bonfim",
+    "hora": "qua, 16 de janeiro",
+    "respondeA": "asm-1-demanda-r3"
+  },
+  {
     "id": "asm-1-e1",
     "tarefa": "asm-1",
     "etapa": 1,
@@ -229,5 +277,53 @@
         "tom": "brincalhao"
       }
     ]
+  },
+  {
+    "id": "asm-1-fim-r1",
+    "tarefa": "asm-1",
+    "etapa": null,
+    "tipo": "elogio",
+    "canal": "telefone",
+    "de": {
+      "id": "zilda",
+      "nome": "Dona Zilda Brandão",
+      "papel": "produtora, cliente",
+      "cor": "#F08FB0"
+    },
+    "corpo": "Ah! O Aristides disse que você protocolou tudo seco assim, e eu achei bonito. Serviço de gente séria.",
+    "hora": "17:51",
+    "respondeA": "asm-1-demanda-r1"
+  },
+  {
+    "id": "asm-1-fim-r2",
+    "tarefa": "asm-1",
+    "etapa": null,
+    "tipo": "elogio",
+    "canal": "telefone",
+    "de": {
+      "id": "zilda",
+      "nome": "Dona Zilda Brandão",
+      "papel": "produtora, cliente",
+      "cor": "#F08FB0"
+    },
+    "corpo": "E o Aristides contou que você perguntou o prazo antes de começar. Eu nunca pergunto, só reclamo depois!",
+    "hora": "17:52",
+    "respondeA": "asm-1-demanda-r2"
+  },
+  {
+    "id": "asm-1-fim-r3",
+    "tarefa": "asm-1",
+    "etapa": null,
+    "tipo": "elogio",
+    "canal": "telefone",
+    "de": {
+      "id": "zilda",
+      "nome": "Dona Zilda Brandão",
+      "papel": "produtora, cliente",
+      "cor": "#F08FB0"
+    },
+    "corpo": "O Aristides contou que você anotou tudo no caderno. Anotar é coisa de quem vai longe, viu?",
+    "hora": "17:53",
+    "respondeA": "asm-1-demanda-r3"
   }
 ]

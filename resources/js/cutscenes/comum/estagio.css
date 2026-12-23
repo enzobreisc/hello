@@ -493,3 +493,22 @@
 [data-reduzir] .pp-pisca {
     animation-duration: 2.4s;
 }
+
+/* Retratos da conversa: dentro da câmera, com um passo a mais de paralaxe que o cenário. */
+.pp-elenco {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    transition: transform 1.2s cubic-bezier(0.42, 0, 0.58, 1);
+}
+
+/* interjeição presa em quem fala: menor que a do plano aberto, para não cobrir o rosto */
+.pp-interjeicao[data-preso] {
+    font-size: 92px;
+}
+
+.pp-frente {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}

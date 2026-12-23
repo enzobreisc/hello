@@ -14,7 +14,7 @@ import { palcoDaViagem5 } from './viagem5';
 import { palcoDoFinal } from './final';
 
 const PALCOS: Array<[string, Palco, 'quadro' | 'estagio']> = [
-    ['abertura', palcoDaAbertura, 'quadro'],
+    ['abertura', palcoDaAbertura, 'estagio'],
     ['viagem 1', palcoDaViagem1, 'quadro'],
     ['viagem 2', palcoDaViagem2, 'quadro'],
     ['viagem 3', palcoDaViagem3, 'estagio'],

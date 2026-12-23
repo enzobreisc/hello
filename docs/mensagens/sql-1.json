@@ -55,6 +55,54 @@
     ]
   },
   {
+    "id": "sql-1-demanda-r1-rep",
+    "tarefa": "sql-1",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "email",
+    "de": {
+      "id": "marlene",
+      "nome": "Dona Marlene",
+      "papel": "dona da loja, chefe",
+      "cor": "#7CCB8A"
+    },
+    "corpo": "Bom dia, meu bem! Tem café na copa quando precisar.\n\nMarlene",
+    "hora": "ter, 3 de maio",
+    "respondeA": "sql-1-demanda-r1"
+  },
+  {
+    "id": "sql-1-demanda-r2-rep",
+    "tarefa": "sql-1",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "email",
+    "de": {
+      "id": "marlene",
+      "nome": "Dona Marlene",
+      "papel": "dona da loja, chefe",
+      "cor": "#7CCB8A"
+    },
+    "corpo": "Pergunta, meu bem! Só não pergunta ao Valadares, que ele responde com planilha.\n\nMarlene",
+    "hora": "ter, 3 de maio",
+    "respondeA": "sql-1-demanda-r2"
+  },
+  {
+    "id": "sql-1-demanda-r3-rep",
+    "tarefa": "sql-1",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "email",
+    "de": {
+      "id": "marlene",
+      "nome": "Dona Marlene",
+      "papel": "dona da loja, chefe",
+      "cor": "#7CCB8A"
+    },
+    "corpo": "É isso mesmo! O Gustavo disse que você fala a língua do banco.\n\nMarlene",
+    "hora": "ter, 3 de maio",
+    "respondeA": "sql-1-demanda-r3"
+  },
+  {
     "id": "sql-1-e1",
     "tarefa": "sql-1",
     "etapa": 1,
@@ -201,5 +249,53 @@
         "tom": "humilde"
       }
     ]
+  },
+  {
+    "id": "sql-1-fim-r1",
+    "tarefa": "sql-1",
+    "etapa": null,
+    "tipo": "elogio",
+    "canal": "email",
+    "de": {
+      "id": "marlene",
+      "nome": "Dona Marlene",
+      "papel": "dona da loja, chefe",
+      "cor": "#7CCB8A"
+    },
+    "corpo": "P.S. Você começou pelo modelo, como disse. Gosto de quem cumpre o que anuncia.\n\nMarlene",
+    "hora": "17:46",
+    "respondeA": "sql-1-demanda-r1"
+  },
+  {
+    "id": "sql-1-fim-r2",
+    "tarefa": "sql-1",
+    "etapa": null,
+    "tipo": "elogio",
+    "canal": "email",
+    "de": {
+      "id": "marlene",
+      "nome": "Dona Marlene",
+      "papel": "dona da loja, chefe",
+      "cor": "#7CCB8A"
+    },
+    "corpo": "P.S. Aquele preço que você perguntou: agora eu sei a resposta, porque você me ensinou.\n\nMarlene",
+    "hora": "17:47",
+    "respondeA": "sql-1-demanda-r2"
+  },
+  {
+    "id": "sql-1-fim-r3",
+    "tarefa": "sql-1",
+    "etapa": null,
+    "tipo": "elogio",
+    "canal": "email",
+    "de": {
+      "id": "marlene",
+      "nome": "Dona Marlene",
+      "papel": "dona da loja, chefe",
+      "cor": "#7CCB8A"
+    },
+    "corpo": "P.S. O preço pago ficou no item e eu fiquei com o coração em paz.\n\nMarlene",
+    "hora": "17:48",
+    "respondeA": "sql-1-demanda-r3"
   }
 ]

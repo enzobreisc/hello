@@ -41,6 +41,54 @@
     ]
   },
   {
+    "id": "md-3-demanda-r1-rep",
+    "tarefa": "md-3",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "alerta",
+    "de": {
+      "id": "alertas",
+      "nome": "Painel de alertas",
+      "papel": "sistema",
+      "cor": "#FFB23E"
+    },
+    "corpo": "**ACK** · painel aberto por você · agente 3 segue em loop",
+    "hora": "17:52",
+    "respondeA": "md-3-demanda-r1"
+  },
+  {
+    "id": "md-3-demanda-r2-rep",
+    "tarefa": "md-3",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "alerta",
+    "de": {
+      "id": "alertas",
+      "nome": "Painel de alertas",
+      "papel": "sistema",
+      "cor": "#FFB23E"
+    },
+    "corpo": "**NOTA** · teimosia registrada: 14 repetições, 0 progresso",
+    "hora": "17:53",
+    "respondeA": "md-3-demanda-r2"
+  },
+  {
+    "id": "md-3-demanda-r3-rep",
+    "tarefa": "md-3",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "alerta",
+    "de": {
+      "id": "alertas",
+      "nome": "Painel de alertas",
+      "papel": "sistema",
+      "cor": "#FFB23E"
+    },
+    "corpo": "**CÁLCULO** · 1.300 ÷ 2 = 650 por agente · sem folga",
+    "hora": "17:54",
+    "respondeA": "md-3-demanda-r3"
+  },
+  {
     "id": "md-3-e1",
     "tarefa": "md-3",
     "etapa": 1,
@@ -161,5 +209,53 @@
         "tom": "caloroso"
       }
     ]
+  },
+  {
+    "id": "md-3-fim-r1",
+    "tarefa": "md-3",
+    "etapa": null,
+    "tipo": "elogio",
+    "canal": "chat",
+    "de": {
+      "id": "tania",
+      "nome": "Tânia",
+      "papel": "líder do time",
+      "cor": "#E8A0D8"
+    },
+    "corpo": "vi você abrir o painel antes de todo mundo. fechar porta é isso: olhar primeiro.",
+    "hora": "17:56",
+    "respondeA": "md-3-demanda-r1"
+  },
+  {
+    "id": "md-3-fim-r2",
+    "tarefa": "md-3",
+    "etapa": null,
+    "tipo": "elogio",
+    "canal": "chat",
+    "de": {
+      "id": "tania",
+      "nome": "Tânia",
+      "papel": "líder do time",
+      "cor": "#E8A0D8"
+    },
+    "corpo": "teimosia de agente a gente cura com limite. sua piada ficou no fio e rendeu risada.",
+    "hora": "17:57",
+    "respondeA": "md-3-demanda-r2"
+  },
+  {
+    "id": "md-3-fim-r3",
+    "tarefa": "md-3",
+    "etapa": null,
+    "tipo": "elogio",
+    "canal": "chat",
+    "de": {
+      "id": "tania",
+      "nome": "Tânia",
+      "papel": "líder do time",
+      "cor": "#E8A0D8"
+    },
+    "corpo": "a conta dos 1.300 tokens estava certa. conta seca é a melhor.",
+    "hora": "17:58",
+    "respondeA": "md-3-demanda-r3"
   }
 ]

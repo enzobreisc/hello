@@ -58,6 +58,54 @@
     ]
   },
   {
+    "id": "asm-3-demanda-r1-rep",
+    "tarefa": "asm-3",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "telefone",
+    "de": {
+      "id": "zilda",
+      "nome": "Dona Zilda Brandão",
+      "papel": "produtora, cliente",
+      "cor": "#F08FB0"
+    },
+    "corpo": "Dá?! Então vai! Eu disse ao patrocinador que dava e ele riu. Quero ver ele rir agora.",
+    "hora": "ter, 19 de março",
+    "respondeA": "asm-3-demanda-r1"
+  },
+  {
+    "id": "asm-3-demanda-r2-rep",
+    "tarefa": "asm-3",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "telefone",
+    "de": {
+      "id": "zilda",
+      "nome": "Dona Zilda Brandão",
+      "papel": "produtora, cliente",
+      "cor": "#F08FB0"
+    },
+    "corpo": "Isso, o tracinho! Você escutou direitinho, e não é todo mundo que escuta.",
+    "hora": "ter, 19 de março",
+    "respondeA": "asm-3-demanda-r2"
+  },
+  {
+    "id": "asm-3-demanda-r3-rep",
+    "tarefa": "asm-3",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "telefone",
+    "de": {
+      "id": "zilda",
+      "nome": "Dona Zilda Brandão",
+      "papel": "produtora, cliente",
+      "cor": "#F08FB0"
+    },
+    "corpo": "Susto o meu, meu bem! Apareceu um quadradinho no lugar do número. Parecia máquina de outro planeta.",
+    "hora": "ter, 19 de março",
+    "respondeA": "asm-3-demanda-r3"
+  },
+  {
     "id": "asm-3-e1",
     "tarefa": "asm-3",
     "etapa": 1,
@@ -230,5 +278,53 @@
         "tom": "seco"
       }
     ]
+  },
+  {
+    "id": "asm-3-fim-r1",
+    "tarefa": "asm-3",
+    "etapa": null,
+    "tipo": "elogio",
+    "canal": "telefone",
+    "de": {
+      "id": "zilda",
+      "nome": "Dona Zilda Brandão",
+      "papel": "produtora, cliente",
+      "cor": "#F08FB0"
+    },
+    "corpo": "E obrigada por ter dito que dava. Eu repeti isso a semana inteira para me acalmar.",
+    "hora": "17:31",
+    "respondeA": "asm-3-demanda-r1"
+  },
+  {
+    "id": "asm-3-fim-r2",
+    "tarefa": "asm-3",
+    "etapa": null,
+    "tipo": "elogio",
+    "canal": "telefone",
+    "de": {
+      "id": "zilda",
+      "nome": "Dona Zilda Brandão",
+      "papel": "produtora, cliente",
+      "cor": "#F08FB0"
+    },
+    "corpo": "Escutar direito é raro. Eu indico você para todo mundo da produtora.",
+    "hora": "17:32",
+    "respondeA": "asm-3-demanda-r2"
+  },
+  {
+    "id": "asm-3-fim-r3",
+    "tarefa": "asm-3",
+    "etapa": null,
+    "tipo": "elogio",
+    "canal": "telefone",
+    "de": {
+      "id": "zilda",
+      "nome": "Dona Zilda Brandão",
+      "papel": "produtora, cliente",
+      "cor": "#F08FB0"
+    },
+    "corpo": "O quadradinho esquisito nunca mais apareceu. Vou sentir falta, tinha até simpatia.",
+    "hora": "17:33",
+    "respondeA": "asm-3-demanda-r3"
   }
 ]
