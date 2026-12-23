@@ -73,7 +73,15 @@ jobs:
           cache: npm
 
       - run: npm ci
+
+      # PHP em WebAssembly (fase 3): o binário de 12 MB não fica no git. O passo copia de node_modules/php-wasm e confere o
+      # sha256 contra public/wasm/php/MANIFESTO.json; hash diferente derruba o job (docs/v2-navegador.md).
+      - name: PHP em WebAssembly (confere o hash do MANIFESTO.json)
+        run: npm run wasm:php
+
       - name: tsc
         run: npx tsc --noEmit
+      - name: Vitest
+        run: npx vitest run
       - name: Build
         run: npm run build

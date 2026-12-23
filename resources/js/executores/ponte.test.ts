@@ -21,4 +21,9 @@ describe('paraSaida', () => {
         expect(paraSaida({ ...base, falha: { tipo: 'compilacao', mensagem: 'Não compilou: x', linha: 3 } }, false).erroDeCodigo).toBe('Não compilou: x');
         expect(paraSaida({ ...base, falha: { tipo: 'tempo', mensagem: 't' } }, false).interrompido).toBe(true);
     });
+    it('motor que nem rodou (PHP sem o .wasm) vira "indisponivel", para a tela não enviar a tentativa', () => {
+        const s = paraSaida({ ...base, falha: { tipo: 'indisponivel', mensagem: 'O PHP não carregou: x' } }, false);
+        expect(s.indisponivel).toBe('O PHP não carregou: x');
+        expect(paraSaida(base, false).indisponivel).toBeNull();
+    });
 });

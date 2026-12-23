@@ -155,12 +155,24 @@ oficial não mostra (só o formulário), então o teste aceita as duas coisas, d
 `max_consultas_sql`, `max_consultas_select_por_pagina`, `max_consultas_por_pagina` (o maior número visto numa só requisição). Descumpriu: o **último teste reprova** com
 "Desafio extra do Difícil não cumprido: …" e a tela lista cada violação. (Em C: as restrições da lista acima, incluindo `blocos_vivos_final`.)
 
-## Como obter o PHP em WebAssembly
+## Como obter o PHP em WebAssembly (build, CI e produção)
 
 O binário (12 MB) **não fica no git**. `npm ci && npm run wasm:php` copia o necessário de `node_modules/php-wasm` para `public/wasm/php/` e confere o
-sha256 contra `public/wasm/php/MANIFESTO.json`. Ficam versionados só `LICENCA`, `LICENCA-APACHE-2.0.txt`, `NOTICE` e `MANIFESTO.json`. O arquivo só é
-baixado pelo navegador quando o jogador abre a fase de PHP (`import()` dinâmico dentro do Worker). Sem ele, a fase de PHP mostra "O PHP não carregou…" e mais nada quebra.
-Em produção, rodar `npm run wasm:php` antes do build, ou publicar essa pasta junto. O carregamento custa ~1 s a cada execução (um Worker novo por vez, com o `.wasm` em cache do navegador).
+nome do `.wasm` e o **sha256** contra `public/wasm/php/MANIFESTO.json`. Hash ou nome diferente: o script imprime "ATENÇÃO", sai com código 1 e o passo falha.
+Ficam versionados só `LICENCA`, `LICENCA-APACHE-2.0.txt`, `NOTICE` e `MANIFESTO.json`. O arquivo só é baixado pelo navegador quando o jogador abre a fase de PHP
+(`import()` dinâmico dentro do Worker); o carregamento custa ~1 s a cada execução (um Worker novo por vez, com o `.wasm` em cache do navegador).
+
+| Onde | Passo |
+| --- | --- |
+| Desenvolvimento | `npm ci && npm run wasm:php`, uma vez |
+| CI (`.github/workflows/ci.yml`, job `front`) | `npm ci`, **`npm run wasm:php`** (confere o hash), `tsc`, `vitest`, `build` |
+| Produção (Render, sem Dockerfile ainda) | `npm ci && npm run build:producao` (= `npm run wasm:php && vite build`); o `public/wasm/php/` precisa estar no contêiner final, junto com `public/build/` |
+
+Para trocar a versão do `php-wasm`: mude `package.json`, rode `npm run wasm:php`, copie o novo `arquivo` e `sha256` que ele imprime para o `MANIFESTO.json` e revise a licença.
+
+**Se o binário faltar** (servidor que não rodou o passo, ou arquivo apagado), só a fase de PHP é afetada. O Worker responde "O PHP não carregou: o motor de PHP (WebAssembly)
+não está instalado neste servidor…"; a tela mostra o aviso "Correção indisponível" com essa frase, **nada é enviado ao servidor e nenhuma tentativa é gasta** (inclusive no Difícil),
+e as fases de C e JavaScript e as de servidor seguem normais. Há teste de unidade (`ponte.test.ts`) e a passada de QA do navegador confere a tela (`docs/qa.md`).
 
 ## O que foi verificado e o que não
 

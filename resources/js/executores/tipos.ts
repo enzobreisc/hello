@@ -57,6 +57,8 @@ export interface SaidaDeExecucao {
     duracaoMs: number;
     /** Verdadeiro quando o executor teve de ser encerrado (tempo ou travamento). */
     interrompido: boolean;
+    /** Frase para o jogador quando o motor nem chegou a rodar (arquivo ausente, navegador sem suporte). Nada foi testado: a tela não envia a tentativa. */
+    indisponivel?: string | null;
 }
 
 /** Mensagens trocadas entre a página e o Worker. Toda mensagem do Worker leva o `n` (senha da execução). */
