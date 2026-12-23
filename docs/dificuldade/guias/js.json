@@ -1,0 +1,191 @@
+{
+  "linguagem": "js",
+  "titulo": "JavaScript de 2015 (ES2015) em 10 minutos: assíncrono, closures e estado",
+  "secoes": [
+    {
+      "titulo": "O JavaScript de 2015: o que existe",
+      "itens": [
+        {
+          "codigo": "const nome = \"Ana\";\nlet n = 0;",
+          "explicacao": "const guarda um valor que não será trocado; let, um que muda. (var, do tempo antigo, evite.)"
+        },
+        {
+          "codigo": "const soma = (a, b) => a + b;",
+          "explicacao": "Função de seta (ES2015): curta, e o this dentro dela é o de fora."
+        },
+        {
+          "codigo": "function f(...args) { return args.length; }",
+          "explicacao": "Parâmetros \"resto\" (...args): juntam o que sobrar em um vetor."
+        },
+        {
+          "codigo": "`hello, ${nome}`",
+          "explicacao": "Texto com crase aceita ${...} no meio (template string)."
+        },
+        {
+          "codigo": "class Contador { constructor() { this.n = 0; } }",
+          "explicacao": "Class existe desde 2015; async e await ainda NÃO (vieram depois, em ES2017). Aqui o assíncrono é feito com callbacks e Promises."
+        }
+      ]
+    },
+    {
+      "titulo": "Closures: a função que lembra",
+      "itens": [
+        {
+          "codigo": "function contador() {\n  let n = 0;\n  return () => ++n;\n}\nconst c = contador();\nc(); c();  /* 2 */",
+          "explicacao": "Uma função criada dentro de outra lembra das variáveis de fora, mesmo depois que a de fora terminou. É uma closure. Cada chamada de contador() cria um n novo e privado."
+        },
+        {
+          "codigo": "let timer;\nreturn function () {\n  clearTimeout(timer);\n  timer = setTimeout(...);\n}",
+          "explicacao": "O debounce usa uma closure para lembrar o timer entre as chamadas. É a mesma ideia do contador."
+        }
+      ]
+    },
+    {
+      "titulo": "Tempo e callbacks: setTimeout",
+      "itens": [
+        {
+          "codigo": "const t = setTimeout(() => console.log(\"oi\"), 300);\nclearTimeout(t);",
+          "explicacao": "setTimeout agenda uma função para daqui a 300 ms e devolve um número; clearTimeout cancela. O código seguinte NÃO espera."
+        },
+        {
+          "codigo": "debounce(fn, ms)",
+          "explicacao": "Debounce: cada nova chamada cancela a anterior e reinicia a espera; só a última dispara, quando a pessoa para de digitar."
+        }
+      ]
+    },
+    {
+      "titulo": "Promises: um valor que chega depois",
+      "itens": [
+        {
+          "codigo": "const p = new Promise((resolve, reject) => {\n  setTimeout(() => resolve(42), 100);\n});\np.then(v => console.log(v));",
+          "explicacao": "Uma Promise é um recibo: \"o valor vem depois\". resolve entrega o valor; reject entrega um erro. then roda quando o valor chega."
+        },
+        {
+          "codigo": "p.then(f).catch(erro => ...)",
+          "explicacao": "catch pega qualquer erro da corrente. Sem catch, o erro vira \"Uncaught (in promise)\"."
+        },
+        {
+          "codigo": "Promise.all([p1, p2]).then(([a, b]) => ...)",
+          "explicacao": "Espera TODAS e devolve os resultados na ordem do vetor, não na ordem em que terminaram."
+        },
+        {
+          "codigo": "return fazer().then(x => x * 2);",
+          "explicacao": "Se um then devolve outra Promise, a corrente espera por ela: devolva sempre a Promise (return), senão o fluxo se perde."
+        }
+      ]
+    },
+    {
+      "titulo": "Fila com limite e tentativas",
+      "itens": [
+        {
+          "codigo": "let ativos = 0;\nfunction proximo() { /* se ativos < limite, inicie a próxima */ }",
+          "explicacao": "Para limitar a 2 por vez, conte quantas estão em andamento; quando uma termina, inicie a próxima."
+        },
+        {
+          "codigo": "resultados[i] = valor;",
+          "explicacao": "Guarde cada resultado NA POSIÇÃO i da tarefa, não no fim do vetor: assim a ordem original se mantém."
+        },
+        {
+          "codigo": "function tentar(n) {\n  return pedir().catch(e => n > 1 ? tentar(n - 1) : Promise.reject(e));\n}",
+          "explicacao": "Tentar de novo: no catch, chame a mesma função com uma tentativa a menos; na última, repasse o erro."
+        }
+      ]
+    },
+    {
+      "titulo": "Estado e redesenho",
+      "itens": [
+        {
+          "codigo": "this.estado = { n: 0 };",
+          "explicacao": "Estado é o \"o que o componente sabe agora\". A tela é só um retrato dele."
+        },
+        {
+          "codigo": "this.estado = Object.assign({}, this.estado, { n: this.estado.n + 1 });",
+          "explicacao": "Em vez de alterar o objeto antigo, crie um novo com a mudança: dá para comparar antes e depois e testar."
+        },
+        {
+          "codigo": "raiz.textContent = `hello, ${n}`;",
+          "explicacao": "textContent escreve texto puro (seguro). innerHTML interpretaria HTML: só use com texto escapado."
+        },
+        {
+          "codigo": "console.assert(cond, \"mensagem se falhar\");",
+          "explicacao": "Teste simples: se a condição for falsa, imprime a mensagem."
+        }
+      ]
+    },
+    {
+      "titulo": "Como o jogo corrige JavaScript",
+      "itens": [
+        {
+          "codigo": "Uncaught (in promise) Error: ops",
+          "explicacao": "Promise rejeitada sem catch: dê um catch ou deixe o erro chegar ao fim da corrente."
+        },
+        {
+          "codigo": "timers pendentes",
+          "explicacao": "No fim do teste o jogo confere se sobraram setTimeout ligados; limpe o que não vai mais usar."
+        }
+      ]
+    }
+  ],
+  "armadilhas": [
+    "Esquecer o return dentro de then: a Promise seguinte recebe undefined.",
+    "Disparar tudo de uma vez com tarefas.map(t => t()) quando o limite é 2: isso inicia as 6.",
+    "Guardar resultados com push (na ordem em que terminam) em vez de resultados[i] = ... (na ordem pedida).",
+    "Esquecer clearTimeout no debounce: cada letra ainda dispara a função.",
+    "Usar this dentro de function comum dentro de um evento: o this muda. Prefira função de seta.",
+    "Mudar o objeto de estado em vez de criar um novo: o \"antes\" é perdido e o teste não consegue comparar.",
+    "Usar innerHTML com texto digitado: vira XSS; use textContent.",
+    "async e await não existem em ES2015: use Promises com then e catch.",
+    "Esquecer de repassar o erro na última tentativa: a Promise nunca rejeita e o jogo fica esperando.",
+    "Deixar timers ligados no fim: o teste acusa timers pendentes."
+  ],
+  "glossario": [
+    {
+      "termo": "Promise",
+      "definicao": "Um recibo de um valor que chega depois (ou de um erro)."
+    },
+    {
+      "termo": "then / catch",
+      "definicao": "then roda quando a Promise dá certo; catch, quando dá erro."
+    },
+    {
+      "termo": "callback",
+      "definicao": "Função entregue a outra para ser chamada mais tarde."
+    },
+    {
+      "termo": "closure",
+      "definicao": "Função que lembra das variáveis do lugar onde foi criada."
+    },
+    {
+      "termo": "debounce",
+      "definicao": "Esperar a pessoa parar de agir antes de executar; cada ação nova reinicia a espera."
+    },
+    {
+      "termo": "setTimeout",
+      "definicao": "Agenda uma função para daqui a alguns milissegundos."
+    },
+    {
+      "termo": "clearTimeout",
+      "definicao": "Cancela um setTimeout agendado."
+    },
+    {
+      "termo": "estado",
+      "definicao": "O que o componente sabe agora; a tela é o retrato dele."
+    },
+    {
+      "termo": "função de seta",
+      "definicao": "Função curta (a, b) => a + b, em que o this é o de fora."
+    },
+    {
+      "termo": "template string",
+      "definicao": "Texto entre crases com ${...} para encaixar valores."
+    },
+    {
+      "termo": "textContent",
+      "definicao": "Escreve texto puro em um elemento da página (seguro)."
+    },
+    {
+      "termo": "XSS",
+      "definicao": "Ataque em que um texto digitado vira código na página de quem a visita."
+    }
+  ]
+}

@@ -1,0 +1,198 @@
+{
+  "linguagem": "c",
+  "titulo": "C (padrão de 1989) em 10 minutos: ponteiros, memória e structs",
+  "secoes": [
+    {
+      "titulo": "Variáveis, tipos e o jeito de 1989",
+      "itens": [
+        {
+          "codigo": "int n = 5;\nchar letra = 'a';\ndouble preco = 9.9;",
+          "explicacao": "Toda variável tem um tipo: int (inteiro), char (uma letra, na verdade um número pequeno), double (decimal)."
+        },
+        {
+          "codigo": "int i;\nfor (i = 0; i < 3; i++) { ... }",
+          "explicacao": "Em C de 1989 as variáveis são declaradas no COMEÇO do bloco, antes de qualquer comando; e o i do for é declarado fora (for (int i...) não existe)."
+        },
+        {
+          "codigo": "/* comentário */",
+          "explicacao": "Só comentário entre /* e */; o // de duas barras veio depois, com C99, e o compilador do jogo recusa."
+        },
+        {
+          "codigo": "#include <stdio.h>\n#include <stdlib.h>",
+          "explicacao": "Traz funções prontas: stdio.h (printf), stdlib.h (malloc, free, qsort). Faltou o include, a função \"não existe\"."
+        }
+      ]
+    },
+    {
+      "titulo": "Ponteiros: o endereço da gaveta",
+      "itens": [
+        {
+          "codigo": "int x = 7;\nint *p = &x;",
+          "explicacao": "x é uma caixa com o 7. &x é o ENDEREÇO da caixa (como o número do armário). p guarda esse endereço: é um ponteiro para int."
+        },
+        {
+          "codigo": "*p = 9;   /* x agora vale 9 */\nprintf(\"%d\", *p);",
+          "explicacao": "O asterisco na frente de p significa \"vá até o armário e mexa no que está lá\"."
+        },
+        {
+          "codigo": "int *q = NULL;\nif (q != NULL) { ... }",
+          "explicacao": "NULL é \"ponteiro para lugar nenhum\". Usar *q com NULL derruba o programa (segmentation fault). Confira antes."
+        },
+        {
+          "codigo": "void dobrar(int *n) { *n = *n * 2; }\n...\ndobrar(&x);",
+          "explicacao": "C copia os argumentos. Para a função mexer na SUA variável, passe o endereço (&x) e use *n lá dentro."
+        }
+      ]
+    },
+    {
+      "titulo": "Vetores e strings",
+      "itens": [
+        {
+          "codigo": "int v[3] = {10, 20, 30};\nprintf(\"%d\", v[1]);  /* 20 */",
+          "explicacao": "Um vetor é uma fileira de caixas do mesmo tipo. Começa no índice 0: o último de 3 é v[2]. v[3] está FORA e é um erro."
+        },
+        {
+          "codigo": "char s[] = \"oi\";   /* 3 bytes: 'o' 'i' e '\\0' */",
+          "explicacao": "Texto em C é um vetor de char terminado por '\\0' (o \"ponto final\" invisível). Esquecer o espaço dele é o erro mais comum."
+        },
+        {
+          "codigo": "int *p = v;\np[1]  /* igual a *(p + 1) */",
+          "explicacao": "O nome do vetor vira o endereço do primeiro elemento; p + 1 anda UMA caixa do tipo (não um byte)."
+        }
+      ]
+    },
+    {
+      "titulo": "Memória dinâmica: malloc, realloc e free",
+      "itens": [
+        {
+          "codigo": "int *v = malloc(3 * sizeof(int));",
+          "explicacao": "malloc(n) pede n bytes ao sistema e devolve o endereço (ou NULL se faltou memória). sizeof(int) é o tamanho de um int; multiplique para pedir \"3 ints\"."
+        },
+        {
+          "codigo": "int *novo = realloc(v, 6 * sizeof(int));\nif (novo == NULL) { /* v continua válido */ }\nelse v = novo;",
+          "explicacao": "realloc muda o tamanho do bloco e pode MUDAR O ENDEREÇO. Se falhar, devolve NULL e o bloco antigo continua vivo: por isso guarde o resultado em uma variável nova antes de substituir."
+        },
+        {
+          "codigo": "free(v);\nv = NULL;",
+          "explicacao": "free devolve o bloco. Todo malloc precisa de um free (senão é vazamento). Depois do free, não use o ponteiro (use-after-free) nem chame free de novo (double-free)."
+        },
+        {
+          "codigo": "v = malloc(...);   /* sem conferir */",
+          "explicacao": "Em programa sério, confira se malloc/realloc devolveram NULL antes de usar."
+        }
+      ]
+    },
+    {
+      "titulo": "Structs e listas ligadas",
+      "itens": [
+        {
+          "codigo": "struct no {\n  int val;\n  struct no *prox;\n};",
+          "explicacao": "Uma struct junta campos em uma peça. Este nó tem um valor e o endereço do próximo nó: é um elo de corrente."
+        },
+        {
+          "codigo": "struct no *p = malloc(sizeof(struct no));\np->val = 3;\np->prox = NULL;",
+          "explicacao": "Para campo de um ponteiro para struct, use a seta: p->val (equivale a (*p).val)."
+        },
+        {
+          "codigo": "while (p != NULL) { ... p = p->prox; }",
+          "explicacao": "Percorrer a lista: ande de nó em nó até o NULL do final."
+        },
+        {
+          "codigo": "prox = p->prox;  /* guarde ANTES de mexer */\np->prox = ant;\nant = p;\np = prox;",
+          "explicacao": "Para inverter, guarde o próximo antes de trocar o ponteiro, senão perde o resto da lista."
+        }
+      ]
+    },
+    {
+      "titulo": "Como o jogo corrige C",
+      "itens": [
+        {
+          "codigo": "gcc -std=c89 -Wall ... hello.c",
+          "explicacao": "O código é compilado como C de 1989, com avisos ligados. Mensagens de gcc/clang aparecem no teste: leia a primeira linha e o número da linha do erro."
+        },
+        {
+          "codigo": "blocos vivos = 0",
+          "explicacao": "No fim de cada teste o jogo conta quantos malloc ficaram sem free. Zero é o esperado."
+        },
+        {
+          "codigo": "AddressSanitizer: heap-use-after-free",
+          "explicacao": "Um detector de erros de memória acusa uso de memória já liberada, estouro de bloco e free duplicado, e diz a linha."
+        }
+      ]
+    }
+  ],
+  "armadilhas": [
+    "Declarar variável no meio do bloco (depois de um comando) ou dentro do for: em C89 não pode.",
+    "Usar // para comentar: não existe em C89; use /* ... */.",
+    "Esquecer o espaço do '\\0' ao copiar texto: um \"oi\" ocupa 3 bytes, não 2.",
+    "Passar tamanho em ELEMENTOS ao malloc em vez de BYTES: use n * sizeof(int), nunca só n.",
+    "realloc(v, ...) guardando direto em v: se falhar, v vira NULL e você perde os dados já entrados.",
+    "Guardar um ponteiro para dentro de um bloco e depois fazer realloc: o bloco pode mudar de lugar e o ponteiro antigo aponta para o vazio.",
+    "Esquecer o free (vazamento) ou fazer free duas vezes (double-free); depois do free, ponha NULL.",
+    "Trocar p->prox antes de guardar o próximo nó: a lista se perde.",
+    "Ler/escrever v[n] quando o último índice válido é n-1 (estouro de vetor).",
+    "Subtrair dois int no comparador de qsort pode estourar; compare com (a > b) - (a < b)."
+  ],
+  "glossario": [
+    {
+      "termo": "ponteiro",
+      "definicao": "Variável que guarda o endereço de outra, como o número de um armário."
+    },
+    {
+      "termo": "endereço (&)",
+      "definicao": "Onde um valor mora na memória; &x é o endereço de x."
+    },
+    {
+      "termo": "desreferenciar (*)",
+      "definicao": "Ir ao endereço e usar o que está lá: *p."
+    },
+    {
+      "termo": "NULL",
+      "definicao": "Ponteiro que não aponta para lugar nenhum; nunca desreferencie."
+    },
+    {
+      "termo": "malloc",
+      "definicao": "Pede um bloco de memória ao sistema e devolve seu endereço (ou NULL)."
+    },
+    {
+      "termo": "realloc",
+      "definicao": "Muda o tamanho de um bloco já pedido; pode mudar o endereço."
+    },
+    {
+      "termo": "free",
+      "definicao": "Devolve um bloco ao sistema; todo malloc precisa de um."
+    },
+    {
+      "termo": "sizeof",
+      "definicao": "Quantos bytes um tipo ou variável ocupa."
+    },
+    {
+      "termo": "struct",
+      "definicao": "Peça que junta vários campos com nomes."
+    },
+    {
+      "termo": "seta (->)",
+      "definicao": "Acesso a campo por ponteiro: p->val."
+    },
+    {
+      "termo": "vazamento de memória",
+      "definicao": "Bloco pedido que nunca foi devolvido; a memória \"some\" até o programa acabar."
+    },
+    {
+      "termo": "use-after-free",
+      "definicao": "Usar um bloco depois de liberado; pode dar lixo ou travar."
+    },
+    {
+      "termo": "double-free",
+      "definicao": "Chamar free duas vezes no mesmo bloco."
+    },
+    {
+      "termo": "segmentation fault",
+      "definicao": "O programa tocou numa memória proibida (NULL, endereço inválido) e o sistema o derrubou."
+    },
+    {
+      "termo": "lista ligada",
+      "definicao": "Fila de nós em que cada um guarda o endereço do próximo."
+    }
+  ]
+}
