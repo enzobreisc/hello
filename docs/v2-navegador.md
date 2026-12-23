@@ -12,7 +12,7 @@ Só por `HELLO_FASES_ATIVAS` (por exemplo `1,4,5,6`). O padrão da versão 1 con
 
 Na versão 1 os testes escondidos nunca vão ao navegador. Na versão 2 eles rodam no navegador, então o texto deles chega ao jogador (`app/Correcao/Navegador/casos/js-N.js`, entregue por `GET /tarefas/{id}/casos`). Isto é decisão assumida:
 
-- Essas fases **contam para o progresso, não para o ranking**. A linha de `progressos` fica com `conta_no_ranking = false` e a tentativa com `origem = 'navegador'` (migration `2026_12_27_000010`). O ranking, quando existir, só lê linhas verdadeiras.
+- Essas fases **contam para o progresso, não para o ranking**. O corretor fica em `config('hello.corretores_navegador')`, separado de `corretores`, e o ranking só lê `corretores`. A linha de `progressos` fica com `conta_no_ranking = false` e a tentativa com `origem = 'navegador'` (migration `2026_12_27_000010`). O ranking, quando existir, só lê linhas verdadeiras.
 - O que continua só no servidor: `solucao_comentada` (só sai no pedido explícito do Fácil) e a mensagem de cada erro do `fim`.
 - O modo Difícil continua escondendo nomes e mensagens **na tela** (o jogador vê "Teste N"), mas quem abrir o código dos casos lê o que eles conferem. Não é proteção.
 
