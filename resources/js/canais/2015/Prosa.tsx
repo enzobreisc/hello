@@ -1,3 +1,5 @@
+import { useEffect, useRef } from 'react';
+
 import type { MensagemDeTarefa } from '../tipos';
 import { Anexos } from './Anexos';
 import type { Mesa } from './mesa';
@@ -25,6 +27,17 @@ export default function Prosa({ mensagens, todas, mesa }: { mensagens: MensagemD
     const ativa = mensagens.find((m) => m.id === mesa.ativaId && !doJogador(m.de)) ?? null;
     const digitando = mensagens.find((m) => m.id === mesa.digitandoId) ?? null;
     const quemDigita = digitando ? remetente(digitando.de) : null;
+    const lista = useRef<HTMLOListElement>(null);
+    const visiveis = mensagens.filter((m) => m.id !== mesa.digitandoId).length;
+
+    // Como em todo chat: chegou mensagem, a conversa desce até ela; abrir uma mensagem leva a lista até ela.
+    useEffect(() => {
+        const ol = lista.current;
+        if (!ol) return;
+        const alvo = mesa.ativaId ? ol.querySelector<HTMLElement>('[data-ativa]') : null;
+        if (alvo?.scrollIntoView) alvo.scrollIntoView({ block: 'nearest' });
+        else ol.scrollTop = ol.scrollHeight;
+    }, [visiveis, mesa.ativaId]);
 
     return (
         <div className="c15-prosa">
@@ -62,7 +75,7 @@ export default function Prosa({ mensagens, todas, mesa }: { mensagens: MensagemD
                     <h2># {canal.nome}</h2>
                     <p>{canal.topico}</p>
                 </header>
-                <ol className="c15-prosa-lista">
+                <ol className="c15-prosa-lista" ref={lista}>
                     {dia && (
                         <li className="c15-dia" aria-hidden="true">
                             <span>{dia}</span>

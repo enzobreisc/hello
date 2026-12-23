@@ -77,12 +77,17 @@ export function canalDoChat(mensagens: readonly MensagemDeTarefa[]): { nome: str
     return CANAL_DO_CHAT[tarefa] ?? { nome: 'geral', topico: 'Avisos do time' };
 }
 
-/** A mensagem já foi respondida: depois dela veio uma do jogador com o texto de uma das respostas. */
+/**
+ * A mensagem já foi respondida: depois dela veio uma resposta do jogador. Vale `respondeA` (o que o servidor e
+ * `comRespostasDoJogador` montam); sem ele, a resposta com o mesmo texto. Devolve o id da resposta escolhida.
+ */
 export function respondida(m: MensagemDeTarefa, mensagens: readonly MensagemDeTarefa[]): string | null {
     if (!m.respostas?.length) return null;
+    const porId = mensagens.find((x) => doJogador(x.de) && x.respondeA === m.id && m.respostas!.some((r) => r.id === x.id));
+    if (porId) return porId.id;
     const i = mensagens.findIndex((x) => x.id === m.id);
     for (const depois of mensagens.slice(i + 1)) {
-        if (!doJogador(depois.de)) continue;
+        if (!doJogador(depois.de) || (depois.respondeA && depois.respondeA !== m.id)) continue;
         const r = m.respostas.find((r) => r.texto.trim() === depois.corpo.trim());
         if (r) return r.id;
     }

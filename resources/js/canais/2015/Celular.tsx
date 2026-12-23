@@ -1,3 +1,5 @@
+import { useEffect, useRef } from 'react';
+
 import type { MensagemDeTarefa } from '../tipos';
 import type { Mesa } from './mesa';
 import { doJogador, horaCurta, remetente, selo } from './modelo';
@@ -15,6 +17,10 @@ export default function Celular({ mensagens, mesa, hora, vibrando }: { mensagens
     const contato = recebidas.length ? remetente(recebidas.at(-1)!.de) : null;
     const ativa = recebidas.find((m) => m.id === mesa.ativaId) ?? null;
     const digitando = recebidas.find((m) => m.id === mesa.digitandoId) ?? null;
+    const conversa = useRef<HTMLOListElement>(null);
+    useEffect(() => {
+        if (conversa.current) conversa.current.scrollTop = conversa.current.scrollHeight;
+    }, [aberto, mensagens.length, digitando]);
 
     return (
         <div className="c15-celular" data-vibrando={vibrando || undefined} data-aceso={aberto || novas.length > 0 || digitando ? '' : undefined}>
@@ -34,7 +40,7 @@ export default function Celular({ mensagens, mesa, hora, vibrando }: { mensagens
                             </span>
                             <strong>{contato.nome}</strong>
                         </header>
-                        <ol>
+                        <ol ref={conversa}>
                             {mensagens.map((m) =>
                                 m.id === mesa.digitandoId ? null : (
                                     <li

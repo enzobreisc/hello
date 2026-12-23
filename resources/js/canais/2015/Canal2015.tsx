@@ -2,6 +2,7 @@ import './canal2015.css';
 
 import { type KeyboardEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
+import { comRespostasDoJogador } from '../conversa';
 import type { CanalProps, MensagemDeTarefa } from '../tipos';
 import Caixa from './Caixa';
 import Celular from './Celular';
@@ -40,11 +41,6 @@ export const ABAS_DE_CENARIO = [
     'Mapa do coworking',
 ];
 
-/** Mensagem do jogador montada aqui, logo abaixo da que respondeu, enquanto o jogo não a devolve nas props. */
-function mensagemDoJogador(m: MensagemDeTarefa, texto: string, nome: string): MensagemDeTarefa {
-    return { id: `${m.id}~voce`, tarefa: m.tarefa, etapa: m.etapa, tipo: 'resposta', canal: m.canal, de: { id: 'voce', nome }, corpo: texto, hora: m.hora };
-}
-
 function endereco(aba: Aba, canal: string): string {
     if (aba === 'chat') return `intranet.maonaroda/prosa/#${canal}`;
     if (aba === 'email') return 'intranet.maonaroda/caixa/entrada';
@@ -55,13 +51,27 @@ function endereco(aba: Aba, canal: string): string {
  * A mesa do dev em 2015, num coworking de dia: o monitor com o navegador de vinte abas (o chat do time, o e-mail
  * e o quadro de tarefas), o celular deitado na mesa e, na parede, o quadro branco com "DEBOUNCE?" riscado.
  */
-export default function Canal2015({ mensagens, ativaId, lidas, novaId = null, nomeDoJogador, reduzirMovimento, onAbrir, onResponder }: CanalProps) {
+export default function Canal2015({
+    mensagens: recebidas,
+    ativaId,
+    lidas,
+    novaId = null,
+    nomeDoJogador,
+    reduzirMovimento,
+    onAbrir,
+    respostas,
+    onResponder,
+}: CanalProps) {
+    // Respostas escolhidas aqui aparecem na hora; as que o servidor guardou (`respostas`) valem primeiro.
+    const [locais, setLocais] = useState<Record<string, string>>({});
+    const mensagens = useMemo(
+        () => comRespostasDoJogador(recebidas, { ...locais, ...respostas }, nomeDoJogador),
+        [recebidas, locais, respostas, nomeDoJogador],
+    );
+    const respostaDe = useCallback((m: MensagemDeTarefa) => respondida(m, mensagens), [mensagens]);
+
     const ativa = mensagens.find((m) => m.id === ativaId) ?? null;
     const nova = mensagens.find((m) => m.id === novaId) ?? null;
-
-    // Respostas escolhidas aqui: aparecem na hora, mesmo que o jogo ainda não as devolva nas props.
-    const [locais, setLocais] = useState<Record<string, string>>({});
-    const respostaDe = useCallback((m: MensagemDeTarefa) => locais[m.id] ?? respondida(m, mensagens), [locais, mensagens]);
 
     // Mensagem nova no chat ou no celular: o remetente digita um instante; no celular, o aparelho vibra.
     const digita = (m: MensagemDeTarefa | null) => !!m && !reduzirMovimento && !doJogador(m.de) && !lidas.has(m.id) && ['chat', 'celular'].includes(superficieDa(m));
@@ -93,17 +103,6 @@ export default function Canal2015({ mensagens, ativaId, lidas, novaId = null, no
         if (novaId && novaId !== digitando) animadas.current.add(novaId);
     });
 
-    const comRespostas = useMemo(() => {
-        const saida: MensagemDeTarefa[] = [];
-        for (const m of mensagens) {
-            saida.push(m);
-            const rid = locais[m.id];
-            const r = rid && !respondida(m, mensagens) ? m.respostas?.find((x) => x.id === rid) : undefined;
-            if (r) saida.push(mensagemDoJogador(m, r.texto, nomeDoJogador));
-        }
-        return saida;
-    }, [mensagens, locais, nomeDoJogador]);
-
     const responder = useCallback(
         (m: MensagemDeTarefa, respostaId: string) => {
             if (respostaDe(m)) return;
@@ -124,7 +123,7 @@ export default function Canal2015({ mensagens, ativaId, lidas, novaId = null, no
         responder: onResponder ? responder : undefined,
     };
 
-    const porSuperficie = (s: Superficie) => comRespostas.filter((m) => superficieDa(m) === s);
+    const porSuperficie = (s: Superficie) => mensagens.filter((m) => superficieDa(m) === s);
     const naoLidas = (s: Superficie) => mensagens.filter((m) => superficieDa(m) === s && selo(m, lidas) === 'novo').length;
 
     // A aba do navegador segue a mensagem aberta; o jogador pode trocar de aba sem abrir nada.
@@ -146,7 +145,7 @@ export default function Canal2015({ mensagens, ativaId, lidas, novaId = null, no
     const canal = canalDoChat(mensagens);
     const hora = ultimaHora(mensagens);
     const pedido = pedidoDaVez(mensagens, ativa);
-    const titulos: Record<Aba, string> = { chat: `Prosa · #${canal.nome}`, email: 'Caixa de entrada', quadro: 'Mural · quadro do time' };
+    const titulos: Record<Aba, string> = { chat: `Prosa · #${canal.nome}`, email: 'Caixa de entrada', quadro: 'Mural · quadro' };
 
     return (
         <section className="c15" data-epoca="2015" data-reduzir={reduzirMovimento || undefined} aria-label="Mesa do dev, 2015">
@@ -158,10 +157,14 @@ export default function Canal2015({ mensagens, ativaId, lidas, novaId = null, no
                 <div className="c15-parede-dir">
                     <Poster />
                     <Relogio hora={hora} />
+                    <Planta />
                 </div>
             </div>
 
             <div className="c15-mesa">
+                <div className="c15-caneca-lugar" aria-hidden="true">
+                    <Caneca />
+                </div>
                 <div className="c15-monitor">
                     <div className="c15-navegador">
                         <div className="c15-abas">
@@ -221,15 +224,11 @@ export default function Canal2015({ mensagens, ativaId, lidas, novaId = null, no
                             <span className="c15-postit-rotulo" aria-hidden="true">
                                 pra hoje
                             </span>
-                            {comNome(pedido, nomeDoJogador)}
+                            <span className="c15-postit-texto">{comNome(pedido, nomeDoJogador)}</span>
                         </p>
                     )}
                     <div className="c15-celular-lugar" data-lugar="celular">
                         <Celular mensagens={porSuperficie('celular')} mesa={mesa} hora={hora ?? '09:00'} vibrando={vibrando} />
-                    </div>
-                    <div className="c15-canto" aria-hidden="true">
-                        <Caneca />
-                        <Planta />
                     </div>
                 </aside>
             </div>

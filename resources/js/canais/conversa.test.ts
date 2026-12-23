@@ -47,12 +47,12 @@ describe('conversa', () => {
 });
 
 describe('registro de canais', () => {
-    it('as três épocas da versão 1, a de 1989 e a de 2000 têm canal próprio', () => {
-        for (const era of [1985, 1989, 2000, 2005, 2026]) expect(canalDaEra(era).proprio).toBe(true);
+    it('as seis épocas têm canal próprio', () => {
+        for (const era of [1985, 1989, 2000, 2005, 2015, 2026]) expect(canalDaEra(era).proprio).toBe(true);
     });
 
     it('época sem canal usa o geral, sem quebrar', () => {
-        const geral = canalDaEra(2015);
+        const geral = canalDaEra(1999);
         expect(geral.proprio).toBe(false);
         expect(geral.Canal).toBeTypeOf('function');
         expect(geral.Notificacao).toBeTypeOf('function');
