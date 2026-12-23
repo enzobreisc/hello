@@ -21,6 +21,7 @@ use Illuminate\Support\Carbon;
  * @property Modo $modo
  * @property bool $com_ajuda
  * @property int $pontos
+ * @property bool $conta_no_ranking
  */
 class Progresso extends Model
 {
@@ -29,15 +30,15 @@ class Progresso extends Model
     protected $table = 'progressos';
 
     /** @var array<string, mixed> */
-    protected $attributes = ['modo' => 'normal', 'com_ajuda' => false, 'pontos' => 0];
+    protected $attributes = ['modo' => 'normal', 'com_ajuda' => false, 'pontos' => 0, 'conta_no_ranking' => true];
 
     /** @var list<string> */
-    protected $fillable = ['jogador_id', 'tarefa', 'melhor_tentativa_id', 'concluida_em', 'modo', 'com_ajuda', 'pontos'];
+    protected $fillable = ['jogador_id', 'tarefa', 'melhor_tentativa_id', 'concluida_em', 'modo', 'com_ajuda', 'pontos', 'conta_no_ranking'];
 
     /** @return array<string, string> */
     protected function casts(): array
     {
-        return ['concluida_em' => 'datetime', 'modo' => Modo::class, 'com_ajuda' => 'boolean'];
+        return ['concluida_em' => 'datetime', 'modo' => Modo::class, 'com_ajuda' => 'boolean', 'conta_no_ranking' => 'boolean'];
     }
 
     /** @return BelongsTo<Jogador, $this> */

@@ -3,6 +3,10 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { router } from '@inertiajs/react';
 
 import { FalhaDeApi, enviarTentativa, escolherModo, novaChave, pedirPista, pedirSolucao } from './api';
+import { executarNoWorker } from '../executores';
+import type { SaidaDeExecucao } from '../executores';
+import { FalhaDeCasos, paraEnviar, pedirCasos } from '../executores/tarefa';
+import { configDaFase } from './epocas';
 import { modoValido } from './modos';
 import type { DificuldadeDaFase, DificuldadeDaTarefa, FaseDoJogo, ModoDeJogo, PassoDoAgente, ProgressoDaTarefa, ProgressoDoJogador, RespostaDaTentativa, ResumoDePistas, SolucaoComentada, TarefaDoJogo } from '../tipos';
 
@@ -71,6 +75,8 @@ export interface Jogo {
     /** Passos do agente que chegaram enquanto o envio ainda corre (streaming). */
     passosAoVivo: PassoDoAgente[];
     envio: SituacaoDoEnvio;
+    /** A última execução no navegador desta tarefa (fases da versão 2): saída do console, erro do código, desafio. */
+    local: SaidaDeExecucao | null;
     enviando: boolean;
     /** Segundos até o limite de envios liberar; 0 quando livre. */
     espera: number;
@@ -106,6 +112,7 @@ export function useJogo(fase: FaseDoJogo, inicial: ProgressoDoJogador | null, di
     const [progresso, setProgresso] = useState<Record<string, ProgressoDaTarefa>>(inicial?.tarefas ?? {});
     const [respostas, setRespostas] = useState<Record<string, RespostaDaTentativa>>({});
     const [envio, setEnvio] = useState<SituacaoDoEnvio>({ tipo: 'ocioso' });
+    const [locais, setLocais] = useState<Record<string, SaidaDeExecucao>>({});
     const [espera, setEspera] = useState(0);
     const [pistaErro, setPistaErro] = useState<string | null>(null);
     const [docAberto, setDocAberto] = useState(false);
@@ -171,7 +178,17 @@ export function useJogo(fase: FaseDoJogo, inicial: ProgressoDoJogador | null, di
         const chave = reaproveita && pendente.current ? pendente.current.chave : novaChave();
         pendente.current = { tarefa: tarefa.id, codigo, chave };
         try {
-            const r = await enviarTentativa(tarefa.id, codigo, chave, fase.numero === 6 ? (p) => setPassosAoVivo((a) => [...a, p]) : undefined);
+            // Fases da versão 2 (JavaScript): o navegador roda os casos num Worker e manda só o resultado.
+            let extra: Record<string, unknown> | undefined;
+            if (configDaFase(fase.numero)?.noNavegador) {
+                const casos = await pedirCasos(tarefa.id).catch((e: unknown) => {
+                    throw new FalhaDeApi('servidor', e instanceof FalhaDeCasos ? e.message : 'Não foi possível carregar os testes.');
+                });
+                const saida = await executarNoWorker({ codigo, casos: casos.casos, testes: casos.testes, restricoes: casos.restricoes, tempoMs: casos.tempo_ms });
+                setLocais((a) => ({ ...a, [tarefa.id]: saida }));
+                extra = { ...paraEnviar(casos, saida) };
+            }
+            const r = await enviarTentativa(tarefa.id, codigo, chave, fase.numero === 6 ? (p) => setPassosAoVivo((a) => [...a, p]) : undefined, extra);
             pendente.current = null;
             setRespostas((a) => ({ ...a, [tarefa.id]: r }));
             setProgresso((a) => {
@@ -288,6 +305,7 @@ export function useJogo(fase: FaseDoJogo, inicial: ProgressoDoJogador | null, di
         resposta: respostas[tarefa.id] ?? null,
         passosAoVivo,
         envio,
+        local: locais[tarefa.id] ?? null,
         enviando: envio.tipo === 'enviando',
         espera,
         executar,

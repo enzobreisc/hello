@@ -2,6 +2,7 @@
 
 use App\Agentes\Avaliacao\CorretorAgentes;
 use App\BancoDescartavel\CorretorSql;
+use App\Correcao\Navegador\CorretorDoNavegador;
 use App\Montador\CorretorAssembly;
 
 return [
@@ -25,6 +26,8 @@ return [
         1 => CorretorAssembly::class,
         6 => CorretorAgentes::class,
         4 => CorretorSql::class,
+        // Versão 2: JavaScript roda no navegador (docs/v2-navegador.md). Só vale se a fase 5 estiver em HELLO_FASES_ATIVAS.
+        5 => CorretorDoNavegador::class,
     ],
 
     /* Quantidade de viagens entre épocas (a viagem N leva da fase N à N+1). */

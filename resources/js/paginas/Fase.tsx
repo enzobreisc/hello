@@ -5,6 +5,7 @@ import Layout from '../componentes/Layout';
 import { configDaFase } from '../fase/epocas';
 import LayoutAssembly from '../fase/LayoutAssembly';
 import LayoutIa from '../fase/LayoutIa';
+import LayoutJs from '../fase/LayoutJs';
 import LayoutSql from '../fase/LayoutSql';
 import AvisoDaMesa from '../fase/mesa/AvisoDaMesa';
 import { ContextoDaMesa } from '../fase/mesa/contexto';
@@ -27,14 +28,14 @@ interface Props {
     proxima: string;
 }
 
-const LAYOUTS = { 1: LayoutAssembly, 4: LayoutSql, 6: LayoutIa } as const;
+const LAYOUTS = { 1: LayoutAssembly, 4: LayoutSql, 5: LayoutJs, 6: LayoutIa } as const;
 
 export default function Fase({ fase, progresso, proxima, dificuldade, mesa }: Props) {
     const config = configDaFase(fase.numero);
     const Tela = LAYOUTS[fase.numero as keyof typeof LAYOUTS];
     const { jogador } = usePage<PropsCompartilhadas>().props;
 
-    // Fases da versão 2 (C, PHP, JS) ainda não têm tela jogável.
+    // Fases da versão 2 (C e PHP) ainda não têm tela jogável.
     if (!config || !Tela || fase.tarefas.length === 0) {
         return (
             <Layout>

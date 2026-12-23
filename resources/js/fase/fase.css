@@ -2,6 +2,7 @@
 @import '../../../design/tokens.css';
 @import '../../../design/epocas/1985.css';
 @import '../../../design/epocas/2005.css';
+@import '../../../design/epocas/2015.css';
 @import '../../../design/epocas/2026.css';
 
 .visualmente-oculto {
@@ -1612,4 +1613,328 @@
 
 .fase-ia .execucao-cota {
     margin: 0 0 8px;
+}
+
+/* ---------- 2015: editor escuro, navegador e console ---------- */
+
+.fase-js {
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr) 370px;
+    grid-template-rows: minmax(0, 1fr) 64px;
+    height: 100vh;
+    min-height: 0;
+    --ep-ok: var(--ep-sintaxe-texto);
+    --ep-erro: #ff8a7a;
+    --ep-alerta: var(--ep-aba-destaque);
+}
+
+.fase-js .js-lateral {
+    grid-row: 1 / 2;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    background: var(--ep-lateral);
+    border-right: 1px solid var(--ep-linha);
+    color: var(--ep-tarefa-fg);
+}
+
+.fase-js .js-marca {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 52px;
+    padding: 0 14px;
+    font: 600 17px var(--ep-fonte-codigo);
+    color: var(--ep-texto);
+}
+
+.fase-js .js-lateral-titulo {
+    padding: 8px 14px;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--ep-texto-suave);
+}
+
+.fase-js .tarefa {
+    border-left: 2px solid transparent;
+    font-size: 15px;
+}
+
+.fase-js .tarefa[aria-current='true'] {
+    border-left-color: var(--ep-aba-destaque);
+    color: var(--ep-selecao-fg);
+}
+
+.fase-js .tarefa-marca {
+    font: 400 13px var(--ep-fonte-codigo);
+    color: var(--ep-texto-suave);
+}
+
+.fase-js .js-enunciado {
+    flex: 1;
+    padding: 14px;
+    margin-top: 8px;
+    border-top: 1px solid var(--ep-linha);
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--ep-texto);
+}
+
+.fase-js .js-centro {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+}
+
+.fase-js .js-aba {
+    display: flex;
+    min-height: 40px;
+    background: var(--ep-lateral);
+    border-bottom: 1px solid var(--ep-linha);
+}
+
+.fase-js .js-aba-nome {
+    display: flex;
+    align-items: center;
+    padding: 0 18px;
+    background: var(--ep-fundo);
+    border-top: 2px solid var(--ep-aba-destaque);
+    font: 500 14px var(--ep-fonte-codigo);
+}
+
+.fase-js .js-editor {
+    flex: 1 1 52%;
+    min-height: 220px;
+    overflow: hidden;
+    padding: 8px 0;
+}
+
+.fase-js .js-status {
+    display: flex;
+    justify-content: flex-end;
+    gap: 18px;
+    margin: 0;
+    padding: 4px 14px;
+    background: var(--ep-barra-inferior);
+    border-top: 1px solid var(--ep-linha);
+    font: 400 12px var(--ep-fonte-codigo);
+    color: var(--ep-texto-suave);
+}
+
+.fase-js .js-testes {
+    flex: 1 1 48%;
+    padding: 14px 18px;
+    border-top: 1px solid var(--ep-linha);
+    font-size: 15px;
+}
+
+.fase-js .js-direita {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    border-left: 1px solid var(--ep-linha);
+    background: var(--ep-lateral);
+}
+
+.fase-js .js-navegador {
+    flex: 0 0 auto;
+    background: var(--ep-navegador-bg);
+    color: var(--ep-navegador-fg);
+    border-bottom: 1px solid var(--ep-linha);
+}
+
+.fase-js .js-endereco {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 12px;
+    background: var(--ep-navegador-barra);
+    border-bottom: 1px solid var(--ep-navegador-borda);
+}
+
+.fase-js .js-pontos {
+    display: inline-flex;
+    gap: 5px;
+}
+
+.fase-js .js-pontos i {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--ep-navegador-borda);
+}
+
+.fase-js .js-url {
+    flex: 1;
+    padding: 3px 10px;
+    border: 1px solid var(--ep-navegador-borda);
+    border-radius: var(--hello-raio-botao);
+    background: var(--ep-navegador-bg);
+    font: 400 14px var(--ep-fonte-codigo);
+}
+
+.fase-js .js-pagina {
+    min-height: 150px;
+    padding: 16px;
+}
+
+.fase-js .js-pagina p {
+    margin: 0 0 8px;
+}
+
+.fase-js .js-pagina-titulo {
+    font: 600 20px var(--ep-fonte-ui);
+}
+
+.fase-js .js-pagina .suave {
+    color: var(--ep-navegador-fg);
+}
+
+.fase-js .js-bolinhas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    list-style: none;
+    margin: 4px 0 12px;
+    padding: 0;
+}
+
+.fase-js .js-bolinhas li {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #6b7a6f;
+}
+
+.fase-js .js-bolinhas li.passou {
+    background: #2f8f55;
+}
+
+.fase-js .js-bolinhas li.falhou {
+    background: #c43d2e;
+}
+
+.fase-js .js-pagina-tempo {
+    font-size: 13px;
+}
+
+.fase-js .js-console {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.fase-js .js-console-titulo {
+    padding: 8px 14px;
+    font: 600 13px var(--ep-fonte-ui);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--ep-texto-suave);
+    border-bottom: 1px solid var(--ep-linha);
+}
+
+.fase-js .js-console-corpo {
+    flex: 1;
+    padding: 10px 14px;
+    font: 400 15px/1.8 var(--ep-fonte-codigo);
+}
+
+.fase-js .js-linha,
+.fase-js .js-console-vazio {
+    margin: 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.fase-js .js-console-vazio {
+    color: var(--ep-texto-suave);
+}
+
+.fase-js .js-erro {
+    color: var(--ep-erro);
+}
+
+.fase-js .js-desafio {
+    margin-top: 12px;
+}
+
+.fase-js .js-desafio .js-console-titulo {
+    padding: 4px 0;
+    border: 0;
+}
+
+.fase-js .js-desafio ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font: 400 14px/1.5 var(--ep-fonte-ui);
+}
+
+.fase-js .js-desafio li {
+    display: flex;
+    gap: 8px;
+    padding: 2px 0;
+}
+
+.fase-js .js-desafio li.passou > span:first-child {
+    color: var(--ep-ok);
+}
+
+.fase-js .js-desafio li.falhou > span:first-child {
+    color: var(--ep-erro);
+}
+
+.fase-js .js-desafio-msg {
+    display: block;
+    color: var(--ep-texto-suave);
+}
+
+.fase-js .js-barra {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 18px;
+    background: var(--ep-barra-inferior);
+    border-top: 1px solid var(--ep-linha);
+}
+
+.fase-js .js-barra .acoes {
+    flex-direction: row;
+    gap: 12px;
+    margin-left: auto;
+}
+
+.fase-js .botao-era {
+    border-radius: var(--hello-raio-botao);
+}
+
+.fase-js .botao-era.acao-principal {
+    background: var(--ep-acao-bg);
+    color: var(--ep-acao-fg);
+}
+
+@media (max-width: 1100px) {
+    .fase-js {
+        display: flex;
+        flex-direction: column;
+        height: auto;
+    }
+
+    .fase-js .js-direita,
+    .fase-js .js-lateral {
+        border: 0;
+    }
+
+    .fase-js .js-editor {
+        min-height: 300px;
+    }
+
+    .fase-js .js-barra {
+        flex-wrap: wrap;
+        padding: 10px 14px;
+    }
 }

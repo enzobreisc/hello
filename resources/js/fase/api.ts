@@ -1,7 +1,7 @@
 import type { GuiaDaLinguagem, ModoDeJogo, PassoDoAgente, RespostaDaTentativa, ResumoDePistas, SolucaoComentada } from '../tipos';
 
 /** Falhas que a tela trata de jeito diferente. */
-export type TipoDeFalha = 'rede' | 'limite' | 'indisponivel' | 'sessao' | 'invalido' | 'servidor' | 'sem_tentativas' | 'travado';
+export type TipoDeFalha = 'rede' | 'limite' | 'indisponivel' | 'sessao' | 'invalido' | 'servidor' | 'sem_tentativas' | 'travado' | 'selo';
 
 export class FalhaDeApi extends Error {
     constructor(
@@ -114,8 +114,11 @@ export async function lerStream(corpo: ReadableStream<Uint8Array>, aoChegar: (b:
  * Envia o código e devolve a correção: resultado por teste e o exemplo da fase. Se o servidor responder
  * em streaming (`application/x-ndjson`, como fará a fase de IA), `aoPasso` recebe cada passo do agente.
  */
-export async function enviarTentativa(tarefa: string, codigo: string, chave: string, aoPasso?: (p: PassoDoAgente) => void): Promise<RespostaDaTentativa> {
-    const { status, dados, cabecalhos, corpo } = await post(`/tarefas/${encodeURIComponent(tarefa)}/tentativas`, { codigo, chave }, aoPasso !== undefined);
+export async function enviarTentativa(tarefa: string, codigo: string, chave: string, aoPasso?: (p: PassoDoAgente) => void, extra?: Record<string, unknown>): Promise<RespostaDaTentativa> {
+    const { status, dados, cabecalhos, corpo } = await post(`/tarefas/${encodeURIComponent(tarefa)}/tentativas`, { codigo, chave, ...extra }, aoPasso !== undefined);
+    if (status === 422 && dados.situacao === 'selo_invalido') {
+        throw new FalhaDeApi('selo', mensagemDe(dados, 'Recarregue a página e tente de novo.'));
+    }
     if (status === 422 && dados.situacao === 'sem_tentativas') {
         throw new FalhaDeApi('sem_tentativas', mensagemDe(dados, 'As tentativas desta etapa acabaram.'));
     }

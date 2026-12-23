@@ -5,6 +5,7 @@ use App\Contas\Http\ContaController;
 use App\Contas\Http\EntradaController;
 use App\Contas\Http\RankingController;
 use App\Contas\Http\VisitanteController;
+use App\Correcao\Http\CasosController;
 use App\Correcao\Http\TentativaController;
 use App\Dificuldade\Http\GuiaController;
 use App\Dificuldade\Http\ModoController;
@@ -69,6 +70,11 @@ Route::post('/entrar/escolher', [EntradaController::class, 'decidir'])->middlewa
 Route::post('/tarefas/{tarefa}/tentativas', [TentativaController::class, 'store'])
     ->middleware(['auth', 'throttle:tentativas'])
     ->name('tentativas.store');
+
+// Fases da versão 2 que rodam no navegador: casos executáveis, restrições do Difícil e selo (404 fora das fases ativas).
+Route::get('/tarefas/{tarefa}/casos', [CasosController::class, 'show'])
+    ->middleware(['auth', 'throttle:60,1'])
+    ->name('casos.show');
 
 Route::post('/tarefas/{tarefa}/pistas', [PistaController::class, 'store'])
     ->middleware(['auth', 'throttle:pistas'])
