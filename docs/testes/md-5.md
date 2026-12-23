@@ -21,7 +21,7 @@ Cenário do teste 8 (corrida simulada): gravação com 4 agentes seguindo o plan
 
 Total: **10 testes** em 3 etapas.
 
-## Etapa 1 · Cinco seções que se encaixam (funcionar)
+## Etapa 1 · Quatro seções que se encaixam (funcionar)
 
 Objetivo: Plano, permissões, revisão e avaliação, cada seção passando nas regras da tarefa que a inspirou.
 
