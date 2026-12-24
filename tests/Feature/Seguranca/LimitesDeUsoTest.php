@@ -94,6 +94,46 @@ it('criar visitantes em série também tem teto por IP (senão cada visitante no
     expect($codigos)->toContain(429)->and(count(array_filter($codigos, fn ($c) => $c !== 429)))->toBeLessThanOrEqual($porIp);
 });
 
+it('criar visitante: dois IPs diferentes não dividem o balde (o teto de um não barra o outro)', function () {
+    [, $porIp] = LimitesDeUso::VALORES['visitantes'];
+
+    // Antes da correção, todo visitante caía em visitantes:jogador:anonimo (20/min) e o 21º pedido do IP A já dava 429.
+    $doA = [];
+    for ($i = 0; $i < $porIp; $i++) {
+        $doA[] = $this->withServerVariables(['REMOTE_ADDR' => '198.51.100.20'])->post('/visitante')->getStatusCode();
+        auth()->forgetGuards();
+        $this->flushSession();
+    }
+    expect($doA)->not->toContain(429);
+
+    // O IP A chega ao teto: o pedido seguinte dele para com 429, e só depois o IP B tenta.
+    $this->withServerVariables(['REMOTE_ADDR' => '198.51.100.20'])->post('/visitante')->assertStatus(429);
+    auth()->forgetGuards();
+    $this->flushSession();
+
+    $doB = [];
+    for ($i = 0; $i < 3; $i++) {
+        $doB[] = $this->withServerVariables(['REMOTE_ADDR' => '203.0.113.40'])->post('/visitante')->getStatusCode();
+        auth()->forgetGuards();
+        $this->flushSession();
+    }
+    expect($doB)->not->toContain(429);
+});
+
+it('criar visitante: o mesmo IP para no pedido depois do teto, com 429 e Retry-After', function () {
+    [, $porIp] = LimitesDeUso::VALORES['visitantes'];
+
+    for ($i = 0; $i < $porIp; $i++) {
+        $this->withServerVariables(['REMOTE_ADDR' => '198.51.100.21'])->post('/visitante');
+        auth()->forgetGuards();
+        $this->flushSession();
+    }
+
+    // JSON de propósito: a tela de erro do Inertia (pedido HTML) não repassa o Retry-After, e aqui o que vale é o limite.
+    $r = $this->withServerVariables(['REMOTE_ADDR' => '198.51.100.21'])->postJson('/visitante')->assertStatus(429);
+    expect((int) $r->headers->get('Retry-After'))->toBeGreaterThan(0);
+});
+
 it('a página de limite é a tela do jogo, em português, e não o texto cru', function () {
     segComo(segJogador());
     martelar('/tarefas/asm-1/pistas', LimitesDeUso::VALORES['pistas'][0]);
