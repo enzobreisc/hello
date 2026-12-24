@@ -306,5 +306,493 @@
         "tom": "brincalhao"
       }
     ]
+  },
+  {
+    "id": "ponte_asm_c-m1",
+    "tarefa": "ponte_asm_c",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "memorando",
+    "de": {
+      "id": "aristides",
+      "nome": "Aristides Bonfim",
+      "papel": "chefe do CPD",
+      "cor": "#C9B27C"
+    },
+    "assunto": "Ofício nº 055/85: a máquina nova",
+    "corpo": "Fica encerrado o serviço da Sra. Zilda Brandão, **protocolado** em todas as vias.\n\nA obra do prédio atrasou, e o laboratório trocará de máquina quando ela terminar. Quem tiver programa no XT, passe para disquete antes da troca. Não sei a data. Sem protocolo, não houve data.\n\nA. Bonfim, chefe do CPD",
+    "hora": "17:58",
+    "respostas": [
+      {
+        "id": "ponte_asm_c-m1-r1",
+        "texto": "Protocolado. Passo para disquete.",
+        "tom": "seco"
+      },
+      {
+        "id": "ponte_asm_c-m1-r2",
+        "texto": "Valeu pelo ano, chefe.",
+        "tom": "caloroso"
+      }
+    ]
+  },
+  {
+    "id": "ponte_asm_c-m2",
+    "tarefa": "ponte_asm_c",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "bilhete",
+    "de": {
+      "id": "naldo",
+      "nome": "Naldo",
+      "papel": "colega de laboratório",
+      "cor": "#7FB8E6"
+    },
+    "corpo": "Dizem que a máquina nova tem disco de verdade. Eu só acredito quando ligar. Seguro a **fila** do café. Quando você voltar, confere linha por linha!\n\n— Naldo",
+    "hora": "18:12",
+    "respostas": [
+      {
+        "id": "ponte_asm_c-m2-r1",
+        "texto": "Ligo, e você confere.",
+        "tom": "brincalhao"
+      },
+      {
+        "id": "ponte_asm_c-m2-r2",
+        "texto": "Guarda meu lugar na fila.",
+        "tom": "caloroso"
+      }
+    ]
+  },
+  {
+    "id": "ponte_asm_c-m3",
+    "tarefa": "ponte_asm_c",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "bbs",
+    "de": {
+      "id": "beto",
+      "nome": "Beto",
+      "papel": "colega de laboratório",
+      "cor": "#E6A0E0"
+    },
+    "corpo": "Chegou um da Dalva, né? Eu sou o Beto, do laboratório.\n\nAposto um café que você ainda não sabe o que é um disquete de 5¼ com etiqueta à mão. Em Pascal isso já saía certo, mas tudo bem.",
+    "hora": "seg, 6 de novembro",
+    "respostas": [
+      {
+        "id": "ponte_asm_c-m3-r1",
+        "texto": "Aceito a aposta, Beto.",
+        "tom": "confiante"
+      },
+      {
+        "id": "ponte_asm_c-m3-r2",
+        "texto": "Qual é o café de hoje?",
+        "tom": "curioso"
+      }
+    ]
+  },
+  {
+    "id": "ponte_asm_c-m4",
+    "tarefa": "ponte_asm_c",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "listagem",
+    "de": {
+      "id": "vania",
+      "nome": "Vânia",
+      "papel": "monitora do laboratório, mentora",
+      "cor": "#A8D8B9"
+    },
+    "assunto": "Bandeja da impressora do laboratório",
+    "corpo": "Papel contínuo do festival de 85, ainda na bandeja da impressora. Lê antes de imprimir de novo. Compila antes de opinar.\n\n— Vânia",
+    "anexos": [
+      {
+        "tipo": "log",
+        "titulo": "Bandeja da impressora",
+        "conteudo": "ROCK IN RIO 85\nTOTAL: 65000\nORDENS: 120"
+      }
+    ],
+    "hora": "17:44",
+    "respostas": [
+      {
+        "id": "ponte_asm_c-m4-r1",
+        "texto": "Lido. Vou compilar antes.",
+        "tom": "humilde"
+      },
+      {
+        "id": "ponte_asm_c-m4-r2",
+        "texto": "Que relatório bonito.",
+        "tom": "brincalhao"
+      }
+    ]
+  },
+  {
+    "id": "ponte_c_php-m1",
+    "tarefa": "ponte_c_php",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "fax",
+    "de": {
+      "id": "orestes",
+      "nome": "Seu Orestes",
+      "papel": "chefe do CPD do banco",
+      "cor": "#D6A15E"
+    },
+    "assunto": "Fax nº 14/89: CPD do banco",
+    "corpo": "Para o laboratório, aos cuidados de quem estiver na mesa.\n\nA apuração de 15 de novembro saiu do programa novo com o carimbo do juiz. Guardei a cópia no CPD. O banco vai trocar o cartão de ponto por terminal no ano que vem. No meu tempo era cartão. Agora vai ser tela. Não me peça para gostar.\n\nSeu Orestes, CPD do banco",
+    "hora": "19:41",
+    "respostas": [
+      {
+        "id": "ponte_c_php-m1-r1",
+        "texto": "Recebido. A cópia fica comigo.",
+        "tom": "seco"
+      },
+      {
+        "id": "ponte_c_php-m1-r2",
+        "texto": "Entendo o cartão, seu Orestes.",
+        "tom": "humilde"
+      }
+    ]
+  },
+  {
+    "id": "ponte_c_php-m2",
+    "tarefa": "ponte_c_php",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "bbs",
+    "de": {
+      "id": "beto",
+      "nome": "Beto",
+      "papel": "colega de laboratório",
+      "cor": "#E6A0E0"
+    },
+    "corpo": "A Vânia saiu para o ônibus e me deixou com o café. Quem liga a máquina de madrugada agora? Eu, claro. Em Pascal já saía certo. Em C a gente conversa com a memória, e às vezes ela responde mal.",
+    "hora": "19:52",
+    "respostas": [
+      {
+        "id": "ponte_c_php-m2-r1",
+        "texto": "Eu ligo, Beto. Madrugada é nossa.",
+        "tom": "confiante"
+      },
+      {
+        "id": "ponte_c_php-m2-r2",
+        "texto": "Pascal de novo, Beto?",
+        "tom": "brincalhao"
+      }
+    ]
+  },
+  {
+    "id": "ponte_c_php-m3",
+    "tarefa": "ponte_c_php",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "email",
+    "de": {
+      "id": "fausto",
+      "nome": "Dr. Fausto Rodovalho",
+      "papel": "dono de transportadora, cliente",
+      "cor": "#E0D2A8"
+    },
+    "assunto": "Sede, mapa e telefone",
+    "corpo": "Prezado(a) {nome},\n\nA firma completa 29 anos em 2000, e o site ainda não tem o endereço da sede. Quero a sede na página inicial, com mapa e telefone de contato.\n\nAtenciosamente,\nDr. Fausto Rodovalho\nTransportadora Rodovalho, desde 1971",
+    "hora": "seg, 14 de agosto",
+    "respostas": [
+      {
+        "id": "ponte_c_php-m3-r1",
+        "texto": "Anotado, Dr. Fausto. Mapa e telefone.",
+        "tom": "confiante"
+      },
+      {
+        "id": "ponte_c_php-m3-r2",
+        "texto": "Vou perguntar o endereço certo, doutor.",
+        "tom": "humilde"
+      }
+    ]
+  },
+  {
+    "id": "ponte_c_php-m4",
+    "tarefa": "ponte_c_php",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "mensageiro",
+    "de": {
+      "id": "tico",
+      "nome": "Tico",
+      "papel": "webdesigner das animações",
+      "cor": "#D7E36A"
+    },
+    "corpo": "fiz o mapa com GIF de caminhãozinho andando. o Fausto vai amar\nmas o telefone tá em letra miúda, esquece o GIF e bota o telefone em destaque",
+    "hora": "09:42",
+    "respostas": [
+      {
+        "id": "ponte_c_php-m4-r1",
+        "texto": "Sem GIF, Tico. Só o telefone.",
+        "tom": "seco"
+      },
+      {
+        "id": "ponte_c_php-m4-r2",
+        "texto": "Deixa o caminhãozinho, fica bom.",
+        "tom": "brincalhao"
+      }
+    ]
+  },
+  {
+    "id": "ponte_php_sql-m1",
+    "tarefa": "ponte_php_sql",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "mensageiro",
+    "de": {
+      "id": "tico",
+      "nome": "Tico",
+      "papel": "webdesigner das animações",
+      "cor": "#D7E36A"
+    },
+    "corpo": "o GIF do caminhãozinho saiu do portal. pesava 40 kB e o Dr. Fausto achou que era bug\nfica sem animação e o portal abre mais rápido. a Kelly disse que eu sou artista, não engenheiro",
+    "hora": "ter, 19 de dezembro",
+    "respostas": [
+      {
+        "id": "ponte_php_sql-m1-r1",
+        "texto": "Você é artista e engenheiro, Tico.",
+        "tom": "caloroso"
+      },
+      {
+        "id": "ponte_php_sql-m1-r2",
+        "texto": "Bug é o GIF, Tico.",
+        "tom": "brincalhao"
+      }
+    ]
+  },
+  {
+    "id": "ponte_php_sql-m2",
+    "tarefa": "ponte_php_sql",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "irc",
+    "de": {
+      "id": "rubao",
+      "nome": "Rubão",
+      "papel": "dono do provedor, mentor",
+      "cor": "#F2A65A"
+    },
+    "corpo": "A SALA 7 FICA ABERTA NO RECESSO. QUEM PASSAR PELA #AGENCIA TRAZ O PANETONE.\nENTROU ALGUÉM? ENTROU!!",
+    "hora": "23:48",
+    "respostas": [
+      {
+        "id": "ponte_php_sql-m2-r1",
+        "texto": "Entrei, Rubão. Trago o panetone.",
+        "tom": "brincalhao"
+      },
+      {
+        "id": "ponte_php_sql-m2-r2",
+        "texto": "Boa noite, Rubão. Até o ano que vem.",
+        "tom": "caloroso"
+      }
+    ]
+  },
+  {
+    "id": "ponte_sql_js-m1",
+    "tarefa": "ponte_sql_js",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "email",
+    "de": {
+      "id": "valadares",
+      "nome": "Sr. Valadares",
+      "papel": "comprador de uma rede de pousadas, cliente",
+      "cor": "#E0A33A"
+    },
+    "assunto": "URGENTE: recibo dos boletos",
+    "corpo": "Já mandei por e-mail, com cópia para o pessoal da rede de pousadas.\n\nRecebi o recibo de um boleto só. Quero a confirmação das parcelas no meu nome, e quero para ontem.\n\nSr. Valadares",
+    "hora": "dom, 12 de junho",
+    "respostas": [
+      {
+        "id": "ponte_sql_js-m1-r1",
+        "texto": "Mandado, Sr. Valadares. Com cópia.",
+        "tom": "seco"
+      },
+      {
+        "id": "ponte_sql_js-m1-r2",
+        "texto": "Pode ficar tranquilo, você pagou uma vez só.",
+        "tom": "brincalhao"
+      }
+    ]
+  },
+  {
+    "id": "ponte_sql_js-m2",
+    "tarefa": "ponte_sql_js",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "mensageiro",
+    "de": {
+      "id": "anselmo",
+      "nome": "Seu Anselmo",
+      "papel": "DBA aposentado, mentor",
+      "cor": "#B49CE8"
+    },
+    "corpo": "Anselmo diz:\nPrimeiro o modelo, depois a pressa. Quem fechou a liquidação de domingo pode dormir.\nAmanhã eu explico por que o banco não aceita duas parcelas iguais no mesmo dia.",
+    "hora": "23:10",
+    "respostas": [
+      {
+        "id": "ponte_sql_js-m2-r1",
+        "texto": "Explica agora, Seu Anselmo.",
+        "tom": "curioso"
+      },
+      {
+        "id": "ponte_sql_js-m2-r2",
+        "texto": "Primeiro o sono, depois a pressa.",
+        "tom": "brincalhao"
+      }
+    ]
+  },
+  {
+    "id": "ponte_sql_js-m3",
+    "tarefa": "ponte_sql_js",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "celular",
+    "de": {
+      "id": "carol",
+      "nome": "Carol",
+      "papel": "marketing, cliente interna",
+      "cor": "#F2A56B"
+    },
+    "corpo": "Cheguei no ônibus e testei a busca. Digitei 'eletr' e apareceram coisas demais, uma resposta a cada letra. É só um botão, né? Manda o link do card que eu vou mostrar para a campanha.",
+    "hora": "seg, 29 de junho",
+    "respostas": [
+      {
+        "id": "ponte_sql_js-m3-r1",
+        "texto": "Vou olhar agora, Carol.",
+        "tom": "caloroso"
+      },
+      {
+        "id": "ponte_sql_js-m3-r2",
+        "texto": "Não é só um botão. Vou mostrar.",
+        "tom": "confiante"
+      }
+    ]
+  },
+  {
+    "id": "ponte_sql_js-m4",
+    "tarefa": "ponte_sql_js",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "email",
+    "de": {
+      "id": "armando",
+      "nome": "Seu Armando",
+      "papel": "dev sênior, mentor",
+      "cor": "#A5D67B"
+    },
+    "assunto": "Três perguntas antes do código",
+    "corpo": "{nome},\n\nboas-vindas à Mão na Roda. Antes de qualquer código, três perguntas:\n1. Quem testa o seu teste?\n2. Quantas vezes a busca dispara por palavra?\n3. Quem espera o resultado, e o que ele vê enquanto espera?\n\nSeu Armando",
+    "hora": "11:20",
+    "respostas": [
+      {
+        "id": "ponte_sql_js-m4-r1",
+        "texto": "Respondo até amanhã, seu Armando.",
+        "tom": "humilde"
+      },
+      {
+        "id": "ponte_sql_js-m4-r2",
+        "texto": "A primeira é o teste. Eu escrevo.",
+        "tom": "confiante"
+      }
+    ]
+  },
+  {
+    "id": "ponte_js_md-m1",
+    "tarefa": "ponte_js_md",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "email",
+    "de": {
+      "id": "carol",
+      "nome": "Carol",
+      "papel": "marketing, cliente interna",
+      "cor": "#F2A56B"
+    },
+    "assunto": "A busca de pessoas foi ao ar",
+    "corpo": "{nome}, FUNCIONOU!!! A busca de pessoas foi ao ar às 18h e a campanha da noite inteira ficou no ar sem derrubar nada.\n\nManda o cartão para a gente imprimir no adesivo. É só um botão, né? Brincadeira. Eu sei que não é.\n\nCarol",
+    "hora": "sex, 27 de novembro",
+    "respostas": [
+      {
+        "id": "ponte_js_md-m1-r1",
+        "texto": "Imprime, Carol. Sem botão.",
+        "tom": "brincalhao"
+      },
+      {
+        "id": "ponte_js_md-m1-r2",
+        "texto": "Foi um PR pequeno, Carol.",
+        "tom": "caloroso"
+      }
+    ]
+  },
+  {
+    "id": "ponte_js_md-m2",
+    "tarefa": "ponte_js_md",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "chat",
+    "de": {
+      "id": "leo",
+      "nome": "Leo",
+      "papel": "dev front-end",
+      "cor": "#7AD0E0"
+    },
+    "corpo": "Cinco linhas no framework, eu disse. Mas o debounce ficou no seu arquivo mesmo, e isso já é uma vitória.\n\nSe for mexer na busca de novo, me chama. Eu trago o framework da semana.",
+    "hora": "18:24",
+    "respostas": [
+      {
+        "id": "ponte_js_md-m2-r1",
+        "texto": "Me chama, Leo. Sem framework.",
+        "tom": "brincalhao"
+      },
+      {
+        "id": "ponte_js_md-m2-r2",
+        "texto": "Foi bom ter você no time, Leo.",
+        "tom": "caloroso"
+      }
+    ]
+  },
+  {
+    "id": "ponte_js_md-m3",
+    "tarefa": "ponte_js_md",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "alerta",
+    "de": {
+      "id": "alertas",
+      "nome": "Painel de alertas",
+      "papel": "sistema",
+      "cor": "#FFB23E"
+    },
+    "corpo": "CONTA CRIADA NO TIME. ACESSO AO REPOSITÓRIO: liberado.\nPAINEL: nenhum alerta aberto. Último deploy: quinta, 23h10.",
+    "hora": "sex, 11 de dezembro"
+  },
+  {
+    "id": "ponte_js_md-m4",
+    "tarefa": "ponte_js_md",
+    "etapa": null,
+    "tipo": "conversa",
+    "canal": "chat",
+    "de": {
+      "id": "neide",
+      "nome": "Neide Cavalcante",
+      "papel": "segurança de aplicações, mentora",
+      "cor": "#6FD3C0"
+    },
+    "corpo": "Boas-vindas ao time. Antes de aceitar sugestão de agente, leia o diff. Desconfie com carinho.\n\nQuando a Tânia pedir, a gente conversa sobre trancar a porta.",
+    "hora": "17:33",
+    "respostas": [
+      {
+        "id": "ponte_js_md-m4-r1",
+        "texto": "Vou ler o diff, Neide.",
+        "tom": "humilde"
+      },
+      {
+        "id": "ponte_js_md-m4-r2",
+        "texto": "Trancar a porta eu topo.",
+        "tom": "brincalhao"
+      }
+    ]
   }
 ]

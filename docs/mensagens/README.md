@@ -13,7 +13,7 @@ Cada arquivo é uma **lista** de `MensagemDeTarefa` (`resources/js/canais/tipos.
 | `md-1.json` a `md-5.json` | 2026. Canais: `chat`, `celular`, `email`, `alerta`. |
 | `js-1.json` a `js-5.json` | 2015 (versão 2). Canais: `chat`, `email`, `quadro` (cartão no quadro de tarefas do time), `celular`. |
 | `abertura.json` | O primeiro dia (16 de janeiro de 1985): admissão e bilhetes. `tarefa` é `abertura`. |
-| `pontes.json` | O que chega entre as fases na versão 1: `ponte_asm_sql` (1985 → 2005) e `ponte_sql_md` (2005 → 2026). A época de cada mensagem é a do remetente. |
+| `pontes.json` | O que chega entre as fases. Versão 1: `ponte_asm_sql` (1985 → 2005) e `ponte_sql_md` (2005 → 2026). Versão 2 (as seis fases): `ponte_asm_c` (1985 → 1989), `ponte_c_php` (1989 → 2000), `ponte_php_sql` (2000 → 2005, só a despedida, ver `docs/historia.md`, seção 12), `ponte_sql_js` (2005 → 2015) e `ponte_js_md` (2015 → 2026). A época de cada mensagem é a do remetente. |
 | `validar.py` | Confere tudo. |
 
 ## Cada tarefa tem cinco mensagens base, nesta ordem (mais as réplicas, ver `respondeA`)

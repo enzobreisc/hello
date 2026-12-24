@@ -309,6 +309,16 @@ Para a escrita ficar coerente, estas são as datas das conversas. As do Rock in 
 | `sql-5` | 12 de junho de 2005 (Dia dos Namorados) | domingo |
 | `ponte_asm_sql` | 16 de dezembro de 1985, 17:58, e 3 de maio de 2005, 08:05 | segunda, e terça |
 | `ponte_sql_md` | 13 de junho de 2005, e sexta, 11 de dezembro de 2026 (boas-vindas às 17:30) | segunda, e sexta |
+
+Pontes da versão 2 (as viagens 1 a 5; a chegada de cada uma é o dia da viagem):
+
+| Tarefa | Data | Dia da semana |
+| --- | --- | --- |
+| `ponte_asm_c` | 16 de dezembro de 1985, 17:58, e 6 de novembro de 1989, 17:40 | segunda, e segunda |
+| `ponte_c_php` | 21 de dezembro de 1989, 19:30, e 14 de agosto de 2000 | quinta, e segunda |
+| `ponte_php_sql` | 19 de dezembro de 2000 (só a despedida de 2000; 2005 fica para `sql-1`) | terça |
+| `ponte_sql_js` | 12 de junho de 2005, 23h10, e 29 de junho de 2015 | domingo, e segunda |
+| `ponte_js_md` | 27 de novembro de 2015, e sexta, 11 de dezembro de 2026 (boas-vindas às 17:30) | sexta, e sexta |
 | `md-1` a `md-4` | sexta, 11 de dezembro de 2026, 17:40 a 17:57 | sexta |
 | `md-5` | a mesma sexta, simulado às 18:10 (o relógio do simulado volta às 17:40) | sexta |
 
@@ -381,6 +391,8 @@ Só entra fato com fonte. Pessoas reais aparecem apenas como assunto nas cenas d
 A versão 1 está alinhada. Na rota da versão 2, as viagens, os campos `historia` e as mensagens de C, PHP e JavaScript também estão (ver "Resolvido" abaixo). Continuam abertas:
 
 - `docs/testes/md-5.md` e a etapa 2 de `md-5` divergem em um minuto (revisão às 17:58 contra login às 17:57).
+- Pontes da versão 2, `ponte_php_sql` (viagem 3, 2000 → 2005): só tem a despedida de 2000. Email e mensageiro existem nas duas épocas e nenhum canal é exclusivo de 2005, então o servidor não separa a chegada de 2005 (`EraDoCanalTest`). Decisão do usuário: ou se aceita a ponte só com a despedida (a recepção de 2005 fica por conta de `viagem3` e de `sql-1`), ou se põe um canal de 2005 só dele na tabela `CANAIS_DA_ERA` (o celular de plantão da identidade seria o candidato) nos dois lados, `validar.py` e `EntregaDeMensagens`.
+- Pontes da versão 2, `ponte_js_md` (viagem 5, 2015 → 2026): só o alerta do painel é exclusivo de 2026. O chat, o celular e o e-mail existem nas duas épocas; por isso a primeira mensagem de 2026 é o alerta.
 - Na rota da versão 1, o Final traz recados de Vânia, Rubão e Bia, de épocas que o jogador não viveu; o Hello avisa que são das máquinas "atrás do tapume". A fala "Seis PCs depois" do fecho segue poética.
 - A chegada de `viagem3` avisa pelo celular que o sistema parou ("O celular vibra"), e a animação de ida dela é feita em volta desse celular; `ponte_asm_sql` avisa pelo mensageiro. Os dois meios existiam em 2005; fica como está até alguém redesenhar a ida.
 

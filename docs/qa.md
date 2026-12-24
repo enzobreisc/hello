@@ -33,7 +33,7 @@ Suíte no fim: `tsc` sem erro, vitest 666, build sem aviso, `composer test` com 
 
 ### O que sobrou
 
-- **Não há mensagens de ponte para as viagens 1 a 5.** Só `ponte_asm_sql` e `ponte_sql_md` existem em `pontes.json`. Na rota das seis fases a mesa abre direto na demanda da fase nova; as cenas de viagem fazem a transição. A tabela de canais já está pronta para quando essas mensagens forem escritas (ex.: 1989 para 2000 usaria `fax` e depois `email`).
+- **Pontes das viagens 1 a 5: escritas e ligadas** (`ponte_asm_c`, `ponte_c_php`, `ponte_php_sql`, `ponte_sql_js`, `ponte_js_md`, em `config/hello.php`). Na passada seguinte, ficou em aberto a ponte 2000 → 2005: só tem a despedida de 2000, porque email e mensageiro existem nas duas épocas (`docs/historia.md`, seção 12, com a decisão do usuário). A de 2015 → 2026 entra pelo alerta.
 - O flag `natal` de `Loja2005` ficou sem cena que o use.
 - Só Chromium (o navegador do Orca). Safari, Firefox, leitor de tela e celular de verdade não foram vistos. Cada requisição de PHP leva ~150 ms nesta máquina; numa máquina bem mais lenta, o limite de 2 s por requisição pode apertar.
 - O texto foi colado no editor de uma vez, não tecla a tecla.

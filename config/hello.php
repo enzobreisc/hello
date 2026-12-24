@@ -54,8 +54,15 @@ return [
     | (docs/dialogos/<id>.json). Chave "de-para" com os números das fases.
     */
     'pontes' => [
+        // Versão 1 (fases 1, 4 e 6): a ponte pula C, PHP e JavaScript.
         '1-4' => 'ponte_asm_sql',
         '4-6' => 'ponte_sql_md',
+        // Versão 2 (as seis fases): a mesa de cada fase recebe a ponte da viagem que a antecede.
+        '1-2' => 'ponte_asm_c',
+        '2-3' => 'ponte_c_php',
+        '3-4' => 'ponte_php_sql',
+        '4-5' => 'ponte_sql_js',
+        '5-6' => 'ponte_js_md',
     ],
 
     /*

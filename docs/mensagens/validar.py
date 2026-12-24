@@ -40,7 +40,7 @@ TAREFAS_V1 = [f"{p}-{i}" for p in ("asm", "sql", "md") for i in range(1, 6)]
 TAREFAS_V2 = [f"{p}-{i}" for p in ("c", "php") for i in range(1, 6)]
 TAREFAS = TAREFAS_V1 + TAREFAS_V2
 ERA_DA_TAREFA = {"asm": 1985, "c": 1989, "php": 2000, "sql": 2005, "md": 2026}
-PONTES = ("ponte_asm_sql", "ponte_sql_md")
+PONTES = ("ponte_asm_sql", "ponte_sql_md", "ponte_asm_c", "ponte_c_php", "ponte_php_sql", "ponte_sql_js", "ponte_js_md")
 
 # Versão 2, uma época por bloco (cada época entra com as próprias linhas, para não conflitar com as outras).
 TAREFAS_JS = [f"js-{i}" for i in range(1, 6)]
