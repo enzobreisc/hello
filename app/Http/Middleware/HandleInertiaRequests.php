@@ -24,8 +24,8 @@ class HandleInertiaRequests extends Middleware
 
         return [
             ...parent::share($request),
+            // Sem o id do jogador: nenhuma página precisa dele no navegador (a página de status o veria em claro).
             'jogador' => $jogador instanceof Jogador ? [
-                'id' => $jogador->id,
                 'nome' => $jogador->nome,
                 'visitante' => $jogador->ehVisitante(),
                 'modo' => $jogador->modo->value,
