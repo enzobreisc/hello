@@ -19,6 +19,7 @@ use App\Jornada\Http\MensagensController;
 use App\Jornada\Http\NomeController;
 use App\Jornada\Http\PaginasController;
 use App\Jornada\Http\PistaController;
+use App\Status\Http\StatusController;
 use Illuminate\Contracts\Http\Kernel;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
@@ -51,6 +52,9 @@ Route::get('/abertura', [PaginasController::class, 'abertura'])->name('abertura'
 Route::get('/fase/{n}', [PaginasController::class, 'fase'])->whereNumber('n')->name('fase');
 Route::get('/viagem/{n}', [PaginasController::class, 'viagem'])->whereNumber('n')->name('viagem');
 Route::get('/final', [PaginasController::class, 'final'])->name('final');
+
+// Status público (ENZ-151): só números e estados, sem dado de jogador. Limite por IP; os números vêm de cache.
+Route::get('/status', StatusController::class)->middleware('throttle:status')->name('status');
 
 // Escolha do modo de dificuldade: a tela logo depois da abertura e o seletor da fase. Quem ainda não entrou
 // deixa a escolha na sessão (Visitante::entrar a aplica).

@@ -26,8 +26,10 @@ final class LimitesDeUso
 
     public const VISITANTES = 'visitantes';
 
+    public const STATUS = 'status';
+
     /** Rotas sem jogador: o limite é só por IP. */
-    public const SO_POR_IP = [self::VISITANTES];
+    public const SO_POR_IP = [self::VISITANTES, self::STATUS];
 
     /** @var array<string, array{0: int, 1: int}> */
     public const VALORES = [
@@ -35,6 +37,7 @@ final class LimitesDeUso
         self::PISTAS => [20, 60],
         self::AGENTES => [6, 20],
         self::VISITANTES => [0, 30],
+        self::STATUS => [0, 30],
     ];
 
     public static function registrar(): void

@@ -30,6 +30,7 @@ class CorrigirTentativa
     {
         $tentativa = $this->tentativa;
         $inicio = hrtime(true);
+        $tarefa = null;
 
         try {
             $tarefa = $catalogo->tarefa($tentativa->tarefa);
@@ -41,6 +42,7 @@ class CorrigirTentativa
                 $this->registrar($tentativa, SituacaoDaTentativa::Erro, [
                     new ResultadoDeTeste('correção', false, 'Esta tarefa ainda não tem corretor.'),
                 ], $inicio, null, $pontuacao);
+                $this->medir($tarefa, MedicaoDeCorrecao::ERRO, $inicio);
 
                 return;
             }
@@ -56,14 +58,43 @@ class CorrigirTentativa
                 $tarefa,
                 $pontuacao,
             );
+            $this->medir($tarefa, $aprovada ? MedicaoDeCorrecao::APROVADA : MedicaoDeCorrecao::REPROVADA, $inicio);
         } catch (BancoDescartavelIndisponivel $e) {
             // Sem o banco de correção a tentativa não é corrigida nem contada: quem chamou decide (503, sem registrar erro).
+            // A medição fica só como contagem de falha da página de status; a tentativa em si é apagada por quem chamou.
+            $this->medir($tarefa, MedicaoDeCorrecao::INDISPONIVEL, $inicio);
+
             throw $e;
         } catch (Throwable $e) {
             report($e);
             $this->registrar($tentativa, SituacaoDaTentativa::Erro, [
                 new ResultadoDeTeste('correção', false, 'A correção falhou. Tente de novo.'),
             ], $inicio, null, $pontuacao);
+            $this->medir($tarefa, MedicaoDeCorrecao::ERRO, $inicio);
+        }
+    }
+
+    /**
+     * Mede a correção para a página de status. Roda depois de a tentativa ser gravada e nunca a desfaz: se a
+     * medição falhar, o jogador recebe o resultado normalmente e o erro vai só para o log.
+     */
+    private function medir(?Tarefa $tarefa, string $desfecho, int|float $inicio): void
+    {
+        // Tentativa do navegador (v2) não passa pela correção do servidor: não entra na medição.
+        if ($this->tentativa->origem === 'navegador') {
+            return;
+        }
+
+        try {
+            MedicaoDeCorrecao::create([
+                'fase' => $tarefa?->fase,
+                'tarefa' => $tarefa?->id,
+                'desfecho' => $desfecho,
+                'duracao_ms' => (int) ((hrtime(true) - $inicio) / 1_000_000),
+                'criado_em' => now(),
+            ]);
+        } catch (Throwable $e) {
+            report($e);
         }
     }
 
