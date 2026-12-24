@@ -2,6 +2,7 @@
 
 namespace App\Correcao\Http;
 
+use App\BancoDescartavel\BancoDescartavelIndisponivel;
 use App\Correcao\CorretorComExemplo;
 use App\Correcao\CorrigirTentativa;
 use App\Correcao\Navegador\CorretorDoNavegador;
@@ -119,7 +120,20 @@ class TentativaController
         );
 
         if ($tentativa->wasRecentlyCreated) {
-            CorrigirTentativa::dispatchSync($tentativa);
+            try {
+                CorrigirTentativa::dispatchSync($tentativa);
+            } catch (BancoDescartavelIndisponivel $e) {
+                // O banco de correção está fora do ar: a tentativa não foi corrigida, então não fica registrada
+                // (o jogador reenvia com a mesma chave ou outra, sem perder nada) e a tela mostra o aviso (503).
+                report($e);
+                $tentativa->resultados()->delete();
+                $tentativa->delete();
+
+                return response()->json([
+                    'situacao' => 'indisponivel',
+                    'mensagem' => 'A correção desta fase está fora do ar agora. Seu código não foi enviado e nada foi perdido; tente de novo daqui a pouco.',
+                ], 503);
+            }
             $tentativa->refresh();
         }
 

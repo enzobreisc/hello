@@ -103,10 +103,29 @@ abstract class SuiteSql
         $this->exigir($estado === $esperado, "O banco recusou {$quando}, mas com o erro {$estado} em vez de {$esperado}.");
     }
 
-    /** O jogador errou o SQL: a mensagem é do servidor dele (já sem DETAIL), então dá para mostrar. */
+    /**
+     * Como `rodar`, mas o erro do servidor sai só com o SQLSTATE. Para quando a massa escondida já está no banco
+     * (sql-3 e sql-4): um RAISE do jogador com valores poderia trazer dados dela para a tela. Erro que a própria
+     * correção produz (tamanho, comandos demais) não tem texto do servidor e sai como veio.
+     */
+    protected function rodarSemTexto(Ambiente $a, string $sql): ResultadoDoScript
+    {
+        $r = $a->executor->executar($sql);
+        if (! $r->ok()) {
+            throw $r->sqlstate === null && $r->erro !== null
+                ? new ErroDoBanco($r->erro)
+                : new ErroDoBanco('', $r->sqlstate);
+        }
+
+        return $r;
+    }
+
+    /** O jogador errou o SQL: a mensagem é do servidor dele (já sem DETAIL), então dá para mostrar. Sem texto, só o SQLSTATE. */
     public static function motivo(ErroDoBanco $e): string
     {
-        return 'Seu SQL falhou'.($e->sqlstate !== null ? " ({$e->sqlstate})" : '').': '.$e->getMessage();
+        $estado = $e->sqlstate !== null ? " ({$e->sqlstate})" : '';
+
+        return $e->getMessage() === '' ? "Seu SQL falhou{$estado}." : "Seu SQL falhou{$estado}: {$e->getMessage()}";
     }
 
     private function mensagemDeErro(PDOException $e): string

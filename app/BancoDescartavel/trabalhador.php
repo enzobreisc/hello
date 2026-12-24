@@ -42,6 +42,38 @@ function dizer(array $dado): void
     fflush(STDOUT);
 }
 
+/**
+ * Primeira coluna da primeira linha de uma consulta, cortada em 1000 caracteres pelo servidor (left() sobre o texto,
+ * o mesmo método do ExecutorSql): o texto inteiro não chega a este processo. Devolve [valor] ou false sem linha.
+ *
+ * @return array{0: ?string}|false
+ */
+function primeiraLinhaCortada(PDO $pdo, string $consulta): array|false
+{
+    try {
+        $colunas = $pdo->query("SELECT * FROM (\n{$consulta}\n) AS hello_q LIMIT 0")->columnCount();
+    } catch (PDOException $e) {
+        if (! in_array($e->getCode(), ['0A000', '42601'], true)) {
+            throw $e;
+        }
+        // WITH que altera dados não cabe em subconsulta: roda como veio (o valor é cortado logo depois).
+        $linha = $pdo->query($consulta)->fetch(PDO::FETCH_NUM);
+
+        return $linha === false ? false : [$linha[0] === null ? null : mb_substr((string) $linha[0], 0, 1000, 'UTF-8')];
+    }
+    if ($colunas < 1) {
+        return false;
+    }
+    $nomes = implode(', ', array_map(fn (int $i): string => "c{$i}", range(1, $colunas)));
+    $linha = $pdo->query("SELECT left(c1::text, 1001) FROM (\n{$consulta}\n) AS hello_q ({$nomes})")->fetch(PDO::FETCH_NUM);
+    if ($linha === false) {
+        return false;
+    }
+    $valor = $linha[0];
+
+    return [$valor === null ? null : (mb_strlen($valor, 'UTF-8') > 1000 ? mb_substr($valor, 0, 1000, 'UTF-8').'…' : $valor)];
+}
+
 /** Lê uma linha sem travar. null = nada ainda; false = o pai fechou o stdin. */
 function linhaSemTravar(): string|false|null
 {
@@ -161,14 +193,14 @@ if ($modo === 'compras') {
             foreach ($compra['comandos'] as $k => $comando) {
                 $palavra = strtoupper(preg_match('/^\s*\(*\s*([A-Za-z]+)/', $comando, $m) === 1 ? $m[1] : '');
                 if (in_array($palavra, ['SELECT', 'WITH', 'VALUES', 'TABLE'], true)) {
-                    $stmt = $pdo->query($comando);
-                    $linhaLida = $stmt === false ? false : $stmt->fetch(PDO::FETCH_NUM);
+                    $linhaLida = primeiraLinhaCortada($pdo, $comando);
                     usleep($cfg['espera_ms'] * 1000);
                     if ($linhaLida === false) {
                         $estado = 'recusada';
                         break;
                     }
-                    $lido ??= $linhaLida[0];
+                    // Só entra no resultado se for número (o estoque lido): texto arbitrário da massa não sai daqui.
+                    $lido ??= is_numeric($linhaLida[0]) ? $linhaLida[0] : null;
                     if ($cfg['guarda'] === 'todas' && is_numeric($linhaLida[0]) && (float) $linhaLida[0] < $compra['qtd']) {
                         $estado = 'recusada';
                         break;

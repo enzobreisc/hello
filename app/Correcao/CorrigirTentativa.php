@@ -2,6 +2,7 @@
 
 namespace App\Correcao;
 
+use App\BancoDescartavel\BancoDescartavelIndisponivel;
 use App\Dificuldade\CarregadorDeDificuldade;
 use App\Dificuldade\Modo;
 use App\Dificuldade\Pontuacao;
@@ -55,6 +56,9 @@ class CorrigirTentativa
                 $tarefa,
                 $pontuacao,
             );
+        } catch (BancoDescartavelIndisponivel $e) {
+            // Sem o banco de correção a tentativa não é corrigida nem contada: quem chamou decide (503, sem registrar erro).
+            throw $e;
         } catch (Throwable $e) {
             report($e);
             $this->registrar($tentativa, SituacaoDaTentativa::Erro, [

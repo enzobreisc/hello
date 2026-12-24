@@ -32,7 +32,7 @@ O monitor CRT tem duas abas: **Código** e **Passo a passo**. A segunda reproduz
 
 ## SQL (2005)
 
-Resultado em tabela e plano do `EXPLAIN` (uma coluna `QUERY PLAN` vira bloco monoespaçado). Antes de executar, a tela mostra o estado de partida da tarefa (`tela.res` e `tela.msg`). Contrato esperado do servidor em `exemplo` quando houver corretor de SQL: `{"res": {cols, lin}, "plano": {cols, lin}, "msg": "Consulta: 0,01 s"}`; o que vier substitui o estado de partida.
+Resultado em tabela e plano do `EXPLAIN` (uma coluna `QUERY PLAN` vira bloco monoespaçado). Antes de executar, a tela mostra o estado de partida da tarefa (`tela.res` e `tela.msg`). Contrato do servidor em `exemplo` (corretor de SQL, `docs/sql.md`): `{"res": {cols, lin}, "plano": {cols, lin}, "msg": "Consulta: 0,01 s"}`; o que vier substitui o estado de partida.
 
 ## IA (2026)
 
