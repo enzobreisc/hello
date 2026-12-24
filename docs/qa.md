@@ -37,7 +37,7 @@ Suíte no fim: `tsc` sem erro, vitest 666, build sem aviso, `composer test` com 
 - O flag `natal` de `Loja2005` ficou sem cena que o use.
 - Só Chromium (o navegador do Orca). Safari, Firefox, leitor de tela e celular de verdade não foram vistos. Cada requisição de PHP leva ~150 ms nesta máquina; numa máquina bem mais lenta, o limite de 2 s por requisição pode apertar.
 - O texto foi colado no editor de uma vez, não tecla a tecla.
-- Produção: não há `Dockerfile` ainda; o passo de build está documentado e testado no CI, mas ninguém publicou no Render. `public/wasm/php/` precisa ir no contêiner.
+- Produção: há `Dockerfile`, `.dockerignore` e `render.yaml` (`docs/producao.md`), mas nada foi publicado nem construído com Docker (a máquina de desenvolvimento não tem Docker). `public/wasm/php/` entra na imagem pelo `build:producao`.
 - O perfil público também mostra o progresso do navegador (só contagem e pontos, com o aviso de que não é ranking). Se não for desejado, é um `filter` no `PerfilDoJogador`.
 - O banco `hello_qa` ficou com os visitantes desta passada (`@exemplo.com` não foi usado; são visitantes sem e-mail). `php artisan qa:banco` zera.
 
@@ -71,7 +71,7 @@ No navegador (servidor de QA, som mudo): recuperação de senha de ponta a ponta
 
 - Antes de existir o `qa:servidor`, as passadas de hoje criaram **visitantes sem e-mail** no banco `hello` (cenas, efeitos e o teste do próprio servidor de QA). A regra só deixa apagar contas `@exemplo.com`, então ficaram.
 - Configurar de verdade o envio no Render: conta no Resend (conferir que o plano grátis segue sem cartão), domínio verificado e as variáveis `MAIL_MAILER=resend` e `RESEND_API_KEY`. Sem domínio próprio, o Resend só entrega ao dono da conta.
-- O tempo de resposta de "Esqueci a senha" só fica igual com e sem conta se o servidor de produção fechar a conexão antes do envio (PHP-FPM). Ainda não há `Dockerfile`.
+- O tempo de resposta de "Esqueci a senha" só fica igual com e sem conta se o servidor de produção fechar a conexão antes do envio (PHP-FPM). O `Dockerfile` (nginx e PHP-FPM, `docs/producao.md`) existe, mas o tempo não foi medido.
 - O filtro de apelidos é uma lista: ofensa criativa passa.
 
 ### Para testar à mão

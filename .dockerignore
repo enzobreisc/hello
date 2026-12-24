@@ -1,0 +1,33 @@
+# Fora da imagem: segredos, dependências locais, testes, controle de versão e as telas do protótipo.
+# docs/ fica: dialogos, dificuldade, mensagens e tarefas.v2.json são lidos em tempo de execução.
+.git
+.github
+.claude
+.vitest
+.env
+.env.*
+!.env.example
+node_modules
+vendor
+public/build
+public/hot
+public/storage
+storage/logs
+# Caches locais de desenvolvimento: packages.php do dev lista pacotes que a imagem não tem (laravel/pail).
+bootstrap/cache/*.php
+storage/framework/views/*.php
+storage/framework/cache/data/*
+storage/framework/sessions/*
+tests
+design
+docs/telas
+docs/telas-fase
+docs/telas-v2
+docs/prototipo
+Dockerfile
+docker-compose.yml
+render.yaml
+*.log
+*.sqlite
+.phpunit.result.cache
+.DS_Store

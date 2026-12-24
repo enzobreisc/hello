@@ -17,8 +17,12 @@ use App\Jornada\Http\LimitesDeUso;
 use App\Jornada\Progresso;
 use App\Jornada\RotaDaJornada;
 use App\Montador\Maquina;
+use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Facades\Route;
 
 /**
  * A tabela "Segurança" de docs/estrutura.md, linha a linha, pela porta de entrada do jogo (as rotas), e não
@@ -139,6 +143,33 @@ it('linha 8, abuso da cota de IA: o limite por minuto do agente é por jogador e
     expect($valores[0])->toBeLessThanOrEqual(6)->and($valores[1])->toBeLessThanOrEqual(20)
         ->and(config('hello.agentes.cotas.jogador'))->toBeGreaterThan(0)->and(config('hello.agentes.cotas.ip'))->toBeGreaterThan(0)
         ->and(config('hello.agentes.cotas.global'))->toBeLessThanOrEqual(100)->and(config('hello.agentes.passos'))->toBe(6);
+});
+
+// Linha 8 (cont.): o Render põe um proxy na frente. Sem trustProxies, REMOTE_ADDR é o proxy e todo jogador
+// cairia no mesmo balde por IP. O IP do cliente vem no fim do X-Forwarded-For, que o cliente pode forjar no começo.
+it('linha 8, cota por IP atrás do proxy: o balde é o IP do cliente, e um X-Forwarded-For forjado não o muda', function () {
+    RateLimiter::for('teste-ip', fn (Request $r) => Limit::perMinute(2)->by("teste:ip:{$r->ip()}"));
+    Route::get('/teste/ip-do-cliente', fn (Request $r) => $r->ip())->middleware('throttle:teste-ip');
+    Route::get('/teste/host', fn (Request $r) => $r->getHost());
+
+    $proxy = ['REMOTE_ADDR' => '10.0.0.7'];
+    // Forjado no começo da cadeia: o IP real do cliente (203.0.113.7) é o último, que o proxy acrescentou.
+    $this->withServerVariables($proxy)->withHeaders(['X-Forwarded-For' => '6.6.6.6, 203.0.113.7'])
+        ->get('/teste/ip-do-cliente')->assertOk()->assertSee('203.0.113.7', false);
+
+    // Outro jogador, pelo mesmo proxy, com outro forjado: não herda o balde do primeiro.
+    $this->withServerVariables($proxy)->withHeaders(['X-Forwarded-For' => '1.1.1.1, 198.51.100.9'])
+        ->get('/teste/ip-do-cliente')->assertOk()->assertSee('198.51.100.9', false);
+
+    // Trocar o forjado a cada pedido do mesmo cliente não escapa do limite de 2 por minuto.
+    $this->withServerVariables($proxy)->withHeaders(['X-Forwarded-For' => '9.9.9.9, 203.0.113.7'])->get('/teste/ip-do-cliente')->assertOk();
+    $this->withServerVariables($proxy)->withHeaders(['X-Forwarded-For' => '8.8.8.8, 203.0.113.7'])->get('/teste/ip-do-cliente')->assertStatus(429);
+
+    // Cabeçalho de host forjado não muda o host, e o HSTS sai quando o proxy diz que a conexão é HTTPS.
+    $this->withServerVariables($proxy)->withHeaders(['X-Forwarded-Host' => 'evil.example'])
+        ->get('/teste/host')->assertOk()->assertDontSee('evil.example', false);
+    $this->withServerVariables($proxy)->withHeaders(['X-Forwarded-Proto' => 'https'])
+        ->get('/saude')->assertHeader('Strict-Transport-Security');
 });
 
 it('linha 9, recuperar senha: a resposta não diz se a conta existe, o banco só guarda o hash e o link serve uma vez', function () {

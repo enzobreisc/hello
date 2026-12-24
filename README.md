@@ -25,6 +25,10 @@ O serviço `app` do `docker-compose.yml` é opcional (só para quem quer tudo no
 
 Sem Docker, use SQLite: no `.env`, troque por `DB_CONNECTION=sqlite` e `DB_DATABASE=database/database.sqlite`, depois `touch database/database.sqlite && php artisan migrate`.
 
+## Produção
+
+O jogo sobe no Render (plano grátis) com o `Dockerfile` e o `render.yaml`, com os bancos no Neon e o e-mail pelo Resend. As variáveis de ambiente, os passos e o que confirmar no primeiro deploy estão em `docs/producao.md`. Nenhum segredo fica no repositório.
+
 ## Verificações
 
 ```bash

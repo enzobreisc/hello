@@ -15,6 +15,15 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        // Atrás do proxy do Render, REMOTE_ADDR é o proxy. O IP do jogador (cota e limites por IP) e o HTTPS
+        // (HSTS) vêm dos cabeçalhos do proxy. Só X-Forwarded-For e X-Forwarded-Proto: o host não é confiado,
+        // para que um X-Forwarded-Host forjado não mude o endereço nos e-mails. Só funciona porque o contêiner
+        // não é alcançável sem passar pelo proxy do Render (docs/seguranca.md, seção 4).
+        $middleware->trustProxies(
+            at: '*',
+            headers: Request::HEADER_X_FORWARDED_FOR | Request::HEADER_X_FORWARDED_PROTO,
+        );
+
         $middleware->web(append: [
             HandleInertiaRequests::class,
         ]);
