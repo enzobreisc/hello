@@ -217,6 +217,6 @@ php artisan agentes:avaliar --tarefa=md-4 --arquivo=meu-texto.md
 
 - As gravações em `app/Agentes/Gravacoes` são escritas à mão. `incidente-login` deve ser regravada com chave real.
 - O caminho de partida ao vivo foi testado só com respostas simuladas. Falta rodar `agentes:avaliar` com a chave do Groq.
-- **A cota por IP vai errar na Render.** `bootstrap/app.php` não configura `trustProxies`, então `request()->ip()` devolve o IP do proxy e todos os jogadores caem no mesmo balde por IP (36 pedidos por dia, uns 6 jogos ao vivo no total). Corrigir é infraestrutura, fora do escopo desta tarefa.
+- **Cota por IP atrás do proxy do Render: resolvido no código.** `bootstrap/app.php` confia no proxy (`X-Forwarded-For` e `X-Forwarded-Proto`), e o teste da linha 8 de `docs/seguranca.md` prova que o balde é o IP do cliente. Falta confirmar no primeiro deploy (`docs/producao.md`).
 - **O juiz por modelo disputa os mesmos 100 pedidos por dia** com as partidas ao vivo: cada tentativa reprovada com chave gasta 1. Muita tentativa nas tarefas `md-*` pode esgotar a cota das partidas. Vale um teto separado para o juiz depois.
 - O Larastan acusa 1 erro fora desta tarefa, em `app/Jornada/Dialogos/ValidadorDeRoteiro.php:299` (`grafo()`, parâmetro `$arestas` sem tipo). Já está assim na `main` e não foi tocado.

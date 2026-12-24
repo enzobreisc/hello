@@ -1,0 +1,75 @@
+# Blueprint do Render (plano grátis). Só o serviço web: o banco é o Neon (dois projetos), fora do Render,
+# porque o PostgreSQL gratuito do Render expira em 30 dias. Valores de segredo ficam em "sync: false":
+# você preenche no painel do Render. Lista e significado em docs/producao.md.
+services:
+  - type: web
+    name: hello
+    runtime: docker
+    plan: free
+    branch: main
+    autoDeploy: true
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /saude
+    envVars:
+      - key: APP_NAME
+        value: "hello.*"
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: "false"
+      - key: APP_KEY
+        sync: false
+      - key: APP_URL
+        sync: false
+      - key: LOG_CHANNEL
+        value: stderr
+      - key: LOG_LEVEL
+        value: info
+
+      # Banco do jogo (Neon, projeto 1). Use a string de conexão do painel do Neon.
+      - key: DB_CONNECTION
+        value: pgsql
+      - key: DB_URL
+        sync: false
+      - key: DB_SSLMODE
+        value: require
+
+      # Banco descartável (Neon, projeto 2, conexão direta sem pooler). Só dados de mentira.
+      - key: DB_DESCARTAVEL_HOST
+        sync: false
+      - key: DB_DESCARTAVEL_PORT
+        value: "5432"
+      - key: DB_DESCARTAVEL_DATABASE
+        sync: false
+      - key: DB_DESCARTAVEL_USERNAME
+        sync: false
+      - key: DB_DESCARTAVEL_PASSWORD
+        sync: false
+      - key: DB_DESCARTAVEL_SSLMODE
+        value: require
+
+      - key: SESSION_DRIVER
+        value: database
+      - key: SESSION_SECURE_COOKIE
+        value: "true"
+      - key: CACHE_STORE
+        value: database
+      - key: QUEUE_CONNECTION
+        value: sync
+
+      # E-mail de "Esqueci a senha": o Render grátis bloqueia SMTP, então a saída é a API do Resend.
+      - key: MAIL_MAILER
+        value: resend
+      - key: RESEND_API_KEY
+        sync: false
+      - key: MAIL_FROM_ADDRESS
+        sync: false
+      - key: MAIL_FROM_NAME
+        value: "hello.*"
+
+      # Agente de IA (Groq, plano grátis).
+      - key: AI_PROVIDER
+        value: groq
+      - key: GROQ_API_KEY
+        sync: false
