@@ -36,7 +36,8 @@ final class TestesSql5 extends SuiteSql
 
         Massas::base($a);
         Massas::modeloDePedidos($a);
-        $this->rodar($a, $blocos['preparar']);
+        // Massa já no banco: como em sql-3 e sql-4, o erro do script sai só com o SQLSTATE (ver rodarSemTexto).
+        $this->rodarSemTexto($a, $blocos['preparar']);
 
         // O que o jogador vê: o relatório em dados pequenos e o plano da consulta quente em 50 mil linhas.
         $this->exemplo = ['msg' => ''];

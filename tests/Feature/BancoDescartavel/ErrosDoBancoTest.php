@@ -70,6 +70,22 @@ it('RAISE do jogador nos dados escondidos de sql-3 e sql-4: só o SQLSTATE sai, 
     'sql-4 RAISE com o estoque' => ['sql-4', "-- preparar\nDO \$\$ BEGIN RAISE EXCEPTION 'estoque %', (SELECT estoque FROM produtos WHERE id = 7); END \$\$\n-- compra(:pedido, :produto, :qtd)\nUPDATE produtos SET estoque = estoque - :qtd WHERE id = :produto"],
 ]);
 
+it('RAISE no preparar de sql-5, com a massa já no banco: só o SQLSTATE sai, sem valor da massa', function () {
+    $this->post('/visitante');
+    // A massa de sql-5 (produtos, "Produto 1" a "Produto 40") já está no banco quando o preparar roda. O RAISE põe
+    // a primeira palavra do produto 7 entre aspas, e o jogador escreve essa palavra no próprio SQL: é o caso em que o
+    // filtro antigo (rodar) devolveria o nome (FiltroDeErros::nomeCitado só volta o que está entre aspas e no SQL).
+    $codigo = "-- preparar\n-- Produto\nDO \$\$ BEGIN RAISE EXCEPTION '\"%\"', (SELECT split_part(nome, ' ', 1) FROM produtos WHERE id = 7) USING ERRCODE = '23505'; END \$\$\n"
+        ."-- relatorio\nSELECT 1\n-- pagar(:pagamento)\nSELECT 1";
+
+    $resposta = $this->postJson('/tarefas/sql-5/tentativas', ['codigo' => $codigo, 'chave' => 'sql-5-oraculo'])->assertCreated();
+
+    expect(array_values(array_unique(array_column($resposta->json('resultados'), 'mensagem'))))
+        ->toBe(['Seu SQL falhou (23505).']);
+    semDetalhesDoBanco((string) $resposta->getContent(), $codigo);
+    expect((string) $resposta->getContent())->not->toContain('Produto');
+});
+
 it('erro 500 depois da correção de SQL não mostra nada do banco', function () {
     config(['app.debug' => false]);
     $d = config('database.connections.descartavel');
