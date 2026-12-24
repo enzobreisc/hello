@@ -3,6 +3,7 @@
 namespace App\BancoDescartavel;
 
 use PDO;
+use PDOException;
 use Throwable;
 
 /**
@@ -66,7 +67,12 @@ final class Servidor
     {
         if ($this->admin === null) {
             $c = $this->credenciaisDeAdmin();
-            $pdo = $this->conectar($c['usuario'], $c['senha']);
+            try {
+                $pdo = $this->conectar($c['usuario'], $c['senha']);
+            } catch (PDOException $e) {
+                // Sem o administrador não há correção nenhuma: é indisponibilidade, não erro do jogador.
+                throw new BancoDescartavelIndisponivel('O banco de correção não respondeu.', previous: $e);
+            }
             // Quem cria o role passa a herdar os privilégios dele: é o que permite DROP OWNED e
             // cancelar as sessões dele. Só existe a partir do PostgreSQL 16.
             try {

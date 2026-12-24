@@ -53,12 +53,19 @@ it('o clique duplo (mesma chave) devolve a mesma tentativa sem corrigir de novo'
         ->and(microtime(true) - $inicio)->toBeLessThan(1.0);
 });
 
-it('banco descartável fora do ar vira erro da correção, e não aprova nem trava', function () {
+it('banco descartável fora do ar vira 503 indisponivel, sem contar a tentativa', function () {
+    $porta = config('database.connections.descartavel.port');
     config(['database.connections.descartavel.port' => 1]);
     $this->post('/visitante');
 
     $this->postJson('/tarefas/sql-2/tentativas', ['codigo' => 'SELECT 1', 'chave' => 'sql-2-fora'])
-        ->assertCreated()
-        ->assertJsonPath('situacao', 'erro')
-        ->assertJsonPath('concluida', false);
+        ->assertStatus(503)
+        ->assertJsonPath('situacao', 'indisponivel')
+        ->assertJsonMissingPath('concluida');
+
+    // Nada gravado: nem a tentativa, nem resultados. Depois que o banco volta, a mesma chave é aceita.
+    expect(Tentativa::count())->toBe(0)
+        ->and(Progresso::count())->toBe(0);
+    config(['database.connections.descartavel.port' => $porta]);
+    $this->postJson('/tarefas/sql-2/tentativas', ['codigo' => 'SELECT 1', 'chave' => 'sql-2-fora'])->assertCreated();
 });

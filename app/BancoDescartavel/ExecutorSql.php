@@ -4,6 +4,7 @@ namespace App\BancoDescartavel;
 
 use PDO;
 use PDOException;
+use PDOStatement;
 use Throwable;
 
 /**
@@ -15,6 +16,9 @@ use Throwable;
  */
 final class ExecutorSql
 {
+    /** Caracteres de uma célula que chegam ao jogador. Mais que isso é cortado no servidor (e marcado com …). */
+    public const TAMANHO_CELULA = 1000;
+
     public function __construct(private readonly Esquema $esquema) {}
 
     /**
@@ -82,26 +86,7 @@ final class ExecutorSql
     {
         $palavra = DivisorDeComandos::primeiraPalavra($comando);
         if (DivisorDeComandos::ehConsulta($comando)) {
-            $pdo->exec('SAVEPOINT hello_cursor');
-            try {
-                // query(), e não exec(): com preparo no servidor o PostgreSQL recusa mais de um comando no mesmo texto,
-                // então um erro do divisor nunca vira vários comandos (e não solta a transação).
-                $pdo->query("DECLARE hello_c NO SCROLL CURSOR FOR {$comando}");
-            } catch (PDOException $e) {
-                if ($e->getCode() !== '0A000' && $e->getCode() !== '42601') {
-                    throw $e;
-                }
-                // WITH que altera dados (ou algo que cursor não aceita): roda direto, ainda com o limite de linhas.
-                $pdo->exec('ROLLBACK TO SAVEPOINT hello_cursor');
-
-                return $this->lerTudo($pdo->query($comando), $palavra, $maximo);
-            }
-            $stmt = $pdo->query('FETCH FORWARD '.($maximo + 1).' FROM hello_c');
-            $r = $this->lerTudo($stmt, $palavra, $maximo);
-            $pdo->exec('CLOSE hello_c');
-            $pdo->exec('RELEASE SAVEPOINT hello_cursor');
-
-            return $r;
+            return $this->consulta($pdo, $comando, $palavra, $maximo);
         }
 
         $stmt = $pdo->query($comando);
@@ -112,16 +97,64 @@ final class ExecutorSql
         return new ResultadoDeComando($palavra, afetadas: $stmt === false ? 0 : $stmt->rowCount());
     }
 
-    private function lerTudo(mixed $stmt, string $palavra, int $maximo): ResultadoDeComando
+    /**
+     * Consulta (SELECT, WITH, VALUES, TABLE) por cursor. Cada valor sai cortado em TAMANHO_CELULA caracteres
+     * já no servidor: um `SELECT repeat('x', 500000000)` não chega inteiro ao PHP.
+     */
+    private function consulta(PDO $pdo, string $comando, string $palavra, int $maximo): ResultadoDeComando
     {
-        /** @var \PDOStatement $stmt */
-        $colunas = [];
-        $tipos = [];
-        for ($i = 0; $i < $stmt->columnCount(); $i++) {
-            $meta = $stmt->getColumnMeta($i) ?: [];
-            $colunas[] = (string) ($meta['name'] ?? '?');
-            $tipos[] = (string) ($meta['native_type'] ?? '');
+        $pdo->exec('SAVEPOINT hello_cursor');
+        try {
+            // query(), e não exec(): com preparo no servidor o PostgreSQL recusa mais de um comando no mesmo texto,
+            // então um erro do divisor nunca vira vários comandos (e não solta a transação).
+            $pdo->query("DECLARE hello_c NO SCROLL CURSOR FOR {$comando}");
+        } catch (PDOException $e) {
+            if ($e->getCode() !== '0A000' && $e->getCode() !== '42601') {
+                throw $e;
+            }
+            // WITH que altera dados (ou algo que cursor não aceita): roda direto, ainda com o limite de linhas.
+            $pdo->exec('ROLLBACK TO SAVEPOINT hello_cursor');
+
+            return $this->lerTudo($pdo->query($comando), $palavra, $maximo);
         }
+
+        // Só a descrição (colunas e tipos, sem linha nenhuma). O cursor de cima apenas validou o comando.
+        [$colunas, $tipos] = self::colunas($pdo->query('FETCH FORWARD 0 FROM hello_c'));
+        $pdo->exec('CLOSE hello_c');
+        if ($colunas === []) {
+            $pdo->exec('RELEASE SAVEPOINT hello_cursor');
+
+            return new ResultadoDeComando($palavra);
+        }
+
+        // O cursor de verdade lê de uma subconsulta que corta cada coluna no servidor (left() sobre o texto do valor;
+        // booleano vira t/f). Os nomes c1..cN são posicionais: nomes repetidos no SELECT do jogador não atrapalham.
+        $nomes = [];
+        $saida = [];
+        foreach ($colunas as $i => $_) {
+            $nome = 'c'.($i + 1);
+            $nomes[] = $nome;
+            $saida[] = $tipos[$i] === 'bool'
+                ? "CASE WHEN {$nome} THEN 't' WHEN NOT {$nome} THEN 'f' END"
+                : "left({$nome}::text, ".(self::TAMANHO_CELULA + 1).')';
+        }
+        $pdo->query('DECLARE hello_c NO SCROLL CURSOR FOR SELECT '.implode(', ', $saida)
+            ."\nFROM (\n{$comando}\n) AS hello_q (".implode(', ', $nomes).')');
+
+        $stmt = $pdo->query('FETCH FORWARD '.($maximo + 1).' FROM hello_c');
+        $r = $this->lerTudo($stmt, $palavra, $maximo, [$colunas, $tipos]);
+        $pdo->exec('CLOSE hello_c');
+        $pdo->exec('RELEASE SAVEPOINT hello_cursor');
+
+        return $r;
+    }
+
+    /**
+     * @param  array{0: list<string>, 1: list<string>}|null  $descricao  nomes e tipos das colunas (quando já se sabe)
+     */
+    private function lerTudo(PDOStatement $stmt, string $palavra, int $maximo, ?array $descricao = null): ResultadoDeComando
+    {
+        [$colunas, $tipos] = $descricao ?? self::colunas($stmt);
         $linhas = [];
         $truncado = false;
         while (($l = $stmt->fetch(PDO::FETCH_NUM)) !== false) {
@@ -136,6 +169,20 @@ final class ExecutorSql
         return new ResultadoDeComando($palavra, $colunas, $linhas, $truncado);
     }
 
+    /** @return array{0: list<string>, 1: list<string>} nomes e tipos nativos (bool, int4, text...) das colunas */
+    private static function colunas(PDOStatement $stmt): array
+    {
+        $colunas = [];
+        $tipos = [];
+        for ($i = 0; $i < $stmt->columnCount(); $i++) {
+            $meta = $stmt->getColumnMeta($i) ?: [];
+            $colunas[] = (string) ($meta['name'] ?? '?');
+            $tipos[] = (string) ($meta['native_type'] ?? '');
+        }
+
+        return [$colunas, $tipos];
+    }
+
     private function texto(mixed $v, string $tipo): ?string
     {
         if ($v === null) {
@@ -145,7 +192,12 @@ final class ExecutorSql
             return $v === true || $v === '1' || $v === 't' ? 't' : 'f';
         }
 
-        return mb_scrub((string) $v, 'UTF-8');
+        $texto = mb_scrub((string) $v, 'UTF-8');
+        if (mb_strlen($texto, 'UTF-8') > self::TAMANHO_CELULA) {
+            return mb_substr($texto, 0, self::TAMANHO_CELULA, 'UTF-8').'…';
+        }
+
+        return $texto;
     }
 
     /** @return bool false se a conexão não responde mais (foi encerrada pelo vigia, por exemplo) */

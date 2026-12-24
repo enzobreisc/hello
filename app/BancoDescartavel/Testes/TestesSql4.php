@@ -29,7 +29,8 @@ final class TestesSql4 extends SuiteSql
 
         Massas::base($a);
         Massas::d4($a);
-        $this->rodar($a, $blocos['preparar'] ?? '');
+        // Massa D4 já carregada: o erro do preparar sai só com o SQLSTATE (ver rodarSemTexto).
+        $this->rodarSemTexto($a, $blocos['preparar'] ?? '');
 
         $r = $this->rodada($a, 1, 2, 1);
         usort($r['compras'], fn (array $x, array $y) => strcmp($x['rotulo'], $y['rotulo']));

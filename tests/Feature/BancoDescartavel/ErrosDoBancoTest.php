@@ -55,6 +55,21 @@ it('SQL hostil em sql-3 e sql-4: o erro volta em português, sem nada do servido
     'sql-4 transação manual' => ['sql-4', 'BEGIN; LOCK TABLE produtos; COMMIT'],
 ]);
 
+it('RAISE do jogador nos dados escondidos de sql-3 e sql-4: só o SQLSTATE sai, sem valor da massa', function (string $tarefa, string $codigo) {
+    $this->post('/visitante');
+
+    $resposta = $this->postJson("/tarefas/{$tarefa}/tentativas", ['codigo' => $codigo, 'chave' => $tarefa.'-raise-'.md5($codigo)])->assertCreated();
+
+    // A massa D3/D4 já está no banco quando o script roda: nenhuma mensagem pode trazer valor dela.
+    expect(array_values(array_unique(array_column($resposta->json('resultados'), 'mensagem'))))
+        ->toBe(['Seu SQL falhou (P0001).']);
+    semDetalhesDoBanco((string) $resposta->getContent(), $codigo);
+})->with([
+    'sql-3 RAISE com a contagem de pedidos' => ['sql-3', "DO \$\$ BEGIN RAISE EXCEPTION 'pedidos %', (SELECT count(*) FROM pedidos); END \$\$"],
+    'sql-3 RAISE com o primeiro cliente' => ['sql-3', "DO \$\$ BEGIN RAISE EXCEPTION 'cliente %', (SELECT cliente_id FROM pedidos ORDER BY id LIMIT 1); END \$\$"],
+    'sql-4 RAISE com o estoque' => ['sql-4', "-- preparar\nDO \$\$ BEGIN RAISE EXCEPTION 'estoque %', (SELECT estoque FROM produtos WHERE id = 7); END \$\$\n-- compra(:pedido, :produto, :qtd)\nUPDATE produtos SET estoque = estoque - :qtd WHERE id = :produto"],
+]);
+
 it('erro 500 depois da correção de SQL não mostra nada do banco', function () {
     config(['app.debug' => false]);
     $d = config('database.connections.descartavel');
@@ -76,4 +91,16 @@ it('erro 500 depois da correção de SQL não mostra nada do banco', function ()
     expect($resposta->getStatusCode())->toBe(500);
     semDetalhesDoBanco((string) $resposta->getContent(), '500');
     expect((string) $resposta->getContent())->not->toContain('SQLSTATE')->not->toContain('PDOException');
+});
+
+it('RAISE com USING ERRCODE e o valor da massa: o nome que volta só se o jogador o escreveu, e aqui não sai nada da massa', function () {
+    $this->post('/visitante');
+    // O valor da massa é 'pago' (pedido 1). O jogador escreve a palavra no próprio SQL, e é isso que o filtro devolveria.
+    $codigo = "-- pago\nDO \$\$ BEGIN RAISE EXCEPTION '\"%\"', (SELECT situacao FROM pedidos ORDER BY id LIMIT 1) USING ERRCODE = '23505'; END \$\$";
+
+    $resposta = $this->postJson('/tarefas/sql-3/tentativas', ['codigo' => $codigo, 'chave' => 'sql-3-oraculo'])->assertCreated();
+
+    expect(array_values(array_unique(array_column($resposta->json('resultados'), 'mensagem'))))
+        ->toBe(['Seu SQL falhou (23505).']);
+    expect((string) $resposta->getContent())->not->toContain('pago');
 });

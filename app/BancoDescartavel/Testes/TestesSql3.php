@@ -28,7 +28,8 @@ final class TestesSql3 extends SuiteSql
             $this->gabarito[$k] = $a->consulta($sql);
         }
 
-        $r = $this->rodar($a, $codigo);
+        // Sem texto do servidor: a massa D3 já está no banco e um RAISE do jogador poderia ecoar valores dela.
+        $r = $this->rodarSemTexto($a, $codigo);
         $a->executar('ANALYZE pedidos');
 
         $explicado = null;
