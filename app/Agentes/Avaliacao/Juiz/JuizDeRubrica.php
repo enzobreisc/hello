@@ -4,6 +4,7 @@ namespace App\Agentes\Avaliacao\Juiz;
 
 use App\Agentes\Avaliacao\Documento;
 use App\Agentes\Cota\ControleDeCota;
+use App\Agentes\Cota\RegistroDeUso;
 use App\Agentes\Partida\ProvedorEmUso;
 use App\Agentes\Seguranca\Delimitador;
 use App\Agentes\Seguranca\FiltroDeSaida;
@@ -45,13 +46,14 @@ class JuizDeRubrica
             return $resultados;
         }
 
-        $modelo = $this->provedor->modelo();
-        $autorizacao = $this->cota->autorizar($modelo, $jogadorId, $ip, passos: 1);
-        if (! $autorizacao->permitida || $autorizacao->reserva === null) {
-            return $this->com($resultados, $primeiraFalha, self::AVISO_SEM_COTA);
-        }
-
+        // Qualquer falha aqui (cota, banco, provedor) degrada para as regras fixas: a tentativa nunca vira 500.
         try {
+            $modelo = $this->provedor->modelo();
+            $autorizacao = $this->cota->autorizar($modelo, $jogadorId, $ip, RegistroDeUso::JUIZ, passos: 1);
+            if (! $autorizacao->permitida || $autorizacao->reserva === null) {
+                return $this->com($resultados, $primeiraFalha, self::AVISO_SEM_COTA);
+            }
+
             $filtro = new FiltroDeSaida;
             $delimitador = new Delimitador;
             $juiz = new AgenteJuiz($rubrica, $delimitador);

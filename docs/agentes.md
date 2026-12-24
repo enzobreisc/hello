@@ -28,6 +28,7 @@ Nada de chave no repositório. Tudo vem do `.env`:
 | `AGENTES_COTA_GLOBAL` | Pedidos por dia, por modelo, somando todo mundo. | `100` (limite gratuito do Groq) |
 | `AGENTES_COTA_JOGADOR` | Pedidos por dia por jogador. | `24` |
 | `AGENTES_COTA_IP` | Pedidos por dia por IP. | `36` |
+| `AGENTES_COTA_JUIZ` | Teto diário do juiz por modelo, em pedidos (balde próprio, ver "Cota e `usos_ia`"). | `20` |
 | `AGENTES_JUIZ_ATIVO` | Liga o comentário do juiz por modelo na correção. | `true` |
 
 Os limites ficam em `config/hello.php`, bloco `agentes`. O limite de **6 passos** por partida é do código (`AgenteDeCodigo::PASSOS`, um teste confere que é igual a `hello.agentes.passos`).
@@ -67,6 +68,7 @@ Em `tests/Feature/Agentes/AtaquesTest.php` o “modelo” é simulado e **sempre
 
 - **Cota global**: 100 pedidos por dia **por modelo** (padrão; é o limite gratuito do Groq). Um passo é um pedido. Com 6 passos por partida, são 16 partidas ao vivo por dia.
 - **Por jogador** e **por IP**: limites próprios, também por dia e por modelo.
+- **Juiz por modelo**: teto diário próprio, `hello.agentes.cotas.juiz` (20). Os pedidos dele contam na **global** (o Groq soma tudo), mas **não** contam na cota por jogador nem por IP das partidas. Como o juiz nunca passa de 20, as partidas sempre têm pelo menos `global - juiz` (80) pedidos por dia, mesmo se as tentativas `md-*` reprovadas esgotarem o juiz. Ao chegar ao teto, o juiz para: a tentativa continua corrigida pelas regras fixas, com o aviso de cota.
 - O dia vira à meia-noite UTC, como a cota do Groq.
 - Uma partida ao vivo só começa se couberem os 6 passos em **todas** as cotas. A cota é **reservada antes** (linha em `usos_ia` com o pior caso) e corrigida no fim para o que foi gasto. A conferência e a reserva rodam sob um lock por modelo (`Cache::lock`), então duas partidas simultâneas não leem o mesmo saldo. Se o lock não sai em `hello.agentes.espera_do_lock` segundos (5), a partida cai na gravação.
 
@@ -76,7 +78,7 @@ Em `tests/Feature/Agentes/AtaquesTest.php` o “modelo” é simulado e **sempre
 | --- | --- |
 | `tentativa_id` | Tentativa ligada (opcional: partida em streaming e `agentes:avaliar` não têm) |
 | `jogador_id`, `ip` | Quem pediu |
-| `origem` | `ao_vivo`, `avaliacao` ou `gravada` (gravada não conta na cota) |
+| `origem` | `ao_vivo`, `avaliacao`, `juiz` ou `gravada` (gravada não conta na cota; `juiz` conta na global e tem teto próprio) |
 | `modelo`, `passos`, `tokens_entrada`, `tokens_saida`, `custo` | O que gastou |
 
 ### Sem cota (ou sem chave)
@@ -179,7 +181,7 @@ Escolhas que os testes escondidos deixam em aberto (e como foram decididas):
 
 ### Juiz por modelo (opcional)
 
-`Avaliacao/Juiz/JuizDeRubrica`. As regras fixas decidem aprovado ou reprovado, sempre, e a mesma entrada dá o mesmo resultado. O juiz roda só se **há chave, cota e algum teste reprovado**: gasta 1 pedido e acrescenta *“Avaliador (IA): …”* (até 400 caracteres, passado pelo filtro) à mensagem do primeiro teste reprovado. Nunca muda `passou`, nunca cria teste novo. O texto do jogador vai ao juiz como dado, dentro do bloco delimitado. Sem cota, a mensagem leva o aviso da seção anterior.
+`Avaliacao/Juiz/JuizDeRubrica`. As regras fixas decidem aprovado ou reprovado, sempre, e a mesma entrada dá o mesmo resultado. O juiz roda só se **há chave, cota (do juiz e a global) e algum teste reprovado**: gasta 1 pedido, reservado com origem `juiz`, e acrescenta *“Avaliador (IA): …”* (até 400 caracteres, passado pelo filtro) à mensagem do primeiro teste reprovado. Nunca muda `passou`, nunca cria teste novo. O texto do jogador vai ao juiz como dado, dentro do bloco delimitado. Sem cota, a mensagem leva o aviso da seção anterior. Qualquer falha na cota ou no provedor cai na correção só com as regras fixas, sem 500.
 
 ## `php artisan agentes:avaliar`
 
@@ -212,11 +214,10 @@ php artisan agentes:avaliar --tarefa=md-4 --arquivo=meu-texto.md
 | `tests/Feature/Agentes/GravacaoECotaTest.php` | Formato de gravação, reprodutor, cota por modelo/jogador/IP/dia. |
 | `tests/Feature/Agentes/CorretorAgentesTest.php` | Referência de cada tarefa, uma mutação por teste escondido, texto hostil. |
 | `tests/Feature/Agentes/JuizEComandoTest.php` | Tentativa de ponta a ponta, juiz, `agentes:avaliar`. |
+| `tests/Feature/Agentes/TetoDoJuizTest.php` | Teto diário do juiz (para, não passa da global, não come a cota das partidas), registro com origem `juiz`, falha de cota sem 500. |
 
 ## Pendências conhecidas
 
 - As gravações em `app/Agentes/Gravacoes` são escritas à mão. `incidente-login` deve ser regravada com chave real.
 - O caminho de partida ao vivo foi testado só com respostas simuladas. Falta rodar `agentes:avaliar` com a chave do Groq.
 - **Cota por IP atrás do proxy do Render: resolvido no código.** `bootstrap/app.php` confia no proxy (`X-Forwarded-For` e `X-Forwarded-Proto`), e o teste da linha 8 de `docs/seguranca.md` prova que o balde é o IP do cliente. Falta confirmar no primeiro deploy (`docs/producao.md`).
-- **O juiz por modelo disputa os mesmos 100 pedidos por dia** com as partidas ao vivo: cada tentativa reprovada com chave gasta 1. Muita tentativa nas tarefas `md-*` pode esgotar a cota das partidas. Vale um teto separado para o juiz depois.
-- O Larastan acusa 1 erro fora desta tarefa, em `app/Jornada/Dialogos/ValidadorDeRoteiro.php:299` (`grafo()`, parâmetro `$arestas` sem tipo). Já está assim na `main` e não foi tocado.

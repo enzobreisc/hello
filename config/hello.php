@@ -70,13 +70,17 @@ return [
         'passos' => 6,
 
         // Cotas por dia, em pedidos ao modelo (um passo = um pedido). O Groq gratuito dá 100 por modelo.
+        // `global` soma tudo (partidas, avaliação e juiz). `juiz` é o teto do juiz: ele nunca passa de
+        // `juiz` pedidos por dia, então sempre sobram `global - juiz` para as partidas.
         'cotas' => [
             'global' => (int) env('AGENTES_COTA_GLOBAL', 100),
             'jogador' => (int) env('AGENTES_COTA_JOGADOR', 24),
             'ip' => (int) env('AGENTES_COTA_IP', 36),
+            'juiz' => (int) env('AGENTES_COTA_JUIZ', 20),
         ],
 
         // Juiz por modelo: só acrescenta um comentário às mensagens; nunca muda aprovado/reprovado.
+        // Sem cota (do juiz ou a global), a correção segue só com as regras fixas, e a mensagem avisa.
         'juiz_ativo' => (bool) env('AGENTES_JUIZ_ATIVO', true),
 
         // Segundos que uma partida espera pela vez de reservar cota, antes de cair na gravação.

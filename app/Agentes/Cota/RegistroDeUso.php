@@ -30,6 +30,9 @@ class RegistroDeUso extends Model
 
     public const GRAVADA = 'gravada';
 
+    /** Comentário do juiz por modelo (tem teto próprio em `hello.agentes.cotas.juiz`). */
+    public const JUIZ = 'juiz';
+
     protected $table = 'usos_ia';
 
     /** @var list<string> */
