@@ -364,6 +364,9 @@
 .c85-folha-hora {
     font-weight: 400;
     font-size: 13px;
+    line-height: 1.25;
+    max-width: 11ch;
+    text-align: right;
     color: var(--c85-grafite);
 }
 

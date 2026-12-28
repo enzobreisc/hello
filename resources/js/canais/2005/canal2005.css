@@ -1293,6 +1293,7 @@
 .c5-barra__tarefa {
     flex: 0 1 210px;
     min-width: 0;
+    min-height: 44px;
     display: flex;
     align-items: center;
     gap: 8px;
@@ -1350,7 +1351,7 @@
 
 .c5-bandeja__celular {
     width: 44px;
-    height: 36px;
+    height: 44px;
     border: 0;
     border-radius: var(--c5-raio);
     background: none;

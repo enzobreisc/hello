@@ -405,7 +405,7 @@
     bottom: calc(var(--aro-base) / 2 - 8px);
     transform: translateX(-50%);
     color: #a3a39b;
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 700;
     letter-spacing: 0.3em;
 }
@@ -488,7 +488,7 @@
     color: var(--c00-tinta);
     border: 2px solid;
     border-color: var(--c00-bisel-fora);
-    font-size: 11px;
+    font-size: 13px;
     line-height: 1;
 }
 

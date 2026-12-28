@@ -30,6 +30,7 @@ function MensagemDoChat({ m, mesa, agrupada, noFioDaRaiz, compacta }: { m: Mensa
     return (
         <li
             className="c26-msg"
+            tabIndex={0}
             data-agrupada={agrupada ? '' : undefined}
             data-ativa={ativa ? '' : undefined}
             data-nova={nova ? '' : undefined}
