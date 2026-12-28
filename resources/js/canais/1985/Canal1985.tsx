@@ -200,17 +200,25 @@ function PapelAberto({
     const numero = mensagens.filter((m) => papelDa(m) === 'memorando' || papelDa(m) === 'listagem').findIndex((m) => m.id === mensagem.id) + 41;
     const props = { mensagem, papel, chegada: chegadaFixa, nomeDoJogador, numero, lida };
     const respostaId = respondida(mensagem, mensagens);
+    const textoEnviado = respostaId ? textoPlano(mensagem.respostas!.find((r) => r.id === respostaId)!.texto) : null;
     const podeResponder = !!onResponder && !doJogador(mensagem.de) && !!mensagem.respostas?.length;
 
     return (
         <div className="c85-aberto">
             {papel === 'telefone' ? <Ligacao {...props} /> : papel === 'bilhete' ? <Bilhete {...props} /> : <FormularioContinuo {...props} />}
+            {/* A resposta enviada aparece logo abaixo do papel, como balão do jogador: no celular, a seção de rascunhos fica longe. */}
+            {textoEnviado !== null && (
+                <figure className="c85-balao-voce" aria-label={`Sua resposta: ${textoEnviado}`}>
+                    <figcaption>Você</figcaption>
+                    <p>{textoEnviado}</p>
+                </figure>
+            )}
             {podeResponder && (
                 <section className="c85-rascunhos" aria-label="Rascunhos de resposta">
-                    {respostaId ? (
+                    {textoEnviado !== null ? (
                         <p className="c85-respondido">
                             <span className="c85-carimbo c85-carimbo-enviado">ENVIADO</span>
-                            Você respondeu: “{textoPlano(mensagem.respostas!.find((r) => r.id === respostaId)!.texto)}”
+                            Resposta colada no papel.
                         </p>
                     ) : (
                         <>

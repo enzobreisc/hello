@@ -194,12 +194,25 @@ describe('Canal de 1985', () => {
             expect(screen.queryByRole('region', { name: 'Rascunhos de resposta' })).toBeNull();
         });
 
-        it('depois de respondida, mostra a resposta enviada no lugar dos rascunhos', () => {
+        it('depois de respondida, troca os rascunhos por um carimbo de envio', () => {
             expect(respondida(BILHETE, MENSAGENS_ASM1)).toBe('r3');
             montar({ ativaId: BILHETE.id });
             const regiao = screen.getByRole('region', { name: 'Rascunhos de resposta' });
             expect(within(regiao).queryByRole('button')).toBeNull();
-            expect(regiao).toHaveTextContent('Você respondeu: “E o AX? Ele começa em zero sozinho?”');
+            expect(regiao).toHaveTextContent('ENVIADO');
+        });
+
+        it('a resposta enviada aparece como balão do jogador, logo abaixo do papel', () => {
+            montar({ ativaId: BILHETE.id });
+            const balao = screen.getByLabelText('Sua resposta: E o AX? Ele começa em zero sozinho?');
+            expect(balao.tagName).toBe('FIGURE');
+            expect(balao).toHaveTextContent('Você');
+            expect(balao).toHaveTextContent('E o AX? Ele começa em zero sozinho?');
+        });
+
+        it('sem resposta enviada, não há balão do jogador', () => {
+            montar({ mensagens: semResposta, ativaId: BILHETE.id });
+            expect(screen.queryByLabelText(/^Sua resposta:/)).toBeNull();
         });
     });
 
