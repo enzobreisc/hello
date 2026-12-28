@@ -3,6 +3,7 @@ import type { FormEvent } from 'react';
 
 import CampoDeSenha from '../../componentes/CampoDeSenha';
 import Layout from '../../componentes/Layout';
+import './senha.css';
 
 export default function NovaSenha({ token, valido }: { token: string; valido: boolean }) {
     const form = useForm({ token, password: '', password_confirmation: '' });
@@ -17,11 +18,12 @@ export default function NovaSenha({ token, valido }: { token: string; valido: bo
     return (
         <Layout>
             <Head title="Nova senha" />
-            <div className="conta">
+            <div className="conta senha-nova">
+                <p className="senha-nova__eixo">hello.* · conta</p>
                 <h1>Nova senha</h1>
                 {vencido ? (
                     <>
-                        <p className="suave" role="alert">
+                        <p className="suave senha-nova__texto" role="alert">
                             {form.errors.token ?? 'Este link venceu ou já foi usado. Os links valem 30 minutos e servem uma vez.'}
                         </p>
                         <div className="conta-acoes">
@@ -34,8 +36,8 @@ export default function NovaSenha({ token, valido }: { token: string; valido: bo
                         </div>
                     </>
                 ) : (
-                    <form className="conta-form" onSubmit={enviar} noValidate>
-                        <p className="suave">Escolha a senha nova. Quem estiver conectado com a senha antiga, em qualquer navegador, sai.</p>
+                    <form className="conta-form senha-nova__cartao" onSubmit={enviar} noValidate>
+                        <p className="suave senha-nova__texto">Escolha a senha nova. Quem estiver conectado com a senha antiga, em qualquer navegador, sai.</p>
                         <CampoDeSenha
                             rotulo="Senha nova"
                             autoComplete="new-password"

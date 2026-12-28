@@ -1,4 +1,5 @@
 import EsperaDoServidor from './EsperaDoServidor';
+import './espera.css';
 import { useEsperaDoServidor } from './useEsperaDoServidor';
 import type { OpcoesDaEspera } from './useEsperaDoServidor';
 
