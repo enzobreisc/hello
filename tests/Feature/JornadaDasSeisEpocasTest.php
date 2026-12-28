@@ -36,6 +36,7 @@ function fecharNoServidor(Jogador $jogador, int $fase): void
 }
 
 it('todas as fases e viagens existem na rota padrão da versão 2', function () {
+    entrarComTudoFechado();
     $rota = RotaDaJornada::daConfig();
 
     expect($rota->ativas())->toBe([1, 2, 3, 4, 5, 6]);
@@ -51,6 +52,7 @@ it('todas as fases e viagens existem na rota padrão da versão 2', function () 
 });
 
 it('cada viagem sai da época da fase de onde vem e chega na da fase seguinte', function () {
+    entrarComTudoFechado();
     $anos = [1 => 1985, 2 => 1989, 3 => 2000, 4 => 2005, 5 => 2015, 6 => 2026];
     foreach ([1, 2, 3, 4, 5] as $n) {
         $this->get("/viagem/{$n}")->assertOk()->assertInertia(fn ($p) => $p

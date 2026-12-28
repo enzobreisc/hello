@@ -108,6 +108,7 @@ it('a varredura tem o que procurar (se ficar vazia, o teste não prova nada)', f
 it('páginas, ranking e perfis não carregam segredo nem chave proibida', function () {
     $jogador = segJogador('ana');
     Progresso::create(['jogador_id' => $jogador->id, 'tarefa' => 'asm-1', 'concluida_em' => now(), 'pontos' => 100]);
+    fecharFases($jogador);
     segComo($jogador);
 
     foreach (['/fase/1', '/fase/4', '/fase/6', '/ranking', '/perfil', '/jogador/ana', '/modo', '/abertura', '/viagem/1', '/final', '/'] as $url) {

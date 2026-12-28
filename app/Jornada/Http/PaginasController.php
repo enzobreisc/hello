@@ -9,7 +9,9 @@ use App\Jornada\Dialogos\ProgressoDoRoteiro;
 use App\Jornada\Dialogos\RepositorioDeRoteiros;
 use App\Jornada\Mensagens\EntregaDeMensagens;
 use App\Jornada\OndeContinuar;
+use App\Jornada\PortaDasCenas;
 use App\Jornada\RotaDaJornada;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -56,10 +58,15 @@ class PaginasController
     }
 
     /** {n} é a fase de onde se sai; o roteiro é viagemN ou a ponte configurada, conforme as fases ativas. */
-    public function viagem(Request $request, int $n, RepositorioDeRoteiros $roteiros, RotaDaJornada $rota, CatalogoDeTarefas $catalogo): Response
+    public function viagem(Request $request, int $n, RepositorioDeRoteiros $roteiros, RotaDaJornada $rota, CatalogoDeTarefas $catalogo, PortaDasCenas $porta): Response|RedirectResponse
     {
         $id = $rota->roteiroDaViagem($n);
         abort_if($id === null, 404);
+
+        // Cena de uma época que o jogador ainda não fechou: de volta ao ponto atual, sem estragar a surpresa.
+        if (! $porta->viagemLiberada($request->user(), $n)) {
+            return redirect($porta->pontoAtual($request->user()));
+        }
 
         $destino = $rota->proximaDe($n);
 
@@ -70,8 +77,12 @@ class PaginasController
         ]);
     }
 
-    public function final(Request $request, RepositorioDeRoteiros $roteiros): Response
+    public function final(Request $request, RepositorioDeRoteiros $roteiros, PortaDasCenas $porta): Response|RedirectResponse
     {
+        if (! $porta->finalLiberado($request->user())) {
+            return redirect($porta->pontoAtual($request->user()));
+        }
+
         return Inertia::render('Final', $this->roteiro($request, $roteiros, 'final'));
     }
 
