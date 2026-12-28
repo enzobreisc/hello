@@ -415,10 +415,14 @@
 }
 
 @media (max-width: 899px) {
+    /*
+     * No celular, o selo fica logo acima do botão "Montar e executar" (que fecha o rodapé de abas), à direita.
+     * No topo ele cobria "Sair" e o seletor de modo do cabeçalho da IDE (B4).
+     */
     .mesa-aviso {
-        top: 8px;
+        top: auto;
         right: 8px;
-        bottom: auto;
+        bottom: 120px;
         left: auto;
     }
 }

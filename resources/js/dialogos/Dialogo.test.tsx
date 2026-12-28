@@ -206,6 +206,22 @@ describe('escolhas', () => {
         expect(screen.queryByRole('region', { name: 'Histórico das falas' })).not.toBeInTheDocument();
     });
 
+    it('depois de responder, "Voltar à pergunta" reabre a pergunta com as opções e desfaz a resposta', () => {
+        const { onProgresso } = ateAEscolha();
+        apertar('2');
+        fireEvent.click(screen.getByRole('button', { name: /Voltar à pergunta/ }));
+
+        // a pergunta digita de novo, e só depois as opções aparecem
+        tocar(MS_POR_LETRA * 40);
+        expect(screen.getByRole('group', { name: 'Sua resposta' })).toBeInTheDocument();
+        expect(onProgresso).toHaveBeenLastCalledWith({ no: 'esc', escolhas: [], concluido: false });
+    });
+
+    it('"Voltar à pergunta" não aparece antes de haver uma resposta para desfazer', () => {
+        montar();
+        expect(screen.queryByRole('button', { name: /Voltar à pergunta/ })).not.toBeInTheDocument();
+    });
+
     it('com o histórico aberto, Enter não avança o diálogo', () => {
         montar();
         fireEvent.click(screen.getByRole('button', { name: 'Histórico das falas' }));
@@ -375,5 +391,26 @@ describe('dono único dos efeitos de tela', () => {
             </Dialogo>,
         );
         expect(screen.getAllByRole('button', { name: /^Som:/ })).toHaveLength(1);
+    });
+});
+
+describe('dicas de jargão', () => {
+    const comTexto = (texto: string) => {
+        const base = roteiroDeExemplo();
+        return { ...base, id: 'abertura', nos: base.nos.map((n) => (n.id === 's1' ? { ...n, texto } : n)) };
+    };
+
+    it('a fala com CX mostra a dica depois de digitada, e a fala sem termo não mostra lista', () => {
+        montar({ roteiro: comTexto('SE CX FOR ZERO, REPETE!!') });
+        expect(screen.queryByRole('list', { name: 'Dicas de termos' })).not.toBeInTheDocument();
+        tocar(MS_POR_LETRA * 40);
+        expect(screen.getByRole('list', { name: 'Dicas de termos' })).toHaveTextContent('CX é o contador');
+    });
+
+    it('fora da abertura, o mesmo texto não ganha dicas', () => {
+        const base = roteiroDeExemplo();
+        montar({ roteiro: { ...base, id: 'c-1', nos: base.nos.map((n) => (n.id === 's1' ? { ...n, texto: 'SE CX FOR ZERO' } : n)) } });
+        tocar(MS_POR_LETRA * 40);
+        expect(screen.queryByRole('list', { name: 'Dicas de termos' })).not.toBeInTheDocument();
     });
 });

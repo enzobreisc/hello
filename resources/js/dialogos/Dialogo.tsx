@@ -5,6 +5,7 @@ import { VisualmenteOculto } from '../componentes';
 import BotaoSom from '../cutscenes/comum/BotaoSom';
 import { ContextoDaConversa, type Conversa, type PontoNaTela, type Projecao } from '../cutscenes/comum/conversa';
 import CartaoQuemFoi from './CartaoQuemFoi';
+import { dicasDoRoteiro, dicasDoTexto } from './dicas';
 import './dialogo.css';
 import { caminhoDaCena, enquadrar } from './enquadramento';
 import Retrato from './retratos/Retrato';
@@ -18,6 +19,7 @@ import {
     mapaDeNos,
     nomeDoFalante,
     personagemDe,
+    podeVoltarEscolha,
     reducerDoDialogo,
     retomar,
 } from './roteiro';
@@ -269,6 +271,8 @@ function DialogoAtivo({
     const paridade = estado.historico.length % 2 === 0 ? 'a' : 'b';
     const historico = historicoDeFalas(roteiro, nos, estado);
 
+    // Dicas de jargão do roteiro (só os termos que a fala usa de fato).
+    const dicas = dicasDoTexto(no.texto, dicasDoRoteiro(roteiro.id));
     const textoParaLeitor = [nome, no.acao, no.texto].filter(Boolean).join('. ').replace(/\.\. /g, '. ');
     const textoDoBotao = !maquina.completo ? 'Mostrar tudo' : ultimo ? rotuloFinal : 'Continuar';
 
@@ -300,16 +304,40 @@ function DialogoAtivo({
             <p className="dialogo-texto" data-testid="dialogo-texto" aria-hidden="true">
                 {maquina.visivel}
             </p>
+            {maquina.completo && dicas.length > 0 ? (
+                <ul className="dialogo-dicas" aria-label="Dicas de termos">
+                    {dicas.map((dica) => (
+                        <li key={dica}>{dica}</li>
+                    ))}
+                </ul>
+            ) : null}
             <VisualmenteOculto role="status">{textoParaLeitor}</VisualmenteOculto>
         </>
     );
+    // Depois de uma resposta, dá para voltar à pergunta e responder de novo (a escolha anterior é desfeita).
+    const podeVoltar = !oculto && !ehNoDeEscolha(no) && podeVoltarEscolha(estado, nos);
     // Com opções na tela, quem avança é a escolha: um "Continuar" que não faz nada só confunde.
     const botaoAvancar =
         ehNoDeEscolha(no) && maquina.completo && !estado.terminou ? null : (
-            <button type="button" className="dialogo-avancar" disabled={estado.terminou}>
-                {textoDoBotao}
-                <span aria-hidden="true"> ▶</span>
-            </button>
+            <>
+                {podeVoltar ? (
+                    <button
+                        type="button"
+                        className="dialogo-voltar"
+                        onClick={(e) => {
+                            // O clique não pode chegar à caixa, que avança a fala.
+                            e.stopPropagation();
+                            despachar({ tipo: 'voltar' });
+                        }}
+                    >
+                        <span aria-hidden="true">‹ </span>Voltar à pergunta
+                    </button>
+                ) : null}
+                <button type="button" className="dialogo-avancar" disabled={estado.terminou}>
+                    {textoDoBotao}
+                    <span aria-hidden="true"> ▶</span>
+                </button>
+            </>
         );
 
     return (

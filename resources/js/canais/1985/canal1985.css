@@ -1030,6 +1030,34 @@
     flex: none;
 }
 
+/* a resposta enviada, como balão do jogador: à direita, em carbono, logo abaixo do papel */
+.c85-balao-voce {
+    align-self: flex-end;
+    box-sizing: border-box;
+    width: min(520px, 92%);
+    margin: 0;
+    padding: 10px 14px 12px;
+    background: var(--c85-carbono);
+    color: var(--c85-acao);
+    box-shadow: var(--c85-sombra);
+    border-radius: 14px 14px 2px 14px;
+}
+
+.c85-balao-voce figcaption {
+    margin: 0 0 4px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.c85-balao-voce p {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
 /* ---------- chegada: impressora, cola, toque, fade ---------- */
 
 .c85-papel[data-chegada='impressora'] {
@@ -1538,6 +1566,17 @@
         overflow: hidden;
         white-space: nowrap;
         text-overflow: ellipsis;
+    }
+    /* o cartão aberto e o toque não saem do lugar: no celular, a coluna da lista tem borda igual dos dois lados (B10) */
+    .mesa-celular .c85-folha button,
+    .mesa-celular .c85-folha button:hover,
+    .mesa-celular .c85-folha button:active,
+    .mesa-celular .c85-folha button[aria-current='true'] {
+        transform: none;
+    }
+    /* a data inteira cabe no cartão, em quantas linhas precisar (B8) */
+    .mesa-celular .c85-folha-hora {
+        max-width: none;
     }
     .mesa-celular .c85-leitura {
         padding: 12px 10px 24px;

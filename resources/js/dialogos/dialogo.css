@@ -91,7 +91,9 @@
 
 /* --- Frente: cartão, escolhas e caixa de fala --- */
 .dialogo-frente {
+    /* acima do balão: as opções de resposta nunca ficam encobertas por ele (celular, 360 × 640) */
     position: absolute;
+    z-index: 3;
     left: 0;
     right: 0;
     bottom: 0;
@@ -142,6 +144,20 @@
     line-height: 1.4;
 }
 
+/* dica de jargão: uma linha por termo, pequena, abaixo da fala */
+.dialogo-dicas {
+    margin: 8px 0 0;
+    padding: 0;
+    list-style: none;
+    color: var(--d-suave);
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.dialogo-dicas li + li {
+    margin-top: 2px;
+}
+
 .dialogo-acao {
     margin: 0 0 6px;
     color: var(--d-suave);
@@ -184,6 +200,24 @@
 .dialogo-avancar:disabled {
     opacity: 0.5;
     cursor: default;
+}
+
+.dialogo-voltar {
+    flex: none;
+    min-height: 44px;
+    padding: 0 14px;
+    border: 2px solid var(--d-linha);
+    border-radius: 6px;
+    background: transparent;
+    color: var(--d-texto);
+    font: 600 15px var(--fonte-ui, system-ui, sans-serif);
+    cursor: pointer;
+}
+
+.dialogo-voltar:hover,
+.dialogo-voltar:focus-visible {
+    border-color: var(--d-ambar);
+    color: var(--d-ambar);
 }
 
 /* --- Escolhas --- */

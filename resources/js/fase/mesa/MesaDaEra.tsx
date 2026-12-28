@@ -147,7 +147,11 @@ export default function MesaDaEra({ mesa, saindo = false, proxima }: { mesa: Est
                     nomeDoJogador={mesa.nome}
                     respostas={mesa.respostas}
                     reduzirMovimento={reduzir}
-                    onAbrir={mesa.abrir}
+                    // Tocar no papel abre a leitura no celular, mesmo se ele já era o aberto (o efeito só vê a troca).
+                    onAbrir={(id) => {
+                        if (celular) setVista('leitura');
+                        mesa.abrir(id);
+                    }}
                     onResponder={mesa.responder}
                 />
                 </Suspense>
