@@ -46,7 +46,15 @@ interface Props {
             }
         >;
         fases: FaseDoPerfil[];
-        navegador?: { numero: number; ano: number; arquivo: string; linguagem: string; total: number; feitas: number; pontos: number }[];
+        navegador?: {
+            numero: number;
+            ano: number;
+            arquivo: string;
+            linguagem: string;
+            total: number;
+            feitas: number;
+            pontos: number;
+        }[];
     };
     meu: {
         apelido: string | null;
@@ -156,102 +164,121 @@ export default function Perfil({ perfil, meu }: Props) {
                         </div>
                     </dl>
                 </div>
-                {!ranking && meu && (
-                    <p className="suave">
-                        {meu.fora_do_ranking ? 'Você está fora do ranking.' : 'Conclua uma tarefa sem ajuda para entrar no ranking.'}
-                    </p>
-                )}
+                <div className="perfil-corpo">
+                    <div className="perfil-principal">
+                        {!ranking && meu && (
+                            <p className="suave">
+                                {meu.fora_do_ranking
+                                    ? 'Você está fora do ranking.'
+                                    : 'Conclua uma tarefa sem ajuda para entrar no ranking.'}
+                            </p>
+                        )}
 
-                <section aria-labelledby="por-modo" className="placar">
-                    <h2 id="por-modo">Tarefas por modo</h2>
-                    <ul className="por-modo">
-                        {Object.entries(perfil.por_modo).map(([modo, m]) => (
-                            <li key={modo}>
-                                <span>
-                                    <span className="nome-modo">{m.rotulo}</span>
-                                    <span className="mult">×{String(m.multiplicador).replace('.', ',')}</span>
-                                </span>
-                                <span className="conta">
-                                    {m.tarefas} {m.tarefas === 1 ? 'tarefa' : 'tarefas'}
-                                </span>
-                                <span className="suave">{m.pontos} pontos</span>
-                            </li>
-                        ))}
-                    </ul>
-                    {resumo.com_ajuda > 0 && (
-                        <p className="suave">
-                            {resumo.com_ajuda} {resumo.com_ajuda === 1 ? 'tarefa feita' : 'tarefas feitas'} com a solução à vista: vale 0
-                            ponto e fica fora do ranking.
-                        </p>
-                    )}
-                </section>
-
-                <section aria-labelledby="por-fase" className="placar">
-                    <h2 id="por-fase">Tarefas feitas</h2>
-                    {perfil.fases.every((f) => f.feitas === 0) ? (
-                        <p className="vazio">{(perfil.navegador ?? []).some((f) => f.feitas > 0) ? 'Nenhuma tarefa das fases que contam para o ranking ainda. As do navegador estão logo abaixo.' : 'Nenhuma tarefa concluída ainda.'}</p>
-                    ) : (
-                        perfil.fases
-                            .filter((f) => f.feitas > 0)
-                            .map((f) => (
-                                <div key={f.numero} className="fase-do-perfil">
-                                    <h3>
-                                        <span className="mono">
-                                            hello
-                                            <span
-                                                style={{
-                                                    color: corDaFase[f.numero],
-                                                }}
-                                            >
-                                                .{f.arquivo.replace(/^hello\./, '')}
-                                            </span>
+                        <section aria-labelledby="por-modo" className="placar">
+                            <h2 id="por-modo">Tarefas por modo</h2>
+                            <ul className="por-modo">
+                                {Object.entries(perfil.por_modo).map(([modo, m]) => (
+                                    <li key={modo}>
+                                        <span>
+                                            <span className="nome-modo">{m.rotulo}</span>
+                                            <span className="mult">×{String(m.multiplicador).replace('.', ',')}</span>
                                         </span>
-                                        <span className="suave">
-                                            {f.ano} · {f.feitas}/{f.total}
+                                        <span className="conta">
+                                            {m.tarefas} {m.tarefas === 1 ? 'tarefa' : 'tarefas'}
                                         </span>
-                                    </h3>
-                                    <ul>
-                                        {f.tarefas.map((t) => (
-                                            <li key={t.id}>
-                                                <span>{t.nome}</span>
-                                                <span className="modo-selo">{t.com_ajuda ? 'com ajuda' : rotuloDoModo[t.modo]}</span>
-                                                <span className="num tempo suave">{formatarTempo(t.tempo_s)}</span>
-                                                <span className={`num ${t.pontos === 0 ? 'sem-ponto' : ''}`}>{t.pontos} pt</span>
-                                            </li>
-                                        ))}
-                                    </ul>
-                                </div>
-                            ))
-                    )}
-                    <p className="suave">Tempo = do primeiro envio da tarefa até a aprovação.</p>
-                </section>
-
-                {(perfil.navegador ?? []).some((f) => f.feitas > 0) && (
-                    <section aria-labelledby="no-navegador" className="placar">
-                        <h2 id="no-navegador">Fases corrigidas no navegador</h2>
-                        <ul className="fases-do-navegador">
-                            {(perfil.navegador ?? [])
-                                .filter((f) => f.feitas > 0)
-                                .map((f) => (
-                                    <li key={f.numero}>
-                                        <span className="mono">{f.arquivo}</span>
-                                        <span className="suave">
-                                            {f.ano} · {f.feitas}/{f.total}
-                                        </span>
-                                        <span className="num">{f.pontos} pt</span>
+                                        <span className="suave">{m.pontos} pontos</span>
                                     </li>
                                 ))}
-                        </ul>
-                        <p className="suave">Estas fases rodam no seu navegador e o servidor não confirma o resultado: contam como progresso, fora do ranking e dos totais acima.</p>
-                    </section>
-                )}
+                            </ul>
+                            {resumo.com_ajuda > 0 && (
+                                <p className="suave">
+                                    {resumo.com_ajuda} {resumo.com_ajuda === 1 ? 'tarefa feita' : 'tarefas feitas'} com a solução à vista:
+                                    vale 0 ponto e fica fora do ranking.
+                                </p>
+                            )}
+                        </section>
 
-                {meu && <Preferencias meu={meu} />}
-                <p>
-                    <Link href="/ranking" className="botao secundario">
-                        Ver o ranking
-                    </Link>
-                </p>
+                        <section aria-labelledby="por-fase" className="placar">
+                            <h2 id="por-fase">Tarefas feitas</h2>
+                            {perfil.fases.every((f) => f.feitas === 0) ? (
+                                <p className="vazio">
+                                    {(perfil.navegador ?? []).some((f) => f.feitas > 0)
+                                        ? 'Nenhuma tarefa das fases que contam para o ranking ainda. As do navegador estão logo abaixo.'
+                                        : 'Nenhuma tarefa concluída ainda.'}
+                                </p>
+                            ) : (
+                                perfil.fases
+                                    .filter((f) => f.feitas > 0)
+                                    .map((f) => (
+                                        <div key={f.numero} className="fase-do-perfil">
+                                            <h3>
+                                                <span className="mono">
+                                                    hello
+                                                    <span
+                                                        style={{
+                                                            color: corDaFase[f.numero],
+                                                        }}
+                                                    >
+                                                        .{f.arquivo.replace(/^hello\./, '')}
+                                                    </span>
+                                                </span>
+                                                <span className="suave">
+                                                    {f.ano} · {f.feitas}/{f.total}
+                                                </span>
+                                            </h3>
+                                            <ul>
+                                                {f.tarefas.map((t) => (
+                                                    <li key={t.id}>
+                                                        <span>{t.nome}</span>
+                                                        <span className="modo-selo">
+                                                            {t.com_ajuda ? 'com ajuda' : rotuloDoModo[t.modo]}
+                                                        </span>
+                                                        <span className="num tempo suave">{formatarTempo(t.tempo_s)}</span>
+                                                        <span className={`num ${t.pontos === 0 ? 'sem-ponto' : ''}`}>{t.pontos} pt</span>
+                                                    </li>
+                                                ))}
+                                            </ul>
+                                        </div>
+                                    ))
+                            )}
+                            <p className="suave">Tempo = do primeiro envio da tarefa até a aprovação.</p>
+                        </section>
+
+                        {(perfil.navegador ?? []).some((f) => f.feitas > 0) && (
+                            <section aria-labelledby="no-navegador" className="placar">
+                                <h2 id="no-navegador">Fases corrigidas no navegador</h2>
+                                <ul className="fases-do-navegador">
+                                    {(perfil.navegador ?? [])
+                                        .filter((f) => f.feitas > 0)
+                                        .map((f) => (
+                                            <li key={f.numero}>
+                                                <span className="mono">{f.arquivo}</span>
+                                                <span className="suave">
+                                                    {f.ano} · {f.feitas}/{f.total}
+                                                </span>
+                                                <span className="num">{f.pontos} pt</span>
+                                            </li>
+                                        ))}
+                                </ul>
+                                <p className="suave">
+                                    Estas fases rodam no seu navegador e o servidor não confirma o resultado: contam como progresso, fora do
+                                    ranking e dos totais acima.
+                                </p>
+                            </section>
+                        )}
+
+                        <p>
+                            <Link href="/ranking" className="botao secundario">
+                                Ver o ranking
+                            </Link>
+                        </p>
+                    </div>
+                    {meu && (
+                        <aside className="perfil-lado" aria-label="Preferências do perfil">
+                            <Preferencias meu={meu} />
+                        </aside>
+                    )}
+                </div>
             </div>
         </Layout>
     );

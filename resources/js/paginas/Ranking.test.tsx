@@ -38,6 +38,24 @@ describe('Ranking', () => {
         expect(screen.getAllByRole('img', { name: '4 de 15 tarefas' })).toHaveLength(1);
     });
 
+    it('destaca as três primeiras posições e mostra o cabeçalho com a explicação', () => {
+        const linhas = [1, 2, 3, 4].map((posicao) => ({
+            posicao,
+            jogador: `dev${posicao}`,
+            pontos: 100 - posicao,
+            tarefas: posicao,
+        }));
+        const { container } = render(<Ranking {...base} total={4} linhas={linhas} eu={null} />);
+
+        const corpo = container.querySelectorAll('tbody tr');
+        expect(corpo[0]).toHaveClass('top');
+        expect(corpo[2]).toHaveClass('top');
+        expect(corpo[3]).not.toHaveClass('top');
+        expect(screen.getByRole('columnheader', { name: 'Posição' })).toBeInTheDocument();
+        expect(screen.getByText(/só conta o que o servidor corrigiu/)).toBeInTheDocument();
+        expect(screen.getByText(/A fita mostra as tarefas concluídas/)).toBeInTheDocument();
+    });
+
     it('sem ninguém, explica; e quem ficou de fora vê o aviso', () => {
         render(<Ranking {...base} total={0} linhas={[]} eu={{ jogador: 'x', fora_do_ranking: true, situacao: null }} />);
 
