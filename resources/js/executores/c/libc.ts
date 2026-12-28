@@ -208,14 +208,23 @@ export function criarBuiltins(): Record<string, Builtin> {
     def('free', VOID, [PVOID], (rt, p: number) => rt.free(p));
     def('abs', INT, [INT], (_rt, v: number) => Math.abs(v) | 0);
     def('labs', INT, [INT], (_rt, v: number) => Math.abs(v) | 0);
-    def('atoi', INT, [PCHAR], (rt, p: number) => {
-        const m = /^\s*[+-]?\d+/.exec(rt.lerString(p));
-        return m ? Number(m[0]) | 0 : 0;
-    });
-    def('atol', INT, [PCHAR], (rt, p: number) => {
-        const m = /^\s*[+-]?\d+/.exec(rt.lerString(p));
-        return m ? Number(m[0]) | 0 : 0;
-    });
+    // Lê só o começo do texto que é número (como o atoi de verdade): ler a string inteira a cada chamada deixava o
+    // `while (*p) atoi(p)` sobre cem mil números quadrático (38 s no Node 22; o CI estourava os 60 s do teste).
+    const atoi = (rt: Runtime, p: number): number => {
+        let i = p;
+        while (ehEspaco(rt.LU8(i))) i++;
+        let neg = false;
+        const c0 = rt.LU8(i);
+        if (c0 === 43 || c0 === 45) {
+            neg = c0 === 45;
+            i++;
+        }
+        let digitos = '';
+        for (let c = rt.LU8(i); c >= 48 && c <= 57; c = rt.LU8(++i)) digitos += String.fromCharCode(c);
+        return digitos === '' ? 0 : Number(`${neg ? '-' : ''}${digitos}`) | 0;
+    };
+    def('atoi', INT, [PCHAR], atoi);
+    def('atol', INT, [PCHAR], atoi);
     const strtol = (rt: Runtime, p: number, fimPtr: number, base: number, semSinal: boolean): number => {
         let i = p;
         while (ehEspaco(rt.LU8(i))) i++;

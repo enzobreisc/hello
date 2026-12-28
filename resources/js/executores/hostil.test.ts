@@ -41,6 +41,9 @@ afterAll(() => {
 
 const PREPARO = `
 const { parentPort } = require('node:worker_threads');
+// No Node 22 a primeira mensagem recebida carrega o undici (MessageEvent), e o undici chama WebAssembly.compile. O executor
+// bloqueia o WebAssembly, então a carga tem que acontecer antes, ainda com o global intacto. Só existe no Worker do Node.
+void globalThis.MessageEvent;
 globalThis.postMessage = (m) => parentPort.postMessage(m);
 parentPort.on('message', (d) => globalThis.onmessage && globalThis.onmessage({ data: d }));
 globalThis.SEGREDO_DA_PAGINA = 'cookie-da-sessao';

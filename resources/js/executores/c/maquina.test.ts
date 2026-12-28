@@ -18,4 +18,15 @@ describe('MaquinaC', () => {
         const m = MaquinaC.compilar('int t(void){int*p=malloc(4);*p=1;free(p);return *p;}');
         expect(() => m.chamar('t')).toThrow(/heap-use-after-free/);
     });
+    it('atoi lê só o começo do texto: cem mil números em sequência não ficam quadráticos', () => {
+        const m = MaquinaC.compilar(
+            'int somar(const char *t){int s=0;const char *p=t;while(*p){s+=atoi(p);while(*p&&*p!=32)p++;while(*p==32)p++;}return s;}\n' +
+                'int sinais(void){return atoi("  -42abc")+atoi("+7")+atoi("x9")+atol("12 34");}',
+        );
+        const texto = Array.from({ length: 100_000 }, (_, i) => i % 1000).join(' ');
+        const t0 = performance.now();
+        expect(m.chamar('somar', m.rt.guardarTexto([...new TextEncoder().encode(texto)]))).toBe(100 * 499500);
+        expect(performance.now() - t0).toBeLessThan(5000);
+        expect(m.chamar('sinais')).toBe(-42 + 7 + 0 + 12);
+    });
 });
