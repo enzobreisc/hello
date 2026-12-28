@@ -133,12 +133,22 @@ export default function Spec({ protecoes, camadas, numeros }: Props) {
                                 <tbody>
                                     {protecoes.map((p) => (
                                         <tr key={p.linha}>
-                                            <td className="spec-mono">
+                                            <td
+                                                className="spec-mono"
+                                                data-rotulo="Nº"
+                                            >
                                                 {p.linha}
                                             </td>
-                                            <th scope="row">{p.risco}</th>
-                                            <td>{p.regra}</td>
-                                            <td>
+                                            <th
+                                                scope="row"
+                                                data-rotulo="Risco"
+                                            >
+                                                {p.risco}
+                                            </th>
+                                            <td data-rotulo="Limite ou regra">
+                                                {p.regra}
+                                            </td>
+                                            <td data-rotulo="Teste">
                                                 <span className="spec-ok">
                                                     ✓ teste
                                                 </span>
