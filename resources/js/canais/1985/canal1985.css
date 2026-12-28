@@ -1477,3 +1477,69 @@
         grid-template-columns: 84px minmax(0, 1fr);
     }
 }
+
+/* Celular (até 899px, com a mesa de mesa.css): a cena some e a faixa da mesa leva o lugar dela. A pilha e a leitura
+   dividem a tela: a lista OU o papel aberto, conforme a vista; cada um rola por dentro e a página não rola. */
+@media (max-width: 899px) {
+    .mesa-celular .c85 {
+        flex: 1 1 0;
+        height: auto;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+    }
+    .mesa-celular .c85-fundo,
+    .mesa-celular .c85-canto {
+        display: none;
+    }
+    .mesa-celular .c85-mesa {
+        flex: 1 1 0;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+        padding: 0;
+    }
+    .mesa-celular .c85-pilha,
+    .mesa-celular .c85-leitura {
+        flex: 1 1 0;
+        min-height: 0;
+        overflow-y: auto;
+        overflow-x: hidden;
+        padding: 12px 12px 20px;
+    }
+    .mesa-celular[data-celular-vista='leitura'] .c85-pilha {
+        display: none;
+    }
+    .mesa-celular[data-celular-vista='lista'] .c85-leitura {
+        display: none;
+    }
+    .mesa-celular .c85-pilha-titulo {
+        margin-bottom: 10px;
+    }
+    .mesa-celular .c85-pilha-lista {
+        gap: 8px;
+        padding: 0;
+    }
+    .mesa-celular .c85-pilha-lista {
+        max-height: none;
+    }
+    .mesa-celular .c85-pilha-lista li {
+        min-width: 0;
+        width: 100%;
+    }
+    .mesa-celular .c85-folha button {
+        box-sizing: border-box;
+        width: 100%;
+        min-height: 64px;
+        padding: 10px 12px;
+    }
+    .mesa-celular .c85-folha-assunto {
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+    }
+    .mesa-celular .c85-leitura {
+        padding: 12px 10px 24px;
+    }
+}

@@ -2019,3 +2019,85 @@ li[data-selo='novo'] .c15-caixa-assunto {
         box-shadow: var(--c15-sombra);
     }
 }
+
+/* Celular (até 899px, com a mesa de mesa.css): o navegador ocupa a tela; as abas ficam numa linha. A caixa de e-mail
+   mostra a lista OU a leitura (vista da mesa). O bilhete e o celular ficam numa faixa baixa que rola por dentro, para
+   nenhum aviso cobrir o texto. Só a lista e o texto rolam. */
+@media (max-width: 899px) {
+    .mesa-celular .c15 {
+        flex: 1 1 0;
+        height: auto;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+    }
+    .mesa-celular .c15-parede,
+    .mesa-celular .c15-caneca-lugar,
+    .mesa-celular .c15-endereco {
+        display: none;
+    }
+    .mesa-celular .c15-mesa {
+        flex: 1 1 0;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        padding: 8px;
+    }
+    .mesa-celular .c15-monitor,
+    .mesa-celular .c15-navegador {
+        flex: 1 1 0;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+    }
+    .mesa-celular .c15-abas {
+        flex: none;
+        overflow-x: auto;
+    }
+    .mesa-celular .c15-pagina {
+        flex: 1 1 0;
+        min-height: 0;
+        overflow: auto;
+        display: flex;
+        flex-direction: column;
+    }
+    .mesa-celular .c15-lado {
+        flex: none;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        max-height: 34%;
+        overflow-y: auto;
+        padding: 0;
+    }
+    .mesa-celular .c15-postit {
+        margin: 0;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+    }
+    .mesa-celular .c15-caixa {
+        flex: 1 1 0;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        grid-template-columns: none;
+    }
+    .mesa-celular .c15-caixa-lista,
+    .mesa-celular .c15-caixa-leitura {
+        flex: 1 1 0;
+        min-height: 0;
+        overflow-y: auto;
+    }
+    .mesa-celular[data-celular-vista='leitura'] .c15-caixa-lista {
+        display: none;
+    }
+    .mesa-celular[data-celular-vista='lista'] .c15-caixa-leitura {
+        display: none;
+    }
+    /* O Caixa é a única aba com lista e leitura: nas outras, o Voltar da mesa não aparece. */
+    .mesa-celular:not(:has(.c15-caixa)) .mesa-topo {
+        display: none;
+    }
+}

@@ -261,3 +261,160 @@
 .fase .pedido-demanda p {
     margin: 4px 0 0;
 }
+
+/* Celular (até 899px): faixa de 84px em cima, o canal no meio (só a lista ou a leitura rolam, por dentro) e a barra de
+   52px embaixo, sempre visível. A página não rola. As cores da faixa e da barra vêm do tampo da época. */
+.mesa-celular {
+    --mesa-tampo: color-mix(in srgb, var(--mesa-fundo, #07090d) 72%, #000);
+}
+
+.mesa-celular .mesa-canal {
+    overflow: hidden;
+    padding-bottom: 0;
+}
+
+.mesa-faixa {
+    flex: none;
+    height: 84px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 12px 0 16px;
+    background: var(--mesa-tampo);
+    color: var(--hello-cor-papel, #f2f0e8);
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+}
+
+.mesa-faixa-objeto {
+    flex: none;
+    min-width: 44px;
+    height: 36px;
+    padding: 0 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    background: var(--hello-cor-papel, #f2f0e8);
+    color: var(--hello-cor-tinta, #101218);
+    font: 600 12px 'IBM Plex Mono', monospace;
+}
+
+.mesa-faixa-texto {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.mesa-faixa-texto b {
+    font-size: 16px;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.mesa-faixa-texto span {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--hello-cor-texto-suave, #b9bcc8);
+}
+
+.mesa-celular .mesa-faixa .mesa-nome-rotulo {
+    display: none;
+}
+
+.mesa-celular .mesa-faixa .mesa-nome {
+    box-sizing: border-box;
+    flex: none;
+    min-width: 0;
+    max-width: 96px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-size: 13px;
+}
+
+.mesa-topo {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 4px 8px;
+    background: var(--mesa-tampo);
+    color: var(--hello-cor-papel, #f2f0e8);
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+}
+
+.mesa-voltar {
+    flex: none;
+    min-height: 44px;
+    padding: 0 10px;
+    border: 1px solid var(--hello-cor-papel, #f2f0e8);
+    border-radius: 4px;
+    background: transparent;
+    color: inherit;
+    font: 700 14px 'IBM Plex Mono', monospace;
+    cursor: pointer;
+}
+
+.mesa-topo-titulo {
+    min-width: 0;
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.mesa-barra {
+    flex: none;
+    padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px));
+    background: var(--mesa-tampo);
+}
+
+.mesa-celular .mesa-seguir {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 52px;
+    font-size: 16px;
+    border-radius: 4px;
+}
+
+.mesa-celular .mesa-barra :focus-visible {
+    outline: 3px solid var(--hello-cor-papel, #f2f0e8);
+    outline-offset: 2px;
+}
+
+/* O balão de aviso no celular: um selo pequeno no canto de cima, à direita, com a altura de um toque. */
+.mesa-selo {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 12px;
+    border: 2px solid var(--hello-cor-ambar, #ffb23e);
+    border-radius: 4px;
+    background: var(--hello-cor-ambar, #ffb23e);
+    color: var(--hello-cor-tinta, #101218);
+    font: 700 14px 'Space Grotesk', system-ui, sans-serif;
+    box-shadow: 0 4px 0 rgba(0, 0, 0, 0.45);
+    cursor: pointer;
+}
+
+.mesa-selo-ponto {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #8c1d1d;
+}
+
+@media (max-width: 899px) {
+    .mesa-aviso {
+        top: 8px;
+        right: 8px;
+    }
+}

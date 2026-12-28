@@ -2393,3 +2393,62 @@
         transition-property: opacity, background-color, border-color, color;
     }
 }
+
+/* Celular (até 899px, com a mesa de mesa.css): a cena vira uma pilha só, de cima para baixo: o notebook (alertas e
+   e-mail), o chat e o celular. O canal rola como um todo, por dentro; a mesa não rola. Sem a parede, o tampo e o pé
+   do monitor, que são só cenário. */
+@media (max-width: 899px) {
+    .mesa-celular .c26 {
+        flex: 1 1 0;
+        height: auto;
+        min-height: 0;
+        overflow-y: auto;
+        overflow-x: hidden;
+    }
+    .mesa-celular .c26-sala {
+        height: auto;
+        min-height: 0;
+        grid-template-rows: none;
+        display: block;
+    }
+    .mesa-celular .c26-parede,
+    .mesa-celular .c26-tampo,
+    .mesa-celular .c26-pe-do-monitor,
+    .mesa-celular .c26-barra-de-luz {
+        display: none;
+    }
+    .mesa-celular .c26-mesa {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        padding: 8px 8px 16px;
+    }
+    .mesa-celular .c26-lugar-notebook,
+    .mesa-celular .c26-lugar-monitor,
+    .mesa-celular .c26-lugar-celular {
+        height: auto;
+        min-height: 0;
+        width: 100%;
+    }
+    .mesa-celular .c26-lugar-notebook .c26-notebook {
+        height: 420px;
+    }
+    .mesa-celular .c26-lugar-monitor {
+        height: 460px;
+    }
+    .mesa-celular .c26-monitor {
+        height: 100%;
+    }
+    .mesa-celular .c26-lugar-celular {
+        align-items: center;
+    }
+    .mesa-celular .c26-celular {
+        height: 540px;
+        max-width: 300px;
+    }
+}
+
+/* Sem lista nem leitura separadas, o Voltar da mesa não serve de nada aqui: some. */
+.mesa-celular:has(.c26) .mesa-topo {
+    display: none;
+}
