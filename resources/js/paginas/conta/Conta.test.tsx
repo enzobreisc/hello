@@ -149,6 +149,36 @@ describe('Esqueci a senha', () => {
     });
 });
 
+describe('Esqueci a senha: formato do e-mail', () => {
+    it('não envia o que não é e-mail e diz o motivo no campo', () => {
+        render(<EsqueciASenha />);
+        digitar('E-mail', 'abc');
+        fireEvent.click(screen.getByRole('button', { name: 'Enviar o link' }));
+        expect(post).not.toHaveBeenCalled();
+        expect(screen.getByLabelText('E-mail')).toHaveAttribute('aria-invalid', 'true');
+        expect(screen.getByRole('alert')).toHaveTextContent('Esse e-mail não parece válido.');
+    });
+
+    it('o erro some quando a pessoa volta a digitar', () => {
+        render(<EsqueciASenha />);
+        digitar('E-mail', 'abc');
+        fireEvent.click(screen.getByRole('button', { name: 'Enviar o link' }));
+        digitar('E-mail', 'abc@');
+        expect(screen.queryByRole('alert')).toBeNull();
+    });
+});
+
+describe('Criar conta: senhas diferentes', () => {
+    it('o erro de confirmação marca "Repita a senha", não "Senha"', () => {
+        errosDoServidor.current = { password_confirmation: 'As duas senhas precisam ser iguais.' };
+        render(<Criar visitante={false} />);
+        fireEvent.click(screen.getByRole('button', { name: 'Criar conta' }));
+        expect(screen.getByLabelText('Repita a senha')).toHaveAttribute('aria-invalid', 'true');
+        expect(screen.getByLabelText('Repita a senha')).toHaveFocus();
+        expect(screen.getByLabelText('Senha')).not.toHaveAttribute('aria-invalid');
+    });
+});
+
 describe('Nova senha', () => {
     it('com link válido pede a senha duas vezes', () => {
         render(<NovaSenha token="t" valido />);

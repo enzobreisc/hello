@@ -126,7 +126,7 @@ describe('esqueci a senha', function () {
         $token = tokenDoLink(linkEnviado());
 
         $this->post('/senha/nova', ['token' => $token, 'password' => 'curta', 'password_confirmation' => 'curta'])->assertSessionHasErrors('password');
-        $this->post('/senha/nova', ['token' => $token, 'password' => 'senha-nova-123', 'password_confirmation' => 'outra'])->assertSessionHasErrors('password');
+        $this->post('/senha/nova', ['token' => $token, 'password' => 'senha-nova-123', 'password_confirmation' => 'outra'])->assertSessionHasErrors('password_confirmation');
         expect(app(RecuperacaoDeSenha::class)->valido($token))->toBeTrue(); // erro de digitação não gasta o link
     });
 
@@ -170,4 +170,26 @@ describe('esqueci a senha', function () {
 
         expect(get_class(app('mail.manager')->mailer('resend')->getSymfonyTransport()))->toContain('Resend');
     });
+});
+
+it('um valor que não é e-mail volta com erro no campo e não conta como pedido', function () {
+    Mail::fake();
+    contaParaRecuperar();
+
+    $resposta = $this->post('/senha/esqueci', ['email' => 'abc']);
+
+    $resposta->assertSessionHasErrors(['email' => 'Esse e-mail não parece válido.']);
+    $resposta->assertSessionMissing('aviso');
+    Mail::assertNothingSent();
+});
+
+it('e-mail válido continua com a mesma resposta, exista a conta ou não', function () {
+    Mail::fake();
+    contaParaRecuperar();
+
+    $com = $this->post('/senha/esqueci', ['email' => 'bia@exemplo.com']);
+    $sem = $this->post('/senha/esqueci', ['email' => 'quem@exemplo.com']);
+
+    $com->assertSessionHas('aviso', SenhaController::AVISO_DO_PEDIDO)->assertSessionHasNoErrors();
+    $sem->assertSessionHas('aviso', SenhaController::AVISO_DO_PEDIDO)->assertSessionHasNoErrors();
 });

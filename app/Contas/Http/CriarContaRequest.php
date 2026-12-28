@@ -15,7 +15,9 @@ class CriarContaRequest extends FormRequest
             'nome' => ['required', 'string', 'min:2', 'max:60'],
             'email' => ['required', 'string', 'email:rfc', 'max:190'],
             // 72: o bcrypt ignora o que passa disso, então é melhor recusar do que cortar em silêncio.
-            'password' => ['required', 'string', 'confirmed', Password::min(8)->max(72)],
+            'password' => ['required', 'string', Password::min(8)->max(72)],
+            // Em campo próprio (não `confirmed`): o erro de senhas diferentes marca "Repita a senha", não "Senha".
+            'password_confirmation' => ['required', 'string', 'same:password'],
         ];
     }
 
@@ -38,7 +40,8 @@ class CriarContaRequest extends FormRequest
             'email.email' => 'Esse e-mail não parece válido.',
             'email.max' => 'O e-mail pode ter no máximo 190 caracteres.',
             'password.required' => 'Escolha uma senha.',
-            'password.confirmed' => 'As duas senhas precisam ser iguais.',
+            'password_confirmation.required' => 'Repita a senha.',
+            'password_confirmation.same' => 'As duas senhas precisam ser iguais.',
             'password.min' => 'A senha precisa ter pelo menos 8 caracteres.',
             'password.max' => 'A senha pode ter no máximo 72 caracteres.',
         ];

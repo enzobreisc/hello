@@ -52,6 +52,7 @@ export default function NovaSenha({ token, valido }: { token: string; valido: bo
                             autoComplete="new-password"
                             valor={form.data.password_confirmation}
                             onChange={(v) => form.setData('password_confirmation', v)}
+                            erro={form.errors.password_confirmation}
                         />
                         <div className="conta-acoes">
                             <button type="submit" className="botao" disabled={form.processing}>
