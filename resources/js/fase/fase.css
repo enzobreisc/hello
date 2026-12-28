@@ -986,7 +986,7 @@
 
 .memoria-legenda {
     margin: 6px 0 0;
-    font-size: 12px;
+    font-size: 13px;
 }
 
 .traco-saida pre {
@@ -1590,7 +1590,8 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    font-size: 0.85em;
+    /* Nunca abaixo de 13 px: o texto do modo é lido com pressa. */
+    font-size: max(13px, 0.85em);
 }
 
 .fase .barra-modo-troca select {
@@ -1611,7 +1612,8 @@
 }
 
 .fase .barra-modo-troca select option {
-    background: var(--ep-painel, var(--ep-fundo));
+    /* A lista aberta usa a superfície da época; em 2000 o painel não existe e o fundo é o verde da área de trabalho. */
+    background: var(--ep-painel, var(--ep-janela, var(--ep-fundo)));
     color: var(--ep-texto);
 }
 
@@ -2232,7 +2234,7 @@
 }
 
 .fase-c .c-lista .tarefa {
-    min-height: 40px;
+    min-height: 44px;
     font-size: var(--ep-tam-ui);
 }
 
