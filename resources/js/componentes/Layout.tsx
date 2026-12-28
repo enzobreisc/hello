@@ -6,13 +6,25 @@ import type { PropsCompartilhadas } from '../tipos';
 import ConfirmarSaida from './ConfirmarSaida';
 import './conta.css';
 
-/** `larga`: a tela de início, com a mesa de 1985 ao lado, usa a largura de 1240 px; as demais ficam em 960. */
-export default function Layout({ children, larga = false }: { children: ReactNode; larga?: boolean }) {
+/**
+ * `larga`: a tela de início, com a mesa de 1985 ao lado, usa a largura de 1240 px; as demais ficam em 960.
+ * `epoca`: telas de época (fase, viagem) usam o mesmo cabeçalho, mas sem a moldura B (grade e botões de 44 px).
+ */
+export default function Layout({
+    children,
+    larga = false,
+    epoca = false,
+}: {
+    children: ReactNode;
+    larga?: boolean;
+    epoca?: boolean;
+}) {
     const { jogador, aviso } = usePage<PropsCompartilhadas & { aviso?: string | null }>().props;
     const [confirmando, setConfirmando] = useState(false);
+    const classes = ['palco', larga && 'palco-larga', !epoca && 'moldura'].filter(Boolean).join(' ');
 
     return (
-        <div className={larga ? 'palco palco-larga' : 'palco'}>
+        <div className={classes}>
             <header className="topo">
                 <Link href="/" className="marca">
                     hello<span>.*</span>

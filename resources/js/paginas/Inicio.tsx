@@ -7,6 +7,8 @@ import EsperaPorDemora from '../cutscenes/abertura/EsperaPorDemora';
 import { corDaFase, useReduzirMovimento } from '../tema';
 import type { PropsCompartilhadas } from '../tipos';
 
+import './inicio.css';
+
 const epocas = [
     { fase: 1, ext: 'asm', ano: 1985, nome: 'Assembly' },
     { fase: 2, ext: 'c', ano: 1989, nome: 'C' },
