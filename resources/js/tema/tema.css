@@ -391,3 +391,24 @@ main .inicio-marca {
         font-size: 20px;
     }
 }
+
+/* ---------- moldura: início ----------
+   Entrada discreta das duas colunas (só transform) e desligada com "reduzir movimento". */
+@keyframes entrar-inicio {
+    from {
+        transform: translateY(10px);
+    }
+    to {
+        transform: none;
+    }
+}
+
+.inicio > * {
+    animation: entrar-inicio 380ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .inicio > * {
+        animation: none;
+    }
+}

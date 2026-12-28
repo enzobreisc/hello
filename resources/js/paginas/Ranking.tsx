@@ -82,6 +82,7 @@ export default function Ranking({ linhas, pagina, paginas, total, eu }: Props) {
                 {linhas.length === 0 ? (
                     <p className="vazio">Ninguém pontuou ainda. A primeira tarefa concluída abre o placar.</p>
                 ) : (
+                    <div className="placar-rolavel" role="region" aria-label="Classificação" tabIndex={0}>
                     <table className="tabela-placar">
                         <caption className="suave">
                             {total} {total === 1 ? 'jogador' : 'jogadores'} · página {pagina} de {paginas}
@@ -123,6 +124,7 @@ export default function Ranking({ linhas, pagina, paginas, total, eu }: Props) {
                             })}
                         </tbody>
                     </table>
+                    </div>
                 )}
 
                 {paginas > 1 && (
