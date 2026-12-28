@@ -19,7 +19,7 @@ export function SeloDoModo({ modo }: { modo: ModoDeJogo }) {
  * Selo e seletor discreto. Trocar de modo vale entre tarefas e entre etapas, nunca no meio de uma etapa
  * já iniciada: o servidor recusa, e aqui o seletor fica desligado com o motivo à vista.
  */
-export default function BarraDoModo({ jogo }: { jogo: Jogo }) {
+export default function BarraDoModo({ jogo, compacta = false }: { jogo: Jogo; /** Na barra superior da casca: os avisos caem para baixo da barra. */ compacta?: boolean }) {
     const idAjuda = useId();
     const tarefaFeita = jogo.progressoDe(jogo.tarefa.id).concluida;
     const travado = jogo.travado && !tarefaFeita;
@@ -27,7 +27,7 @@ export default function BarraDoModo({ jogo }: { jogo: Jogo }) {
     const valor = tarefaFeita ? jogo.preferencia : jogo.modo;
 
     return (
-        <div className="barra-modo">
+        <div className={compacta ? 'barra-modo barra-modo-compacta' : 'barra-modo'}>
             <SeloDoModo modo={tarefaFeita ? (jogo.progressoDe(jogo.tarefa.id).modo ?? jogo.modo) : jogo.modo} />
             <label className="barra-modo-troca">
                 <span className="suave">Trocar de modo</span>

@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -61,11 +61,15 @@ afterEach(() => vi.restoreAllMocks());
 describe('Página da fase (Assembly)', () => {
     it('mostra a tarefa, as 5 tarefas da lista e o progresso', () => {
         render(<Fase fase={fase} progresso={progresso(2)} limites={{ tentativas_por_minuto: 30 }} proxima="/viagem/1" />);
-        expect(screen.getByText('2/5')).toBeInTheDocument();
-        expect(screen.getAllByRole('listitem').length).toBeGreaterThanOrEqual(5);
+        // Um segmento por tarefa na barra de cima: as duas primeiras feitas, a terceira à frente.
+        const segmentos = within(screen.getByRole('navigation', { name: 'Tarefas da fase' })).getAllByRole('button');
+        expect(segmentos).toHaveLength(5);
+        expect(segmentos[0]).toHaveAccessibleName(/concluída/);
+        expect(segmentos[2]).toHaveAttribute('aria-current', 'true');
         // Abre na primeira tarefa que falta.
         expect(screen.getByText('Enunciado 3')).toBeInTheDocument();
-        expect(screen.getByText('Tarefa 3 de 5')).toBeInTheDocument();
+        expect(screen.getByText('tarefa 3 de 5')).toBeInTheDocument();
+        expect(screen.getByRole('heading', { level: 1, name: 'Tarefa 3' })).toBeInTheDocument();
     });
 
     it('executa, mostra o resultado por teste e libera a próxima tarefa', async () => {
@@ -104,7 +108,7 @@ describe('Página da fase (Assembly)', () => {
             resposta({ ...base, tarefa: 'asm-5', situacao: 'aprovada', concluida: true, etapas_concluidas: 1, fase_concluida: true, resultados: [{ nome: 'teste um', passou: true, mensagem: null }] }),
         );
         render(<Fase fase={fase} progresso={progresso(4)} limites={{ tentativas_por_minuto: 30 }} proxima="/viagem/1" />);
-        expect(screen.getByText('Tarefa 5 de 5')).toBeInTheDocument();
+        expect(screen.getByText('tarefa 5 de 5')).toBeInTheDocument();
         expect(screen.getByText('desafio de fase')).toBeInTheDocument();
         fireEvent.click(screen.getByRole('button', { name: /Montar e executar/ }));
         const link = await screen.findByRole('link', { name: 'Fechar a fase' });
@@ -113,14 +117,14 @@ describe('Página da fase (Assembly)', () => {
 
     it('ao recarregar com as 5 tarefas feitas, abre no desafio e oferece "Fechar a fase"', () => {
         render(<Fase fase={fase} progresso={progresso(5)} limites={{ tentativas_por_minuto: 30 }} proxima="/viagem/1" />);
-        expect(screen.getByText('Tarefa 5 de 5')).toBeInTheDocument();
+        expect(screen.getByText('tarefa 5 de 5')).toBeInTheDocument();
         expect(screen.getByRole('link', { name: 'Fechar a fase' })).toHaveAttribute('href', '/viagem/1');
     });
 
     it('com a fase completa, "Fechar a fase" aparece em qualquer tarefa aberta', () => {
         render(<Fase fase={fase} progresso={progresso(5)} limites={{ tentativas_por_minuto: 30 }} proxima="/viagem/1" />);
         fireEvent.click(screen.getByRole('button', { name: /Tarefa 2/ }));
-        expect(screen.getByText('Tarefa 2 de 5')).toBeInTheDocument();
+        expect(screen.getByText('tarefa 2 de 5')).toBeInTheDocument();
         expect(screen.getByRole('link', { name: 'Fechar a fase' })).toHaveAttribute('href', '/viagem/1');
     });
 
@@ -131,6 +135,7 @@ describe('Página da fase (Assembly)', () => {
         const p = progresso(0);
         p.tarefas['asm-1'].dicas.tentativas = 1;
         render(<Fase fase={fase} progresso={p} limites={{ tentativas_por_minuto: 30 }} proxima="/viagem/1" />);
+        fireEvent.click(screen.getByRole('button', { name: 'Pista 0/3' }));
         fireEvent.click(screen.getByRole('button', { name: /Pedir pista/ }));
         expect(espiao).not.toHaveBeenCalled();
         await act(async () => fireEvent.click(screen.getByRole('button', { name: /Liberar/ })));
@@ -149,7 +154,64 @@ describe('Página da fase (Assembly)', () => {
     it('o botão de executar está sempre à mão e o código inicial volta com um clique', async () => {
         render(<Fase fase={fase} progresso={progresso(0)} limites={{ tentativas_por_minuto: 30 }} proxima="/viagem/1" />);
         await waitFor(() => expect(screen.getByTestId('editor')).toBeInTheDocument());
-        expect(screen.getByRole('button', { name: 'Código inicial' })).toBeDisabled();
+        const voltar = screen.getByRole('button', { name: /Voltar ao código inicial/ });
+        expect(voltar).toBeDisabled();
+    });
+
+    it('voltar ao código inicial pede confirmação antes de apagar o que foi escrito', async () => {
+        window.localStorage.setItem('hello:codigo:asm-1:v1', 'MOV AX, 99');
+        render(<Fase fase={fase} progresso={progresso(0)} limites={{ tentativas_por_minuto: 30 }} proxima="/viagem/1" />);
+        await waitFor(() => expect(screen.getByTestId('editor')).toBeInTheDocument());
+        const voltar = screen.getByRole('button', { name: /Voltar ao código inicial/ });
+        expect(voltar).toBeEnabled();
+        fireEvent.click(voltar);
+        // Cancelar não apaga nada.
+        fireEvent.click(screen.getByRole('button', { name: 'Cancelar' }));
+        expect(window.localStorage.getItem('hello:codigo:asm-1:v1')).toBe('MOV AX, 99');
+        fireEvent.click(screen.getByRole('button', { name: /Voltar ao código inicial/ }));
+        fireEvent.click(screen.getByRole('button', { name: 'Apagar e voltar' }));
+        expect(window.localStorage.getItem('hello:codigo:asm-1:v1')).toBeNull();
+        expect(screen.getByRole('button', { name: /Voltar ao código inicial/ })).toBeDisabled();
+    });
+
+    it('o console tem Resultado, Saída e Registradores, com setas entre as abas', () => {
+        render(<Fase fase={fase} progresso={progresso(0)} limites={{ tentativas_por_minuto: 30 }} proxima="/viagem/1" />);
+        const abas = within(screen.getByRole('tablist', { name: 'Console' })).getAllByRole('tab');
+        expect(abas.map((a) => a.textContent)).toEqual(['Resultado', 'Saída', 'Registradores']);
+        expect(abas[0]).toHaveAttribute('aria-selected', 'true');
+        fireEvent.keyDown(abas[0], { key: 'ArrowRight' });
+        expect(screen.getByRole('tab', { name: 'Saída' })).toHaveAttribute('aria-selected', 'true');
+        expect(screen.getByText('Execute o programa para ver o que ele imprime.')).toBeInTheDocument();
+    });
+
+    it('o resultado aparece no console, com o n/m na aba', async () => {
+        vi.spyOn(globalThis, 'fetch').mockResolvedValue(
+            resposta({ ...base, situacao: 'reprovada', concluida: false, etapas_concluidas: 0, resultados: [{ nome: 'um', passou: true, mensagem: null }, { nome: 'dois', passou: false, mensagem: 'AX terminou com 0' }] }),
+        );
+        render(<Fase fase={fase} progresso={progresso(0)} limites={{ tentativas_por_minuto: 30 }} proxima="/viagem/1" />);
+        fireEvent.click(screen.getByRole('button', { name: /Montar e executar/ }));
+        expect(await screen.findByRole('tab', { name: 'Resultado 1/2' })).toBeInTheDocument();
+        expect(within(screen.getByRole('region', { name: 'Console' })).getByText('1 de 2 testes passaram.')).toBeInTheDocument();
+    });
+
+    it('no celular: três abas no rodapé, o Executar fixo e o envio leva à aba Resultado', async () => {
+        const original = window.matchMedia;
+        window.matchMedia = ((q: string) => ({ matches: true, media: q, addEventListener: () => {}, removeEventListener: () => {} })) as unknown as typeof window.matchMedia;
+        try {
+            vi.spyOn(globalThis, 'fetch').mockResolvedValue(resposta({ ...base, situacao: 'reprovada', concluida: false, etapas_concluidas: 0, resultados: [{ nome: 'um', passou: false, mensagem: null }] }));
+            render(<Fase fase={fase} progresso={progresso(0)} limites={{ tentativas_por_minuto: 30 }} proxima="/viagem/1" />);
+            const rodape = screen.getByRole('tablist', { name: 'Partes da tarefa' });
+            expect(within(rodape).getAllByRole('tab').map((a) => a.textContent)).toEqual(['Pedido', 'Código', 'Resultado']);
+            expect(screen.getByRole('tab', { name: 'Pedido' })).toHaveAttribute('aria-selected', 'true');
+            expect(screen.getAllByRole('button', { name: /Montar e executar/ })).toHaveLength(1);
+            fireEvent.click(screen.getByRole('button', { name: /Montar e executar/ }));
+            await waitFor(() => expect(screen.getByRole('tab', { name: 'Resultado' })).toHaveAttribute('aria-selected', 'true'));
+            fireEvent.click(screen.getByRole('tab', { name: 'Código' }));
+            expect(screen.getByRole('tabpanel', { name: 'Código' })).toBeVisible();
+            expect(await screen.findByText('0 de 1 testes passaram.')).toBeInTheDocument();
+        } finally {
+            window.matchMedia = original;
+        }
     });
 });
 

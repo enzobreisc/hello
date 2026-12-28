@@ -589,104 +589,7 @@
     cursor: pointer;
 }
 
-/* ---------- 1985: o micro com monitor CRT e o caderno ---------- */
-
-.fase-asm {
-    display: grid;
-    grid-template-columns: minmax(0, 1.9fr) minmax(330px, 1fr);
-    grid-template-rows: minmax(0, 1fr);
-    gap: 28px;
-    padding: 28px;
-    height: 100vh;
-    min-height: 0;
-}
-
-.fase-asm .monitor {
-    background: var(--ep-moldura);
-    border-radius: 18px;
-    padding: 34px 30px 30px;
-    display: flex;
-    min-height: 0;
-}
-
-.fase-asm .crt {
-    flex: 1;
-    min-width: 0;
-    min-height: 0;
-    display: flex;
-    flex-direction: column;
-    background: var(--ep-tela);
-    border-radius: 14px;
-    box-shadow: 0 0 0 10px var(--ep-aro);
-    padding: 12px 18px 16px;
-    color: var(--ep-codigo);
-    font-family: var(--ep-fonte-codigo);
-}
-
-.fase-asm .crt-abas,
-.fase-asm .crt-abas-lista {
-    display: flex;
-    gap: 8px;
-    font-size: 18px;
-}
-
-.fase-asm .crt-abas {
-    flex-wrap: wrap;
-    padding-bottom: 8px;
-}
-
-.fase-asm .crt-abas button {
-    white-space: nowrap;
-}
-
-.fase-asm .crt-abas button {
-    min-height: 44px;
-    padding: 0 14px;
-    border: 1px solid var(--ep-codigo);
-    background: transparent;
-    color: var(--ep-codigo);
-    font-family: var(--ep-fonte-codigo);
-    font-size: 20px;
-    cursor: pointer;
-}
-
-.fase-asm .crt-abas button[aria-selected='true'] {
-    background: var(--ep-codigo);
-    color: var(--ep-tela);
-}
-
-.fase-asm .crt-abas button:disabled {
-    opacity: 0.4;
-    cursor: not-allowed;
-}
-
-.fase-asm .crt-abas .crt-restaurar {
-    margin-left: auto;
-}
-
-.fase-asm .crt-corpo {
-    flex: 1;
-    min-height: 0;
-    overflow: auto;
-}
-
-.fase-asm .crt-corpo[hidden] {
-    display: none;
-}
-
-#painel-codigo {
-    display: flex;
-    flex-direction: column;
-}
-
-#painel-codigo .editor {
-    flex: 1;
-}
-
-.fase-asm .crt-dica {
-    margin: 6px 0 0;
-    font: 400 12px var(--ep-fonte-ui);
-}
+/* ---------- 1985: o que a casca (casca/casca.css) não cobre ---------- */
 
 .fase-asm .cm-editor {
     font-size: 22px;
@@ -696,54 +599,6 @@
     background: transparent;
     color: var(--ep-destaque-fg);
     text-shadow: 0 0 6px var(--ep-destaque-fg);
-}
-
-.fase-asm .caderno {
-    background: var(--ep-painel);
-    border-radius: 4px;
-    border-left: 3px solid var(--ep-painel-margem);
-    padding: 30px 22px 22px 38px;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    min-height: 0;
-    line-height: 1.5;
-}
-
-.fase-asm .caderno-topo {
-    display: flex;
-    justify-content: space-between;
-    font-size: 20px;
-    font-weight: 600;
-}
-
-.fase-asm .caderno .tarefas {
-    margin-left: -10px;
-}
-
-.fase-asm .caderno .tarefa {
-    border-bottom: 1px solid var(--ep-painel-linha);
-    font-size: 15px;
-    min-height: 46px;
-}
-
-.fase-asm .caderno-meio {
-    flex: 1;
-    min-height: 0;
-    overflow: auto;
-    font-size: 15px;
-    padding-right: 4px;
-}
-
-.fase-asm .link-inicio {
-    text-align: center;
-    padding: 10px;
-    color: inherit;
-}
-
-.fase-asm .botao-era {
-    border-radius: 3px;
-    min-height: 46px;
 }
 
 .fase-asm .doc {
@@ -1443,26 +1298,10 @@
 /* ---------- até 1024 px: tudo em uma coluna, a página rola ---------- */
 
 @media (max-width: 1100px) {
-    .fase-asm,
     .fase-sql,
     .fase-ia {
         height: auto;
         min-height: 100vh;
-    }
-
-    .fase-asm {
-        grid-template-rows: none;
-        grid-template-columns: minmax(0, 1fr);
-        padding: 14px;
-    }
-
-    .fase-asm .monitor {
-        padding: 20px 16px 16px;
-        height: 70vh;
-    }
-
-    .fase-asm .caderno {
-        min-height: 460px;
     }
 
     .fase-asm .doc {
@@ -1522,10 +1361,6 @@
     .fase-sql .doc {
         width: calc(100vw - 24px);
     }
-}
-
-.fase-asm .caderno-topo h1 {
-    font-size: 20px;
 }
 
 .fase [hidden] {

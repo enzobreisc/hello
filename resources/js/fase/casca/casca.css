@@ -1,0 +1,717 @@
+/*
+ * A casca da página de fase (CascaDaFase.tsx): "IDE clássica, com Executar fixo".
+ * Regras: a tela tem a altura da janela e o documento nunca rola; pedido, editor e console rolam por dentro.
+ * Desktop (>= 900 px): barra de 56 px, pedido de 350 px, editor largo e console embaixo.
+ * Celular (< 900 px): barra de 48 px, um painel por vez, ▶ Executar fixo (52 px) e três abas no rodapé.
+ * As cores vêm dos --ep-* da época; o que o desenho fixa (barra, verde do Executar, ✓/✗) mora no bloco de cada época abaixo.
+ */
+
+html.casca-ativa,
+html.casca-ativa body {
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+    overscroll-behavior: none;
+}
+
+.fase.casca {
+    --c-barra: var(--ep-rodape-parede, #4e3523);
+    --c-barra-texto: #f2e8d5;
+    --c-linha: color-mix(in srgb, var(--ep-texto) 25%, transparent);
+    --c-suave: color-mix(in srgb, var(--ep-texto) 68%, var(--ep-painel, #fff));
+    --c-acao: var(--ep-acao-bg);
+    --c-ok: #1e5c3a;
+    --c-erro: #a32a1e;
+    --c-executar-bg: var(--ep-codigo);
+    --c-executar-fg: var(--ep-tela);
+    --c-atual: #e8b04a;
+
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    /* O grid antigo da época não vale mais aqui. */
+    padding: 0;
+    gap: 0;
+}
+
+/* 1985: fósforo verde sobre a mesa de madeira, papel creme e azul-marinho. */
+.fase.casca[data-epoca='1985'] {
+    --c-barra: #4e3523;
+    --c-linha: #cfc8b4;
+    --c-suave: #6b6a5e;
+    --c-acao: #2f4a86;
+    --c-executar-bg: #5be07a;
+    --c-executar-fg: #0a140e;
+}
+
+.fase.casca button {
+    cursor: pointer;
+}
+
+.fase.casca button:disabled {
+    cursor: not-allowed;
+}
+
+/* ---------- barra de cima ---------- */
+
+.casca-topo {
+    --ep-foco: #f2e8d5;
+    --ep-foco-contra: #4e3523;
+
+    position: relative;
+    z-index: 3;
+    flex: none;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 0 16px;
+    background: var(--c-barra);
+    color: var(--c-barra-texto);
+}
+
+.casca-marca {
+    font: 700 18px 'Space Grotesk', var(--ep-fonte-ui);
+    white-space: nowrap;
+}
+
+.casca-marca span {
+    color: var(--c-atual);
+}
+
+.casca-arquivo,
+.casca-contagem {
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.casca-progresso {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: 8px;
+}
+
+.casca-progresso ol {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.casca-segmento {
+    width: 32px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    display: grid;
+    place-items: center;
+}
+
+.casca-segmento i {
+    display: block;
+    width: 26px;
+    height: 6px;
+    border-radius: 3px;
+    background: color-mix(in srgb, var(--c-barra-texto) 33%, transparent);
+}
+
+.casca-segmento-feita i {
+    background: #5be07a;
+}
+
+.casca-segmento-atual i {
+    background: var(--c-atual);
+}
+
+.casca-segmento[aria-current='true'] i {
+    box-shadow: 0 0 0 2px var(--c-barra), 0 0 0 3px var(--c-barra-texto);
+}
+
+.casca-espaco {
+    flex: 1;
+}
+
+.casca-sair {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 14px;
+    border: 1px solid color-mix(in srgb, var(--c-barra-texto) 40%, transparent);
+    border-radius: 4px;
+    color: var(--c-barra-texto);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+/* O seletor de modo vive na barra: o selo vira texto claro e os avisos caem por baixo dela. */
+.casca-topo .barra-modo {
+    position: static;
+    margin: 0;
+    flex-wrap: nowrap;
+    gap: 10px;
+}
+
+.casca-topo .selo-modo {
+    color: var(--c-barra-texto);
+    white-space: nowrap;
+}
+
+.casca-topo .barra-modo-troca {
+    white-space: nowrap;
+}
+
+.casca-topo .barra-modo-troca > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+}
+
+.casca-topo .barra-modo-troca select {
+    min-height: 44px;
+    border-color: color-mix(in srgb, var(--c-barra-texto) 40%, transparent);
+    color: var(--c-barra-texto);
+}
+
+.casca-topo .barra-modo-troca select option {
+    background: var(--c-barra);
+    color: var(--c-barra-texto);
+}
+
+.casca-topo .barra-modo-aviso {
+    position: absolute;
+    top: 100%;
+    right: 16px;
+    max-width: min(420px, calc(100vw - 32px));
+    margin: 6px 0 0;
+    padding: 8px 12px;
+    border-radius: 4px;
+    background: var(--ep-painel);
+    color: var(--ep-texto);
+    box-shadow: 0 4px 14px rgb(0 0 0 / 35%);
+}
+
+/* ---------- corpo ---------- */
+
+.casca-corpo {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 350px minmax(0, 1fr);
+    gap: 14px;
+    padding: 14px;
+}
+
+.casca-pedido,
+.casca-console {
+    min-height: 0;
+    background: var(--ep-painel);
+    color: var(--ep-texto);
+    border: 1px solid var(--c-linha);
+    border-radius: 6px;
+}
+
+.casca-pedido {
+    overflow: auto;
+}
+
+.casca-pedido-miolo {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 20px;
+    line-height: 1.5;
+}
+
+.casca-rotulo {
+    margin: 0;
+    font: 600 11px var(--ep-fonte-ui);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--c-suave);
+}
+
+.casca-titulo {
+    margin: 6px 0 0;
+    font: 700 24px/1.2 'Space Grotesk', var(--ep-fonte-ui);
+}
+
+.casca-pedido .enunciado-texto {
+    margin: 0;
+}
+
+.casca-etapas {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.casca-etapa {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 7px 0;
+}
+
+.casca-etapa i {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    margin-top: 1px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--c-acao);
+    border-radius: 50%;
+    color: var(--c-acao);
+    font: 700 11px var(--ep-fonte-ui);
+    font-style: normal;
+}
+
+.casca-etapa-feita i {
+    background: var(--c-acao);
+    color: #fff;
+}
+
+.casca-etapa-atual {
+    font-weight: 700;
+}
+
+.casca-etapa-atual i {
+    background: var(--c-atual);
+    border-color: var(--c-atual);
+    color: var(--ep-texto);
+}
+
+.casca-etapa-adiante {
+    color: var(--c-suave);
+}
+
+.casca-apoio {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.casca-apoio .botao-era {
+    padding: 0 14px;
+    font-size: 14px;
+}
+
+/* ---------- centro: editor e console ---------- */
+
+.casca-centro {
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.casca-editor {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 10px;
+    border-radius: 12px;
+    background: var(--ep-moldura);
+    color: var(--ep-texto);
+}
+
+.casca-barra-editor {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 8px;
+    margin-bottom: 8px;
+}
+
+.casca-barra-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+}
+
+.casca-abas {
+    display: flex;
+}
+
+.casca-abas button {
+    min-height: 44px;
+    padding: 0 14px;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    background: none;
+    color: var(--c-suave);
+    font: 700 13px var(--ep-fonte-ui);
+    white-space: nowrap;
+}
+
+.casca-abas button[aria-selected='true'] {
+    border-bottom-color: var(--c-acao);
+    color: var(--ep-texto);
+}
+
+.casca-abas button:disabled {
+    opacity: 0.45;
+}
+
+.casca-botao-sutil {
+    min-height: 44px;
+    padding: 0 14px;
+    border: 1px solid var(--c-suave);
+    border-radius: 4px;
+    background: transparent;
+    color: var(--ep-texto);
+    font: 700 13px var(--ep-fonte-ui);
+}
+
+.casca-botao-sutil:disabled {
+    opacity: 0.5;
+}
+
+.casca-perigo {
+    border-color: var(--c-erro);
+    color: var(--c-erro);
+}
+
+.casca-executar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid var(--c-executar-bg);
+    border-radius: 4px;
+    background: var(--c-executar-bg);
+    color: var(--c-executar-fg);
+    font: 700 14px var(--ep-fonte-ui);
+}
+
+.casca-executar:disabled {
+    opacity: 0.55;
+}
+
+.casca-executar .atalho {
+    border-color: currentColor;
+}
+
+.casca-volta {
+    position: relative;
+}
+
+.casca-confirma {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    z-index: 4;
+    width: min(320px, calc(100vw - 40px));
+    padding: 14px;
+    border: 1px solid var(--c-linha);
+    border-radius: 6px;
+    background: var(--ep-painel);
+    box-shadow: 0 6px 18px rgb(0 0 0 / 35%);
+    font-size: 14px;
+}
+
+.casca-confirma p {
+    margin: 0 0 10px;
+}
+
+.casca-confirma-botoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.casca-tela {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 12px 18px 14px;
+    border-radius: 6px;
+    background: var(--ep-tela);
+    box-shadow: 0 0 0 6px var(--ep-aro);
+    margin: 6px;
+    color: var(--ep-codigo);
+    font-family: var(--ep-fonte-codigo);
+}
+
+.casca-tela-corpo {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+}
+
+.casca-tela-arquivo {
+    display: flex;
+    flex-direction: column;
+}
+
+.casca-tela-arquivo .editor {
+    flex: 1;
+}
+
+.casca-dica {
+    margin: 6px 0 0;
+    font: 400 12px var(--ep-fonte-ui);
+}
+
+.casca-console {
+    flex: none;
+    height: clamp(170px, 35dvh, 250px);
+    padding: 0 18px;
+}
+
+.casca-console-miolo {
+    height: 100%;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.casca-abas-console {
+    flex: none;
+    border-bottom: 1px solid var(--c-linha);
+}
+
+.casca-console-painel {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    padding: 10px 0 14px;
+    font-size: 14px;
+}
+
+.casca-vazio {
+    margin: 0;
+    color: var(--c-suave);
+}
+
+.casca-saida {
+    margin: 0;
+    font: inherit;
+    white-space: pre-wrap;
+}
+
+.casca-registradores {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 4px 24px;
+    margin: 0;
+}
+
+.casca-registradores div {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.casca-registradores dt {
+    font-weight: 700;
+}
+
+.casca-registradores dd {
+    margin: 0;
+    font-family: var(--ep-fonte-ui);
+}
+
+.casca-flags {
+    margin: 10px 0 0;
+    color: var(--c-suave);
+    white-space: pre;
+}
+
+.casca-seguir {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.casca-seguir:empty {
+    display: none;
+}
+
+.casca-console .resultados-resumo.ok,
+.casca-console .resultados li.passou .teste-marca {
+    color: var(--c-ok);
+}
+
+.casca-console .resultados-resumo.falha,
+.casca-console .resultados li.falhou .teste-marca {
+    color: var(--c-erro);
+}
+
+/* ---------- barras do celular ---------- */
+
+.casca-executar-fixo,
+.casca-abas-celular {
+    display: none;
+}
+
+/* Barras de rolagem próprias, finas e na cor da época. */
+.casca-pedido,
+.casca-tela-corpo,
+.casca-console-painel,
+.casca-tela .cm-scroller {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, currentColor 40%, transparent) transparent;
+}
+
+/* Janela média: a barra do editor precisa caber numa linha só. */
+@media (min-width: 900px) and (max-width: 1300px) {
+    .casca-botao-sutil,
+    .casca-executar {
+        padding: 0 10px;
+        font-size: 12px;
+    }
+
+    .casca-barra-editor {
+        flex-wrap: nowrap;
+    }
+}
+
+/* ---------- celular ---------- */
+
+@media (max-width: 899.98px) {
+    .casca-topo {
+        height: 48px;
+        gap: 8px;
+        padding: 0 10px;
+    }
+
+    .casca-arquivo {
+        font-size: 12px;
+    }
+
+    .casca-progresso {
+        margin-left: 0;
+        gap: 2px;
+    }
+
+    .casca-segmento {
+        width: 20px;
+    }
+
+    .casca-segmento i {
+        width: 16px;
+    }
+
+    .casca-contagem,
+    .casca-topo .selo-modo {
+        display: none;
+    }
+
+    .casca-sair {
+        padding: 0 10px;
+    }
+
+    .casca-topo .barra-modo-troca select {
+        padding-left: 8px;
+    }
+
+    .casca-corpo {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding: 10px;
+    }
+
+    .casca-centro {
+        display: contents;
+    }
+
+    .casca-pedido,
+    .casca-editor,
+    .casca-console {
+        flex: 1;
+        min-height: 0;
+        height: auto;
+    }
+
+    .casca-pedido-miolo {
+        padding: 16px;
+    }
+
+    .casca-console {
+        padding: 0 16px;
+    }
+
+    .casca-editor {
+        padding: 8px;
+    }
+
+    .casca-tela {
+        margin: 4px;
+        padding: 10px 12px;
+    }
+
+    .fase-asm .cm-editor {
+        font-size: 19px;
+    }
+
+    .casca-confirma {
+        right: auto;
+        left: 0;
+    }
+
+    .casca-executar-fixo {
+        --ep-foco: #f2e8d5;
+        --ep-foco-contra: #4e3523;
+
+        flex: none;
+        display: block;
+        padding: 8px 10px;
+        background: var(--c-barra);
+    }
+
+    .casca-executar-fixo .casca-executar {
+        width: 100%;
+        min-height: 52px;
+        font-size: 16px;
+    }
+
+    .casca-abas-celular {
+        flex: none;
+        display: flex;
+        border-top: 1px solid var(--c-linha);
+        background: var(--ep-painel);
+        padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    .casca-abas-celular button {
+        flex: 1;
+        min-height: 48px;
+        border: 0;
+        border-bottom: 3px solid transparent;
+        background: none;
+        color: var(--c-suave);
+        font: 700 13px var(--ep-fonte-ui);
+    }
+
+    .casca-abas-celular button[aria-selected='true'] {
+        border-bottom-color: var(--c-acao);
+        color: var(--ep-texto);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fase.casca *,
+    .fase.casca *::before,
+    .fase.casca *::after {
+        transition: none !important;
+        animation: none !important;
+        scroll-behavior: auto !important;
+    }
+}
