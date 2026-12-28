@@ -274,3 +274,24 @@ describe('Página da fase (SQL): a casca comum, com a tabela e o plano como abas
         expect(screen.getByText('Execute um EXPLAIN para ver o plano de execução.')).toBeInTheDocument();
     });
 });
+
+describe('Página da fase (JavaScript): o navegador e o console são abas do console', () => {
+    const faseJs: FaseDoJogo = {
+        numero: 5,
+        ano: 2015,
+        linguagem: 'JavaScript',
+        arquivo: 'hello.js',
+        versao: 1,
+        tarefas: [1, 2, 3, 4, 5].map((n) => tarefa(n, { id: `js-${n}`, fase: 5, code: 'const a = 1;' })),
+    };
+
+    it('o console tem Resultado, Página e Console; a página de testes e o log do código são abas', async () => {
+        render(<Fase fase={faseJs} progresso={progresso(0)} limites={{ tentativas_por_minuto: 30 }} proxima="/viagem/5" />);
+        const abas = within(await screen.findByRole('tablist', { name: 'Console' })).getAllByRole('tab');
+        expect(abas.map((a) => a.textContent)).toEqual(['Resultado', 'Página', 'Console']);
+        fireEvent.click(screen.getByRole('tab', { name: 'Página' }));
+        expect(screen.getByText(/Aperte Rodar para ver os/)).toBeInTheDocument();
+        fireEvent.click(screen.getByRole('tab', { name: 'Console' }));
+        expect(screen.getByRole('log', { name: 'Console' })).toHaveTextContent('aguardando você rodar');
+    });
+});

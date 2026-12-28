@@ -1440,106 +1440,20 @@
     margin: 0 0 8px;
 }
 
-/* ---------- 2015: editor escuro, navegador e console ---------- */
-
+/* ---------- 2015: a IDE escura; a casca cuida do layout, aqui ficam a cor e o navegador ---------- */
 .fase-js {
-    display: grid;
-    grid-template-columns: 250px minmax(0, 1fr) 370px;
-    grid-template-rows: minmax(0, 1fr) 64px;
-    height: 100vh;
-    min-height: 0;
+    background: var(--ep-fundo);
+    color: var(--ep-texto);
     --ep-ok: var(--ep-sintaxe-texto);
     --ep-erro: #ff8a7a;
     --ep-alerta: var(--ep-aba-destaque);
-}
-
-.fase-js .js-lateral {
-    grid-row: 1 / 2;
-    display: flex;
-    flex-direction: column;
-    min-height: 0;
-    background: var(--ep-lateral);
-    border-right: 1px solid var(--ep-linha);
-    color: var(--ep-tarefa-fg);
-}
-
-.fase-js .js-marca {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    min-height: 52px;
-    padding: 0 14px;
-    font: 600 17px var(--ep-fonte-codigo);
-    color: var(--ep-texto);
-}
-
-.fase-js .js-lateral-titulo {
-    padding: 8px 14px;
-    font-size: 13px;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--ep-texto-suave);
-}
-
-.fase-js .tarefa {
-    border-left: 2px solid transparent;
-    font-size: 15px;
-}
-
-.fase-js .tarefa[aria-current='true'] {
-    border-left-color: var(--ep-aba-destaque);
-    color: var(--ep-selecao-fg);
-}
-
-.fase-js .tarefa-marca {
-    font: 400 13px var(--ep-fonte-codigo);
-    color: var(--ep-texto-suave);
-}
-
-.fase-js .js-enunciado {
-    flex: 1;
-    padding: 14px;
-    margin-top: 8px;
-    border-top: 1px solid var(--ep-linha);
-    font-size: 15px;
-    line-height: 1.55;
-    color: var(--ep-texto);
-}
-
-.fase-js .js-centro {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-    min-height: 0;
-}
-
-.fase-js .js-aba {
-    display: flex;
-    min-height: 40px;
-    background: var(--ep-lateral);
-    border-bottom: 1px solid var(--ep-linha);
-}
-
-.fase-js .js-aba-nome {
-    display: flex;
-    align-items: center;
-    padding: 0 18px;
-    background: var(--ep-fundo);
-    border-top: 2px solid var(--ep-aba-destaque);
-    font: 500 14px var(--ep-fonte-codigo);
-}
-
-.fase-js .js-editor {
-    flex: 1 1 52%;
-    min-height: 220px;
-    overflow: hidden;
-    padding: 8px 0;
 }
 
 .fase-js .js-status {
     display: flex;
     justify-content: flex-end;
     gap: 18px;
+    flex: none;
     margin: 0;
     padding: 4px 14px;
     background: var(--ep-barra-inferior);
@@ -1548,26 +1462,10 @@
     color: var(--ep-texto-suave);
 }
 
-.fase-js .js-testes {
-    flex: 1 1 48%;
-    padding: 14px 18px;
-    border-top: 1px solid var(--ep-linha);
-    font-size: 15px;
-}
-
-.fase-js .js-direita {
-    display: flex;
-    flex-direction: column;
-    min-height: 0;
-    border-left: 1px solid var(--ep-linha);
-    background: var(--ep-lateral);
-}
-
 .fase-js .js-navegador {
-    flex: 0 0 auto;
+    min-height: 100%;
     background: var(--ep-navegador-bg);
     color: var(--ep-navegador-fg);
-    border-bottom: 1px solid var(--ep-linha);
 }
 
 .fase-js .js-endereco {
@@ -1601,7 +1499,6 @@
 }
 
 .fase-js .js-pagina {
-    min-height: 150px;
     padding: 16px;
 }
 
@@ -1645,24 +1542,7 @@
     font-size: 13px;
 }
 
-.fase-js .js-console {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    min-height: 0;
-}
-
-.fase-js .js-console-titulo {
-    padding: 8px 14px;
-    font: 600 13px var(--ep-fonte-ui);
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--ep-texto-suave);
-    border-bottom: 1px solid var(--ep-linha);
-}
-
 .fase-js .js-console-corpo {
-    flex: 1;
     padding: 10px 14px;
     font: 400 15px/1.8 var(--ep-fonte-codigo);
 }
@@ -1686,9 +1566,12 @@
     margin-top: 12px;
 }
 
-.fase-js .js-desafio .js-console-titulo {
+.fase-js .js-subtitulo {
     padding: 4px 0;
-    border: 0;
+    font: 600 13px var(--ep-fonte-ui);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--ep-texto-suave);
 }
 
 .fase-js .js-desafio ul {
@@ -1703,67 +1586,6 @@
     gap: 8px;
     padding: 2px 0;
 }
-
-.fase-js .js-desafio li.passou > span:first-child {
-    color: var(--ep-ok);
-}
-
-.fase-js .js-desafio li.falhou > span:first-child {
-    color: var(--ep-erro);
-}
-
-.fase-js .js-desafio-msg {
-    display: block;
-    color: var(--ep-texto-suave);
-}
-
-.fase-js .js-barra {
-    grid-column: 1 / -1;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 0 18px;
-    background: var(--ep-barra-inferior);
-    border-top: 1px solid var(--ep-linha);
-}
-
-.fase-js .js-barra .acoes {
-    flex-direction: row;
-    gap: 12px;
-    margin-left: auto;
-}
-
-.fase-js .botao-era {
-    border-radius: var(--hello-raio-botao);
-}
-
-.fase-js .botao-era.acao-principal {
-    background: var(--ep-acao-bg);
-    color: var(--ep-acao-fg);
-}
-
-@media (max-width: 1100px) {
-    .fase-js {
-        display: flex;
-        flex-direction: column;
-        height: auto;
-    }
-
-    .fase-js .js-direita,
-    .fase-js .js-lateral {
-        border: 0;
-    }
-
-    .fase-js .js-editor {
-        min-height: 300px;
-    }
-
-    .fase-js .js-barra {
-        flex-wrap: wrap;
-        padding: 10px 14px;
-    }
-}
-
 
 /* ---------- 1989: o compilador em tela azul (C) ---------- */
 
