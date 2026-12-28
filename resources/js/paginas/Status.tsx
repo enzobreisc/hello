@@ -120,7 +120,10 @@ export default function Status({
                         <>
                             {totalCorrecoes === 0 && (
                                 <p className="vazio" role="status">
-                                    Nenhuma correção nesta janela ainda.
+                                    Nenhuma correção nesta janela ainda. Os
+                                    números aparecem na primeira tarefa que o
+                                    servidor corrigir; até lá, mediana e p95
+                                    ficam em "sem dados".
                                 </p>
                             )}
                             <div className="tabela-rolavel" role="region" aria-label="Tempo de correção e falhas por fase" tabIndex={0}>
