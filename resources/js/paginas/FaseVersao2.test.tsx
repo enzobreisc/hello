@@ -2,6 +2,8 @@ import { fireEvent, render, screen, within } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
+import { PaginaDoNavegador } from '../fase/LayoutPhp';
+import type { Jogo } from '../fase/useJogo';
 import type { FaseDoJogo, ProgressoDoJogador, TarefaDoJogo } from '../tipos';
 import Fase from './Fase';
 
@@ -100,5 +102,29 @@ describe('Página da fase C (1989) na casca', () => {
         } finally {
             window.matchMedia = original;
         }
+    });
+});
+
+const fasePhp: FaseDoJogo = { numero: 3, ano: 2000, linguagem: 'PHP', arquivo: 'hello.php', versao: 1, tarefas: [1, 2].map((n) => tarefa(n, { id: `php-${n}`, fase: 3, code: '<?php echo 1;' })) };
+const progressoPhp: ProgressoDoJogador = { concluida: false, tarefas: { 'php-1': { concluida: false, etapas: 0, dicas: vazio } } };
+
+describe('Página da fase PHP (2000) na casca', () => {
+    it('o editor é o do PHP e o console tem Resultado e Página, com a aba do navegador', async () => {
+        render(<Fase fase={fasePhp} progresso={progressoPhp} limites={{ tentativas_por_minuto: 30 }} proxima="/viagem/3" />);
+        const console = await screen.findByRole('tablist', { name: 'Console' });
+        expect(within(console).getAllByRole('tab').map((a) => a.textContent)).toEqual(['Resultado', 'Página']);
+        expect(screen.getByRole('button', { name: /Enviar por FTP e atualizar/ })).toBeInTheDocument();
+        fireEvent.click(screen.getByRole('tab', { name: 'Página' }));
+        expect(screen.getByText(/aperte .*Enviar por FTP e atualizar.* para ver a sua página/i)).toBeInTheDocument();
+    });
+
+    it('a página montada entra numa moldura isolada: sem script, sem formulário, sem o referenciador', () => {
+        const jogo = { local: { saida: ['<h1>oi</h1>'], resultados: [], erroDeCodigo: null, interrompido: false, desafio: [] } } as unknown as Jogo;
+        render(<PaginaDoNavegador jogo={jogo} />);
+        const moldura = screen.getByTitle('A sua página, como o visitante vê');
+        expect(moldura.tagName).toBe('IFRAME');
+        expect(moldura).toHaveAttribute('sandbox', '');
+        expect(moldura).toHaveAttribute('referrerpolicy', 'no-referrer');
+        expect(moldura.getAttribute('srcdoc')).toContain('<h1>oi</h1>');
     });
 });

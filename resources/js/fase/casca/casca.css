@@ -148,6 +148,85 @@ html.casca-ativa body {
     font: 400 20px var(--ep-fonte-ui);
 }
 
+/* 2000: janelas de Windows com bisel sobre o verde-azulado. Pedido e console são janelas cinza com relevo; o editor é
+   o campo branco com a barra de título na cor de título da época; os botões têm relevo e nenhum canto. */
+.fase.casca[data-epoca='2000'] {
+    --ep-painel: var(--ep-janela);
+    --ep-moldura: var(--ep-janela);
+    --ep-tela: var(--ep-campo);
+    --ep-aro: var(--ep-janela);
+    --c-barra: var(--ep-titulo-bg);
+    --c-barra-texto: var(--ep-titulo-fg);
+    --c-linha: var(--ep-campo-borda);
+    --c-acao: var(--ep-titulo-bg);
+    --c-acao-texto: var(--ep-titulo-fg);
+    --c-atual: var(--ep-acao-bg);
+    --c-atual-texto: var(--ep-acao-fg);
+    --c-executar-bg: var(--ep-acao-bg);
+    --c-executar-fg: var(--ep-acao-fg);
+    font-family: var(--ep-fonte-ui);
+}
+
+.fase.casca[data-epoca='2000'] .casca-topo {
+    --ep-foco: #ffffff;
+    --ep-foco-contra: #7a2e5d;
+}
+
+.fase.casca[data-epoca='2000'] .casca-marca {
+    font: 700 16px var(--ep-fonte-ui);
+}
+
+.fase.casca[data-epoca='2000'] .casca-pedido,
+.fase.casca[data-epoca='2000'] .casca-console,
+.fase.casca[data-epoca='2000'] .casca-editor {
+    border: 2px solid;
+    border-color: var(--ep-bisel-claro) var(--ep-bisel-escuro) var(--ep-bisel-escuro) var(--ep-bisel-claro);
+    border-radius: 0;
+}
+
+.fase.casca[data-epoca='2000'] .casca-editor {
+    padding: 3px;
+}
+
+/* A barra do editor é a barra de título da janela: a cor de título, com as abas e os botões em branco. */
+.fase.casca[data-epoca='2000'] .casca-barra-editor {
+    --ep-texto: var(--ep-titulo-fg);
+    --c-suave: var(--ep-titulo-fg);
+    --c-acao: var(--ep-acao-bg);
+    margin: 0 0 6px;
+    padding: 4px 6px;
+    background: var(--ep-titulo-bg);
+    color: var(--ep-titulo-fg);
+}
+
+/* O campo do código: branco com relevo para dentro, sem a moldura arredondada das outras épocas. */
+.fase.casca[data-epoca='2000'] .casca-tela {
+    margin: 4px;
+    padding: 8px 10px;
+    border: 2px solid;
+    border-color: var(--ep-bisel-escuro) var(--ep-bisel-claro) var(--ep-bisel-claro) var(--ep-bisel-escuro);
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.fase.casca[data-epoca='2000'] .casca-botao-sutil,
+.fase.casca[data-epoca='2000'] .casca-executar {
+    border-radius: 0;
+    border: 2px solid;
+    border-color: var(--ep-bisel-claro) var(--ep-bisel-escuro) var(--ep-bisel-escuro) var(--ep-bisel-claro);
+}
+
+.fase.casca[data-epoca='2000'] .casca-botao-sutil {
+    background: var(--ep-janela);
+    color: var(--ep-texto);
+}
+
+.fase.casca[data-epoca='2000'] .casca-sair,
+.fase.casca[data-epoca='2000'] .casca-confirma,
+.fase.casca[data-epoca='2000'] .casca-executar-fixo .casca-executar {
+    border-radius: 0;
+}
+
 .fase.casca button {
     cursor: pointer;
 }

@@ -2105,72 +2105,18 @@
 
 /* ---------- 2000: janelas com bisel e o navegador de mentira (PHP) ---------- */
 
+/* A casca (casca/casca.css) desenha as janelas, a barra e o console. Aqui ficam as partes do PHP: a cor de código,
+   a linha destacada, o navegador (barra de endereço, página montada e aviso), a caixa de ajuda e os botões de bisel. */
 .fase-php {
-    display: flex;
-    flex-direction: column;
-    height: 100vh;
-    min-height: 0;
     --ep-ok: #1e5c3a;
     --ep-erro: #8c1d1d;
     --ep-alerta: #8a4b00;
     --ep-foco: #7a2e5d;
 }
 
-.fase-php .p-grade {
-    flex: 1;
-    min-height: 0;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(360px, 560px);
-    gap: 16px;
-    padding: 18px;
-}
-
-.fase-php .p-esquerda {
-    display: grid;
-    /* O editor nunca fica menor que umas oito linhas, mesmo em 1024 x 768. */
-    grid-template-rows: minmax(200px, 1fr) minmax(0, 0.8fr) auto;
-    gap: 16px;
-    min-height: 0;
-}
-
-/* Barras de rolagem da janela de 2000: cinza de relevo no lugar do preto do navegador. */
 .fase-php * {
     scrollbar-color: var(--ep-bisel-escuro) var(--ep-janela);
     scrollbar-width: thin;
-}
-
-.fase-php .p-janela {
-    display: flex;
-    flex-direction: column;
-    min-height: 0;
-    background: var(--ep-janela);
-    border: 2px solid;
-    border-color: var(--ep-bisel-claro) var(--ep-bisel-escuro) var(--ep-bisel-escuro) var(--ep-bisel-claro);
-    padding: 3px;
-}
-
-.fase-php .p-titulo {
-    background: var(--ep-titulo-bg);
-    color: var(--ep-titulo-fg);
-    font-size: var(--ep-tam-ui);
-    padding: 8px 10px;
-}
-
-.fase-php .p-menu {
-    display: flex;
-    gap: 18px;
-    padding: 8px 10px;
-}
-
-.fase-php .p-campo {
-    flex: 1;
-    min-height: 0;
-    margin: 2px;
-    background: var(--ep-campo);
-    border: 2px solid;
-    border-color: var(--ep-bisel-escuro) var(--ep-bisel-claro) var(--ep-bisel-claro) var(--ep-bisel-escuro);
-    padding: 8px 0;
-    overflow: auto;
 }
 
 .fase-php .cm-editor {
@@ -2182,44 +2128,19 @@
     color: var(--ep-destaque-fg);
 }
 
-.fase-php .p-corpo {
-    flex: 1;
-    min-height: 0;
-    padding: 10px 12px;
-    overflow: auto;
-    font-size: 15px;
-}
-
-.fase-php .p-lista .p-corpo {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    flex: none;
-    padding: 6px;
-    overflow: visible;
-}
-
-.fase-php .p-lista li {
-    list-style: none;
-}
-
-.fase-php .tarefa {
-    min-height: 44px;
+.fase-php .p-navegador {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-height: 260px;
     font-size: var(--ep-tam-ui);
-}
-
-.fase-php .tarefa:hover:not([aria-current='true']) {
-    background: #e4e4dc;
-}
-
-.fase-php .p-navegador .p-menu {
-    padding: 8px 6px;
 }
 
 .fase-php .p-endereco {
     display: flex;
     align-items: center;
     gap: 8px;
-    padding: 4px 6px 8px;
+    padding: 4px 2px 0;
 }
 
 .fase-php .p-url {
@@ -2233,18 +2154,18 @@
 
 .fase-php .p-pagina {
     flex: 1;
-    min-height: 0;
+    min-height: 200px;
     display: flex;
     flex-direction: column;
     background: var(--ep-campo);
     border: 2px solid;
     border-color: var(--ep-bisel-escuro) var(--ep-bisel-claro) var(--ep-bisel-claro) var(--ep-bisel-escuro);
-    overflow: auto;
+    overflow: hidden;
 }
 
 .fase-php .p-moldura {
     flex: 1;
-    min-height: 160px;
+    min-height: 200px;
     width: 100%;
     border: 0;
     background: #fff;
@@ -2256,8 +2177,8 @@
 }
 
 .fase-php .p-faixa {
-    margin: 12px 24px 18px;
-    padding: 12px 14px;
+    margin: 0;
+    padding: 10px 12px;
     color: var(--ep-aviso-fg);
     font-size: var(--ep-tam-ui);
 }
@@ -2268,28 +2189,6 @@
 
 .fase-php .p-faixa.erro {
     background: var(--ep-erro-bg);
-}
-
-.fase-php .p-status {
-    margin: 0;
-    padding: 8px 6px 4px;
-}
-
-.fase-php .p-barra {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    align-items: center;
-    padding: 4px 8px 6px;
-    background: var(--ep-janela);
-    border-top: 2px solid var(--ep-bisel-claro);
-    box-shadow: inset 0 2px 0 var(--ep-janela);
-}
-
-.fase-php .p-barra .acoes {
-    margin-left: auto;
-    flex-direction: row;
-    flex-wrap: wrap;
 }
 
 .fase-php .botao-era {
@@ -2374,27 +2273,6 @@
     background: var(--ep-janela);
     border: 2px solid;
     border-color: var(--ep-bisel-claro) var(--ep-bisel-escuro) var(--ep-bisel-escuro) var(--ep-bisel-claro);
-}
-
-@media (max-width: 900px) {
-    .fase-php {
-        max-width: 100vw;
-        overflow-x: hidden;
-        height: auto;
-        min-height: 100vh;
-    }
-    .fase-php .p-grade {
-        /* minmax(0, ...): sem isso a linha de código mais longa (white-space: pre) estica a coluna além da tela */
-        grid-template-columns: minmax(0, 1fr);
-        grid-template-rows: none;
-        grid-template-areas: none;
-    }
-    .fase-php .p-esquerda {
-        grid-template-rows: none;
-    }
-    .fase-php .p-editor {
-        min-height: 320px;
-    }
 }
 
 /* Fases da versão 2 (C, PHP, JavaScript): o aviso de que o resultado vale só como progresso. */
