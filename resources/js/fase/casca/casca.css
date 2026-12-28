@@ -65,13 +65,15 @@ html.casca-ativa body {
     --c-atual: var(--ep-acao-bg);
     --c-atual-texto: var(--ep-acao-fg);
     --c-ok: #55ff55;
-    --c-erro: #ff5555;
+    --c-erro: #ff6b6b;
     --c-executar-bg: var(--ep-acao-bg);
     --c-executar-fg: var(--ep-acao-fg);
     font-family: var(--ep-fonte-ui);
 }
 
-.fase.casca[data-epoca='1989'] .casca-topo {
+/* Foco na barra de cima e no ▶ do celular: preto com filete cinza, que vale sobre o cinza da barra. */
+.fase.casca[data-epoca='1989'] .casca-topo,
+.fase.casca[data-epoca='1989'] .casca-executar-fixo {
     --ep-foco: #000000;
     --ep-foco-contra: #a8a8a8;
 }

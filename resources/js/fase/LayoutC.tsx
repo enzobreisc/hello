@@ -32,7 +32,12 @@ function MapaDeTestes({ jogo }: { jogo: Jogo }) {
 /** A janela de mensagens: compilação, o que o programa imprimiu e o desafio do Difícil. */
 function Saida({ jogo }: { jogo: Jogo }) {
     const l = jogo.local;
-    if (!l) return <p className="casca-vazio">Pronto para compilar.</p>;
+    if (!l)
+        return (
+            <div className="c-saida-texto">
+                <p className="c-saida-linha">Pronto para compilar.</p>
+            </div>
+        );
     const falhas = l.resultados.filter((r) => !r.passou).length;
     return (
         <div role="log" aria-live="polite" className="c-saida-texto">
@@ -77,7 +82,8 @@ export default function LayoutC(props: PropsDoLayout) {
                 />
             }
             abasDoConsole={[
-                { id: 'saida', rotulo: 'Saída', conteudo: <Saida jogo={jogo} /> },
+                // O erro de compilação só aparece na Saída (o resultado dos testes não traz o motivo): o rótulo avisa.
+                { id: 'saida', rotulo: jogo.local?.erroDeCodigo || jogo.local?.interrompido ? 'Saída: erro' : 'Saída', conteudo: <Saida jogo={jogo} /> },
                 { id: 'testes', rotulo: `Testes ${passaram}/${testes}`, conteudo: <MapaDeTestes jogo={jogo} /> },
             ]}
         />

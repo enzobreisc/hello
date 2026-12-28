@@ -1965,7 +1965,8 @@
    resultado, a linha destacada, a janela de mensagens, o mapa de testes e a caixa de ajuda (F1). */
 .fase-c {
     --ep-ok: #55ff55;
-    --ep-erro: #ff5555;
+    /* vermelho que passa de 4,5:1 sobre o azul da época (o #ff5555 do protótipo dá 4,3:1) */
+    --ep-erro: #ff6b6b;
     --ep-alerta: #ffff55;
     --ep-foco: #ffff55;
     color: var(--ep-texto);
@@ -1978,6 +1979,13 @@
 .fase-c .cm-linha-destacada {
     background: var(--ep-destaque-bg);
     color: var(--ep-destaque-fg);
+}
+
+/* A Saída é a janela de mensagens do compilador: campo preto, como a tela de texto da época. */
+.fase-c .c-saida-texto {
+    min-height: 100%;
+    padding: 8px 6px;
+    background: var(--ep-saida-bg);
 }
 
 .fase-c .c-saida-linha {
@@ -2044,8 +2052,10 @@
     font-size: var(--ep-tam-ui);
 }
 
+/* O hover troca para o amarelo da época com letra preta: vale para os botões cheios e para os vazados (Pista, F1 Ajuda). */
 .fase-c .botao-era:hover:not(:disabled) {
-    background: #ffffaa;
+    background: var(--ep-acao-bg);
+    color: var(--ep-acao-fg);
 }
 
 .fase-c .atalho {
