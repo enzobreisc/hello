@@ -43,7 +43,7 @@ export default function Ranking({ linhas, pagina, paginas, total, eu }: Props) {
             <div className="placar">
                 <div className="cabecalho-placar">
                     <div>
-                        <p className="suave mono eyebrow">só conta o que o servidor corrigiu, sem ajuda</p>
+                        <p className="suave mono eyebrow">só conta tarefa corrigida no servidor e feita sem ver a solução</p>
                         <h1>Ranking</h1>
                     </div>
                     <p className="suave descricao">
@@ -58,7 +58,7 @@ export default function Ranking({ linhas, pagina, paginas, total, eu }: Props) {
                                 Você, como <span className="mono">{eu.jogador}</span>
                             </p>
                             <p>
-                                {eu.situacao.pontos} pontos · {eu.situacao.tarefas} tarefas
+                                {eu.situacao.pontos} {eu.situacao.pontos === 1 ? 'ponto' : 'pontos'} · {eu.situacao.tarefas} {eu.situacao.tarefas === 1 ? 'tarefa' : 'tarefas'}
                             </p>
                         </div>
                         <span className="numero-grande" aria-label={`Posição ${eu.situacao.posicao}`}>

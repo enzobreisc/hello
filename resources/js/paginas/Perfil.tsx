@@ -32,6 +32,7 @@ interface Props {
         resumo: {
             tarefas: number;
             de: number;
+            total_do_jogo?: number;
             pontos: number;
             com_ajuda: number;
             tempo_s: number;
@@ -153,7 +154,7 @@ export default function Perfil({ perfil, meu }: Props) {
                             <dd>{resumo.pontos}</dd>
                         </div>
                         <div>
-                            <dt>Tarefas</dt>
+                            <dt>Tarefas no ranking</dt>
                             <dd>
                                 {resumo.tarefas}/{resumo.de}
                             </dd>
@@ -166,6 +167,11 @@ export default function Perfil({ perfil, meu }: Props) {
                 </div>
                 <div className="perfil-corpo">
                     <div className="perfil-principal">
+                        <p className="suave perfil-explicacao">
+                            Pontos: cada tarefa vale pontos-base × o multiplicador do modo, menos o custo das pistas; com a solução à vista, vale 0.
+                            Só contam para o ranking as {resumo.de} tarefas das fases corrigidas no servidor
+                            {resumo.total_do_jogo ? ` (o jogo todo tem ${resumo.total_do_jogo})` : ''}.
+                        </p>
                         {!ranking && meu && (
                             <p className="suave">
                                 {meu.fora_do_ranking

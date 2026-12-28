@@ -52,8 +52,14 @@ describe('Ranking', () => {
         expect(corpo[2]).toHaveClass('top');
         expect(corpo[3]).not.toHaveClass('top');
         expect(screen.getByRole('columnheader', { name: 'Posição' })).toBeInTheDocument();
-        expect(screen.getByText(/só conta o que o servidor corrigiu/)).toBeInTheDocument();
+        expect(screen.getByText(/só conta tarefa corrigida no servidor/)).toBeInTheDocument();
         expect(screen.getByText(/A fita mostra as tarefas concluídas/)).toBeInTheDocument();
+    });
+
+    it('fala "1 tarefa" e "1 ponto" no singular', () => {
+        render(<Ranking {...base} linhas={[]} eu={{ jogador: 'x', fora_do_ranking: false, situacao: { posicao: 3, pontos: 1, tarefas: 1 } }} />);
+
+        expect(screen.getByText('1 ponto · 1 tarefa')).toBeInTheDocument();
     });
 
     it('sem ninguém, explica; e quem ficou de fora vê o aviso', () => {
@@ -80,6 +86,7 @@ describe('Perfil', () => {
         resumo: {
             tarefas: 2,
             de: 15,
+            total_do_jogo: 30,
             pontos: 150,
             com_ajuda: 1,
             tempo_s: 4000,
@@ -133,6 +140,13 @@ describe('Perfil', () => {
             },
         ],
     };
+
+    it('explica de onde vêm os pontos e por que o total é 15 num jogo de 30', () => {
+        render(<Perfil perfil={perfil} meu={null} />);
+
+        expect(screen.getByText('Tarefas no ranking')).toBeInTheDocument();
+        expect(screen.getByText(/menos o custo das pistas/)).toHaveTextContent('Só contam para o ranking as 15 tarefas das fases corrigidas no servidor (o jogo todo tem 30)');
+    });
 
     it('mostra totais, tarefas por modo e cada tarefa feita', () => {
         render(<Perfil perfil={perfil} meu={null} />);

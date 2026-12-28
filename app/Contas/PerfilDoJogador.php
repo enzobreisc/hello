@@ -25,7 +25,7 @@ class PerfilDoJogador
      * @return array{
      *   jogador: string,
      *   ranking: array{posicao: int, pontos: int, tarefas: int}|null,
-     *   resumo: array{tarefas: int, de: int, pontos: int, com_ajuda: int, tempo_s: int},
+     *   resumo: array{tarefas: int, de: int, total_do_jogo: int, pontos: int, com_ajuda: int, tempo_s: int},
      *   por_modo: array<string, array{rotulo: string, multiplicador: float, tarefas: int, pontos: int}>,
      *   fases: list<array{numero: int, ano: int, arquivo: string, linguagem: string, total: int, feitas: int, tarefas: list<array{id: string, nome: string, modo: string, pontos: int, com_ajuda: bool, tempo_s: int|null}>}>,
      *   navegador: list<array{numero: int, ano: int, arquivo: string, linguagem: string, total: int, feitas: int, pontos: int}>
@@ -44,7 +44,7 @@ class PerfilDoJogador
             $porModo[$modo->value] = ['rotulo' => $modo->rotulo(), 'multiplicador' => $modo->multiplicador(), 'tarefas' => 0, 'pontos' => 0];
         }
 
-        $resumo = ['tarefas' => 0, 'de' => count($contam), 'pontos' => 0, 'com_ajuda' => 0, 'tempo_s' => 0];
+        $resumo = ['tarefas' => 0, 'de' => count($contam), 'total_do_jogo' => $this->totalDoJogo(), 'pontos' => 0, 'com_ajuda' => 0, 'tempo_s' => 0];
         $fases = [];
         // Na ordem das épocas: o mapa de corretores não promete ordem nenhuma.
         $numeros = array_map('intval', array_keys((array) config('hello.corretores')));
@@ -100,6 +100,17 @@ class PerfilDoJogador
             'fases' => $fases,
             'navegador' => $this->doNavegador($jogador),
         ];
+    }
+
+    /** Todas as tarefas das fases ativas, as do servidor e as do navegador: o total que o jogo promete (5 por fase). */
+    private function totalDoJogo(): int
+    {
+        $total = 0;
+        foreach ($this->rota->ativas() as $numero) {
+            $total += count($this->catalogo->fase($numero)->tarefas ?? []);
+        }
+
+        return $total;
     }
 
     /**

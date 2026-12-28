@@ -136,7 +136,10 @@ describe('perfil', function () {
             ->and($perfil['por_modo']['facil'])->toMatchArray(['tarefas' => 1, 'pontos' => 50])
             ->and($perfil['por_modo']['normal'])->toMatchArray(['tarefas' => 1, 'pontos' => 100])
             ->and($perfil['por_modo']['dificil'])->toMatchArray(['tarefas' => 1, 'pontos' => 225])
-            ->and($perfil['ranking']['posicao'])->toBe(1);
+            ->and($perfil['ranking']['posicao'])->toBe(1)
+            // Na versão 1 as fases ativas são 3, com cinco tarefas cada: o total do jogo é o das ativas, não o das que contam.
+            ->and($perfil['resumo']['de'])->toBe(15)
+            ->and($perfil['resumo']['total_do_jogo'])->toBe(15);
 
         $corpo = $resposta->getContent();
         expect($corpo)->not->toContain('exemplo.com.br')->not->toContain('Verdadeiro')->not->toContain('SEGREDO-DO-CODIGO');
