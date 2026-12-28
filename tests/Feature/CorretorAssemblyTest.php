@@ -1,5 +1,6 @@
 <?php
 
+use App\Correcao\Resultado;
 use App\Correcao\Tentativa;
 use App\Jornada\CatalogoDeTarefas;
 use App\Jornada\Progresso;
@@ -37,7 +38,7 @@ it('cada resultado leva só o nome do teste, se passou e uma mensagem', function
     expect($r->json('situacao'))->toBe('reprovada')
         ->and($r->json('resultados.0'))->toBe(['nome' => 'soma da lista de exemplo', 'passou' => false, 'mensagem' => 'AX não terminou com o valor esperado.'])
         ->and(collect($r->json('resultados'))->pluck('nome')->all())->toBe(
-            collect($tarefa->etapasParaNavegador())->pluck('testes')->flatten(1)->pluck('nome')->all(),
+            collect($tarefa->etapasParaNavegador()[0]['testes'])->pluck('nome')->all(), // só a etapa atual
         )
         ->and($r->json('etapas_concluidas'))->toBe(0)
         ->and($r->json())->not->toHaveKey('fim');
@@ -139,7 +140,8 @@ it('um erro de montagem só com os dados de um teste não revela esses dados', f
     $codigo = str_replace('NUMS    DW', 'NUMS    DB', solucao('asm-1'));
 
     $r = enviar($this, 'asm-1', $codigo)->assertCreated();
-    $corpo = collect($r->json('resultados'))->pluck('mensagem')->implode(' | ');
+    // A tela só vê a etapa atual; o que o servidor gravou (todas as etapas) é que não pode revelar os dados.
+    $corpo = Resultado::orderBy('id')->pluck('mensagem')->implode(' | ');
 
     expect($r->json('situacao'))->toBe('reprovada')
         ->and($corpo)->toContain('não monta com os dados deste teste')
@@ -178,4 +180,30 @@ it('a lacuna não conta como falha: o limite do Difícil e a etapa seguem intact
     enviar($this, 'asm-1', "INICIO: ____ AX, AX\n", 'b')->assertStatus(422);
 
     expect(Tentativa::count())->toBe(0);
+});
+
+it('mostra só os testes da etapa atual; as futuras chegam como contagem, sem nome nem falha', function () {
+    $this->post('/visitante');
+    $tarefa = app(CatalogoDeTarefas::class)->tarefa('asm-1');
+    $primeira = count($tarefa->etapas[0]['testes']);
+    $total = collect($tarefa->etapas)->sum(fn ($e) => count($e['testes']));
+
+    $r = enviar($this, 'asm-1', $tarefa->code)->assertCreated();
+
+    expect($r->json('resultados'))->toHaveCount($primeira)
+        ->and($primeira)->toBeLessThan($total)
+        ->and(collect($r->json('etapas_bloqueadas'))->sum('testes'))->toBe($total - $primeira)
+        ->and($r->json('etapas_bloqueadas.0'))->toHaveKeys(['n', 'testes'])->and($r->json('etapas_bloqueadas.0'))->toHaveCount(2)
+        ->and($r->json('etapas_concluidas'))->toBe(0);
+});
+
+it('com a tarefa concluída todos os testes aparecem e nada fica bloqueado', function () {
+    $this->post('/visitante');
+    $tarefa = app(CatalogoDeTarefas::class)->tarefa('asm-1');
+
+    $r = enviar($this, 'asm-1', $tarefa->extras['solucao'])->assertCreated();
+
+    expect($r->json('concluida'))->toBeTrue()
+        ->and($r->json('etapas_bloqueadas'))->toBe([])
+        ->and($r->json('resultados'))->toHaveCount(collect($tarefa->etapas)->sum(fn ($e) => count($e['testes'])));
 });
