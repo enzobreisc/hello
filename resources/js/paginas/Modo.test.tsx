@@ -32,6 +32,21 @@ describe('Tela de escolha do modo', () => {
         expect(screen.getByText('x0,5')).toBeInTheDocument();
     });
 
+    it('mostra o topo com a marca e a navegação da conta', () => {
+        render(<Modo modos={modos} atual="normal" primeiraFase={1} />);
+        expect(screen.getByRole('link', { name: /hello/ })).toHaveAttribute('href', '/');
+        expect(screen.getByRole('navigation', { name: 'Conta' })).toBeInTheDocument();
+    });
+
+    it('deixa a ação de seguir como última faixa da tela, para ficar visível sem rolar', () => {
+        const { container } = render(<Modo modos={modos} atual="normal" primeiraFase={1} />);
+        const barra = container.querySelector('.modo-acao');
+        expect(barra).not.toBeNull();
+        expect(barra?.parentElement).toHaveClass('modo-tela');
+        expect(barra?.parentElement?.lastElementChild).toBe(barra);
+        expect(screen.getByRole('button', { name: 'Começar no modo Normal' }).closest('.modo-acao')).toBe(barra);
+    });
+
     it('guarda a escolha no servidor e só então abre a fase 1', async () => {
         const f = vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response('{"modo":"facil"}', { status: 200, headers: { 'Content-Type': 'application/json' } }));
         render(<Modo modos={modos} atual="normal" primeiraFase={1} />);
