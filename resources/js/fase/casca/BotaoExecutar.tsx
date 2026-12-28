@@ -7,7 +7,9 @@ import { useToque } from './useToque';
 export default function BotaoExecutar({ jogo, config, logado, classe }: { jogo: Jogo; config: ConfigDaEpoca; logado: boolean; classe: string }) {
     const livre = !jogo.enviando && jogo.espera === 0;
     // Sem teclado (toque ou tela de celular) o atalho só ocupa lugar e faz o nome do botão quebrar em duas linhas.
-    const semTeclado = useToque() || useCelular();
+    const toque = useToque();
+    const celular = useCelular();
+    const semTeclado = toque || celular;
     return (
         <button
             type="button"

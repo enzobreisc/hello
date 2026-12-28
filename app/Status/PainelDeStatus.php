@@ -98,13 +98,13 @@ final class PainelDeStatus
         return ['fases' => $fases];
     }
 
-    /** @return array{usados: int, limite: int} */
+    /** @return array{usados: int, limite: int, ao_vivo: bool} */
     private function ia(): array
     {
         // A mesma conta da cota que as partidas respeitam: dia em UTC e sem as gravadas.
         $resumo = $this->cota->resumo($this->provedor->modelo(), null);
 
-        return ['usados' => $resumo['global_usados'], 'limite' => $resumo['global_limite']];
+        return ['usados' => $resumo['global_usados'], 'limite' => $resumo['global_limite'], 'ao_vivo' => $this->provedor->temChave()];
     }
 
     /**
