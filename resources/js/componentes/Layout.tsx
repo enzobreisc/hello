@@ -63,14 +63,14 @@ export default function Layout({
                     )}
                     {(!jogador || jogador.visitante) && (
                         <>
-                            {caminho !== '/conta/criar' && (
-                                <Link href="/conta/criar" className="botao">
-                                    Criar conta
-                                </Link>
-                            )}
                             {caminho !== '/entrar' && (
                                 <Link href="/entrar" className="botao secundario" aria-current={paginaAtual('/entrar')}>
                                     Entrar
+                                </Link>
+                            )}
+                            {caminho !== '/conta/criar' && (
+                                <Link href="/conta/criar" className="botao">
+                                    Criar conta
                                 </Link>
                             )}
                         </>
