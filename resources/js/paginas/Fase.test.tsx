@@ -211,6 +211,9 @@ describe('Página da fase (Assembly)', () => {
             const rodape = screen.getByRole('tablist', { name: 'Partes da tarefa' });
             expect(within(rodape).getAllByRole('tab').map((a) => a.textContent)).toEqual(['Pedido', 'Código', 'Resultado']);
             expect(screen.getByRole('tab', { name: 'Pedido' })).toHaveAttribute('aria-selected', 'true');
+            // Na aba Pedido não há código à vista: o ▶ Executar fixo só aparece nas outras duas.
+            expect(screen.queryByRole('button', { name: /Montar e executar/ })).toBeNull();
+            fireEvent.click(screen.getByRole('tab', { name: 'Código' }));
             expect(screen.getAllByRole('button', { name: /Montar e executar/ })).toHaveLength(1);
             fireEvent.click(screen.getByRole('button', { name: /Montar e executar/ }));
             await waitFor(() => expect(screen.getByRole('tab', { name: 'Resultado' })).toHaveAttribute('aria-selected', 'true'));

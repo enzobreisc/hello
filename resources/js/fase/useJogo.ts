@@ -105,6 +105,8 @@ export interface Jogo {
     /** Passos do agente que chegaram enquanto o envio ainda corre (streaming). */
     passosAoVivo: PassoDoAgente[];
     envio: SituacaoDoEnvio;
+    /** A etapa em que o jogador estava quando enviou a resposta que está à vista (null = não se sabe). */
+    etapaDoEnvio: number | null;
     /** A última execução no navegador desta tarefa (fases da versão 2): saída do console, erro do código, desafio. */
     local: SaidaDeExecucao | null;
     enviando: boolean;
@@ -144,6 +146,7 @@ export function useJogo(fase: FaseDoJogo, inicial: ProgressoDoJogador | null, di
     const [progresso, setProgresso] = useState<Record<string, ProgressoDaTarefa>>(inicial?.tarefas ?? {});
     const [respostas, setRespostas] = useState<Record<string, RespostaDaTentativa>>({});
     const [envio, setEnvio] = useState<SituacaoDoEnvio>({ tipo: 'ocioso' });
+    const [etapasDoEnvio, setEtapasDoEnvio] = useState<Record<string, number | null>>({});
     const [locais, setLocais] = useState<Record<string, SaidaDeExecucao>>({});
     const [espera, setEspera] = useState(0);
     const [pistaErro, setPistaErro] = useState<string | null>(null);
@@ -237,6 +240,7 @@ export function useJogo(fase: FaseDoJogo, inicial: ProgressoDoJogador | null, di
     const executar = useCallback(async () => {
         if (ocupado.current || espera > 0 || semTentativas) return;
         ocupado.current = true;
+        const etapaNoEnvio = progresso[tarefa.id]?.etapa ?? null;
         executados.current[chave] = codigo;
         setFaixas((a) => (a[chave] ? { ...a, [chave]: null } : a));
         setDocAberto(false);
@@ -264,6 +268,7 @@ export function useJogo(fase: FaseDoJogo, inicial: ProgressoDoJogador | null, di
             const r = await enviarTentativa(tarefa.id, codigo, chaveDoEnvio, fase.numero === 6 ? (p) => setPassosAoVivo((a) => [...a, p]) : undefined, extra);
             pendente.current = null;
             setRespostas((a) => ({ ...a, [tarefa.id]: r }));
+            setEtapasDoEnvio((a) => ({ ...a, [tarefa.id]: etapaNoEnvio }));
             setProgresso((a) => {
                 const antes = a[tarefa.id] ?? { concluida: false, etapas: 0, dicas: SEM_DICAS };
                 return {
@@ -290,7 +295,7 @@ export function useJogo(fase: FaseDoJogo, inicial: ProgressoDoJogador | null, di
         } finally {
             ocupado.current = false;
         }
-    }, [codigo, espera, fase.numero, tarefa.id, semTentativas, chave]);
+    }, [codigo, espera, fase.numero, tarefa.id, semTentativas, chave, progresso]);
 
     const liberarPista = useCallback(async () => {
         setPistaErro(null);
@@ -381,6 +386,7 @@ export function useJogo(fase: FaseDoJogo, inicial: ProgressoDoJogador | null, di
         concluidas,
         faseConcluida: concluidas === fase.tarefas.length,
         resposta: respostas[tarefa.id] ?? null,
+        etapaDoEnvio: etapasDoEnvio[tarefa.id] ?? null,
         passosAoVivo,
         envio,
         local: locais[tarefa.id] ?? null,

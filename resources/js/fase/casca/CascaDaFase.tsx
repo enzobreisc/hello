@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import type { CSSProperties } from 'react';
 import type { ReactNode } from 'react';
 
 import type { PropsDoLayout } from '../Comum';
@@ -9,6 +10,7 @@ import BarraDaFase from './BarraDaFase';
 import BarraDoEditor, { ABA_DO_ARQUIVO } from './BarraDoEditor';
 import type { AbaDoEditor } from './BarraDoEditor';
 import BotaoExecutar from './BotaoExecutar';
+import DivisoriaDoConsole, { lerAlturaGuardada } from './DivisoriaDoConsole';
 import FaixaDoRascunho from './FaixaDoRascunho';
 import ConsoleDeResultado, { ABA_DO_RESULTADO } from './ConsoleDeResultado';
 import type { AbaDoConsole } from './ConsoleDeResultado';
@@ -49,6 +51,8 @@ export default function CascaDaFase({ fase, jogo, config, proxima, logado, class
     const [abaDoConsole, setAbaDoConsole] = useState(ABA_DO_RESULTADO);
     const [pistasAbertas, setPistasAbertas] = useState(false);
     const liberadas = jogo.dicas.liberadas.length;
+    const centro = useRef<HTMLDivElement>(null);
+    const [alturaDoConsole, setAlturaDoConsole] = useState<number | null>(lerAlturaGuardada);
 
     // A página nunca rola: a casca trava o documento enquanto está na tela.
     useEffect(() => {
@@ -95,7 +99,7 @@ export default function CascaDaFase({ fase, jogo, config, proxima, logado, class
                     <PainelDoPedido jogo={jogo} config={config} logado={logado} pistasAbertas={pistasAbertas} onPistas={setPistasAbertas} extra={pedidoExtra} />
                 </section>
 
-                <div className="casca-centro">
+                <div ref={centro} className="casca-centro" style={alturaDoConsole === null ? undefined : ({ '--console-h': `${alturaDoConsole}px` } as CSSProperties)}>
                     <section id="casca-painel-codigo" className="casca-editor" aria-label="Editor" {...painel('codigo')}>
                         <BarraDoEditor
                             arquivo={config.arquivo}
@@ -119,6 +123,8 @@ export default function CascaDaFase({ fase, jogo, config, proxima, logado, class
                             ))}
                         </div>
                     </section>
+
+                    {!celular && <DivisoriaDoConsole centro={centro} onAltura={setAlturaDoConsole} />}
 
                     <section id="casca-painel-resultado" className="casca-console" aria-label="Console" {...painel('resultado')}>
                         <ConsoleDeResultado
@@ -145,7 +151,8 @@ export default function CascaDaFase({ fase, jogo, config, proxima, logado, class
 
             {celular && (
                 <>
-                    <div className="casca-executar-fixo">{executar}</div>
+                    {/* Na aba Pedido não há código à vista: o botão fica fora, para ninguém executar sem querer. */}
+                    {abaCelular !== 'pedido' && <div className="casca-executar-fixo">{executar}</div>}
                     <AbasDoCelular ativa={abaCelular} onEscolher={setAbaCelular} />
                 </>
             )}
