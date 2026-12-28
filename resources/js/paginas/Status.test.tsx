@@ -61,6 +61,7 @@ describe('Status', () => {
         );
 
         expect(screen.getByText(/Nenhuma correção nesta janela ainda/)).toBeInTheDocument();
+        expect(screen.getByText(/primeira tarefa que o servidor corrigir/)).toBeInTheDocument();
         expect(screen.getAllByText('sem dados')).toHaveLength(2);
     });
 

@@ -1,7 +1,7 @@
 import { Head } from "@inertiajs/react";
 import { useState } from "react";
 
-import Layout from "../componentes/Layout";
+import Layout, { REPOSITORIO } from "../componentes/Layout";
 import "./spec.css";
 
 export interface ProtecaoSpec {
@@ -65,6 +65,11 @@ const ENSAIOS = [
 /** Só o nome do arquivo de teste, sem o caminho. */
 function nomeDoArquivo(caminho: string): string {
     return caminho.split("/").pop() ?? caminho;
+}
+
+/** Link do teste no GitHub, na branch principal. O código de tests/ não vai para a imagem de produção. */
+function linkDoTeste(caminho: string): string {
+    return `${REPOSITORIO}/blob/main/${caminho}`;
 }
 
 export default function Spec({ protecoes, camadas, numeros }: Props) {
@@ -137,15 +142,24 @@ export default function Spec({ protecoes, camadas, numeros }: Props) {
                                                 <span className="spec-ok">
                                                     ✓ teste
                                                 </span>
-                                                <span
+                                                <a
                                                     className="spec-arquivo spec-mono"
+                                                    href={linkDoTeste(
+                                                        p.teste.arquivo,
+                                                    )}
                                                     title={p.teste.titulo}
+                                                    target="_blank"
+                                                    rel="noreferrer"
                                                 >
                                                     {nomeDoArquivo(
                                                         p.teste.arquivo,
-                                                    )}{" "}
-                                                    · linha {p.linha}
-                                                </span>
+                                                    )}
+                                                    <span className="visualmente-oculto">
+                                                        {" "}
+                                                        (abre o arquivo no
+                                                        GitHub, em nova aba)
+                                                    </span>
+                                                </a>
                                             </td>
                                         </tr>
                                     ))}

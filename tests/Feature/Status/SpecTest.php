@@ -79,6 +79,13 @@ it('o rodapé de números vem do arquivo gerado; sem arquivo, a folha sai sem el
     $this->get('/spec')->assertInertia(fn (AssertableInertia $p) => $p->where('numeros', null));
 });
 
+it('zero testes não vira número na folha: a conta some e as checagens ficam', function () {
+    specNumerosEm(json_encode(['testes_php' => 0, 'testes_front' => 0, 'checagens' => 3]));
+
+    $this->get('/spec')->assertInertia(fn (AssertableInertia $p) => $p
+        ->where('numeros', ['checagens' => 3]));
+});
+
 it('arquivo de números torto ou com valor errado é ignorado, sem quebrar a página', function (?string $conteudo) {
     specNumerosEm($conteudo);
 

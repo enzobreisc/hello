@@ -55,12 +55,15 @@
     padding-bottom: 8px;
 }
 
+/* Cabeçalhos iguais aos de /status: rótulo em mono, caixa-alta e espaçado; colunas numéricas à direita. */
 .tabela-placar th {
     text-align: left;
     padding: 0 10px 8px;
     border-bottom: 1px solid var(--linha);
     color: var(--texto-suave);
-    font: 500 14px var(--fonte-ui);
+    font: 600 13px var(--fonte-codigo);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
 }
 
 .tabela-placar td {

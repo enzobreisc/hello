@@ -21,3 +21,12 @@ it('o CI roda spec:numeros depois dos testes', function () {
 it('o arquivo gerado fica fora do git', function () {
     expect(file_get_contents(base_path('.gitignore')))->toContain('/public/spec-numeros.json');
 });
+
+// A etapa "numeros" conta os testes com a pasta tests/ da cópia do projeto. O .dockerignore exclui tests/ do contexto
+// de todas as etapas, então a conta dá 0 em produção (ver o zero que NumerosDoSpec esconde). Este teste fica pulado
+// até o .dockerignore deixar tests/ entrar na etapa "numeros" (e a etapa "final" tirar a pasta da imagem).
+it('a etapa numeros enxerga tests/ para contar os testes PHP', function () {
+    $dockerignore = file_get_contents(base_path('.dockerignore'));
+
+    expect(preg_match('/^tests$/m', $dockerignore))->toBe(0);
+})->skip('pendência de F4: o .dockerignore exclui tests/ (arquivo fora do escopo desta fase)');

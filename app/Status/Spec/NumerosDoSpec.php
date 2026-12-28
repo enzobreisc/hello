@@ -46,6 +46,14 @@ final class NumerosDoSpec
             }
         }
 
+        // Zero testes não é uma medição: é o que sai quando a imagem não tem a pasta tests/ (ver .dockerignore).
+        // A folha então esconde a conta em vez de mostrar um 0 que parece verdadeiro.
+        foreach (['testes_php', 'testes_front'] as $chave) {
+            if (($numeros[$chave] ?? null) === 0) {
+                unset($numeros[$chave]);
+            }
+        }
+
         return $numeros === [] ? null : $numeros;
     }
 

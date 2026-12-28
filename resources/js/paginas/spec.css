@@ -160,10 +160,24 @@
     white-space: nowrap;
 }
 
+/* Link para o arquivo do teste. Sem quebra no meio do nome (a regra global de main td quebraria "TabelaDeSegurancaTest.php"):
+   a tabela já tem rolagem horizontal em tela estreita. */
 .spec-arquivo {
-    display: block;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
     margin-top: 2px;
-    color: var(--tinta-suave);
+    color: var(--tinta);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    white-space: nowrap;
+    overflow-wrap: normal;
+    word-break: normal;
+}
+
+.spec-arquivo:focus-visible {
+    outline: 3px solid var(--destaque);
+    outline-offset: 2px;
 }
 
 .spec-tabela-compacta th {
@@ -265,4 +279,18 @@
     .spec-meta {
         text-align: left;
     }
+}
+
+/* A classe visualmente-oculto vem do status.css, que só carrega na página de status (cada página é um pedaço
+   separado do bundle). Sem esta regra, as legendas da folha apareceriam na tela. */
+.spec .visualmente-oculto {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
 }
