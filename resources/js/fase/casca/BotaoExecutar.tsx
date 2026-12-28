@@ -1,9 +1,13 @@
 import type { ConfigDaEpoca } from '../epocas';
 import type { Jogo } from '../useJogo';
+import { useCelular } from './useCelular';
+import { useToque } from './useToque';
 
 /** O ▶ Executar: o mesmo botão (mesmo nome, mesmas travas) na barra do editor e na barra fixa do celular. */
 export default function BotaoExecutar({ jogo, config, logado, classe }: { jogo: Jogo; config: ConfigDaEpoca; logado: boolean; classe: string }) {
     const livre = !jogo.enviando && jogo.espera === 0;
+    // Sem teclado (toque ou tela de celular) o atalho só ocupa lugar e faz o nome do botão quebrar em duas linhas.
+    const semTeclado = useToque() || useCelular();
     return (
         <button
             type="button"
@@ -15,7 +19,7 @@ export default function BotaoExecutar({ jogo, config, logado, classe }: { jogo: 
         >
             <span aria-hidden="true">▶</span>
             {jogo.enviando ? 'Corrigindo…' : jogo.espera > 0 ? `Espere ${jogo.espera} s` : config.rotuloExecutar}
-            {livre && <kbd className="atalho">Ctrl+Enter</kbd>}
+            {livre && !semTeclado && <kbd className="atalho">Ctrl+Enter</kbd>}
         </button>
     );
 }

@@ -27,7 +27,8 @@ function traco(extra: Partial<T> = {}): T {
     };
 }
 
-const reg = (nome: string) => within(screen.getByRole('region', { name: 'Registradores' })).getByText(nome).nextElementSibling?.textContent;
+const reg = (nome: string) => within(screen.getByRole('region', { name: 'Registradores' })).getByText(nome).nextElementSibling?.firstChild?.textContent;
+const decimal = (nome: string) => within(screen.getByRole('region', { name: 'Registradores' })).getByText(nome).nextElementSibling?.querySelector('.dec')?.textContent;
 
 describe('Traço no navegador', () => {
     it('avança e volta sem falar com o servidor', () => {
@@ -38,6 +39,7 @@ describe('Traço no navegador', () => {
 
         fireEvent.click(screen.getByRole('button', { name: 'Avançar um passo' }));
         expect(reg('AX')).toBe('0005');
+        expect(decimal('AX')).toBe('5');
         fireEvent.click(screen.getByRole('button', { name: 'Avançar um passo' }));
         expect(reg('DX')).toBe('0041');
         expect(screen.getByText('Fim da execução.')).toBeInTheDocument();
@@ -75,5 +77,14 @@ describe('Traço no navegador', () => {
         render(<Traco traco={traco({ status: 'erro_de_montagem', mensagem: 'Linha 12: instrução desconhecida.', passos: [], inicial: null, final: null, erro: { linha: 12, mensagem: 'x' } })} />);
         expect(screen.getByRole('alert')).toHaveTextContent('Linha 12');
         expect(screen.queryByRole('button', { name: 'Avançar um passo' })).not.toBeInTheDocument();
+    });
+});
+
+describe('Traço: ajudas para quem está começando', () => {
+    it('explica as flags numa legenda e nomeia os botões que só tinham ícone', () => {
+        render(<Traco traco={traco()} />);
+        expect(screen.getByText(/CF = vai-um/)).toBeInTheDocument();
+        expect(screen.getByRole('button', { name: 'Avançar um passo' })).toHaveAttribute('title', expect.stringContaining('Avançar'));
+        expect(screen.getByRole('button', { name: 'Voltar um passo' })).toHaveTextContent('Voltar');
     });
 });

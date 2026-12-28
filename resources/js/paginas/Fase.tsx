@@ -65,6 +65,8 @@ function FaseJogavel({ fase, progresso, proxima, Tela, logado, dificuldade, mesa
     const ultimaAberta = useRef(mesa);
     if (mesa.aberta) ultimaAberta.current = mesa;
     const erasDaMesa = mesa.eras.join(',');
+    // Tarefa concluída: o botão da mesa leva à próxima, em vez de voltar ao código que já passou.
+    const seguinte = jogo.progressoDe(jogo.tarefa.id).concluida && jogo.indice < jogo.totalDeTarefas - 1 ? fase.tarefas[jogo.indice + 1] : null;
     useFocoAoFechar(montada);
 
     // Os canais das épocas desta fase começam a descer já, antes da mesa pedir.
@@ -81,7 +83,7 @@ function FaseJogavel({ fase, progresso, proxima, Tela, logado, dificuldade, mesa
                     <Tela fase={fase} jogo={jogo} config={config} proxima={proxima} logado={logado} />
                 </Suspense>
             </div>
-            {montada && <MesaDaEra mesa={saindo ? ultimaAberta.current : mesa} saindo={saindo} />}
+            {montada && <MesaDaEra mesa={saindo ? ultimaAberta.current : mesa} saindo={saindo} proxima={seguinte ? { titulo: seguinte.nome, ir: jogo.proximaTarefa } : null} />}
             {mesa.temMesa && !mesa.aberta && !saindo && <AvisoDaMesa mesa={mesa} />}
         </ContextoDaMesa.Provider>
     );

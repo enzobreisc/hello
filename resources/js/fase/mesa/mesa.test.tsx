@@ -143,6 +143,48 @@ describe('MesaDaEra', () => {
     });
 });
 
+describe('pular a mesa', () => {
+    it('com a escolha guardada, a mesa não abre sozinha nem solta aviso, e a mensagem segue não lida', () => {
+        window.localStorage.setItem('hello:mesa:pular', '1');
+        const { result } = montar(mesa());
+        expect(result.current.pular).toBe(true);
+        expect(result.current.aberta).toBe(false);
+        expect(result.current.aviso).toBeNull();
+        expect(result.current.naoLidas).toBeGreaterThan(0);
+        window.localStorage.removeItem('hello:mesa:pular');
+    });
+
+    it('marcar a caixa lembra a escolha, e desmarcar esquece', () => {
+        window.localStorage.removeItem('hello:mesa:pular');
+        const { result } = montar(mesa());
+        act(() => result.current.definirPular(true));
+        expect(window.localStorage.getItem('hello:mesa:pular')).toBe('1');
+        expect(result.current.pular).toBe(true);
+        act(() => result.current.definirPular(false));
+        expect(window.localStorage.getItem('hello:mesa:pular')).toBeNull();
+    });
+
+    it('a mesa oferece a caixa "ir direto ao código"', () => {
+        window.localStorage.removeItem('hello:mesa:pular');
+        const { result } = montar(mesa());
+        render(<MesaDaEra mesa={result.current} />);
+        expect(screen.getByRole('checkbox', { name: /ir direto ao código/ })).not.toBeChecked();
+    });
+});
+
+describe('MesaDaEra com a tarefa concluída', () => {
+    it('o botão leva à próxima tarefa, com o título dela, e não de volta ao código que já passou', () => {
+        const { result } = montar(mesa({ lidas: ['asm-1-demanda', 'asm-1-e1'] }));
+        const seguir = vi.fn();
+        const ir = vi.fn();
+        render(<MesaDaEra mesa={{ ...result.current, seguir, aberta: true }} proxima={{ titulo: 'Inverter um texto', ir }} />);
+        expect(screen.queryByRole('button', { name: /Ir para o código/ })).toBeNull();
+        fireEvent.click(screen.getByRole('button', { name: /Próxima tarefa: Inverter um texto/ }));
+        expect(seguir).toHaveBeenCalledTimes(1);
+        expect(ir).toHaveBeenCalledTimes(1);
+    });
+});
+
 describe('canal geral', () => {
     it('lê as mensagens, mostra a resposta escolhida e trata o texto como texto', () => {
         const hostil = msg('h', null, { corpo: '<img src=x onerror=alert(1)> **negrito**', respostas: [{ id: 'h-r1', texto: 'Ok.', tom: 'seco' }] });

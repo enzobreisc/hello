@@ -145,11 +145,13 @@
     box-shadow: 0 0 0 2px var(--hello-cor-tinta, #101218), 0 4px 0 rgba(0, 0, 0, 0.45);
 }
 
+/* No computador o aviso fica no canto de baixo, junto do "Abrir a conversa": no alto ele cobria o placar e os controles da barra. */
 .mesa-aviso {
     position: fixed;
-    top: 16px;
-    right: 16px;
+    bottom: 16px;
+    left: 16px;
     z-index: 40;
+    max-width: min(350px, calc(100vw - 32px));
 }
 
 /* O pedido da tarefa, no lugar do enunciado solto: vem da mensagem de quem pediu. */
@@ -416,5 +418,21 @@
     .mesa-aviso {
         top: 8px;
         right: 8px;
+        bottom: auto;
+        left: auto;
     }
+}
+
+.mesa-pular {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.mesa-pular input {
+    width: 20px;
+    height: 20px;
 }

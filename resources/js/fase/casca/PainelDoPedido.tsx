@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 
 import { BotaoDaConversa } from '../Comum';
@@ -10,6 +11,7 @@ import PassosGuiados from '../PassosGuiados';
 import Pistas from '../Pistas';
 import SolucaoDaTarefa from '../SolucaoDaTarefa';
 import type { Jogo } from '../useJogo';
+import '../apoio.css';
 
 interface Props {
     jogo: Jogo;
@@ -19,6 +21,21 @@ interface Props {
     onPistas: (aberta: boolean) => void;
     /** Conteúdo próprio da fase, depois das etapas e dos botões (ex.: as tabelas do banco em SQL). */
     extra?: ReactNode;
+}
+
+/** A etapa que acabou de ser vencida nesta tarefa (some ao trocar de tarefa): o sinal que o jogador vê ao passar de etapa. */
+export function useEtapaVencida(tarefa: string, feitas: number): number | null {
+    const [vencida, setVencida] = useState<number | null>(null);
+    const anterior = useRef({ tarefa, feitas });
+    useEffect(() => {
+        if (anterior.current.tarefa !== tarefa) {
+            setVencida(null);
+        } else if (feitas > anterior.current.feitas) {
+            setVencida(feitas);
+        }
+        anterior.current = { tarefa, feitas };
+    }, [tarefa, feitas]);
+    return vencida;
 }
 
 /**
@@ -35,6 +52,7 @@ export default function PainelDoPedido({ jogo, config, logado, pistasAbertas, on
     const dif = jogo.dificuldade;
     const feitas = concluida ? tarefa.etapas.length : Math.min(progresso.etapas, tarefa.etapas.length);
     const atual = tarefa.etapas.find((e) => estadoDaEtapa(e, progresso.etapas, concluida) === 'atual');
+    const vencida = useEtapaVencida(tarefa.id, feitas);
     const comPistas = logado && jogo.modo !== 'dificil' && jogo.dicas.total > 0 && !(concluida && jogo.dicas.liberadas.length === 0);
 
     return (
@@ -91,6 +109,12 @@ export default function PainelDoPedido({ jogo, config, logado, pistasAbertas, on
                         );
                     })}
                 </ol>
+                {vencida !== null && (
+                    <p className="etapa-vencida" role="status">
+                        <span aria-hidden="true">✓ </span>
+                        Etapa {vencida} concluída{atual ? `. Agora a etapa ${atual.n}: ${atual.titulo}.` : '. Tarefa completa.'}
+                    </p>
+                )}
                 {atual && <p className="etapa-objetivo">{atual.objetivo}</p>}
             </section>
 
@@ -110,7 +134,7 @@ export default function PainelDoPedido({ jogo, config, logado, pistasAbertas, on
 
             {comPistas && pistasAbertas && (
                 <div id="casca-pistas">
-                    <Pistas dicas={jogo.dicas} erro={jogo.pistaErro} onLiberar={jogo.liberarPista} modo={jogo.modo} concluida={concluida} />
+                    <Pistas dicas={jogo.dicas} erro={jogo.pistaErro} onLiberar={jogo.liberarPista} modo={jogo.modo} concluida={concluida} etapaAtual={atual?.n ?? tarefa.etapas.length} totalDeEtapas={tarefa.etapas.length} />
                 </div>
             )}
 

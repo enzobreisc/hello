@@ -1,6 +1,8 @@
 import { useId, useState } from 'react';
 
 import type { ModoDeJogo, ResumoDePistas } from '../tipos';
+import './apoio.css';
+import { recortarPistaPorEtapa } from './pistasPorEtapa';
 
 interface Props {
     dicas: ResumoDePistas;
@@ -10,6 +12,9 @@ interface Props {
     modo?: ModoDeJogo;
     /** Tarefa concluída: nada de pista nova (o servidor recusa); as já abertas ficam para reler. */
     concluida?: boolean;
+    /** A etapa em que o jogador está e quantas a tarefa tem: a pista só fala até aqui. */
+    etapaAtual?: number;
+    totalDeEtapas?: number;
 }
 
 /** Quantas tentativas ainda faltam antes de a próxima pista abrir (regra do servidor: nível N exige N tentativas). */
@@ -18,7 +23,7 @@ export function tentativasQueFaltam(dicas: ResumoDePistas): number {
 }
 
 /** Pistas em três níveis, uma por vez e com confirmação, porque cada uma desconta pontos. */
-export default function Pistas({ dicas, erro, onLiberar, modo = 'normal', concluida = false }: Props) {
+export default function Pistas({ dicas, erro, onLiberar, modo = 'normal', concluida = false, etapaAtual = 99, totalDeEtapas = 1 }: Props) {
     const [confirmando, setConfirmando] = useState(false);
     const [liberando, setLiberando] = useState(false);
     const idConfirmacao = useId();
@@ -49,12 +54,26 @@ export default function Pistas({ dicas, erro, onLiberar, modo = 'normal', conclu
             </h3>
             {dicas.liberadas.length > 0 && (
                 <ol className="pistas-lista">
-                    {dicas.liberadas.map((p) => (
-                        <li key={p.nivel}>
-                            <strong>{p.rotulo}</strong> <span className="suave">{p.custo > 0 ? `(−${p.custo} pontos)` : '(grátis)'}</span>
-                            <p>{p.texto}</p>
-                        </li>
-                    ))}
+                    {dicas.liberadas.map((p) => {
+                        const { trechos, entregaTudo } = recortarPistaPorEtapa(p.texto, concluida ? 99 : etapaAtual, totalDeEtapas, p.nivel);
+                        return (
+                            <li key={p.nivel}>
+                                <strong>{p.rotulo}</strong> <span className="suave">{p.custo > 0 ? `(−${p.custo} pontos)` : '(grátis)'}</span>
+                                {entregaTudo ? (
+                                    <details className="pista-spoiler">
+                                        <summary>Esta pista mostra a resposta das {totalDeEtapas} etapas. Você está na etapa {etapaAtual}. Abrir mesmo assim</summary>
+                                        <p>{p.texto}</p>
+                                    </details>
+                                ) : (
+                                    trechos.map((t) => (
+                                        <p key={t.etapa ?? 'geral'} className="pista-trecho">
+                                            {t.etapa !== null && totalDeEtapas > 1 && <b className="pista-etapa">Etapa {t.etapa}</b>} {t.texto}
+                                        </p>
+                                    ))
+                                )}
+                            </li>
+                        );
+                    })}
                 </ol>
             )}
             {proxima && !confirmando && (

@@ -1,13 +1,15 @@
 import { defaultKeymap, history, historyKeymap } from '@codemirror/commands';
-import { Compartment, EditorState, RangeSetBuilder, StateEffect, StateField } from '@codemirror/state';
+import { Annotation, Compartment, EditorState, RangeSetBuilder, StateEffect, StateField } from '@codemirror/state';
 import type { Extension } from '@codemirror/state';
-import { Decoration, EditorView, ViewPlugin, drawSelection, highlightSpecialChars, keymap, lineNumbers } from '@codemirror/view';
+import { Decoration, EditorView, GutterMarker, ViewPlugin, drawSelection, gutter, highlightSpecialChars, keymap, lineNumbers } from '@codemirror/view';
 import type { DecorationSet, ViewUpdate } from '@codemirror/view';
 import { useEffect, useRef } from 'react';
 
 import { linhaTemRecuo, recuarLinhas, selecaoEmVariasLinhas } from './indentacao';
 import { carregarLinguagem, ehLinguagemDeChaves } from './linguagens/carregar';
-import { classeDeDiff, tokenizarSql } from './realce';
+import { desemoldurar, emoldurar } from './moldura';
+import { classeDeDiff, tokenizarAsm, tokenizarSql } from './realce';
+import './editor.css';
 
 /** `c`, `php` e `js` carregam o realce sob demanda; `asm` não tem cor; `sql` e `md` (diff) são leves e ficam aqui. */
 export type LinguagemDoEditor = 'asm' | 'sql' | 'md' | 'c' | 'php' | 'js';
@@ -26,7 +28,14 @@ export interface EditorDeCodigoProps {
     aoExecutar?: () => void;
     /** Muda quando a tarefa muda: recria o destaque na linha `hl` da tarefa nova. */
     chave?: string;
+    /** Linha com erro (a do gutter, contando de 1): ganha uma marca no gutter e na linha. `null` = nenhuma. */
+    linhaComErro?: number | null;
+    /** Cada mudança desse valor devolve o foco ao editor (ex.: depois de rodar, para seguir digitando). */
+    devolverFocoQuando?: unknown;
 }
+
+/** A troca de texto veio de fora (voltar ao código inicial): não é edição do jogador e não volta pelo `onChange`. */
+const deFora = Annotation.define<boolean>();
 
 const definirDestaque = StateEffect.define<number>();
 
@@ -42,6 +51,48 @@ const campoDeDestaque = StateField.define<number | null>({
         return posicao === null ? null : tr.changes.mapPos(posicao, -1);
     },
 });
+
+const definirErro = StateEffect.define<number | null>();
+
+const campoDeErro = StateField.define<number | null>({
+    create: () => null,
+    update(linha, tr) {
+        for (const e of tr.effects) {
+            if (e.is(definirErro)) return e.value;
+        }
+        // Quem edita depois do erro já não olha para a mesma linha: a marca some com a primeira edição.
+        return tr.docChanged ? null : linha;
+    },
+});
+
+class MarcaDeErro extends GutterMarker {
+    toDOM() {
+        const m = document.createElement('span');
+        m.className = 'cm-marca-de-erro';
+        m.textContent = '!';
+        m.title = 'O montador parou nesta linha';
+        return m;
+    }
+}
+const MARCA = new MarcaDeErro();
+
+const extensaoDeErro: Extension = [
+    campoDeErro,
+    EditorView.decorations.compute([campoDeErro], (estado) => {
+        const n = estado.field(campoDeErro);
+        if (n === null || n < 1 || n > estado.doc.lines) return Decoration.none;
+        return Decoration.set([Decoration.line({ class: 'cm-linha-com-erro' }).range(estado.doc.line(n).from)]);
+    }),
+    gutter({
+        class: 'cm-gutter-erro',
+        lineMarker(view, bloco) {
+            const n = view.state.field(campoDeErro);
+            return n !== null && view.state.doc.lineAt(bloco.from).number === n ? MARCA : null;
+        },
+        lineMarkerChange: (u) => u.startState.field(campoDeErro) !== u.state.field(campoDeErro),
+        initialSpacer: () => MARCA,
+    }),
+];
 
 const decoracaoDestaque = EditorView.decorations.compute([campoDeDestaque], (estado) => {
     const pos = estado.field(campoDeDestaque);
@@ -61,7 +112,7 @@ function linhaParaPosicao(doc: EditorState['doc'], hl: number): number {
 }
 
 function realce(linguagem: LinguagemDoEditor): Extension {
-    if (linguagem === 'asm' || ehLinguagemDeChaves(linguagem)) {
+    if (ehLinguagemDeChaves(linguagem)) {
         return [];
     }
     const construir = (view: EditorView): DecorationSet => {
@@ -76,7 +127,7 @@ function realce(linguagem: LinguagemDoEditor): Extension {
                         b.add(linha.from, linha.from, Decoration.line({ class: `cm-diff-${d}` }));
                     }
                 } else {
-                    for (const t of tokenizarSql(linha.text)) {
+                    for (const t of linguagem === 'asm' ? tokenizarAsm(linha.text) : tokenizarSql(linha.text)) {
                         b.add(linha.from + t.de, linha.from + t.ate, Decoration.mark({ class: `tok-${t.classe}` }));
                     }
                 }
@@ -105,11 +156,15 @@ function realce(linguagem: LinguagemDoEditor): Extension {
  * Editor da fase (CodeMirror 6). Só o comportamento mora aqui; cores, fonte e moldura vêm do CSS
  * da época (variáveis `--ep-*` do contêiner `data-epoca`).
  */
-export default function EditorDeCodigo({ valor, onChange, hl, linguagem, rotulo, numeros = false, somenteLeitura = false, aoExecutar, chave }: EditorDeCodigoProps) {
+export default function EditorDeCodigo({ valor, onChange, hl, linguagem, rotulo, numeros = false, somenteLeitura = false, aoExecutar, chave, linhaComErro = null, devolverFocoQuando }: EditorDeCodigoProps) {
     const raiz = useRef<HTMLDivElement>(null);
     const visao = useRef<EditorView | null>(null);
-    const retorno = useRef({ onChange, aoExecutar });
-    retorno.current = { onChange, aoExecutar };
+    // Assembly: a moldura do EDLIN fica fora do texto; o número da linha vira gutter e a moldura volta só na saída.
+    const emMoldura = linguagem === 'asm';
+    const aberto = emMoldura ? desemoldurar(valor) : { texto: valor, desvio: 0, arquivo: '' };
+    const retorno = useRef({ onChange, aoExecutar, emMoldura, arquivo: aberto.arquivo });
+    retorno.current = { onChange, aoExecutar, emMoldura, arquivo: emMoldura ? aberto.arquivo : retorno.current.arquivo };
+    const linhaDoDestaque = hl - aberto.desvio;
     const edicao = useRef(new Compartment());
     const codigo = useRef(new Compartment());
 
@@ -123,7 +178,10 @@ export default function EditorDeCodigo({ valor, onChange, hl, linguagem, rotulo,
             campoDeDestaque,
             decoracaoDestaque,
             realce(linguagem),
-            numeros ? lineNumbers() : [],
+            numeros || emMoldura ? lineNumbers() : [],
+            emMoldura ? extensaoDeErro : [],
+            // Assembly: o comentário que passa da largura quebra em vez de sumir na lateral (celular).
+            emMoldura ? EditorView.lineWrapping : [],
             codigo.current.of([]),
             keymap.of([
                 // A tela ensina Ctrl+Enter. No Mac, "Mod" é Cmd: as duas teclas executam.
@@ -172,8 +230,9 @@ export default function EditorDeCodigo({ valor, onChange, hl, linguagem, rotulo,
                 ...historyKeymap,
             ]),
             EditorView.updateListener.of((u) => {
-                if (u.docChanged) {
-                    retorno.current.onChange(u.state.doc.toString());
+                if (u.docChanged && !u.transactions.some((t) => t.annotation(deFora))) {
+                    const texto = u.state.doc.toString();
+                    retorno.current.onChange(retorno.current.emMoldura ? emoldurar(texto, retorno.current.arquivo) : texto);
                 }
             }),
             EditorView.contentAttributes.of({
@@ -185,9 +244,9 @@ export default function EditorDeCodigo({ valor, onChange, hl, linguagem, rotulo,
             }),
             edicao.current.of([EditorState.readOnly.of(somenteLeitura), EditorView.editable.of(!somenteLeitura)]),
         ];
-        const estado = EditorState.create({ doc: valor, extensions: extensoes });
+        const estado = EditorState.create({ doc: aberto.texto, extensions: extensoes });
         const v = new EditorView({ state: estado, parent: raiz.current ?? undefined });
-        v.dispatch({ effects: definirDestaque.of(linhaParaPosicao(v.state.doc, hl)) });
+        v.dispatch({ effects: definirDestaque.of(linhaParaPosicao(v.state.doc, linhaDoDestaque)) });
         visao.current = v;
         // C, PHP e JavaScript: o pacote da linguagem chega depois, sem travar a abertura da fase.
         let vivo = true;
@@ -213,17 +272,30 @@ export default function EditorDeCodigo({ valor, onChange, hl, linguagem, rotulo,
     // Texto vindo de fora (trocar de tarefa já recria; aqui é "voltar ao código inicial").
     useEffect(() => {
         const v = visao.current;
-        if (v && v.state.doc.toString() !== valor) {
-            v.dispatch({ changes: { from: 0, to: v.state.doc.length, insert: valor } });
+        if (v && v.state.doc.toString() !== aberto.texto) {
+            v.dispatch({ changes: { from: 0, to: v.state.doc.length, insert: aberto.texto }, annotations: deFora.of(true) });
         }
     }, [valor]);
 
     useEffect(() => {
         const v = visao.current;
         if (v) {
-            v.dispatch({ effects: definirDestaque.of(linhaParaPosicao(v.state.doc, hl)) });
+            v.dispatch({ effects: definirDestaque.of(linhaParaPosicao(v.state.doc, linhaDoDestaque)) });
         }
-    }, [hl]);
+    }, [linhaDoDestaque]);
+
+    useEffect(() => {
+        if (emMoldura) {
+            visao.current?.dispatch({ effects: definirErro.of(linhaComErro) });
+        }
+    }, [linhaComErro, emMoldura]);
+
+    // Depois de rodar (botão ou atalho) o foco volta para o código; no toque ele abriria o teclado sem o jogador pedir.
+    useEffect(() => {
+        if (devolverFocoQuando === undefined || devolverFocoQuando === null) return;
+        if (typeof window.matchMedia === 'function' && window.matchMedia('(pointer: coarse)').matches) return;
+        visao.current?.focus();
+    }, [devolverFocoQuando]);
 
     useEffect(() => {
         visao.current?.dispatch({

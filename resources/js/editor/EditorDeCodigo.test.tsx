@@ -28,3 +28,57 @@ describe('EditorDeCodigo no Mac', () => {
         expect(aoExecutar).toHaveBeenCalledTimes(1);
     });
 });
+
+const MOLDURA = ['A>EDLIN HELLO.ASM', '*L', '       1:*DADOS   SEGMENT', '       2: SOMA:   ADD  AX, 1 ; soma', '*E', 'A>_'].join('\n');
+
+describe('EditorDeCodigo em Assembly', () => {
+    function montarAsm(extra: Partial<Parameters<typeof EditorDeCodigo>[0]> = {}) {
+        const onChange = vi.fn();
+        const r = render(<EditorDeCodigo valor={MOLDURA} onChange={onChange} hl={3} linguagem="asm" rotulo="Código" {...extra} />);
+        return { onChange, ...r, conteudo: r.container.querySelector('.cm-content') as HTMLElement };
+    }
+
+    it('mostra só o código: a moldura e o prefixo numérico ficam fora do texto', () => {
+        const { conteudo } = montarAsm();
+        expect(conteudo.textContent).toBe('DADOS   SEGMENTSOMA:   ADD  AX, 1 ; soma');
+    });
+
+    it('os números de linha vão para o gutter', () => {
+        const { container } = montarAsm();
+        expect(Array.from(container.querySelectorAll('.cm-lineNumbers .cm-gutterElement')).map((e) => e.textContent)).toContain('2');
+    });
+
+    it('o destaque cai na linha certa, mesmo sem o cabeçalho (hl conta a moldura)', () => {
+        const { container } = montarAsm();
+        expect(container.querySelector('.cm-linha-destacada')?.textContent).toContain('SOMA:');
+    });
+
+    it('colore mnemônico, registrador, número e comentário', () => {
+        const { container } = montarAsm();
+        const por = (c: string) => Array.from(container.querySelectorAll(`.tok-${c}`)).map((e) => e.textContent);
+        expect(por('palavra')).toEqual(['ADD']);
+        expect(por('tipo')).toEqual(['AX']);
+        expect(por('comentario')).toEqual(['; soma']);
+    });
+
+    it('marca a linha em que o montador parou', () => {
+        const { container } = montarAsm({ linhaComErro: 2 });
+        expect(container.querySelector('.cm-linha-com-erro')?.textContent).toContain('SOMA:');
+        expect(container.querySelector('.cm-marca-de-erro')).not.toBeNull();
+    });
+
+    it('texto que vem de fora (voltar ao código inicial) entra no editor sem voltar pelo onChange', () => {
+        const { onChange, rerender, container } = montarAsm();
+        const outro = ['A>EDLIN HELLO.ASM', '*L', '       1:*NOP', '*E', 'A>_'].join('\n');
+        rerender(<EditorDeCodigo valor={outro} onChange={onChange} hl={-1} linguagem="asm" rotulo="Código" />);
+        expect(container.querySelector('.cm-content')?.textContent).toBe('NOP');
+        expect(onChange).not.toHaveBeenCalled();
+    });
+
+    it('devolve o foco ao editor quando o resultado chega', () => {
+        const { container, rerender } = montarAsm({ devolverFocoQuando: null });
+        expect(document.activeElement).not.toBe(container.querySelector('.cm-content'));
+        rerender(<EditorDeCodigo valor={MOLDURA} onChange={() => {}} hl={3} linguagem="asm" rotulo="Código" devolverFocoQuando={{ ok: true }} />);
+        expect(document.activeElement).toBe(container.querySelector('.cm-content'));
+    });
+});
