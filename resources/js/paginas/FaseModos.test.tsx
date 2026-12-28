@@ -79,6 +79,8 @@ describe('Fase no modo Fácil', () => {
 
     it('as pistas são grátis, sem confirmação', async () => {
         montar('facil', { dif: { facil } });
+        // A casca guarda as pistas atrás do botão "Pista n/3" do pedido.
+        fireEvent.click(screen.getByRole('button', { name: 'Pista 0/3' }));
         expect(screen.getByRole('button', { name: /Ver pista grátis/ })).toBeEnabled();
         expect(screen.queryByText(/Falhas nesta etapa: 0 de 5/)).toBeInTheDocument();
     });
@@ -135,6 +137,7 @@ describe('Fase no modo Normal', () => {
 
     it('a pista pede para tentar antes e confirma o custo', () => {
         montar('normal', { prog: { dicas: { ...dicas, tentativas: 1, proxima: { nivel: 1, rotulo: 'Dica sutil', custo: 10 } } } });
+        fireEvent.click(screen.getByRole('button', { name: 'Pista 0/3' }));
         fireEvent.click(screen.getByRole('button', { name: /Pedir pista/ }));
         expect(screen.getByText(/desconta 10 pontos/)).toBeInTheDocument();
     });
