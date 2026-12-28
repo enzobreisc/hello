@@ -88,6 +88,11 @@ export default function MesaDaEra({ mesa, saindo = false, proxima }: { mesa: Est
     const emChegada = mesa.visao.tipo === 'chegada';
     const levaAProxima = !emChegada && !!proxima;
     const rotulo = levaAProxima ? `Próxima tarefa: ${proxima.titulo}` : !emChegada ? 'Ir para o código' : mesa.eUltimoGrupo ? 'Ir para a tarefa' : 'Seguir';
+    const pularMesa = (
+        <label className="mesa-pular">
+            <input type="checkbox" checked={mesa.pular} onChange={(e) => mesa.definirPular(e.target.checked)} /> Da próxima vez, ir direto ao código
+        </label>
+    );
     const seguir = () => {
         if (saindo) return;
         mesa.seguir();
@@ -149,6 +154,7 @@ export default function MesaDaEra({ mesa, saindo = false, proxima }: { mesa: Est
             </div>
             {celular ? (
                 <div className="mesa-barra">
+                    {pularMesa}
                     <button type="button" className="mesa-seguir" onClick={seguir}>
                         {rotulo} <span aria-hidden="true">▸</span>
                     </button>
@@ -156,6 +162,7 @@ export default function MesaDaEra({ mesa, saindo = false, proxima }: { mesa: Est
             ) : (
                 <div className="mesa-controles">
                     <NomeDoJogador nome={mesa.nome} onSalvar={mesa.salvarNome} />
+                    {pularMesa}
                     <button type="button" className="mesa-seguir" onClick={seguir}>
                         {rotulo} <span aria-hidden="true">▸</span>
                     </button>

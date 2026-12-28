@@ -2,6 +2,16 @@ import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'r
 
 import { FLAGS, REGISTRADORES, Reprodutor, hex } from './reprodutor';
 import type { Traco as TracoDoServidor } from './reprodutor';
+import './apoio.css';
+
+const NOMES_DAS_FLAGS: Record<string, string> = {
+    CF: 'vai-um (carry): a conta passou do limite',
+    PF: 'paridade: quantidade par de bits 1',
+    AF: 'vai-um auxiliar (entre os 4 bits baixos)',
+    ZF: 'zero: o resultado foi 0',
+    SF: 'sinal: o resultado é negativo',
+    OF: 'estouro com sinal',
+};
 
 const VELOCIDADES = [
     { id: '1', rotulo: 'Lento', ms: 900 },
@@ -108,14 +118,14 @@ export default function Traco({ traco }: { traco: TracoDoServidor }) {
     return (
         <div className="traco" onKeyDown={teclado} role="region" aria-label="Passo a passo do programa" tabIndex={-1}>
             <div className="traco-controles" role="toolbar" aria-label="Controles do passo a passo">
-                <button type="button" onClick={() => mover(() => r.irPara(0))} disabled={r.passo === 0} aria-label="Voltar ao início">
-                    ⏮
+                <button type="button" onClick={() => mover(() => r.irPara(0))} disabled={r.passo === 0} aria-label="Voltar ao início" title="Voltar ao início">
+                    <span aria-hidden="true">⏮</span> <span className="traco-rotulo-botao">Início</span>
                 </button>
-                <button type="button" onClick={voltar} disabled={r.passo === 0} aria-label="Voltar um passo" aria-keyshortcuts="ArrowLeft">
-                    ◀
+                <button type="button" onClick={voltar} disabled={r.passo === 0} aria-label="Voltar um passo" aria-keyshortcuts="ArrowLeft" title="Voltar um passo (seta para a esquerda)">
+                    <span aria-hidden="true">◀</span> <span className="traco-rotulo-botao">Voltar</span>
                 </button>
-                <button type="button" onClick={avancar} disabled={noFim} aria-label="Avançar um passo" aria-keyshortcuts="ArrowRight">
-                    ▶
+                <button type="button" onClick={avancar} disabled={noFim} aria-label="Avançar um passo" aria-keyshortcuts="ArrowRight" title="Avançar um passo (seta para a direita)">
+                    <span aria-hidden="true">▶</span> <span className="traco-rotulo-botao">Avançar</span>
                 </button>
                 <button type="button" onClick={() => setTocando((t) => !t)} disabled={noFim && !tocando} aria-pressed={tocando}>
                     {tocando ? 'Pausar' : 'Tocar'}
@@ -183,19 +193,25 @@ export default function Traco({ traco }: { traco: TracoDoServidor }) {
                         {REGISTRADORES.map((nome) => (
                             <div key={nome} className={m.registradores.has(nome) ? 'mudou' : undefined}>
                                 <dt>{nome}</dt>
-                                <dd>{hex(r.registradores[nome] ?? 0)}</dd>
+                                <dd>
+                                    {hex(r.registradores[nome] ?? 0)}
+                                    <span className="dec" title="o mesmo valor em decimal">{r.registradores[nome] ?? 0}</span>
+                                </dd>
                             </div>
                         ))}
                     </dl>
                     <h4>Flags</h4>
                     <ul className="flags">
                         {FLAGS.map((nome) => (
-                            <li key={nome} className={`${m.flags.has(nome) ? 'mudou ' : ''}${r.flags[nome] ? 'ligada' : ''}`}>
+                            <li key={nome} className={`${m.flags.has(nome) ? 'mudou ' : ''}${r.flags[nome] ? 'ligada' : ''}`} title={`${nome}: ${NOMES_DAS_FLAGS[nome] ?? ''}`}>
                                 {nome}
                                 <span className="flag-valor">{r.flags[nome] ?? 0}</span>
                             </li>
                         ))}
                     </ul>
+                    <p className="suave flags-legenda">
+                        Flags são avisos de 0 ou 1 sobre a última conta. {FLAGS.map((nome) => `${nome} = ${NOMES_DAS_FLAGS[nome]}`).join('; ')}.
+                    </p>
                 </section>
 
                 <section aria-label="Pilha" className="traco-bloco">
@@ -206,7 +222,7 @@ export default function Traco({ traco }: { traco: TracoDoServidor }) {
                         <ol className="pilha" reversed>
                             {[...r.pilha].reverse().map((p, k) => (
                                 <li key={`${p.endereco}-${k}`}>
-                                    <span className="pilha-endereco">{hex(p.endereco)}</span> <span>{hex(p.valor)}</span>
+                                    <span className="pilha-endereco">{hex(p.endereco)}</span> <span>{hex(p.valor)}</span> <span className="dec">{p.valor}</span>
                                 </li>
                             ))}
                         </ol>

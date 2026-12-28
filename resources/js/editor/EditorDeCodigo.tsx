@@ -1,5 +1,5 @@
 import { defaultKeymap, history, historyKeymap } from '@codemirror/commands';
-import { Compartment, EditorState, RangeSetBuilder, StateEffect, StateField } from '@codemirror/state';
+import { Annotation, Compartment, EditorState, RangeSetBuilder, StateEffect, StateField } from '@codemirror/state';
 import type { Extension } from '@codemirror/state';
 import { Decoration, EditorView, GutterMarker, ViewPlugin, drawSelection, gutter, highlightSpecialChars, keymap, lineNumbers } from '@codemirror/view';
 import type { DecorationSet, ViewUpdate } from '@codemirror/view';
@@ -33,6 +33,9 @@ export interface EditorDeCodigoProps {
     /** Cada mudança desse valor devolve o foco ao editor (ex.: depois de rodar, para seguir digitando). */
     devolverFocoQuando?: unknown;
 }
+
+/** A troca de texto veio de fora (voltar ao código inicial): não é edição do jogador e não volta pelo `onChange`. */
+const deFora = Annotation.define<boolean>();
 
 const definirDestaque = StateEffect.define<number>();
 
@@ -227,7 +230,7 @@ export default function EditorDeCodigo({ valor, onChange, hl, linguagem, rotulo,
                 ...historyKeymap,
             ]),
             EditorView.updateListener.of((u) => {
-                if (u.docChanged) {
+                if (u.docChanged && !u.transactions.some((t) => t.annotation(deFora))) {
                     const texto = u.state.doc.toString();
                     retorno.current.onChange(retorno.current.emMoldura ? emoldurar(texto, retorno.current.arquivo) : texto);
                 }
@@ -270,7 +273,7 @@ export default function EditorDeCodigo({ valor, onChange, hl, linguagem, rotulo,
     useEffect(() => {
         const v = visao.current;
         if (v && v.state.doc.toString() !== aberto.texto) {
-            v.dispatch({ changes: { from: 0, to: v.state.doc.length, insert: aberto.texto } });
+            v.dispatch({ changes: { from: 0, to: v.state.doc.length, insert: aberto.texto }, annotations: deFora.of(true) });
         }
     }, [valor]);
 

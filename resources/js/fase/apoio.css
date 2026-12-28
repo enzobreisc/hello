@@ -88,3 +88,61 @@
 .guia-secao > div {
     padding: 6px 4px 10px;
 }
+
+/* Simulador: decimal ao lado do hexadecimal, legenda das flags e colunas que não cortam DX/SP. */
+.dec {
+    margin-left: 6px;
+    font-size: 0.85em;
+    opacity: 0.85;
+}
+
+.dec::before {
+    content: '= ';
+}
+
+.traco .registradores {
+    grid-template-columns: repeat(auto-fill, minmax(11.5em, 1fr));
+}
+
+.traco .registradores div {
+    min-width: 0;
+    flex-wrap: wrap;
+}
+
+.traco .registradores dd {
+    overflow-wrap: anywhere;
+}
+
+.flags-legenda {
+    margin: 8px 0 0;
+    font-size: 0.85em;
+    line-height: 1.4;
+}
+
+.traco-controles button {
+    min-height: 44px;
+}
+
+.traco-rotulo-botao {
+    font-size: 0.85em;
+}
+
+@media (max-width: 899.98px) {
+    .traco-rotulo-botao {
+        display: none;
+    }
+}
+
+/*
+ * O aviso "esta etapa já começou" ficava aberto o tempo todo, por cima dos botões do editor. Agora só aparece quando
+ * o jogador aponta ou foca o seletor de modo (o leitor de tela continua ouvindo, por aria-describedby).
+ */
+.casca-topo .barra-modo .barra-modo-aviso {
+    display: none;
+}
+
+.casca-topo .barra-modo:hover .barra-modo-aviso,
+.casca-topo .barra-modo:focus-within .barra-modo-aviso {
+    display: block;
+    z-index: 30;
+}

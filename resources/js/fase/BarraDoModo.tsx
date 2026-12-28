@@ -29,7 +29,7 @@ export default function BarraDoModo({ jogo, compacta = false }: { jogo: Jogo; /*
     return (
         <div className={compacta ? 'barra-modo barra-modo-compacta' : 'barra-modo'}>
             <SeloDoModo modo={tarefaFeita ? (jogo.progressoDe(jogo.tarefa.id).modo ?? jogo.modo) : jogo.modo} />
-            <label className="barra-modo-troca">
+            <label className="barra-modo-troca" title={travado ? 'Esta etapa já começou: vença a etapa para trocar de modo.' : undefined}>
                 <span className="suave">Trocar de modo</span>
                 <select value={valor} onChange={(e) => void jogo.trocarModo(e.target.value as ModoDeJogo)} disabled={travado || jogo.enviando} aria-describedby={travado || jogo.modoErro ? idAjuda : undefined}>
                     {MODOS.map((m) => (

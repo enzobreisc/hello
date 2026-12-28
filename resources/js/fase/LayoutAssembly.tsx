@@ -23,7 +23,9 @@ function RegistradoresDoPrograma({ traco }: { traco: TracoDoServidor | null }) {
                 {REGISTRADORES.map((nome) => (
                     <div key={nome}>
                         <dt>{nome}</dt>
-                        <dd>{hex(traco.final?.registradores[nome] ?? 0)}</dd>
+                        <dd>
+                            {hex(traco.final?.registradores[nome] ?? 0)} <span className="dec">{traco.final?.registradores[nome] ?? 0}</span>
+                        </dd>
                     </div>
                 ))}
             </dl>
@@ -64,9 +66,12 @@ export default function LayoutAssembly(props: PropsDoLayout) {
                 {
                     id: 'passo-a-passo',
                     rotulo: 'Passo a passo',
-                    desabilitada: traco === null,
-                    dica: 'Execute o programa para ver o passo a passo',
-                    conteudo: traco !== null && <Traco traco={traco} />,
+                    // Sempre aberta: antes da primeira execução ela explica por que ainda está vazia, em vez de parecer quebrada.
+                    conteudo: traco !== null ? (
+                        <Traco traco={traco} />
+                    ) : (
+                        <p className="casca-vazio">O passo a passo mostra, instrução por instrução, o que o seu programa fez. Ele só existe depois da primeira execução: volte ao código e use “Montar e executar”.</p>
+                    ),
                 },
             ]}
             abasDoConsole={[

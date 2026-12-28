@@ -4,6 +4,7 @@ import { eraDaFase, personalizar } from '../../canais/conversa';
 import type { MensagemDeTarefa } from '../../canais/tipos';
 import type { RespostaDaTentativa } from '../../tipos';
 import { guardarNome, guardarResposta, marcarLidas } from './api';
+import { guardarPularMesa, lerPularMesa } from './preferencia';
 import type { GrupoDeChegada, MesaDoServidor } from './tipos';
 
 export const NOME_PADRAO = 'Dev';
@@ -49,10 +50,13 @@ export function useMesa(mesa: MesaDoServidor | null, fase: number, tarefaId: str
     const [nome, setNomeEstado] = useState(() => mesa?.nome ?? nomeDoPerfil ?? NOME_PADRAO);
 
     const lista = porTarefa[tarefaId] ?? [];
+    // "Ir direto ao código": a mesa não abre sozinha; o que chegou continua na conversa, com o selo de não lidas.
+    const [pular, setPularEstado] = useState(lerPularMesa);
 
     // Onde a mesa começa: na chegada (abertura ou ponte) se ainda há o que ler; senão, na demanda nova da tarefa.
     const [inicio] = useState(() => {
         const l = new Set(mesa?.lidas ?? []);
+        if (pular) return { visao: { tipo: 'tarefa' } as Visao, aberta: false, ativaId: null as string | null, novaId: null as string | null };
         const g = (mesa?.chegada ?? []).findIndex((x) => primeiraNaoLida(x.mensagens, l));
         if (g >= 0) {
             const m = primeiraNaoLida(mesa!.chegada![g].mensagens, l)!;
@@ -67,7 +71,7 @@ export function useMesa(mesa: MesaDoServidor | null, fase: number, tarefaId: str
     const [ativaId, setAtivaId] = useState<string | null>(inicio.ativaId);
     const [novaId, setNovaId] = useState<string | null>(inicio.novaId);
     const [avisoId, setAvisoId] = useState<string | null>(() => {
-        if (inicio.aberta) return null;
+        if (inicio.aberta || pular) return null;
         const nao = primeiraNaoLida([...(mesa?.tarefas[tarefaId] ?? [])].reverse(), new Set(mesa?.lidas ?? []));
         return nao?.id ?? null;
     });
@@ -105,7 +109,7 @@ export function useMesa(mesa: MesaDoServidor | null, fase: number, tarefaId: str
         const l = porTarefa[tarefaId] ?? [];
         const d = demandaDe(l);
         setVisao({ tipo: 'tarefa' });
-        if (d && !lidas.has(d.id)) {
+        if (d && !lidas.has(d.id) && !pular) {
             setAtivaId(d.id);
             setNovaId(d.id);
             setAberta(true);
@@ -114,7 +118,7 @@ export function useMesa(mesa: MesaDoServidor | null, fase: number, tarefaId: str
             setAberta(false);
             setAtivaId(null);
             const nao = primeiraNaoLida([...l].reverse(), lidas);
-            setAvisoId(nao?.id ?? null);
+            setAvisoId(pular ? null : (nao?.id ?? null));
         }
         // Só reage à troca de tarefa.
         // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -259,6 +263,11 @@ export function useMesa(mesa: MesaDoServidor | null, fase: number, tarefaId: str
         aviso,
         eUltimoGrupo: visao.tipo !== 'chegada' || visao.i >= grupos.length - 1,
         dispensarAviso: () => setAvisoId(null),
+        pular,
+        definirPular: (valor: boolean) => {
+            guardarPularMesa(valor);
+            setPularEstado(valor);
+        },
         abrir,
         abrirMesa,
         fecharMesa,

@@ -67,6 +67,14 @@ describe('EditorDeCodigo em Assembly', () => {
         expect(container.querySelector('.cm-marca-de-erro')).not.toBeNull();
     });
 
+    it('texto que vem de fora (voltar ao código inicial) entra no editor sem voltar pelo onChange', () => {
+        const { onChange, rerender, container } = montarAsm();
+        const outro = ['A>EDLIN HELLO.ASM', '*L', '       1:*NOP', '*E', 'A>_'].join('\n');
+        rerender(<EditorDeCodigo valor={outro} onChange={onChange} hl={-1} linguagem="asm" rotulo="Código" />);
+        expect(container.querySelector('.cm-content')?.textContent).toBe('NOP');
+        expect(onChange).not.toHaveBeenCalled();
+    });
+
     it('devolve o foco ao editor quando o resultado chega', () => {
         const { container, rerender } = montarAsm({ devolverFocoQuando: null });
         expect(document.activeElement).not.toBe(container.querySelector('.cm-content'));
