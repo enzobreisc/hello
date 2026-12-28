@@ -2,6 +2,7 @@
 
 namespace App\Montador;
 
+use App\Correcao\CodigoIncompleto;
 use App\Correcao\CorretorComExemplo;
 use App\Correcao\CorretorRestringivel;
 use App\Correcao\ResultadoDeTeste;
@@ -37,6 +38,7 @@ final class CorretorAssembly implements CorretorComExemplo, CorretorRestringivel
     public function corrigir(Tentativa $tentativa, Tarefa $tarefa): array
     {
         $testes = $this->testesDaTarefa($tarefa);
+        $this->exigirSemLacunas($tentativa->codigo);
 
         try {
             $programa = Parser::analisar(self::limpar($tentativa->codigo));
@@ -73,6 +75,33 @@ final class CorretorAssembly implements CorretorComExemplo, CorretorRestringivel
         }
 
         return $resultados;
+    }
+
+    /**
+     * Lacuna `____` ainda no código: uma mensagem só, na primeira linha dela, e nenhum teste roda.
+     * Só conta o que é código (comentário e texto entre aspas ficam de fora, pois o Lexer já os separa).
+     */
+    private function exigirSemLacunas(string $codigo): void
+    {
+        try {
+            $linhas = Lexer::analisar(self::limpar($codigo));
+        } catch (ErroDoMontador) {
+            return; // o erro de verdade aparece na montagem, com a linha dele
+        }
+
+        $comLacuna = [];
+        foreach ($linhas as $linha) {
+            foreach ($linha->tokens as $token) {
+                if ($token->tipo === 'id' && preg_match('/^_{3,}$/', (string) $token->valor) === 1) {
+                    $comLacuna[] = $linha->numero;
+                    break;
+                }
+            }
+        }
+
+        if ($comLacuna !== []) {
+            throw CodigoIncompleto::nasLinhas($comLacuna);
+        }
     }
 
     /** @return array<string, mixed> o traço do código do jogador nos dados dele, registradores em 0 */

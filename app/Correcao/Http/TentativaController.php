@@ -3,6 +3,7 @@
 namespace App\Correcao\Http;
 
 use App\BancoDescartavel\BancoDescartavelIndisponivel;
+use App\Correcao\CodigoIncompleto;
 use App\Correcao\CorretorComExemplo;
 use App\Correcao\CorrigirTentativa;
 use App\Correcao\Navegador\CorretorDoNavegador;
@@ -122,6 +123,15 @@ class TentativaController
         if ($tentativa->wasRecentlyCreated) {
             try {
                 CorrigirTentativa::dispatchSync($tentativa);
+            } catch (CodigoIncompleto $e) {
+                // Lacuna ____ sem preencher: nenhum teste rodou, então nada é gravado nem conta como falha ou tentativa.
+                $tentativa->resultados()->delete();
+                $tentativa->delete();
+
+                return response()->json([
+                    'situacao' => 'incompleto',
+                    'mensagem' => $e->getMessage().' Preencha as lacunas e execute de novo: esta tentativa não foi contada.',
+                ], 422);
             } catch (BancoDescartavelIndisponivel $e) {
                 // O banco de correção está fora do ar: a tentativa não foi corrigida, então não fica registrada
                 // (o jogador reenvia com a mesma chave ou outra, sem perder nada) e a tela mostra o aviso (503).

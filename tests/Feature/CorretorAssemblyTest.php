@@ -146,3 +146,36 @@ it('um erro de montagem só com os dados de um teste não revela esses dados', f
         ->and($corpo)->not->toMatch('/\d{3,}/')
         ->and($corpo)->not->toContain('40000');
 });
+
+it('lacuna ____ sem preencher dá UMA mensagem com a linha, não roda os testes e não conta como tentativa', function () {
+    $this->post('/visitante');
+    $codigo = "; Que instrução zera um registrador? ____\nDADOS SEGMENT\nDADOS ENDS\nCODIGO SEGMENT\nINICIO: ____ AX, AX\nCODIGO ENDS\n END INICIO";
+
+    $r = enviar($this, 'asm-1', $codigo);
+
+    $r->assertStatus(422);
+    expect($r->json('situacao'))->toBe('incompleto')
+        ->and($r->json('mensagem'))->toStartWith('Linha 5: falta preencher ____.')
+        ->and(substr_count($r->json('mensagem'), 'falta preencher'))->toBe(1)
+        ->and($r->json('mensagem'))->not->toContain('MOV, XCHG')
+        ->and(Tentativa::count())->toBe(0);
+});
+
+it('lacunas em várias linhas saem numa mensagem só, usando a numeração da moldura do editor', function () {
+    $this->post('/visitante');
+    $codigo = "A>EDLIN HELLO.ASM\n*L\n   10:*DADOS SEGMENT\n   11:*DADOS ENDS\n   12:*CODIGO SEGMENT\n   13:*INICIO: ____ AX, ____\n   14:*    ____ AX, 1\n   15:*CODIGO ENDS\n   16:* END INICIO\n*E";
+
+    $r = enviar($this, 'asm-1', $codigo);
+
+    expect($r->status())->toBe(422)
+        ->and($r->json('mensagem'))->toStartWith('Linhas 13 e 14: faltam preencher os ____.');
+});
+
+it('a lacuna não conta como falha: o limite do Difícil e a etapa seguem intactos', function () {
+    $this->post('/visitante');
+
+    enviar($this, 'asm-1', "INICIO: ____ AX, AX\n", 'a')->assertStatus(422);
+    enviar($this, 'asm-1', "INICIO: ____ AX, AX\n", 'b')->assertStatus(422);
+
+    expect(Tentativa::count())->toBe(0);
+});
