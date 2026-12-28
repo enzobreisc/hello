@@ -8,6 +8,7 @@ use App\Correcao\CorretorComExemplo;
 use App\Correcao\CorrigirTentativa;
 use App\Correcao\Navegador\CorretorDoNavegador;
 use App\Correcao\Navegador\SeloDoNavegador;
+use App\Correcao\PistaPorEtapa;
 use App\Correcao\RegistroDeCorretores;
 use App\Correcao\SituacaoDaTentativa;
 use App\Correcao\Tentativa;
@@ -166,8 +167,9 @@ class TentativaController
 
         $fase = $catalogo->fase($definicao->fase);
         $total = count($definicao->etapas);
-        // A etapa em que o jogador estava ao enviar, ou a que este envio abriu (a que ele já venceu mais uma): as seguintes ficam bloqueadas.
-        $visivel = max((int) $tentativa->etapa, min($total, $etapa + 1));
+        // A etapa em que o jogador estava ao enviar, ou a última que este envio venceu: as seguintes ficam bloqueadas
+        // (só a contagem), em vez de aparecerem como testes reprovados antes de ele chegar nelas (R2-1).
+        $visivel = max((int) $tentativa->etapa, min($total, $etapa));
         $proximaEtapa = $definicao->etapas[$etapa] ?? null;
         $aprovada = $tentativa->situacao === SituacaoDaTentativa::Aprovada;
 
@@ -176,6 +178,8 @@ class TentativaController
         $conteudo = $conteudos->tarefa($definicao->id);
         $lista = $resultados->map(fn ($r) => ['nome' => $r->nome, 'passou' => (bool) $r->passou, 'mensagem' => $r->mensagem])->all();
         $depois = $progresso->daTarefa($jogadorId, $definicao, $preferencia);
+        // As pistas liberadas saem recortadas até a etapa do jogador: o texto das etapas seguintes não vai ao navegador.
+        $depois['dicas']['liberadas'] = PistaPorEtapa::recortarLiberadas((array) $depois['dicas']['liberadas'], (int) $depois['etapa'], $total, $aprovada || (bool) $depois['concluida']);
         $linha = Progresso::where('jogador_id', $jogadorId)->where('tarefa', $definicao->id)->whereNotNull('concluida_em')->first();
 
         return response()->json([

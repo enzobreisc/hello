@@ -275,10 +275,10 @@ it('Normal: nome, passou e a mensagem do corretor, sem explicação extra', func
     semSegredos($r->getContent(), 'resposta do Normal');
 });
 
-it('Difícil: só passou ou falhou, sem nome nem mensagem', function () {
+it('Difícil: só passou ou falhou e a categoria do erro, sem nome nem a mensagem', function () {
     jogadorNoModo(Modo::Dificil);
     $r = enviarNoModo()->assertCreated();
-    expect($r->json('resultados.0'))->toBe(['nome' => 'Teste 1', 'passou' => false, 'mensagem' => null])
+    expect($r->json('resultados.0'))->toBe(['nome' => 'Teste 1', 'passou' => false, 'mensagem' => 'resultado diferente do esperado'])
         ->and($r->json('resultados'))->not->toHaveCount(9) // as etapas futuras ficam bloqueadas
         ->and($r->json('etapas_bloqueadas'))->not->toBeEmpty();
     expect(collect($r->json('resultados'))->pluck('nome')->all())->each->toMatch('/^Teste \d$/');
@@ -600,4 +600,36 @@ it('a tentativa com cache de pistas antigo não quebra a página (uso de Cache n
     jogadorNoModo(Modo::Normal);
     Cache::forever('pistas:1:asm-1', 3);
     expect(estadoDe()['dicas']['liberadas'])->toBe([]);
+});
+
+it('as pistas liberadas saem do servidor recortadas até a etapa do jogador, e a "quase a resposta" fica retida', function () {
+    jogadorNoModo(Modo::Facil);
+    $this->postJson('/tarefas/asm-1/pistas')->assertCreated();
+    $this->postJson('/tarefas/asm-1/pistas')->assertCreated();
+    $this->postJson('/tarefas/asm-1/pistas')->assertCreated();
+
+    $r = enviarNoModo()->assertCreated();
+    $pistas = collect($r->json('estado.dicas.liberadas'))->keyBy('nivel');
+
+    expect($pistas)->toHaveCount(3)
+        ->and($pistas[2]['texto'])->toContain('Etapa 1:')->not->toContain('Etapa 2:')->not->toContain('Etapa 3:')
+        ->and($pistas[3]['retida'])->toBeTrue()
+        ->and($pistas[3]['texto'])->not->toContain('XOR AX, AX')->not->toContain('JCXZ')
+        ->and($pistas[1]['retida'])->toBeFalse();
+    $solucao = app(CatalogoDeTarefas::class)->tarefa('asm-1')->extras['pistas'];
+    expect($r->getContent())->not->toContain(substr($solucao['quase'], 0, 40));
+});
+
+it('depois de vencer a etapa 2, a resposta traz só os testes das etapas 1 e 2 e a etapa 3 vem como bloqueada (R2-1)', function () {
+    jogadorNoModo(Modo::Facil);
+    CorretorDeModoTeste::$etapasQuePassam = 2;
+
+    $r = enviarNoModo()->assertCreated();
+
+    expect($r->json('etapas_concluidas'))->toBe(2)
+        ->and($r->json('resultados'))->toHaveCount(6)
+        ->and(collect($r->json('resultados'))->every(fn ($t) => $t['passou']))->toBeTrue()
+        ->and($r->json('etapas_bloqueadas'))->toBe([['n' => 3, 'testes' => 3]])
+        // Nada de explicação de erro (a da etapa 1, por exemplo) colada num teste da etapa que ainda nem abriu.
+        ->and(collect($r->json('resultados'))->pluck('didatico')->filter()->all())->toBe([]);
 });

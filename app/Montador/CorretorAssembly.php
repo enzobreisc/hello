@@ -18,6 +18,12 @@ use Throwable;
  */
 final class CorretorAssembly implements CorretorComExemplo, CorretorRestringivel
 {
+    /**
+     * Os testes que rodam o exemplo do enunciado (os mesmos dados que o jogador vê no código inicial): só neles a
+     * mensagem diz "obtido x esperado". Nos demais testes, que usam dados escondidos, só o que falhou.
+     */
+    private const EXEMPLOS_DO_ENUNCIADO = ['asm-1-e1-t1', 'asm-2-e1-t1', 'asm-3-e1-t1', 'asm-4-e1-t1', 'asm-5-e1-t1'];
+
     private ?Restricoes $restricoes = null;
 
     public function comRestricoes(Restricoes $restricoes): static
@@ -64,7 +70,11 @@ final class CorretorAssembly implements CorretorComExemplo, CorretorRestringivel
                 $caso($bancada);
                 $resultados[] = new ResultadoDeTeste($teste['nome'], true);
             } catch (TesteFalhou $f) {
-                $resultados[] = new ResultadoDeTeste($teste['nome'], false, $f->getMessage());
+                $mensagem = $f->getMessage();
+                if ($f->exemplo !== null && in_array($teste['id'], self::EXEMPLOS_DO_ENUNCIADO, true)) {
+                    $mensagem .= ' No exemplo do enunciado: '.$f->exemplo.'.';
+                }
+                $resultados[] = new ResultadoDeTeste($teste['nome'], false, $mensagem);
             } catch (ErroDoMontador) {
                 // Mensagens do montador podem citar os dados que o teste trocou: aqui só uma frase genérica.
                 $resultados[] = new ResultadoDeTeste($teste['nome'], false, 'O programa não pôde ser testado com os dados deste teste.');
