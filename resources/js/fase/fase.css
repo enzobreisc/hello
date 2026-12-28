@@ -1071,73 +1071,39 @@
     border: 1px solid var(--ep-painel-borda);
 }
 
-/* ---------- 2026: a frota de agentes ---------- */
+/* ---------- 2026: o que a casca (casca/casca.css) não cobre ---------- */
 
 .fase-ia {
-    display: flex;
-    flex-direction: column;
-    height: 100vh;
-    min-height: 0;
     --ep-ok: #5cd68a;
     --ep-erro: #ff8a7a;
     --ep-alerta: #ffb23e;
 }
 
-.fase-ia .ia-topo {
+.fase-ia .ia-frota {
     display: flex;
-    align-items: center;
+    flex-direction: column;
     gap: 12px;
-    min-height: 48px;
-    padding: 0 20px;
-    border-bottom: 1px solid var(--ep-linha);
+    padding-top: 12px;
+    border-top: 1px solid var(--c-linha);
 }
 
-.fase-ia .ia-relogio {
-    margin-left: auto;
-}
-
-.fase-ia .ia-tarefas {
-    border-bottom: 1px solid var(--ep-linha);
-    padding: 8px 14px;
-}
-
-.fase-ia .ia-tarefas .tarefas {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 8px;
-}
-
-.fase-ia .tarefa {
-    border-radius: 8px;
-    min-height: 48px;
-}
-
-.fase-ia .ia-corpo {
-    flex: 1;
-    min-height: 0;
-    display: grid;
-    grid-template-columns: 230px minmax(0, 1fr) minmax(0, 1.1fr);
-}
-
-.fase-ia .ia-agentes {
-    border-right: 1px solid var(--ep-linha);
-    padding: 16px 20px;
-    overflow: auto;
-}
-
-.fase-ia .ia-agentes ul {
+.fase-ia .ia-frota ul {
     list-style: none;
     margin: 0;
     padding: 0;
     display: flex;
     flex-direction: column;
-    gap: 22px;
+    gap: 14px;
 }
 
-.fase-ia .ia-agentes li {
+.fase-ia .ia-frota li {
     display: flex;
     flex-direction: column;
     gap: 2px;
+}
+
+.fase-ia .ia-relogio {
+    margin: 0;
 }
 
 .fase-ia .agente-nome {
@@ -1153,30 +1119,7 @@
 
 .fase-ia .agente-branch {
     font: 400 13px var(--ep-fonte-codigo);
-}
-
-.fase-ia .ia-terminal,
-.fase-ia .ia-alteracoes {
-    display: flex;
-    flex-direction: column;
-    min-height: 0;
-    min-width: 0;
-    border-right: 1px solid var(--ep-linha);
-}
-
-.fase-ia .ia-terminal {
-    background: var(--ep-terminal);
-}
-
-.fase-ia .painel-titulo {
-    font-size: 15px;
-    padding: 12px 16px;
-    border-bottom: 1px solid var(--ep-linha);
-}
-
-.fase-ia .painel-corpo {
-    flex: 1;
-    padding: 12px 16px;
+    overflow-wrap: anywhere;
 }
 
 .fase-ia .terminal-texto {
@@ -1185,38 +1128,8 @@
     white-space: pre-wrap;
 }
 
-.fase-ia .ia-editor {
-    flex: 1;
-    min-height: 140px;
-    overflow: hidden;
-    padding: 6px 0;
-}
-
-.fase-ia .ia-rodape {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    max-height: 58%;
-    min-height: 0;
-    padding: 14px 16px;
-    border-top: 1px solid var(--ep-linha);
-}
-
-.fase-ia .ia-rodape-texto {
-    font-size: 17px;
-}
-
-.fase-ia .acoes {
-    flex-direction: row;
-    flex-wrap: wrap;
-}
-
-.fase-ia .botao-era {
-    border-radius: 8px;
-}
-
-.fase-ia .empurra {
-    margin-left: auto;
+.fase-ia .execucao:first-child {
+    margin-top: 0;
 }
 
 .fase-ia .execucao {
@@ -1298,8 +1211,7 @@
 /* ---------- até 1024 px: tudo em uma coluna, a página rola ---------- */
 
 @media (max-width: 1100px) {
-    .fase-sql,
-    .fase-ia {
+    .fase-sql {
         height: auto;
         min-height: 100vh;
     }
@@ -1332,28 +1244,6 @@
         min-height: 240px;
     }
 
-    .fase-ia .ia-corpo {
-        grid-template-columns: minmax(0, 1fr);
-    }
-
-    .fase-ia .ia-agentes ul {
-        flex-direction: row;
-        flex-wrap: wrap;
-        gap: 18px 28px;
-    }
-
-    .fase-ia .ia-terminal {
-        min-height: 260px;
-    }
-
-    .fase-ia .ia-alteracoes {
-        min-height: 560px;
-    }
-
-    .fase-ia .ia-tarefas .tarefas {
-        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-    }
-
     .fase-ia .doc {
         width: min(560px, 100vw);
     }
@@ -1372,7 +1262,6 @@
 .fase .caderno-meio,
 .fase .janela-corpo,
 .fase .painel-corpo,
-.fase .ia-rodape-texto,
 .fase .resultados-resumo {
     position: relative;
 }
@@ -1386,12 +1275,6 @@
 .fase .aviso-topo .aviso {
     background-color: var(--ep-painel, var(--ep-fundo));
     background-image: linear-gradient(color-mix(in srgb, currentColor 10%, transparent), color-mix(in srgb, currentColor 10%, transparent));
-}
-
-@media (max-width: 1100px) {
-    .fase-ia .ia-rodape {
-        max-height: none;
-    }
 }
 
 /* ---- Modos de dificuldade: selo, seletor, guia, passos, erros explicados, resumo. Só cores e medidas já existentes. */

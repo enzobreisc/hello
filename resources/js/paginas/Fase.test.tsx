@@ -225,7 +225,7 @@ describe('Página da fase (IA): a partida do agente', () => {
         tarefas: [1, 2, 3, 4, 5].map((n) => tarefa(n, { id: `md-${n}`, fase: 6, tela: { hora: '17:40', tok: '8.700', ags: [] } })),
     };
 
-    it('o painel do terminal pede a partida real e mostra os passos e o aviso de gravação', async () => {
+    it('a aba Execução do agente pede a partida real e mostra os passos; o aviso de gravação vai para a aba Cota', async () => {
         const eventos = [
             ['inicio', { origem: 'gravada', modelo: 'm', cenario: 'incidente-login', passos_max: 6, gravado_em: '2026-12-22' }],
             ['aviso', { codigo: 'sem_chave', mensagem: 'Sem chave neste servidor. Você está vendo uma execução gravada.' }],
@@ -239,9 +239,15 @@ describe('Página da fase (IA): a partida do agente', () => {
         vi.stubGlobal('matchMedia', (c: string) => ({ matches: true, media: c, addEventListener: () => undefined, removeEventListener: () => undefined }));
 
         render(<Fase fase={faseIa} progresso={progresso(0)} limites={{ tentativas_por_minuto: 30 }} proxima="/final" />);
-        fireEvent.click(screen.getByRole('button', { name: 'Ver o agente trabalhar' }));
+        fireEvent.click(screen.getByRole('tab', { name: 'Execução do agente', hidden: true }));
+        fireEvent.click(screen.getByRole('button', { name: 'Ver o agente trabalhar', hidden: true }));
 
+        expect(await screen.findByText('listar_arquivos')).toBeInTheDocument();
+        expect(screen.queryByText(/Você está vendo uma execução gravada/)).toBeNull();
+        fireEvent.click(screen.getByRole('tab', { name: /^Cota/, hidden: true }));
         expect(await screen.findByText(/Você está vendo uma execução gravada/)).toBeInTheDocument();
+        // A partida sobrevive à troca de aba.
+        fireEvent.click(screen.getByRole('tab', { name: 'Execução do agente', hidden: true }));
         expect(await screen.findByText('listar_arquivos')).toBeInTheDocument();
         expect(espiao.mock.calls[0][0]).toBe('/agentes/partida');
         vi.unstubAllGlobals();
