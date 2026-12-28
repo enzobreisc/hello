@@ -11,6 +11,8 @@ RUN npm ci
 COPY vite.config.ts tsconfig.json ./
 COPY resources ./resources
 COPY public ./public
+COPY design ./design
+COPY docs ./docs
 # build:producao confere o sha256 do PHP em WebAssembly contra public/wasm/php/MANIFESTO.json e depois roda o Vite.
 RUN npm run build:producao
 
