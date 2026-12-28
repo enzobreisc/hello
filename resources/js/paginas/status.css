@@ -282,3 +282,34 @@
         text-align: left;
     }
 }
+
+/* ---------- moldura: rolagem da tabela, alvos e carimbo das bolinhas ---------- */
+
+.tabela-rolavel:focus-visible {
+    outline: 3px solid var(--destaque);
+    outline-offset: 3px;
+}
+
+.tabela-rolavel .tabela-status {
+    min-width: 520px;
+}
+
+/* Bolinha do serviço: carimba ao entrar (só transform; o estado já está no texto ao lado). */
+.bolinha {
+    animation: carimbo-bolinha 300ms ease-out;
+}
+
+@keyframes carimbo-bolinha {
+    from {
+        transform: scale(0.4);
+    }
+    to {
+        transform: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bolinha {
+        animation: none;
+    }
+}

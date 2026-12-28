@@ -361,3 +361,58 @@ body:has(.moldura) {
         padding: 24px 20px;
     }
 }
+
+/* ---------- moldura: contraste, alvos de toque e entrada discreta ----------
+   Escopado às telas da moldura (início, conta, ranking, perfil, status, modo): as épocas usam o mesmo Layout
+   e não devem mudar. */
+
+/* Borda do campo com 3:1 sobre o fundo (WCAG 1.4.11). A linha #343846 fica em 1,6:1; esta cinza fica em 4,8:1. */
+.campo input:not([type]),
+.campo input[type='text'],
+.campo input[type='email'],
+.campo input[type='password'] {
+    border-color: #7a8094;
+}
+
+/* Alvos de toque de 44 px: o "mostrar senha" e os links de texto do rodapé. */
+.mostrar {
+    min-height: 44px;
+}
+
+.conta-rodape a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+}
+
+/* Quebra nomes e e-mails longos em vez de estourar a largura de 390 px. */
+main :is(p, td, dd, h1, h2) {
+    overflow-wrap: anywhere;
+}
+
+/* Entrada: a tela desliza 8 px para o lugar. Só transform, sem opacidade: nada começa invisível. */
+@keyframes entrar-moldura {
+    from {
+        transform: translateY(8px);
+    }
+    to {
+        transform: none;
+    }
+}
+
+main > :is(.conta, .placar, .status, .inicio, .modo-proximo, .modo-escolha) {
+    animation: entrar-moldura 360ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    main > :is(.conta, .placar, .status, .inicio, .modo-proximo, .modo-escolha) {
+        animation: none;
+    }
+}
+
+/* A marca do topo é um link: 44 px de altura, como os outros controles. */
+.topo .marca {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+}

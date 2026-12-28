@@ -123,7 +123,7 @@ export default function Status({
                                     Nenhuma correção nesta janela ainda.
                                 </p>
                             )}
-                            <div className="tabela-rolavel">
+                            <div className="tabela-rolavel" role="region" aria-label="Tempo de correção e falhas por fase" tabIndex={0}>
                                 <table className="tabela-status">
                                     <caption className="visualmente-oculto">
                                         Tempo de correção e falhas por fase
