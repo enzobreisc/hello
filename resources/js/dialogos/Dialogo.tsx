@@ -5,6 +5,7 @@ import { VisualmenteOculto } from '../componentes';
 import BotaoSom from '../cutscenes/comum/BotaoSom';
 import { ContextoDaConversa, type Conversa, type PontoNaTela, type Projecao } from '../cutscenes/comum/conversa';
 import CartaoQuemFoi from './CartaoQuemFoi';
+import { dicasDoRoteiro, dicasDoTexto } from './dicas';
 import './dialogo.css';
 import { caminhoDaCena, enquadrar } from './enquadramento';
 import Retrato from './retratos/Retrato';
@@ -270,6 +271,8 @@ function DialogoAtivo({
     const paridade = estado.historico.length % 2 === 0 ? 'a' : 'b';
     const historico = historicoDeFalas(roteiro, nos, estado);
 
+    // Dicas de jargão do roteiro (só os termos que a fala usa de fato).
+    const dicas = dicasDoTexto(no.texto, dicasDoRoteiro(roteiro.id));
     const textoParaLeitor = [nome, no.acao, no.texto].filter(Boolean).join('. ').replace(/\.\. /g, '. ');
     const textoDoBotao = !maquina.completo ? 'Mostrar tudo' : ultimo ? rotuloFinal : 'Continuar';
 
@@ -301,6 +304,13 @@ function DialogoAtivo({
             <p className="dialogo-texto" data-testid="dialogo-texto" aria-hidden="true">
                 {maquina.visivel}
             </p>
+            {maquina.completo && dicas.length > 0 ? (
+                <ul className="dialogo-dicas" aria-label="Dicas de termos">
+                    {dicas.map((dica) => (
+                        <li key={dica}>{dica}</li>
+                    ))}
+                </ul>
+            ) : null}
             <VisualmenteOculto role="status">{textoParaLeitor}</VisualmenteOculto>
         </>
     );

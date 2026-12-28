@@ -393,3 +393,24 @@ describe('dono único dos efeitos de tela', () => {
         expect(screen.getAllByRole('button', { name: /^Som:/ })).toHaveLength(1);
     });
 });
+
+describe('dicas de jargão', () => {
+    const comTexto = (texto: string) => {
+        const base = roteiroDeExemplo();
+        return { ...base, id: 'abertura', nos: base.nos.map((n) => (n.id === 's1' ? { ...n, texto } : n)) };
+    };
+
+    it('a fala com CX mostra a dica depois de digitada, e a fala sem termo não mostra lista', () => {
+        montar({ roteiro: comTexto('SE CX FOR ZERO, REPETE!!') });
+        expect(screen.queryByRole('list', { name: 'Dicas de termos' })).not.toBeInTheDocument();
+        tocar(MS_POR_LETRA * 40);
+        expect(screen.getByRole('list', { name: 'Dicas de termos' })).toHaveTextContent('CX é o contador');
+    });
+
+    it('fora da abertura, o mesmo texto não ganha dicas', () => {
+        const base = roteiroDeExemplo();
+        montar({ roteiro: { ...base, id: 'c-1', nos: base.nos.map((n) => (n.id === 's1' ? { ...n, texto: 'SE CX FOR ZERO' } : n)) } });
+        tocar(MS_POR_LETRA * 40);
+        expect(screen.queryByRole('list', { name: 'Dicas de termos' })).not.toBeInTheDocument();
+    });
+});

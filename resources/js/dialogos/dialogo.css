@@ -144,6 +144,20 @@
     line-height: 1.4;
 }
 
+/* dica de jargão: uma linha por termo, pequena, abaixo da fala */
+.dialogo-dicas {
+    margin: 8px 0 0;
+    padding: 0;
+    list-style: none;
+    color: var(--d-suave);
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.dialogo-dicas li + li {
+    margin-top: 2px;
+}
+
 .dialogo-acao {
     margin: 0 0 6px;
     color: var(--d-suave);
