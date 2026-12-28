@@ -229,6 +229,7 @@ html.casca-ativa body {
 .fase.casca[data-epoca='2000'] .casca-confirma,
 .fase.casca[data-epoca='2000'] .casca-executar-fixo .casca-executar {
     border-radius: 0;
+}
 
 /* 2005: o cliente de banco. Azul de janela, a barra da cor do título e o laranja do Executar. */
 .fase.casca[data-epoca='2005'] {
@@ -252,6 +253,7 @@ html.casca-ativa body {
     --c-executar-bg: var(--ep-acao-bg);
     --c-executar-fg: var(--ep-acao-fg);
     --c-atual: var(--ep-aba-destaque);
+}
 
 /* 2026: a frota de agentes, em grafite com âmbar (o terminal da época é a tela do editor). */
 .fase.casca[data-epoca='2026'] {
