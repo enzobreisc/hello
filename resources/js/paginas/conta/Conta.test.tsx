@@ -64,7 +64,7 @@ describe('Criar conta', () => {
     it('"Mostrar senha" troca o tipo do campo', () => {
         render(<Criar visitante={false} />);
         expect(screen.getByLabelText('Senha')).toHaveAttribute('type', 'password');
-        fireEvent.click(screen.getAllByLabelText('Mostrar senha')[0]);
+        fireEvent.click(screen.getAllByLabelText(/^Mostrar senha/)[0]);
         expect(screen.getByLabelText('Senha')).toHaveAttribute('type', 'text');
     });
 });

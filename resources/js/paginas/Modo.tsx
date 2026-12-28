@@ -1,5 +1,5 @@
 import { Head, router } from '@inertiajs/react';
-import { useState } from 'react';
+import { useId, useState } from 'react';
 
 import Layout from '../componentes/Layout';
 import { escolherModo } from '../fase/api';
@@ -32,6 +32,7 @@ export default function Modo({ modos, atual, primeiraFase }: Props) {
     const [enviando, setEnviando] = useState(false);
     const [erro, setErro] = useState<string | null>(null);
     const ext = EXTENSAO_DA_FASE[primeiraFase];
+    const prefixo = useId();
 
     const seguir = async () => {
         setEnviando(true);
@@ -65,16 +66,25 @@ export default function Modo({ modos, atual, primeiraFase }: Props) {
                     <div className="modo-colunas">
                         {modos.map((m) => (
                             <label key={m.id} className={`modo-coluna modo-coluna-${m.id}${escolhido === m.id ? ' escolhido' : ''}`}>
-                                <input type="radio" name="modo" value={m.id} checked={escolhido === m.id} onChange={() => setEscolhido(m.id)} />
+                                {/* O nome do radio é só o nome do modo; a descrição (para quem e o que muda) vem por aria-describedby. */}
+                                <input
+                                    type="radio"
+                                    name="modo"
+                                    value={m.id}
+                                    checked={escolhido === m.id}
+                                    onChange={() => setEscolhido(m.id)}
+                                    aria-labelledby={`${prefixo}-${m.id}-nome`}
+                                    aria-describedby={`${prefixo}-${m.id}-para ${prefixo}-${m.id}-muda`}
+                                />
                                 {/* O estado também em texto, não só na cor da coluna. */}
                                 <span className="modo-marca mono" aria-hidden="true">
                                     {escolhido === m.id ? '(•) escolhido' : '( )'}
                                 </span>
                                 <span className="modo-multiplicador mono">{MULTIPLICADOR_DO_MODO[m.id]}</span>
-                                <span className="modo-nome">{m.nome}</span>
-                                <span className="modo-para">{m.para_quem}</span>
+                                <span className="modo-nome" id={`${prefixo}-${m.id}-nome`}>{m.nome}</span>
+                                <span className="modo-para" id={`${prefixo}-${m.id}-para`}>{m.para_quem}</span>
                                 <span className="modo-muda-titulo mono suave">o que muda</span>
-                                <ul className="modo-muda">
+                                <ul className="modo-muda" id={`${prefixo}-${m.id}-muda`}>
                                     {m.muda.map((item) => (
                                         <li key={item}>{item}</li>
                                     ))}

@@ -4,6 +4,8 @@
   --ep-extensao: ".c";
   --ep-cor-extensao: var(--hello-ext-c);
   --ep-fundo: #0000A8;
+  /* números de linha: 5,6:1 sobre o azul do fundo (mínimo 4,5:1) */
+  --ep-numero-linha: #A8A8A8;
   --ep-texto: #E8E8E8;
   --ep-barra-bg: #A8A8A8;
   --ep-barra-fg: #000000;

@@ -23,6 +23,13 @@ const modos: CartaoDeModo[] = [
 afterEach(() => vi.restoreAllMocks());
 
 describe('Tela de escolha do modo', () => {
+    it('cada radio tem só o nome do modo, e a descrição (para quem e o que muda) vem separada', () => {
+        render(<Modo modos={modos} atual="normal" primeiraFase={1} />);
+        const facil = screen.getByRole('radio', { name: 'Fácil' });
+        expect(facil).toHaveAccessibleDescription(/Para quem não lembra a linguagem\..*Pistas grátis/);
+        expect(screen.getByRole('radio', { name: 'Difícil' })).toBeInTheDocument();
+    });
+
     it('mostra os três cartões com o que muda e o modo atual marcado', () => {
         render(<Modo modos={modos} atual="normal" primeiraFase={1} />);
         expect(screen.getAllByRole('radio')).toHaveLength(3);

@@ -20,7 +20,7 @@ export default function CampoDeSenha({ name = 'password', ...props }: Props) {
         <div>
             <Campo {...props} name={name} type={visivel ? 'text' : 'password'} required autoCapitalize="none" spellCheck={false} />
             <label className="mostrar">
-                <input type="checkbox" checked={visivel} onChange={(e) => setVisivel(e.target.checked)} />
+                <input type="checkbox" checked={visivel} onChange={(e) => setVisivel(e.target.checked)} aria-label={`Mostrar senha: ${props.rotulo}`} />
                 Mostrar senha
             </label>
         </div>
