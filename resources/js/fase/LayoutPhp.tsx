@@ -67,7 +67,8 @@ export default function LayoutPhp(props: PropsDoLayout) {
                     aoExecutar={() => void jogo.executar()}
                 />
             }
-            abasDoConsole={[{ id: 'pagina', rotulo: 'Página', conteudo: <AbaDaPagina jogo={jogo} config={config} /> }]}
+            // Quando o script não rodou, a página não existe: o rótulo avisa, porque o motivo só aparece nesta aba.
+            abasDoConsole={[{ id: 'pagina', rotulo: jogo.local?.erroDeCodigo || jogo.local?.interrompido ? 'Página: não rodou' : 'Página', conteudo: <AbaDaPagina jogo={jogo} config={config} /> }]}
         />
     );
 }

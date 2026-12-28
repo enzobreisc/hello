@@ -169,7 +169,9 @@ html.casca-ativa body {
     font-family: var(--ep-fonte-ui);
 }
 
-.fase.casca[data-epoca='2000'] .casca-topo {
+/* Foco na barra de cima e no ▶ do celular: branco com filete de título, que vale sobre a cor de título da época. */
+.fase.casca[data-epoca='2000'] .casca-topo,
+.fase.casca[data-epoca='2000'] .casca-executar-fixo {
     --ep-foco: #ffffff;
     --ep-foco-contra: #7a2e5d;
 }
