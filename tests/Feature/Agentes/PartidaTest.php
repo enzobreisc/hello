@@ -3,6 +3,8 @@
 use App\Agentes\AgenteDeCodigo;
 use App\Agentes\Cota\ControleDeCota;
 use App\Agentes\Cota\RegistroDeUso;
+use App\Agentes\Http\PartidaController;
+use App\Agentes\Partida\ProvedorEmUso;
 use App\Agentes\Repositorio\RepositorioDeMentira;
 use Illuminate\Testing\TestResponse;
 use Laravel\Ai\Responses\Data\ToolCall;
@@ -151,4 +153,19 @@ it('cota por jogador e por IP também barram', function (string $limite) {
 
 it('o limite de passos do agente é o da configuração', function () {
     expect(AgenteDeCodigo::PASSOS)->toBe((int) config('hello.agentes.passos'));
+});
+
+it('diz antes do clique se o agente ao vivo está ligado, sem expor provedor, modelo nem chave', function () {
+    $controle = app(PartidaController::class);
+
+    config(['ai.providers.groq.key' => null]);
+    $desligado = $controle->estado(app(ProvedorEmUso::class))->getData(true);
+
+    config(['ai.providers.groq.key' => 'gsk_chave-de-teste-123']);
+    $ligado = $controle->estado(app(ProvedorEmUso::class))->getData(true);
+
+    expect($desligado['ao_vivo'])->toBeFalse()
+        ->and($desligado['aviso'])->toContain('execução gravada')->toContain('não será usado')
+        ->and($ligado)->toBe(['ao_vivo' => true, 'aviso' => null])
+        ->and(json_encode([$desligado, $ligado]))->not->toContain('gsk_')->not->toContain('groq');
 });
