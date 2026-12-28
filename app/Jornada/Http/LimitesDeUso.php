@@ -28,6 +28,8 @@ final class LimitesDeUso
 
     public const STATUS = 'status';
 
+    public const NOVA_JORNADA = 'nova_jornada';
+
     /** Rotas sem jogador: o limite é só por IP. */
     public const SO_POR_IP = [self::VISITANTES, self::STATUS];
 
@@ -38,6 +40,8 @@ final class LimitesDeUso
         self::AGENTES => [6, 20],
         self::VISITANTES => [0, 30],
         self::STATUS => [0, 30],
+        // Zerar a jornada apaga o avanço: poucos por minuto, por jogador, e um teto por IP (vários visitantes no mesmo IP).
+        self::NOVA_JORNADA => [3, 10],
     ];
 
     public static function registrar(): void

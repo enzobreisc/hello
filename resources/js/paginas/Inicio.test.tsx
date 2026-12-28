@@ -42,4 +42,43 @@ describe('Início', () => {
         expect(screen.queryByText(/seis épocas/)).toBeNull();
         expect(screen.getAllByRole('listitem')).toHaveLength(3);
     });
+
+    describe('nova jornada', () => {
+        it('só aparece para quem já começou a jornada', () => {
+            props.current = { jogador };
+            render(<Inicio fasesAtivas={[1, 4, 6]} jornada={{ comecou: false, destino: '/abertura' }} />);
+            expect(screen.queryByRole('button', { name: 'Nova jornada' })).toBeNull();
+        });
+
+        it('sem jogador, não aparece', () => {
+            props.current = { jogador: null };
+            render(<Inicio fasesAtivas={[1, 4, 6]} jornada={null} />);
+            expect(screen.queryByRole('button', { name: 'Nova jornada' })).toBeNull();
+        });
+
+        it('pede confirmação antes de apagar, e Cancelar não envia nada', () => {
+            props.current = { jogador };
+            render(<Inicio fasesAtivas={[1, 4, 6]} jornada={{ comecou: true, destino: '/fase/6' }} />);
+            fireEvent.click(screen.getByRole('button', { name: 'Nova jornada' }));
+            expect(screen.getByText(/Não dá para desfazer/)).toBeInTheDocument();
+            expect(routerPost).not.toHaveBeenCalled();
+            fireEvent.click(screen.getByRole('button', { name: 'Cancelar' }));
+            expect(routerPost).not.toHaveBeenCalled();
+            expect(screen.queryByText(/Não dá para desfazer/)).toBeNull();
+        });
+
+        it('confirmado, envia o pedido de zerar a própria jornada', () => {
+            props.current = { jogador };
+            render(<Inicio fasesAtivas={[1, 4, 6]} jornada={{ comecou: true, destino: '/fase/6' }} />);
+            fireEvent.click(screen.getByRole('button', { name: 'Nova jornada' }));
+            fireEvent.click(screen.getByRole('button', { name: 'Sim, apagar e recomeçar' }));
+            expect(routerPost).toHaveBeenCalledWith('/jornada/nova', { confirmar: true }, expect.objectContaining({ onFinish: expect.any(Function) }));
+        });
+
+        it('o visitante também vê o botão, com a mesma regra', () => {
+            props.current = { jogador: { id: 2, nome: 'Visitante', visitante: true } };
+            render(<Inicio fasesAtivas={[1, 4, 6]} jornada={{ comecou: true, destino: '/fase/4' }} />);
+            expect(screen.getByRole('button', { name: 'Nova jornada' })).toBeInTheDocument();
+        });
+    });
 });

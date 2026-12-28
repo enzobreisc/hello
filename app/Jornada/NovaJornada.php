@@ -1,0 +1,28 @@
+<?php
+
+namespace App\Jornada;
+
+use App\Contas\Jogador;
+use Illuminate\Support\Facades\DB;
+
+/**
+ * Nova jornada: apaga o avanço de UM jogador (o logado, visitante ou conta) para ele começar de 1985 de novo.
+ *
+ * Apaga o que mostra o avanço: progressos (pontos e ranking), roteiros, pistas, soluções vistas e o estado das
+ * mensagens da mesa. Não apaga as tentativas enviadas: a tabela usos_ia cai em cascata delas, e a cota de IA
+ * não pode renascer com o reset. Conta, nome, modo, senha e cotas ficam como estão.
+ */
+final class NovaJornada
+{
+    /** @var list<string> */
+    public const TABELAS = ['progressos', 'roteiro_progressos', 'usos_pista', 'solucoes_vistas', 'estado_de_mensagens'];
+
+    public static function zerar(Jogador $jogador): void
+    {
+        DB::transaction(function () use ($jogador): void {
+            foreach (self::TABELAS as $tabela) {
+                DB::table($tabela)->where('jogador_id', $jogador->getKey())->delete();
+            }
+        });
+    }
+}

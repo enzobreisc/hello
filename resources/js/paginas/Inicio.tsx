@@ -1,4 +1,5 @@
 import { Head, Link, router, usePage } from '@inertiajs/react';
+import { useState } from 'react';
 
 import quarto1985 from '../../../design/svg/quarto-1985.svg?url';
 import simbolo from '../../../design/svg/hello-simbolo.svg?url';
@@ -27,6 +28,14 @@ export interface Jornada {
 export default function Inicio({ fasesAtivas, jornada }: { fasesAtivas: number[]; jornada: Jornada | null }) {
     const { jogador } = usePage<PropsCompartilhadas>().props;
     const reduzirMovimento = useReduzirMovimento();
+    const [confirmando, setConfirmando] = useState(false);
+    const [zerando, setZerando] = useState(false);
+
+    /** Zera o avanço do jogador logado (o servidor só mexe nas linhas dele). Volta ao início com o botão de 1985. */
+    function zerarJornada() {
+        setZerando(true);
+        router.post('/jornada/nova', { confirmar: true }, { onFinish: () => setZerando(false), onSuccess: () => setConfirmando(false) });
+    }
 
     return (
         <Layout larga>
@@ -56,6 +65,24 @@ export default function Inicio({ fasesAtivas, jornada }: { fasesAtivas: number[]
                             Jogar como visitante <span className="mono">1985</span>
                         </button>
                     )}
+                    {jogador && jornada?.comecou &&
+                        (confirmando ? (
+                            <div role="group" aria-labelledby="nova-jornada-pergunta">
+                                <p id="nova-jornada-pergunta">
+                                    Apagar todo o avanço deste jogo? Tarefas, pontos e ranking voltam a zero. Não dá para desfazer.
+                                </p>
+                                <button type="button" className="botao perigo" disabled={zerando} onClick={zerarJornada}>
+                                    Sim, apagar e recomeçar
+                                </button>{' '}
+                                <button type="button" className="botao secundario" disabled={zerando} onClick={() => setConfirmando(false)}>
+                                    Cancelar
+                                </button>
+                            </div>
+                        ) : (
+                            <button type="button" className="botao secundario" onClick={() => setConfirmando(true)}>
+                                Nova jornada
+                            </button>
+                        ))}
                     <section aria-labelledby="epocas" className="inicio-epocas">
                         <h2 id="epocas">Ir direto para uma época</h2>
                         <ul className="lista">
