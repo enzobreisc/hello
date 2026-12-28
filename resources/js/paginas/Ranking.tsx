@@ -41,11 +41,13 @@ export default function Ranking({ linhas, pagina, paginas, total, eu }: Props) {
         <Layout>
             <Head title="Ranking" />
             <div className="placar">
-                <div>
-                    <h1>Ranking</h1>
-                    <p className="suave">
-                        Só conta o que o servidor corrigiu, sem ajuda: pontos por tarefa, com o modo (×0,5, ×1 ou ×1,5) e o desconto das
-                        pistas.
+                <div className="cabecalho-placar">
+                    <div>
+                        <p className="suave mono eyebrow">só conta o que o servidor corrigiu, sem ajuda</p>
+                        <h1>Ranking</h1>
+                    </div>
+                    <p className="suave descricao">
+                        Pontos por tarefa, com o modo (×0,5, ×1 ou ×1,5) e o desconto das pistas. A fita mostra as tarefas concluídas.
                     </p>
                 </div>
 
@@ -88,7 +90,9 @@ export default function Ranking({ linhas, pagina, paginas, total, eu }: Props) {
                         </caption>
                         <thead>
                             <tr>
-                                <th scope="col">Posição</th>
+                                <th scope="col" className="pos">
+                                    Posição
+                                </th>
                                 <th scope="col">Jogador</th>
                                 <th scope="col" className="fita-col">
                                     Tarefas

@@ -65,8 +65,13 @@
 
 .tabela-placar td {
     padding: 0 10px;
-    height: 52px;
+    height: 56px;
     border-bottom: 1px solid var(--linha);
+    font-size: 19px;
+}
+
+.tabela-placar tbody td:nth-child(2) a.quem {
+    font-size: 20px;
 }
 
 .tabela-placar .pos,
@@ -76,8 +81,14 @@
 }
 
 .tabela-placar .pos {
-    width: 64px;
+    width: 130px;
     color: var(--texto-suave);
+    font-size: 28px;
+    line-height: 1;
+}
+
+.tabela-placar .pts {
+    font-size: 22px;
 }
 
 .tabela-placar .pts {
@@ -122,16 +133,18 @@
 /* A fita: uma casinha por tarefa da versão 1 (15), acesa por tarefa concluída. */
 .fita {
     display: inline-flex;
-    gap: 3px;
+    gap: 5px;
     vertical-align: middle;
 }
 
 .fita i {
     display: block;
-    width: 8px;
-    height: 18px;
+    width: 22px;
+    height: 22px;
     border-radius: 2px;
-    background: var(--linha);
+    border: 1px solid var(--linha);
+    box-sizing: border-box;
+    background: transparent;
 }
 
 .fita i.acesa {
@@ -181,7 +194,8 @@
 
 .perfil-totais dd {
     margin: 0;
-    font: 600 30px/1.1 var(--fonte-codigo);
+    font: 600 46px/1 var(--fonte-codigo);
+    letter-spacing: -2px;
 }
 
 .por-modo {
@@ -214,7 +228,8 @@
 }
 
 .por-modo .conta {
-    font: 600 26px/1.1 var(--fonte-codigo);
+    font: 600 32px/1.1 var(--fonte-codigo);
+    letter-spacing: -1px;
 }
 
 .fase-do-perfil h3 {
@@ -296,6 +311,84 @@
 
 .placar h1 + p {
     margin-top: 10px;
+}
+
+/* Cabeçalho grande: título em destaque, eyebrow em mono e a explicação à direita. */
+.cabecalho-placar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px 32px;
+    margin-top: 24px;
+}
+
+.cabecalho-placar h1 {
+    font-size: 96px;
+    line-height: 0.98;
+    letter-spacing: -3.5px;
+}
+
+.cabecalho-placar .eyebrow {
+    margin-bottom: 14px;
+    font-size: 15px;
+}
+
+.cabecalho-placar .descricao {
+    max-width: 420px;
+    font-size: 17px;
+    line-height: 1.5;
+    text-align: right;
+}
+
+.perfil-topo h1 {
+    font: 600 64px/1 var(--fonte-codigo);
+    letter-spacing: -3px;
+}
+
+/* Perfil em duas colunas: o principal e o cartão "Como você aparece" à direita. */
+.perfil-corpo {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 400px;
+    align-items: start;
+    gap: 56px;
+}
+
+.perfil-principal {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+}
+
+.perfil-lado .preferencias {
+    max-width: none;
+    padding: 28px 30px;
+}
+
+@media (max-width: 960px) {
+    .perfil-corpo {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 640px) {
+    .cabecalho-placar h1 {
+        font-size: 56px;
+        letter-spacing: -2px;
+    }
+
+    .cabecalho-placar .descricao {
+        text-align: left;
+    }
+
+    .perfil-topo h1 {
+        font-size: 44px;
+    }
+
+    .perfil-totais dd {
+        font-size: 34px;
+    }
 }
 
 /* Perfil: as fases corrigidas no navegador, à parte dos totais do ranking. */
