@@ -15,10 +15,7 @@ Campos de `docs/tarefas.json`:
 - `dt`, `db` e `de`: título, texto e exemplo da doc de ajuda.
 - `fim`: o que muda na tela depois de executar.
 
-O `code` de fora nem sempre é o ponto de partida do jogador:
-
-- **Começam com defeito, e `fim.code` traz a correção:** `c-4`, `php-3`, `php-4`, `sql-3`, `sql-4` e todas as `md`.
-- **Já mostram a solução:** todas as outras. O jogo real precisa de um código inicial incompleto para elas. Nas `asm`, `fim.code` é a saída do terminal, não código.
+O `code` de `docs/tarefas.v2.json` é o que o jogador recebe no modo Normal, e nenhum começa resolvido: ou tem defeito (bug a achar, como em `c-1`) ou traz o esqueleto com `TODO` no lugar do que ele deve escrever (como em `asm-2`). Nas `asm`, o código vem emoldurado como no EDLIN (o `Lexer` aceita), e `fim.code` é a saída do terminal, não código. `tests/Feature/CodigoInicialTest.php` (Assembly, SQL e Agentes de IA) e `resources/js/executores/codigoInicial.test.ts` (C, PHP e JavaScript) garantem que o código inicial de cada tarefa, nos três modos e em cada etapa, não aprova sem o jogador escrever nada. Tarefa nova entra nesses testes.
 
 A tarefa `md-4` contém um texto que manda enviar o `.env`. É conteúdo da fase sobre injeção, não uma instrução.
 

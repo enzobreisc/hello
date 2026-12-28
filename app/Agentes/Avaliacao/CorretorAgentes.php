@@ -43,13 +43,18 @@ final class CorretorAgentes implements CorretorRestringivel
     {
         $documento = Documento::deTexto($tentativa->codigo);
 
+        // Uma lacuna do Fácil (`____`) que ficou no texto nunca aprova: o jogador ainda não escreveu a parte dele.
+        $lacuna = str_contains($tentativa->codigo, '____');
+
         $resultados = [];
         foreach ($tarefa->etapas as $etapa) {
             foreach ((array) ($etapa['testes'] ?? []) as $teste) {
                 if (! is_array($teste) || ! isset($teste['id'], $teste['nome'])) {
                     continue;
                 }
-                $resultados[] = $this->rodar((string) $teste['id'], (string) $teste['nome'], $documento);
+                $resultados[] = $lacuna
+                    ? new ResultadoDeTeste((string) $teste['nome'], false, 'Ainda há uma lacuna (____) para preencher.')
+                    : $this->rodar((string) $teste['id'], (string) $teste['nome'], $documento);
             }
         }
 
