@@ -46,7 +46,7 @@ export default function Escolher({ visitante, conta }: Props) {
                     Este navegador tem progresso de visitante, e a conta <strong>{conta.email}</strong> também já tem o dela. Os dois não se misturam:
                     escolha um. O outro é apagado.
                 </p>
-                <form className="conta-form escolher__form" onSubmit={enviar}>
+                <form className="conta-form escolher__form" onSubmit={enviar} noValidate>
                     <fieldset className="opcoes" aria-describedby={form.errors.manter ? 'erro-manter' : undefined}>
                         <legend style={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clip: 'rect(0 0 0 0)' }}>
                             Progresso a manter
