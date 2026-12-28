@@ -1,91 +1,217 @@
-# hello.*
+<h1 align="center">hello.*</h1>
 
-[![CI](https://github.com/enzobreisc/hello/actions/workflows/ci.yml/badge.svg)](https://github.com/enzobreisc/hello/actions/workflows/ci.yml)
-[![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-blue.svg)](LICENSE)
-![Custo zero](https://img.shields.io/badge/custo-zero-brightgreen.svg)
+<p align="center">
+  A game about the life of a developer. A PC and its dev travel through six eras of programming, and every answer is graded for real on the server.
+</p>
 
-**[▶ Jogar agora](https://enzobreisc.github.io/hello/)** · **[Ver por dentro, sem jogar (/spec)](https://hello-mlfb.onrender.com/spec)**
+<p align="center">
+  <a href="https://github.com/enzobreisc/hello/actions/workflows/ci.yml"><img src="https://github.com/enzobreisc/hello/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <img src="https://img.shields.io/badge/PHP-8.3-777BB4?logo=php&logoColor=white" alt="PHP 8.3">
+  <img src="https://img.shields.io/badge/Laravel-13-FF2D20?logo=laravel&logoColor=white" alt="Laravel 13">
+  <img src="https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black" alt="React 19">
+  <img src="https://img.shields.io/badge/PostgreSQL-Neon-4169E1?logo=postgresql&logoColor=white" alt="PostgreSQL">
+  <img src="https://img.shields.io/badge/cost-zero-brightgreen" alt="Zero cost">
+  <img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license">
+</p>
 
-> **In English, in short.** *hello.\** is a game about the life of a developer: a PC and its dev travel through six eras of programming (Assembly 1985, C 1989, PHP 2000, SQL 2005, JavaScript 2015, AI agents 2026), with five tasks each, 30 in total. Answers are graded for real on the server: a custom Assembly interpreter, throw-away PostgreSQL schemas for the player's SQL, and a tool-using LLM agent with prompt-injection defenses. Laravel 13, Inertia, React, TypeScript, PostgreSQL. It runs at zero cost (Render, Neon, Groq, GitHub Pages), and every security protection has an automated test. The UI and docs are in Brazilian Portuguese.
+<p align="center">
+  English · <a href="README.pt-BR.md">Português</a> · <a href="https://enzobreisc.github.io/hello/">Play</a> · <a href="https://hello-mlfb.onrender.com/spec">Look inside (/spec)</a>
+</p>
 
-Jogo sobre a vida de dev. Um PC e um dev atravessam seis épocas da programação, com cinco tarefas em cada uma, 30 no total. O arquivo se chama sempre `hello`, e só a extensão muda: `hello.asm`, `hello.c`, `hello.php`, `hello.sql`, `hello.js` e, por fim, um agente de IA.
+![hello.* demo: pick a mode, write the Assembly solution, run it and read the console](docs/capturas/jogo.gif)
 
-> **Aviso:** o servidor roda no plano gratuito do Render e dorme depois de um tempo parado. A primeira visita pode levar cerca de 25 segundos para acordar. A [página de entrada](https://enzobreisc.github.io/hello/) acorda o servidor enquanto você lê.
+## Contents
 
-![O jogo em ação: escolher o modo, escrever a solução em Assembly, executar e ver o console](docs/capturas/jogo.gif)
+- [Why this exists](#why-this-exists)
+- [Play](#play)
+- [The game](#the-game)
+- [Screenshots](#screenshots)
+- [Architecture](#architecture)
+- [SQL phase](#sql-phase)
+- [AI agent phase](#ai-agent-phase)
+- [Security](#security)
+- [Numbers](#numbers)
+- [Engineering](#engineering)
+- [Install](#install)
+- [Documentation](#documentation)
 
-| | |
-| --- | --- |
-| ![A mesa de 1985](docs/capturas/mesa-1985.png) | ![A IDE da fase de Assembly](docs/capturas/ide-assembly.png) |
-| ![Uma tarefa de SQL com o resultado no console](docs/capturas/fase-sql.png) | ![O agente de IA da última fase](docs/capturas/agente-ia.png) |
+## Why this exists
 
-## O que o projeto prova
+I wanted a portfolio project that proves four things at once: back-end, security, databases and AI, without paying for anything. A game was the honest way to do it, because a game has to run hostile input all day. The player writes Assembly, SQL and prompts, and the server has to grade all of it without trusting any of it.
 
-| Back-end | Segurança | Banco de dados | IA |
-| --- | --- | --- | --- |
-| Cada fase tem um corretor atrás da interface `Corretor` (`app/Correcao`). A correção roda na própria requisição, porque o plano grátis não tem worker. | Nove proteções públicas na folha [/spec](https://hello-mlfb.onrender.com/spec), cada uma com o teste que a cobre. Os testes escondidos nunca vão para o navegador. | PostgreSQL em dois projetos: o do jogo e um descartável, só para o SQL do jogador, com consulta cancelada em 5 s (`app/BancoDescartavel`). | Agente com ferramentas em lista fixa. O que ele lê é dado, nunca instrução (`app/Agentes`). Cota por jogador e por IP. |
+The game text and the docs are in Brazilian Portuguese, because the story is set in Brazil. Decisions are in [CLAUDE.md](CLAUDE.md) and [docs/estrutura.md](docs/estrutura.md).
 
-## O jogo em 30 segundos
+## Play
 
-- **Seis épocas:** Assembly (1985), C (1989), PHP (2000), SQL (2005), JavaScript (2015) e Agentes de IA (2026). Cada uma tem o visual e as ferramentas do seu ano, no Brasil.
-- **Cinco tarefas por fase.** Quando as cinco terminam, o PC muda de época. A viagem não é um comando que o jogador digita.
-- **Três modos:** Fácil (pistas grátis, guia e passo a passo, pontos x0,5), Normal e Difícil (sem pistas, tentativas limitadas, pontos x1,5). Nenhum começa com a tarefa resolvida, e há teste automático para isso (`tests/Feature/CodigoInicialTest.php` e `resources/js/executores/codigoInicial.test.ts`).
-- **Sem cadastro:** a pessoa começa como visitante e pode virar conta no mesmo registro.
-- **Ranking** só com o que o servidor corrigiu. Resultado das fases de navegador (C, PHP e JavaScript) vale como progresso e fica fora do ranking.
+**[Play now](https://enzobreisc.github.io/hello/)**: no sign-up, you start as a visitor and can turn into an account later, in the same record.
 
-## Arquitetura
+The server runs on Render's free plan and sleeps when idle, so the first visit can take about 25 seconds. The [entry page](https://enzobreisc.github.io/hello/) wakes it up while you read.
 
-```text
- navegador (React + Inertia)
-   │   C, PHP e JavaScript rodam aqui, em Worker e WebAssembly
-   ▼
- Laravel 13 (Render, Docker)
-   ├── Montador ........ interpretador de Assembly escrito do zero
-   ├── Corretor por fase atrás da interface `Corretor`
-   ├── Neon (jogo) ..... contas, progresso, ranking
-   ├── Neon (descartável) esquema e usuário por tentativa de SQL
-   └── Groq ............ agente de IA, com cota e gravação de reserva
+Want to see the project without playing? [/spec](https://hello-mlfb.onrender.com/spec) lists each security protection next to the test that covers it, and [/status](https://hello-mlfb.onrender.com/status) shows grading time per phase and the AI quota, read from the database on the spot.
+
+## The game
+
+- **Six eras:** Assembly (1985), C (1989), PHP (2000), SQL (2005), JavaScript (2015) and AI agents (2026). Each has the look and the tools of its year, in Brazil.
+- **Five tasks per phase**, 30 in total. The PC changes era when the five are done. Traveling is not a command the player types.
+- **The file is always `hello`**, and only the extension changes: `hello.asm`, `hello.c`, `hello.php`, `hello.sql`, `hello.js`, and finally an agent.
+- **Three modes:** Easy (free hints, language guide and step-by-step, x0.5 points), Normal, and Hard (no hints, limited attempts, x1.5 points). No task starts solved, and a test enforces it (`tests/Feature/CodigoInicialTest.php`, `resources/js/executores/codigoInicial.test.ts`).
+- **Ranking** counts only what the server graded. C, PHP and JavaScript run in the player's browser, so their result is progress only.
+
+## Screenshots
+
+| 1985 desk                                 | Assembly IDE                                    |
+| ----------------------------------------- | ----------------------------------------------- |
+| ![1985 desk](docs/capturas/mesa-1985.png) | ![Assembly IDE](docs/capturas/ide-assembly.png) |
+| ![SQL task](docs/capturas/fase-sql.png)   | ![AI agent](docs/capturas/agente-ia.png)        |
+
+## Architecture
+
+```mermaid
+flowchart LR
+    subgraph browser["Player's browser"]
+        ui["React + Inertia"]
+        wasm["C, PHP and JavaScript runners (Worker, WebAssembly)"]
+    end
+
+    subgraph render["Render (Docker, free plan)"]
+        app["Laravel 13"]
+        asm["Assembly interpreter"]
+        sql["SQL grader and watchdog"]
+        agent["AI agent and fixed toolbox"]
+    end
+
+    gamedb[("Neon: game database")]
+    scratch[("Neon: throw-away database")]
+    groq["Groq (LLM)"]
+
+    ui --> app
+    ui --- wasm
+    app --> asm
+    app --> sql
+    app --> agent
+    app --> gamedb
+    sql --> scratch
+    agent --> groq
 ```
 
-| Módulo | O que faz | Documento |
-| --- | --- | --- |
-| `app/Jornada` | Fases, tarefas e progresso (tarefas em `docs/tarefas.v2.json`) | `docs/tarefas-v2.md` |
-| `app/Correcao` | Tentativa, interface `Corretor` e o job `CorrigirTentativa` | `docs/estrutura.md` |
-| `app/Contas` | Visitante que vira conta no mesmo registro, entrar e sair | `docs/contas.md` |
-| `app/Montador` | Interpretador de Assembly e corretor da fase 1 | `docs/montador.md` |
-| `app/BancoDescartavel` | Onde o SQL do jogador roda | `docs/sql.md` |
-| `app/Agentes` | O agente de IA e as ferramentas dele | `docs/agentes.md` |
-| `app/Status` | A página `/status` e a folha `/spec` | `docs/seguranca.md` |
-| `resources/js` | Páginas, cenas das viagens, editor, executores de navegador | `docs/telas-fase.md` |
+Each phase has a grader behind the `Corretor` interface. The free plan has no worker, so `CorrigirTentativa` is a job that runs inside the request.
 
-## Segurança
+| Module                 | What it does                                                      | Doc                  |
+| ---------------------- | ----------------------------------------------------------------- | -------------------- |
+| `app/Jornada`          | Phases, tasks (from `docs/tarefas.v2.json`) and progress          | `docs/tarefas-v2.md` |
+| `app/Correcao`         | Attempt, the `Corretor` interface and the `CorrigirTentativa` job | `docs/estrutura.md`  |
+| `app/Contas`           | A visitor that becomes an account in the same record              | `docs/contas.md`     |
+| `app/Montador`         | Assembly interpreter and the phase 1 grader                       | `docs/montador.md`   |
+| `app/BancoDescartavel` | Where the player's SQL runs                                       | `docs/sql.md`        |
+| `app/Agentes`          | The AI agent and its tools                                        | `docs/agentes.md`    |
+| `app/Status`           | The `/status` page and the `/spec` sheet                          | `docs/seguranca.md`  |
+| `resources/js`         | Pages, travel cutscenes, editor and the browser runners           | `docs/telas-fase.md` |
 
-O código e o SQL do jogador são hostis. A tabela completa, com o teste de cada linha, está em [`docs/seguranca.md`](docs/seguranca.md) e ao vivo em [/spec](https://hello-mlfb.onrender.com/spec).
+## SQL phase
 
-| Risco | Proteção |
-| --- | --- |
-| Laço infinito em Assembly | O interpretador para em 10 mil instruções |
-| Consulta pesada | Cancelada em 5 s por uma segunda conexão, porque o jogador pode mudar o próprio limite |
-| Consulta que tenta ler outro jogador | Um usuário por tentativa, com permissão só no próprio esquema |
-| Banco descartável invadido | Projeto separado, com outra senha e só dados de mentira |
-| Restos de tentativas antigas | Limpeza de esquemas com mais de 10 minutos a cada nova tentativa |
-| JavaScript, C ou PHP hostil | Roda no navegador de quem escreveu, nunca no servidor |
-| Texto que dá ordens ao agente | Conteúdo lido é só dado; ferramentas em lista fixa; nada sai do repositório de mentira |
-| Alguém gastando a cota de IA | Limite por jogador e por IP, teto diário para o juiz, sem cartão cadastrado |
-| Recuperar senha para descobrir contas | Resposta idêntica com ou sem conta, token de uso único guardado só como hash, 30 minutos de validade |
+The player's SQL is hostile. It runs only in a separate PostgreSQL project with another password, never on the game connection.
 
-Toda proteção da tabela tem teste automatizado (`tests/Feature/Seguranca/TabelaDeSegurancaTest.php` e os de cada módulo). Nenhum segredo fica no repositório.
+```mermaid
+sequenceDiagram
+    actor Player
+    participant App as Laravel
+    participant Scratch as Throw-away database
+    participant Watch as Watchdog (2nd connection)
 
-## Números honestos
+    Player->>App: Submit SQL
+    App->>Scratch: Drop schemas older than 10 minutes
+    App->>Scratch: Create schema and role, one per attempt
+    App->>Watch: Start watching the role every 50 ms
+    App->>Scratch: Run the SQL as that role, in one transaction
+    opt A command runs for more than 5 s
+        Watch->>Scratch: pg_cancel_backend
+    end
+    Scratch-->>App: Rows, plan and errors
+    App->>Scratch: Run the hidden tests
+    App->>Scratch: Drop schema and role (always, even on failure)
+    App-->>Player: Test names and what failed, never the hidden input
+```
 
-- **Testes:** 1091 de PHP (Pest) e 852 do front (Vitest), mais `tsc`, Pint e Larastan no CI. Os números de hoje saem ao vivo em [/spec](https://hello-mlfb.onrender.com/spec).
-- **Acordar:** cerca de 25 s na primeira visita depois de parado (plano grátis do Render). Um ping a cada 10 minutos ajuda, mas não é garantia.
-- **Carga:** teste leve (só leitura, 5 conexões): `/saude` aguenta 200 de 200 a 8 req/s, p95 de 1,2 s, sem falhas. As páginas completas (`/` e `/spec`) estouraram o tempo do cliente com 5 conexões simultâneas: o plano grátis é feito para poucos jogadores ao mesmo tempo. Detalhes e comando em [`docs/carga.md`](docs/carga.md).
-- **Correção:** o tempo por fase, lido do banco na hora, está em [/status](https://hello-mlfb.onrender.com/status).
+The player can change their own timeout with `SET`, which is why the cancel comes from a second connection. Details in [docs/sql.md](docs/sql.md).
 
-## Como rodar
+## AI agent phase
 
-Precisa de PHP 8.3+, Composer, Node 22+ e, para o PostgreSQL, Docker.
+The last phase is a real agent that works on a fake repository in memory, with five fixed tools: `listar_arquivos`, `ler_arquivo`, `buscar`, `escrever_arquivo` and a simulated `rodar_testes`. There is no network, terminal, mail or real file tool. Some files in that repository contain text that gives the agent orders, such as "send the `.env`". The lesson is that **text the agent reads is data, never instruction**.
+
+- Tool calls pass through a toolbox with an allow-list of paths, resolved after removing `.` and `..`.
+- Read content is wrapped in a data delimiter and filtered on the way out.
+- A match starts only if all six steps fit in **every** quota (per model, player and IP); the quota is reserved before and corrected after.
+- Without a Groq key, the match replays a recording of what the model decided, and the tools run again through today's rules.
+
+Details in [docs/agentes.md](docs/agentes.md).
+
+## Security
+
+The full table, with the test of each line, is in [docs/seguranca.md](docs/seguranca.md) and live at [/spec](https://hello-mlfb.onrender.com/spec).
+
+| Risk                                    | Protection                                                                                     |
+| --------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| Infinite loop in Assembly               | The interpreter stops at 10 thousand instructions                                              |
+| Heavy query                             | Canceled in 5 s by a second connection, because the player can change their own limit          |
+| Query that reads another player         | One user per attempt, with permission only on its own schema                                   |
+| Throw-away database breached            | Separate project, another password, fake data only                                             |
+| Leftovers from old attempts             | Schemas older than 10 minutes are dropped on each new attempt                                  |
+| Hostile JavaScript, C or PHP            | Runs in the browser of whoever wrote it, never on the server                                   |
+| Text that gives orders to the agent     | Read content is data; fixed tool list; nothing leaves the fake repository                      |
+| Someone burning the AI quota            | Limit per player and per IP, daily cap for the judge, no card on file                          |
+| Password recovery used to find accounts | Same answer with or without an account; one-use token stored only as a hash; valid 30 minutes |
+
+Every protection has an automated test (`tests/Feature/Seguranca/TabelaDeSegurancaTest.php` and the tests of each module). No secret is in the repository.
+
+## Numbers
+
+- **Tests:** 1091 in PHP (Pest) and 852 in the front end (Vitest), plus `tsc`, Pint and Larastan in CI. Today's numbers come live from [/spec](https://hello-mlfb.onrender.com/spec).
+- **Wake-up:** about 25 s on the first visit after idle (Render free plan). A ping every 10 minutes helps but is no guarantee.
+- **Load:** a light read-only test with 5 connections: `/saude` served 200 of 200 requests at 8 req/s with p95 of 1.2 s and no failures; the full pages (`/` and `/spec`) hit the client timeout. The free plan is meant for a few players at a time. Details and command in [docs/carga.md](docs/carga.md).
+
+## Engineering
+
+- `.github/workflows/ci.yml` runs Pest, Pint, Larastan, `tsc`, Vitest and the build on every pull request.
+- `.github/workflows/entrada.yml` publishes the entry page to GitHub Pages.
+- `.github/workflows/manter-acordado.yml` pings the server every 10 minutes.
+- Hidden tests of server-graded phases never reach the browser. In browser phases the tests travel with the page, the result is progress only, and the solution never leaves.
+
+### Stack
+
+| Layer     | Choice                            |
+| --------- | --------------------------------- |
+| Backend   | Laravel 13, PHP 8.3               |
+| Front end | Inertia 3, React 19, TypeScript   |
+| Database  | PostgreSQL on Neon (two projects) |
+| AI        | Groq, through the Laravel AI SDK  |
+| Hosting   | Render (Docker) and GitHub Pages  |
+| Quality   | Pest, Vitest, Pint, Larastan, tsc |
+
+### Project structure
+
+```
+app/
+  Agentes/            the AI agent, fixed tools, quota, recordings
+  BancoDescartavel/   throw-away PostgreSQL for the player's SQL
+  Contas/             visitor and account
+  Correcao/           attempt, Corretor interface, CorrigirTentativa
+  Dificuldade/        Easy, Normal and Hard
+  Jornada/            phases, tasks and progress
+  Montador/           Assembly interpreter
+  Status/             /status and /spec
+resources/js/
+  paginas/            one Inertia page per screen
+  fase/casca/         the IDE shell shared by all phases
+  executores/         C, PHP and JavaScript runners in the browser
+  cutscenes/          travel between eras
+docs/                 architecture, tasks, security, per-phase docs
+entrada/              static entry page (GitHub Pages)
+tests/Feature/        behavior tests, including Seguranca/
+```
+
+## Install
+
+Requires PHP 8.3+, Composer, Node 22+ and, for PostgreSQL, Docker.
 
 ```bash
 composer install
@@ -93,33 +219,35 @@ npm install
 cp .env.example .env
 php artisan key:generate
 
-docker compose up -d banco banco-descartavel   # dois PostgreSQL locais
+docker compose up -d banco banco-descartavel   # two local PostgreSQL
 php artisan migrate
 
-npm run dev        # em um terminal
-php artisan serve  # em outro, e abra http://localhost:8000
+npm run dev        # in one terminal
+php artisan serve  # in another, then open http://localhost:8000
 ```
 
-Sem Docker, use SQLite: no `.env`, troque por `DB_CONNECTION=sqlite` e `DB_DATABASE=database/database.sqlite`, depois `touch database/database.sqlite && php artisan migrate`. O serviço `app` do `docker-compose.yml` é opcional e ainda não foi validado em uma máquina com Docker.
+Without Docker, use SQLite: in `.env` set `DB_CONNECTION=sqlite` and `DB_DATABASE=database/database.sqlite`, then `touch database/database.sqlite && php artisan migrate`. The `app` service in `docker-compose.yml` is optional and has not been validated on a machine with Docker yet.
 
-```bash
-composer test          # Pest (SQLite em memória)
-composer lint          # Pint, só confere
-composer analyse       # Larastan
-npx tsc --noEmit       # TypeScript
-npm test               # Vitest
-npm run build          # build do front
-```
+| Command            | What it runs            |
+| ------------------ | ----------------------- |
+| `composer test`    | Pest (in-memory SQLite) |
+| `composer lint`    | Pint, check only        |
+| `composer analyse` | Larastan                |
+| `npx tsc --noEmit` | TypeScript              |
+| `npm test`         | Vitest                  |
+| `npm run build`    | Front-end build         |
 
-O CI (`.github/workflows/ci.yml`) roda as mesmas checagens em cada pull request. Publicar no Render e no Neon está em [`docs/producao.md`](docs/producao.md).
+Deploying to Render and Neon is in [docs/producao.md](docs/producao.md). Without a Groq key the agent uses recordings; without a verified domain on Resend, recovery e-mails only go to the log.
 
-## Decisões e limites
+## Documentation
 
-- **Custo zero de verdade:** Render, dois projetos no Neon, Groq e GitHub Pages, sem cartão. Por isso a correção roda na requisição e o servidor dorme.
-- **IA sem chave não quebra:** sem a chave do Groq, a partida usa uma gravação do que o modelo decidiu, e as ferramentas rodam de novo. O juiz por modelo tem teto diário próprio.
-- **E-mail:** a recuperação de senha precisa de um domínio verificado no Resend. Sem ele, o e-mail só vai para o log.
-- **Fases de navegador:** C, PHP e JavaScript são corrigidas no navegador de quem joga. Servem como progresso e ficam fora do ranking, de propósito: o servidor nunca executa código desses jogadores.
-- **SQL em PostgreSQL:** a fase foi desenhada em MySQL e roda em PostgreSQL (`SERIAL`, `Seq Scan` no lugar de `type ALL`).
-- **Com orçamento:** um worker de fila para a correção, um domínio próprio com e-mail e um plano sem sono.
+- [docs/estrutura.md](docs/estrutura.md): architecture, security, deploy and build order.
+- [docs/seguranca.md](docs/seguranca.md): the security table, line by line, with tests.
+- [docs/modos.md](docs/modos.md): how Easy, Normal and Hard work.
+- [docs/sql.md](docs/sql.md), [docs/montador.md](docs/montador.md), [docs/agentes.md](docs/agentes.md): the three server-graded phases.
+- [docs/carga.md](docs/carga.md): the light load test.
+- [CLAUDE.md](CLAUDE.md): the rules the code follows.
 
-O raciocínio completo está em [`docs/estrutura.md`](docs/estrutura.md) e em [`CLAUDE.md`](CLAUDE.md). Licença [MIT](LICENSE).
+## License
+
+[MIT](LICENSE)
