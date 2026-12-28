@@ -56,6 +56,7 @@ it('valida os sete roteiros reais de docs/dialogos', function (string $id) {
 })->with(RepositorioDeRoteiros::IDS);
 
 it('serve o roteiro como prop nas três páginas', function (string $url, string $componente, string $id) {
+    entrarComTudoFechado();
     $this->get($url)->assertOk()->assertInertia(fn ($page) => $page
         ->component($componente)
         ->where('roteiro.id', $id)
@@ -71,6 +72,7 @@ it('serve o roteiro como prop nas três páginas', function (string $url, string
 ]);
 
 it('não manda ao navegador as anotações de revisão nem as notas de direção', function () {
+    entrarComTudoFechado();
     $this->get('/viagem/1')->assertInertia(fn ($page) => $page
         ->missing('roteiro.anotacoes_historicas')
         ->missing('roteiro.personagens.0.voz')
@@ -209,8 +211,8 @@ it('recusa nó, escolha ou roteiro que não existem', function (string $url, arr
 
 it('um jogador não enxerga o progresso de outro', function () {
     config(['hello.fases_ativas' => [1, 2, 3, 4, 5, 6]]); // viagem1 existe na versão 2
-    $a = Jogador::create();
-    $b = Jogador::create();
+    $a = fecharFases(Jogador::create());
+    $b = fecharFases(Jogador::create());
     ProgressoDoRoteiro::create(['jogador_id' => $a->id, 'roteiro' => 'viagem1', 'no' => 's12', 'escolhas' => [['no' => 'esc1', 'indice' => 0]], 'ultimo_tom' => 'caloroso']);
 
     $this->actingAs($b)->get('/viagem/1')->assertInertia(fn ($page) => $page->where('progresso', null));
@@ -221,7 +223,7 @@ it('um jogador não enxerga o progresso de outro', function () {
 });
 
 it('ignora progresso salvo de um nó que não existe mais', function () {
-    $jogador = Jogador::create();
+    $jogador = fecharFases(Jogador::create());
     ProgressoDoRoteiro::create(['jogador_id' => $jogador->id, 'roteiro' => 'final', 'no' => 'no_antigo', 'escolhas' => []]);
 
     $this->actingAs($jogador)->get('/final')->assertInertia(fn ($page) => $page->where('progresso', null));

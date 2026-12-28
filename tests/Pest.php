@@ -4,7 +4,9 @@ use App\BancoDescartavel\Ambiente;
 use App\BancoDescartavel\Esquema;
 use App\BancoDescartavel\Limites;
 use App\BancoDescartavel\Servidor;
+use App\Contas\Jogador;
 use App\Jornada\CatalogoDeTarefas;
+use App\Jornada\Progresso;
 use App\Jornada\Tarefa;
 use App\Montador\Execucao;
 use App\Montador\Maquina;
@@ -109,4 +111,25 @@ function restosNoBanco(): array
         'esquemas' => (int) $admin->query("SELECT count(*) FROM pg_namespace WHERE nspname ~ '^t_[0-9]{10}_[0-9a-f]{12}$'")->fetchColumn(),
         'roles' => (int) $admin->query("SELECT count(*) FROM pg_roles WHERE rolname ~ '^r_[0-9]{10}_[0-9a-f]{12}$'")->fetchColumn(),
     ];
+}
+
+/** Marca como feitas todas as tarefas das fases dadas (todas, se não disser quais). */
+function fecharFases(Jogador $jogador, ?array $fases = null): Jogador
+{
+    foreach ($fases ?? [1, 2, 3, 4, 5, 6] as $n) {
+        foreach (app(CatalogoDeTarefas::class)->fase($n)->tarefas as $tarefa) {
+            Progresso::firstOrCreate(['jogador_id' => $jogador->id, 'tarefa' => $tarefa->id], ['concluida_em' => now()]);
+        }
+    }
+
+    return $jogador;
+}
+
+/** Entra como um jogador que já fechou todas as fases: as viagens e o final abrem por URL. */
+function entrarComTudoFechado(): Jogador
+{
+    $jogador = fecharFases(Jogador::create());
+    test()->actingAs($jogador);
+
+    return $jogador;
 }

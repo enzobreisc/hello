@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 
 it('abre as páginas do jogo', function (string $url, string $componente) {
+    entrarComTudoFechado();
     $this->get($url)->assertOk()->assertInertia(fn ($page) => $page->component($componente));
 })->with([
     ['/', 'Inicio'],

@@ -5,6 +5,7 @@ use App\Jornada\Dialogos\ProgressoDoRoteiro;
 use App\Jornada\RotaDaJornada;
 
 it('versão 1: Assembly leva à ponte para SQL e SQL à ponte para os agentes', function () {
+    entrarComTudoFechado();
     $this->get('/viagem/1')->assertOk()->assertInertia(fn ($page) => $page
         ->component('Viagem')
         ->where('roteiro.id', 'ponte_asm_sql')
@@ -33,6 +34,7 @@ it('versão 1: a abertura leva à primeira fase ativa e o início só lista as a
 });
 
 it('versão 2: com todas as fases ativas, valem as viagens 1 a 5', function () {
+    entrarComTudoFechado();
     config(['hello.fases_ativas' => [1, 2, 3, 4, 5, 6]]);
 
     foreach (range(1, 5) as $n) {
@@ -63,7 +65,7 @@ it('lista de fases malformada cai em todas as fases, sem quebrar', function () {
 });
 
 it('guarda o progresso da ponte separado do da viagem normal', function () {
-    $jogador = Jogador::create();
+    $jogador = fecharFases(Jogador::create());
     $this->actingAs($jogador);
 
     $this->postJson('/roteiros/ponte_asm_sql/progresso', ['no' => 'c24', 'escolhas' => []])->assertOk();
@@ -73,6 +75,7 @@ it('guarda o progresso da ponte separado do da viagem normal', function () {
 });
 
 it('o roteiro das pontes só chega validado: nós, personagens e tipo', function () {
+    entrarComTudoFechado();
     $this->get('/viagem/4')->assertInertia(fn ($page) => $page
         ->where('roteiro.versao_esquema', 2)
         ->has('roteiro.pula')
