@@ -18,6 +18,7 @@ import {
     mapaDeNos,
     nomeDoFalante,
     personagemDe,
+    podeVoltarEscolha,
     reducerDoDialogo,
     retomar,
 } from './roteiro';
@@ -303,13 +304,30 @@ function DialogoAtivo({
             <VisualmenteOculto role="status">{textoParaLeitor}</VisualmenteOculto>
         </>
     );
+    // Depois de uma resposta, dá para voltar à pergunta e responder de novo (a escolha anterior é desfeita).
+    const podeVoltar = !oculto && !ehNoDeEscolha(no) && podeVoltarEscolha(estado, nos);
     // Com opções na tela, quem avança é a escolha: um "Continuar" que não faz nada só confunde.
     const botaoAvancar =
         ehNoDeEscolha(no) && maquina.completo && !estado.terminou ? null : (
-            <button type="button" className="dialogo-avancar" disabled={estado.terminou}>
-                {textoDoBotao}
-                <span aria-hidden="true"> ▶</span>
-            </button>
+            <>
+                {podeVoltar ? (
+                    <button
+                        type="button"
+                        className="dialogo-voltar"
+                        onClick={(e) => {
+                            // O clique não pode chegar à caixa, que avança a fala.
+                            e.stopPropagation();
+                            despachar({ tipo: 'voltar' });
+                        }}
+                    >
+                        <span aria-hidden="true">‹ </span>Voltar à pergunta
+                    </button>
+                ) : null}
+                <button type="button" className="dialogo-avancar" disabled={estado.terminou}>
+                    {textoDoBotao}
+                    <span aria-hidden="true"> ▶</span>
+                </button>
+            </>
         );
 
     return (

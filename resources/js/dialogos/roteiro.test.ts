@@ -7,6 +7,7 @@ import {
     estadoInicial,
     historicoDeFalas,
     mapaDeNos,
+    podeVoltarEscolha,
     reducerDoDialogo,
     retomar,
 } from './roteiro';
@@ -33,6 +34,29 @@ describe('roteiro', () => {
         expect(estado.atual).toBe('rb');
         expect(estado.escolhas).toEqual([{ no: 'esc', indice: 1 }]);
         expect(destinoDe(nos.get('rb')!)).toBe('c1');
+    });
+
+    it('voltar desfaz a última escolha e reabre a pergunta, sem escolha anterior não faz nada', () => {
+        const reducer = reducerDoDialogo(nos);
+        const inicio = { ...estadoInicial(roteiro), atual: 'esc' };
+        expect(podeVoltarEscolha(inicio, nos)).toBe(false);
+        expect(reducer(inicio, { tipo: 'voltar' })).toBe(inicio);
+
+        const respondido = reducer(inicio, { tipo: 'escolher', indice: 1 });
+        expect(podeVoltarEscolha(respondido, nos)).toBe(true);
+
+        const voltou = reducer(respondido, { tipo: 'voltar' });
+        expect(voltou).toEqual({ ...inicio, atual: 'esc', historico: [], escolhas: [] });
+        expect(podeVoltarEscolha(voltou, nos)).toBe(false);
+    });
+
+    it('depois de voltar, a resposta pode ser refeita pela outra opção', () => {
+        const reducer = reducerDoDialogo(nos);
+        let estado = { ...estadoInicial(roteiro), atual: 'esc' };
+        estado = reducer(reducer(estado, { tipo: 'escolher', indice: 1 }), { tipo: 'voltar' });
+        estado = reducer(estado, { tipo: 'escolher', indice: 0 });
+        expect(estado.escolhas).toEqual([{ no: 'esc', indice: 0 }]);
+        expect(estado.historico).toEqual(['esc']);
     });
 
     it('termina no nó final e depois não anda mais', () => {

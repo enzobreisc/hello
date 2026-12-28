@@ -58,7 +58,21 @@ export interface EstadoDoDialogo {
 export type AcaoDoDialogo =
     | { tipo: 'avancar' }
     | { tipo: 'escolher'; indice: number }
+    | { tipo: 'voltar' }
     | { tipo: 'pular' };
+
+/**
+ * Dá para voltar à última pergunta: a fala atual veio de uma escolha, e essa escolha ainda está marcada. Serve para
+ * reler a pergunta antes de responder de novo.
+ */
+export function podeVoltarEscolha(estado: EstadoDoDialogo, nos: MapaDeNos): boolean {
+    if (estado.terminou || estado.historico.length === 0) {
+        return false;
+    }
+    const anterior = estado.historico[estado.historico.length - 1];
+    const noAnterior = nos.get(anterior);
+    return noAnterior !== undefined && ehNoDeEscolha(noAnterior) && estado.escolhas.some((e) => e.no === anterior);
+}
 
 export function estadoInicial(roteiro: Roteiro): EstadoDoDialogo {
     return { atual: roteiro.inicio, historico: [], escolhas: [], terminou: false };
@@ -140,6 +154,18 @@ export function reducerDoDialogo(nos: MapaDeNos) {
                     atual: destino,
                     historico: [...estado.historico, no.id],
                     escolhas: [...estado.escolhas.filter((e) => e.no !== no.id), { no: no.id, indice: acao.indice }],
+                };
+            }
+            case 'voltar': {
+                if (!podeVoltarEscolha(estado, nos)) {
+                    return estado;
+                }
+                const anterior = estado.historico[estado.historico.length - 1];
+                return {
+                    ...estado,
+                    atual: anterior,
+                    historico: estado.historico.slice(0, -1),
+                    escolhas: estado.escolhas.filter((e) => e.no !== anterior),
                 };
             }
         }

@@ -206,6 +206,22 @@ describe('escolhas', () => {
         expect(screen.queryByRole('region', { name: 'Histórico das falas' })).not.toBeInTheDocument();
     });
 
+    it('depois de responder, "Voltar à pergunta" reabre a pergunta com as opções e desfaz a resposta', () => {
+        const { onProgresso } = ateAEscolha();
+        apertar('2');
+        fireEvent.click(screen.getByRole('button', { name: /Voltar à pergunta/ }));
+
+        // a pergunta digita de novo, e só depois as opções aparecem
+        tocar(MS_POR_LETRA * 40);
+        expect(screen.getByRole('group', { name: 'Sua resposta' })).toBeInTheDocument();
+        expect(onProgresso).toHaveBeenLastCalledWith({ no: 'esc', escolhas: [], concluido: false });
+    });
+
+    it('"Voltar à pergunta" não aparece antes de haver uma resposta para desfazer', () => {
+        montar();
+        expect(screen.queryByRole('button', { name: /Voltar à pergunta/ })).not.toBeInTheDocument();
+    });
+
     it('com o histórico aberto, Enter não avança o diálogo', () => {
         montar();
         fireEvent.click(screen.getByRole('button', { name: 'Histórico das falas' }));
