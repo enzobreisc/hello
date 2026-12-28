@@ -9,7 +9,7 @@ O hello.\* é um projeto Laravel que custa **zero por mês** para manter no ar, 
 - **Laravel 13 cuida de todo o servidor:** páginas, contas, correção das tarefas e agentes de IA.
 - **O interpretador de Assembly é escrito em PHP.** Ele devolve cada passo da execução, e o navegador só reproduz. Existe uma única versão das regras.
 - **O SQL do jogador roda em outro banco**, com outra senha. Se alguém escapar dos limites, não encontra os dados do jogo.
-- **A primeira versão tem três fases:** Assembly, SQL e IA. São as que cabem nos planos gratuitos com correção no servidor.
+- **O jogo tem as seis fases, entregues juntas.** Assembly, SQL e IA são corrigidas no servidor e contam para o ranking. C, PHP e JavaScript rodam no navegador do jogador: o resultado conta para o progresso, mas não para o ranking.
 - **A espera do servidor gratuito vira cena.** A abertura do jogo roda em uma página estática enquanto o Laravel acorda.
 
 ## Visão geral
@@ -57,13 +57,14 @@ Na versão 1, os testes escondidos nunca vão para o navegador. O jogador vê s�
 
 Cada fase tem um corretor próprio atrás da mesma interface, então incluir uma fase nova não muda as outras.
 
-| Fase | Onde roda | Limites | Versão |
-| --- | --- | --- | --- |
-| Assembly | Interpretador em PHP, no Laravel | 10 mil instruções, 64 KB de memória simulada | 1 |
-| SQL | PostgreSQL descartável, separado do banco do jogo | 5 s por comando, 5 conexões | 1 |
-| Agentes de IA | Laravel, com o [AI SDK](https://laravel.com/docs/13.x/ai-sdk) | 6 passos por partida e cota diária | 1 |
-| JavaScript | Navegador, em um Web Worker | 2 s, sem acesso à página | 2 |
-| C e PHP | Navegador, com WebAssembly | 2 s | 2 |
+| Fase | Época | Onde roda | Limites | Corrigida |
+| --- | --- | --- | --- | --- |
+| 1 · Assembly | 1985 | Interpretador em PHP, no Laravel | 10 mil instruções, 64 KB de memória simulada | Servidor |
+| 2 · C | 1989 | Navegador, com WebAssembly | 2 s | Navegador |
+| 3 · PHP | 2000 | Navegador, com WebAssembly | 2 s | Navegador |
+| 4 · SQL | 2005 | PostgreSQL descartável, separado do banco do jogo | 5 s por comando, 5 conexões | Servidor |
+| 5 · JavaScript | 2015 | Navegador, em um Web Worker | 2 s, sem acesso à página | Navegador |
+| 6 · Agentes de IA | 2026 | Laravel, com o [AI SDK](https://laravel.com/docs/13.x/ai-sdk) | 6 passos por partida e cota diária | Servidor |
 
 ### Assembly
 
@@ -83,7 +84,7 @@ O agente é real, mas trabalha em um repositório de mentira guardado em memóri
 
 A cota gratuita do Groq é de [100 pedidos por dia por modelo](https://klymentiev.com/blog/groq-api-free-tier). Com 6 passos por partida, são cerca de 16 partidas ao vivo por dia. Depois disso, o jogo usa execuções gravadas e avisa o jogador, então a fase continua jogável.
 
-### Fases da versão 2
+### Fases de navegador (C, PHP e JavaScript)
 
 C, PHP e JavaScript rodam no navegador do próprio jogador, sem custo e sem risco para o servidor. Em troca, o servidor não confirma o resultado, então essas fases contam para o progresso, mas não para o ranking.
 
@@ -177,13 +178,13 @@ Cada etapa termina com algo no ar, para o projeto ser mostrável mesmo se parar 
 3. **Fase de Assembly jogável:** página de entrada, abertura, editor, passo a passo e testes escondidos.
 4. **Fase de SQL:** banco descartável, limites e ataques automatizados.
 5. **Fase de IA:** agente real, cota diária, execuções gravadas e avaliação.
-6. **Lançamento da versão 1:** ranking, teste de carga, README e vídeo curto.
-7. **Versão 2:** JavaScript, C e PHP no navegador, e depois os diálogos de cada ato.
+6. **Lançamento do jogo:** ranking, teste de carga, README e vídeo curto.
+7. **Fases de navegador:** JavaScript, C e PHP no navegador, e depois os diálogos de cada ato.
 
 ## Decisões em aberto
 
-- [ ] React ou Vue no Inertia? O plano supõe React.
-- [ ] Você tem CNPJ? Se tiver, a Oracle vira a opção mais forte.
+- [x] React ou Vue no Inertia? React, como em "Decisões fechadas".
+- [x] Você tem CNPJ? Não muda o plano: o jogo fica no Render, de custo zero. A Oracle só volta a ser alternativa se houver CNPJ.
 - [ ] O repositório pode ser público desde o começo? O plano de custo zero supõe que sim.
 - [ ] Qual nome no GitHub? O `*` não é aceito.
 - [ ] O modelo gratuito do Groq dá conta do agente com ferramentas? Testar antes da etapa 5.
