@@ -29,7 +29,7 @@ describe('Tela de escolha do modo', () => {
         expect(screen.getByRole('radio', { name: /Normal/ })).toBeChecked();
         expect(screen.getByText('Pistas grátis')).toBeInTheDocument();
         expect(screen.getByText('Sem pistas')).toBeInTheDocument();
-        expect(screen.getByText(/pontos x0,5/)).toBeInTheDocument();
+        expect(screen.getByText('x0,5')).toBeInTheDocument();
     });
 
     it('guarda a escolha no servidor e só então abre a fase 1', async () => {

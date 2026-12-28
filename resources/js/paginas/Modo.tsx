@@ -6,6 +6,7 @@ import { escolherModo } from '../fase/api';
 import { MULTIPLICADOR_DO_MODO } from '../fase/modos';
 import { corDaFase } from '../tema';
 import type { CartaoDeModo, ModoDeJogo } from '../tipos';
+import './modo.css';
 
 interface Props {
     modos: CartaoDeModo[];
@@ -47,46 +48,52 @@ export default function Modo({ modos, atual, primeiraFase }: Props) {
     return (
         <Layout>
             <Head title="Escolha o modo" />
-            {/* O arquivo que vem a seguir: a mesma linha "hello.ext · ano" do início e das cenas. */}
-            {ext && (
-                <p className="modo-proximo mono">
-                    a seguir: hello<span style={{ color: corDaFase[primeiraFase] }}>.{ext.ext}</span> <span className="suave">· {ext.ano}</span>
-                </p>
-            )}
-            <fieldset className="modo-escolha">
-                <legend>
-                    <h1>Como você quer jogar?</h1>
-                </legend>
-                <p className="suave">Dá para trocar de modo depois, entre uma tarefa e outra. Não dá no meio de uma etapa que já começou.</p>
-                <div className="cartoes-modo">
-                {modos.map((m) => (
-                    <label key={m.id} className={`cartao-modo cartao-modo-${m.id}${escolhido === m.id ? ' escolhido' : ''}`}>
-                        <input type="radio" name="modo" value={m.id} checked={escolhido === m.id} onChange={() => setEscolhido(m.id)} />
-                        {/* O estado também em texto, não só na cor do contorno. */}
-                        <span className="cartao-modo-marca mono" aria-hidden="true">
-                            {escolhido === m.id ? '(•) escolhido' : '( )'}
-                        </span>
-                        <span className="cartao-modo-nome">
-                            {m.nome} <span className="suave">· pontos {MULTIPLICADOR_DO_MODO[m.id]}</span>
-                        </span>
-                        <span className="cartao-modo-para">{m.para_quem}</span>
-                        <ul>
-                            {m.muda.map((item) => (
-                                <li key={item}>{item}</li>
-                            ))}
-                        </ul>
-                    </label>
-                ))}
+            <div className="modo-tela">
+                {/* O arquivo que vem a seguir: a mesma linha "hello.ext · ano" do início e das cenas. */}
+                {ext && (
+                    <p className="modo-a-seguir mono">
+                        a seguir: hello<span style={{ color: corDaFase[primeiraFase] }}>.{ext.ext}</span> <span className="suave">· {ext.ano}</span>
+                    </p>
+                )}
+                <fieldset className="modo-escolha">
+                    <legend>
+                        <h1>Como você quer jogar?</h1>
+                    </legend>
+                    <p className="suave modo-explica">
+                        Dá para trocar entre uma tarefa e outra, nunca no meio de uma etapa que já começou. O número é o multiplicador dos pontos.
+                    </p>
+                    <div className="modo-colunas">
+                        {modos.map((m) => (
+                            <label key={m.id} className={`modo-coluna modo-coluna-${m.id}${escolhido === m.id ? ' escolhido' : ''}`}>
+                                <input type="radio" name="modo" value={m.id} checked={escolhido === m.id} onChange={() => setEscolhido(m.id)} />
+                                {/* O estado também em texto, não só na cor da coluna. */}
+                                <span className="modo-marca mono" aria-hidden="true">
+                                    {escolhido === m.id ? '(•) escolhido' : '( )'}
+                                </span>
+                                <span className="modo-multiplicador mono">{MULTIPLICADOR_DO_MODO[m.id]}</span>
+                                <span className="modo-nome">{m.nome}</span>
+                                <span className="modo-para">{m.para_quem}</span>
+                                <span className="modo-muda-titulo mono suave">o que muda</span>
+                                <ul className="modo-muda">
+                                    {m.muda.map((item) => (
+                                        <li key={item}>{item}</li>
+                                    ))}
+                                </ul>
+                            </label>
+                        ))}
+                    </div>
+                </fieldset>
+                {erro && (
+                    <p className="aviso-erro" role="alert">
+                        {erro}
+                    </p>
+                )}
+                <div className="modo-acao">
+                    <button type="button" className="modo-seguir" onClick={() => void seguir()} disabled={enviando}>
+                        {enviando ? 'Guardando…' : `Começar no modo ${modos.find((m) => m.id === escolhido)?.nome ?? ''}`}
+                    </button>
                 </div>
-            </fieldset>
-            {erro && (
-                <p className="aviso-erro" role="alert">
-                    {erro}
-                </p>
-            )}
-            <button type="button" className="botao modo-seguir" onClick={() => void seguir()} disabled={enviando}>
-                {enviando ? 'Guardando…' : `Começar no modo ${modos.find((m) => m.id === escolhido)?.nome ?? ''}`}
-            </button>
+            </div>
         </Layout>
     );
 }

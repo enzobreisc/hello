@@ -1,18 +1,105 @@
-/* Status público. Só tokens do tema (tema.css): fundo, texto, linha, destaque âmbar e mono para números. */
+/* Status público, moldura escura (direção B): fundo #101218 com grade de 48px, texto #F2F0E8, destaque âmbar,
+   rótulos e números em IBM Plex Mono. Botões de 44px, raio 4px, foco com anel âmbar. */
 
 .status {
+    --fundo-moldura: #101218;
+    --grade: #171a22;
+    --texto-moldura: #f2f0e8;
+    --secundario: #b9bcc8;
+    --borda: #343846;
+    --borda-forte: #4a5062;
+    --cartao: #161922;
+    --ambar: #ffb23e;
+    --verde: #5cff8f;
+    --vermelho: #ff8a7a;
+
     display: flex;
     flex-direction: column;
     gap: 28px;
+    padding: 28px 40px 48px;
+    border-radius: 4px;
+    color: var(--texto-moldura);
+    background-color: var(--fundo-moldura);
+    background-image:
+        linear-gradient(var(--grade) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grade) 1px, transparent 1px);
+    background-size: 48px 48px;
+}
+
+.status :focus-visible {
+    outline: 2px solid var(--ambar);
+    outline-offset: 3px;
+}
+
+.mono {
+    font-family: var(--fonte-codigo);
+}
+
+/* ---------- cabeçalho ---------- */
+
+.status-cabeca {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+.status-eyebrow {
+    font-size: 15px;
+    color: var(--secundario);
+}
+
+.status-titulo-linha {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+    flex-wrap: wrap;
 }
 
 .status-cabeca h1 {
-    margin: 0 0 8px;
-    font-size: 36px;
-    line-height: 1.1;
+    margin: 0;
+    font-size: 96px;
+    line-height: 0.98;
+    letter-spacing: -3.5px;
+    font-weight: 700;
 }
 
-.status-cabeca p,
+.status-resumo {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 16px;
+    max-width: 440px;
+    text-align: right;
+}
+
+.status-resumo p {
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.5;
+}
+
+.status-ver {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 18px;
+    box-sizing: border-box;
+    border: 1px solid var(--borda-forte);
+    border-radius: 4px;
+    color: var(--texto-moldura);
+    font-weight: 700;
+    font-size: 15px;
+    text-decoration: none;
+}
+
+.status-ver:hover {
+    border-color: var(--ambar);
+    color: var(--ambar);
+}
+
 .status-bloco p {
     margin: 0;
 }
@@ -22,20 +109,25 @@
     flex-direction: column;
     gap: 12px;
     padding-top: 20px;
-    border-top: 1px solid var(--linha);
+    border-top: 1px solid var(--borda);
 }
 
 .status-bloco h2 {
     margin: 0;
-    font-size: 22px;
+    font-family: var(--fonte-codigo);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--secundario);
 }
 
 .suave {
-    color: var(--texto-suave);
+    color: var(--secundario);
 }
 
 .vazio {
-    color: var(--texto-suave);
+    color: var(--secundario);
     padding: 12px 0;
 }
 
@@ -48,7 +140,7 @@
     white-space: nowrap;
 }
 
-/* ---------- serviços ---------- */
+/* ---------- serviços: cartões de 72px com o estado em texto ---------- */
 
 .servicos {
     list-style: none;
@@ -56,21 +148,37 @@
     padding: 0;
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 12px;
+    gap: 14px;
 }
 
 .servico {
     display: flex;
     align-items: center;
     gap: 10px;
-    min-height: 44px;
-    padding: 10px 14px;
-    border: 1px solid var(--linha);
-    border-radius: 6px;
+    min-height: 72px;
+    padding: 0 20px;
+    border: 1px solid var(--borda);
+    border-radius: 4px;
+    background: var(--cartao);
+    font-size: 19px;
 }
 
 .servico-nome {
     flex: 1;
+}
+
+.servico strong {
+    font-family: var(--fonte-codigo);
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.servico.fora strong {
+    color: var(--vermelho);
+}
+
+.servico.no_ar strong {
+    color: var(--verde);
 }
 
 .bolinha {
@@ -78,15 +186,15 @@
     height: 12px;
     border-radius: 50%;
     flex: none;
-    background: var(--texto-suave);
+    background: var(--secundario);
 }
 
 .servico.no_ar .bolinha {
-    background: #5cd68a;
+    background: var(--verde);
 }
 
 .servico.fora .bolinha {
-    background: #ff8f80;
+    background: var(--vermelho);
 }
 
 /* ---------- tabela ---------- */
@@ -103,15 +211,22 @@
 
 .tabela-status th,
 .tabela-status td {
-    padding: 12px 10px;
-    border-bottom: 1px solid var(--linha);
+    height: 56px;
+    padding: 0 12px;
+    border-bottom: 1px solid var(--borda);
     text-align: left;
+    font-size: 19px;
 }
 
 .tabela-status thead th {
-    color: var(--texto-suave);
-    font-size: 14px;
-    font-weight: 500;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--borda-forte);
+    font-family: var(--fonte-codigo);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #9296a6;
 }
 
 .tabela-status tbody th {
@@ -121,28 +236,49 @@
 .tabela-status .num {
     text-align: right;
     font-family: var(--fonte-codigo);
+    font-size: 17px;
     font-variant-numeric: tabular-nums;
 }
 
 .tabela-status .ano {
     font-family: var(--fonte-codigo);
-    color: var(--destaque);
+    color: var(--ambar);
 }
 
-/* ---------- cota ---------- */
+/* ---------- cota do agente: barra de 14px com borda ---------- */
+
+.cota-linha {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
 
 .cota {
+    flex: 1;
     width: 100%;
-    height: 16px;
-    accent-color: var(--destaque);
+    height: 14px;
+    accent-color: var(--ambar);
+    border: 1px solid var(--borda-forte);
+    border-radius: 2px;
 }
 
 .status-rodape {
     font-size: 14px;
+    color: var(--secundario);
 }
 
-@media (max-width: 600px) {
+@media (max-width: 720px) {
+    .status {
+        padding: 20px 18px 36px;
+    }
+
     .status-cabeca h1 {
-        font-size: 30px;
+        font-size: 56px;
+        letter-spacing: -2px;
+    }
+
+    .status-resumo {
+        align-items: flex-start;
+        text-align: left;
     }
 }

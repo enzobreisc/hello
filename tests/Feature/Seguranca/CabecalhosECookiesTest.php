@@ -33,7 +33,7 @@ function cabecalhoObrigatorios($resposta): void
 
 it('toda página do jogo leva os cabeçalhos de segurança', function (string $url) {
     cabecalhoObrigatorios($this->get($url));
-})->with(['/', '/abertura', '/fase/1', '/fase/4', '/fase/6', '/viagem/1', '/final', '/modo', '/ranking', '/entrar', '/conta/criar', '/perfil']);
+})->with(['/', '/abertura', '/fase/1', '/fase/4', '/fase/6', '/viagem/1', '/final', '/modo', '/ranking', '/entrar', '/conta/criar', '/perfil', '/status', '/spec']);
 
 it('respostas de erro e de JSON também levam', function () {
     cabecalhoObrigatorios($this->get('/nada-aqui'));

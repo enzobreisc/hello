@@ -1,7 +1,7 @@
-import { Head } from '@inertiajs/react';
+import { Head, Link } from "@inertiajs/react";
 
-import Layout from '../componentes/Layout';
-import './status.css';
+import Layout from "../componentes/Layout";
+import "./status.css";
 
 export interface FaseStatus {
     numero: number;
@@ -15,7 +15,7 @@ export interface FaseStatus {
 
 export interface ServicoStatus {
     nome: string;
-    estado: 'no_ar' | 'fora';
+    estado: "no_ar" | "fora";
 }
 
 export interface Props {
@@ -26,39 +26,65 @@ export interface Props {
     servicos: ServicoStatus[];
 }
 
-const formatador = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 1 });
+const formatador = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 1 });
 
 /** Tempo em ms até 999 e em segundos depois: "320 ms", "1,2 s". */
 export function formatarTempo(ms: number | null): string {
     if (ms === null) {
-        return 'sem dados';
+        return "sem dados";
     }
 
-    return ms < 1000 ? `${formatador.format(ms)} ms` : `${formatador.format(ms / 1000)} s`;
+    return ms < 1000
+        ? `${formatador.format(ms)} ms`
+        : `${formatador.format(ms / 1000)} s`;
 }
 
-const ROTULO_ESTADO: Record<ServicoStatus['estado'], string> = {
-    no_ar: 'No ar',
-    fora: 'Fora do ar',
+const ROTULO_ESTADO: Record<ServicoStatus["estado"], string> = {
+    no_ar: "No ar",
+    fora: "Fora do ar",
 };
 
-export default function Status({ janela_dias, gerado_em, correcao, ia, servicos }: Props) {
+export default function Status({
+    janela_dias,
+    gerado_em,
+    correcao,
+    ia,
+    servicos,
+}: Props) {
     const fases = correcao?.fases ?? [];
     const totalCorrecoes = fases.reduce((soma, f) => soma + f.correcoes, 0);
-    const horaDoCalculo = new Date(gerado_em).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+    const horaDoCalculo = new Date(gerado_em).toLocaleTimeString("pt-BR", {
+        hour: "2-digit",
+        minute: "2-digit",
+    });
 
     return (
         <Layout>
             <Head title="Status" />
             <div className="status">
                 <header className="status-cabeca">
-                    <h1>Status</h1>
-                    <p className="suave">
-                        Números do jogo, lidos do banco na hora. Nenhum dado aqui identifica jogador, IP ou código enviado.
+                    <p className="status-eyebrow mono">
+                        /status · leitura pública
                     </p>
+                    <div className="status-titulo-linha">
+                        <h1>Status</h1>
+                        <div className="status-resumo">
+                            <p className="suave">
+                                Números do jogo, lidos do banco na hora. Nenhum
+                                dado aqui identifica jogador, IP ou código
+                                enviado.
+                            </p>
+                            <Link href="/spec" className="status-ver">
+                                Ver por dentro
+                            </Link>
+                        </div>
+                    </div>
                 </header>
 
-                <section className="status-bloco" aria-labelledby="status-servicos">
+                <section
+                    className="status-bloco"
+                    aria-labelledby="status-servicos"
+                >
                     <h2 id="status-servicos">Serviços</h2>
                     <ul className="servicos">
                         {servicos.map((s) => (
@@ -71,16 +97,24 @@ export default function Status({ janela_dias, gerado_em, correcao, ia, servicos 
                     </ul>
                 </section>
 
-                <section className="status-bloco" aria-labelledby="status-correcao">
-                    <h2 id="status-correcao">Tempo de correção por fase</h2>
+                <section
+                    className="status-bloco"
+                    aria-labelledby="status-correcao"
+                >
+                    <h2 id="status-correcao">
+                        Tempo de correção por fase · últimos {janela_dias} dias
+                    </h2>
                     <p className="suave">
-                        Últimos {janela_dias} dias. Mediana e p95 contam só as correções que terminaram (aprovadas ou reprovadas).
-                        Falhas são correções que não terminaram: erro na correção ou banco de correção fora do ar.
+                        Mediana e p95 contam só as correções que terminaram
+                        (aprovadas ou reprovadas). Falhas são correções que não
+                        terminaram: erro na correção ou banco de correção fora
+                        do ar.
                     </p>
 
                     {correcao === null ? (
                         <p className="vazio" role="status">
-                            Não foi possível ler os números agora. Tente de novo em instantes.
+                            Não foi possível ler os números agora. Tente de novo
+                            em instantes.
                         </p>
                     ) : (
                         <>
@@ -91,7 +125,9 @@ export default function Status({ janela_dias, gerado_em, correcao, ia, servicos 
                             )}
                             <div className="tabela-rolavel">
                                 <table className="tabela-status">
-                                    <caption className="visualmente-oculto">Tempo de correção e falhas por fase</caption>
+                                    <caption className="visualmente-oculto">
+                                        Tempo de correção e falhas por fase
+                                    </caption>
                                     <thead>
                                         <tr>
                                             <th scope="col">Fase</th>
@@ -113,12 +149,25 @@ export default function Status({ janela_dias, gerado_em, correcao, ia, servicos 
                                         {fases.map((f) => (
                                             <tr key={f.numero}>
                                                 <th scope="row">
-                                                    <span className="ano">{f.ano}</span> {f.nome}
+                                                    <span className="ano">
+                                                        {f.ano}
+                                                    </span>{" "}
+                                                    {f.nome}
                                                 </th>
-                                                <td className="num">{f.correcoes}</td>
-                                                <td className="num">{formatarTempo(f.mediana_ms)}</td>
-                                                <td className="num">{formatarTempo(f.p95_ms)}</td>
-                                                <td className="num">{f.falhas}</td>
+                                                <td className="num">
+                                                    {f.correcoes}
+                                                </td>
+                                                <td className="num">
+                                                    {formatarTempo(
+                                                        f.mediana_ms,
+                                                    )}
+                                                </td>
+                                                <td className="num">
+                                                    {formatarTempo(f.p95_ms)}
+                                                </td>
+                                                <td className="num">
+                                                    {f.falhas}
+                                                </td>
                                             </tr>
                                         ))}
                                     </tbody>
@@ -136,26 +185,31 @@ export default function Status({ janela_dias, gerado_em, correcao, ia, servicos 
                         </p>
                     ) : (
                         <>
-                            <p>
-                                <strong>
+                            <div className="cota-linha">
+                                <p>
+                                    <strong>
+                                        {ia.usados} de {ia.limite}
+                                    </strong>{" "}
+                                    pedidos ao provedor. O dia vira à meia-noite
+                                    UTC.
+                                </p>
+                                <progress
+                                    className="cota"
+                                    max={ia.limite}
+                                    value={Math.min(ia.usados, ia.limite)}
+                                    aria-label="Pedidos ao provedor de IA usados hoje"
+                                >
                                     {ia.usados} de {ia.limite}
-                                </strong>{' '}
-                                pedidos ao provedor. O dia vira à meia-noite UTC.
-                            </p>
-                            <progress
-                                className="cota"
-                                max={ia.limite}
-                                value={Math.min(ia.usados, ia.limite)}
-                                aria-label="Pedidos ao provedor de IA usados hoje"
-                            >
-                                {ia.usados} de {ia.limite}
-                            </progress>
+                                </progress>
+                            </div>
                         </>
                     )}
                 </section>
 
                 <p className="suave status-rodape">
-                    Atualizado às <time dateTime={gerado_em}>{horaDoCalculo}</time>. Os números ficam em cache por um minuto.
+                    Atualizado às{" "}
+                    <time dateTime={gerado_em}>{horaDoCalculo}</time>. Os
+                    números ficam em cache por um minuto.
                 </p>
             </div>
         </Layout>
