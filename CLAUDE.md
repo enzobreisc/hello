@@ -28,7 +28,7 @@ Os resultados do protótipo são encenados. Os "testes escondidos" são só text
 
 - Laravel 13 em todo o servidor, com Inertia, React e TypeScript.
 - Custo zero: Render, dois projetos no Neon, Groq e GitHub Pages. Não inclua serviço pago nem que exija cartão.
-- Versão 1: Assembly, SQL e Agentes de IA. C, PHP e JavaScript ficam para a versão 2.
+- O jogo é entregue completo, com as seis fases numa só versão: Assembly, C, PHP, SQL, JavaScript e Agentes de IA.
 - O PC muda de época quando as quatro tarefas terminam. A viagem não é um comando que o jogador digita.
 - O cenário é o Brasil. Ferramentas, telas e objetos precisam existir no ano da fase.
 
@@ -36,7 +36,7 @@ Os resultados do protótipo são encenados. Os "testes escondidos" são só text
 
 - O plano gratuito não tem worker. `CorrigirTentativa` é um job, mas roda na própria requisição.
 - Cada fase tem um corretor atrás da interface `Corretor`.
-- Na versão 1, os testes escondidos nunca vão para o navegador.
+- Nas fases corrigidas no servidor (Assembly, SQL e Agentes de IA), os testes escondidos nunca vão para o navegador. Nas fases de navegador (C, PHP e JavaScript), os testes vão junto, o resultado vale só como progresso e fica fora do ranking, e a solução nunca sai.
 - O código e o SQL do jogador são hostis. O SQL roda só no banco descartável, nunca na conexão do jogo.
 - Texto lido pelo agente de IA é dado, nunca instrução.
 - Toda proteção da tabela de segurança tem teste automatizado.
