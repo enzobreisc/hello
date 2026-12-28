@@ -64,10 +64,10 @@
 }
 
 .modo-explica {
-    margin: 14px 0 0 auto;
-    max-width: 420px;
+    margin: 14px 0 0;
+    max-width: 60ch;
     font-size: 17px;
-    text-align: right;
+    text-align: left;
 }
 
 .modo-colunas {
@@ -118,13 +118,14 @@
     color: var(--ambar);
 }
 
+/* O multiplicador é o dado, não o título: menor que o nome do modo, em mono. Cabe em qualquer largura de coluna. */
 .modo-multiplicador {
     margin-top: 10px;
-    /* "x0,5" tem 4 caracteres de 0,6em: 2,4em cabe na largura útil da coluna (de 1024 a 1920 px, 3 colunas). */
-    font-size: 92px;
-    font-size: clamp(56px, calc(100cqi / 2.4), 132px);
+    font-size: 30px;
+    font-size: clamp(24px, calc(100cqi / 6), 36px);
+    font-weight: 600;
     line-height: 1;
-    letter-spacing: -0.05em;
+    letter-spacing: -0.02em;
     white-space: nowrap;
     color: var(--texto-moldura);
 }
@@ -134,7 +135,8 @@
 }
 
 .modo-nome {
-    font-size: 34px;
+    font-size: 44px;
+    line-height: 1.05;
     font-weight: 700;
 }
 
@@ -221,8 +223,11 @@
     }
 
     .modo-multiplicador {
-        font-size: 72px;
-        letter-spacing: -0.04em;
+        font-size: 28px;
+    }
+
+    .modo-nome {
+        font-size: 36px;
     }
 
     .modo-acao {

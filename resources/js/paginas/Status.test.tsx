@@ -37,7 +37,26 @@ describe('Status', () => {
         expect(within(linhas[2]).getByText('250 ms')).toBeInTheDocument();
 
         expect(screen.getByText('5 de 100', { selector: 'strong' })).toBeInTheDocument();
-        expect(screen.getByRole('progressbar', { name: 'Pedidos ao provedor de IA usados hoje' })).toHaveAttribute('value', '5');
+        const barra = screen.getByRole('progressbar', { name: 'Pedidos ao provedor de IA usados hoje' });
+        expect(barra).toHaveAttribute('aria-valuenow', '5');
+        expect(barra).toHaveAttribute('aria-valuemax', '100');
+        expect(barra.firstElementChild).toHaveStyle({ width: '5%' });
+    });
+
+    it('com 0 pedidos a barra fica vazia, e a legenda de IA desligada aparece só quando o servidor diz que está desligada', () => {
+        const { unmount } = render(<Status {...base} correcao={{ fases: [] }} ia={{ usados: 0, limite: 100 }} />);
+        expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '0');
+        expect(screen.getByRole('progressbar').firstElementChild).toHaveStyle({ width: '0%' });
+        expect(screen.queryByText(/IA ao vivo desligada/)).not.toBeInTheDocument();
+        unmount();
+
+        render(<Status {...base} correcao={{ fases: [] }} ia={{ usados: 0, limite: 100, ao_vivo: false }} />);
+        expect(screen.getByText(/IA ao vivo desligada/)).toBeInTheDocument();
+    });
+
+    it('com limite 0 a barra não divide por zero', () => {
+        render(<Status {...base} correcao={{ fases: [] }} ia={{ usados: 0, limite: 0 }} />);
+        expect(screen.getByRole('progressbar').firstElementChild).toHaveStyle({ width: '0%' });
     });
 
     it('lista os serviços com o texto do estado, não só a cor', () => {

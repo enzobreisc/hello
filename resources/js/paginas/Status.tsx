@@ -22,7 +22,8 @@ export interface Props {
     janela_dias: number;
     gerado_em: string;
     correcao: { fases: FaseStatus[] } | null;
-    ia: { usados: number; limite: number } | null;
+    /** ao_vivo: false quando o agente de IA não tem chave e a cota não é gasta. Sem o campo, a legenda não aparece. */
+    ia: { usados: number; limite: number; ao_vivo?: boolean } | null;
     servicos: ServicoStatus[];
 }
 
@@ -37,6 +38,15 @@ export function formatarTempo(ms: number | null): string {
     return ms < 1000
         ? `${formatador.format(ms)} ms`
         : `${formatador.format(ms / 1000)} s`;
+}
+
+/** Percentual da cota preenchido (0 a 100). Sem limite (0), a barra fica vazia. */
+export function percentualDaCota(usados: number, limite: number): number {
+    if (limite <= 0) {
+        return 0;
+    }
+
+    return Math.min(100, Math.max(0, (usados / limite) * 100));
 }
 
 const ROTULO_ESTADO: Record<ServicoStatus["estado"], string> = {
@@ -196,15 +206,30 @@ export default function Status({
                                     pedidos ao provedor. O dia vira à meia-noite
                                     UTC.
                                 </p>
-                                <progress
+                                {/* Barra própria (não o <progress> nativo): com 0 pedidos ela fica vazia em todos os navegadores. */}
+                                <div
                                     className="cota"
-                                    max={ia.limite}
-                                    value={Math.min(ia.usados, ia.limite)}
+                                    role="progressbar"
                                     aria-label="Pedidos ao provedor de IA usados hoje"
+                                    aria-valuemin={0}
+                                    aria-valuemax={ia.limite}
+                                    aria-valuenow={Math.min(ia.usados, ia.limite)}
+                                    aria-valuetext={`${ia.usados} de ${ia.limite}`}
                                 >
-                                    {ia.usados} de {ia.limite}
-                                </progress>
+                                    <span
+                                        className="cota-preenchido"
+                                        style={{
+                                            width: `${percentualDaCota(ia.usados, ia.limite)}%`,
+                                        }}
+                                    />
+                                </div>
                             </div>
+                            {ia.ao_vivo === false && (
+                                <p className="cota-legenda suave">
+                                    IA ao vivo desligada. A barra só anda com
+                                    pedidos ao provedor.
+                                </p>
+                            )}
                         </>
                     )}
                 </section>

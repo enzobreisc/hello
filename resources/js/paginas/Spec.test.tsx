@@ -49,6 +49,18 @@ describe('Folha de especificações', () => {
         expect(within(linhas[0]).getByTitle('linha 1, laço')).toBeInTheDocument();
     });
 
+    it('cada célula da tabela de proteções leva o rótulo da coluna, para virar cartão no celular', () => {
+        render(<Spec protecoes={protecoes} camadas={camadas} numeros={null} />);
+
+        const tabela = screen.getByRole('table', { name: /Riscos, regra de cada proteção/ });
+        const linhas = within(tabela).getAllByRole('row').slice(1);
+        expect(linhas).toHaveLength(9);
+        for (const linha of linhas) {
+            const rotulos = Array.from(linha.querySelectorAll('[data-rotulo]')).map((c) => c.getAttribute('data-rotulo'));
+            expect(rotulos).toEqual(['Nº', 'Risco', 'Limite ou regra', 'Teste']);
+        }
+    });
+
     it('o rodapé de números só aparece quando o arquivo de números existe', () => {
         const { unmount } = render(<Spec protecoes={protecoes} camadas={camadas} numeros={null} />);
         expect(screen.queryByText('testes PHP (composer test)')).not.toBeInTheDocument();

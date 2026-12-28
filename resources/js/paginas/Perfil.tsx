@@ -167,7 +167,7 @@ export default function Perfil({ perfil, meu }: Props) {
                             </dd>
                         </div>
                         <div>
-                            <dt>Tempo jogado</dt>
+                            <dt>Tempo até aprovar</dt>
                             <dd>{formatarTempo(resumo.tempo_s)}</dd>
                         </div>
                     </dl>
@@ -178,6 +178,10 @@ export default function Perfil({ perfil, meu }: Props) {
                             Pontos: cada tarefa vale pontos-base × o multiplicador do modo, menos o custo das pistas; com a solução à vista, vale 0.
                             Só contam para o ranking as {resumo.de} tarefas das fases corrigidas no servidor
                             {resumo.total_do_jogo ? ` (o jogo todo tem ${resumo.total_do_jogo})` : ''}.
+                        </p>
+                        <p className="suave perfil-explicacao">
+                            Tempo até aprovar: a soma, das tarefas que contam para o ranking, do primeiro envio até a aprovação de cada uma.
+                            Tarefa feita com a solução à vista não entra.
                         </p>
                         {!ranking && meu && (
                             <p className="suave">
@@ -197,7 +201,8 @@ export default function Perfil({ perfil, meu }: Props) {
                                             <span className="mult">×{String(m.multiplicador).replace('.', ',')}</span>
                                         </span>
                                         <span className="conta">
-                                            {m.tarefas} {m.tarefas === 1 ? 'tarefa' : 'tarefas'}
+                                            {m.tarefas}
+                                            <span className="conta-rotulo">{m.tarefas === 1 ? 'tarefa' : 'tarefas'}</span>
                                         </span>
                                         <span className="suave">{m.pontos} pontos</span>
                                     </li>
@@ -254,7 +259,6 @@ export default function Perfil({ perfil, meu }: Props) {
                                         </div>
                                     ))
                             )}
-                            <p className="suave">Tempo = do primeiro envio da tarefa até a aprovação.</p>
                         </section>
 
                         {(perfil.navegador ?? []).some((f) => f.feitas > 0) && (
