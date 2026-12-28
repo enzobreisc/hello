@@ -65,7 +65,9 @@ it('uma etapa conta quando os testes dela e os das anteriores passam', function 
 
     expect($r->json('situacao'))->toBe('reprovada')
         ->and($r->json('etapas_concluidas'))->toBe(2)
-        ->and(collect($r->json('resultados'))->pluck('passou')->all())->toBe([true, true, true, true, true, true, false, true, false])
+        // A etapa 3 ainda não abriu: os testes dela não aparecem como reprovados, só a contagem (etapas_bloqueadas).
+        ->and(collect($r->json('resultados'))->pluck('passou')->all())->toBe([true, true, true, true, true, true])
+        ->and($r->json('etapas_bloqueadas'))->toBe([['n' => 3, 'testes' => 3]])
         ->and(Progresso::count())->toBe(0);
 });
 

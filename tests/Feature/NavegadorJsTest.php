@@ -72,14 +72,17 @@ it('teste que o navegador não mandou conta como reprovado, e o nome vem do serv
     ativarJs();
     $this->post('/visitante');
     $selo = $this->getJson('/tarefas/js-1/casos')->json('selo');
-    $parcial = array_slice(resultadosDe('js-1'), 0, 3);
+    $parcial = array_slice(resultadosDe('js-1'), 0, 2);
     $parcial[0]['nome'] = 'nome inventado';
 
     $r = $this->postJson('/tarefas/js-1/tentativas', envioJs('js-1', $selo, ['resultados' => $parcial]))->assertCreated();
     expect($r->json('situacao'))->toBe('reprovada')
-        ->and($r->json('etapas_concluidas'))->toBe(1)
+        ->and($r->json('etapas_concluidas'))->toBe(0)
         ->and($r->json('resultados.0.nome'))->toBe('só a última chamada roda')
-        ->and($r->json('resultados.3.passou'))->toBeFalse();
+        ->and($r->json('resultados.2.passou'))->toBeFalse()
+        // Só a etapa atual aparece; as outras chegam como contagem.
+        ->and($r->json('resultados'))->toHaveCount(3)
+        ->and($r->json('etapas_bloqueadas'))->toBe([['n' => 2, 'testes' => 3], ['n' => 3, 'testes' => 4]]);
 });
 
 it('recusa selo adulterado, de outra tarefa, de outro jogador ou ausente', function () {
