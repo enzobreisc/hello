@@ -5,6 +5,8 @@ Jogo sobre a vida de dev: um PC atravessa seis épocas da programação (Assembl
 - **Jogar:** https://hello-mlfb.onrender.com (sem cadastro: começa como visitante)
 - **Por dentro, sem jogar:** [/spec](https://hello-mlfb.onrender.com/spec) mostra as proteções de segurança, cada uma com o teste que a cobre, e os números do projeto. [/status](https://hello-mlfb.onrender.com/status) mostra o tempo de correção por fase e a cota da IA, lidos do banco na hora.
 
+![Tela de início do hello.* em 1440 px](docs/capturas/inicio-1440.png)
+
 ## O que isto demonstra
 
 | Área | Onde se vê no código |
