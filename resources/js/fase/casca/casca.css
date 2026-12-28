@@ -46,6 +46,16 @@ html.casca-ativa body {
     --c-executar-fg: #0a140e;
 }
 
+/* 2005: o cliente de banco. Azul de janela, a barra da cor do título e o laranja do Executar. */
+.fase.casca[data-epoca='2005'] {
+    --c-barra: var(--ep-titulo-bg);
+    --c-barra-texto: var(--ep-titulo-fg);
+    --c-linha: var(--ep-painel-borda);
+    --c-acao: var(--ep-acao-bg);
+    --c-executar-bg: var(--ep-acao-bg);
+    --c-executar-fg: var(--ep-acao-fg);
+}
+
 .fase.casca button {
     cursor: pointer;
 }
