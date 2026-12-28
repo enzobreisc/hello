@@ -1961,98 +1961,14 @@
 
 /* ---------- 1989: o compilador em tela azul (C) ---------- */
 
+/* A casca (casca/casca.css) desenha a barra, o pedido, o editor e o console. Aqui ficam só as partes do C: as cores de
+   resultado, a linha destacada, a janela de mensagens, o mapa de testes e a caixa de ajuda (F1). */
 .fase-c {
-    display: flex;
-    flex-direction: column;
-    height: 100vh;
-    min-height: 0;
-    font-size: var(--ep-tam-ui);
-    line-height: 1.1;
     --ep-ok: #55ff55;
     --ep-erro: #ff5555;
     --ep-alerta: #ffff55;
     --ep-foco: #ffff55;
     color: var(--ep-texto);
-}
-
-.fase-c .c-menu,
-.fase-c .c-barra {
-    display: flex;
-    align-items: center;
-    gap: 18px;
-    background: var(--ep-barra-bg);
-    color: var(--ep-barra-fg);
-    padding: 0 20px;
-    min-height: 42px;
-}
-
-.fase-c .c-menu-itens {
-    display: flex;
-    gap: 32px;
-}
-
-.fase-c .c-sair {
-    margin-left: auto;
-    color: inherit;
-    text-decoration: underline;
-}
-
-.fase-c .c-grade {
-    flex: 1;
-    min-height: 0;
-    display: grid;
-    grid-template-columns: minmax(0, 1.65fr) minmax(300px, 1fr);
-    grid-template-rows: minmax(0, 1fr) 172px;
-    grid-template-areas:
-        'editor direita'
-        'testes direita';
-    gap: 28px 20px;
-    padding: 26px 20px 18px;
-}
-
-.fase-c .c-editor {
-    grid-area: editor;
-}
-.fase-c .c-testes {
-    grid-area: testes;
-}
-.fase-c .c-direita {
-    grid-area: direita;
-    display: flex;
-    flex-direction: column;
-    gap: 28px;
-    min-height: 0;
-}
-
-.fase-c .c-painel {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    min-height: 0;
-    border: 6px double var(--ep-borda);
-    padding: 14px 8px 8px;
-}
-
-.fase-c .c-rotulo {
-    position: absolute;
-    top: -16px;
-    left: 20px;
-    margin: 0;
-    padding: 0 8px;
-    background: var(--ep-fundo);
-    color: var(--ep-rotulo);
-    font-weight: 400;
-    font-size: var(--ep-tam-ui);
-    line-height: 1.1;
-}
-
-.fase-c .c-saida .c-rotulo {
-    background: var(--ep-fundo);
-}
-
-.fase-c .c-editor .editor {
-    flex: 1;
-    overflow: auto;
 }
 
 .fase-c .cm-editor {
@@ -2062,47 +1978,6 @@
 .fase-c .cm-linha-destacada {
     background: var(--ep-destaque-bg);
     color: var(--ep-destaque-fg);
-}
-
-.fase-c .c-lista {
-    flex: none;
-}
-
-.fase-c .c-lista .tarefa {
-    min-height: 44px;
-    font-size: var(--ep-tam-ui);
-}
-
-.fase-c .tarefa:hover:not([aria-current='true']) {
-    background: color-mix(in srgb, var(--ep-selecao-bg) 35%, transparent);
-}
-
-.fase-c .c-tarefa {
-    flex: 1;
-}
-
-.fase-c .c-tarefa-corpo {
-    flex: 1;
-    padding: 4px 8px;
-    color: var(--ep-enunciado);
-}
-
-.fase-c .c-tarefa-corpo .historia,
-.fase-c .c-tarefa-corpo .resultados,
-.fase-c .c-tarefa-corpo .etapas {
-    color: var(--ep-texto);
-}
-
-.fase-c .c-saida {
-    flex: none;
-    height: 172px;
-    background: var(--ep-saida-bg);
-    border-color: var(--ep-borda);
-}
-
-.fase-c .c-saida-texto {
-    overflow: auto;
-    min-height: 0;
 }
 
 .fase-c .c-saida-linha {
@@ -2115,10 +1990,6 @@
 
 .fase-c .c-saida-linha.erro {
     color: var(--ep-erro);
-}
-
-.fase-c .c-saida > .c-saida-linha {
-    margin-top: 6px;
 }
 
 .fase-c .c-celulas {
@@ -2163,40 +2034,6 @@
 
 .fase-c .c-celula-nome {
     color: var(--ep-rotulo);
-}
-
-.fase-c .c-barra {
-    min-height: 44px;
-    padding: 0 20px;
-}
-
-.fase-c .c-tecla {
-    border: 0;
-    background: transparent;
-    color: var(--ep-barra-fg);
-    min-height: 44px;
-    padding: 0 8px;
-    cursor: pointer;
-}
-
-.fase-c .c-tecla b {
-    color: var(--ep-tecla);
-    font-weight: 400;
-}
-
-.fase-c .c-tecla:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-}
-
-.fase-c .c-tecla:hover:not(:disabled) {
-    background: var(--ep-selecao-bg);
-}
-
-.fase-c .c-barra .acoes {
-    margin-left: auto;
-    flex-direction: row;
-    gap: 10px;
 }
 
 .fase-c .botao-era {
@@ -2540,34 +2377,17 @@
 }
 
 @media (max-width: 900px) {
-    .fase-c .c-menu-itens {
-        display: none;
-    }
-    .fase-c .c-barra {
-        flex-wrap: wrap;
-        padding: 4px 12px;
-    }
-    .fase-c,
     .fase-php {
         max-width: 100vw;
         overflow-x: hidden;
         height: auto;
         min-height: 100vh;
     }
-    .fase-c .c-grade,
     .fase-php .p-grade {
         /* minmax(0, ...): sem isso a linha de código mais longa (white-space: pre) estica a coluna além da tela */
         grid-template-columns: minmax(0, 1fr);
         grid-template-rows: none;
         grid-template-areas: none;
-    }
-    .fase-c .c-editor,
-    .fase-c .c-testes,
-    .fase-c .c-direita {
-        grid-area: auto;
-    }
-    .fase-c .c-editor {
-        min-height: 320px;
     }
     .fase-php .p-esquerda {
         grid-template-rows: none;

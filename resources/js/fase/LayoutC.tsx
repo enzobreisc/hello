@@ -1,24 +1,7 @@
-import { Link } from '@inertiajs/react';
-
 import { EditorDeCodigo } from '../editor';
-import { Acoes, Acompanhamento, Aviso, Enunciado, marcaDaTarefa, nomeDaTarefa } from './Comum';
 import type { PropsDoLayout } from './Comum';
-import DocDeAjuda from './DocDeAjuda';
+import CascaDaFase from './casca/CascaDaFase';
 import type { Jogo } from './useJogo';
-
-const MENU = ['Arquivo', 'Editar', 'Executar', 'Compilar', 'Projeto', 'Opções', 'Depurar'];
-
-/** Um painel de borda dupla com o rótulo sobre a borda, como na tela do compilador. */
-function Painel({ rotulo, classe = '', children, ...resto }: { rotulo: string; classe?: string; children: React.ReactNode } & React.HTMLAttributes<HTMLElement>) {
-    return (
-        <section className={`c-painel ${classe}`} aria-label={rotulo} {...resto}>
-            <h2 className="c-rotulo" aria-hidden="true">
-                {rotulo}
-            </h2>
-            {children}
-        </section>
-    );
-}
 
 /** O mapa de testes: uma célula por teste, como as células da memória do protótipo. Nada aqui é inventado: vem da última execução. */
 function MapaDeTestes({ jogo }: { jogo: Jogo }) {
@@ -49,7 +32,7 @@ function MapaDeTestes({ jogo }: { jogo: Jogo }) {
 /** A janela de mensagens: compilação, o que o programa imprimiu e o desafio do Difícil. */
 function Saida({ jogo }: { jogo: Jogo }) {
     const l = jogo.local;
-    if (!l) return <p className="c-saida-linha">Pronto para compilar.</p>;
+    if (!l) return <p className="casca-vazio">Pronto para compilar.</p>;
     const falhas = l.resultados.filter((r) => !r.passou).length;
     return (
         <div role="log" aria-live="polite" className="c-saida-texto">
@@ -60,7 +43,7 @@ function Saida({ jogo }: { jogo: Jogo }) {
                     {linha}
                 </p>
             ))}
-            {l.desafio.some((d) => !d.passou) && l.desafio.filter((d) => !d.passou).map((d) => (
+            {l.desafio.filter((d) => !d.passou).map((d) => (
                 <p key={d.chave} className="c-saida-linha erro">
                     Desafio: {d.descricao}
                 </p>
@@ -69,79 +52,34 @@ function Saida({ jogo }: { jogo: Jogo }) {
     );
 }
 
-/** Fase 2 (1989): o compilador em tela azul, com menu, painéis de borda dupla e barra de teclas. */
-export default function LayoutC({ fase, jogo, config, proxima, logado }: PropsDoLayout) {
+/** Fase 2 (1989): o compilador em tela azul, dentro da casca comum. O editor e a moldura de dupla linha são de 1989. */
+export default function LayoutC(props: PropsDoLayout) {
+    const { jogo, config } = props;
     const { tarefa } = jogo;
+    const testes = tarefa.etapas.reduce((n, e) => n + e.testes.length, 0);
+    const passaram = (jogo.local?.resultados ?? []).filter((r) => r.passou).length;
+
     return (
-        <div className="fase fase-c" data-epoca={config.epoca}>
-            <header className="c-menu">
-                <span className="c-menu-itens" aria-hidden="true">
-                    {MENU.map((m) => (
-                        <span key={m}>{m}</span>
-                    ))}
-                </span>
-                <Link href="/" className="c-sair">
-                    {config.rotuloInicio}
-                </Link>
-            </header>
-
-            <div className="c-grade">
-                <Painel rotulo={config.arquivo.toUpperCase()} classe="c-editor">
-                    <EditorDeCodigo
-                        chave={tarefa.id}
-                        valor={jogo.codigo}
-                        onChange={jogo.setCodigo}
-                        hl={tarefa.hl}
-                        linguagem={config.linguagem}
-                        numeros={config.numeros}
-                        rotulo={`Código C de ${tarefa.nome}`}
-                        aoExecutar={() => void jogo.executar()}
-                    />
-                </Painel>
-
-                <Painel rotulo={`TESTES ${(jogo.local?.resultados ?? []).filter((r) => r.passou).length}/${tarefa.etapas.reduce((n, e) => n + e.testes.length, 0)}`} classe="c-testes">
-                    <MapaDeTestes jogo={jogo} />
-                </Painel>
-
-                <div className="c-direita">
-                    <Painel rotulo={`${config.rotuloLista.toUpperCase()} ${jogo.concluidas}/${jogo.totalDeTarefas}`} classe="c-lista">
-                        <ol className="tarefas">
-                            {fase.tarefas.map((t, i) => (
-                                <li key={t.id}>
-                                    <button type="button" className="tarefa" aria-current={i === jogo.indice ? 'true' : undefined} onClick={() => jogo.irPara(i)}>
-                                        <span className="tarefa-marca" aria-hidden="true">
-                                            {marcaDaTarefa(jogo, t, i)}
-                                        </span>
-                                        <span>{nomeDaTarefa(t)}</span>
-                                    </button>
-                                </li>
-                            ))}
-                        </ol>
-                    </Painel>
-                    <Painel rotulo={`TAREFA ${jogo.indice + 1}`} classe="c-tarefa">
-                        <div className="c-tarefa-corpo rolagem">
-                            <Aviso jogo={jogo} logado={logado} />
-                            <Enunciado tarefa={tarefa} jogo={jogo} />
-                            <Acompanhamento jogo={jogo} logado={logado} />
-                        </div>
-                    </Painel>
-                    <Painel rotulo="SAÍDA" classe="c-saida">
-                        <Saida jogo={jogo} />
-                    </Painel>
-                </div>
-            </div>
-
-            <footer className="c-barra">
-                <button type="button" className="c-tecla" onClick={() => jogo.setDocAberto(true)} aria-haspopup="dialog">
-                    <b>F1</b> Ajuda
-                </button>
-                <button type="button" className="c-tecla" onClick={jogo.voltarAoInicial} disabled={jogo.codigo === tarefa.code}>
-                    Código inicial
-                </button>
-                <Acoes jogo={jogo} config={config} proxima={proxima} logado={logado} classe="botao-era" />
-            </footer>
-
-            {jogo.docAberto && <DocDeAjuda titulo={tarefa.dt} texto={tarefa.db} exemplo={tarefa.de} cabecalho="Ajuda" rotuloFechar={config.rotuloFecharDoc} onFechar={() => jogo.setDocAberto(false)} />}
-        </div>
+        <CascaDaFase
+            {...props}
+            classeDaFase="fase-c"
+            cabecalhoDoManual="Ajuda"
+            editor={
+                <EditorDeCodigo
+                    chave={tarefa.id}
+                    valor={jogo.codigo}
+                    onChange={jogo.setCodigo}
+                    hl={tarefa.hl}
+                    linguagem={config.linguagem}
+                    numeros={config.numeros}
+                    rotulo={`Código C de ${tarefa.nome}`}
+                    aoExecutar={() => void jogo.executar()}
+                />
+            }
+            abasDoConsole={[
+                { id: 'saida', rotulo: 'Saída', conteudo: <Saida jogo={jogo} /> },
+                { id: 'testes', rotulo: `Testes ${passaram}/${testes}`, conteudo: <MapaDeTestes jogo={jogo} /> },
+            ]}
+        />
     );
 }

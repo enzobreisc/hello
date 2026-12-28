@@ -25,6 +25,9 @@ html.casca-ativa body {
     --c-executar-bg: var(--ep-codigo);
     --c-executar-fg: var(--ep-tela);
     --c-atual: #e8b04a;
+    /* o texto sobre o azul de acao (passo feito) e sobre o amarelo de etapa atual: cada época corrige se o fundo for claro */
+    --c-acao-texto: #fff;
+    --c-atual-texto: var(--ep-texto);
 
     height: 100dvh;
     min-height: 0;
@@ -44,6 +47,105 @@ html.casca-ativa body {
     --c-acao: #2f4a86;
     --c-executar-bg: #5be07a;
     --c-executar-fg: #0a140e;
+}
+
+/* 1989: o compilador em tela azul. Barra cinza com letra preta; pedido, editor e console são o mesmo azul,
+   separados pela moldura de dupla linha. Sem cantos: a época não tem raio. As cores de resultado são as do protótipo. */
+.fase.casca[data-epoca='1989'] {
+    --ep-painel: var(--ep-fundo);
+    --ep-moldura: var(--ep-fundo);
+    --ep-tela: var(--ep-fundo);
+    --ep-aro: var(--ep-fundo);
+    --c-barra: var(--ep-barra-bg);
+    --c-barra-texto: var(--ep-barra-fg);
+    --c-linha: var(--ep-borda);
+    --c-suave: #a8a8a8;
+    --c-acao: var(--ep-acao-bg);
+    --c-acao-texto: var(--ep-acao-fg);
+    --c-atual: var(--ep-acao-bg);
+    --c-atual-texto: var(--ep-acao-fg);
+    --c-ok: #55ff55;
+    --c-erro: #ff5555;
+    --c-executar-bg: var(--ep-acao-bg);
+    --c-executar-fg: var(--ep-acao-fg);
+    font-family: var(--ep-fonte-ui);
+}
+
+.fase.casca[data-epoca='1989'] .casca-topo {
+    --ep-foco: #000000;
+    --ep-foco-contra: #a8a8a8;
+}
+
+.fase.casca[data-epoca='1989'] .casca-marca {
+    font: 400 24px var(--ep-fonte-ui);
+}
+
+.fase.casca[data-epoca='1989'] .casca-segmento-feita i {
+    background: var(--ep-barra-fg);
+}
+
+/* No celular a barra tem de caber em 390 px com o "Sair": a marca e o seletor de modo descem de corpo. */
+@media (max-width: 899.98px) {
+    .fase.casca[data-epoca='1989'] .casca-marca {
+        font-size: 20px;
+    }
+
+    .fase.casca[data-epoca='1989'] .casca-topo .barra-modo-troca select {
+        font: 400 20px var(--ep-fonte-ui);
+        padding: 0 22px 0 6px;
+    }
+}
+
+.fase.casca[data-epoca='1989'] .casca-pedido,
+.fase.casca[data-epoca='1989'] .casca-console,
+.fase.casca[data-epoca='1989'] .casca-editor {
+    border: 6px double var(--ep-borda);
+    border-radius: 0;
+}
+
+.fase.casca[data-epoca='1989'] .casca-tela {
+    border-radius: 0;
+}
+
+.fase.casca[data-epoca='1989'] .casca-botao-sutil,
+.fase.casca[data-epoca='1989'] .casca-executar,
+.fase.casca[data-epoca='1989'] .casca-sair,
+.fase.casca[data-epoca='1989'] .casca-confirma,
+.fase.casca[data-epoca='1989'] .casca-executar-fixo .casca-executar {
+    border-radius: 0;
+}
+
+/* VT323 é pequena: o texto da casca sobe de 11 a 14 px para 20 a 22 px, e os alvos ficam em 44 px. */
+.fase.casca[data-epoca='1989'] .casca-arquivo,
+.fase.casca[data-epoca='1989'] .casca-contagem,
+.fase.casca[data-epoca='1989'] .casca-abas button,
+.fase.casca[data-epoca='1989'] .casca-botao-sutil,
+.fase.casca[data-epoca='1989'] .casca-executar,
+.fase.casca[data-epoca='1989'] .casca-apoio .botao-era,
+.fase.casca[data-epoca='1989'] .casca-console-painel,
+.fase.casca[data-epoca='1989'] .casca-confirma,
+.fase.casca[data-epoca='1989'] .casca-abas-celular button,
+.fase.casca[data-epoca='1989'] .casca-executar-fixo .casca-executar {
+    font-family: var(--ep-fonte-ui);
+    font-size: 22px;
+    font-weight: 400;
+}
+
+.fase.casca[data-epoca='1989'] .casca-rotulo,
+.fase.casca[data-epoca='1989'] .casca-dica {
+    font-family: var(--ep-fonte-ui);
+    font-size: 20px;
+    font-weight: 400;
+}
+
+.fase.casca[data-epoca='1989'] .casca-titulo {
+    font: 400 36px/1 var(--ep-fonte-ui);
+}
+
+.fase.casca[data-epoca='1989'] .casca-etapa i {
+    width: 26px;
+    height: 26px;
+    font: 400 20px var(--ep-fonte-ui);
 }
 
 .fase.casca button {
@@ -275,7 +377,7 @@ html.casca-ativa body {
 
 .casca-etapa-feita i {
     background: var(--c-acao);
-    color: #fff;
+    color: var(--c-acao-texto);
 }
 
 .casca-etapa-atual {
@@ -285,7 +387,7 @@ html.casca-ativa body {
 .casca-etapa-atual i {
     background: var(--c-atual);
     border-color: var(--c-atual);
-    color: var(--ep-texto);
+    color: var(--c-atual-texto);
 }
 
 .casca-etapa-adiante {
