@@ -7,6 +7,9 @@ namespace App\Montador;
  * obtido: os testes trocam os dados por outros que o jogador não vê, e mostrar "esperado x, obtido y" abriria o
  * gabarito (e deixaria o programa copiar o dado escondido para a tela). O que se diz é só o que não depende deles:
  * qual registrador, se o programa chegou a mexer nele e quanto gastou do limite.
+ *
+ * Cada falha leva também o "obtido x esperado" (`TesteFalhou::$exemplo`), que o CorretorAssembly só mostra quando o
+ * teste é o do exemplo do enunciado, aquele cujos dados o jogador já vê.
  */
 final class Afirma
 {
@@ -17,7 +20,10 @@ final class Afirma
             $obtido = $e->reg($nome);
             if ($obtido !== $valor) {
                 $dica = $obtido === Bancada::SUJO ? ' O programa não chegou a mudar '.$nome.': ele ainda tem o valor de antes de rodar.' : '';
-                throw new TesteFalhou("{$nome} não terminou com o valor esperado.{$dica}");
+                throw TesteFalhou::comExemplo(
+                    "{$nome} não terminou com o valor esperado.{$dica}",
+                    sprintf(strlen($nome) === 2 && in_array($nome[1], ['L', 'H'], true) ? '%s = 0x%02X, esperado 0x%02X' : '%s = 0x%04X, esperado 0x%04X', $nome, $obtido, $valor),
+                );
             }
         }
     }
@@ -25,7 +31,7 @@ final class Afirma
     public static function saida(Execucao $e, string $esperada): void
     {
         if ($e->saida !== $esperada) {
-            throw new TesteFalhou('O texto impresso pelo programa não é o esperado.');
+            throw TesteFalhou::comExemplo('O texto impresso pelo programa não é o esperado.', 'imprimiu «'.self::visivel($e->saida).'», esperado «'.self::visivel($esperada).'»');
         }
     }
 
@@ -45,9 +51,18 @@ final class Afirma
         if ($endereco === null) {
             throw new TesteFalhou("O programa precisa declarar a variável {$variavel}.");
         }
-        if ($e->bytes($endereco, strlen($esperado)) !== $esperado) {
-            throw new TesteFalhou("O conteúdo de {$variavel} não ficou como esperado.");
+        $obtido = $e->bytes($endereco, strlen($esperado));
+        if ($obtido !== $esperado) {
+            throw TesteFalhou::comExemplo("O conteúdo de {$variavel} não ficou como esperado.", "{$variavel} = «".self::visivel($obtido).'», esperado «'.self::visivel($esperado).'»');
         }
+    }
+
+    /** Texto que o jogador possa ler numa mensagem: quebra de linha vira ↵ e o que não imprime vira ponto. */
+    private static function visivel(string $texto): string
+    {
+        $texto = str_replace(["\r\n", "\n", "\r"], '↵', $texto);
+
+        return (string) preg_replace('/[^\x20-\x7E↵]/u', '.', mb_scrub($texto, 'UTF-8'));
     }
 
     public static function instrucoesAte(Execucao $e, int $maximo): void

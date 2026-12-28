@@ -5,10 +5,22 @@ use App\BancoDescartavel\FiltroDeErros;
 describe('FiltroDeErros', function () {
     it('troca o texto do PostgreSQL por uma frase em português, escolhida pelo SQLSTATE', function () {
         expect(FiltroDeErros::paraJogador('42P01', 'relation "pedidoss" does not exist', 'SELECT * FROM pedidoss'))
-            ->toBe('A tabela "pedidoss" não existe. Confira o nome e se ela foi criada antes.')
+            ->toBe('A tabela `pedidoss` não existe. Confira o nome e se ela foi criada antes.')
             ->and(FiltroDeErros::paraJogador('42601', 'syntax error at or near "SELEC"', 'SELEC 1'))
-            ->toBe('Erro de sintaxe perto de "SELEC". Confira vírgulas, parênteses e palavras-chave.')
+            ->toBe('Erro de sintaxe perto de `SELEC`. Confira vírgulas, parênteses e palavras-chave.')
             ->and(FiltroDeErros::paraJogador('22012', 'division by zero'))->toBe('Divisão por zero.');
+    });
+
+    it('diz a coluna que o jogador digitou e a tabela dela (42703)', function () {
+        // INSERT: o servidor cita a tabela.
+        expect(FiltroDeErros::paraJogador('42703', 'column "preco" of relation "produtos" does not exist', 'INSERT INTO produtos (id, preco) VALUES (1, 2)'))
+            ->toBe('A coluna `preco` não existe na tabela `produtos`. Confira se o nome está igual ao do CREATE TABLE.')
+            // SELECT: o servidor não cita; o SQL do jogador só tem uma tabela.
+            ->and(FiltroDeErros::paraJogador('42703', 'column "preco" does not exist', 'SELECT preco FROM produtos WHERE id = 1'))
+            ->toBe('A coluna `preco` não existe na tabela `produtos`. Confira se o nome está igual ao do CREATE TABLE.')
+            // Mais de uma tabela: só a coluna.
+            ->and(FiltroDeErros::paraJogador('42703', 'column "preco" does not exist', 'SELECT preco FROM produtos p JOIN itens i ON i.id = p.id'))
+            ->toBe('A coluna `preco` não existe. Confira o nome e de que tabela ela vem.');
     });
 
     it('só devolve um nome que o próprio jogador escreveu', function () {

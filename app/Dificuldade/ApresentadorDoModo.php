@@ -2,6 +2,7 @@
 
 namespace App\Dificuldade;
 
+use App\Correcao\CategoriaDoErro;
 use App\Jornada\Tarefa;
 
 /**
@@ -10,7 +11,7 @@ use App\Jornada\Tarefa;
  *
  *  - Fácil: nome do teste, o que ele confere e, se casar com `erros_comuns`, o erro explicado.
  *  - Normal: nome, passou e a mensagem do corretor, como sempre foi.
- *  - Difícil: "Teste N" e passou/não passou. Sem nome dos escondidos e sem mensagem.
+ *  - Difícil: "Teste N", passou/não passou e só a CATEGORIA do erro (CategoriaDoErro). Sem nome dos escondidos e sem a mensagem.
  */
 class ApresentadorDoModo
 {
@@ -46,7 +47,7 @@ class ApresentadorDoModo
         $mapa = $this->mapaDeTestes($tarefa);
         foreach ($resultados as $i => $r) {
             if ($modo === Modo::Dificil) {
-                $saida[] = ['nome' => 'Teste '.($mapa[$i]['k'] ?? $i + 1), 'passou' => $r['passou'], 'mensagem' => null];
+                $saida[] = ['nome' => 'Teste '.($mapa[$i]['k'] ?? $i + 1), 'passou' => $r['passou'], 'mensagem' => CategoriaDoErro::de($r['passou'], $r['mensagem'])];
 
                 continue;
             }
@@ -55,7 +56,7 @@ class ApresentadorDoModo
             if ($modo === Modo::Facil) {
                 $info = $mapa[$i] ?? null;
                 $item['explicacao'] = $this->explicacao($conteudo, $info);
-                $item['didatico'] = $r['passou'] || $conteudo === null ? null : ErrosDidaticos::casar($conteudo->errosComuns, $r['mensagem']);
+                $item['didatico'] = $r['passou'] || $conteudo === null ? null : ErrosDidaticos::casar($this->errosDaEtapa($conteudo->errosComuns, $info['etapa'] ?? null), $r['mensagem']);
             }
             $saida[] = $item;
         }
@@ -107,6 +108,28 @@ class ApresentadorDoModo
         }
 
         return null;
+    }
+
+    /**
+     * Os erros explicados que servem à etapa do teste. Um erro que diz "etapa 1" no sintoma ou na causa é daquela
+     * etapa: não pode explicar uma falha da etapa 3 (a mesma mensagem, "AX não terminou…", falha em várias etapas).
+     *
+     * @param  list<array{padrao: string, sintoma: string, causa: string, como_corrigir: string}>  $erros
+     * @return list<array{padrao: string, sintoma: string, causa: string, como_corrigir: string}>
+     */
+    private function errosDaEtapa(array $erros, ?int $etapa): array
+    {
+        if ($etapa === null) {
+            return $erros;
+        }
+
+        return array_values(array_filter($erros, function (array $e) use ($etapa) {
+            if (preg_match_all('/\betapas?\s+(\d+)/iu', $e['sintoma'].' '.$e['causa'].' '.$e['como_corrigir'], $m) < 1) {
+                return true;
+            }
+
+            return in_array((string) $etapa, $m[1], true);
+        }));
     }
 
     /** @return list<array{etapa: int, k: int, id: string, objetivo: string, nome: string}> posição global do teste → sua etapa */

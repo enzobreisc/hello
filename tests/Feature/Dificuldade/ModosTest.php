@@ -275,10 +275,10 @@ it('Normal: nome, passou e a mensagem do corretor, sem explicação extra', func
     semSegredos($r->getContent(), 'resposta do Normal');
 });
 
-it('Difícil: só passou ou falhou, sem nome nem mensagem', function () {
+it('Difícil: só passou ou falhou e a categoria do erro, sem nome nem a mensagem', function () {
     jogadorNoModo(Modo::Dificil);
     $r = enviarNoModo()->assertCreated();
-    expect($r->json('resultados.0'))->toBe(['nome' => 'Teste 1', 'passou' => false, 'mensagem' => null])
+    expect($r->json('resultados.0'))->toBe(['nome' => 'Teste 1', 'passou' => false, 'mensagem' => 'resultado diferente do esperado'])
         ->and($r->json('resultados'))->not->toHaveCount(9) // as etapas futuras ficam bloqueadas
         ->and($r->json('etapas_bloqueadas'))->not->toBeEmpty();
     expect(collect($r->json('resultados'))->pluck('nome')->all())->each->toMatch('/^Teste \d$/');

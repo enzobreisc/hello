@@ -87,8 +87,47 @@ final class FiltroDeErros
             return $frase;
         }
         $nome = self::nomeCitado($bruto, $sqlDoJogador, $proibidos);
+        if ($estado === '42703' && $nome !== null) {
+            return self::colunaInexistente($nome, $bruto, $sqlDoJogador, $proibidos);
+        }
 
-        return sprintf($frase, $nome === null ? '' : ($estado === '42601' ? " perto de \"{$nome}\"" : " \"{$nome}\""));
+        return sprintf($frase, $nome === null ? '' : ($estado === '42601' ? " perto de `{$nome}`" : " `{$nome}`"));
+    }
+
+    /**
+     * "A coluna `preco` não existe na tabela `produtos`.": a coluna é a que o jogador digitou; a tabela vem do próprio
+     * erro (INSERT/UPDATE: `of relation "t"`) ou, numa consulta, da única tabela que o SQL dele cita.
+     *
+     * @param  list<string>  $proibidos
+     */
+    private static function colunaInexistente(string $coluna, string $bruto, string $sqlDoJogador, array $proibidos): string
+    {
+        $tabela = null;
+        if (preg_match('/of relation "([^"\n]{1,63})"/u', explode("\n", $bruto)[0], $m) === 1) {
+            $citada = (string) preg_replace('/^.*\./', '', $m[1]);
+            $tabela = self::podeVoltar($citada, $sqlDoJogador, $proibidos) ? $citada : null;
+        }
+        $tabela ??= self::unicaTabelaDoSql($sqlDoJogador, $proibidos);
+
+        return $tabela === null
+            ? "A coluna `{$coluna}` não existe. Confira o nome e de que tabela ela vem."
+            : "A coluna `{$coluna}` não existe na tabela `{$tabela}`. Confira se o nome está igual ao do CREATE TABLE.";
+    }
+
+    /**
+     * A tabela de um SQL que mexe numa só (FROM, JOIN, INTO, UPDATE); com mais de uma, null (não dá para saber de qual é a coluna).
+     *
+     * @param  list<string>  $proibidos
+     */
+    private static function unicaTabelaDoSql(string $sql, array $proibidos): ?string
+    {
+        $sql = (string) preg_replace(["/'(?:[^']|'')*'/", '/--[^\n]*/'], ["''", ''], $sql);
+        if (preg_match_all('/\b(?:FROM|JOIN|INTO|UPDATE)\s+(?:ONLY\s+)?([A-Za-zÀ-ÿ_][A-Za-zÀ-ÿ0-9_]*)\b/iu', $sql, $m) < 1) {
+            return null;
+        }
+        $nomes = array_values(array_unique(array_map('mb_strtolower', $m[1])));
+
+        return count($nomes) === 1 && self::podeVoltar($nomes[0], $sql, $proibidos) ? $nomes[0] : null;
     }
 
     /** @var array<int|string, string> SQLSTATE => o que o erro é, em poucas palavras (para dizer "recusou com X em vez de Y") */

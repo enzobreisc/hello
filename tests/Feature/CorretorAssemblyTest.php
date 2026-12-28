@@ -36,7 +36,7 @@ it('cada resultado leva só o nome do teste, se passou e uma mensagem', function
     $r = enviar($this, 'asm-1', $tarefa->code)->assertCreated();
 
     expect($r->json('situacao'))->toBe('reprovada')
-        ->and($r->json('resultados.0'))->toBe(['nome' => 'soma da lista de exemplo', 'passou' => false, 'mensagem' => 'AX não terminou com o valor esperado.'])
+        ->and($r->json('resultados.0'))->toBe(['nome' => 'soma da lista de exemplo', 'passou' => false, 'mensagem' => 'AX não terminou com o valor esperado. No exemplo do enunciado: AX = 0x2E46, esperado 0x0037.'])
         ->and(collect($r->json('resultados'))->pluck('nome')->all())->toBe(
             collect($tarefa->etapasParaNavegador()[0]['testes'])->pluck('nome')->all(), // só a etapa atual
         )
@@ -141,7 +141,8 @@ it('um erro de montagem só com os dados de um teste não revela esses dados', f
 
     $r = enviar($this, 'asm-1', $codigo)->assertCreated();
     // A tela só vê a etapa atual; o que o servidor gravou (todas as etapas) é que não pode revelar os dados.
-    $corpo = Resultado::orderBy('id')->pluck('mensagem')->implode(' | ');
+    // (O "obtido x esperado" do exemplo do enunciado, que o jogador já vê, fica de fora da conferência.)
+    $corpo = (string) preg_replace('/ No exemplo do enunciado: [^|]*/', '', Resultado::orderBy('id')->pluck('mensagem')->implode(' | '));
 
     expect($r->json('situacao'))->toBe('reprovada')
         ->and($corpo)->toContain('não monta com os dados deste teste')
@@ -206,4 +207,34 @@ it('com a tarefa concluída todos os testes aparecem e nada fica bloqueado', fun
     expect($r->json('concluida'))->toBeTrue()
         ->and($r->json('etapas_bloqueadas'))->toBe([])
         ->and($r->json('resultados'))->toHaveCount(collect($tarefa->etapas)->sum(fn ($e) => count($e['testes'])));
+});
+
+it('só o teste do exemplo do enunciado diz "obtido x esperado"; os escondidos dizem só o que falhou', function () {
+    $this->post('/visitante');
+    $tarefa = app(CatalogoDeTarefas::class)->tarefa('asm-1');
+
+    $r = enviar($this, 'asm-1', $tarefa->code)->assertCreated();
+    $mensagens = collect($r->json('resultados'))->pluck('mensagem');
+
+    // O exemplo (NUMS = 12, 7, 30, 1, 5) mostra os dois valores, em hexadecimal.
+    expect($mensagens[0])->toMatch('/No exemplo do enunciado: AX = 0x[0-9A-F]{4}, esperado 0x0037\.$/');
+    // Os outros usam dados que o jogador não vê: nenhum valor esperado sai.
+    foreach ($mensagens->slice(1) as $m) {
+        expect((string) $m)->not->toContain('esperado 0x')->not->toContain('exemplo do enunciado');
+    }
+    expect(Resultado::orderBy('id')->pluck('mensagem')->slice(1)->implode('|'))->not->toContain('esperado 0x');
+});
+
+it('o exemplo do enunciado também mostra a saída impressa e o texto, com a quebra de linha visível', function () {
+    $this->post('/visitante');
+
+    // Um programa que monta e termina sem imprimir nada.
+    $quieto = "DADOS SEGMENT\nVALOR DW 1985\nSINAL DB 0\nDADOS ENDS\nCODIGO SEGMENT\n ASSUME CS:CODIGO, DS:DADOS\nINICIO: MOV AX, 4C00H\n INT 21H\nCODIGO ENDS\n END INICIO";
+    $saida = enviar($this, 'asm-3', $quieto, 'a')->assertCreated();
+    $texto = enviar($this, 'asm-2', app(CatalogoDeTarefas::class)->tarefa('asm-2')->code, 'b')->assertCreated();
+
+    expect($saida->json('resultados.0.mensagem'))->toContain('No exemplo do enunciado: imprimiu «')->toContain('esperado «1985↵»')
+        ->and($texto->json('resultados.0.mensagem'))->toContain('No exemplo do enunciado: TEXTO = «olleh», esperado «hello»');
+    // Os testes escondidos de saída não mostram o que esperam.
+    expect(collect($saida->json('resultados'))->slice(1)->pluck('mensagem')->implode('|'))->not->toContain('esperado «');
 });
