@@ -34,7 +34,6 @@ Suíte no fim: `tsc` sem erro, vitest 666, build sem aviso, `composer test` com 
 ### O que sobrou
 
 - **Pontes das viagens 1 a 5: escritas e ligadas** (`ponte_asm_c`, `ponte_c_php`, `ponte_php_sql`, `ponte_sql_js`, `ponte_js_md`, em `config/hello.php`). Na passada seguinte, ficou em aberto a ponte 2000 → 2005: só tem a despedida de 2000, porque email e mensageiro existem nas duas épocas (`docs/historia.md`, seção 12, com a decisão do usuário). A de 2015 → 2026 entra pelo alerta.
-- O flag `natal` de `Loja2005` ficou sem cena que o use.
 - Só Chromium (o navegador do Orca). Safari, Firefox, leitor de tela e celular de verdade não foram vistos. Cada requisição de PHP leva ~150 ms nesta máquina; numa máquina bem mais lenta, o limite de 2 s por requisição pode apertar.
 - O texto foi colado no editor de uma vez, não tecla a tecla.
 - Produção: há `Dockerfile`, `.dockerignore` e `render.yaml` (`docs/producao.md`), mas nada foi publicado nem construído com Docker (a máquina de desenvolvimento não tem Docker). `public/wasm/php/` entra na imagem pelo `build:producao`.

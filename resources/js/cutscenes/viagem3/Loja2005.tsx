@@ -17,14 +17,13 @@ export type TelaDaLoja = 'erros' | 'planilha' | 'sql' | 'create' | 'dobro' | 'ok
 /**
  * Escritório da loja virtual de utensílios, nos fundos de um galpão (2005).
  * Serve à chegada da viagem 3 (maio de 2005), à saída da viagem 4 (12 de junho, Dia dos Namorados) e às
- * duas pontes da versão 1 (maio e junho). O `natal` (guirlanda, luzinhas, 23/12) ficou sem cena que o use.
+ * duas pontes da versão 1 (maio e junho).
  */
 export default function Loja2005({
     alvo,
     helloFala,
     tela,
     quadro,
-    natal = false,
     namorados = false,
     celularVibra = false,
     imprimindo = false,
@@ -36,7 +35,6 @@ export default function Loja2005({
     tela: TelaDaLoja;
     /** O quadro branco já tem as três caixinhas (clientes, pedidos, itens). */
     quadro: boolean;
-    natal?: boolean;
     /** Guirlanda de coração na janela e kits de jantar a dois empilhados. */
     namorados?: boolean;
     celularVibra?: boolean;
@@ -59,17 +57,6 @@ export default function Loja2005({
                     <circle cx="5" cy="7" r="2.2" fill="#C9BD92" />
                 </pattern>
             </defs>
-
-            {/* janela: guirlanda torta no Natal */}
-            {natal && (
-                <g aria-hidden="true" transform="rotate(-14 154 150)">
-                    <circle cx={154} cy={150} r={30} fill="none" stroke="#2F7A3E" strokeWidth={14} />
-                    {[0, 50, 110, 170, 230, 300].map((a) => (
-                        <circle key={a} cx={154 + 30 * Math.cos((a * Math.PI) / 180)} cy={150 + 30 * Math.sin((a * Math.PI) / 180)} r={4} fill="#D83A3A" />
-                    ))}
-                    <path d="M140 176l14 -8 14 8 -6 16 -8 -10 -8 10z" fill="#D83A3A" />
-                </g>
-            )}
 
             {/* janela: guirlanda de corações de papel no Dia dos Namorados */}
             {namorados && (
@@ -162,13 +149,13 @@ export default function Loja2005({
                 ) : (
                     <g fontFamily={TAHOMA} fontSize={13} fill="#2D6CA2">
                         <text x={860} y={98} fontWeight={700}>
-                            {natal ? 'ENTREGAS ATÉ 23/12' : namorados ? 'NAMORADOS: 12/6' : 'PEDIDOS DE HOJE'}
+                            {namorados ? 'NAMORADOS: 12/6' : 'PEDIDOS DE HOJE'}
                         </text>
                         {[0, 1, 2, 3].map((i) => (
                             <path key={i} d={`M862 ${118 + i * 26}h${120 - i * 18}`} stroke="#5A6B7E" strokeWidth={3} strokeLinecap="round" />
                         ))}
                         <text x={990} y={236} fontWeight={700} fill="#8C1D1D" fontSize={20}>
-                            {natal ? '!!' : '12'}
+                            12
                         </text>
                     </g>
                 )}
@@ -185,28 +172,6 @@ export default function Loja2005({
                 <path d="M1218 356h12l-4 6h-10zM1236 356h12l-2 6h-10z" fill="#FFB23E" />
                 <rect x={1222} y={262} width={22} height={10} fill="#E9D8B4" opacity={0.8} />
             </g>
-
-            {/* luzinhas de Natal no alto da parede */}
-            {natal && (
-                <g aria-hidden="true">
-                    <path d="M260 40Q480 76 700 40T1140 40" fill="none" stroke="#2F4A2E" strokeWidth={2} />
-                    {Array.from({ length: 18 }).map((_, i) => {
-                        const x = 280 + i * 48;
-                        const y = 40 + Math.sin((i / 17) * Math.PI * 2) * -14 + 18;
-                        return (
-                            <circle
-                                key={i}
-                                cx={x}
-                                cy={y}
-                                r={6}
-                                fill={['#D83A3A', '#FFD84A', '#5CD68A', '#6AA8FF'][i % 4]}
-                                className="pp-pisca"
-                                style={{ animationDuration: `${1.2 + (i % 3) * 0.4}s`, animationDelay: `${(i % 4) * 0.2}s` }}
-                            />
-                        );
-                    })}
-                </g>
-            )}
 
             {/* ventilador de teto */}
             <g aria-hidden="true">
@@ -392,17 +357,6 @@ export default function Loja2005({
                         ))}
                 </g>
             </g>
-
-            {/* rádio de pilha no Natal */}
-            {natal && (
-                <g aria-hidden="true">
-                    <rect x={1196} y={384} width={52} height={34} fill="#8C1D1D" rx={5} />
-                    <circle cx={1212} cy={402} r={9} fill="#5A1414" />
-                    <rect x={1226} y={392} width={16} height={6} fill="#FFE08A" />
-                    <path d="M1240 384l10 -26" stroke="#5B606B" strokeWidth={2} />
-                    <path d="M1206 370q4 -8 10 0M1218 362q5 -10 12 0" fill="none" stroke="#7CCB8A" strokeWidth={2} className="pp-flutua" />
-                </g>
-            )}
 
             {/* copo de café de plástico com vapor */}
             <g aria-hidden="true">
