@@ -51,3 +51,14 @@ it('sai do jogo', function () {
 
     $this->assertGuest();
 });
+
+it('criar o visitante de dentro de uma fase volta para a mesma fase, sem passar pela abertura', function () {
+    $this->post('/visitante', ['volta' => '/fase/3'])->assertRedirect('/fase/3');
+
+    $this->assertAuthenticated();
+    expect(Jogador::count())->toBe(1);
+});
+
+it('só volta para uma fase do próprio jogo: endereço de fora ou estranho cai na abertura', function (string $volta) {
+    $this->post('/visitante', ['volta' => $volta])->assertRedirect('/abertura');
+})->with(['https://exemplo.com/fase/1', '//exemplo.com', '/fase/1/../../admin', '/fase/0', '/ranking', '/fase/123', 'fase/1']);

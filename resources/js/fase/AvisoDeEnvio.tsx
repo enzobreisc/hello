@@ -8,7 +8,7 @@ export default function AvisoDeEnvio({ envio, espera, semJogador }: { envio: Sit
         return (
             <p className="aviso aviso-info" role="status">
                 Entre como visitante para enviar seu código.{' '}
-                <button type="button" className="aviso-acao" onClick={() => router.post('/visitante')}>
+                <button type="button" className="aviso-acao" onClick={() => router.post('/visitante', { volta: window.location.pathname }, { preserveState: true })}>
                     Entrar como visitante
                 </button>
             </p>
