@@ -3,7 +3,6 @@
 namespace App\Jornada;
 
 use App\Contas\Jogador;
-use App\Contas\ResumoDoProgresso;
 use App\Correcao\Tentativa;
 use App\Jornada\Dialogos\ProgressoDoRoteiro;
 
@@ -17,7 +16,6 @@ class OndeContinuar
     public function __construct(
         private readonly CatalogoDeTarefas $catalogo,
         private readonly RotaDaJornada $rota,
-        private readonly ResumoDoProgresso $resumo,
     ) {}
 
     /** @return array{comecou: bool, destino: string} */
@@ -45,7 +43,11 @@ class OndeContinuar
             $anterior = $n;
         }
 
-        return ['comecou' => $this->resumo->temProgresso($jogador), 'destino' => $destino];
+        // "Já começou" = tem avanço guardado. As tentativas enviadas sobrevivem à "Nova jornada" (a cota de IA não renasce),
+        // então não entram aqui: depois de zerar, a home volta a dizer "Começar a jornada".
+        $comecou = $feitas !== [] || $cenas !== [] || Progresso::where('jogador_id', $jogador->id)->exists();
+
+        return ['comecou' => $comecou, 'destino' => $destino];
     }
 
     private function mexeuEmAlgumaTarefa(Jogador $jogador): bool

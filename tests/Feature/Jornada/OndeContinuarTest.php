@@ -1,6 +1,7 @@
 <?php
 
 use App\Contas\Jogador;
+use App\Correcao\Tentativa;
 use App\Jornada\CatalogoDeTarefas;
 use App\Jornada\Dialogos\ProgressoDoRoteiro;
 use App\Jornada\Progresso;
@@ -86,5 +87,19 @@ describe('onde "Continuar a jornada" leva', function () {
         Progresso::create(['jogador_id' => $jogador->id, 'tarefa' => 'asm-1', 'concluida_em' => null]);
 
         expect(jornadaNoInicio($jogador)['destino'])->toBe('/fase/1');
+    });
+});
+
+describe('depois da "Nova jornada"', function () {
+    it('as tentativas que sobram não fazem a home dizer "Continuar": volta a ser "Começar"', function () {
+        $jogador = Jogador::create();
+        cenaVista($jogador, 'abertura');
+        Progresso::create(['jogador_id' => $jogador->id, 'tarefa' => 'asm-1', 'concluida_em' => now()]);
+        expect(jornadaNoInicio($jogador)['comecou'])->toBeTrue();
+
+        $this->actingAs($jogador)->post('/jornada/nova', ['confirmar' => true]);
+        Tentativa::create(['jogador_id' => $jogador->id, 'tarefa' => 'asm-1', 'chave' => 'k1', 'codigo' => 'x']);
+
+        expect(jornadaNoInicio($jogador))->toBe(['comecou' => false, 'destino' => '/abertura']);
     });
 });

@@ -58,6 +58,8 @@ interface Props {
         }[];
     };
     meu: {
+        /** Nome da conta (só quem é dono do perfil o vê). Visitante não tem. */
+        nome?: string | null;
         apelido: string | null;
         codigo_publico: string;
         fora_do_ranking: boolean;
@@ -135,14 +137,19 @@ export default function Perfil({ perfil, meu }: Props) {
 
     return (
         <Layout>
-            <Head title={`Perfil de ${perfil.jogador}`} />
+            <Head title={meu?.nome ? `Perfil de ${meu.nome}` : `Perfil de ${perfil.jogador}`} />
             <div className="placar">
                 <div className="perfil-topo">
                     <div>
                         <p className="suave mono">{meu ? 'seu perfil' : 'perfil'}</p>
                         <h1>
-                            <span className="mono">{perfil.jogador}</span>
+                            {meu?.nome ? meu.nome : <span className="mono">{perfil.jogador}</span>}
                         </h1>
+                        {meu?.nome && (
+                            <p className="suave">
+                                No ranking você aparece como <span className="mono">{perfil.jogador}</span>.
+                            </p>
+                        )}
                     </div>
                     <dl className="perfil-totais">
                         <div>
