@@ -17,6 +17,7 @@ use App\Jornada\Http\CabecalhosDeSeguranca;
 use App\Jornada\Http\LimitesDeUso;
 use App\Jornada\Http\MensagensController;
 use App\Jornada\Http\NomeController;
+use App\Jornada\Http\NovaJornadaController;
 use App\Jornada\Http\PaginasController;
 use App\Jornada\Http\PistaController;
 use App\Status\Http\SpecController;
@@ -111,6 +112,10 @@ Route::post('/mensagens/{mensagem}/resposta', [MensagensController::class, 'resp
     ->where('mensagem', '[A-Za-z0-9_-]+')
     ->middleware(['auth', 'throttle:60,1'])
     ->name('mensagens.resposta');
+// Nova jornada: zera só o avanço do jogador logado (visitante ou conta). Pede confirmação na tela e no pedido.
+Route::post('/jornada/nova', NovaJornadaController::class)
+    ->middleware(['auth', 'throttle:'.LimitesDeUso::NOVA_JORNADA])
+    ->name('jornada.nova');
 Route::patch('/jogador/nome', [NomeController::class, 'atualizar'])
     ->middleware(['auth', 'throttle:30,1'])
     ->name('jogador.nome');

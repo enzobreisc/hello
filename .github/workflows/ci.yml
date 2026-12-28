@@ -61,6 +61,18 @@ jobs:
           HELLO_EXIGIR_DESCARTAVEL: '1'
         run: composer test
 
+      # Os números da folha /spec (o mesmo comando que o Dockerfile roda no deploy). Confere que o comando ainda
+      # roda inteiro: tsc, vitest e as checagens de PHP precisam de Node, por isso o setup aqui.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: spec:numeros (números da folha /spec)
+        run: php artisan spec:numeros
+
   front:
     name: TypeScript e build do front
     runs-on: ubuntu-latest
