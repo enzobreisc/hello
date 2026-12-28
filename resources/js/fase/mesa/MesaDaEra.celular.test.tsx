@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { MensagemDeTarefa } from '../../canais/tipos';
@@ -86,6 +86,25 @@ describe('MesaDaEra no celular', () => {
         fireEvent.click(screen.getByRole('button', { name: /Voltar/ }));
         expect(raiz).toHaveAttribute('data-celular-vista', 'lista');
         expect(container.querySelector('.mesa-topo')).toBeNull();
+    });
+
+    it('tocar no papel que já está aberto leva à leitura (depois de um Voltar)', async () => {
+        const abrir = vi.fn();
+        const { container, rerender } = render(<MesaDaEra mesa={estado({ abrir })} />);
+        rerender(<MesaDaEra mesa={estado({ ativaId: 'm2', abrir })} />);
+        expect(screen.getByRole('dialog')).toHaveAttribute('data-celular-vista', 'leitura');
+        fireEvent.click(screen.getByRole('button', { name: /Voltar/ }));
+        expect(screen.getByRole('dialog')).toHaveAttribute('data-celular-vista', 'lista');
+
+        // a pilha mostra a mais nova primeiro: m2 é o primeiro cartão (o canal carrega de forma preguiçosa)
+        const folha = await waitFor(() => {
+            const achado = container.querySelector<HTMLButtonElement>('.c85-folha button');
+            if (!achado) throw new Error('o canal ainda não apareceu');
+            return achado;
+        });
+        fireEvent.click(folha);
+        expect(screen.getByRole('dialog')).toHaveAttribute('data-celular-vista', 'leitura');
+        expect(abrir).toHaveBeenCalledWith('m2');
     });
 
     it('a leitura abre sozinha quando a mensagem aberta é a que acabou de chegar', () => {

@@ -1567,6 +1567,17 @@
         white-space: nowrap;
         text-overflow: ellipsis;
     }
+    /* o cartão aberto e o toque não saem do lugar: no celular, a coluna da lista tem borda igual dos dois lados (B10) */
+    .mesa-celular .c85-folha button,
+    .mesa-celular .c85-folha button:hover,
+    .mesa-celular .c85-folha button:active,
+    .mesa-celular .c85-folha button[aria-current='true'] {
+        transform: none;
+    }
+    /* a data inteira cabe no cartão, em quantas linhas precisar (B8) */
+    .mesa-celular .c85-folha-hora {
+        max-width: none;
+    }
     .mesa-celular .c85-leitura {
         padding: 12px 10px 24px;
     }
