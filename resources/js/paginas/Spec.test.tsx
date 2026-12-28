@@ -43,7 +43,9 @@ describe('Folha de especificações', () => {
         expect(linhas).toHaveLength(9);
         expect(within(linhas[0]).getByRole('rowheader', { name: 'Laço infinito em Assembly' })).toBeInTheDocument();
         expect(within(linhas[0]).getByText('✓ teste')).toBeInTheDocument();
-        expect(within(linhas[0]).getByText(/TabelaDeSegurancaTest\.php · linha 1/)).toBeInTheDocument();
+        const link = within(linhas[0]).getByRole('link', { name: /TabelaDeSegurancaTest\.php/ });
+        expect(link).toHaveAttribute('href', `https://github.com/enzobreisc/hello/blob/main/${TABELA}`);
+        expect(link).toHaveAttribute('target', '_blank');
         expect(within(linhas[0]).getByTitle('linha 1, laço')).toBeInTheDocument();
     });
 
