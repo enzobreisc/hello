@@ -1,3 +1,4 @@
+import { EditorView } from '@codemirror/view';
 import { fireEvent, render } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
@@ -80,5 +81,40 @@ describe('EditorDeCodigo em Assembly', () => {
         expect(document.activeElement).not.toBe(container.querySelector('.cm-content'));
         rerender(<EditorDeCodigo valor={MOLDURA} onChange={() => {}} hl={3} linguagem="asm" rotulo="Código" devolverFocoQuando={{ ok: true }} />);
         expect(document.activeElement).toBe(container.querySelector('.cm-content'));
+    });
+});
+
+describe('EditorDeCodigo: teclado, realce e acessibilidade', () => {
+    const recuada = ['A>EDLIN HELLO.ASM', '*L', '       1:*DADOS   SEGMENT', `       2:                 ADD  AX, 1`, '*E', 'A>_'].join('\n');
+
+    it('Shift+Tab tira um nível de recuo em Assembly, em vez de levar o foco embora', () => {
+        const { container } = render(<EditorDeCodigo valor={recuada} onChange={() => {}} hl={-1} linguagem="asm" rotulo="Código" />);
+        const view = EditorView.findFromDOM(container.querySelector('.cm-editor') as HTMLElement) as EditorView;
+        view.dispatch({ selection: { anchor: view.state.doc.line(2).to } });
+        const conteudo = container.querySelector('.cm-content') as HTMLElement;
+        const antes = view.state.doc.line(2).text.length;
+        fireEvent.keyDown(conteudo, { key: 'Tab', code: 'Tab', keyCode: 9, shiftKey: true });
+        expect(view.state.doc.line(2).text.length).toBe(antes - 4);
+    });
+
+    it('sem recuo o Shift+Tab não faz nada e deixa o foco sair', () => {
+        const { container } = render(<EditorDeCodigo valor={recuada} onChange={() => {}} hl={-1} linguagem="asm" rotulo="Código" />);
+        const view = EditorView.findFromDOM(container.querySelector('.cm-editor') as HTMLElement) as EditorView;
+        view.dispatch({ selection: { anchor: 0 } });
+        const antes = view.state.doc.toString();
+        fireEvent.keyDown(container.querySelector('.cm-content') as HTMLElement, { key: 'Tab', code: 'Tab', keyCode: 9, shiftKey: true });
+        expect(view.state.doc.toString()).toBe(antes);
+    });
+
+    it('a linha com recuo grande continua colorida', () => {
+        const { container } = render(<EditorDeCodigo valor={recuada} onChange={() => {}} hl={-1} linguagem="asm" rotulo="Código" />);
+        expect(Array.from(container.querySelectorAll('.tok-palavra')).map((e) => e.textContent)).toEqual(['ADD']);
+    });
+
+    it('a dica de Esc e Tab está ligada ao editor por aria-describedby', () => {
+        const { container } = render(<EditorDeCodigo valor="NOP" onChange={() => {}} hl={-1} linguagem="asm" rotulo="Código" />);
+        const id = container.querySelector('.cm-content')?.getAttribute('aria-describedby') ?? '';
+        expect(id).not.toBe('');
+        expect(container.ownerDocument.getElementById(id)?.textContent).toMatch(/Esc e depois Tab saem do editor/);
     });
 });

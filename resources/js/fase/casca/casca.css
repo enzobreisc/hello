@@ -741,7 +741,7 @@ html.casca-ativa body {
 
 .casca-console {
     flex: none;
-    height: clamp(170px, 35dvh, 250px);
+    height: var(--console-h, clamp(170px, 35dvh, 250px));
     padding: 0 18px;
 }
 
@@ -1078,4 +1078,77 @@ html.casca-ativa body {
         animation: none !important;
         scroll-behavior: auto !important;
     }
+}
+
+/* "Retomei seu rascunho de 14:32. Descartar": uma linha entre a barra e o código, sem empurrar a página. */
+.casca-faixa-rascunho {
+    flex: none;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 12px;
+    margin: 0 4px 6px;
+    padding: 6px 10px;
+    border-radius: 4px;
+    background: color-mix(in srgb, var(--c-acao, #ffb23e) 16%, transparent);
+    color: var(--ep-texto);
+    font-size: 13px;
+}
+
+/* A divisória entre o editor e o console: a faixa é fina, mas a área de pegar tem 18 px e cobre o vão de cima e de baixo. */
+.casca-divisoria {
+    flex: none;
+    position: relative;
+    height: 18px;
+    margin: -15px 0;
+    cursor: ns-resize;
+    touch-action: none;
+    z-index: 2;
+}
+
+.casca-divisoria::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 56px;
+    height: 4px;
+    transform: translate(-50%, -50%);
+    border-radius: 2px;
+    background: var(--c-suave, #8a8f9c);
+    opacity: 0.55;
+}
+
+.casca-divisoria:hover::before,
+.casca-divisoria:focus-visible::before {
+    opacity: 1;
+}
+
+.casca-divisoria:focus-visible {
+    outline: 3px solid var(--ep-foco, #ffb23e);
+    outline-offset: -3px;
+    border-radius: 4px;
+}
+
+/* "Você venceu uma etapa": sempre o primeiro do console, em verde. */
+.casca .aviso-ok {
+    color: var(--c-ok);
+    font-weight: 700;
+}
+
+.casca .aviso-ok .aviso-acao {
+    font-weight: 700;
+}
+
+/* Uma mensagem de montagem para o programa inteiro, e as etapas ainda fechadas só como aviso. */
+.casca-console .resultados-montagem {
+    margin: 8px 0;
+    padding: 8px 12px;
+    border-left: 4px solid var(--c-erro);
+    color: var(--c-erro);
+    font-weight: 700;
+}
+
+.casca-console .resultados-etapa.bloqueada h4 {
+    color: var(--c-suave);
 }

@@ -1,9 +1,9 @@
 import { defaultKeymap, history, historyKeymap } from '@codemirror/commands';
 import { Annotation, Compartment, EditorState, RangeSetBuilder, StateEffect, StateField } from '@codemirror/state';
 import type { Extension } from '@codemirror/state';
-import { Decoration, EditorView, GutterMarker, ViewPlugin, drawSelection, gutter, highlightSpecialChars, keymap, lineNumbers } from '@codemirror/view';
-import type { DecorationSet, ViewUpdate } from '@codemirror/view';
-import { useEffect, useRef } from 'react';
+import { Decoration, EditorView, GutterMarker, drawSelection, gutter, highlightSpecialChars, keymap, lineNumbers } from '@codemirror/view';
+import type { DecorationSet } from '@codemirror/view';
+import { useEffect, useId, useRef } from 'react';
 
 import { linhaTemRecuo, recuarLinhas, selecaoEmVariasLinhas } from './indentacao';
 import { carregarLinguagem, ehLinguagemDeChaves } from './linguagens/carregar';
@@ -111,45 +111,36 @@ function linhaParaPosicao(doc: EditorState['doc'], hl: number): number {
     return hl >= 0 && hl < doc.lines ? doc.line(hl + 1).from : -1;
 }
 
+/**
+ * O realce depende só do texto, não do que a tela mostra: a lista vem do documento inteiro (as tarefas têm poucas
+ * dezenas de linhas). Montada pela janela visível, ela ficava vazia quando o editor abria escondido (aba do celular).
+ */
 function realce(linguagem: LinguagemDoEditor): Extension {
     if (ehLinguagemDeChaves(linguagem)) {
         return [];
     }
-    const construir = (view: EditorView): DecorationSet => {
+    const construir = (doc: EditorState['doc']): DecorationSet => {
         const b = new RangeSetBuilder<Decoration>();
-        for (const { from, to } of view.visibleRanges) {
-            let pos = from;
-            while (pos <= to) {
-                const linha = view.state.doc.lineAt(pos);
-                if (linguagem === 'md') {
-                    const d = classeDeDiff(linha.text);
-                    if (d) {
-                        b.add(linha.from, linha.from, Decoration.line({ class: `cm-diff-${d}` }));
-                    }
-                } else {
-                    for (const t of linguagem === 'asm' ? tokenizarAsm(linha.text) : tokenizarSql(linha.text)) {
-                        b.add(linha.from + t.de, linha.from + t.ate, Decoration.mark({ class: `tok-${t.classe}` }));
-                    }
+        for (let n = 1; n <= doc.lines; n++) {
+            const linha = doc.line(n);
+            if (linguagem === 'md') {
+                const d = classeDeDiff(linha.text);
+                if (d) {
+                    b.add(linha.from, linha.from, Decoration.line({ class: `cm-diff-${d}` }));
                 }
-                pos = linha.to + 1;
+            } else {
+                for (const t of linguagem === 'asm' ? tokenizarAsm(linha.text) : tokenizarSql(linha.text)) {
+                    b.add(linha.from + t.de, linha.from + t.ate, Decoration.mark({ class: `tok-${t.classe}` }));
+                }
             }
         }
         return b.finish();
     };
-    return ViewPlugin.fromClass(
-        class {
-            decoracoes: DecorationSet;
-            constructor(view: EditorView) {
-                this.decoracoes = construir(view);
-            }
-            update(u: ViewUpdate) {
-                if (u.docChanged || u.viewportChanged) {
-                    this.decoracoes = construir(u.view);
-                }
-            }
-        },
-        { decorations: (v) => v.decoracoes },
-    );
+    return StateField.define<DecorationSet>({
+        create: (estado) => construir(estado.doc),
+        update: (anterior, tr) => (tr.docChanged ? construir(tr.state.doc) : anterior),
+        provide: (campo) => EditorView.decorations.from(campo),
+    });
 }
 
 /**
@@ -158,6 +149,7 @@ function realce(linguagem: LinguagemDoEditor): Extension {
  */
 export default function EditorDeCodigo({ valor, onChange, hl, linguagem, rotulo, numeros = false, somenteLeitura = false, aoExecutar, chave, linhaComErro = null, devolverFocoQuando }: EditorDeCodigoProps) {
     const raiz = useRef<HTMLDivElement>(null);
+    const idDaDica = useId();
     const visao = useRef<EditorView | null>(null);
     // Assembly: a moldura do EDLIN fica fora do texto; o número da linha vira gutter e a moldura volta só na saída.
     const emMoldura = linguagem === 'asm';
@@ -216,10 +208,10 @@ export default function EditorDeCodigo({ valor, onChange, hl, linguagem, rotulo,
                     },
                 },
                 {
-                    // Só nas linguagens de código; fora do recuo o Shift-Tab sai do editor como em qualquer campo.
+                    // Em todas as linguagens: com recuo na linha o Shift-Tab desindenta; sem recuo ele sai do editor, como em qualquer campo.
                     key: 'Shift-Tab',
                     run: (v) => {
-                        if (soltarTab || !ehLinguagemDeChaves(linguagem)) {
+                        if (soltarTab) {
                             soltarTab = false;
                             return false;
                         }
@@ -238,6 +230,7 @@ export default function EditorDeCodigo({ valor, onChange, hl, linguagem, rotulo,
             EditorView.contentAttributes.of({
                 'aria-label': rotulo,
                 'aria-multiline': 'true',
+                'aria-describedby': idDaDica,
                 spellcheck: 'false',
                 autocapitalize: 'off',
                 autocorrect: 'off',
@@ -285,9 +278,24 @@ export default function EditorDeCodigo({ valor, onChange, hl, linguagem, rotulo,
     }, [linhaDoDestaque]);
 
     useEffect(() => {
-        if (emMoldura) {
-            visao.current?.dispatch({ effects: definirErro.of(linhaComErro) });
-        }
+        const v = visao.current;
+        if (!emMoldura || !v) return;
+        const levarAteALinha = () => {
+            if (linhaComErro === null || linhaComErro < 1 || linhaComErro > v.state.doc.lines) return;
+            v.dispatch({ effects: EditorView.scrollIntoView(v.state.doc.line(linhaComErro).from, { y: 'center' }) });
+        };
+        v.dispatch({ effects: definirErro.of(linhaComErro) });
+        levarAteALinha();
+        // No celular o editor está escondido enquanto o resultado aparece: ao voltar para ele, a linha é achada de novo.
+        if (linhaComErro === null || typeof ResizeObserver === 'undefined' || !raiz.current) return;
+        let larguraAntes = raiz.current.clientWidth;
+        const olhar = new ResizeObserver(() => {
+            const largura = raiz.current?.clientWidth ?? 0;
+            if (larguraAntes === 0 && largura > 0) levarAteALinha();
+            larguraAntes = largura;
+        });
+        olhar.observe(raiz.current);
+        return () => olhar.disconnect();
     }, [linhaComErro, emMoldura]);
 
     // Depois de rodar (botão ou atalho) o foco volta para o código; no toque ele abriria o teclado sem o jogador pedir.
@@ -303,5 +311,12 @@ export default function EditorDeCodigo({ valor, onChange, hl, linguagem, rotulo,
         });
     }, [somenteLeitura]);
 
-    return <div ref={raiz} className={`editor editor-${linguagem}`} data-testid="editor" />;
+    return (
+        <>
+            <div ref={raiz} className={`editor editor-${linguagem}`} data-testid="editor" />
+            <span id={idDaDica} className="visualmente-oculto">
+                {somenteLeitura ? 'Código somente para leitura.' : 'Tab insere espaços e Shift+Tab tira o recuo. Esc e depois Tab saem do editor. Ctrl+Enter executa.'}
+            </span>
+        </>
+    );
 }

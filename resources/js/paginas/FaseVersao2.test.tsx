@@ -107,6 +107,8 @@ describe('Página da fase C (1989) na casca', () => {
             render(<Fase fase={faseC} progresso={progressoC} limites={{ tentativas_por_minuto: 30 }} proxima="/viagem/2" />);
             const rodape = await screen.findByRole('tablist', { name: 'Partes da tarefa' });
             expect(within(rodape).getAllByRole('tab').map((a) => a.textContent)).toEqual(['Pedido', 'Código', 'Resultado']);
+            expect(screen.queryByRole('button', { name: /Ctrl-F9 Executar/ })).toBeNull();
+            fireEvent.click(screen.getByRole('tab', { name: 'Código' }));
             expect(screen.getAllByRole('button', { name: /Ctrl-F9 Executar/ })).toHaveLength(1);
             fireEvent.click(screen.getByRole('tab', { name: 'Resultado' }));
             expect(screen.getByRole('tab', { name: 'Saída' })).toBeInTheDocument();
