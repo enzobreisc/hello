@@ -73,6 +73,9 @@ export default function Inicio({ fasesAtivas, jornada }: { fasesAtivas: number[]
                             ))}
                         </ul>
                     </section>
+                    <p className="suave">
+                        <Link href="/spec">Ver por dentro</Link> · <Link href="/status">Status</Link>
+                    </p>
                 </div>
                 <img className="inicio-mesa" src={quarto1985} width={1280} height={800} alt="" />
             </div>

@@ -45,7 +45,7 @@ return [
 
     /*
     | Fases que existem no jogo, em ordem. Versão 1: Assembly (1), SQL (4) e
-    | Agentes de IA (6). Padrão: as seis (versão 2). A rota da versão 1 é HELLO_FASES_ATIVAS=1,4,6.
+    | Agentes de IA (6). Padrão: as seis. Uma rota reduzida é HELLO_FASES_ATIVAS=1,4,6.
     */
     'fases_ativas' => array_map('intval', array_filter(explode(',', (string) env('HELLO_FASES_ATIVAS', '1,2,3,4,5,6')))),
 

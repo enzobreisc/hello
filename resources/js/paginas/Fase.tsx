@@ -45,7 +45,7 @@ export default function Fase({ fase, progresso, proxima, dificuldade, mesa }: Pr
     // Fases da versão 2 (C e PHP) ainda não têm tela jogável.
     if (!config || !Tela || fase.tarefas.length === 0) {
         return (
-            <Layout>
+            <Layout epoca>
                 <Head title={`Fase ${fase.numero}`} />
                 <h1>{fase.arquivo}</h1>
                 <p className="suave">Esta fase ainda não tem tela jogável.</p>
