@@ -1672,3 +1672,65 @@
         grid-template-columns: 80px minmax(0, 1fr);
     }
 }
+
+/* Celular (até 899px, com a mesa de mesa.css): a cena some e a faixa da mesa leva o lugar dela. A pilha e a leitura
+   dividem a tela: a lista OU o papel aberto, conforme a vista; cada um rola por dentro e a página não rola. */
+@media (max-width: 899px) {
+    .mesa-celular .c89 {
+        flex: 1 1 0;
+        height: auto;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+    }
+    .mesa-celular .c89-fundo,
+    .mesa-celular .c89-canto {
+        display: none;
+    }
+    .mesa-celular .c89-mesa {
+        flex: 1 1 0;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+        padding: 0;
+    }
+    .mesa-celular .c89-pilha,
+    .mesa-celular .c89-leitura {
+        flex: 1 1 0;
+        min-height: 0;
+        overflow-y: auto;
+        overflow-x: hidden;
+        padding: 12px 12px 20px;
+    }
+    .mesa-celular[data-celular-vista='leitura'] .c89-pilha {
+        display: none;
+    }
+    .mesa-celular[data-celular-vista='lista'] .c89-leitura {
+        display: none;
+    }
+    .mesa-celular .c89-pilha-lista {
+        flex-direction: column;
+        gap: 8px;
+        max-height: none;
+        padding: 0;
+        overflow-x: hidden;
+    }
+    .mesa-celular .c89-pilha-lista li {
+        flex: none;
+        width: 100%;
+        min-width: 0;
+    }
+    .mesa-celular .c89-item-assunto {
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+    }
+    .mesa-celular .c89-item-texto {
+        min-width: 0;
+    }
+    .mesa-celular .c89-item button {
+        min-height: 64px;
+        padding: 10px 12px;
+    }
+}

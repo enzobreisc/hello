@@ -1523,3 +1523,143 @@ li[data-novas] .c00-contato-novas {
         max-height: 200px;
     }
 }
+
+/* Celular (até 899px, com a mesa de mesa.css): o monitor e a cena somem; a janela da caixa (ou a leitura, conforme a
+   vista) ocupa a tela toda. A barra de tarefas do Windows fica de fora: a barra da mesa faz o papel dela. Só a lista e
+   o texto rolam, por dentro. */
+@media (max-width: 899px) {
+    .mesa-celular .c00 {
+        flex: 1 1 0;
+        height: auto;
+        min-height: 0;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+    }
+    .mesa-celular .c00-palco {
+        position: relative;
+        inset: auto;
+        flex: 1 1 0;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+    }
+    .mesa-celular .c00-cena,
+    .mesa-celular .c00-lado,
+    .mesa-celular .c00-frente,
+    .mesa-celular .c00-teclado,
+    .mesa-celular .c00-marca,
+    .mesa-celular .c00-barra {
+        display: none;
+    }
+    .mesa-celular .c00-monitor {
+        position: relative;
+        left: auto;
+        right: auto;
+        top: auto;
+        bottom: auto;
+        flex: 1 1 0;
+        min-height: 0;
+        padding: 0;
+        background: var(--c00-desktop);
+        border-radius: 0;
+    }
+    .mesa-celular .c00-tela {
+        flex: 1 1 0;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        border: 0;
+        border-radius: 0;
+    }
+    .mesa-celular .c00-area {
+        flex: 1 1 0;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        padding: 10px;
+    }
+    .mesa-celular[data-celular-vista='leitura'] .c00-listas {
+        display: none;
+    }
+    .mesa-celular[data-celular-vista='lista'] .c00-leitura {
+        display: none;
+    }
+    .mesa-celular .c00-listas {
+        flex: 1 1 0;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+    .mesa-celular .c00-caixa {
+        flex: 1 1 0;
+        min-height: 0;
+    }
+    .mesa-celular .c00-contatos-lista {
+        max-height: 30vh;
+    }
+    .mesa-celular .c00-item {
+        grid-template-columns: 36px minmax(0, 1fr) auto;
+        grid-template-areas:
+            'icones de hora'
+            'icones assunto novo';
+        row-gap: 2px;
+        min-height: 64px;
+        padding: 8px 10px;
+    }
+    .mesa-celular .c00-item-icones {
+        grid-area: icones;
+    }
+    .mesa-celular .c00-item-de {
+        grid-area: de;
+    }
+    .mesa-celular .c00-item-hora {
+        grid-area: hora;
+    }
+    .mesa-celular li[data-selo='novo'] .c00-item::after {
+        content: 'NOVO';
+        grid-area: novo;
+        justify-self: end;
+        padding: 0 6px;
+        background: #8c1d1d;
+        color: #fff;
+        font: 700 11px 'IBM Plex Mono', monospace;
+        border-radius: 2px;
+    }
+    .mesa-celular .c00-item-assunto {
+        grid-area: assunto;
+        min-width: 0;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+    }
+    .mesa-celular .c00-leitura {
+        flex: 1 1 0;
+        min-height: 0;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+    }
+    .mesa-celular .c00-leitor {
+        display: flex;
+        flex-direction: column;
+        flex: 1 1 0;
+        min-height: 0;
+    }
+    /* A leitura inteira rola: cabeçalho, texto e respostas, nessa ordem, sem um encolher o outro. */
+    .mesa-celular .c00-janela-miolo {
+        flex: 1 1 0;
+        min-height: 0;
+        overflow-y: auto;
+    }
+    .mesa-celular .c00-email,
+    .mesa-celular .c00-email-corpo,
+    .mesa-celular .c00-respostas {
+        flex: none;
+        min-height: auto;
+    }
+    .mesa-celular .c00-email {
+        display: block;
+    }
+}

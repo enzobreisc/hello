@@ -6,6 +6,7 @@ import type { CSSProperties } from 'react';
 import { canalDaEra } from '../../canais/registro';
 import type { EraDoCanal } from '../../canais/tipos';
 import { useReduzirMovimento } from '../../tema/useReduzirMovimento';
+import { mesDaChegada, naoLidasDoRemetente, useCelular } from './celular';
 import type { EstadoDaMesa } from './useMesa';
 
 /** O nome do jogador, editável no canto: aparece nas mensagens no lugar de {jogador}. */
@@ -61,8 +62,19 @@ function NomeDoJogador({ nome, onSalvar }: { nome: string; onSalvar(n: string): 
  */
 export default function MesaDaEra({ mesa, saindo = false }: { mesa: EstadoDaMesa; saindo?: boolean }) {
     const reduzir = useReduzirMovimento();
+    const celular = useCelular();
     const { Canal, fundo } = canalDaEra(mesa.era);
     const raiz = useRef<HTMLDivElement>(null);
+
+    // No celular, a mesa abre na lista. Uma mensagem aberta (pelo toque, pela chegada ou pelo "Seguir") passa para a
+    // leitura; o Voltar só muda a vista, então não reabre a leitura sozinho.
+    const [vista, setVista] = useState<'lista' | 'leitura'>(() => (mesa.novaId && mesa.novaId === mesa.ativaId ? 'leitura' : 'lista'));
+    const ativaAnterior = useRef(mesa.ativaId);
+    useEffect(() => {
+        const mudou = ativaAnterior.current !== mesa.ativaId;
+        ativaAnterior.current = mesa.ativaId;
+        if (mesa.ativaId && (mudou || mesa.novaId === mesa.ativaId)) setVista('leitura');
+    }, [mesa.ativaId, mesa.novaId]);
 
     useEffect(() => {
         raiz.current?.focus();
@@ -70,12 +82,16 @@ export default function MesaDaEra({ mesa, saindo = false }: { mesa: EstadoDaMesa
 
     const emChegada = mesa.visao.tipo === 'chegada';
     const rotulo = !emChegada ? 'Ir para o código' : mesa.eUltimoGrupo ? 'Ir para a tarefa' : 'Seguir';
+    const chaveDoCanal = `${mesa.visao.tipo}-${mesa.era}-${mesa.visao.tipo === 'chegada' ? mesa.visao.i : 0}`;
+    const ativa = mesa.mensagens.find((m) => m.id === mesa.ativaId) ?? null;
+    const titulo = ativa ? (ativa.assunto ?? ativa.de.nome) : '';
 
     return (
         <div
             ref={raiz}
-            className={saindo ? 'mesa mesa-saindo' : 'mesa'}
+            className={['mesa', saindo && 'mesa-saindo', celular && 'mesa-celular'].filter(Boolean).join(' ')}
             data-movimento={reduzir ? 'fade' : 'cheio'}
+            data-celular-vista={celular ? vista : undefined}
             style={{ '--mesa-fundo': fundo } as CSSProperties}
             inert={saindo}
             role="dialog"
@@ -86,7 +102,25 @@ export default function MesaDaEra({ mesa, saindo = false }: { mesa: EstadoDaMesa
                 if (e.key === 'Escape' && !e.defaultPrevented && !saindo) mesa.seguir();
             }}
         >
-            <div className="mesa-canal" key={`${mesa.visao.tipo}-${mesa.era}-${mesa.visao.tipo === 'chegada' ? mesa.visao.i : 0}`}>
+            {celular && (
+                <header className="mesa-faixa">
+                    <span className="mesa-faixa-objeto" aria-hidden="true">{mesa.era}</span>
+                    <span className="mesa-faixa-texto">
+                        <b>Mesa · {mesDaChegada(mesa.mensagens, mesa.era)}</b>
+                        <span>{naoLidasDoRemetente(mesa.mensagens, mesa.lidas)} mensagens novas</span>
+                    </span>
+                    <NomeDoJogador nome={mesa.nome} onSalvar={mesa.salvarNome} />
+                </header>
+            )}
+            {celular && vista === 'leitura' && ativa && (
+                <div className="mesa-topo">
+                    <button type="button" className="mesa-voltar" onClick={() => setVista('lista')}>
+                        <span aria-hidden="true">‹</span> Voltar
+                    </button>
+                    <h2 className="mesa-topo-titulo">{titulo}</h2>
+                </div>
+            )}
+            <div className="mesa-canal" key={chaveDoCanal}>
                 <Suspense fallback={<div className="mesa-espera" aria-busy="true" aria-label="Arrumando a mesa" />}>
                 <Canal
                     era={mesa.era as EraDoCanal}
@@ -102,12 +136,20 @@ export default function MesaDaEra({ mesa, saindo = false }: { mesa: EstadoDaMesa
                 />
                 </Suspense>
             </div>
-            <div className="mesa-controles">
-                <NomeDoJogador nome={mesa.nome} onSalvar={mesa.salvarNome} />
-                <button type="button" className="mesa-seguir" onClick={() => !saindo && mesa.seguir()}>
-                    {rotulo} <span aria-hidden="true">▸</span>
-                </button>
-            </div>
+            {celular ? (
+                <div className="mesa-barra">
+                    <button type="button" className="mesa-seguir" onClick={() => !saindo && mesa.seguir()}>
+                        {rotulo} <span aria-hidden="true">▸</span>
+                    </button>
+                </div>
+            ) : (
+                <div className="mesa-controles">
+                    <NomeDoJogador nome={mesa.nome} onSalvar={mesa.salvarNome} />
+                    <button type="button" className="mesa-seguir" onClick={() => !saindo && mesa.seguir()}>
+                        {rotulo} <span aria-hidden="true">▸</span>
+                    </button>
+                </div>
+            )}
         </div>
     );
 }

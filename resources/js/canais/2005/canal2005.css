@@ -2185,3 +2185,210 @@
         min-width: 0;
     }
 }
+
+/* Celular (até 899px, com a mesa de mesa.css): a área de trabalho some, e só a janela ativa aparece, em tela cheia.
+   A barra de tarefas fica embaixo da janela para trocar entre Pombal e o Papo. O balão de aviso não cobre o texto:
+   a faixa da mesa já mostra o número de mensagens novas. No Pombal, a lista e a leitura se revezam (vista da mesa). */
+@media (max-width: 899px) {
+    .mesa-celular .c5 {
+        flex: 1 1 0;
+        height: auto;
+        min-height: 0;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+    }
+    .mesa-celular .c5-cena {
+        position: relative;
+        inset: auto;
+        flex: 1 1 0;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+    }
+    .mesa-celular .c5-parede,
+    .mesa-celular .c5-tampo,
+    .mesa-celular .c5-lado,
+    .mesa-celular .c5-moldura-base,
+    .mesa-celular .c5-papel-de-parede,
+    .mesa-celular .c5-balao,
+    .mesa-celular .c5-bandeja {
+        display: none;
+    }
+    .mesa-celular .c5-monitor {
+        position: relative;
+        inset: auto;
+        flex: 1 1 0;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+    }
+    .mesa-celular .c5-tela {
+        flex: 1 1 0;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        border-radius: 0;
+        box-shadow: none;
+    }
+    .mesa-celular .c5-area {
+        flex: 1 1 0;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        padding: 6px;
+        gap: 0;
+    }
+    .mesa-celular .c5-janela {
+        display: none;
+        flex: 1 1 0;
+        min-height: 0;
+        flex-direction: column;
+    }
+    .mesa-celular .c5-janela--ativa {
+        display: flex;
+    }
+    .mesa-celular .c5-janela__corpo {
+        flex: 1 1 0;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+    }
+    .mesa-celular .c5-barra {
+        flex: none;
+        height: 44px;
+        padding: 0 0 0 6px;
+        align-items: center;
+    }
+    .mesa-celular .c5-barra__hello,
+    .mesa-celular .c5-bandeja {
+        display: none;
+    }
+    .mesa-celular .c5-barra__tarefas {
+        display: flex;
+        flex: 1;
+        min-width: 0;
+        overflow-x: auto;
+    }
+    .mesa-celular .c5-barra__tarefa {
+        min-height: 44px;
+    }
+
+    /* Pombal: pastas em linha; a lista e a leitura se revezam pela vista da mesa. */
+    .mesa-celular .c5-correio {
+        flex: 1 1 0;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        padding: 0;
+    }
+    .mesa-celular .c5-menu,
+    .mesa-celular .c5-pastas__titulo,
+    .mesa-celular .c5-lista__cabecalho {
+        display: none;
+    }
+    .mesa-celular .c5-pastas {
+        flex-direction: row;
+        flex: none;
+        overflow-x: auto;
+        gap: 4px;
+    }
+    .mesa-celular .c5-correio__direita {
+        flex: 1 1 0;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+    }
+    .mesa-celular[data-celular-vista='leitura'] .c5-correio .c5-lista,
+    .mesa-celular[data-celular-vista='leitura'] .c5-correio .c5-pastas {
+        display: none;
+    }
+    .mesa-celular[data-celular-vista='lista'] .c5-correio .c5-leitura {
+        display: none;
+    }
+    .mesa-celular .c5-lista {
+        flex: 1 1 0;
+        min-height: 0;
+    }
+    .mesa-celular .c5-lista__itens {
+        flex: 1 1 0;
+        min-height: 0;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+    .mesa-celular .c5-lista__itens > li > button {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-areas:
+            'de hora'
+            'assunto novo';
+        gap: 2px 8px;
+        width: 100%;
+        min-height: 64px;
+        padding: 8px 10px;
+        text-align: left;
+    }
+    .mesa-celular .c5-lista__itens .c5-col--icone {
+        display: none;
+    }
+    .mesa-celular .c5-lista__itens .c5-col--de {
+        grid-area: de;
+        min-width: 0;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+    }
+    .mesa-celular .c5-lista__itens .c5-col--assunto {
+        grid-area: assunto;
+        min-width: 0;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+    }
+    .mesa-celular .c5-lista__itens .c5-col--hora {
+        grid-area: hora;
+        white-space: nowrap;
+    }
+    .mesa-celular .c5-linha--nova::after {
+        content: 'NOVO';
+        justify-self: end;
+        grid-area: novo;
+        padding: 0 6px;
+        background: #8c1d1d;
+        color: #fff;
+        font-size: 11px;
+        font-weight: 700;
+        border-radius: 2px;
+    }
+    .mesa-celular .c5-leitura {
+        flex: 1 1 0;
+        min-height: 0;
+        overflow-y: auto;
+    }
+
+    /* Papo: a lista de contatos e a conversa rolam por dentro. */
+    .mesa-celular .c5-contatos {
+        overflow-y: auto;
+        flex: 1 1 0;
+        min-height: 0;
+    }
+    .mesa-celular .c5-conversa {
+        flex: 1 1 0;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+    }
+    .mesa-celular .c5-conversa__rolagem {
+        flex: 1 1 0;
+        min-height: 0;
+        overflow-y: auto;
+    }
+    /* O Papo não tem a vista de leitura da mesa: o cabeçalho de Voltar não aparece em cima dele. */
+    .mesa-celular:has(.c5-janela--ativa:not(.c5-janela--correio)) .mesa-topo {
+        display: none;
+    }
+}
