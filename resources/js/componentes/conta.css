@@ -253,3 +253,111 @@
         justify-content: flex-start;
     }
 }
+
+/* ---------- moldura B ----------
+   Direção aprovada (artifact "Identidade visual do jogo das eras", quadros fx00): grade de 48 px no fundo, painéis
+   #161922, campos #0B0D11, botões de 44 px com raio 4 px, anel de foco âmbar. Vale para o Layout sem a prop `epoca`;
+   as telas de época não recebem a classe `moldura`, então continuam como estavam. */
+
+body:has(.moldura) {
+    background-color: #101218;
+    background-image: linear-gradient(#171a22 1px, transparent 1px), linear-gradient(90deg, #171a22 1px, transparent 1px);
+    background-size: 48px 48px;
+}
+
+.moldura {
+    --painel: #161922;
+    --campo: #0b0d11;
+    --linha-forte: #4a5062;
+    --erro: #ff8a7a;
+}
+
+.moldura .topo {
+    min-height: 88px;
+    padding: 0;
+    border-bottom-color: var(--linha);
+}
+
+.moldura .topo nav .botao {
+    min-height: 44px;
+    padding: 0 18px;
+    border-radius: 4px;
+    font-size: 15px;
+}
+
+.moldura .botao {
+    border-radius: 4px;
+    font: 700 15px var(--fonte-ui);
+}
+
+.moldura .botao.secundario {
+    border: 1px solid var(--linha-forte);
+}
+
+.moldura .conta h1 {
+    font-size: clamp(40px, 5.6vw, 72px);
+    font-weight: 700;
+    line-height: 0.98;
+    letter-spacing: -0.035em;
+}
+
+.moldura .conta .suave {
+    font-size: 18px;
+    line-height: 1.5;
+}
+
+.moldura .conta-form {
+    padding: 34px 36px;
+    border: 1px solid var(--linha);
+    border-radius: 4px;
+    background: var(--painel);
+}
+
+.moldura .campo label {
+    font: 700 15px var(--fonte-ui);
+}
+
+.moldura .campo input:not([type]),
+.moldura .campo input[type='text'],
+.moldura .campo input[type='email'],
+.moldura .campo input[type='password'] {
+    height: 52px;
+    min-height: 52px;
+    padding: 0 16px;
+    border: 1px solid var(--linha-forte);
+    border-radius: 4px;
+    background: var(--campo);
+    font: 400 17px var(--fonte-codigo);
+}
+
+.moldura .campo input:focus-visible {
+    outline: none;
+    border: 2px solid var(--destaque);
+    box-shadow:
+        0 0 0 3px #101218,
+        0 0 0 5px var(--texto);
+}
+
+.moldura .campo .ajuda {
+    font-size: 14px;
+}
+
+.moldura .conta-acoes .botao:not(.secundario) {
+    min-height: 52px;
+    padding: 0 26px;
+    font-size: 17px;
+}
+
+.moldura .conta-acoes .botao.secundario {
+    min-height: 52px;
+}
+
+.moldura .conta-rodape {
+    font-size: 16px;
+}
+
+@media (max-width: 520px) {
+    .moldura .conta-form {
+        padding: 24px 20px;
+    }
+}
