@@ -30,6 +30,12 @@ export function chaveDoRascunho(tarefa: TarefaDoJogo, modo: ModoDeJogo): string 
     return modo === 'normal' ? base : `${base}:${modo}`;
 }
 
+/** O rascunho maior que isso não vai para o navegador (o código fica só na página): o armazenamento é pequeno e não é lixeira. */
+export const LIMITE_DO_RASCUNHO = 20000;
+
+/** A hora em que o rascunho foi guardado fica ao lado dele, na mesma chave com este sufixo. */
+const SUFIXO_DA_HORA = ':em';
+
 function lerRascunho(tarefa: TarefaDoJogo, modo: ModoDeJogo): string {
     try {
         return window.localStorage.getItem(chaveDoRascunho(tarefa, modo)) ?? tarefa.code;
@@ -38,13 +44,32 @@ function lerRascunho(tarefa: TarefaDoJogo, modo: ModoDeJogo): string {
     }
 }
 
+/** Há um rascunho guardado, diferente do código inicial? Devolve a hora em que foi guardado (null se não se sabe). */
+export interface RascunhoRetomado {
+    em: number | null;
+}
+
+function lerRetomado(tarefa: TarefaDoJogo, modo: ModoDeJogo): RascunhoRetomado | null {
+    try {
+        const chave = chaveDoRascunho(tarefa, modo);
+        const guardado = window.localStorage.getItem(chave);
+        if (guardado === null || guardado === tarefa.code) return null;
+        const hora = Number(window.localStorage.getItem(chave + SUFIXO_DA_HORA));
+        return { em: Number.isFinite(hora) && hora > 0 ? hora : null };
+    } catch {
+        return null;
+    }
+}
+
 function guardarRascunho(tarefa: TarefaDoJogo, modo: ModoDeJogo, codigo: string): void {
     try {
         const chave = chaveDoRascunho(tarefa, modo);
-        if (codigo === tarefa.code) {
+        if (codigo === tarefa.code || codigo.length > LIMITE_DO_RASCUNHO) {
             window.localStorage.removeItem(chave);
+            window.localStorage.removeItem(chave + SUFIXO_DA_HORA);
         } else {
             window.localStorage.setItem(chave, codigo);
+            window.localStorage.setItem(chave + SUFIXO_DA_HORA, String(Date.now()));
         }
     } catch {
         // Sem armazenamento (modo privado): o código só vive nesta página.
@@ -64,6 +89,10 @@ export interface Jogo {
     codigo: string;
     setCodigo: (c: string) => void;
     voltarAoInicial: () => void;
+    /** O rascunho guardado neste navegador que voltou para o editor ao abrir a tarefa (null = nada a avisar). */
+    rascunhoRetomado: RascunhoRetomado | null;
+    /** "Descartar" na faixa do rascunho: volta ao código inicial. */
+    descartarRascunho: () => void;
     irPara: (i: number) => void;
     proximaTarefa: () => void;
     progressoDe: (id: string) => ProgressoDaTarefa;
@@ -141,6 +170,38 @@ export function useJogo(fase: FaseDoJogo, inicial: ProgressoDoJogador | null, di
 
     const codigo = codigos[chave] ?? lerRascunho(tarefa, modo);
 
+    // A faixa "Retomei seu rascunho" vale uma vez por tarefa e modo, na hora em que a página os abre.
+    const [faixas, setFaixas] = useState<Record<string, RascunhoRetomado | null>>({});
+    useEffect(() => {
+        setFaixas((a) => (chave in a ? a : { ...a, [chave]: lerRetomado(tarefa, modo) }));
+        // Só a chave diz qual tarefa e modo estão à vista.
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [chave]);
+
+    // O que já foi executado: sair com código que ninguém rodou pede confirmação (o rascunho fica guardado de qualquer jeito).
+    const executados = useRef<Record<string, string>>({});
+    const naoExecutado = useRef(false);
+    naoExecutado.current = codigo !== tarefa.code && executados.current[chave] !== codigo;
+    useEffect(() => {
+        const aviso = 'Você alterou o código e ainda não o executou. Sair mesmo assim? O rascunho fica guardado neste navegador.';
+        const aoFechar = (e: BeforeUnloadEvent) => {
+            if (!naoExecutado.current) return;
+            e.preventDefault();
+            e.returnValue = '';
+        };
+        window.addEventListener('beforeunload', aoFechar);
+        // Navegação de dentro da página (Sair, viagem, menu): só as que mudam de endereço pedem confirmação.
+        const soltar = router.on?.('before', (e) => {
+            const visita = e.detail.visit;
+            if (!naoExecutado.current || visita.url.pathname === window.location.pathname) return;
+            return window.confirm(aviso);
+        });
+        return () => {
+            window.removeEventListener('beforeunload', aoFechar);
+            soltar?.();
+        };
+    }, []);
+
     const setCodigo = useCallback(
         (c: string) => {
             setCodigos((atual) => ({ ...atual, [chave]: c }));
@@ -176,13 +237,15 @@ export function useJogo(fase: FaseDoJogo, inicial: ProgressoDoJogador | null, di
     const executar = useCallback(async () => {
         if (ocupado.current || espera > 0 || semTentativas) return;
         ocupado.current = true;
+        executados.current[chave] = codigo;
+        setFaixas((a) => (a[chave] ? { ...a, [chave]: null } : a));
         setDocAberto(false);
         setPistaErro(null);
         setEnvio({ tipo: 'enviando' });
         setPassosAoVivo([]);
         const reaproveita = pendente.current && pendente.current.tarefa === tarefa.id && pendente.current.codigo === codigo;
-        const chave = reaproveita && pendente.current ? pendente.current.chave : novaChave();
-        pendente.current = { tarefa: tarefa.id, codigo, chave };
+        const chaveDoEnvio = reaproveita && pendente.current ? pendente.current.chave : novaChave();
+        pendente.current = { tarefa: tarefa.id, codigo, chave: chaveDoEnvio };
         try {
             // Fases da versão 2 (JavaScript): o navegador roda os casos num Worker e manda só o resultado.
             let extra: Record<string, unknown> | undefined;
@@ -198,7 +261,7 @@ export function useJogo(fase: FaseDoJogo, inicial: ProgressoDoJogador | null, di
                 if (saida.indisponivel) throw new FalhaDeApi('indisponivel', saida.indisponivel);
                 extra = { ...paraEnviar(casos, saida) };
             }
-            const r = await enviarTentativa(tarefa.id, codigo, chave, fase.numero === 6 ? (p) => setPassosAoVivo((a) => [...a, p]) : undefined, extra);
+            const r = await enviarTentativa(tarefa.id, codigo, chaveDoEnvio, fase.numero === 6 ? (p) => setPassosAoVivo((a) => [...a, p]) : undefined, extra);
             pendente.current = null;
             setRespostas((a) => ({ ...a, [tarefa.id]: r }));
             setProgresso((a) => {
@@ -227,7 +290,7 @@ export function useJogo(fase: FaseDoJogo, inicial: ProgressoDoJogador | null, di
         } finally {
             ocupado.current = false;
         }
-    }, [codigo, espera, fase.numero, tarefa.id, semTentativas]);
+    }, [codigo, espera, fase.numero, tarefa.id, semTentativas, chave]);
 
     const liberarPista = useCallback(async () => {
         setPistaErro(null);
@@ -291,6 +354,11 @@ export function useJogo(fase: FaseDoJogo, inicial: ProgressoDoJogador | null, di
         codigo,
         setCodigo,
         voltarAoInicial: () => setCodigo(tarefa.code),
+        rascunhoRetomado: faixas[chave] ?? null,
+        descartarRascunho: () => {
+            setCodigo(tarefa.code);
+            setFaixas((a) => ({ ...a, [chave]: null }));
+        },
         modo,
         preferencia,
         dificuldade: dif?.tarefas[tarefa.id] ?? null,

@@ -9,6 +9,7 @@ import BarraDaFase from './BarraDaFase';
 import BarraDoEditor, { ABA_DO_ARQUIVO } from './BarraDoEditor';
 import type { AbaDoEditor } from './BarraDoEditor';
 import BotaoExecutar from './BotaoExecutar';
+import FaixaDoRascunho from './FaixaDoRascunho';
 import ConsoleDeResultado, { ABA_DO_RESULTADO } from './ConsoleDeResultado';
 import type { AbaDoConsole } from './ConsoleDeResultado';
 import PainelDoPedido from './PainelDoPedido';
@@ -105,6 +106,7 @@ export default function CascaDaFase({ fase, jogo, config, proxima, logado, class
                             onVoltar={jogo.voltarAoInicial}
                             executar={celular ? undefined : executar}
                         />
+                        <FaixaDoRascunho rascunho={jogo.rascunhoRetomado} onDescartar={jogo.descartarRascunho} />
                         <div className="casca-tela">
                             <div id={`casca-editor-${ABA_DO_ARQUIVO}`} role="tabpanel" aria-labelledby={`aba-editor-${ABA_DO_ARQUIVO}`} hidden={abaEfetiva !== ABA_DO_ARQUIVO} className="casca-tela-corpo casca-tela-arquivo">
                                 {editor}

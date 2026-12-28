@@ -942,3 +942,18 @@ html.casca-ativa body {
         scroll-behavior: auto !important;
     }
 }
+
+/* "Retomei seu rascunho de 14:32. Descartar": uma linha entre a barra e o código, sem empurrar a página. */
+.casca-faixa-rascunho {
+    flex: none;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 12px;
+    margin: 0 4px 6px;
+    padding: 6px 10px;
+    border-radius: 4px;
+    background: color-mix(in srgb, var(--c-acao, #ffb23e) 16%, transparent);
+    color: var(--ep-texto);
+    font-size: 13px;
+}
