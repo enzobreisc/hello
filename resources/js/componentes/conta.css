@@ -242,15 +242,35 @@
     }
 }
 
-/* Com ranking e perfil o menu tem até cinco botões: em tela estreita a marca fica em cima e o menu embaixo, alinhado à esquerda. */
+/* Celular: a marca fica à esquerda e o menu vira um botão "Menu" que abre a lista de links (aria-expanded). */
+.menu-botao {
+    display: none;
+}
+
 @media (max-width: 560px) {
     .topo {
-        flex-direction: column;
-        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .menu-botao {
+        display: inline-flex;
     }
 
     .topo nav {
-        justify-content: flex-start;
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        padding-bottom: 8px;
+    }
+
+    .topo nav.aberto {
+        display: flex;
+    }
+
+    .topo nav .botao {
+        width: 100%;
     }
 }
 
@@ -408,6 +428,46 @@ main > :is(.conta, .placar, .status, .inicio, .modo-proximo, .modo-escolha) {
     main > :is(.conta, .placar, .status, .inicio, .modo-proximo, .modo-escolha) {
         animation: none;
     }
+}
+
+/* Página atual no menu e no rodapé: aria-current="page" e o destaque âmbar (não depende só da cor). */
+.topo a[aria-current='page'],
+.rodape-site a[aria-current='page'] {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+}
+
+.topo .atual {
+    border-color: var(--destaque);
+    color: var(--destaque);
+}
+
+/* Rodapé global (telas da moldura, não as de época): links de 44 px, sem fazer a página rolar além do conteúdo. */
+.rodape-site {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--linha);
+    font-family: var(--fonte-codigo);
+    font-size: 14px;
+}
+
+.rodape-site nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 20px;
+}
+
+.rodape-site a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--texto-suave);
+    text-underline-offset: 3px;
+}
+
+.rodape-site a:hover {
+    color: var(--texto);
 }
 
 /* A marca do topo é um link: 44 px de altura, como os outros controles. */

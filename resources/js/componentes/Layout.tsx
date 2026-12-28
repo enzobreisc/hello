@@ -3,12 +3,15 @@ import { useState } from 'react';
 import type { ReactNode } from 'react';
 
 import type { PropsCompartilhadas } from '../tipos';
-import ConfirmarSaida from './ConfirmarSaida';
 import './conta.css';
+
+/** Repositório público do jogo: as páginas e o rodapé apontam para ele. */
+export const REPOSITORIO = 'https://github.com/enzobreisc/hello';
 
 /**
  * `larga`: a tela de início, com a mesa de 1985 ao lado, usa a largura de 1240 px; as demais ficam em 960.
- * `epoca`: telas de época (fase, viagem) usam o mesmo cabeçalho, mas sem a moldura B (grade e botões de 44 px).
+ * `epoca`: telas de época (fase, viagem) usam o mesmo cabeçalho, mas sem a moldura B (grade, botões de 44 px)
+ * e sem o rodapé: a tela da fase não pode rolar.
  */
 export default function Layout({
     children,
@@ -20,52 +23,56 @@ export default function Layout({
     epoca?: boolean;
 }) {
     const { jogador, aviso } = usePage<PropsCompartilhadas & { aviso?: string | null }>().props;
-    const [confirmando, setConfirmando] = useState(false);
+    const [menuAberto, setMenuAberto] = useState(false);
+    const caminho = typeof window === 'undefined' ? '/' : window.location.pathname;
     const classes = ['palco', larga && 'palco-larga', !epoca && 'moldura'].filter(Boolean).join(' ');
+
+    /** Link da página atual: marcado com aria-current="page" e com a classe `atual` (destaque no menu). */
+    const paginaAtual = (href: string) => (caminho === href ? 'page' : undefined);
+    const classeAtual = (href: string) => (caminho === href ? 'botao secundario atual' : 'botao secundario');
 
     return (
         <div className={classes}>
             <header className="topo">
-                <Link href="/" className="marca">
+                <Link href="/" className="marca" aria-current={paginaAtual('/')}>
                     hello<span>.*</span>
                 </Link>
-                <nav aria-label="Conta" className="suave">
+                <button
+                    type="button"
+                    className="menu-botao botao secundario"
+                    aria-expanded={menuAberto}
+                    aria-controls="menu-conta"
+                    onClick={() => setMenuAberto((aberto) => !aberto)}
+                >
+                    Menu
+                </button>
+                <nav id="menu-conta" aria-label="Conta" className={`suave${menuAberto ? ' aberto' : ''}`}>
                     {jogador && <span className="quem">{jogador.visitante ? 'Visitante' : (jogador.nome ?? 'Jogador')}</span>}
-                    <Link href="/ranking" className="botao secundario">
+                    <Link href="/ranking" className={classeAtual('/ranking')} aria-current={paginaAtual('/ranking')}>
                         Ranking
                     </Link>
-                    {jogador ? (
+                    {jogador && !jogador.visitante && (
                         <>
-                            <Link href="/perfil" className="botao secundario">
+                            <Link href="/perfil" className={classeAtual('/perfil')} aria-current={paginaAtual('/perfil')}>
                                 Perfil
                             </Link>
-                            {jogador.visitante && (
-                                <>
-                                    <Link href="/conta/criar" className="botao">
-                                        Criar conta
-                                    </Link>
-                                    <Link href="/entrar" className="botao secundario">
-                                        Entrar
-                                    </Link>
-                                </>
-                            )}
-                            <button
-                                type="button"
-                                className="botao secundario"
-                                onClick={() => (jogador.visitante ? setConfirmando(true) : router.post('/sair'))}
-                                aria-haspopup={jogador.visitante ? 'dialog' : undefined}
-                            >
+                            <button type="button" className="botao secundario" onClick={() => router.post('/sair')}>
                                 Sair
                             </button>
                         </>
-                    ) : (
+                    )}
+                    {(!jogador || jogador.visitante) && (
                         <>
-                            <Link href="/entrar" className="botao secundario">
-                                Entrar
-                            </Link>
-                            <Link href="/conta/criar" className="botao">
-                                Criar conta
-                            </Link>
+                            {caminho !== '/conta/criar' && (
+                                <Link href="/conta/criar" className="botao">
+                                    Criar conta
+                                </Link>
+                            )}
+                            {caminho !== '/entrar' && (
+                                <Link href="/entrar" className="botao secundario" aria-current={paginaAtual('/entrar')}>
+                                    Entrar
+                                </Link>
+                            )}
                         </>
                     )}
                 </nav>
@@ -76,7 +83,27 @@ export default function Layout({
                 </p>
             )}
             <main>{children}</main>
-            {confirmando && <ConfirmarSaida onCancelar={() => setConfirmando(false)} />}
+            {!epoca && (
+                <footer className="rodape-site">
+                    <nav aria-label="Sobre o jogo">
+                        <Link href="/spec" aria-current={paginaAtual('/spec')}>
+                            Especificação
+                        </Link>
+                        <Link href="/status" aria-current={paginaAtual('/status')}>
+                            Status
+                        </Link>
+                        <a href={REPOSITORIO} target="_blank" rel="noreferrer">
+                            Código no GitHub
+                        </a>
+                        <a href={`${REPOSITORIO}/issues`} target="_blank" rel="noreferrer">
+                            Contato (issues)
+                        </a>
+                        <a href={`${REPOSITORIO}/blob/main/LICENSE`} target="_blank" rel="noreferrer">
+                            Licença MIT
+                        </a>
+                    </nav>
+                </footer>
+            )}
         </div>
     );
 }
