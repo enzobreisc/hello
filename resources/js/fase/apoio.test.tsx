@@ -49,10 +49,11 @@ const guia: Guia = {
 };
 
 describe('Guia em acordeão', () => {
-    it('tem índice e uma seção aberta por vez', async () => {
+    it('lista cada tópico uma vez só (sem índice repetido) e abre uma seção por vez', async () => {
         render(<GuiaDaLinguagem linguagem="asm" tarefa="asm-1" abertoPorPadrao buscar={vi.fn().mockResolvedValue(guia)} />);
-        const indice = await screen.findByRole('navigation', { name: 'Índice do guia' });
-        expect(indice.querySelectorAll('button')).toHaveLength(3);
+        await screen.findByRole('button', { name: /Registradores/ });
+        expect(screen.queryByRole('navigation', { name: 'Índice do guia' })).toBeNull();
+        expect(screen.getAllByRole('button', { name: /Registradores/ })).toHaveLength(1);
         const registradores = screen.getByRole('button', { name: /Registradores/, expanded: true });
         expect(registradores).toBeInTheDocument();
         expect(screen.getByRole('button', { name: /Laços/, expanded: false })).toBeInTheDocument();
@@ -61,15 +62,15 @@ describe('Guia em acordeão', () => {
         expect(screen.getByRole('button', { name: /Registradores/, expanded: false })).toBeInTheDocument();
     });
 
-    it('o item do índice abre a seção', async () => {
+    it('no Normal todas as seções começam fechadas e o cabeçalho abre a escolhida', async () => {
         render(<GuiaDaLinguagem linguagem="asm" tarefa="asm-1" abertoPorPadrao={false} buscar={vi.fn().mockResolvedValue(guia)} />);
         const detalhes = document.querySelector('details') as HTMLDetailsElement;
         detalhes.open = true;
         fireEvent(detalhes, new Event('toggle'));
-        const indice = await screen.findByRole('navigation', { name: 'Índice do guia' });
+        await screen.findByRole('button', { name: /Laços/ });
         // Normal: tudo fechado até o jogador escolher.
         expect(screen.queryByRole('button', { name: /Registradores/, expanded: true })).toBeNull();
-        fireEvent.click(indice.querySelectorAll('button')[1]);
+        fireEvent.click(screen.getByRole('button', { name: /Laços/ }));
         expect(screen.getByRole('button', { name: /Laços/, expanded: true })).toBeInTheDocument();
     });
 });

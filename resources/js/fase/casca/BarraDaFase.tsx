@@ -51,6 +51,9 @@ export default function BarraDaFase({ fase, jogo, config, celular }: Props) {
                                     title={nomeDaTarefa(t)}
                                     onClick={() => jogo.irPara(i)}
                                 >
+                                    <span className="casca-segmento-n" aria-hidden="true">
+                                        {i + 1}
+                                    </span>
                                     <i aria-hidden="true" />
                                 </button>
                             </li>
@@ -63,6 +66,9 @@ export default function BarraDaFase({ fase, jogo, config, celular }: Props) {
             </nav>
             <span className="casca-espaco" />
             <BarraDoModo jogo={jogo} compacta />
+            <Link href="/spec" className="casca-sobre">
+                Sobre o jogo
+            </Link>
             <Link href="/" className="casca-sair" aria-label={config.rotuloInicio}>
                 Sair
             </Link>

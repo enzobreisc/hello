@@ -281,6 +281,15 @@ html.casca-ativa body {
     cursor: not-allowed;
 }
 
+/* O rótulo "ir direto ao código" mora na mesa, sobre cores de papel que variam por época (1,25:1 na fase 5):
+   fundo próprio de tinta escura, 15:1 com o texto de papel, em qualquer época. */
+.mesa-pular {
+    padding: 0 14px;
+    border-radius: 4px;
+    background: #101218;
+    color: #f2f0e8;
+}
+
 /* ---------- barra de cima ---------- */
 
 .casca-topo {
@@ -338,6 +347,10 @@ html.casca-ativa body {
     place-items: center;
 }
 
+.casca-segmento-n {
+    display: none;
+}
+
 .casca-segmento i {
     display: block;
     width: 26px;
@@ -372,6 +385,38 @@ html.casca-ativa body {
     color: var(--c-barra-texto);
     font-weight: 700;
     text-decoration: none;
+}
+
+/* "Sobre o jogo": discreto, no topo no computador e no fim do pedido no celular (a IDE não tem o rodapé global). */
+.casca-sobre {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 4px;
+    color: var(--c-barra-texto);
+    font-size: 13px;
+    white-space: nowrap;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    opacity: 0.85;
+}
+
+.casca-sobre:hover {
+    opacity: 1;
+}
+
+.casca-rodape-pedido {
+    display: none;
+    margin: 0;
+    padding-top: 6px;
+    font-size: 13px;
+}
+
+.casca-rodape-pedido a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: inherit;
 }
 
 /* O seletor de modo vive na barra: o selo vira texto claro e os avisos caem por baixo dela. */
@@ -809,6 +854,30 @@ html.casca-ativa body {
     }
 }
 
+/* A frota de agentes (fase 6): nome, branch e estado em linhas que quebram, sem texto colado. */
+.ia-frota ul {
+    display: grid;
+    gap: 8px;
+    margin: 8px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.ia-frota li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 10px;
+}
+
+.ia-frota .agente-nome {
+    font-weight: 700;
+}
+
+.ia-frota .agente-estado {
+    margin-left: auto;
+}
+
 /* ---------- celular ---------- */
 
 @media (max-width: 899.98px) {
@@ -827,12 +896,23 @@ html.casca-ativa body {
         gap: 2px;
     }
 
+    /* Alvo de 44 x 44 com o número visível, por cima de um filete de progresso. */
     .casca-segmento {
-        width: 20px;
+        width: 44px;
+        grid-template-rows: auto auto;
+        align-content: center;
+        justify-items: center;
+        row-gap: 3px;
+    }
+
+    .casca-segmento-n {
+        display: block;
+        font: 700 13px/1 var(--ep-fonte-ui);
     }
 
     .casca-segmento i {
-        width: 16px;
+        width: 28px;
+        height: 4px;
     }
 
     .casca-contagem,
@@ -842,6 +922,23 @@ html.casca-ativa body {
 
     .casca-sair {
         padding: 0 10px;
+    }
+
+    .casca-sobre {
+        display: none;
+    }
+
+    .casca-rodape-pedido {
+        display: block;
+    }
+
+    /* A caixa do aviso da mesa: no celular ela sobe para cima do Executar, onde não cobre o modo nem o Sair. */
+    html.casca-ativa .mesa-aviso {
+        top: auto;
+        right: 8px;
+        bottom: calc(52px + 16px + 49px + 8px + env(safe-area-inset-bottom));
+        left: 8px;
+        max-width: none;
     }
 
     .casca-topo .barra-modo-troca select {
@@ -930,6 +1027,46 @@ html.casca-ativa body {
     .casca-abas-celular button[aria-selected='true'] {
         border-bottom-color: var(--c-acao);
         color: var(--ep-texto);
+    }
+}
+
+/* Celular estreito (360 px): a linha de cima fica com marca, modo e Sair; o progresso desce para uma linha própria. */
+@media (max-width: 479.98px) {
+    .casca-topo {
+        height: auto;
+        flex-wrap: wrap;
+        row-gap: 0;
+        padding-top: 2px;
+        padding-bottom: 2px;
+    }
+
+    .casca-marca,
+    .casca-arquivo,
+    .casca-sair,
+    .casca-topo .barra-modo {
+        margin-block: 2px;
+    }
+
+    .casca-progresso {
+        order: 9;
+        flex: 0 0 100%;
+        justify-content: space-between;
+    }
+
+    .casca-progresso ol {
+        flex: 1;
+    }
+
+    .casca-progresso li {
+        flex: 1;
+    }
+
+    .casca-segmento {
+        width: 100%;
+    }
+
+    .casca-topo .barra-modo-troca select {
+        max-width: 110px;
     }
 }
 
