@@ -59,6 +59,9 @@ class CorrigirTentativa
                 $pontuacao,
             );
             $this->medir($tarefa, $aprovada ? MedicaoDeCorrecao::APROVADA : MedicaoDeCorrecao::REPROVADA, $inicio);
+        } catch (CodigoIncompleto $e) {
+            // Lacuna sem preencher: nem erro nem reprovação. Quem chamou apaga a tentativa e mostra a mensagem.
+            throw $e;
         } catch (BancoDescartavelIndisponivel $e) {
             // Sem o banco de correção a tentativa não é corrigida nem contada: quem chamou decide (503, sem registrar erro).
             // A medição fica só como contagem de falha da página de status; a tentativa em si é apagada por quem chamou.

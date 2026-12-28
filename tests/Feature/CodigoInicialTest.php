@@ -1,5 +1,6 @@
 <?php
 
+use App\Correcao\CodigoIncompleto;
 use App\Correcao\Corretor;
 use App\Correcao\ResultadoDeTeste;
 use App\Correcao\Tentativa;
@@ -17,7 +18,11 @@ function aprovou(string $id, string $codigo): bool
     $tarefa = app(CatalogoDeTarefas::class)->tarefa($id);
     $corretor = app(config('hello.corretores.'.$tarefa->fase));
     assert($corretor instanceof Corretor);
-    $resultados = $corretor->corrigir(new Tentativa(['codigo' => $codigo, 'jogador_id' => 1]), $tarefa);
+    try {
+        $resultados = $corretor->corrigir(new Tentativa(['codigo' => $codigo, 'jogador_id' => 1]), $tarefa);
+    } catch (CodigoIncompleto) {
+        return false; // lacuna ____ sem preencher: nenhum teste roda, então não aprova
+    }
 
     return $resultados !== [] && collect($resultados)->every(fn (ResultadoDeTeste $r) => $r->passou);
 }

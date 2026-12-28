@@ -3,6 +3,7 @@
 namespace App\Correcao\Http;
 
 use App\BancoDescartavel\BancoDescartavelIndisponivel;
+use App\Correcao\CodigoIncompleto;
 use App\Correcao\CorretorComExemplo;
 use App\Correcao\CorrigirTentativa;
 use App\Correcao\Navegador\CorretorDoNavegador;
@@ -20,6 +21,7 @@ use App\Jornada\Mensagens\EstadoDeMensagem;
 use App\Jornada\Progresso;
 use App\Jornada\ProgressoDaFase;
 use App\Jornada\RotaDaJornada;
+use App\Jornada\Tarefa;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Throwable;
@@ -122,6 +124,15 @@ class TentativaController
         if ($tentativa->wasRecentlyCreated) {
             try {
                 CorrigirTentativa::dispatchSync($tentativa);
+            } catch (CodigoIncompleto $e) {
+                // Lacuna ____ sem preencher: nenhum teste rodou, então nada é gravado nem conta como falha ou tentativa.
+                $tentativa->resultados()->delete();
+                $tentativa->delete();
+
+                return response()->json([
+                    'situacao' => 'incompleto',
+                    'mensagem' => $e->getMessage().' Preencha as lacunas e execute de novo: esta tentativa não foi contada.',
+                ], 422);
             } catch (BancoDescartavelIndisponivel $e) {
                 // O banco de correção está fora do ar: a tentativa não foi corrigida, então não fica registrada
                 // (o jogador reenvia com a mesma chave ou outra, sem perder nada) e a tela mostra o aviso (503).
@@ -155,6 +166,8 @@ class TentativaController
 
         $fase = $catalogo->fase($definicao->fase);
         $total = count($definicao->etapas);
+        // A etapa em que o jogador estava ao enviar, ou a que este envio abriu (a que ele já venceu mais uma): as seguintes ficam bloqueadas.
+        $visivel = max((int) $tentativa->etapa, min($total, $etapa + 1));
         $proximaEtapa = $definicao->etapas[$etapa] ?? null;
         $aprovada = $tentativa->situacao === SituacaoDaTentativa::Aprovada;
 
@@ -179,7 +192,10 @@ class TentativaController
             ],
             'fase_concluida' => $aprovada && $fase !== null && $progresso->faseConcluida($jogadorId, $fase),
             'duracao_ms' => $tentativa->duracao_ms,
-            'resultados' => $apresentador->resultados($definicao, $modo, $conteudo, $lista),
+            // Só os testes da etapa em que o jogador estava (e das anteriores): os das etapas futuras não aparecem como
+            // falha nem entregam o que vem depois; chegam só como contagem em `etapas_bloqueadas`.
+            'resultados' => array_slice($apresentador->resultados($definicao, $modo, $conteudo, $lista), 0, $this->testesVisiveis($definicao, $visivel)),
+            'etapas_bloqueadas' => $this->etapasBloqueadas($definicao, $visivel),
             'etapas_concluidas' => $etapa,
             'exemplo' => $apresentador->exemplo($exemplo, $modo),
             // Fácil: o erro explicado que vem só do exemplo (ex.: o programa não montou). Nos outros modos, null.
@@ -203,5 +219,31 @@ class TentativaController
                 'multiplicador' => $linha->modo->multiplicador(),
             ],
         ], $tentativa->wasRecentlyCreated ? 201 : 200);
+    }
+
+    /** Quantos testes (a contar do primeiro) o jogador pode ver: os das etapas até a dele, em ordem. */
+    private function testesVisiveis(Tarefa $tarefa, int $etapa): int
+    {
+        $total = 0;
+        foreach (array_slice($tarefa->etapas, 0, max(1, $etapa)) as $e) {
+            $total += count((array) ($e['testes'] ?? []));
+        }
+
+        return $total;
+    }
+
+    /**
+     * As etapas depois da do jogador: só o número e quantos testes têm (nada de nome nem de enunciado).
+     *
+     * @return list<array{n: int, testes: int}>
+     */
+    private function etapasBloqueadas(Tarefa $tarefa, int $etapa): array
+    {
+        $bloqueadas = [];
+        foreach (array_slice($tarefa->etapas, max(1, $etapa), null, true) as $i => $e) {
+            $bloqueadas[] = ['n' => (int) ($e['n'] ?? $i + 1), 'testes' => count((array) ($e['testes'] ?? []))];
+        }
+
+        return $bloqueadas;
     }
 }

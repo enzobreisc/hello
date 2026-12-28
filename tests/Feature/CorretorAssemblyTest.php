@@ -1,5 +1,6 @@
 <?php
 
+use App\Correcao\Resultado;
 use App\Correcao\Tentativa;
 use App\Jornada\CatalogoDeTarefas;
 use App\Jornada\Progresso;
@@ -37,7 +38,7 @@ it('cada resultado leva só o nome do teste, se passou e uma mensagem', function
     expect($r->json('situacao'))->toBe('reprovada')
         ->and($r->json('resultados.0'))->toBe(['nome' => 'soma da lista de exemplo', 'passou' => false, 'mensagem' => 'AX não terminou com o valor esperado.'])
         ->and(collect($r->json('resultados'))->pluck('nome')->all())->toBe(
-            collect($tarefa->etapasParaNavegador())->pluck('testes')->flatten(1)->pluck('nome')->all(),
+            collect($tarefa->etapasParaNavegador()[0]['testes'])->pluck('nome')->all(), // só a etapa atual
         )
         ->and($r->json('etapas_concluidas'))->toBe(0)
         ->and($r->json())->not->toHaveKey('fim');
@@ -139,10 +140,70 @@ it('um erro de montagem só com os dados de um teste não revela esses dados', f
     $codigo = str_replace('NUMS    DW', 'NUMS    DB', solucao('asm-1'));
 
     $r = enviar($this, 'asm-1', $codigo)->assertCreated();
-    $corpo = collect($r->json('resultados'))->pluck('mensagem')->implode(' | ');
+    // A tela só vê a etapa atual; o que o servidor gravou (todas as etapas) é que não pode revelar os dados.
+    $corpo = Resultado::orderBy('id')->pluck('mensagem')->implode(' | ');
 
     expect($r->json('situacao'))->toBe('reprovada')
         ->and($corpo)->toContain('não monta com os dados deste teste')
         ->and($corpo)->not->toMatch('/\d{3,}/')
         ->and($corpo)->not->toContain('40000');
+});
+
+it('lacuna ____ sem preencher dá UMA mensagem com a linha, não roda os testes e não conta como tentativa', function () {
+    $this->post('/visitante');
+    $codigo = "; Que instrução zera um registrador? ____\nDADOS SEGMENT\nDADOS ENDS\nCODIGO SEGMENT\nINICIO: ____ AX, AX\nCODIGO ENDS\n END INICIO";
+
+    $r = enviar($this, 'asm-1', $codigo);
+
+    $r->assertStatus(422);
+    expect($r->json('situacao'))->toBe('incompleto')
+        ->and($r->json('mensagem'))->toStartWith('Linha 5: falta preencher ____.')
+        ->and(substr_count($r->json('mensagem'), 'falta preencher'))->toBe(1)
+        ->and($r->json('mensagem'))->not->toContain('MOV, XCHG')
+        ->and(Tentativa::count())->toBe(0);
+});
+
+it('lacunas em várias linhas saem numa mensagem só, usando a numeração da moldura do editor', function () {
+    $this->post('/visitante');
+    $codigo = "A>EDLIN HELLO.ASM\n*L\n   10:*DADOS SEGMENT\n   11:*DADOS ENDS\n   12:*CODIGO SEGMENT\n   13:*INICIO: ____ AX, ____\n   14:*    ____ AX, 1\n   15:*CODIGO ENDS\n   16:* END INICIO\n*E";
+
+    $r = enviar($this, 'asm-1', $codigo);
+
+    expect($r->status())->toBe(422)
+        ->and($r->json('mensagem'))->toStartWith('Linhas 13 e 14: faltam preencher os ____.');
+});
+
+it('a lacuna não conta como falha: o limite do Difícil e a etapa seguem intactos', function () {
+    $this->post('/visitante');
+
+    enviar($this, 'asm-1', "INICIO: ____ AX, AX\n", 'a')->assertStatus(422);
+    enviar($this, 'asm-1', "INICIO: ____ AX, AX\n", 'b')->assertStatus(422);
+
+    expect(Tentativa::count())->toBe(0);
+});
+
+it('mostra só os testes da etapa atual; as futuras chegam como contagem, sem nome nem falha', function () {
+    $this->post('/visitante');
+    $tarefa = app(CatalogoDeTarefas::class)->tarefa('asm-1');
+    $primeira = count($tarefa->etapas[0]['testes']);
+    $total = collect($tarefa->etapas)->sum(fn ($e) => count($e['testes']));
+
+    $r = enviar($this, 'asm-1', $tarefa->code)->assertCreated();
+
+    expect($r->json('resultados'))->toHaveCount($primeira)
+        ->and($primeira)->toBeLessThan($total)
+        ->and(collect($r->json('etapas_bloqueadas'))->sum('testes'))->toBe($total - $primeira)
+        ->and($r->json('etapas_bloqueadas.0'))->toHaveKeys(['n', 'testes'])->and($r->json('etapas_bloqueadas.0'))->toHaveCount(2)
+        ->and($r->json('etapas_concluidas'))->toBe(0);
+});
+
+it('com a tarefa concluída todos os testes aparecem e nada fica bloqueado', function () {
+    $this->post('/visitante');
+    $tarefa = app(CatalogoDeTarefas::class)->tarefa('asm-1');
+
+    $r = enviar($this, 'asm-1', $tarefa->extras['solucao'])->assertCreated();
+
+    expect($r->json('concluida'))->toBeTrue()
+        ->and($r->json('etapas_bloqueadas'))->toBe([])
+        ->and($r->json('resultados'))->toHaveCount(collect($tarefa->etapas)->sum(fn ($e) => count($e['testes'])));
 });

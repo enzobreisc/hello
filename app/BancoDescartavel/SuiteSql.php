@@ -100,7 +100,10 @@ abstract class SuiteSql
     {
         $estado = $a->sqlstate($sql, $params);
         $this->exigir($estado !== null, "O banco aceitou {$quando}, e devia recusar.");
-        $this->exigir($estado === $esperado, "O banco recusou {$quando}, mas com o erro {$estado} em vez de {$esperado}.");
+        $this->exigir(
+            $estado === $esperado,
+            "O banco recusou {$quando}, mas com outro erro: ".FiltroDeErros::nomeDoErro($estado).'. O esperado era '.FiltroDeErros::nomeDoErro($esperado).'.',
+        );
     }
 
     /**
@@ -132,13 +135,15 @@ abstract class SuiteSql
     {
         $estado = (string) ($e->errorInfo[0] ?? '');
         if (str_starts_with($estado, '42')) {
-            return "O que este teste precisa não existe no seu modelo (SQLSTATE {$estado}): confira nomes de tabelas e colunas do enunciado.";
+            $oque = FiltroDeErros::categoria($estado) ?? 'o SQL do teste não bate com o seu modelo';
+
+            return ucfirst($oque)." (SQLSTATE {$estado}). Confira, no enunciado e nas pistas, os nomes de tabelas e colunas que o modelo deve ter.";
         }
         if ($estado === '57014' || str_starts_with($estado, '08') || $estado === '57P01') {
             return 'O banco demorou demais (ou a conexão caiu) neste teste.';
         }
         if (str_starts_with($estado, '23')) {
-            return "O banco recusou um dado que este teste considera válido (SQLSTATE {$estado}).";
+            return 'O banco recusou um dado que este teste considera válido: '.FiltroDeErros::nomeDoErro($estado).'. Confira as restrições que você criou (CHECK, NOT NULL, chaves).';
         }
 
         return 'O teste não pôde ser executado'.($estado !== '' ? " (SQLSTATE {$estado})" : '').'.';

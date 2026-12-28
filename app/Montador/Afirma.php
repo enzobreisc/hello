@@ -2,15 +2,22 @@
 
 namespace App\Montador;
 
-/** As conferências dos testes escondidos. Cada uma reprova com uma mensagem que não revela o valor esperado. */
+/**
+ * As conferências dos testes escondidos. Cada uma reprova com uma mensagem que não revela o valor esperado nem o
+ * obtido: os testes trocam os dados por outros que o jogador não vê, e mostrar "esperado x, obtido y" abriria o
+ * gabarito (e deixaria o programa copiar o dado escondido para a tela). O que se diz é só o que não depende deles:
+ * qual registrador, se o programa chegou a mexer nele e quanto gastou do limite.
+ */
 final class Afirma
 {
     /** @param array<string, int> $esperado */
     public static function registradores(Execucao $e, array $esperado): void
     {
         foreach ($esperado as $nome => $valor) {
-            if ($e->reg($nome) !== $valor) {
-                throw new TesteFalhou("{$nome} não terminou com o valor esperado.");
+            $obtido = $e->reg($nome);
+            if ($obtido !== $valor) {
+                $dica = $obtido === Bancada::SUJO ? ' O programa não chegou a mudar '.$nome.': ele ainda tem o valor de antes de rodar.' : '';
+                throw new TesteFalhou("{$nome} não terminou com o valor esperado.{$dica}");
             }
         }
     }
@@ -46,7 +53,7 @@ final class Afirma
     public static function instrucoesAte(Execucao $e, int $maximo): void
     {
         if ($e->instrucoes > $maximo) {
-            throw new TesteFalhou('O programa gastou instruções demais para este teste.');
+            throw new TesteFalhou("O programa gastou instruções demais para este teste: usou {$e->instrucoes} e o limite é {$maximo}.");
         }
     }
 

@@ -126,3 +126,15 @@ it('o exemplo segue o contrato que o front espera (res, plano, msg com cols e li
         ->and($e3['msg'])->toStartWith('Consulta: ')
         ->and($e4['msg'])->toStartWith('Estoque final: ');
 });
+
+it('coluna com outro nome: a mensagem diz que é uma coluna (SQLSTATE 42703), sem citar o nome que o teste esperava', function () {
+    $solucao = app(CatalogoDeTarefas::class)->tarefa('sql-1')->extras['solucao'];
+    [$r] = corrigirSql('sql-1', str_ireplace('preco', 'valor', $solucao));
+
+    $mensagens = collect($r)->reject->passou->pluck('mensagem')->filter(fn ($m) => str_contains((string) $m, '42703'));
+
+    expect($mensagens)->not->toBeEmpty();
+    foreach ($mensagens as $m) {
+        expect($m)->toContain('coluna')->toContain('SQLSTATE 42703')->not->toContain('preco');
+    }
+});

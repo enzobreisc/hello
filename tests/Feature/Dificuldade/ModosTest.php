@@ -279,7 +279,8 @@ it('Difícil: só passou ou falhou, sem nome nem mensagem', function () {
     jogadorNoModo(Modo::Dificil);
     $r = enviarNoModo()->assertCreated();
     expect($r->json('resultados.0'))->toBe(['nome' => 'Teste 1', 'passou' => false, 'mensagem' => null])
-        ->and($r->json('resultados.8.nome'))->toBe('Teste 3');
+        ->and($r->json('resultados'))->not->toHaveCount(9) // as etapas futuras ficam bloqueadas
+        ->and($r->json('etapas_bloqueadas'))->not->toBeEmpty();
     expect(collect($r->json('resultados'))->pluck('nome')->all())->each->toMatch('/^Teste \d$/');
     expect($r->getContent())->not->toContain('AX não terminou');
     semSegredos($r->getContent(), 'resposta do Difícil');
