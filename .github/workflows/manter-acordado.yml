@@ -1,0 +1,18 @@
+name: Manter o servidor acordado
+
+# O plano gratuito do Render dorme depois de 15 minutos sem visita. Este ping a cada 10 minutos usa a rota
+# leve /saude (sem sessão nem banco). Repositório público: os minutos do Actions são gratuitos.
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  pingar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: GET /saude
+        run: curl --silent --show-error --fail --location --max-time 120 --retry 2 --retry-delay 5 https://hello-mlfb.onrender.com/saude
