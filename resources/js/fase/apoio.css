@@ -1,0 +1,90 @@
+/* Pedido, pistas, guia e etapas: o que a casca comum não cobre. */
+
+.pistas-lista {
+    margin: 4px 0;
+    padding-left: 0;
+    list-style-position: inside;
+}
+
+.pistas-lista > li {
+    padding: 6px 0;
+}
+
+.pistas-lista > li + li {
+    border-top: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+}
+
+.pista-trecho {
+    margin: 4px 0 0;
+}
+
+.pista-etapa {
+    font-family: var(--ep-fonte-codigo, monospace);
+    font-size: 0.85em;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.pista-spoiler summary {
+    cursor: pointer;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    text-decoration: underline;
+}
+
+.etapa-vencida {
+    margin: 8px 0 0;
+    padding: 8px 10px;
+    border-left: 4px solid #1f9d55;
+    background: color-mix(in srgb, #1f9d55 14%, transparent);
+    font-weight: 600;
+    animation: etapa-vencida-entra 0.4s ease-out;
+}
+
+@keyframes etapa-vencida-entra {
+    from {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .etapa-vencida {
+        animation: none;
+    }
+}
+
+/* Guia da linguagem em acordeão, com índice. */
+.guia-indice {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 6px 0 10px;
+}
+
+.guia-indice-item,
+.guia-secao-botao {
+    min-height: 44px;
+    padding: 0 12px;
+    border: 1px solid currentColor;
+    border-radius: 4px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+.guia-secao h4 {
+    margin: 6px 0 0;
+}
+
+.guia-secao-botao {
+    width: 100%;
+    text-align: left;
+    font-weight: 700;
+}
+
+.guia-secao > div {
+    padding: 6px 4px 10px;
+}

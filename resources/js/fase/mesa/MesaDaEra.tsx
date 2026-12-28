@@ -60,7 +60,12 @@ function NomeDoJogador({ nome, onSalvar }: { nome: string; onSalvar(n: string): 
  * A camada de chegada: a mesa da época em tela cheia, com o canal dela. É por aqui que a demanda, as cobranças e o
  * fechamento chegam. Os controles ficam num canto e são só dois: o nome e o botão que leva ao código.
  */
-export default function MesaDaEra({ mesa, saindo = false }: { mesa: EstadoDaMesa; saindo?: boolean }) {
+export interface ProximaTarefa {
+    titulo: string;
+    ir: () => void;
+}
+
+export default function MesaDaEra({ mesa, saindo = false, proxima }: { mesa: EstadoDaMesa; saindo?: boolean; /** Tarefa atual concluída: o botão leva à seguinte, e não de volta ao código que já passou. */ proxima?: ProximaTarefa | null }) {
     const reduzir = useReduzirMovimento();
     const celular = useCelular();
     const { Canal, fundo } = canalDaEra(mesa.era);
@@ -81,7 +86,13 @@ export default function MesaDaEra({ mesa, saindo = false }: { mesa: EstadoDaMesa
     }, []);
 
     const emChegada = mesa.visao.tipo === 'chegada';
-    const rotulo = !emChegada ? 'Ir para o código' : mesa.eUltimoGrupo ? 'Ir para a tarefa' : 'Seguir';
+    const levaAProxima = !emChegada && !!proxima;
+    const rotulo = levaAProxima ? `Próxima tarefa: ${proxima.titulo}` : !emChegada ? 'Ir para o código' : mesa.eUltimoGrupo ? 'Ir para a tarefa' : 'Seguir';
+    const seguir = () => {
+        if (saindo) return;
+        mesa.seguir();
+        if (levaAProxima) proxima.ir();
+    };
     const chaveDoCanal = `${mesa.visao.tipo}-${mesa.era}-${mesa.visao.tipo === 'chegada' ? mesa.visao.i : 0}`;
     const ativa = mesa.mensagens.find((m) => m.id === mesa.ativaId) ?? null;
     const titulo = ativa ? (ativa.assunto ?? ativa.de.nome) : '';
@@ -138,14 +149,14 @@ export default function MesaDaEra({ mesa, saindo = false }: { mesa: EstadoDaMesa
             </div>
             {celular ? (
                 <div className="mesa-barra">
-                    <button type="button" className="mesa-seguir" onClick={() => !saindo && mesa.seguir()}>
+                    <button type="button" className="mesa-seguir" onClick={seguir}>
                         {rotulo} <span aria-hidden="true">▸</span>
                     </button>
                 </div>
             ) : (
                 <div className="mesa-controles">
                     <NomeDoJogador nome={mesa.nome} onSalvar={mesa.salvarNome} />
-                    <button type="button" className="mesa-seguir" onClick={() => !saindo && mesa.seguir()}>
+                    <button type="button" className="mesa-seguir" onClick={seguir}>
                         {rotulo} <span aria-hidden="true">▸</span>
                     </button>
                 </div>
