@@ -1,0 +1,225 @@
+/* Escolha do modo (direção B, moldura escura): três colunas com o multiplicador grande e o que muda em lista.
+   A coluna escolhida ganha fundo #161922 e barra âmbar em cima; o estado também sai em texto "(•) escolhido". */
+
+.modo-tela {
+    --fundo-moldura: #101218;
+    --grade: #171a22;
+    --texto-moldura: #f2f0e8;
+    --secundario: #b9bcc8;
+    --borda: #343846;
+    --borda-forte: #4a5062;
+    --cartao: #161922;
+    --ambar: #ffb23e;
+    --verde: #5cff8f;
+
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding: 28px 40px 40px;
+    border-radius: 4px;
+    color: var(--texto-moldura);
+    background-color: var(--fundo-moldura);
+    background-image:
+        linear-gradient(var(--grade) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grade) 1px, transparent 1px);
+    background-size: 48px 48px;
+    font-family: var(--fonte-ui);
+}
+
+.modo-tela :focus-visible {
+    outline: 2px solid var(--ambar);
+    outline-offset: 3px;
+}
+
+.modo-tela .mono {
+    font-family: var(--fonte-codigo);
+}
+
+.modo-tela .suave {
+    color: var(--secundario);
+}
+
+.modo-a-seguir {
+    font-size: 15px;
+    margin: 0;
+}
+
+.modo-escolha {
+    border: 0;
+    margin: 28px 0 0;
+    padding: 0;
+    min-width: 0;
+}
+
+.modo-escolha legend {
+    padding: 0;
+}
+
+.modo-escolha h1 {
+    margin: 6px 0 0;
+    font-size: 64px;
+    line-height: 1;
+    letter-spacing: -2px;
+    font-weight: 700;
+}
+
+.modo-explica {
+    margin: 14px 0 0 auto;
+    max-width: 420px;
+    font-size: 17px;
+    text-align: right;
+}
+
+.modo-colunas {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-top: 30px;
+    border-right: 1px solid var(--borda);
+}
+
+.modo-coluna {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+    padding: 0 28px;
+    border-left: 1px solid var(--borda);
+    cursor: pointer;
+}
+
+.modo-coluna input {
+    /* O radio continua no DOM (teclado e leitor de tela); a escolha se vê pela coluna. */
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.modo-coluna.escolhido {
+    background: var(--cartao);
+    box-shadow: inset 0 3px 0 var(--ambar);
+}
+
+.modo-coluna:focus-within {
+    outline: 2px solid var(--ambar);
+    outline-offset: -2px;
+}
+
+.modo-marca {
+    margin-top: 18px;
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    color: #9296a6;
+}
+
+.modo-coluna.escolhido .modo-marca {
+    color: var(--ambar);
+}
+
+.modo-multiplicador {
+    margin-top: 10px;
+    font-size: 132px;
+    line-height: 1;
+    letter-spacing: -7px;
+    white-space: nowrap;
+    color: var(--texto-moldura);
+}
+
+.modo-coluna.escolhido .modo-multiplicador {
+    color: var(--ambar);
+}
+
+.modo-nome {
+    font-size: 34px;
+    font-weight: 700;
+}
+
+.modo-para {
+    min-height: 46px;
+    font-size: 17px;
+    color: var(--secundario);
+}
+
+.modo-muda-titulo {
+    margin-top: 10px;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.modo-muda {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.modo-muda li {
+    padding: 6px 0;
+    border-bottom: 1px dotted var(--borda-forte);
+    font-size: 15px;
+    font-family: var(--fonte-codigo);
+    color: var(--texto-moldura);
+}
+
+.modo-acao {
+    display: flex;
+    justify-content: flex-start;
+    margin-top: 34px;
+}
+
+.modo-seguir {
+    min-height: 60px;
+    padding: 0 30px;
+    border: 1px solid var(--ambar);
+    border-radius: 4px;
+    background: var(--ambar);
+    color: #101218;
+    font: 700 20px var(--fonte-ui);
+    cursor: pointer;
+}
+
+.modo-seguir:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+.modo-tela .aviso-erro {
+    margin-top: 16px;
+    color: #ff8a7a;
+}
+
+@media (max-width: 900px) {
+    .modo-tela {
+        padding: 20px 18px 32px;
+    }
+
+    .modo-colunas {
+        grid-template-columns: 1fr;
+        border-right: 0;
+    }
+
+    .modo-coluna {
+        border-left: 0;
+        border-bottom: 1px solid var(--borda);
+        padding: 0 4px 12px;
+    }
+
+    .modo-coluna.escolhido {
+        box-shadow: none;
+        border-left: 3px solid var(--ambar);
+    }
+
+    .modo-multiplicador {
+        font-size: 72px;
+        letter-spacing: -3px;
+    }
+
+    .modo-escolha h1 {
+        font-size: 40px;
+    }
+
+    .modo-explica {
+        text-align: left;
+        margin-left: 0;
+    }
+}

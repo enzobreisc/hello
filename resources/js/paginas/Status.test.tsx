@@ -64,6 +64,12 @@ describe('Status', () => {
         expect(screen.getAllByText('sem dados')).toHaveLength(2);
     });
 
+    it('tem o link "Ver por dentro" para a folha /spec', () => {
+        render(<Status {...base} correcao={{ fases: [] }} ia={{ usados: 0, limite: 100 }} />);
+
+        expect(screen.getByRole('link', { name: 'Ver por dentro' })).toHaveAttribute('href', '/spec');
+    });
+
     it('se os números não puderam ser lidos, avisa em vez de quebrar', () => {
         render(<Status {...base} correcao={null} ia={null} />);
 
