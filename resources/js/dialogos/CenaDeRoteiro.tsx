@@ -8,6 +8,31 @@ import PalcoPadrao, { ContextoDaViagem } from './PalcoPadrao';
 import type { CenaDeNo, ProgressoSalvo, Roteiro } from './tipos';
 import { useProgresso } from './useProgresso';
 
+/** Visitante não tem conta: o ponto onde parou fica na aba (sessionStorage), para recarregar não recomeçar a cena. */
+const chaveDaAba = (id: string) => `hello.roteiro.${id}`;
+
+function lerDaAba(id: string): ProgressoSalvo | null {
+    try {
+        const bruto = window.sessionStorage.getItem(chaveDaAba(id));
+        const p = bruto ? (JSON.parse(bruto) as ProgressoSalvo) : null;
+        return p && typeof p.no === 'string' && Array.isArray(p.escolhas) ? p : null;
+    } catch {
+        return null;
+    }
+}
+
+function gravarNaAba(id: string, estado: EstadoParaSalvar) {
+    try {
+        if (estado.concluido) {
+            window.sessionStorage.removeItem(chaveDaAba(id));
+        } else {
+            window.sessionStorage.setItem(chaveDaAba(id), JSON.stringify({ no: estado.no, escolhas: estado.escolhas, concluido: false }));
+        }
+    } catch {
+        /* armazenamento bloqueado: segue sem lembrar */
+    }
+}
+
 export interface CenaDeRoteiroProps {
     roteiro: Roteiro;
     /** Palco da viagem (cutscenes/cenas.ts). Sem ele, usa o palco provisório. */
@@ -39,7 +64,10 @@ export default function CenaDeRoteiro({
     semIda = false,
     onFim,
 }: CenaDeRoteiroProps) {
-    const retomar = progresso && !progresso.concluido ? progresso : null;
+    // useState com função: lê a aba uma vez, na montagem (o estado do diálogo também só nasce uma vez).
+    const [daAba] = useState(() => (salvarProgresso || progresso ? null : lerDaAba(roteiro.id)));
+    const origem = progresso ?? daAba;
+    const retomar = origem && !origem.concluido ? origem : null;
     const [ida, setIda] = useState(false);
     const [evento, setEvento] = useState<EventoDePalco | null>(null);
     const { salvar, descarregar } = useProgresso(roteiro.id, salvarProgresso);
@@ -70,7 +98,16 @@ export default function CenaDeRoteiro({
     // Quem desenha tremer, piscar, zoom e interjeição: o palco que os declara; o motor, o resto.
     const efeitosDoPalcoNaCena = useCallback((c: CenaDeNo) => efeitosDoPalco(Palco, c), [Palco]);
 
-    const aoMudarEstado = useCallback((estado: EstadoParaSalvar) => salvar(estado), [salvar]);
+    const aoMudarEstado = useCallback(
+        (estado: EstadoParaSalvar) => {
+            if (salvarProgresso) {
+                salvar(estado);
+            } else {
+                gravarNaAba(roteiro.id, estado);
+            }
+        },
+        [salvar, salvarProgresso, roteiro.id],
+    );
 
     const aoTerminar = useCallback(() => {
         descarregar();

@@ -303,12 +303,14 @@ function DialogoAtivo({
             <VisualmenteOculto role="status">{textoParaLeitor}</VisualmenteOculto>
         </>
     );
-    const botaoAvancar = (
-        <button type="button" className="dialogo-avancar" disabled={estado.terminou}>
-            {textoDoBotao}
-            <span aria-hidden="true"> ▶</span>
-        </button>
-    );
+    // Com opções na tela, quem avança é a escolha: um "Continuar" que não faz nada só confunde.
+    const botaoAvancar =
+        ehNoDeEscolha(no) && maquina.completo && !estado.terminou ? null : (
+            <button type="button" className="dialogo-avancar" disabled={estado.terminou}>
+                {textoDoBotao}
+                <span aria-hidden="true"> ▶</span>
+            </button>
+        );
 
     return (
         <ContextoDaConversa.Provider value={conversa}>
@@ -427,14 +429,14 @@ function DialogoAtivo({
                 {!oculto ? (
                     <button
                         type="button"
-                        className="dialogo-ferramenta"
+                        className="dialogo-ferramenta dialogo-ferramenta--pular"
                         aria-label="Pular tudo"
                         aria-keyshortcuts="Escape"
                         title="Pular (Esc)"
                         onClick={encerrar}
                         disabled={estado.terminou}
                     >
-                        Pular
+                        Pular tudo
                     </button>
                 ) : null}
             </div>

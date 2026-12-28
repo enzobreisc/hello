@@ -19,7 +19,7 @@ export interface MaquinaDeEscrever {
 /** Revela o texto aos poucos. Conta por caractere Unicode, para não cortar emoji ao meio. */
 export function useMaquinaDeEscrever(
     texto: string,
-    { ativo, instantaneo, atrasoMs = 0, msPorCaractere = 28 }: OpcoesDaMaquina,
+    { ativo, instantaneo, atrasoMs = 0, msPorCaractere = 18 }: OpcoesDaMaquina,
 ): MaquinaDeEscrever {
     const letras = Array.from(texto);
     const [estado, setEstado] = useState({ texto, n: 0 });

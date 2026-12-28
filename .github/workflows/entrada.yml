@@ -1,0 +1,32 @@
+name: Entrada (GitHub Pages)
+
+# Publica a página estática de entrada (pasta entrada/): menu, abertura e o aviso de que o servidor está acordando.
+# O Pages precisa estar ativado com a origem "GitHub Actions" (veja docs/estrutura.md).
+on:
+  push:
+    branches: [main]
+    paths: ['entrada/**', '.github/workflows/entrada.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: entrada
+      - id: deploy
+        uses: actions/deploy-pages@v4

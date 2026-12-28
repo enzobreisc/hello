@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>hello.* · um jogo sobre a vida de dev</title>
+<meta name="description" content="Um PC e um dev atravessam seis épocas da programação. Assembly, C, PHP, SQL, JavaScript e Agentes de IA.">
+<meta name="theme-color" content="#101218">
+<style>
+@font-face{font-family:'Space Grotesk';font-weight:400;font-display:swap;src:url(fontes/space-grotesk-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Space Grotesk';font-weight:600;font-display:swap;src:url(fontes/space-grotesk-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Space Grotesk';font-weight:700;font-display:swap;src:url(fontes/space-grotesk-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-weight:400;font-display:swap;src:url(fontes/ibm-plex-mono-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-weight:600;font-display:swap;src:url(fontes/ibm-plex-mono-latin-600-normal.woff2) format('woff2')}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:linear-gradient(#171a22 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,#171a22 1px,transparent 1px) 0 0/48px 48px,#101218;color:#f2f0e8;font:400 18px/1.5 'Space Grotesk',system-ui,sans-serif;display:grid;place-items:center;padding:16px}
+main{width:min(100%,560px)}
+h1{font:700 clamp(40px,10vw,64px)/1 'Space Grotesk',sans-serif;margin:0 0 8px;letter-spacing:-.02em}
+h1 span{color:#ffb23e}
+.rotulo{font:600 13px/1.4 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#b9bcc8;margin:0 0 24px}
+p.lide{margin:0 0 28px;color:#b9bcc8}
+nav{display:grid;gap:12px}
+.botao{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border:1px solid #4a5062;border-radius:4px;background:transparent;color:#f2f0e8;font:600 16px 'Space Grotesk',sans-serif;text-decoration:none;cursor:pointer}
+.botao:hover{border-color:#ffb23e}
+.botao--principal{background:#ffb23e;border-color:#ffb23e;color:#101218;font-size:18px}
+.botao--principal:hover{background:#ffc266}
+.botao:focus-visible{outline:3px solid #ffb23e;outline-offset:3px}
+.linha{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:420px){.linha{grid-template-columns:1fr}}
+footer{margin-top:28px;font:400 13px/1.5 'IBM Plex Mono',monospace;color:#b9bcc8}
+footer a{color:#b9bcc8}
+/* abertura: o PC de 1985 ligando enquanto o servidor acorda */
+[hidden]{display:none!important}
+.tela{background:#07130b;border:1px solid #343846;border-radius:4px;padding:24px;min-height:220px;font:400 clamp(18px,4.5vw,24px)/1.5 'IBM Plex Mono',monospace;color:#4fd977;text-shadow:0 0 6px rgba(79,217,119,.45)}
+.tela p{margin:0}
+.cursor{display:inline-block;width:.6em;height:1em;background:#4fd977;vertical-align:-.15em;animation:pisca 1s steps(1) infinite}
+@keyframes pisca{50%{opacity:0}}
+#aviso{margin:16px 0 0;color:#b9bcc8}
+#aviso strong{color:#f2f0e8}
+.acoes{display:flex;gap:12px;margin-top:16px;flex-wrap:wrap}
+.acoes .botao{flex:1 1 160px}
+@media(prefers-reduced-motion:reduce){.cursor{animation:none}}
+</style>
+</head>
+<body>
+<main>
+  <section id="menu">
+    <p class="rotulo">hello.asm · hello.c · hello.php · hello.sql · hello.js</p>
+    <h1>hello<span>.*</span></h1>
+    <p class="lide">Um PC e um dev atravessam seis épocas da programação, com quatro tarefas em cada uma. O arquivo se chama sempre <code>hello</code>; só a extensão muda.</p>
+    <nav aria-label="Menu">
+      <button type="button" class="botao botao--principal" id="jogar">Jogar</button>
+      <div class="linha">
+        <a class="botao" href="https://hello-mlfb.onrender.com/spec">Ver por dentro</a>
+        <a class="botao" href="https://hello-mlfb.onrender.com/ranking">Ranking</a>
+        <a class="botao" href="https://github.com/enzobreisc/hello">GitHub</a>
+      </div>
+    </nav>
+    <footer>Jogo gratuito e sem anúncios. O servidor dorme quando ninguém joga: a primeira partida do dia leva cerca de 1 minuto para começar.</footer>
+  </section>
+
+  <section id="abertura" hidden aria-labelledby="titulo-abertura">
+    <p class="rotulo" id="titulo-abertura">1985 · um PC ligando</p>
+    <div class="tela" aria-hidden="true"><p id="linhas"></p><span class="cursor"></span></div>
+    <p id="aviso" role="status" aria-live="polite">Acordando o servidor. Leva cerca de 1 minuto.</p>
+    <div class="acoes">
+      <a class="botao" id="abrir" href="https://hello-mlfb.onrender.com/abertura" hidden>Abrir o jogo agora</a>
+      <button type="button" class="botao" id="voltar">Voltar ao menu</button>
+    </div>
+  </section>
+</main>
+<script type="module">
+import { acordar, SERVIDOR } from './acordar.js';
+
+const $ = (id) => document.getElementById(id);
+const reduzir = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const destino = `${SERVIDOR}/abertura`;
+let pronto = false;
+let ctl = null;
+let timer = null;
+
+// Já na primeira visita o servidor começa a acordar, antes de o jogador clicar em "Jogar".
+function pingar(aoMudar) {
+    ctl?.abort();
+    ctl = new AbortController();
+    const p = acordar({ aoMudar, sinal: ctl.signal });
+    p.then((ok) => { if (ok) pronto = true; });
+    return p;
+}
+pingar(() => {});
+
+const linhas = ['MEMORIA', '', 'A>HELLO'];
+function digitar() {
+    clearInterval(timer);
+    const alvo = $('linhas');
+    if (reduzir) { alvo.innerHTML = linhas.join('<br>') + '<br>256K OK'; return; }
+    let k = 0;
+    timer = setInterval(() => {
+        k = Math.min(k + 8, 256);
+        alvo.innerHTML = `MEMORIA<br>${String(k).padStart(3, '0')}K${k >= 256 ? ' OK' : ''}<br><br>${k >= 256 ? 'A>HELLO' : ''}`;
+        if (k >= 256) clearInterval(timer);
+    }, 70);
+}
+
+function entrar() {
+    $('aviso').innerHTML = '<strong>Pronto.</strong> Abrindo o jogo…';
+    setTimeout(() => { location.href = destino; }, reduzir ? 0 : 700);
+}
+
+$('jogar').addEventListener('click', async () => {
+    $('menu').hidden = true;
+    $('abertura').hidden = false;
+    $('voltar').focus();
+    digitar();
+    if (pronto) return entrar();
+    const ok = await pingar((estado) => {
+        if (estado === 'demorando') {
+            $('aviso').innerHTML = 'Está demorando mais que o normal, mas ainda estou tentando. Você pode abrir o jogo direto.';
+            $('abrir').hidden = false;
+        }
+    });
+    if (ok) entrar();
+});
+
+$('voltar').addEventListener('click', () => {
+    ctl?.abort();
+    clearInterval(timer);
+    $('abertura').hidden = true;
+    $('menu').hidden = false;
+    $('abrir').hidden = true;
+    $('aviso').textContent = 'Acordando o servidor. Leva cerca de 1 minuto.';
+    pronto = false;
+    pingar(() => {});
+    $('jogar').focus();
+});
+</script>
+</body>
+</html>
