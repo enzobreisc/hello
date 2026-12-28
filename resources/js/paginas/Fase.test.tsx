@@ -248,7 +248,7 @@ describe('Página da fase (IA): a partida do agente', () => {
     });
 });
 
-describe('Página da fase (SQL): sem barra de controles no pé', () => {
+describe('Página da fase (SQL): a casca comum, com a tabela e o plano como abas do console', () => {
     const faseSql: FaseDoJogo = {
         numero: 4,
         ano: 2005,
@@ -258,13 +258,40 @@ describe('Página da fase (SQL): sem barra de controles no pé', () => {
         tarefas: [1, 2, 3, 4, 5].map((n) => tarefa(n, { id: `sql-${n}`, fase: 4, code: 'SELECT 1;' })),
     };
 
-    it('executar, o manual, a consulta inicial e o início ficam dentro das janelas, não numa barra fixa', () => {
-        const { container } = render(<Fase fase={faseSql} progresso={progresso(0)} limites={{ tentativas_por_minuto: 30 }} proxima="/viagem/4" />);
-        expect(container.querySelector('footer')).toBeNull();
-        const chamado = screen.getByRole('region', { name: 'Chamado 1' });
-        expect(chamado).toContainElement(screen.getByRole('button', { name: /Executar/ }));
-        expect(chamado).toContainElement(screen.getByRole('button', { name: 'Manual do banco' }));
-        expect(chamado).toContainElement(screen.getByRole('link', { name: 'Início' }));
-        expect(screen.getByRole('region', { name: 'Consulta' })).toContainElement(screen.getByRole('button', { name: 'Consulta inicial' }));
+    it('executar e a consulta inicial ficam no editor; o manual fica no pedido; o início, na barra', () => {
+        render(<Fase fase={faseSql} progresso={progresso(0)} limites={{ tentativas_por_minuto: 30 }} proxima="/viagem/4" />);
+        expect(screen.getByRole('region', { name: 'Editor' })).toContainElement(screen.getByRole('button', { name: /Executar/ }));
+        expect(screen.getByRole('region', { name: 'Editor' })).toContainElement(screen.getByRole('button', { name: /Voltar ao código inicial/ }));
+        expect(screen.getByRole('region', { name: 'Pedido' })).toContainElement(screen.getByRole('button', { name: 'Manual do banco' }));
+        expect(screen.getByRole('link', { name: 'Sair' })).toHaveAttribute('href', '/');
+    });
+
+    it('o console tem Resultado, Tabela e Plano; a tabela e o plano do EXPLAIN são abas', () => {
+        render(<Fase fase={faseSql} progresso={progresso(0)} limites={{ tentativas_por_minuto: 30 }} proxima="/viagem/4" />);
+        const abas = within(screen.getByRole('tablist', { name: 'Console' })).getAllByRole('tab');
+        expect(abas.map((a) => a.textContent)).toEqual(['Resultado', 'Tabela', 'Plano']);
+        fireEvent.click(screen.getByRole('tab', { name: 'Plano' }));
+        expect(screen.getByText('Execute um EXPLAIN para ver o plano de execução.')).toBeInTheDocument();
+    });
+});
+
+describe('Página da fase (JavaScript): o navegador e o console são abas do console', () => {
+    const faseJs: FaseDoJogo = {
+        numero: 5,
+        ano: 2015,
+        linguagem: 'JavaScript',
+        arquivo: 'hello.js',
+        versao: 1,
+        tarefas: [1, 2, 3, 4, 5].map((n) => tarefa(n, { id: `js-${n}`, fase: 5, code: 'const a = 1;' })),
+    };
+
+    it('o console tem Resultado, Página e Console; a página de testes e o log do código são abas', async () => {
+        render(<Fase fase={faseJs} progresso={progresso(0)} limites={{ tentativas_por_minuto: 30 }} proxima="/viagem/5" />);
+        const abas = within(await screen.findByRole('tablist', { name: 'Console' })).getAllByRole('tab');
+        expect(abas.map((a) => a.textContent)).toEqual(['Resultado', 'Página', 'Console']);
+        fireEvent.click(screen.getByRole('tab', { name: 'Página' }));
+        expect(screen.getByText(/Aperte Rodar para ver os/)).toBeInTheDocument();
+        fireEvent.click(screen.getByRole('tab', { name: 'Console' }));
+        expect(screen.getByRole('log', { name: 'Console' })).toHaveTextContent('aguardando você rodar');
     });
 });

@@ -849,101 +849,14 @@
     min-height: 2em;
 }
 
-/* ---------- 2005: o cliente de banco ---------- */
-
+/* ---------- 2005: o cliente de banco; a casca cuida do layout, aqui ficam o campo da consulta e as tabelas ---------- */
 .fase-sql {
-    display: flex;
-    flex-direction: column;
-    height: 100vh;
-    min-height: 0;
     background: var(--ep-fundo);
     color: var(--ep-texto);
 }
 
-.fase-sql .sql-grade {
-    flex: 1;
-    min-height: 0;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 400px;
-    grid-template-rows: minmax(0, 1fr) 236px;
-    grid-template-areas:
-        'consulta direita'
-        'resultado direita';
-    gap: 14px;
-    padding: 18px;
-}
-
-.fase-sql .sql-consulta {
-    grid-area: consulta;
-}
-.fase-sql .sql-resultado {
-    grid-area: resultado;
-}
-.fase-sql .sql-direita {
-    grid-area: direita;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    min-height: 0;
-}
-
-.fase-sql .sql-chamado {
-    flex: 1;
-    min-height: 0;
-}
-
-.fase-sql .janela {
-    display: flex;
-    flex-direction: column;
-    min-height: 0;
-    background: var(--ep-painel);
-    border: 1px solid var(--ep-painel-borda);
-    border-radius: 3px;
-    overflow: hidden;
-}
-
-.fase-sql .janela-titulo {
-    background: var(--ep-titulo-bg);
-    color: var(--ep-titulo-fg);
-    font-size: 15px;
-    padding: 9px 14px;
-}
-
-.fase-sql .janela-corpo {
-    flex: 1;
-    min-height: 0;
-    overflow: auto;
-    padding: 10px 14px;
-    font-size: 16px;
-}
-
-.fase-sql .campo-editor {
+.fase-sql .cm-editor {
     background: var(--ep-campo);
-    border: 1px solid var(--ep-campo-borda);
-    margin: 10px;
-    padding: 10px 0;
-}
-
-.fase-sql .sql-chamados .janela-corpo {
-    padding: 8px;
-    flex: none;
-}
-
-.fase-sql .tarefa {
-    border-radius: 3px;
-    font-size: 15px;
-}
-
-.fase-sql .sql-tempo {
-    font-weight: 700;
-    margin: 8px 0 0;
-}
-
-.fase-sql .tabela-rolagem {
-    background: var(--ep-campo);
-    border: 1px solid var(--ep-campo-borda);
-    max-height: 100%;
-    overflow: auto;
 }
 
 .fase-sql table {
@@ -970,105 +883,21 @@
     white-space: pre;
 }
 
-.fase-sql .sql-titulo {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding-block: 5px;
+.fase-sql .tabela-rolagem {
+    background: var(--ep-campo);
+    border: 1px solid var(--ep-campo-borda);
+    max-height: 100%;
+    overflow: auto;
 }
 
-.fase-sql .sql-titulo h2 {
-    margin: 0;
-    font-size: inherit;
-}
-
-/* Botão de barra de título: pequeno, com o relevo do painel. */
-.fase-sql .sql-restaurar {
-    min-height: 32px;
-    padding: 4px 12px;
-    border: 1px solid var(--ep-painel-borda);
-    border-radius: 3px;
-    background: var(--ep-botao-secundario-bg);
-    color: var(--ep-texto);
-    font: inherit;
-    font-size: 14px;
-    cursor: pointer;
-}
-
-.fase-sql .sql-restaurar:disabled {
-    opacity: 0.6;
-    cursor: default;
-}
-
-.fase-sql .sql-rodape {
-    padding: 10px 14px 12px;
-    border-top: 1px solid var(--ep-painel-borda);
-}
-
-.fase-sql .sql-rodape .acoes {
-    flex-direction: row;
-    flex-wrap: wrap;
-}
-
-.fase-sql .sql-rodape .acao-principal {
-    flex: 1 1 100%;
-}
-
-.fase-sql .sql-rodape .link-inicio {
-    margin-left: auto;
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    padding: 0 6px;
-    color: inherit;
+.fase-sql .sql-tempo {
+    font-weight: 700;
+    margin: 8px 0 0;
 }
 
 .fase-sql .botao-era {
     border-radius: 4px;
     border-color: var(--ep-painel-borda);
-}
-
-.fase-sql .botao-era.vazado {
-    background: var(--ep-botao-secundario-bg);
-    color: var(--ep-texto);
-}
-
-.fase-sql .doc {
-    left: 50%;
-    top: 70px;
-    width: 760px;
-    transform: translateX(-50%);
-    background: var(--ep-painel);
-    border: 2px solid var(--ep-painel-borda);
-    padding: 0 0 24px;
-}
-
-.fase-sql .doc-cabecalho {
-    background: var(--ep-titulo-bg);
-    color: var(--ep-titulo-fg);
-    padding: 9px 14px;
-}
-
-.fase-sql .doc > :not(.doc-cabecalho) {
-    margin-left: 24px;
-    margin-right: 24px;
-}
-
-.fase-sql .doc h2 {
-    color: var(--ep-doc-titulo);
-    font-size: 28px;
-}
-
-.fase-sql .doc-exemplo-bloco {
-    background: var(--ep-doc-exemplo-bg);
-    padding: 12px 16px;
-}
-
-.fase-sql .doc-fechar {
-    background: var(--ep-acao-bg);
-    color: var(--ep-acao-fg);
-    border: 1px solid var(--ep-painel-borda);
 }
 
 /* ---------- 2026: a frota de agentes ---------- */
@@ -1298,7 +1127,6 @@
 /* ---------- até 1024 px: tudo em uma coluna, a página rola ---------- */
 
 @media (max-width: 1100px) {
-    .fase-sql,
     .fase-ia {
         height: auto;
         min-height: 100vh;
@@ -1309,27 +1137,6 @@
         top: 12px;
         width: calc(100vw - 24px);
         padding: 32px 24px 24px 64px;
-    }
-
-    .fase-sql .sql-grade {
-        grid-template-columns: minmax(0, 1fr);
-        grid-template-rows: none;
-        grid-template-areas:
-            'consulta'
-            'direita'
-            'resultado';
-    }
-
-    .fase-sql .sql-consulta {
-        min-height: 300px;
-    }
-
-    .fase-sql .sql-direita {
-        min-height: 420px;
-    }
-
-    .fase-sql .sql-resultado {
-        min-height: 240px;
     }
 
     .fase-ia .ia-corpo {
@@ -1370,7 +1177,6 @@
 /* O texto só para leitor de tela é absoluto: sem um ancestral posicionado ele estica a rolagem da página. */
 .fase li,
 .fase .caderno-meio,
-.fase .janela-corpo,
 .fase .painel-corpo,
 .fase .ia-rodape-texto,
 .fase .resultados-resumo {
@@ -1634,106 +1440,20 @@
     margin: 0 0 8px;
 }
 
-/* ---------- 2015: editor escuro, navegador e console ---------- */
-
+/* ---------- 2015: a IDE escura; a casca cuida do layout, aqui ficam a cor e o navegador ---------- */
 .fase-js {
-    display: grid;
-    grid-template-columns: 250px minmax(0, 1fr) 370px;
-    grid-template-rows: minmax(0, 1fr) 64px;
-    height: 100vh;
-    min-height: 0;
+    background: var(--ep-fundo);
+    color: var(--ep-texto);
     --ep-ok: var(--ep-sintaxe-texto);
     --ep-erro: #ff8a7a;
     --ep-alerta: var(--ep-aba-destaque);
-}
-
-.fase-js .js-lateral {
-    grid-row: 1 / 2;
-    display: flex;
-    flex-direction: column;
-    min-height: 0;
-    background: var(--ep-lateral);
-    border-right: 1px solid var(--ep-linha);
-    color: var(--ep-tarefa-fg);
-}
-
-.fase-js .js-marca {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    min-height: 52px;
-    padding: 0 14px;
-    font: 600 17px var(--ep-fonte-codigo);
-    color: var(--ep-texto);
-}
-
-.fase-js .js-lateral-titulo {
-    padding: 8px 14px;
-    font-size: 13px;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--ep-texto-suave);
-}
-
-.fase-js .tarefa {
-    border-left: 2px solid transparent;
-    font-size: 15px;
-}
-
-.fase-js .tarefa[aria-current='true'] {
-    border-left-color: var(--ep-aba-destaque);
-    color: var(--ep-selecao-fg);
-}
-
-.fase-js .tarefa-marca {
-    font: 400 13px var(--ep-fonte-codigo);
-    color: var(--ep-texto-suave);
-}
-
-.fase-js .js-enunciado {
-    flex: 1;
-    padding: 14px;
-    margin-top: 8px;
-    border-top: 1px solid var(--ep-linha);
-    font-size: 15px;
-    line-height: 1.55;
-    color: var(--ep-texto);
-}
-
-.fase-js .js-centro {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-    min-height: 0;
-}
-
-.fase-js .js-aba {
-    display: flex;
-    min-height: 40px;
-    background: var(--ep-lateral);
-    border-bottom: 1px solid var(--ep-linha);
-}
-
-.fase-js .js-aba-nome {
-    display: flex;
-    align-items: center;
-    padding: 0 18px;
-    background: var(--ep-fundo);
-    border-top: 2px solid var(--ep-aba-destaque);
-    font: 500 14px var(--ep-fonte-codigo);
-}
-
-.fase-js .js-editor {
-    flex: 1 1 52%;
-    min-height: 220px;
-    overflow: hidden;
-    padding: 8px 0;
 }
 
 .fase-js .js-status {
     display: flex;
     justify-content: flex-end;
     gap: 18px;
+    flex: none;
     margin: 0;
     padding: 4px 14px;
     background: var(--ep-barra-inferior);
@@ -1742,26 +1462,10 @@
     color: var(--ep-texto-suave);
 }
 
-.fase-js .js-testes {
-    flex: 1 1 48%;
-    padding: 14px 18px;
-    border-top: 1px solid var(--ep-linha);
-    font-size: 15px;
-}
-
-.fase-js .js-direita {
-    display: flex;
-    flex-direction: column;
-    min-height: 0;
-    border-left: 1px solid var(--ep-linha);
-    background: var(--ep-lateral);
-}
-
 .fase-js .js-navegador {
-    flex: 0 0 auto;
+    min-height: 100%;
     background: var(--ep-navegador-bg);
     color: var(--ep-navegador-fg);
-    border-bottom: 1px solid var(--ep-linha);
 }
 
 .fase-js .js-endereco {
@@ -1795,7 +1499,6 @@
 }
 
 .fase-js .js-pagina {
-    min-height: 150px;
     padding: 16px;
 }
 
@@ -1839,24 +1542,7 @@
     font-size: 13px;
 }
 
-.fase-js .js-console {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    min-height: 0;
-}
-
-.fase-js .js-console-titulo {
-    padding: 8px 14px;
-    font: 600 13px var(--ep-fonte-ui);
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--ep-texto-suave);
-    border-bottom: 1px solid var(--ep-linha);
-}
-
 .fase-js .js-console-corpo {
-    flex: 1;
     padding: 10px 14px;
     font: 400 15px/1.8 var(--ep-fonte-codigo);
 }
@@ -1880,9 +1566,12 @@
     margin-top: 12px;
 }
 
-.fase-js .js-desafio .js-console-titulo {
+.fase-js .js-subtitulo {
     padding: 4px 0;
-    border: 0;
+    font: 600 13px var(--ep-fonte-ui);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--ep-texto-suave);
 }
 
 .fase-js .js-desafio ul {
@@ -1897,67 +1586,6 @@
     gap: 8px;
     padding: 2px 0;
 }
-
-.fase-js .js-desafio li.passou > span:first-child {
-    color: var(--ep-ok);
-}
-
-.fase-js .js-desafio li.falhou > span:first-child {
-    color: var(--ep-erro);
-}
-
-.fase-js .js-desafio-msg {
-    display: block;
-    color: var(--ep-texto-suave);
-}
-
-.fase-js .js-barra {
-    grid-column: 1 / -1;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 0 18px;
-    background: var(--ep-barra-inferior);
-    border-top: 1px solid var(--ep-linha);
-}
-
-.fase-js .js-barra .acoes {
-    flex-direction: row;
-    gap: 12px;
-    margin-left: auto;
-}
-
-.fase-js .botao-era {
-    border-radius: var(--hello-raio-botao);
-}
-
-.fase-js .botao-era.acao-principal {
-    background: var(--ep-acao-bg);
-    color: var(--ep-acao-fg);
-}
-
-@media (max-width: 1100px) {
-    .fase-js {
-        display: flex;
-        flex-direction: column;
-        height: auto;
-    }
-
-    .fase-js .js-direita,
-    .fase-js .js-lateral {
-        border: 0;
-    }
-
-    .fase-js .js-editor {
-        min-height: 300px;
-    }
-
-    .fase-js .js-barra {
-        flex-wrap: wrap;
-        padding: 10px 14px;
-    }
-}
-
 
 /* ---------- 1989: o compilador em tela azul (C) ---------- */
 

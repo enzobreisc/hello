@@ -229,6 +229,29 @@ html.casca-ativa body {
 .fase.casca[data-epoca='2000'] .casca-confirma,
 .fase.casca[data-epoca='2000'] .casca-executar-fixo .casca-executar {
     border-radius: 0;
+
+/* 2005: o cliente de banco. Azul de janela, a barra da cor do título e o laranja do Executar. */
+.fase.casca[data-epoca='2005'] {
+    --c-barra: var(--ep-titulo-bg);
+    --c-barra-texto: var(--ep-titulo-fg);
+    --c-linha: var(--ep-painel-borda);
+    --c-acao: var(--ep-acao-bg);
+    --c-executar-bg: var(--ep-acao-bg);
+    --c-executar-fg: var(--ep-acao-fg);
+}
+
+/* 2015: a IDE escura. A barra é o rodapé escuro da época; o Executar é o amarelo e o destaque da aba.  */
+.fase.casca[data-epoca='2015'] {
+    --c-barra: var(--ep-barra-inferior);
+    --c-barra-texto: var(--ep-texto);
+    --c-linha: var(--ep-linha);
+    --c-suave: var(--ep-texto-suave);
+    --c-acao: var(--ep-acao-bg);
+    --c-ok: var(--ep-sintaxe-texto);
+    --c-erro: #ff8a7a;
+    --c-executar-bg: var(--ep-acao-bg);
+    --c-executar-fg: var(--ep-acao-fg);
+    --c-atual: var(--ep-aba-destaque);
 }
 
 .fase.casca button {

@@ -1,10 +1,6 @@
-import { Link } from '@inertiajs/react';
-
-import simbolo from '../../../design/svg/hello-simbolo.svg';
 import { EditorDeCodigo } from '../editor';
-import { Acoes, Acompanhamento, Aviso, Enunciado, marcaDaTarefa, nomeDaTarefa } from './Comum';
 import type { PropsDoLayout } from './Comum';
-import DocDeAjuda from './DocDeAjuda';
+import CascaDaFase from './casca/CascaDaFase';
 import type { Jogo } from './useJogo';
 
 /** A "página" do navegador: uma bolinha por teste, na ordem, e o resumo da última execução. */
@@ -37,13 +33,32 @@ function PaginaDeTestes({ jogo }: { jogo: Jogo }) {
     );
 }
 
-/** O console do Worker: o que o código imprimiu, o erro que o impediu de rodar e o desafio do Difícil. */
+/** Aba "Página": o navegador onde o código roda, com a página de testes. */
+function Navegador({ jogo }: { jogo: Jogo }) {
+    return (
+        <div className="js-navegador">
+            <div className="js-endereco">
+                <span aria-hidden="true" className="js-pontos">
+                    <i />
+                    <i />
+                    <i />
+                </span>
+                <span className="js-url">localhost:3000</span>
+            </div>
+            <div className="js-pagina">
+                <PaginaDeTestes jogo={jogo} />
+            </div>
+        </div>
+    );
+}
+
+/** Aba "Console": o que o código imprimiu, o erro que o impediu de rodar e o desafio do Difícil. */
 function Console({ jogo }: { jogo: Jogo }) {
     const local = jogo.local;
     const dificil = jogo.modo === 'dificil';
     const vazio = !local || (local.saida.length === 0 && !local.erroDeCodigo && local.desafio.length === 0 && !local.interrompido);
     return (
-        <div className="js-console-corpo rolagem" role="log" aria-label="Console" aria-live="polite">
+        <div className="js-console-corpo" role="log" aria-label="Console" aria-live="polite">
             {vazio && <p className="js-console-vazio">{local ? 'Nada foi impresso.' : '> aguardando você rodar…'}</p>}
             {local?.saida.map((linha, i) => (
                 <p key={i} className="js-linha">
@@ -55,7 +70,7 @@ function Console({ jogo }: { jogo: Jogo }) {
             {local?.interrompido && !local.erroDeCodigo && <p className="js-linha js-erro">O executor parou o código: passou do limite de tempo.</p>}
             {local && local.desafio.length > 0 && (
                 <div className="js-desafio">
-                    <p className="js-console-titulo">Desafio extra</p>
+                    <p className="js-subtitulo">Desafio extra</p>
                     <ul>
                         {local.desafio.map((d) => (
                             <li key={d.chave} className={d.passou ? 'passou' : 'falhou'}>
@@ -74,43 +89,18 @@ function Console({ jogo }: { jogo: Jogo }) {
     );
 }
 
-/** Fase 5 (2015): editor escuro, lateral de tarefas, o navegador com a página e o console do Worker. */
-export default function LayoutJs({ fase, jogo, config, proxima, logado }: PropsDoLayout) {
+/** Fase 5 (2015): editor escuro; o navegador (Página) e o console do Worker são abas do console. */
+export default function LayoutJs(props: PropsDoLayout) {
+    const { jogo, config } = props;
     const { tarefa } = jogo;
 
     return (
-        <div className="fase fase-js" data-epoca={config.epoca}>
-            <aside className="js-lateral" aria-label="Tarefas e enunciado">
-                <div className="js-marca">
-                    <img src={simbolo} alt="" width={24} height={24} />
-                    <strong>hello</strong>
-                </div>
-                <h2 className="js-lateral-titulo">
-                    {config.rotuloLista} · {jogo.concluidas} de {jogo.totalDeTarefas}
-                </h2>
-                <ol className="tarefas">
-                    {fase.tarefas.map((t, i) => (
-                        <li key={t.id}>
-                            <button type="button" className="tarefa" aria-current={i === jogo.indice ? 'true' : undefined} onClick={() => jogo.irPara(i)}>
-                                <span className="tarefa-marca" aria-hidden="true">
-                                    {marcaDaTarefa(jogo, t, i)}
-                                </span>
-                                <span>{nomeDaTarefa(t)}</span>
-                            </button>
-                        </li>
-                    ))}
-                </ol>
-                <div className="js-enunciado rolagem">
-                    <Aviso jogo={jogo} logado={logado} />
-                    <Enunciado tarefa={tarefa} jogo={jogo} />
-                </div>
-            </aside>
-
-            <main className="js-centro">
-                <div className="js-aba" role="presentation">
-                    <span className="js-aba-nome">{config.arquivo}</span>
-                </div>
-                <section className="js-editor" aria-label="Editor">
+        <CascaDaFase
+            {...props}
+            classeDaFase="fase-js"
+            cabecalhoDoManual="Documentação"
+            editor={
+                <>
                     <EditorDeCodigo
                         chave={tarefa.id}
                         valor={jogo.codigo}
@@ -121,51 +111,17 @@ export default function LayoutJs({ fase, jogo, config, proxima, logado }: PropsD
                         rotulo={`Código de ${tarefa.nome}`}
                         aoExecutar={() => void jogo.executar()}
                     />
-                </section>
-                <p className="js-status" aria-hidden="true">
-                    <span>UTF-8</span>
-                    <span>Espaços: 2</span>
-                    <span>JavaScript</span>
-                </p>
-                <section className="js-testes rolagem" aria-label="Etapas e testes">
-                    <Acompanhamento jogo={jogo} logado={logado} />
-                </section>
-            </main>
-
-            <aside className="js-direita" aria-label="Navegador e console">
-                <section className="js-navegador" aria-label="Navegador">
-                    <div className="js-endereco">
-                        <span aria-hidden="true" className="js-pontos">
-                            <i />
-                            <i />
-                            <i />
-                        </span>
-                        <span className="js-url">localhost:3000</span>
-                    </div>
-                    <div className="js-pagina">
-                        <PaginaDeTestes jogo={jogo} />
-                    </div>
-                </section>
-                <section className="js-console" aria-label="Console">
-                    <h2 className="js-console-titulo">Console</h2>
-                    <Console jogo={jogo} />
-                </section>
-            </aside>
-
-            <footer className="js-barra">
-                <Link href="/" className="botao-era vazado">
-                    {config.rotuloInicio}
-                </Link>
-                <button type="button" className="botao-era vazado" onClick={() => jogo.setDocAberto(true)} aria-haspopup="dialog">
-                    {config.rotuloDoc}
-                </button>
-                <button type="button" className="botao-era vazado" onClick={jogo.voltarAoInicial} disabled={jogo.codigo === tarefa.code}>
-                    Código inicial
-                </button>
-                <Acoes jogo={jogo} config={config} proxima={proxima} logado={logado} classe="botao-era" />
-            </footer>
-
-            {jogo.docAberto && <DocDeAjuda titulo={tarefa.dt} texto={tarefa.db} exemplo={tarefa.de} cabecalho="Documentação" rotuloFechar={config.rotuloFecharDoc} onFechar={() => jogo.setDocAberto(false)} />}
-        </div>
+                    <p className="js-status" aria-hidden="true">
+                        <span>UTF-8</span>
+                        <span>Espaços: 2</span>
+                        <span>JavaScript</span>
+                    </p>
+                </>
+            }
+            abasDoConsole={[
+                { id: 'pagina', rotulo: 'Página', conteudo: <Navegador jogo={jogo} /> },
+                { id: 'console', rotulo: 'Console', conteudo: <Console jogo={jogo} /> },
+            ]}
+        />
     );
 }
