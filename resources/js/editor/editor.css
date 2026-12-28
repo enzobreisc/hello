@@ -1,0 +1,72 @@
+/* Marcas do editor que não dependem da época: o erro por linha e as cores do Assembly (fósforo). */
+
+.cm-gutter-erro {
+    min-width: 1.2em;
+}
+
+.cm-marca-de-erro {
+    display: inline-block;
+    width: 1.2em;
+    font-weight: 700;
+    text-align: center;
+    color: #ff8a7a;
+}
+
+.cm-linha-com-erro {
+    box-shadow: inset 3px 0 0 #ff8a7a;
+    background: color-mix(in srgb, #ff8a7a 14%, transparent);
+}
+
+/* O gutter do Assembly: os números ficam fora do texto e não entram na seleção. */
+.fase-asm .cm-gutters {
+    user-select: none;
+    opacity: 0.75;
+}
+
+.fase-asm .tok-palavra {
+    color: #8dffa8;
+    font-weight: 700;
+}
+
+.fase-asm .tok-tipo {
+    color: #ffb23e;
+}
+
+.fase-asm .tok-numero {
+    color: #7fe6ff;
+}
+
+.fase-asm .tok-funcao {
+    color: #f2f0e8;
+    text-decoration: underline dotted;
+    text-underline-offset: 3px;
+}
+
+.fase-asm .tok-preproc {
+    color: #c7a6ff;
+}
+
+.fase-asm .tok-comentario {
+    color: #6fa27e;
+    font-style: italic;
+}
+
+/* Linhas quebradas: o texto que passa da largura desce para a linha de baixo, sem rolagem lateral. */
+.fase .cm-content.cm-lineWrapping .cm-line {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/*
+ * Foco do editor dentro da tela da casca: o anel de fora era cortado pela moldura da tela e sobrava só uma
+ * barra clara sob o código. Aqui o anel desenha por dentro, nas quatro bordas.
+ */
+.casca-tela .cm-editor.cm-focused {
+    outline: 3px solid var(--ep-foco, #ffb23e);
+    outline-offset: -3px;
+    box-shadow: none;
+}
+
+.fase-asm .casca-tela .cm-editor.cm-focused {
+    outline-color: #ffb23e;
+}

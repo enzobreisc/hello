@@ -41,7 +41,8 @@ describe('realce de C e PHP carregado sob demanda', () => {
         const { container } = await montar('sql', 'SELECT 1');
         expect(container.querySelector('.tok-palavra')?.textContent).toBe('SELECT');
         const asm = await montar('asm', 'MOV AX, 1');
-        expect(asm.container.querySelector('[class*="tok-"]')).toBeNull();
+        // O Assembly tem o realce próprio e síncrono: nada para baixar.
+        expect(asm.container.querySelector('.tok-palavra')?.textContent).toBe('MOV');
     });
 });
 

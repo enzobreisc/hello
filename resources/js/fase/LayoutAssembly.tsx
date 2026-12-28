@@ -56,6 +56,8 @@ export default function LayoutAssembly(props: PropsDoLayout) {
                     numeros={config.numeros}
                     rotulo={`Código Assembly de ${tarefa.nome}`}
                     aoExecutar={() => void jogo.executar()}
+                    linhaComErro={traco?.status === 'erro_de_montagem' ? (traco.erro?.linha ?? null) : null}
+                    devolverFocoQuando={jogo.resposta}
                 />
             }
             abasDoEditor={[

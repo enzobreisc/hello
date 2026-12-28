@@ -1,6 +1,6 @@
 /** Realce de sintaxe do protótipo: só SQL (2005) tem cores por tipo; as outras épocas usam uma cor só. */
 
-export type ClasseDeToken = 'comentario' | 'texto' | 'palavra' | 'numero' | 'funcao';
+export type ClasseDeToken = 'comentario' | 'texto' | 'palavra' | 'numero' | 'funcao' | 'tipo' | 'preproc';
 
 export interface Token {
     de: number;
@@ -49,4 +49,42 @@ export function classeDeDiff(linha: string): 'adicao' | 'remocao' | null {
     if (linha.startsWith('+')) return 'adicao';
     if (linha.startsWith('-')) return 'remocao';
     return null;
+}
+
+const MNEMONICOS_ASM = new Set(
+    (
+        'add and call clc cld cli cmp dec div idiv imul inc int ja jae jb jbe jc jcxz je jg jge jl jle jmp jna jnae jnb jnbe jnc jne jng jnge jnl jnle jno jnp jns jnz jo jp jpe jpo js jz ' +
+        'lea loop mov mul neg nop not or pop popf push pushf ret sal sar shl shr stc std sti sub test xchg xor'
+    ).split(' '),
+);
+const REGISTRADORES_ASM = new Set('ax bx cx dx si di bp sp ip cs ds es ss ah al bh bl ch cl dh dl'.split(' '));
+const DIRETIVAS_ASM = new Set('assume db dd dw dup end endp ends equ offset org proc ptr segment byte word'.split(' '));
+
+/** Uma linha de Assembly (sem a moldura do EDLIN) em tokens: mnemônico, registrador, número, rótulo, diretiva e comentário. */
+export function tokenizarAsm(linha: string): Token[] {
+    const saida: Token[] = [];
+    const re = /(;.*$)|('[^']*'?|"[^"]*"?)|(\b(?:0x[0-9a-f]+|[0-9][0-9a-f]*h|[01]+b|\d+)\b)|([A-Za-z_@$?.][A-Za-z0-9_@$?.]*)(\s*:)?/gi;
+    for (let m = re.exec(linha); m !== null; m = re.exec(linha)) {
+        const de = m.index;
+        if (m[1] !== undefined) {
+            saida.push({ de, ate: de + m[0].length, classe: 'comentario' });
+        } else if (m[2] !== undefined) {
+            saida.push({ de, ate: de + m[0].length, classe: 'texto' });
+        } else if (m[3] !== undefined) {
+            saida.push({ de, ate: de + m[0].length, classe: 'numero' });
+        } else if (m[4] !== undefined) {
+            const ate = de + m[4].length;
+            const p = m[4].toLowerCase();
+            if (m[5] !== undefined && !REGISTRADORES_ASM.has(p)) {
+                saida.push({ de, ate, classe: 'funcao' });
+            } else if (MNEMONICOS_ASM.has(p)) {
+                saida.push({ de, ate, classe: 'palavra' });
+            } else if (REGISTRADORES_ASM.has(p)) {
+                saida.push({ de, ate, classe: 'tipo' });
+            } else if (DIRETIVAS_ASM.has(p)) {
+                saida.push({ de, ate, classe: 'preproc' });
+            }
+        }
+    }
+    return saida;
 }
