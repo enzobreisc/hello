@@ -19,7 +19,7 @@ interface Props {
 /** O painel "Guia da linguagem": seções com código e explicação, glossário e armadilhas. No Difícil ele nem é montado. */
 export default function GuiaDaLinguagem({ linguagem, tarefa, abertoPorPadrao, glossarioDaTarefa = [], buscar = buscarGuia }: Props) {
     const [aberto, setAberto] = useState(abertoPorPadrao);
-    // Acordeão: uma seção aberta por vez (a primeira, no Fácil). O índice no topo abre qualquer uma.
+    // Acordeão: uma seção aberta por vez (a primeira, no Fácil). Os cabeçalhos das seções são o índice.
     const [secaoAberta, setSecaoAberta] = useState<string | null>(null);
     const prefixo = useId();
     const [guia, setGuia] = useState<Guia | null>(null);
@@ -96,15 +96,11 @@ export default function GuiaDaLinguagem({ linguagem, tarefa, abertoPorPadrao, gl
             ),
         });
     }
-    // Fácil abre a primeira seção; no Normal o guia abre só o índice.
+    // Fácil abre a primeira seção; no Normal o guia abre com todas as seções fechadas.
     const atual = secaoAberta ?? (abertoPorPadrao ? (secoes[0]?.id ?? null) : null);
     const idDe = (id: string) => `${prefixo}-${id}`;
     const abrirSecao = (id: string) => {
         setSecaoAberta(atual === id ? '' : id);
-    };
-    const irPara = (id: string) => {
-        setSecaoAberta(id);
-        requestAnimationFrame(() => document.getElementById(`${idDe(id)}-cabecalho`)?.scrollIntoView?.({ block: 'nearest' }));
     };
 
     return (
@@ -126,13 +122,6 @@ export default function GuiaDaLinguagem({ linguagem, tarefa, abertoPorPadrao, gl
             {guia && (
                 <div className="guia-corpo">
                     <h3>{guia.titulo}</h3>
-                    <nav className="guia-indice" aria-label="Índice do guia">
-                        {secoes.map((sec) => (
-                            <button key={sec.id} type="button" className="guia-indice-item" onClick={() => irPara(sec.id)}>
-                                {sec.titulo}
-                            </button>
-                        ))}
-                    </nav>
                     {secoes.map((sec) => {
                         const aberta = atual === sec.id;
                         return (
