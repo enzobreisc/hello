@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/marca/hello-icone.png" alt="hello.*" width="112">
+</p>
+
 <h1 align="center">hello.*</h1>
 
 <p align="center">
