@@ -86,6 +86,8 @@
     padding: 0 28px;
     border-left: 1px solid var(--borda);
     cursor: pointer;
+    /* O multiplicador se dimensiona pela largura da própria coluna (cqi), não pela janela. */
+    container-type: inline-size;
 }
 
 .modo-coluna input {
@@ -118,9 +120,11 @@
 
 .modo-multiplicador {
     margin-top: 10px;
-    font-size: 132px;
+    /* "x0,5" tem 4 caracteres de 0,6em: 2,4em cabe na largura útil da coluna (de 1024 a 1920 px, 3 colunas). */
+    font-size: 92px;
+    font-size: clamp(56px, calc(100cqi / 2.4), 132px);
     line-height: 1;
-    letter-spacing: -7px;
+    letter-spacing: -0.05em;
     white-space: nowrap;
     color: var(--texto-moldura);
 }
@@ -161,14 +165,21 @@
     color: var(--texto-moldura);
 }
 
+/* A ação fica colada no rodapé da moldura: o jogador vê o "Começar" sem rolar, em qualquer altura de tela. */
 .modo-acao {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
     display: flex;
     justify-content: flex-start;
-    margin-top: 34px;
+    margin: 34px -40px -40px;
+    padding: 14px 40px;
+    border-top: 1px solid var(--borda);
+    background: var(--fundo-moldura);
 }
 
 .modo-seguir {
-    min-height: 60px;
+    min-height: 56px;
     padding: 0 30px;
     border: 1px solid var(--ambar);
     border-radius: 4px;
@@ -190,11 +201,11 @@
 
 @media (max-width: 900px) {
     .modo-tela {
-        padding: 20px 18px 32px;
+        padding: 20px 18px 0;
     }
 
     .modo-colunas {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         border-right: 0;
     }
 
@@ -211,7 +222,17 @@
 
     .modo-multiplicador {
         font-size: 72px;
-        letter-spacing: -3px;
+        letter-spacing: -0.04em;
+    }
+
+    .modo-acao {
+        margin: 24px -18px 0;
+        padding: 12px 18px;
+    }
+
+    .modo-seguir {
+        width: 100%;
+        padding: 0 16px;
     }
 
     .modo-escolha h1 {
