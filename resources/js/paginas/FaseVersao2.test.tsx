@@ -83,6 +83,17 @@ describe('Página da fase C (1989) na casca', () => {
         expect(screen.getByRole('list', { name: 'Testes, na ordem' })).toBeInTheDocument();
     });
 
+    it('a IDE tem o link "Sobre o jogo" (/spec) e o de voltar ao início, e cada tarefa do topo mostra o número', async () => {
+        const { container } = render(<Fase fase={faseC} progresso={progressoC} limites={{ tentativas_por_minuto: 30 }} proxima="/viagem/2" />);
+        await screen.findByRole('tablist', { name: 'Console' });
+        const sobre = screen.getAllByRole('link', { name: 'Sobre o jogo' });
+        expect(sobre.length).toBeGreaterThan(0);
+        sobre.forEach((a) => expect(a).toHaveAttribute('href', '/spec'));
+        expect(screen.getByRole('link', { name: /Sair|início/ })).toHaveAttribute('href', '/');
+        const numeros = [...container.querySelectorAll('.casca-segmento-n')].map((n) => n.textContent);
+        expect(numeros).toEqual(['1', '2']);
+    });
+
     it('o aviso de que a correção roda no navegador aparece no Resultado, e o resultado não vira ranking', async () => {
         vi.spyOn(globalThis, 'fetch').mockResolvedValue(resposta({ tarefa: 'c-1', situacao: 'reprovada', concluida: false, etapas_concluidas: 0, etapas_total: 1, proxima_etapa: null, fase_concluida: false, duracao_ms: 5, exemplo: null, resultados: [{ nome: 'um', passou: false, mensagem: null }] }));
         render(<Fase fase={faseC} progresso={progressoC} limites={{ tentativas_por_minuto: 30 }} proxima="/viagem/2" />);

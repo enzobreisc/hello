@@ -1,3 +1,4 @@
+import { Link } from '@inertiajs/react';
 import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 
@@ -153,6 +154,9 @@ export default function PainelDoPedido({ jogo, config, logado, pistasAbertas, on
                 />
             )}
             {extra}
+            <p className="casca-rodape-pedido">
+                <Link href="/spec">Sobre o jogo</Link>
+            </p>
         </div>
     );
 }
