@@ -4,6 +4,8 @@
   --ep-extensao: ".md";
   --ep-cor-extensao: var(--hello-ext-md);
   --ep-fundo: #14161D;
+  /* números de linha: 6,9:1 sobre o fundo do editor (mínimo 4,5:1) */
+  --ep-numero-linha: #9AA0B0;
   --ep-texto: #E6E8EF;
   --ep-linha: #2C303C;
   --ep-terminal: #0D0F14;
