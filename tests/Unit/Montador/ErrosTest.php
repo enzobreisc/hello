@@ -1,10 +1,15 @@
 <?php
 
+use App\Montador\Afirma;
+use App\Montador\Bancada;
 use App\Montador\ErroDeExecucao;
 use App\Montador\ErroDeMontagem;
 use App\Montador\ErroDoMontador;
+use App\Montador\Execucao;
+use App\Montador\Maquina;
 use App\Montador\Montador;
 use App\Montador\Parser;
+use App\Montador\TesteFalhou;
 
 function erroDeExecucao(string $corpo, string $dados = ''): ErroDoMontador
 {
@@ -81,4 +86,41 @@ it('a linha do erro de execução é a da instrução', function () {
 
 it('um programa que roda sem erro devolve concluído', function () {
     expect(asm('NOP')->status)->toBe('concluido');
+});
+
+describe('mensagens dos testes escondidos de Assembly', function () {
+    function execucaoComAx(int $ax, int $instrucoes = 3): Execucao
+    {
+        $imagem = Montador::montar(Parser::analisar("CODIGO SEGMENT\nINICIO: MOV AX, {$ax}\nCODIGO ENDS\n END INICIO"));
+
+        return (new Maquina($imagem, ['AX' => $ax]))->executar();
+    }
+
+    it('registrador errado: diz qual, sem revelar o valor esperado nem o obtido', function () {
+        $e = execucaoComAx(0x00AB);
+
+        try {
+            Afirma::registradores($e, ['AX' => 0x0036]);
+            $falhou = null;
+        } catch (TesteFalhou $f) {
+            $falhou = $f->getMessage();
+        }
+
+        expect($falhou)->toBe('AX não terminou com o valor esperado.')
+            ->and($falhou)->not->toContain('0036')->not->toContain('54')->not->toContain('00AB')->not->toContain('171');
+    });
+
+    it('registrador que o programa nem tocou: avisa, porque o valor sujo do teste não é dado escondido', function () {
+        $e = execucaoComAx(Bancada::SUJO);
+
+        expect(fn () => Afirma::registradores($e, ['AX' => 0x0036]))
+            ->toThrow(TesteFalhou::class, 'O programa não chegou a mudar AX');
+    });
+
+    it('instruções demais: diz quantas foram usadas e qual é o limite', function () {
+        $e = execucaoComAx(1);
+
+        expect(fn () => Afirma::instrucoesAte($e, 0))
+            ->toThrow(TesteFalhou::class, "usou {$e->instrucoes} e o limite é 0");
+    });
 });

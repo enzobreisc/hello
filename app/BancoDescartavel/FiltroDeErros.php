@@ -91,6 +91,43 @@ final class FiltroDeErros
         return sprintf($frase, $nome === null ? '' : ($estado === '42601' ? " perto de \"{$nome}\"" : " \"{$nome}\""));
     }
 
+    /** @var array<int|string, string> SQLSTATE => o que o erro é, em poucas palavras (para dizer "recusou com X em vez de Y") */
+    private const NOMES = [
+        '23505' => 'valor repetido (PRIMARY KEY ou UNIQUE)',
+        '23503' => 'chave estrangeira (FOREIGN KEY)',
+        '23502' => 'coluna NOT NULL sem valor',
+        '23514' => 'regra CHECK',
+        '23P01' => 'regra de exclusão (EXCLUDE)',
+        '42P01' => 'tabela que não existe',
+        '42703' => 'coluna que não existe',
+        '42601' => 'erro de sintaxe',
+        '22P02' => 'valor com formato errado para o tipo',
+        '22001' => 'texto grande demais para a coluna',
+        '22003' => 'número fora do tamanho do tipo',
+    ];
+
+    /** O SQLSTATE em palavras ("regra CHECK"), para as mensagens dos testes; sem nome conhecido, só o código. */
+    public static function nomeDoErro(string $estado): string
+    {
+        $nome = self::NOMES[$estado] ?? null;
+
+        return $nome === null ? "erro {$estado}" : "{$nome}, SQLSTATE {$estado}";
+    }
+
+    /**
+     * Um erro de teste que não é culpa de um nome que o jogador digitou: só a categoria, sem nome nenhum (os nomes
+     * esperados pelo teste escondido não saem). Sem frase para o código, devolve null.
+     */
+    public static function categoria(string $estado): ?string
+    {
+        return match (true) {
+            $estado === '42703' => 'uma coluna que o teste usa não existe na sua tabela',
+            $estado === '42P01' => 'uma tabela que o teste usa não existe no seu modelo',
+            str_starts_with($estado, '42') => 'o SQL do teste não bate com o seu modelo',
+            default => null,
+        };
+    }
+
     /**
      * Tira de um texto qualquer (plano, mensagem já pronta) os nomes que nunca podem sair.
      *

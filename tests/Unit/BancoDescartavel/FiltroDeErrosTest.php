@@ -45,3 +45,18 @@ describe('FiltroDeErros', function () {
             ->toBe('Seq Scan on ….pedidos  (cost=0.00..5432.00)');
     });
 });
+
+describe('FiltroDeErros nas mensagens dos testes', function () {
+    it('diz em palavras o que cada SQLSTATE é, sem inventar nome para os desconhecidos', function () {
+        expect(FiltroDeErros::nomeDoErro('23514'))->toBe('regra CHECK, SQLSTATE 23514')
+            ->and(FiltroDeErros::nomeDoErro('23503'))->toBe('chave estrangeira (FOREIGN KEY), SQLSTATE 23503')
+            ->and(FiltroDeErros::nomeDoErro('99999'))->toBe('erro 99999');
+    });
+
+    it('a categoria de um erro de nome distingue coluna e tabela, e nunca cita o nome que o teste esperava', function () {
+        expect(FiltroDeErros::categoria('42703'))->toContain('coluna')
+            ->and(FiltroDeErros::categoria('42P01'))->toContain('tabela')
+            ->and(FiltroDeErros::categoria('42883'))->toContain('modelo')
+            ->and(FiltroDeErros::categoria('23505'))->toBeNull();
+    });
+});
