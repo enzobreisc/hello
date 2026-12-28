@@ -5,7 +5,7 @@ import Dialogo from './Dialogo';
 import type { DialogoProps } from './Dialogo';
 import { roteiroDeExemplo } from './testes/roteiro-exemplo';
 
-const MS_POR_LETRA = 28;
+const MS_POR_LETRA = 18;
 
 function montar(props: Partial<DialogoProps> = {}) {
     const chamadas = {
@@ -154,6 +154,16 @@ describe('escolhas', () => {
         const opcoes = within(screen.getByRole('group', { name: 'Sua resposta' })).getAllByRole('button');
         expect(opcoes).toHaveLength(2);
         expect(opcoes[0]).toHaveFocus();
+    });
+
+    it('com as opções na tela o botão "Continuar" some, para não parecer travado', () => {
+        montar({ inicial: { no: 'esc', escolhas: [], concluido: false } });
+        expect(screen.getByRole('button', { name: /Mostrar tudo/ })).toBeInTheDocument();
+
+        tocar(MS_POR_LETRA * 40);
+        expect(screen.getByRole('group', { name: 'Sua resposta' })).toBeInTheDocument();
+        expect(screen.queryByRole('button', { name: /Continuar/ })).not.toBeInTheDocument();
+        expect(screen.queryByRole('button', { name: /Mostrar tudo/ })).not.toBeInTheDocument();
     });
 
     it('setas movem entre as opções, Enter escolhe e a réplica é a da opção', () => {

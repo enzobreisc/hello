@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { Palco, PalcoProps } from '../cutscenes/palco';
@@ -6,7 +6,7 @@ import CenaDeRoteiro from './CenaDeRoteiro';
 import type { CenaDeRoteiroProps } from './CenaDeRoteiro';
 import { roteiroDeExemplo } from './testes/roteiro-exemplo';
 
-const MS_POR_LETRA = 28;
+const MS_POR_LETRA = 18;
 
 /** Palco falso: guarda as props que recebe e deixa o teste decidir quando a ida termina. */
 function palcoEspiao() {
@@ -54,6 +54,7 @@ function jogarAteOFimDaSaida() {
 beforeEach(() => {
     vi.useFakeTimers();
     vi.stubGlobal('fetch', vi.fn(() => Promise.resolve(new Response('{}'))));
+    window.sessionStorage.clear();
 });
 afterEach(() => {
     vi.useRealTimers();
@@ -253,5 +254,30 @@ describe('gravar o progresso', () => {
         tocar(5000);
 
         expect(chamadas()).toHaveLength(0);
+    });
+});
+
+describe('visitante recarrega a página', () => {
+    const chamadas = () => vi.mocked(fetch).mock.calls;
+
+    it('volta ao quadro onde parou, com as escolhas, e não grava nada no servidor', () => {
+        const antes = montar();
+        passar();
+        passar(); // s1 → s2 → esc
+        antes.unmount();
+
+        const depois = montar();
+        expect(depois.ultima().evento).toMatchObject({ no: 'esc' });
+        expect(chamadas()).toHaveLength(0);
+    });
+
+    it('depois de concluir, a próxima visita começa do zero', () => {
+        montar();
+        passar();
+        fireEvent.click(screen.getByRole('button', { name: 'Pular tudo' }));
+        cleanup();
+
+        const outra = montar();
+        expect(outra.ultima().evento).toMatchObject({ no: 's1' });
     });
 });

@@ -322,6 +322,13 @@
     opacity: 0;
 }
 
+/* "Pular tudo" é o caminho de quem já viu a cena ou só quer jogar: sempre visível, com contorno. */
+.dialogo-ferramenta--pular {
+    opacity: 1;
+    border-color: var(--hello-cor-contorno-fantasma, #6b7080);
+    background: rgb(7 9 13 / 0.75);
+}
+
 .dialogo-ferramenta:disabled {
     opacity: 0.3;
     cursor: default;

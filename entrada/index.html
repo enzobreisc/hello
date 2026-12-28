@@ -14,7 +14,7 @@
 @font-face{font-family:'IBM Plex Mono';font-weight:600;font-display:swap;src:url(fontes/ibm-plex-mono-latin-600-normal.woff2) format('woff2')}
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
-body{background:#101218 linear-gradient(#171a22 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,#171a22 1px,transparent 1px) 0 0/48px 48px;color:#f2f0e8;font:400 18px/1.5 'Space Grotesk',system-ui,sans-serif;display:grid;place-items:center;padding:16px}
+body{background:linear-gradient(#171a22 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,#171a22 1px,transparent 1px) 0 0/48px 48px,#101218;color:#f2f0e8;font:400 18px/1.5 'Space Grotesk',system-ui,sans-serif;display:grid;place-items:center;padding:16px}
 main{width:min(100%,560px)}
 h1{font:700 clamp(40px,10vw,64px)/1 'Space Grotesk',sans-serif;margin:0 0 8px;letter-spacing:-.02em}
 h1 span{color:#ffb23e}
@@ -31,7 +31,7 @@ nav{display:grid;gap:12px}
 footer{margin-top:28px;font:400 13px/1.5 'IBM Plex Mono',monospace;color:#b9bcc8}
 footer a{color:#b9bcc8}
 /* abertura: o PC de 1985 ligando enquanto o servidor acorda */
-#abertura[hidden]{display:none}
+[hidden]{display:none!important}
 .tela{background:#07130b;border:1px solid #343846;border-radius:4px;padding:24px;min-height:220px;font:400 clamp(18px,4.5vw,24px)/1.5 'IBM Plex Mono',monospace;color:#4fd977;text-shadow:0 0 6px rgba(79,217,119,.45)}
 .tela p{margin:0}
 .cursor{display:inline-block;width:.6em;height:1em;background:#4fd977;vertical-align:-.15em;animation:pisca 1s steps(1) infinite}
