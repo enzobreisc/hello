@@ -11,12 +11,12 @@ const ESTADOS: Record<string, string> = {
  * O que o agente fez: passos, ferramentas e custo. Recebe a execução inteira ou aos poucos (streaming):
  * a lista é uma região `aria-live`, então cada passo novo é anunciado sem tirar o foco do jogador.
  */
-export default function ExecucaoDoAgente({ execucao, limiteDeTokens = 10000, aoVivo = false }: { execucao: Execucao; limiteDeTokens?: number; aoVivo?: boolean }) {
+export default function ExecucaoDoAgente({ execucao, limiteDeTokens = 10000, aoVivo = false, semCota = false }: { execucao: Execucao; limiteDeTokens?: number; aoVivo?: boolean; semCota?: boolean }) {
     const usados = (execucao.tokens?.entrada ?? 0) + (execucao.tokens?.saida ?? 0);
     const emAndamento = aoVivo && execucao.concluida !== true;
     // Vários itens podem ser da mesma rodada (um pedido ao modelo): contam-se as rodadas, não os itens.
     const rodadas = execucao.passos.some((p) => p.rodada !== undefined) ? new Set(execucao.passos.map((p) => p.rodada ?? 0)).size : execucao.passos.length;
-    const cota = execucao.cota;
+    const cota = semCota ? undefined : execucao.cota;
 
     return (
         <section className="execucao" aria-label="Execução do agente">
@@ -36,11 +36,7 @@ export default function ExecucaoDoAgente({ execucao, limiteDeTokens = 10000, aoV
                     </p>
                 )}
             </header>
-            {execucao.gravada && (
-                <p className="aviso aviso-info" role="status">
-                    {execucao.aviso ?? 'Esta é uma execução gravada, com o mesmo formato da ao vivo.'}
-                </p>
-            )}
+            {execucao.gravada && !semCota && <AvisoDeGravacao execucao={execucao} />}
             {execucao.estado && ESTADOS[execucao.estado] && (
                 <p className="aviso aviso-alerta" role="status">
                     {ESTADOS[execucao.estado]}
@@ -66,6 +62,33 @@ export default function ExecucaoDoAgente({ execucao, limiteDeTokens = 10000, aoV
                     </li>
                 )}
             </ol>
+        </section>
+    );
+}
+
+function AvisoDeGravacao({ execucao }: { execucao: Execucao }) {
+    return (
+        <p className="aviso aviso-info" role="status">
+            {execucao.aviso ?? 'Esta é uma execução gravada, com o mesmo formato da ao vivo.'}
+        </p>
+    );
+}
+
+/** O aviso de gravação e a cota do dia de uma execução (a aba "Cota" do console). */
+export function CotaDoAgente({ execucao }: { execucao: Execucao | null }) {
+    if (execucao === null) return <p className="casca-vazio">Veja o agente trabalhar para conferir a cota de hoje.</p>;
+    const cota = execucao.cota;
+    return (
+        <section className="execucao execucao-cota-aba" aria-label="Cota do agente">
+            {execucao.gravada && <AvisoDeGravacao execucao={execucao} />}
+            {cota ? (
+                <p className="execucao-cota">
+                    Cota de hoje: {cota.usados} de {cota.limite} pedidos seus · {cota.globalUsados} de {cota.globalLimite} de todo mundo
+                    {execucao.gravada ? ' (uma gravação não gasta cota)' : ''}
+                </p>
+            ) : (
+                <p className="casca-vazio">{execucao.gravada ? 'Uma gravação não gasta cota.' : 'A cota aparece quando a partida termina.'}</p>
+            )}
         </section>
     );
 }

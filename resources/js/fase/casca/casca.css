@@ -252,6 +252,23 @@ html.casca-ativa body {
     --c-executar-bg: var(--ep-acao-bg);
     --c-executar-fg: var(--ep-acao-fg);
     --c-atual: var(--ep-aba-destaque);
+
+/* 2026: a frota de agentes, em grafite com âmbar (o terminal da época é a tela do editor). */
+.fase.casca[data-epoca='2026'] {
+    --ep-painel: #1a1d26;
+    --ep-moldura: #232734;
+    --ep-tela: #0d0f14;
+    --ep-aro: #2c303c;
+    --c-barra: #0d0f14;
+    --c-barra-texto: #e6e8ef;
+    --c-linha: #2c303c;
+    --c-suave: #b0b5c3;
+    --c-acao: #ffb23e;
+    --c-ok: #5cd68a;
+    --c-erro: #ff8a7a;
+    --c-executar-bg: #ffb23e;
+    --c-executar-fg: #14161d;
+    --c-atual: #ffb23e;
 }
 
 .fase.casca button {
