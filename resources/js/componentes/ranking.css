@@ -464,8 +464,11 @@
     outline-offset: 3px;
 }
 
-.placar-rolavel .tabela-placar {
-    min-width: 420px;
+/* A tabela só tem largura mínima fora do celular: no celular ela tem de caber na caixa (ver a regra de 640 px). */
+@media (min-width: 641px) {
+    .placar-rolavel .tabela-placar {
+        min-width: 420px;
+    }
 }
 
 .tabela-placar a.quem {
