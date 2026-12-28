@@ -28,16 +28,16 @@ export default function Viagem({
             <Head title={`Viagem ${numero}`} />
             {/* Enquanto o palco desce, a tela fica no fundo escuro das cenas, o mesmo do primeiro quadro. */}
             <Suspense fallback={<div className="cena-espera" aria-busy="true" aria-label="Preparando a cena" />}>
-            <CenaDeRoteiro
-                key={roteiro.id}
-                roteiro={roteiro}
-                palco={roteiro.tipo === 'ponte' ? (PALCOS_DAS_PONTES[roteiro.id] ?? PalcoPadrao) : palcoDaViagemSobDemanda(numero)}
-                progresso={progresso}
-                reduzirMovimento={reduzirMovimento}
-                salvarProgresso={jogador !== null}
-                rotuloFinal={proxima.linguagem ? `Começar ${proxima.linguagem}` : 'Continuar'}
-                onFim={() => router.visit(`/fase/${proxima.fase}`)}
-            />
+                <CenaDeRoteiro
+                    key={roteiro.id}
+                    roteiro={roteiro}
+                    palco={roteiro.tipo === 'ponte' ? (PALCOS_DAS_PONTES[roteiro.id] ?? PalcoPadrao) : palcoDaViagemSobDemanda(numero)}
+                    progresso={progresso}
+                    reduzirMovimento={reduzirMovimento}
+                    salvarProgresso={jogador !== null}
+                    rotuloFinal={proxima.linguagem ? `Começar ${proxima.linguagem}` : 'Continuar'}
+                    onFim={() => router.visit(`/fase/${proxima.fase}`)}
+                />
             </Suspense>
         </div>
     );
