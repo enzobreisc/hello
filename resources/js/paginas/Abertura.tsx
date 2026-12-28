@@ -21,6 +21,10 @@ export default function Abertura({
     return (
         <div className="cena-tela">
             <Head title="Abertura" />
+            {/* Título de página para o leitor de tela: a cena é arte, e o h1 não aparece na tela. */}
+            <h1 style={{ position: 'absolute', width: 1, height: 1, margin: -1, padding: 0, overflow: 'hidden', clip: 'rect(0 0 0 0)', whiteSpace: 'nowrap', border: 0 }}>
+                Abertura: vitrine de loja de componentes
+            </h1>
             <CenaDeRoteiro
                 key={roteiro.id}
                 roteiro={roteiro}

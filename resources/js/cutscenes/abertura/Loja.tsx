@@ -36,6 +36,8 @@ export default function Loja({ falante, dalvaEntrou, dalvaNoBalcao, sinoKey, rad
             {/* parede dos fundos e gaveteiros com etiqueta à mão */}
             <rect width="1280" height="800" fill="#2B2A25" />
             <rect x="0" y="0" width="1280" height="70" fill="#1C1F28" />
+            {/* as prateleiras são arte: a etiqueta de cada caixa não é texto para o leitor de tela */}
+            <g aria-hidden="true">
             {Array.from({ length: 6 }, (_, c) =>
                 Array.from({ length: 5 }, (_, l) => {
                     const x = 250 + c * 74;
@@ -54,6 +56,7 @@ export default function Loja({ falante, dalvaEntrou, dalvaNoBalcao, sinoKey, rad
                     );
                 }),
             )}
+            </g>
 
             {/* luminária fluorescente */}
             <rect x="420" y="70" width="360" height="12" fill="#B5AE97" />
