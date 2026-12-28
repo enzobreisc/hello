@@ -2,6 +2,7 @@ import { Head, useForm } from '@inertiajs/react';
 import type { FormEvent } from 'react';
 
 import Layout from '../../componentes/Layout';
+import './escolher.css';
 
 interface Resumo {
     tarefas: number;
@@ -38,13 +39,14 @@ export default function Escolher({ visitante, conta }: Props) {
     return (
         <Layout>
             <Head title="Qual progresso manter?" />
-            <div className="conta">
+            <div className="conta escolher">
+                <p className="escolher__eixo">hello.* · conta</p>
                 <h1>Qual progresso manter?</h1>
-                <p>
+                <p className="escolher__texto">
                     Este navegador tem progresso de visitante, e a conta <strong>{conta.email}</strong> também já tem o dela. Os dois não se misturam:
                     escolha um. O outro é apagado.
                 </p>
-                <form className="conta-form" onSubmit={enviar}>
+                <form className="conta-form escolher__form" onSubmit={enviar}>
                     <fieldset className="opcoes" aria-describedby={form.errors.manter ? 'erro-manter' : undefined}>
                         <legend style={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clip: 'rect(0 0 0 0)' }}>
                             Progresso a manter

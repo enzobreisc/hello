@@ -1,0 +1,42 @@
+/* Tela de espera do servidor (EsperaPorDemora.tsx), direção B: fundo #101218 com a grade de 48 px (#171A22),
+   no lugar do preto da abertura. O quadro do PC de 1985 continua sendo a cena. O seletor com [role] vence
+   o quadro.css, que é carregado pela abertura. */
+.espera-servidor[role='status'] {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: grid;
+    place-items: center;
+    background-color: #101218;
+    background-image: linear-gradient(#171a22 1px, transparent 1px), linear-gradient(90deg, #171a22 1px, transparent 1px);
+    background-size: 48px 48px;
+    padding: 16px;
+    box-sizing: border-box;
+}
+
+.espera-servidor[role='status'] .espera-servidor__quadro {
+    width: min(100vw - 32px, 160dvh);
+    max-width: 1280px;
+    border: 1px solid #343846;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+@media (max-width: 600px) {
+    .espera-servidor[role='status'] {
+        padding: 0;
+    }
+
+    .espera-servidor[role='status'] .espera-servidor__quadro {
+        width: 100vw;
+        border: 0;
+        border-radius: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .espera-servidor[role='status'] * {
+        animation: none !important;
+        transition: none !important;
+    }
+}

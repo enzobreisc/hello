@@ -1,0 +1,81 @@
+/* Tela "Nova senha" (NovaSenha.tsx), direção B: cartão #161922, campos de 52 px com fundo #0B0D11,
+   botão de 52 px e foco âmbar. Escopado em .senha-nova; o restante vem de componentes/conta.css. */
+.conta.senha-nova {
+    --b-campo: #0b0d11;
+    --b-borda: #4a5062;
+    max-width: 560px;
+}
+
+.senha-nova__eixo {
+    margin: 0;
+    font: 400 15px/1.4 'IBM Plex Mono', ui-monospace, monospace;
+    color: #b9bcc8;
+}
+
+.senha-nova h1 {
+    font: 700 clamp(44px, 8vw, 72px) / 0.98 'Space Grotesk', system-ui, sans-serif;
+    letter-spacing: -3px;
+}
+
+.senha-nova__texto {
+    max-width: 52ch;
+}
+
+.senha-nova__cartao {
+    padding: 32px 30px;
+    background: #161922;
+    border: 1px solid #343846;
+    border-radius: 4px;
+    gap: 20px;
+}
+
+.conta.senha-nova .campo {
+    gap: 8px;
+}
+
+.conta.senha-nova .campo label {
+    font: 700 15px 'Space Grotesk', system-ui, sans-serif;
+}
+
+.conta.senha-nova .campo input {
+    height: 52px;
+    padding: 0 16px;
+    background: var(--b-campo);
+    border: 1px solid var(--b-borda);
+    border-radius: 4px;
+    font: 400 17px 'IBM Plex Mono', ui-monospace, monospace;
+}
+
+.conta.senha-nova .campo input:focus-visible {
+    border: 2px solid var(--destaque, #ffb23e);
+    outline: none;
+    box-shadow: 0 0 0 3px #101218, 0 0 0 5px #f2f0e8;
+}
+
+.conta.senha-nova .campo .ajuda {
+    font-size: 14px;
+    color: #b9bcc8;
+}
+
+.conta.senha-nova .mostrar {
+    font-size: 15px;
+}
+
+.conta.senha-nova .conta-acoes .botao {
+    min-height: 52px;
+    padding: 0 26px;
+    font-size: 17px;
+}
+
+@media (max-width: 600px) {
+    .senha-nova__cartao {
+        padding: 24px 20px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .conta.senha-nova * {
+        transition: none !important;
+        animation: none !important;
+    }
+}

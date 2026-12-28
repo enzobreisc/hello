@@ -1,6 +1,7 @@
 import { Head, Link } from '@inertiajs/react';
 
 import Layout from '../componentes/Layout';
+import './erro.css';
 
 const mensagens: Record<number, { titulo: string; texto: string }> = {
     403: { titulo: 'Sem permissão', texto: 'Esta porta não é sua. Volte ao início e continue de onde parou.' },
@@ -18,17 +19,22 @@ export default function Erro({ status }: { status: number }) {
     return (
         <Layout>
             <Head title={titulo} />
-            <p className="suave mono">erro {status}</p>
-            <h1>{titulo}</h1>
-            <p>{texto}</p>
-            <p>
-                <Link href="/" className="botao">
-                    Voltar ao início
-                </Link>{' '}
-                <button type="button" className="botao secundario" onClick={() => window.location.reload()}>
-                    Recarregar
-                </button>
-            </p>
+            <div className="erro-pagina">
+                <p className="erro-pagina__eixo">erro {status}</p>
+                <p className="erro-pagina__codigo" aria-hidden="true">
+                    {status}
+                </p>
+                <h1>{titulo}</h1>
+                <p className="erro-pagina__texto">{texto}</p>
+                <div className="erro-pagina__acoes">
+                    <Link href="/" className="botao">
+                        Voltar ao início
+                    </Link>
+                    <button type="button" className="botao secundario" onClick={() => window.location.reload()}>
+                        Recarregar
+                    </button>
+                </div>
+            </div>
         </Layout>
     );
 }

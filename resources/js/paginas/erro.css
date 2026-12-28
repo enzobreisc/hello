@@ -1,0 +1,63 @@
+/* Páginas de erro (Erro.tsx), direção B: cartão #161922, borda #343846, número grande em IBM Plex Mono
+   com o âmbar do destaque. Tudo escopado em .erro-pagina para não mexer nas telas de conta. */
+.erro-pagina {
+    display: grid;
+    gap: 18px;
+    margin-top: 24px;
+    padding: 36px;
+    background: #161922;
+    border: 1px solid #343846;
+    border-radius: 4px;
+}
+
+.erro-pagina__eixo {
+    margin: 0;
+    font: 400 15px/1.4 'IBM Plex Mono', ui-monospace, monospace;
+    color: #b9bcc8;
+}
+
+.erro-pagina__codigo {
+    margin: 0;
+    font: 600 132px/1 'IBM Plex Mono', ui-monospace, monospace;
+    letter-spacing: -7px;
+    color: var(--destaque, #ffb23e);
+}
+
+.erro-pagina h1 {
+    margin: 0;
+    font: 700 56px/1 'Space Grotesk', system-ui, sans-serif;
+    letter-spacing: -2px;
+}
+
+.erro-pagina__texto {
+    margin: 0;
+    max-width: 52ch;
+    font-size: 19px;
+    color: #b9bcc8;
+}
+
+.erro-pagina__acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.erro-pagina__acoes .botao {
+    min-height: 44px;
+}
+
+@media (max-width: 600px) {
+    .erro-pagina {
+        padding: 24px 20px;
+    }
+
+    .erro-pagina__codigo {
+        font-size: 96px;
+        letter-spacing: -5px;
+    }
+
+    .erro-pagina h1 {
+        font-size: 40px;
+    }
+}
