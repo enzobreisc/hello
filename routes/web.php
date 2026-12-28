@@ -38,7 +38,7 @@ app(Kernel::class)->pushMiddleware(CabecalhosDeSeguranca::class);
 
 // Ping leve do front-end (a tela de espera do servidor, em cutscenes/abertura): sem sessão, cookie, Inertia
 // nem banco. Só prova que o Laravel acordou e responde. Fica em /saude; o /up do framework é o do deploy.
-Route::get('/saude', fn () => response()->noContent()->header('Cache-Control', 'no-store'))
+Route::get('/saude', fn () => response()->noContent()->withHeaders(['Cache-Control' => 'no-store', 'Access-Control-Allow-Origin' => 'https://enzobreisc.github.io']))
     ->withoutMiddleware([
         EncryptCookies::class,
         AddQueuedCookiesToResponse::class,
@@ -125,6 +125,9 @@ Route::post('/roteiros/{roteiro}/progresso', [ProgressoController::class, 'store
     ->name('roteiros.progresso');
 
 // Partida do agente de IA (fase 6) em streaming. Cada partida ao vivo gasta cota do provedor: limite curto por minuto.
+Route::get('/agentes/estado', [PartidaController::class, 'estado'])
+    ->middleware(['auth', 'throttle:60,1'])
+    ->name('agentes.estado');
 Route::post('/agentes/partida', [PartidaController::class, 'store'])
     ->middleware(['auth', 'throttle:agentes'])
     ->name('agentes.partida');

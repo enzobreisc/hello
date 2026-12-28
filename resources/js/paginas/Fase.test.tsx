@@ -69,7 +69,7 @@ describe('Página da fase (Assembly)', () => {
         // Abre na primeira tarefa que falta.
         expect(screen.getByText('Enunciado 3')).toBeInTheDocument();
         expect(screen.getByText('tarefa 3 de 5')).toBeInTheDocument();
-        expect(screen.getByRole('heading', { level: 1, name: 'Tarefa 3' })).toBeInTheDocument();
+        expect(screen.getByRole('heading', { level: 2, name: 'Tarefa 3' })).toBeInTheDocument();
     });
 
     it('cada fase tem um main e um h1 com o nome da fase, para o leitor de tela', () => {

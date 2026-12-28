@@ -1,11 +1,11 @@
 # hello.*
 
-Jogo sobre a vida de dev. Um PC e um dev atravessam seis épocas da programação, com quatro tarefas em cada uma. O arquivo se chama sempre `hello`, e só a extensão muda. É um projeto de portfólio: precisa provar back-end, segurança, banco de dados e IA.
+Jogo sobre a vida de dev. Um PC e um dev atravessam seis épocas da programação, com cinco tarefas em cada uma. O arquivo se chama sempre `hello`, e só a extensão muda. É um projeto de portfólio: precisa provar back-end, segurança, banco de dados e IA.
 
 ## Onde está cada coisa
 
 - `docs/estrutura.md`: arquitetura, segurança, deploy e ordem de construção. Leia antes de planejar.
-- `docs/tarefas.json`: as 24 tarefas, com enunciado, código e dica.
+- `docs/tarefas.v2.json`: as 30 tarefas do jogo (cinco por fase), com enunciado, código e dica. A `docs/tarefas.json` antiga, com 24, é do protótipo.
 - `docs/telas/`: capturas do protótipo. São a referência visual.
 - `docs/prototipo/`: HTML do protótipo. Serve para copiar cores, medidas e desenhos. Não abre sozinho no navegador e não deve virar código do projeto.
 
@@ -26,7 +26,7 @@ Os resultados do protótipo são encenados. Os "testes escondidos" são só text
 - Laravel 13 em todo o servidor, com Inertia, React e TypeScript.
 - Custo zero: Render, dois projetos no Neon, Groq e GitHub Pages. Não inclua serviço pago nem que exija cartão.
 - O jogo é entregue completo, com as seis fases numa só versão: Assembly, C, PHP, SQL, JavaScript e Agentes de IA.
-- O PC muda de época quando as quatro tarefas terminam. A viagem não é um comando que o jogador digita.
+- O PC muda de época quando as cinco tarefas terminam. A viagem não é um comando que o jogador digita.
 - O cenário é o Brasil. Ferramentas, telas e objetos precisam existir no ano da fase.
 
 ## Regras de código

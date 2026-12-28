@@ -18,7 +18,6 @@ bootstrap/cache/*.php
 storage/framework/views/*.php
 storage/framework/cache/data/*
 storage/framework/sessions/*
-tests
 # design/ fica: o Vite importa os SVGs, tokens e paletas das épocas.
 docs/telas
 docs/telas-fase

@@ -68,7 +68,7 @@ export default function PainelDoPedido({ jogo, config, logado, pistasAbertas, on
                         'Pedido'
                     )}
                 </p>
-                <h1 className="casca-titulo">{tarefa.nome}</h1>
+                <h2 className="casca-titulo">{tarefa.nome}</h2>
                 {tarefa.chefe && <span className="selo-chefe">desafio de fase</span>}
             </header>
 
