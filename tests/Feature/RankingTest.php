@@ -280,3 +280,13 @@ it('ao manter o progresso do visitante, o apelido e a escolha de ranking da cont
 
     expect($assumiu->apelido)->toBe('ana_conta')->and($assumiu->fora_do_ranking)->toBeTrue()->and($assumiu->email)->toBe('ana_conta@exemplo.com.br');
 });
+
+it('o perfil próprio traz o nome da conta (só para o dono); visitante não tem', function () {
+    $conta = Jogador::create(['nome' => 'Celular Teste', 'email' => 'c@exemplo.com', 'password' => 'senha-forte-1', 'apelido' => 'celular']);
+    $this->actingAs($conta)->get('/perfil')->assertInertia(fn ($p) => $p->where('meu.nome', 'Celular Teste')->where('perfil.jogador', 'celular'));
+
+    $visitante = Jogador::create();
+    $this->actingAs($visitante)->get('/perfil')->assertInertia(fn ($p) => $p->where('meu.nome', null));
+
+    $this->get('/jogador/celular')->assertInertia(fn ($p) => $p->where('meu', null));
+});

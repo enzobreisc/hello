@@ -110,7 +110,8 @@ describe('criar conta', function () {
         'e-mail vazio' => [['email' => ''], 'email'],
         'senha curta' => [['password' => 'curta', 'password_confirmation' => 'curta'], 'password'],
         'senha longa demais' => [['password' => str_repeat('a', 73), 'password_confirmation' => str_repeat('a', 73)], 'password'],
-        'senhas diferentes' => [['password_confirmation' => 'outra-coisa-aqui'], 'password'],
+        'senhas diferentes marcam "Repita a senha"' => [['password_confirmation' => 'outra-coisa-aqui'], 'password_confirmation'],
+        'repetição vazia' => [['password_confirmation' => ''], 'password_confirmation'],
     ]);
 
     it('quem já tem conta não cria outra por cima', function () {

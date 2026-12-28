@@ -15,7 +15,16 @@ class VisitanteController
         $visitante->entrar();
         $request->session()->regenerate();
 
-        return redirect()->route('abertura');
+        // Quem perdeu a sessão dentro de uma fase (recarga, sessão vencida, link direto) continua na mesma tarefa.
+        return $this->voltaPara($request) ?? redirect()->route('abertura');
+    }
+
+    /** Só aceita "/fase/N": nunca um endereço de fora (redirecionamento aberto). */
+    private function voltaPara(Request $request): ?RedirectResponse
+    {
+        $volta = $request->input('volta');
+
+        return is_string($volta) && preg_match('#^/fase/[1-9]\d?$#', $volta) === 1 ? redirect($volta) : null;
     }
 
     /**

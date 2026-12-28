@@ -33,6 +33,11 @@ export function mesDaChegada(mensagens: readonly MensagemDeTarefa[], era: number
     return String(era);
 }
 
+/** "1 nova" / "3 novas": o número e a palavra concordam. */
+export function rotuloDeNovas(n: number, singular: string, plural: string): string {
+    return `${n} ${n === 1 ? singular : plural}`;
+}
+
 /** Mensagens do remetente que ainda não foram lidas: o número do selo da faixa. */
 export function naoLidasDoRemetente(mensagens: readonly MensagemDeTarefa[], lidas: ReadonlySet<string>): number {
     return mensagens.filter((m) => m.de.id !== 'voce' && !lidas.has(m.id)).length;

@@ -6,7 +6,7 @@ import type { CSSProperties } from 'react';
 import { canalDaEra } from '../../canais/registro';
 import type { EraDoCanal } from '../../canais/tipos';
 import { useReduzirMovimento } from '../../tema/useReduzirMovimento';
-import { mesDaChegada, naoLidasDoRemetente, useCelular } from './celular';
+import { mesDaChegada, naoLidasDoRemetente, rotuloDeNovas, useCelular } from './celular';
 import type { EstadoDaMesa } from './useMesa';
 
 /** O nome do jogador, editável no canto: aparece nas mensagens no lugar de {jogador}. */
@@ -123,7 +123,7 @@ export default function MesaDaEra({ mesa, saindo = false, proxima }: { mesa: Est
                     <span className="mesa-faixa-objeto" aria-hidden="true">{mesa.era}</span>
                     <span className="mesa-faixa-texto">
                         <b>Mesa · {mesDaChegada(mesa.mensagens, mesa.era)}</b>
-                        <span>{naoLidasDoRemetente(mesa.mensagens, mesa.lidas)} mensagens novas</span>
+                        <span>{rotuloDeNovas(naoLidasDoRemetente(mesa.mensagens, mesa.lidas), 'mensagem nova', 'mensagens novas')}</span>
                     </span>
                     <NomeDoJogador nome={mesa.nome} onSalvar={mesa.salvarNome} />
                 </header>

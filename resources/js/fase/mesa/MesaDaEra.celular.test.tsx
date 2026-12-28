@@ -73,6 +73,12 @@ describe('MesaDaEra no celular', () => {
         expect(container.querySelector('.mesa-controles')).toBeNull();
     });
 
+    it('com uma só mensagem nova, a faixa diz "1 mensagem nova" (singular)', () => {
+        const { container } = render(<MesaDaEra mesa={estado({ lidas: new Set(['m1']) })} />);
+        expect(container.querySelector('.mesa-faixa')).toHaveTextContent('1 mensagem nova');
+        expect(container.querySelector('.mesa-faixa')).not.toHaveTextContent('mensagens novas');
+    });
+
     it('abre na lista e só passa para a leitura quando uma mensagem é aberta', () => {
         const { container, rerender } = render(<MesaDaEra mesa={estado()} />);
         const raiz = screen.getByRole('dialog');

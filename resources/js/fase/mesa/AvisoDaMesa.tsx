@@ -4,7 +4,7 @@ import { Suspense, useEffect, useRef, useState } from 'react';
 
 import { canalDaEra } from '../../canais/registro';
 import { useReduzirMovimento } from '../../tema/useReduzirMovimento';
-import { naoLidasDoRemetente, useCelular } from './celular';
+import { naoLidasDoRemetente, rotuloDeNovas, useCelular } from './celular';
 import type { EstadoDaMesa } from './useMesa';
 
 /**
@@ -47,7 +47,7 @@ export default function AvisoDaMesa({ mesa }: { mesa: EstadoDaMesa }) {
             {celular ? (
                 <button type="button" className="mesa-selo" onClick={() => mesa.abrirMesa(mesa.aviso?.id)}>
                     <span className="mesa-selo-ponto" aria-hidden="true" />
-                    Mesa · {naoLidasDoRemetente(mesa.mensagens, mesa.lidas)} novas <span aria-hidden="true">▸</span>
+                    Mesa · {rotuloDeNovas(naoLidasDoRemetente(mesa.mensagens, mesa.lidas), 'nova', 'novas')} <span aria-hidden="true">▸</span>
                     <span className="visualmente-oculto">: abrir a mesa com a mensagem nova de {mesa.aviso.de.nome}</span>
                 </button>
             ) : (

@@ -47,6 +47,7 @@ class RankingController
         return Inertia::render('Perfil', [
             'perfil' => $perfil->montar($jogador),
             'meu' => [
+                'nome' => $jogador->ehVisitante() ? null : $jogador->nome,
                 'apelido' => $jogador->apelido,
                 'codigo_publico' => $jogador->codigo_publico,
                 'fora_do_ranking' => $jogador->fora_do_ranking,

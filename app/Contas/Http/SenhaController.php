@@ -33,8 +33,8 @@ class SenhaController
     public function pedir(Request $request, RateLimiter $limitador, RecuperacaoDeSenha $recuperacao): RedirectResponse
     {
         $email = Email::normalizar((string) $request->validate(
-            ['email' => ['required', 'string', 'max:190']],
-            ['email.required' => 'Digite o seu e-mail.'],
+            ['email' => ['required', 'string', 'max:190', 'email:rfc']],
+            ['email.required' => 'Digite o seu e-mail.', 'email.email' => 'Esse e-mail não parece válido.'],
         )['email']);
 
         $chaveIp = 'senha-ip:'.$request->ip();
@@ -71,10 +71,12 @@ class SenhaController
     {
         $dados = $request->validate([
             'token' => ['required', 'string', 'max:100'],
-            'password' => ['required', 'string', 'confirmed', Password::min(8)->max(72)],
+            'password' => ['required', 'string', Password::min(8)->max(72)],
+            'password_confirmation' => ['required', 'string', 'same:password'],
         ], [
             'password.required' => 'Escolha uma senha.',
-            'password.confirmed' => 'As duas senhas precisam ser iguais.',
+            'password_confirmation.required' => 'Repita a senha.',
+            'password_confirmation.same' => 'As duas senhas precisam ser iguais.',
             'password.min' => 'A senha precisa ter pelo menos 8 caracteres.',
             'password.max' => 'A senha pode ter no máximo 72 caracteres.',
         ]);

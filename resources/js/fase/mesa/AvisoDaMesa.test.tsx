@@ -25,7 +25,10 @@ function mesaCom(dispensarAviso = vi.fn()) {
     } as unknown as EstadoDaMesa;
 }
 
-afterEach(() => vi.useRealTimers());
+afterEach(() => {
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
+});
 
 describe('AvisoDaMesa', () => {
     it('sai sozinho depois de alguns segundos: fica no canto onde está a lista de tarefas', () => {
@@ -54,5 +57,16 @@ describe('AvisoDaMesa', () => {
         fireEvent.blur(screen.getByRole('button', { name: 'Bilhete de Dalva' }));
         act(() => vi.advanceTimersByTime(TEMPO_DO_AVISO));
         expect(dispensar).toHaveBeenCalledOnce();
+    });
+
+    it('no celular, o selo concorda no singular: "Mesa · 1 nova"', () => {
+        vi.stubGlobal(
+            'matchMedia',
+            vi.fn((consulta: string) => ({ matches: consulta.includes('max-width: 899px'), media: consulta, addEventListener() {}, removeEventListener() {} })),
+        );
+        const mesa = { ...mesaCom(), mensagens: [{ id: 'm1', de: { id: 'dalva', nome: 'Dalva' } }], lidas: new Set<string>() } as unknown as EstadoDaMesa;
+        render(<AvisoDaMesa mesa={mesa} />);
+        expect(screen.getByRole('button', { name: /Mesa · 1 nova/ })).toBeInTheDocument();
+        expect(screen.queryByText(/1 novas/)).toBeNull();
     });
 });
