@@ -95,11 +95,11 @@ export default function Ranking({ linhas, pagina, paginas, total, eu }: Props) {
                                     Posição
                                 </th>
                                 <th scope="col">Jogador</th>
-                                <th scope="col" className="fita-col">
-                                    Tarefas
-                                </th>
                                 <th scope="col" className="pts">
                                     Pontos
+                                </th>
+                                <th scope="col" className="fita-col">
+                                    Tarefas
                                 </th>
                             </tr>
                         </thead>
@@ -119,10 +119,10 @@ export default function Ranking({ linhas, pagina, paginas, total, eu }: Props) {
                                             </Link>
                                             {souEu && <span className="voce">você</span>}
                                         </td>
+                                        <td className="pts">{l.pontos}</td>
                                         <td className="fita-col">
                                             <Fita feitas={l.tarefas} />
                                         </td>
-                                        <td className="pts">{l.pontos}</td>
                                     </tr>
                                 );
                             })}

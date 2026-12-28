@@ -9,6 +9,17 @@ import Ranking from './Ranking';
 const base = { pagina: 1, paginas: 1, total: 2, por_pagina: 25 };
 
 describe('Ranking', () => {
+    it('põe pontos antes da fita, para que o número não fique fora da tela no celular', () => {
+        render(<Ranking {...base} linhas={[{ posicao: 1, jogador: 'ana', pontos: 450, tarefas: 4 }]} eu={null} />);
+
+        const cabecalhos = screen.getAllByRole('columnheader').map((th) => th.textContent);
+        expect(cabecalhos).toEqual(['Posição', 'Jogador', 'Pontos', 'Tarefas']);
+
+        const celulas = within(screen.getAllByRole('row')[1]).getAllByRole('cell');
+        expect(celulas[2]).toHaveTextContent('450');
+        expect(celulas[3].querySelector('.fita')).not.toBeNull();
+    });
+
     it('lista posição, apelido, tarefas e pontos, e marca quem está jogando', () => {
         render(
             <Ranking

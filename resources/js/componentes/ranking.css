@@ -77,24 +77,28 @@
     font-size: 20px;
 }
 
-.tabela-placar .pos,
-.tabela-placar .pts {
+/* Os tamanhos grandes valem só para as células (td): o cabeçalho (th) segue a regra de /status, sem ficar maior. */
+.tabela-placar th.pos,
+.tabela-placar th.pts {
     font-family: var(--fonte-codigo);
     font-weight: 600;
 }
 
-.tabela-placar .pos {
+.tabela-placar td.pos,
+.tabela-placar td.pts {
+    font-family: var(--fonte-codigo);
+    font-weight: 600;
+}
+
+.tabela-placar td.pos {
     width: 130px;
     color: var(--texto-suave);
     font-size: 28px;
     line-height: 1;
 }
 
-.tabela-placar .pts {
+.tabela-placar td.pts {
     font-size: 22px;
-}
-
-.tabela-placar .pts {
     text-align: right;
     width: 110px;
 }
@@ -103,7 +107,7 @@
     text-align: right;
 }
 
-.tabela-placar tr.top .pos {
+.tabela-placar tr.top td.pos {
     color: var(--destaque);
 }
 
@@ -338,10 +342,10 @@
 }
 
 .cabecalho-placar .descricao {
-    max-width: 420px;
+    max-width: 60ch;
     font-size: 17px;
     line-height: 1.5;
-    text-align: right;
+    text-align: left;
 }
 
 .perfil-topo h1 {
@@ -376,13 +380,34 @@
 }
 
 @media (max-width: 640px) {
+    /* Celular: a tabela cabe na caixa (posição, jogador e pontos). A coluna de fita sai; o total fica na faixa "Você". */
+    .placar-rolavel .tabela-placar {
+        min-width: 0;
+    }
+
+    .tabela-placar th,
+    .tabela-placar td {
+        padding-left: 6px;
+        padding-right: 6px;
+    }
+
+    .tabela-placar td.pos {
+        width: 60px;
+        font-size: 22px;
+    }
+
+    .tabela-placar td.pts {
+        width: 64px;
+        font-size: 20px;
+    }
+
+    .tabela-placar tbody td:nth-child(2) a.quem {
+        font-size: 18px;
+    }
+
     .cabecalho-placar h1 {
         font-size: 56px;
         letter-spacing: -2px;
-    }
-
-    .cabecalho-placar .descricao {
-        text-align: left;
     }
 
     .perfil-topo h1 {
