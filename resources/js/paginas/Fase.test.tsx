@@ -72,6 +72,14 @@ describe('Página da fase (Assembly)', () => {
         expect(screen.getByRole('heading', { level: 1, name: 'Tarefa 3' })).toBeInTheDocument();
     });
 
+    it('cada fase tem um main e um h1 com o nome da fase, para o leitor de tela', () => {
+        render(<Fase fase={fase} progresso={progresso(0)} limites={{ tentativas_por_minuto: 30 }} proxima="/viagem/1" />);
+        expect(screen.getByRole('main')).toBeInTheDocument();
+        expect(screen.getByRole('heading', { level: 1, name: 'Fase 1 · Assembly' })).toBeInTheDocument();
+        // O h1 da fase fica na barra de cima; o main contém o pedido, o editor e o console.
+        expect(within(screen.getByRole('main')).getByRole('region', { name: 'Editor' })).toBeInTheDocument();
+    });
+
     it('executa, mostra o resultado por teste e libera a próxima tarefa', async () => {
         const espiao = vi.spyOn(globalThis, 'fetch').mockResolvedValue(
             resposta({ ...base, situacao: 'aprovada', concluida: true, etapas_concluidas: 1, resultados: [{ nome: 'teste um', passou: true, mensagem: null }] }),

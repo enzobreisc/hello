@@ -1,4 +1,5 @@
 import { Link } from '@inertiajs/react';
+import type { CSSProperties } from 'react';
 
 import type { FaseDoJogo } from '../../tipos';
 import BarraDoModo from '../BarraDoModo';
@@ -13,10 +14,24 @@ interface Props {
     celular: boolean;
 }
 
+const OCULTO_PARA_LEITOR: CSSProperties = {
+    position: 'absolute',
+    width: 1,
+    height: 1,
+    margin: -1,
+    padding: 0,
+    overflow: 'hidden',
+    clip: 'rect(0 0 0 0)',
+    whiteSpace: 'nowrap',
+    border: 0,
+};
+
 /** A barra de cima: marca, arquivo e ano, progresso (um segmento por tarefa, que também navega), modo e saída. */
 export default function BarraDaFase({ fase, jogo, config, celular }: Props) {
     return (
         <header className="casca-topo">
+            {/* O título da fase para o leitor de tela e o h1 da página; visualmente oculto, a barra mostra a marca e o arquivo. */}
+            <h1 style={OCULTO_PARA_LEITOR}>{`Fase ${fase.numero} · ${fase.linguagem}`}</h1>
             <b className="casca-marca">
                 hello<span>.*</span>
             </b>

@@ -89,7 +89,7 @@ export default function CascaDaFase({ fase, jogo, config, proxima, logado, class
         <div className={`fase casca ${classeDaFase}`} data-epoca={config.epoca} data-celular={celular ? 'sim' : 'nao'}>
             <BarraDaFase fase={fase} jogo={jogo} config={config} celular={celular} />
 
-            <div className="casca-corpo">
+            <main className="casca-corpo">
                 <section id="casca-painel-pedido" className="casca-pedido" aria-label="Pedido" tabIndex={0} {...painel('pedido')}>
                     <PainelDoPedido jogo={jogo} config={config} logado={logado} pistasAbertas={pistasAbertas} onPistas={setPistasAbertas} extra={pedidoExtra} />
                 </section>
@@ -139,7 +139,7 @@ export default function CascaDaFase({ fase, jogo, config, proxima, logado, class
                         />
                     </section>
                 </div>
-            </div>
+            </main>
 
             {celular && (
                 <>
