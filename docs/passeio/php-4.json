@@ -1,0 +1,78 @@
+{
+  "id": "php-4",
+  "titulo": "Busca de pedidos que não vaza dados",
+  "em_uma_frase": "A busca de pedidos trata o que o cliente digita só como valor, e nunca como parte do comando ao banco.",
+  "codigo": "<?php\n  $cliente = isset($HTTP_POST_VARS['cliente']) ? trim($HTTP_POST_VARS['cliente']) : '';\n  if ($cliente == '') {\n    echo '<p>Informe o cliente.</p>';\n    exit;\n  }\n\n  /* LISTA PERMITIDA: só estas duas palavras entram em ORDER BY. Qualquer outra coisa cai em 'numero'.\n     (Não dá para \"escapar\" um nome de coluna: a única defesa é só aceitar o que está na lista.) */\n  $ordens = array('numero' => 'numero', 'total' => 'total');\n  $ordem = 'numero';\n  if (isset($HTTP_POST_VARS['ordem']) && isset($ordens[$HTTP_POST_VARS['ordem']])) {\n    $ordem = $ordens[$HTTP_POST_VARS['ordem']];\n  }\n\n  $sql = \"SELECT numero, total FROM pedidos\n          WHERE cliente = '\" . mysql_escape_string($cliente) . \"'\";\n  /* (int) vira número: '101 OR 1=1' vira 101, e o resto do texto é jogado fora. */\n  if (isset($HTTP_POST_VARS['numero']) && $HTTP_POST_VARS['numero'] != '') {\n    $sql .= ' AND numero = ' . (int)$HTTP_POST_VARS['numero'];\n  }\n  $sql .= \" ORDER BY $ordem\";\n\n  /* O @ silencia o aviso do PHP; a gente trata a falha nós mesmos, com uma mensagem que não conta nada ao invasor. */\n  $r = @mysql_query($sql);\n  if (!$r) {\n    echo '<p>Não foi possível buscar agora.</p>';\n    exit;\n  }\n  $achou = 0;\n  while ($p = mysql_fetch_array($r)) {\n    $achou = 1;\n    echo 'Pedido ' . (int)$p['numero'] . ': R$ ' . htmlspecialchars($p['total'], ENT_QUOTES, 'ISO-8859-1') . '<br>';\n  }\n  if (!$achou) echo '<p>Nenhum pedido encontrado.</p>';\n?>\n",
+  "blocos": [
+    {
+      "linhas": [
+        1,
+        7
+      ],
+      "titulo": "Exigir um cliente",
+      "explica": "O programa lê o nome do cliente e apara os espaços. Se vier vazio ou faltar, responde 'Informe o cliente.' e para na hora, sem incomodar o banco de dados com uma busca que não faz sentido."
+    },
+    {
+      "linhas": [
+        8,
+        15
+      ],
+      "titulo": "Aceitar só ordens conhecidas",
+      "explica": "O jeito de ordenar a lista, por número ou por total, só é aceito se estiver numa lista curta. Qualquer outra coisa vira 'numero'. Nome de coluna não se limpa como texto, então a defesa é aceitar só o que já se conhece."
+    },
+    {
+      "linhas": [
+        16,
+        17
+      ],
+      "titulo": "Montar o comando com o nome limpo",
+      "explica": "O comando pede número e total dos pedidos daquele cliente. O mysql_escape_string põe uma barra antes de aspas, e assim o nome é só um valor. Sem isso, as aspas de um invasor fechariam o texto e o resto viraria ordem para o banco."
+    },
+    {
+      "linhas": [
+        18,
+        23
+      ],
+      "titulo": "Conferir o número do pedido",
+      "explica": "Se o cliente informou um número de pedido, o programa o converte em número de verdade, e só então o cola no comando. Um texto como '101 OR 1=1' vira 101, e a parte perigosa é jogada fora."
+    },
+    {
+      "linhas": [
+        24,
+        29
+      ],
+      "titulo": "Tratar falha sem contar segredos",
+      "explica": "Se o banco recusar o comando, o programa mostra apenas 'Não foi possível buscar agora.'. O @ esconde o aviso técnico do PHP, porque o texto de um erro pode ensinar a um invasor como o banco é montado."
+    },
+    {
+      "linhas": [
+        30,
+        37
+      ],
+      "titulo": "Mostrar os pedidos",
+      "explica": "Para cada pedido encontrado, o programa escreve número e total, e o valor passa por htmlspecialchars para nunca virar código na tela. Se não achou nenhum pedido, avisa 'Nenhum pedido encontrado.'."
+    }
+  ],
+  "executar": {
+    "saida": "Ao buscar o cliente ' OR '1'='1, a página mostra 'Nenhum pedido encontrado.', porque esse texto agora é só um nome estranho de cliente, e não os pedidos dos outros. Um cliente real, como Ana, teria seus pedidos listados como 'Pedido 101: R$ 80,00'.",
+    "o_que_mudou": "A busca deixou de mostrar os pedidos de todo mundo: o que o visitante digita não consegue mais mudar o comando enviado ao banco."
+  },
+  "glossario": [
+    {
+      "termo": "injeção de SQL",
+      "definicao": "Quando um texto digitado engana o programa e vira parte do comando enviado ao banco de dados, em vez de ser só um valor."
+    },
+    {
+      "termo": "aspas",
+      "definicao": "Os sinais que cercam um texto dentro de um comando. Quem digita uma aspa a mais consegue fechar o texto antes da hora."
+    },
+    {
+      "termo": "lista permitida",
+      "definicao": "Uma lista curta de opções aceitas. Tudo o que não está nela é recusado ou trocado por uma opção padrão."
+    },
+    {
+      "termo": "SQL",
+      "definicao": "A linguagem dos pedidos ao banco de dados, como 'me traga os pedidos deste cliente'."
+    }
+  ]
+}

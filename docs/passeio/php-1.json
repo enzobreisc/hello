@@ -1,0 +1,70 @@
+{
+  "id": "php-1",
+  "titulo": "Cumprimentar quem preencheu o formulário",
+  "em_uma_frase": "A página cumprimenta quem enviou o nome, avisa se vier vazio e nunca deixa o nome virar código.",
+  "codigo": "<?php\n  $nome = isset($HTTP_POST_VARS['nome']) ? trim($HTTP_POST_VARS['nome']) : '';\n  /* Corta em 50 caracteres ANTES de escrever (um nome de 5.000 letras não pode inchar a página). */\n  if (strlen($nome) > 50) {\n    $nome = substr($nome, 0, 50);\n  }\n  /* htmlspecialchars troca < > & \" ' por códigos (&lt; &gt;...). O 3º argumento diz que o texto é ISO-8859-1,\n     o conjunto de caracteres da página; sem ele, nomes com acento podem sumir. */\n  $seguro = htmlspecialchars($nome, ENT_QUOTES, 'ISO-8859-1');\n\n  if (isset($HTTP_POST_VARS['nome'])) {\n    if ($nome == '') {\n      echo '<p>Escreva o seu nome.</p>';\n    } else {\n      echo \"<h1>hello, $seguro</h1>\";\n    }\n  }\n?>\n<form action=\"hello.php\" method=\"post\">\n  <!-- O nome volta para dentro do campo: o atributo value=\"...\" também é lugar de XSS, por isso usa $seguro. -->\n  Nome: <input name=\"nome\" value=\"<?php echo $seguro; ?>\">\n  <input type=\"submit\" value=\"Enviar\">\n</form>\n",
+  "blocos": [
+    {
+      "linhas": [
+        1,
+        2
+      ],
+      "titulo": "Pegar o nome que chegou",
+      "explica": "Quando alguém aperta Enviar, o PHP guarda o que foi digitado numa gaveta chamada $HTTP_POST_VARS. Aqui ele só pega o nome se o campo veio de fato, e apara os espaços das pontas. Sem isso, um campo faltando faria a página mostrar um aviso de erro."
+    },
+    {
+      "linhas": [
+        3,
+        6
+      ],
+      "titulo": "Limitar o tamanho",
+      "explica": "Se o nome tiver mais de 50 letras, o programa guarda só as 50 primeiras, como uma etiqueta de caixa que só comporta tantas letras. Sem esse limite, alguém poderia colar um texto enorme e esticar a página toda."
+    },
+    {
+      "linhas": [
+        7,
+        10
+      ],
+      "titulo": "Tornar o nome inofensivo",
+      "explica": "O htmlspecialchars troca sinais como < e > por versões que o navegador mostra como texto comum. Sem isso, quem digitasse uma etiqueta no campo mudaria a página para todo mundo. O nome limpo fica guardado em $seguro."
+    },
+    {
+      "linhas": [
+        11,
+        17
+      ],
+      "titulo": "Escolher o que mostrar",
+      "explica": "Se alguém enviou o formulário, o programa decide: nome vazio gera o pedido 'Escreva o seu nome.', e nome preenchido gera o cumprimento. Na primeira visita, ninguém enviou nada, então nenhuma das duas mensagens aparece."
+    },
+    {
+      "linhas": [
+        18,
+        24
+      ],
+      "titulo": "O formulário",
+      "explica": "Esta parte é a página de entrada: o campo para digitar o nome e o botão Enviar. O nome já limpo volta para dentro do campo, e por isso também precisa passar pela limpeza, já que uma aspa digitada ali poderia quebrar o campo."
+    }
+  ],
+  "executar": {
+    "saida": "Depois de enviar o nome Ana, a página mostra o título 'hello, Ana' e, logo abaixo, o formulário de novo com o campo preenchido com Ana. Se o campo fosse enviado vazio, apareceria 'Escreva o seu nome.'.",
+    "o_que_mudou": "A página responde a quem a visita, e o que a pessoa digita aparece só como texto."
+  },
+  "glossario": [
+    {
+      "termo": "formulário",
+      "definicao": "A parte da página com campos para digitar e um botão de enviar, como uma ficha de papel que a pessoa preenche."
+    },
+    {
+      "termo": "POST",
+      "definicao": "Um dos modos de mandar o formulário: os dados vão escondidos dentro do pedido, em vez de aparecerem no endereço da página."
+    },
+    {
+      "termo": "HTML",
+      "definicao": "A linguagem das páginas da internet. Usa etiquetas entre < e > para dizer como cada trecho deve aparecer."
+    },
+    {
+      "termo": "etiqueta HTML",
+      "definicao": "Um trecho como <b> ou <script>. Se alguém digita uma no campo e o site a obedece, essa pessoa passa a controlar a página."
+    }
+  ]
+}

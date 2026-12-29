@@ -1,0 +1,78 @@
+{
+  "id": "php-3",
+  "titulo": "Livro de visitas sem recado perigoso",
+  "em_uma_frase": "O programa grava os recados com cuidado e os mostra de 10 em 10 como texto, sem deixar nenhum virar código.",
+  "codigo": "<?php\n\n  /* 'pagina' pode vir como lixo (\"abc\"), negativo ou enorme. (int) vira número: \"abc\" vira 0, e abaixo de 1 vira 1. */\n  $pagina = isset($HTTP_GET_VARS['pagina']) ? (int)$HTTP_GET_VARS['pagina'] : 1;\n  if ($pagina < 1) $pagina = 1;\n  $ini = ($pagina - 1) * 10;             /* quantos recados pular: página 3 pula 20 */\n\n  /* Chegou um recado novo por POST? */\n  if (isset($HTTP_POST_VARS['nome']) && isset($HTTP_POST_VARS['recado'])) {\n    $n = trim($HTTP_POST_VARS['nome']);\n    $m = substr(trim($HTTP_POST_VARS['recado']), 0, 500);       /* no máximo 500 caracteres */\n    if ($n == '' || $m == '') {\n      echo '<p>Preencha o nome e o recado.</p>';\n    } else {\n      /* mysql_escape_string põe uma barra antes de aspas e barras: o texto vira só um VALOR dentro das aspas,\n         e nunca consegue fechá-las para escrever um comando novo. */\n      mysql_query(\"INSERT INTO visitas (nome, recado) VALUES ('\" .\n        mysql_escape_string($n) . \"', '\" . mysql_escape_string($m) . \"')\");\n    }\n  }\n\n  /* LIMIT pula,quantos: só 10 recados por página. $ini é um número calculado por nós (seguro). */\n  $r = mysql_query(\"SELECT nome, recado FROM visitas ORDER BY id DESC LIMIT $ini, 10\");\n  $achou = 0;\n  while ($v = mysql_fetch_array($r)) {\n    $achou = 1;\n    $nome   = htmlspecialchars($v['nome'], ENT_QUOTES, 'ISO-8859-1');\n    $recado = nl2br(htmlspecialchars($v['recado'], ENT_QUOTES, 'ISO-8859-1'));\n    echo \"<b>$nome</b><br>$recado<hr>\";\n  }\n  if (!$achou) {\n    echo $pagina > 1 ? '<p>Página inexistente.</p>' : '<p>Ninguém escreveu ainda.</p>';\n  }\n?>\n",
+  "blocos": [
+    {
+      "linhas": [
+        1,
+        7
+      ],
+      "titulo": "Descobrir qual página mostrar",
+      "explica": "O endereço pode trazer um número de página, mas pode vir lixo, texto ou número negativo. O programa o transforma em número, nunca deixa ficar abaixo de 1 e calcula quantos recados pular. A página 3, por exemplo, pula 20."
+    },
+    {
+      "linhas": [
+        8,
+        21
+      ],
+      "titulo": "Guardar um recado novo",
+      "explica": "Se chegou nome e recado, o programa apara os espaços, corta o recado em 500 letras e recusa campos vazios. Para gravar, o mysql_escape_string coloca barras antes das aspas, e assim o texto não consegue fechar o comando do banco."
+    },
+    {
+      "linhas": [
+        22,
+        23
+      ],
+      "titulo": "Pedir os 10 recados mais novos",
+      "explica": "O programa pede ao banco os recados do mais novo para o mais velho, pulando os das páginas anteriores e trazendo no máximo 10. O número de pulos foi calculado pelo próprio programa, então é seguro colocá-lo no comando."
+    },
+    {
+      "linhas": [
+        24,
+        26
+      ],
+      "titulo": "Percorrer um recado por vez",
+      "explica": "O laço pega uma linha do resultado de cada vez, como folhear as folhas de um caderno. A variável $achou vira 1 na primeira volta, e assim o programa sabe, depois, se havia algum recado para mostrar."
+    },
+    {
+      "linhas": [
+        27,
+        30
+      ],
+      "titulo": "Mostrar como texto, nunca como código",
+      "explica": "Nome e recado passam pelo htmlspecialchars, que desarma as etiquetas, e depois pelo nl2br, que troca as quebras de linha por <br />. Sem isso, um recado com a etiqueta script trocaria a página de todos os visitantes."
+    },
+    {
+      "linhas": [
+        31,
+        35
+      ],
+      "titulo": "Quando não há nada",
+      "explica": "Se nenhum recado apareceu, o programa avisa, e a tela nunca fica em branco sem explicação. Na primeira página o aviso é 'Ninguém escreveu ainda.', e numa página adiante é 'Página inexistente.'"
+    }
+  ],
+  "executar": {
+    "saida": "A página lista os recados, cada um com o nome em negrito: Bia, xX_zoeiro_Xx e Caio. O recado do xX_zoeiro_Xx aparece escrito na tela, com a etiqueta script visível como texto, e não executa. Sem recados, aparece 'Ninguém escreveu ainda.'.",
+    "o_que_mudou": "O livro de visitas mostra qualquer recado, até um malicioso, como simples texto, e a página continua sendo a do site."
+  },
+  "glossario": [
+    {
+      "termo": "banco de dados",
+      "definicao": "Um grande arquivo organizado, como um armário de fichas, onde o site guarda recados, pedidos e cadastros."
+    },
+    {
+      "termo": "SQL",
+      "definicao": "A linguagem em que se escrevem os pedidos ao banco de dados, como 'me traga os 10 recados mais novos'."
+    },
+    {
+      "termo": "laço",
+      "definicao": "Um trecho que se repete até acabar o trabalho. Aqui, ele repete uma volta para cada recado."
+    },
+    {
+      "termo": "script",
+      "definicao": "Um pedaço de código que o navegador executa. Se estiver dentro de um recado e for obedecido, o autor do recado passa a mandar na página."
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "id": "php-2",
+  "titulo": "Entrar com login e senha",
+  "em_uma_frase": "O programa confere login e senha sem nunca guardar a senha escrita, bloqueia quem erra demais e deixa sair.",
+  "codigo": "<?php\n  session_start();\n\n  $login = isset($HTTP_POST_VARS['login']) ? trim($HTTP_POST_VARS['login']) : '';\n  $senha = isset($HTTP_POST_VARS['senha']) ? $HTTP_POST_VARS['senha'] : '';\n\n  /* falhas_recentes($login) conta as falhas dos últimos 15 minutos. Com 5 ou mais, nem olha a senha. */\n  if (falhas_recentes($login) >= 5) {\n    echo '<p>Muitas tentativas. Tente em 15 minutos.</p>';\n    exit;\n  }\n\n  $u = buscar_usuario($login);\n  /* crypt sempre gasta o mesmo tempo, mesmo com login inexistente: usamos um hash falso para não dar pista pelo tempo. */\n  $hash = ($u && $u['hash'] != '') ? $u['hash'] : '$1$falso$0000000000000000000000';\n\n  if ($u && $u['hash'] != '' && $senha != '' && crypt($senha, $hash) === $hash) {\n    limpar_falhas($login);               /* entrou: zera a contagem de falhas */\n    $id = $u['id'];\n    session_register('id');\n    header('Location: painel.php');\n    exit;\n  }\n  registrar_falha($login);               /* errou: soma uma falha para este login */\n  echo '<p>Login ou senha errados.</p>';\n?>\n\n// sair.php\n<?php\n  /* Apaga a sessão inteira e volta para a página inicial. */\n  session_start();\n  session_unset();                       /* esquece as variáveis da sessão */\n  session_destroy();                     /* destrói a ficha */\n  header('Location: hello.php');\n?>\n",
+  "blocos": [
+    {
+      "linhas": [
+        1,
+        6
+      ],
+      "titulo": "Começar a conversa e ler os campos",
+      "explica": "session_start abre a sessão, uma ficha que o servidor guarda sobre quem está visitando. Depois o programa lê o login e a senha enviados, e usa texto vazio se algum não vier, para não dar erro."
+    },
+    {
+      "linhas": [
+        7,
+        12
+      ],
+      "titulo": "Barrar quem erra demais",
+      "explica": "O programa conta quantas vezes esse login errou nos últimos 15 minutos. Com 5 erros, ele nem olha a senha e manda esperar. É como um cofre que trava depois de várias tentativas, mesmo para quem acerta a senha."
+    },
+    {
+      "linhas": [
+        13,
+        16
+      ],
+      "titulo": "Procurar a pessoa e o hash",
+      "explica": "O programa busca o cadastro do login. O banco guarda um hash, a senha embaralhada. Se o login não existe, usa um hash de mentira, para a conta durar o mesmo tempo e ninguém descobrir pela demora quais logins existem."
+    },
+    {
+      "linhas": [
+        17,
+        23
+      ],
+      "titulo": "Conferir a senha e deixar entrar",
+      "explica": "O crypt embaralha a senha digitada do mesmo jeito que o cadastro e compara com o hash guardado. Se bater, zera as falhas, guarda o id na sessão e leva ao painel. Ninguém precisa ver a senha de verdade."
+    },
+    {
+      "linhas": [
+        24,
+        27
+      ],
+      "titulo": "Errou: anotar e responder igual",
+      "explica": "Quem chega aqui não entrou. O programa soma uma falha para esse login e mostra sempre a mesma frase, seja login inexistente ou senha errada, para o desconhecido não saber qual dos dois falhou."
+    },
+    {
+      "linhas": [
+        28,
+        36
+      ],
+      "titulo": "Sair de verdade",
+      "explica": "Este é o arquivo sair.php. Ele apaga tudo o que a sessão lembrava e destrói a ficha, depois volta para a página inicial. Só limpar seria pouco: sem destruir, a ficha antiga continuaria no servidor."
+    }
+  ],
+  "executar": {
+    "saida": "Com login ana e a senha certa, o navegador vai para o painel, que mostra 'Você entrou como ana.'. Com senha errada, login inexistente ou campos vazios, aparece sempre 'Login ou senha errados.'. Depois de 5 erros, aparece 'Muitas tentativas. Tente em 15 minutos.'.",
+    "o_que_mudou": "A área restrita da transportadora só abre para quem prova quem é, e a senha nunca fica legível no banco."
+  },
+  "glossario": [
+    {
+      "termo": "sessão",
+      "definicao": "Uma ficha que o servidor guarda sobre cada visitante, para lembrar de quem é quem entre uma página e outra."
+    },
+    {
+      "termo": "hash",
+      "definicao": "A senha depois de embaralhada por uma conta de mão única. Dá para refazer a conta e comparar, mas não dá para desfazer e descobrir a senha."
+    },
+    {
+      "termo": "crypt",
+      "definicao": "A função do PHP que embaralha a senha. Era o jeito comum de guardar senhas no ano 2000."
+    },
+    {
+      "termo": "login",
+      "definicao": "O nome que a pessoa usa para se identificar, como o número de uma conta em banco."
+    }
+  ]
+}

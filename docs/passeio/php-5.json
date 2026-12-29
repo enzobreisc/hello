@@ -1,0 +1,98 @@
+{
+  "id": "php-5",
+  "titulo": "Portal do cliente: tudo numa página só",
+  "em_uma_frase": "Uma única página reúne cadastro, login, pedidos, livro de visitas e saída, cada uma com suas proteções.",
+  "codigo": "<?php\n  session_start();\n  /* A página de 2000 diz em que alfabeto está escrita: sem isso, \"Você\" vira lixo. */\n  header('Content-Type: text/html; charset=ISO-8859-1');\n\n  /* esc: tudo que veio de fora e vai para a tela passa por aqui (evita XSS). */\n  function esc($t) { return htmlspecialchars($t, ENT_QUOTES, 'ISO-8859-1'); }\n  /* campo: lê um campo SE existir (sem aviso) e corta os espaços das pontas. */\n  function campo($v, $k) { return isset($v[$k]) ? trim($v[$k]) : ''; }\n  /* exigir_login: quem não entrou é mandado para a tela de login, e a página para ali. */\n  function exigir_login() {\n    global $id;\n    if (!isset($id) || !$id) {\n      header('Location: hello.php?acao=entrar');\n      exit;\n    }\n  }\n\n  $acao = campo($HTTP_GET_VARS, 'acao');\n\n  if ($acao == '') {\n    /* cadastro: nome com no máximo 50 letras, sempre escapado */\n    $nome = substr(campo($HTTP_POST_VARS, 'nome'), 0, 50);\n    if (isset($HTTP_POST_VARS['nome'])) {\n      echo $nome == '' ? '<p>Escreva o seu nome.</p>' : '<h1>hello, ' . esc($nome) . '</h1>';\n    }\n    echo '<form method=\"post\"><input name=\"nome\" value=\"' . esc($nome) . '\"><input type=\"submit\"></form>';\n\n  } else if ($acao == 'entrar') {\n    $login = campo($HTTP_POST_VARS, 'login');\n    $senha = isset($HTTP_POST_VARS['senha']) ? $HTTP_POST_VARS['senha'] : '';\n    /* depois de 5 falhas em 15 minutos, nem confere a senha */\n    if (falhas_recentes($login) >= 5) {\n      echo '<p>Muitas tentativas. Tente em 15 minutos.</p>';\n      exit;\n    }\n    $u = buscar_usuario($login);\n    /* hash falso: se o login não existe, a conta de crypt é feita do mesmo jeito (mesmo tempo, mesma resposta) */\n    $hash = ($u && $u['hash'] != '') ? $u['hash'] : '$1$falso$0000000000000000000000';\n    if ($u && $u['hash'] != '' && $senha != '' && crypt($senha, $hash) === $hash) {\n      limpar_falhas($login);\n      $id = $u['id'];\n      $usuario = $u['login'];\n      session_register('id');          /* a sessão lembra quem entrou */\n      session_register('usuario');\n      header('Location: hello.php?acao=painel');\n      exit;\n    }\n    registrar_falha($login);\n    echo '<p>Login ou senha errados.</p>';   /* a mesma frase para qualquer erro */\n\n  } else if ($acao == 'painel') {\n    exigir_login();\n    echo '<h1>Painel</h1><p>Você entrou como ' . esc($usuario) . '.</p>';\n\n  } else if ($acao == 'pedidos') {\n    exigir_login();\n    /* O dono dos pedidos é o $id da SESSÃO, nunca um campo do formulário. (int) garante que é número. */\n    $r = @mysql_query(\"SELECT numero, total FROM pedidos WHERE cliente_id = \" . (int)$id);\n    if (!$r) { echo '<p>Não foi possível buscar agora.</p>'; exit; }\n    $achou = 0;\n    while ($p = mysql_fetch_array($r)) {\n      $achou = 1;\n      echo 'Pedido ' . (int)$p['numero'] . ': R$ ' . esc($p['total']) . '<br>';\n    }\n    if (!$achou) echo '<p>Nenhum pedido encontrado.</p>';\n\n  } else if ($acao == 'livro') {\n    if (isset($HTTP_POST_VARS['recado'])) {\n      exigir_login();                   /* escrever exige login */\n      $m = substr(campo($HTTP_POST_VARS, 'recado'), 0, 500);\n      if ($m == '') {\n        echo '<p>Preencha o recado.</p>';\n      } else {\n        /* o autor é $usuario (da sessão); o campo 'nome' do formulário é ignorado */\n        mysql_query(\"INSERT INTO visitas (nome, recado) VALUES ('\" .\n          mysql_escape_string($usuario) . \"', '\" . mysql_escape_string($m) . \"')\");\n      }\n    }\n    $r = mysql_query('SELECT nome, recado FROM visitas ORDER BY id DESC LIMIT 10');\n    $achou = 0;\n    while ($v = mysql_fetch_array($r)) {\n      $achou = 1;\n      echo '<b>' . esc($v['nome']) . '</b><br>' . nl2br(esc($v['recado'])) . '<hr>';\n    }\n    if (!$achou) echo '<p>Ninguém escreveu ainda.</p>';\n\n  } else if ($acao == 'sair') {\n    session_unset();                    /* esquece as variáveis da sessão */\n    session_destroy();                  /* apaga a sessão: o cookie velho não vale mais */\n    header('Location: hello.php');\n    exit;\n\n  } else {\n    header('HTTP/1.0 404 Not Found');\n    echo '<p>Página não encontrada.</p>';\n  }\n?>\n",
+  "blocos": [
+    {
+      "linhas": [
+        1,
+        5
+      ],
+      "titulo": "Abrir a sessão e fixar o alfabeto",
+      "explica": "O portal começa com session_start, que abre a ficha do visitante. Depois avisa ao navegador que a página usa o alfabeto ISO-8859-1, o dos acentos de 2000, para que 'Você' não vire sinais estranhos na tela."
+    },
+    {
+      "linhas": [
+        6,
+        18
+      ],
+      "titulo": "Três ajudantes reaproveitados",
+      "explica": "Três ajudantes escritos uma vez e usados em todas as páginas: esc desarma textos perigosos (tarefa 3), campo lê um campo só se existir e apara espaços (tarefas 1 e 2), e exigir_login manda para a entrada quem não entrou."
+    },
+    {
+      "linhas": [
+        19,
+        28
+      ],
+      "titulo": "Cadastro: a tarefa 1",
+      "explica": "O endereço traz ?acao=, e o programa escolhe a página por ele. Sem ação, é o cadastro da tarefa 1: nome cortado em 50 letras, aviso se estiver vazio, cumprimento com o nome já limpo e o formulário de volta."
+    },
+    {
+      "linhas": [
+        29,
+        51
+      ],
+      "titulo": "Entrar: a tarefa 2",
+      "explica": "É o login da tarefa 2: bloqueia após 5 falhas, usa hash falso para login inexistente, compara com crypt, e responde sempre igual se der errado. Guarda na sessão o id e o nome de quem entrou, e depois segue para o painel."
+    },
+    {
+      "linhas": [
+        52,
+        55
+      ],
+      "titulo": "Painel: só para quem entrou",
+      "explica": "Antes de mostrar qualquer coisa, exigir_login confere a sessão. Quem não entrou é mandado para a tela de entrada. Quem entrou vê 'Você entrou como' seguido do seu nome, já limpo pelo esc."
+    },
+    {
+      "linhas": [
+        56,
+        67
+      ],
+      "titulo": "Pedidos: a tarefa 4 e o dono certo",
+      "explica": "Os pedidos são buscados com o id guardado na sessão, e não por um campo que o navegador mande, pois qualquer um poderia trocar esse campo. O (int) e a mensagem genérica de erro vêm da tarefa 4."
+    },
+    {
+      "linhas": [
+        68,
+        87
+      ],
+      "titulo": "Livro: a tarefa 3 com autor fixo",
+      "explica": "Mostra os 10 recados mais novos, limpos com esc e nl2br, como na tarefa 3. Para gravar um recado, é preciso estar logado, e o autor é sempre o nome guardado na sessão, nunca um nome digitado no formulário."
+    },
+    {
+      "linhas": [
+        88,
+        99
+      ],
+      "titulo": "Sair e rota desconhecida",
+      "explica": "Sair apaga a sessão, como no sair.php da tarefa 2, e volta ao início. Qualquer outra ação cai no último caso: a resposta é 404, o código que a internet usa para 'página não encontrada', com a mensagem correspondente."
+    }
+  ],
+  "executar": {
+    "saida": "Em ?acao=pedidos, quem entrou como Ana vê só os pedidos dela, no formato 'Pedido 101: R$ 80,00' e 'Pedido 105: R$ 15,00', sem importar o que o navegador mande. Quem não entrou é levado a ?acao=entrar, e uma ação desconhecida responde 404 com 'Página não encontrada.'.",
+    "o_que_mudou": "O portal do cliente funciona inteiro numa só página, e cada visitante enxerga apenas o que é dele."
+  },
+  "glossario": [
+    {
+      "termo": "autorização",
+      "definicao": "Decidir o que cada pessoa pode ver depois de entrar. Entrar prova quem você é, mas não libera tudo."
+    },
+    {
+      "termo": "sessão",
+      "definicao": "A ficha que o servidor guarda sobre cada visitante, para lembrar quem entrou entre uma página e outra."
+    },
+    {
+      "termo": "404",
+      "definicao": "O número que a internet usa para dizer 'esta página não existe'."
+    },
+    {
+      "termo": "função",
+      "definicao": "Um trecho de programa com nome próprio, escrito uma vez e chamado em vários lugares, como uma receita que se repete."
+    },
+    {
+      "termo": "charset",
+      "definicao": "O alfabeto de uma página. Diz ao navegador como ler as letras com acento."
+    }
+  ]
+}
