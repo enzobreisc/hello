@@ -1,0 +1,98 @@
+{
+  "id": "asm-5",
+  "titulo": "O relatório de fechamento do festival",
+  "em_uma_frase": "Junta as rotinas das quatro tarefas anteriores para escrever o título, o total de vendas e o número de ordens de palco.",
+  "codigo": "DADOS   SEGMENT                    ; abre o bloco de dados\nVENDAS  DW   12000, 15000, 9000, 18000, 11000 ; vendas de cada noite (16 bits cada)\nNV      EQU  ($-VENDAS)/2          ; NV = quantas noites\nTITULO  DB   '58 OIR NI KCOR'      ; o título, escrito ao contrário\nNT      EQU  $-TITULO              ; NT = tamanho do título\nNBANDAS DW   5                     ; quantas bandas (queremos NBANDAS!)\nROT1    DB   'TOTAL: '             ; rótulo da segunda linha\nNR1     EQU  $-ROT1                ; tamanho de ROT1\nROT2    DB   'ORDENS: '            ; rótulo da terceira linha\nNR2     EQU  $-ROT2                ; tamanho de ROT2\nROTE    DB   'ERRO'                ; texto mostrado quando o fatorial não cabe\nNE      EQU  $-ROTE                ; tamanho de ROTE\nDADOS   ENDS                       ; fecha o bloco de dados\nCODIGO  SEGMENT                    ; abre o bloco do programa\n        ASSUME CS:CODIGO, DS:DADOS ; avisa o montador quem é código e quem é dado\nSOMA    PROC NEAR                  ; SI = lista, CX = quantos; devolve a soma em AX (trava em 65.535)\n        XOR  AX, AX                ; total começa em 0\n        JCXZ SFIM                  ; lista vazia: nada a somar\n        PUSH SI                    ; guarda SI do chamador\n        PUSH CX                    ; guarda CX do chamador\nSLACO:  ADD  AX, [SI]              ; soma o número da vez (CF acende se passar de 65.535)\n        JC   SSAT                  ; estourou: vai travar o total\n        ADD  SI, 2                 ; próximo número\n        LOOP SLACO                 ; repete CX vezes\n        JMP  SSAI                  ; terminou sem estourar\nSSAT:   MOV  AX, 0FFFFH            ; trava o total em 65.535\nSSAI:   POP  CX                    ; devolve CX\n        POP  SI                    ; devolve SI\nSFIM:   RET                        ; volta com o total em AX\nSOMA    ENDP                       ; fim de SOMA\nINVERTE PROC NEAR                  ; SI = início do texto, CX = tamanho; preserva SI, DI, CX e AX\n        JCXZ IFIM                  ; texto vazio: nada a trocar\n        PUSH SI                    ; guarda SI\n        PUSH DI                    ; guarda DI\n        PUSH CX                    ; guarda CX\n        PUSH AX                    ; guarda AX (a troca usa AL)\n        MOV  DI, SI                ; DI começa em SI...\n        ADD  DI, CX                ; ...anda CX bytes...\n        DEC  DI                    ; ...e recua 1: última letra\nITROCA: CMP  SI, DI                ; frente contra fundo\n        JAE  ISAI                  ; se SI >= DI, acabou\n        MOV  AL, [SI]              ; AL = letra da frente\n        XCHG AL, [DI]              ; troca com a do fundo\n        MOV  [SI], AL              ; a do fundo vai para a frente\n        INC  SI                    ; frente anda\n        DEC  DI                    ; fundo anda\n        JMP  ITROCA                ; repete\nISAI:   POP  AX                    ; devolve AX\n        POP  CX                    ; devolve CX\n        POP  DI                    ; devolve DI\n        POP  SI                    ; devolve SI\nIFIM:   RET                        ; volta\nINVERTE ENDP                       ; fim de INVERTE\nESCREVE PROC NEAR                  ; SI = início do texto, CX = tamanho; preserva SI, CX, AX e DX\n        JCXZ EFIM                  ; texto vazio: nada a escrever\n        PUSH SI                    ; guarda SI\n        PUSH CX                    ; guarda CX\n        PUSH AX                    ; guarda AX\n        PUSH DX                    ; guarda DX\nELE:    MOV  DL, [SI]              ; DL = a letra da vez\n        MOV  AH, 2                 ; função 2: escrever DL\n        INT  21H                   ; escreve\n        INC  SI                    ; próxima letra\n        LOOP ELE                   ; repete CX vezes\n        POP  DX                    ; devolve DX\n        POP  AX                    ; devolve AX\n        POP  CX                    ; devolve CX\n        POP  SI                    ; devolve SI\nEFIM:   RET                        ; volta\nESCREVE ENDP                       ; fim de ESCREVE\nNL      PROC NEAR                  ; pula a linha (CR LF), sem estragar AX e DX do chamador\n        PUSH AX                    ; guarda AX\n        PUSH DX                    ; guarda DX\n        MOV  DL, 13                ; 13 = CR\n        MOV  AH, 2                 ; função 2: escrever DL\n        INT  21H                   ; escreve o CR\n        MOV  DL, 10                ; 10 = LF\n        INT  21H                   ; escreve o LF\n        POP  DX                    ; devolve DX\n        POP  AX                    ; devolve AX\n        RET                        ; volta\nNL      ENDP                       ; fim de NL\nIMPDEC  PROC NEAR                  ; escreve AX em decimal\n        PUSH BX                    ; guarda BX do chamador (IMPDEC vai usá-lo)\n        PUSH CX                    ; guarda CX do chamador\n        MOV  BX, 10                ; BX = divisor\n        XOR  CX, CX                ; CX conta algarismos\nDIVIDE: XOR  DX, DX                ; zera DX para o DIV\n        DIV  BX                    ; AX = quociente, DX = resto\n        PUSH DX                    ; guarda o resto\n        INC  CX                    ; conta o algarismo\n        OR   AX, AX                ; acabou?\n        JNZ  DIVIDE                ; não: repete\nMOSTRA: POP  DX                    ; tira o algarismo da frente\n        ADD  DL, '0'               ; vira caractere\n        MOV  AH, 2                 ; função 2: escrever DL\n        INT  21H                   ; escreve\n        LOOP MOSTRA                ; repete CX vezes\n        POP  CX                    ; devolve CX\n        POP  BX                    ; devolve BX\n        RET                        ; volta\nIMPDEC  ENDP                       ; fim de IMPDEC\nFAT     PROC NEAR                  ; rotina recursiva (entra N em AX, sai N! em AX)\n        CMP  AX, 1                 ; N é 1 ou menor? (0! e 1! valem 1)\n        JBE  BASE                  ; sim: é o caso mais simples, pula para BASE\n        PUSH AX                    ; não: guarda N na pilha (a chamada seguinte vai mexer em AX)\n        DEC  AX                    ; AX = N - 1\n        CALL FAT                   ; a rotina chama a si mesma: AX volta com (N-1)!\n        POP  BX                    ; BX = o N que estava guardado\n        MUL  BX                    ; DX:AX = AX x BX, ou seja, (N-1)! x N = N!\n        RET                        ; volta para quem chamou\nBASE:   MOV  AX, 1                 ; caso simples: o resultado é 1\n        RET                        ; volta para quem chamou\nFAT     ENDP                       ; fim da rotina\nFATORIAL PROC NEAR                 ; entra N em AX; sai N! em AX (ou AX=0 e DX=FFFF se N > 8)\n        PUSH BX                    ; guarda BX (FAT usa BX)\n        CMP  AX, 8                 ; 9! já não cabe em 16 bits\n        JA   FERRO                 ; maior que 8: nem tenta\n        XOR  DX, DX                ; sucesso: DX = 0\n        CALL FAT                   ; calcula\n        JMP  FSAI                  ; pula a marca de erro\nFERRO:  XOR  AX, AX                ; erro: AX = 0...\n        MOV  DX, 0FFFFH            ; ...e DX = FFFF é a marca de erro\nFSAI:   POP  BX                    ; devolve BX\n        RET                        ; volta\nFATORIAL ENDP                      ; fim de FATORIAL\nINICIO: MOV  AX, DADOS             ; AX recebe o endereço do bloco de dados...\n        MOV  DS, AX                ; ...e DS aponta para ele\n        MOV  SI, OFFSET TITULO     ; SI = início do título\n        MOV  CX, NT                ; CX = tamanho do título\n        CALL INVERTE               ; desvira o título: 'ROCK IN RIO 85'\n        CALL ESCREVE               ; escreve o título\n        CALL NL                    ; fim da primeira linha\n        MOV  SI, OFFSET ROT1       ; SI = 'TOTAL: '\n        MOV  CX, NR1               ; CX = tamanho\n        CALL ESCREVE               ; escreve o rótulo\n        MOV  SI, OFFSET VENDAS     ; SI = lista de vendas\n        MOV  CX, NV                ; CX = quantas noites\n        CALL SOMA                  ; AX = total\n        CALL IMPDEC                ; escreve o total em decimal\n        CALL NL                    ; fim da segunda linha\n        MOV  SI, OFFSET ROT2       ; SI = 'ORDENS: '\n        MOV  CX, NR2               ; CX = tamanho\n        CALL ESCREVE               ; escreve o rótulo\n        MOV  AX, NBANDAS           ; AX = quantas bandas\n        CALL FATORIAL              ; AX = NBANDAS! (DX = FFFF se NBANDAS > 8)\n        CMP  DX, 0FFFFH            ; veio a marca de erro?\n        JE   ERRO                  ; sim: escreve ERRO no lugar do número\n        CALL IMPDEC                ; não: escreve o número\n        JMP  FINAL                 ; pula o bloco de erro\nERRO:   MOV  SI, OFFSET ROTE       ; SI = 'ERRO'\n        MOV  CX, NE                ; CX = tamanho\n        CALL ESCREVE               ; escreve ERRO\nFINAL:  CALL NL                    ; fim da terceira linha\n        MOV  AH, 4CH               ; função 4CH = encerrar\n        INT  21H                   ; executa\nCODIGO  ENDS                       ; fecha o bloco do programa\n        END  INICIO                ; o programa começa em INICIO",
+  "blocos": [
+    {
+      "linhas": [
+        1,
+        15
+      ],
+      "titulo": "Os dados do relatório",
+      "explica": "As vendas das cinco noites, o título gravado ao contrário, o número de bandas (5) e os textos 'TOTAL: ', 'ORDENS: ' e 'ERRO'. As linhas EQU deixam o programa contar o tamanho de cada texto sozinho."
+    },
+    {
+      "linhas": [
+        16,
+        30
+      ],
+      "titulo": "SOMA: vem da tarefa 1",
+      "explica": "Soma a lista de vendas, como na tarefa 1: total em zero, sai logo se a lista é vazia, e trava em 65.535 se a soma passar do que cabe. Agora guarda SI e CX antes e devolve depois, para não atrapalhar quem chamou."
+    },
+    {
+      "linhas": [
+        31,
+        53
+      ],
+      "titulo": "INVERTE: vem da tarefa 2",
+      "explica": "Inverte o título no próprio lugar, trocando a primeira letra com a última e se aproximando. Guarda e devolve SI, DI, CX e AX, para o resto do programa não notar que a rotina passou por ali."
+    },
+    {
+      "linhas": [
+        54,
+        82
+      ],
+      "titulo": "ESCREVE e NL: as mãos do relatório",
+      "explica": "ESCREVE mostra um texto letra por letra, como o IMPRIME da tarefa 2. NL escreve CR e LF para pular a linha. As duas devolvem os registradores como os encontraram."
+    },
+    {
+      "linhas": [
+        83,
+        102
+      ],
+      "titulo": "IMPDEC: vem da tarefa 3",
+      "explica": "Escreve um número em decimal: divide por 10, guarda os restos na pilha e os desempilha do primeiro algarismo ao último. Guarda e devolve BX e CX para o chamador."
+    },
+    {
+      "linhas": [
+        103,
+        126
+      ],
+      "titulo": "FAT e FATORIAL: vêm da tarefa 4",
+      "explica": "FAT é a rotina recursiva da tarefa 4. FATORIAL a embrulha: guarda BX, recusa números acima de 8 (devolvendo DX = FFFF) e, nos outros casos, zera DX e chama FAT."
+    },
+    {
+      "linhas": [
+        127,
+        141
+      ],
+      "titulo": "Linhas 1 e 2: título e total",
+      "explica": "O INICIO é o roteiro. Inverte o título (vira 'ROCK IN RIO 85'), escreve e pula a linha. Depois escreve 'TOTAL: ', soma as vendas das noites (65.000), escreve o resultado e pula a linha."
+    },
+    {
+      "linhas": [
+        142,
+        158
+      ],
+      "titulo": "Linha 3: ordens, ou ERRO",
+      "explica": "Escreve 'ORDENS: ' e calcula o fatorial do número de bandas. Se veio a marca de erro, escreve ERRO; senão, escreve o número (120). Pula a linha e pede ao DOS que encerre."
+    }
+  ],
+  "executar": {
+    "saida": "A>MASM HELLO;\nA>LINK HELLO;\nA>HELLO\nROCK IN RIO 85\nTOTAL: 65000\nORDENS: 120\nA>_",
+    "o_que_mudou": "A tela mostra o relatório completo em três linhas: o título desvirado, o total de 65000 ingressos e as 120 ordens possíveis de palco."
+  },
+  "glossario": [
+    {
+      "termo": "rotina",
+      "definicao": "Um trecho com nome, que o programa chama (CALL) e que depois devolve o controle (RET)."
+    },
+    {
+      "termo": "pilha",
+      "definicao": "Espaço da memória como uma pilha de pratos: o último valor guardado é o primeiro a sair. Serve para guardar e devolver os registradores."
+    },
+    {
+      "termo": "registrador",
+      "definicao": "Uma gaveta minúscula dentro do processador, que guarda um número por vez."
+    },
+    {
+      "termo": "recursão",
+      "definicao": "Quando uma rotina resolve um problema chamando a si mesma. FAT faz isso."
+    },
+    {
+      "termo": "fatorial",
+      "definicao": "5! = 5 x 4 x 3 x 2 x 1 = 120, o número de ordens em que cinco bandas podem se apresentar."
+    }
+  ]
+}

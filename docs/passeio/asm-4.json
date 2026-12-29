@@ -1,0 +1,90 @@
+{
+  "id": "asm-4",
+  "titulo": "Contar as ordens de palco das bandas",
+  "em_uma_frase": "Uma rotina que chama a si mesma calcula 5 x 4 x 3 x 2 x 1 = 120 e recusa números cujo resultado não caberia.",
+  "codigo": "DADOS   SEGMENT                    ; abre o bloco de dados\nN       DW   5                     ; o número cujo fatorial queremos (5! = 5x4x3x2x1 = 120)\nDADOS   ENDS                       ; fecha o bloco de dados\nCODIGO  SEGMENT                    ; abre o bloco do programa\n        ASSUME CS:CODIGO, DS:DADOS ; avisa o montador quem é código e quem é dado\nFAT     PROC NEAR                  ; rotina recursiva: entra com N em AX, sai com N! em AX\n        CMP  AX, 1                 ; N é 1 ou menor? (0! e 1! valem 1)\n        JBE  BASE                  ; sim: é o caso mais simples, pula para BASE\n        PUSH AX                    ; não: guarda N na pilha (a chamada seguinte vai mexer em AX)\n        DEC  AX                    ; AX = N - 1\n        CALL FAT                   ; a rotina chama a si mesma: AX volta com (N-1)!\n        POP  BX                    ; BX = o N que estava guardado\n        MUL  BX                    ; DX:AX = AX x BX, ou seja, (N-1)! x N = N!\n        RET                        ; volta para quem chamou\nBASE:   MOV  AX, 1                 ; caso simples: o resultado é 1\n        RET                        ; volta para quem chamou\nFAT     ENDP                       ; fim da rotina\nINICIO: MOV  AX, DADOS             ; AX recebe o endereço do bloco de dados...\n        MOV  DS, AX                ; ...e DS aponta para ele\n        MOV  AX, N                 ; AX = o número\n        CMP  AX, 8                 ; compara com 8: 9! já não cabe em 16 bits\n        JA   ERRO                  ; se for maior que 8 (sem sinal), nem chama FAT\n        XOR  DX, DX                ; sucesso: DX termina em 0\n        CALL FAT                   ; calcula\n        JMP  FIM                   ; pula o bloco de erro\nERRO:   XOR  AX, AX                ; erro: AX = 0...\n        MOV  DX, 0FFFFH            ; ...e DX = FFFF é a marca de erro\nFIM:    NOP                        ; fim do programa\nCODIGO  ENDS                       ; fecha o bloco do programa\n        END  INICIO                ; o programa começa em INICIO",
+  "blocos": [
+    {
+      "linhas": [
+        1,
+        5
+      ],
+      "titulo": "O número de bandas",
+      "explica": "Guarda N, que é 5: o número de bandas. O fatorial de 5 (escrito 5!) é 5 x 4 x 3 x 2 x 1, e conta de quantas ordens as bandas podiam subir ao palco. O resto abre o programa e avisa onde os dados estão."
+    },
+    {
+      "linhas": [
+        6,
+        8
+      ],
+      "titulo": "FAT: a pergunta mais simples",
+      "explica": "FAT é uma rotina que chama a si mesma, o que se chama recursão. Primeiro pergunta: o número é 1 ou menor? Então a resposta já é conhecida e vai para BASE."
+    },
+    {
+      "linhas": [
+        9,
+        14
+      ],
+      "titulo": "O caso geral: descer e multiplicar",
+      "explica": "Guarda N na pilha, porque a próxima chamada vai mexer em AX. Calcula o fatorial de N menos 1, chamando FAT de novo, e na volta pega N de volta e multiplica. Cada chamada resolve um degrau."
+    },
+    {
+      "linhas": [
+        15,
+        17
+      ],
+      "titulo": "O caso base: o último degrau",
+      "explica": "Quando N chega a 1 (ou 0), a resposta é 1 e a rotina volta, sem chamar mais ninguém. É o que impede a cadeia de chamadas de descer para sempre e encher a pilha."
+    },
+    {
+      "linhas": [
+        18,
+        20
+      ],
+      "titulo": "Começar o programa",
+      "explica": "Aponta para os dados e coloca N em AX, o lugar onde FAT espera receber o número."
+    },
+    {
+      "linhas": [
+        21,
+        25
+      ],
+      "titulo": "Recusar o que não cabe",
+      "explica": "Compara N com 8: 9! já dá 362.880, que não cabe numa gaveta de 16 bits. Se N for 8 ou menos, zera DX, chama FAT e pula o bloco de erro."
+    },
+    {
+      "linhas": [
+        26,
+        30
+      ],
+      "titulo": "A marca de erro e o fim",
+      "explica": "Se N for maior que 8, nem chama FAT: deixa AX em 0 e DX em FFFF, uma marca de erro. FIM é o ponto de parada, e as duas últimas linhas fecham o programa."
+    }
+  ],
+  "executar": {
+    "saida": "A>MASM HELLO;\nA>LINK HELLO;\nA>DEBUG HELLO.EXE\n-G 18\nAX=0078  BX=0005  CX=0000  DX=0000  SP=0000  BP=0000  SI=0000  DI=0000\nDS=0915  ES=0905  SS=0915  CS=0916  IP=0018   NV UP EI PL NZ NA PE NC\n-_",
+    "o_que_mudou": "O registrador AX passou a guardar 0078, que é 120 em decimal: as 120 ordens possíveis das cinco bandas. A pilha voltou ao tamanho de antes."
+  },
+  "glossario": [
+    {
+      "termo": "fatorial",
+      "definicao": "O resultado de multiplicar um número por todos os menores até 1. 5! = 5 x 4 x 3 x 2 x 1 = 120."
+    },
+    {
+      "termo": "recursão",
+      "definicao": "Quando uma rotina resolve um problema chamando a si mesma para um pedaço menor dele."
+    },
+    {
+      "termo": "pilha",
+      "definicao": "Espaço da memória como uma pilha de pratos. Cada chamada guarda ali o ponto de volta e os valores que ainda vai usar."
+    },
+    {
+      "termo": "registrador",
+      "definicao": "Uma gaveta minúscula dentro do processador, que guarda um número por vez. AX, BX e DX são nomes de gavetas."
+    },
+    {
+      "termo": "16 bits",
+      "definicao": "O tamanho das gavetas: números de 0 a 65.535. 8! = 40.320 cabe, 9! não."
+    }
+  ]
+}

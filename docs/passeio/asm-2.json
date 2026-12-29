@@ -1,0 +1,98 @@
+{
+  "id": "asm-2",
+  "titulo": "Desvirar o texto das etiquetas",
+  "em_uma_frase": "O programa inverte dois textos escritos ao contrário, na própria memória, e mostra 'hello' e 'mundo' na tela.",
+  "codigo": "DADOS   SEGMENT                    ; abre o bloco de dados\nTEXTO   DB   'olleh'               ; primeiro texto, escrito ao contrário (DB = um byte por letra)\nN       EQU  $-TEXTO               ; N = tamanho do texto (posição atual menos o início)\nTEXTO2  DB   'odnum'               ; segundo texto, também ao contrário\nN2      EQU  $-TEXTO2              ; N2 = tamanho do segundo texto\nDADOS   ENDS                       ; fecha o bloco de dados\nCODIGO  SEGMENT                    ; abre o bloco do programa\n        ASSUME CS:CODIGO, DS:DADOS ; avisa o montador quem é código e quem é dado\nINVERTE PROC NEAR                  ; SI = início, CX = tamanho; devolve SI, DI e CX como recebeu\n        JCXZ SAI                   ; texto vazio: nada a fazer\n        PUSH SI                    ; guarda SI na pilha (a rotina vai mexer nele)\n        PUSH DI                    ; guarda DI\n        PUSH CX                    ; guarda CX\n        MOV  DI, SI                ; DI começa em SI...\n        ADD  DI, CX                ; ...anda CX bytes...\n        DEC  DI                    ; ...e recua 1: última letra\nTROCA:  CMP  SI, DI                ; frente contra fundo\n        JAE  FIMTR                 ; se SI >= DI, acabou\n        MOV  AL, [SI]              ; AL = letra da frente\n        XCHG AL, [DI]              ; troca com a letra do fundo\n        MOV  [SI], AL              ; a do fundo vai para a frente\n        INC  SI                    ; a frente anda para dentro\n        DEC  DI                    ; o fundo anda para dentro\n        JMP  TROCA                 ; repete\nFIMTR:  POP  CX                    ; devolve CX (a pilha desfaz na ordem inversa: último a entrar, primeiro a sair)\n        POP  DI                    ; devolve DI\n        POP  SI                    ; devolve SI\nSAI:    RET                        ; volta para quem chamou\nINVERTE ENDP                       ; fim de INVERTE\nIMPRIME PROC NEAR                  ; escreve CX letras a partir de SI\n        JCXZ FIMIM                 ; nada a escrever\n        PUSH SI                    ; guarda SI\n        PUSH CX                    ; guarda CX\n        PUSH AX                    ; guarda AX (a função do DOS usa AH)\n        PUSH DX                    ; guarda DX (a letra vai em DL)\nLE:     MOV  DL, [SI]              ; DL = a letra da vez\n        MOV  AH, 2                 ; função 2 do DOS = escrever o caractere que está em DL\n        INT  21H                   ; escreve\n        INC  SI                    ; próxima letra\n        LOOP LE                    ; repete CX vezes\n        POP  DX                    ; devolve na ordem inversa\n        POP  AX                    ; devolve AX\n        POP  CX                    ; devolve CX\n        POP  SI                    ; devolve SI\nFIMIM:  RET                        ; volta\nIMPRIME ENDP                       ; fim de IMPRIME\nNL      PROC NEAR                  ; pula a linha\n        PUSH AX                    ; guarda AX\n        PUSH DX                    ; guarda DX\n        MOV  DL, 13                ; 13 = CR (volta o cursor ao começo da linha)\n        MOV  AH, 2                 ; função 2: escrever DL\n        INT  21H                   ; escreve o CR\n        MOV  DL, 10                ; 10 = LF (desce uma linha)\n        INT  21H                   ; escreve o LF (AH continua 2)\n        POP  DX                    ; devolve DX\n        POP  AX                    ; devolve AX\n        RET                        ; volta\nNL      ENDP                       ; fim de NL\nINICIO: MOV  AX, DADOS             ; AX recebe o endereço do bloco de dados...\n        MOV  DS, AX                ; ...e DS aponta para ele\n        MOV  SI, OFFSET TEXTO      ; SI = início do primeiro texto\n        MOV  CX, N                 ; CX = tamanho dele\n        CALL INVERTE               ; 'olleh' vira 'hello'\n        CALL IMPRIME               ; escreve 'hello' (IMPRIME preserva SI e CX)\n        CALL NL                    ; pula a linha\n        MOV  SI, OFFSET TEXTO2     ; SI = início do segundo texto\n        MOV  CX, N2                ; CX = tamanho dele\n        CALL INVERTE               ; 'odnum' vira 'mundo'\n        CALL IMPRIME               ; escreve 'mundo'\n        CALL NL                    ; pula a linha\n        MOV  AH, 4CH               ; função 4CH = encerrar\n        INT  21H                   ; executa\nCODIGO  ENDS                       ; fecha o bloco do programa\n        END  INICIO                ; o programa começa em INICIO",
+  "blocos": [
+    {
+      "linhas": [
+        1,
+        8
+      ],
+      "titulo": "Dois textos de cabeça para baixo",
+      "explica": "Guarda 'olleh' e 'odnum', como a impressora da Sra. Zilda os grava, e N e N2 contam o tamanho de cada um. As linhas finais abrem a parte do programa e avisam onde ficam os dados."
+    },
+    {
+      "linhas": [
+        9,
+        13
+      ],
+      "titulo": "INVERTE: guardar o que será mexido",
+      "explica": "INVERTE é uma rotina, um trecho que o programa chama quando precisa. Se o texto estiver vazio, sai logo. Senão, põe SI, DI e CX numa pilha, como pratos empilhados, para devolver tudo igual depois."
+    },
+    {
+      "linhas": [
+        14,
+        16
+      ],
+      "titulo": "Achar a última letra",
+      "explica": "Parte do começo do texto, anda o tamanho inteiro e recua uma casa. Agora há dois dedos: SI na primeira letra e DI na última."
+    },
+    {
+      "linhas": [
+        17,
+        24
+      ],
+      "titulo": "Trocar as pontas e se aproximar",
+      "explica": "Compara os dois dedos: se já se encontraram, acabou; senão, troca a letra da frente com a do fundo e aproxima os dedos. É virar uma fila de trás para a frente trocando as pontas, sem precisar de outra fila."
+    },
+    {
+      "linhas": [
+        25,
+        29
+      ],
+      "titulo": "Devolver o que era dos outros",
+      "explica": "Tira os pratos da pilha na ordem inversa de como entraram: o último a entrar é o primeiro a sair. Assim SI, DI e CX voltam como estavam, e a rotina retorna a quem a chamou."
+    },
+    {
+      "linhas": [
+        30,
+        46
+      ],
+      "titulo": "IMPRIME: escrever letra por letra",
+      "explica": "O DOS, o sistema do micro, só escreve um caractere por vez. IMPRIME pega cada letra, pede ao DOS que a mostre (INT 21H, função 2) e passa à seguinte. No fim devolve os registradores."
+    },
+    {
+      "linhas": [
+        47,
+        58
+      ],
+      "titulo": "NL: pular a linha",
+      "explica": "Escreve dois sinais invisíveis: CR leva o cursor ao começo da linha e LF desce uma linha, como numa máquina de escrever. Guarda e devolve AX e DX para não atrapalhar quem chamou."
+    },
+    {
+      "linhas": [
+        59,
+        74
+      ],
+      "titulo": "Juntar tudo no INICIO",
+      "explica": "Aponta para os dados, inverte 'olleh' (vira 'hello'), escreve e pula a linha. Repete com 'odnum' (vira 'mundo'). Por fim pede ao DOS que encerre o programa (função 4CH)."
+    }
+  ],
+  "executar": {
+    "saida": "A>MASM HELLO;\nA>LINK HELLO;\nA>HELLO\nhello\nmundo\nA>_",
+    "o_que_mudou": "Os dois textos na memória passaram de 'olleh' e 'odnum' para 'hello' e 'mundo', e o terminal os mostra, um por linha."
+  },
+  "glossario": [
+    {
+      "termo": "rotina",
+      "definicao": "Um trecho com nome, que o programa chama (CALL) quando precisa dele e que depois devolve o controle (RET)."
+    },
+    {
+      "termo": "pilha",
+      "definicao": "Um espaço da memória que funciona como pilha de pratos: o último valor guardado é o primeiro a sair."
+    },
+    {
+      "termo": "DOS",
+      "definicao": "O sistema do micro em 1985. É ele que sabe escrever na tela quando o programa pede."
+    },
+    {
+      "termo": "CR e LF",
+      "definicao": "Dois caracteres invisíveis: CR volta ao começo da linha e LF desce uma linha."
+    },
+    {
+      "termo": "byte",
+      "definicao": "O espaço de uma letra na memória. 'hello' ocupa 5 bytes."
+    }
+  ]
+}
