@@ -1,0 +1,36 @@
+{
+  "id": "js-1",
+  "titulo": "Dividir o trabalho entre agentes",
+  "em_uma_frase": "Cada agente de IA recebe uma tarefa com um critério claro de pronto.",
+  "codigo": "Agente 1 · src/auth/entrar.ts\n  pronto: `npm test -- entrar` passa\n  tempo: 8 min\n\nAgente 2 · test/entrar.test.ts\n  pronto: o teste novo falha sem a correção\n  tempo: 5 min\n",
+  "blocos": [
+    {
+      "linhas": [
+        1,
+        3
+      ],
+      "titulo": "O primeiro agente",
+      "explica": "Ele cuida de um arquivo e sabe quando terminou: o teste passa. É como um pedreiro que só sai da obra depois do nível conferido."
+    },
+    {
+      "linhas": [
+        4,
+        4
+      ],
+      "titulo": "Separador",
+      "explica": "Uma linha em branco separa um agente do outro."
+    },
+    {
+      "linhas": [
+        5,
+        7
+      ],
+      "titulo": "O segundo agente",
+      "explica": "Ele escreve um teste novo. O jeito de saber que está pronto é o teste falhar quando a correção não existe."
+    }
+  ],
+  "executar": {
+    "saida": "2 agentes com tarefa, critério de pronto e tempo.",
+    "o_que_mudou": "O plano ficou pronto para os agentes trabalharem em paralelo."
+  }
+}

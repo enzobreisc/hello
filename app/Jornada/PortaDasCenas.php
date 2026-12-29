@@ -4,6 +4,7 @@ namespace App\Jornada;
 
 use App\Contas\Jogador;
 use App\Jornada\Dialogos\ProgressoDoRoteiro;
+use App\Passeio\ListaDoPasseio;
 use App\Passeio\PasseioConcluido;
 
 /**
@@ -17,6 +18,7 @@ class PortaDasCenas
         private readonly CatalogoDeTarefas $catalogo,
         private readonly RotaDaJornada $rota,
         private readonly OndeContinuar $continuar,
+        private readonly ListaDoPasseio $passeio,
     ) {}
 
     public function viagemLiberada(?Jogador $jogador, int $fase): bool
@@ -53,8 +55,9 @@ class PortaDasCenas
     }
 
     /**
-     * A fase está fechada quando cada tarefa dela foi concluída no jogo ou lida até o fim no Passeio. O Passeio
-     * conta só para abrir as cenas (quem o percorre também viaja): nunca vira progresso, ponto nem ranking.
+     * A fase está fechada quando cada tarefa dela foi concluída no jogo ou a tarefa dela na trilha do Passeio
+     * (uma por fase) foi lida até o fim. O Passeio conta só para abrir as cenas (quem o percorre também viaja):
+     * nunca vira progresso, ponto nem ranking.
      */
     public function faseFechada(Jogador $jogador, int $fase): bool
     {
@@ -62,11 +65,14 @@ class PortaDasCenas
         if ($ids === []) {
             return false;
         }
-        $feitas = array_merge(
-            Progresso::where('jogador_id', $jogador->id)->whereIn('tarefa', $ids)->whereNotNull('concluida_em')->pluck('tarefa')->all(),
-            PasseioConcluido::where('jogador_id', $jogador->id)->whereIn('tarefa', $ids)->pluck('tarefa')->all(),
-        );
+        $feitas = Progresso::where('jogador_id', $jogador->id)->whereIn('tarefa', $ids)->whereNotNull('concluida_em')->pluck('tarefa')->all();
+        if (count(array_intersect($ids, $feitas)) >= count($ids)) {
+            return true;
+        }
 
-        return count(array_intersect($ids, $feitas)) >= count($ids);
+        $daTrilha = array_values(array_intersect($ids, $this->passeio->ids()));
+
+        return $daTrilha !== []
+            && PasseioConcluido::where('jogador_id', $jogador->id)->whereIn('tarefa', $daTrilha)->count() >= count($daTrilha);
     }
 }

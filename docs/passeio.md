@@ -1,10 +1,18 @@
 # hello.*: o Passeio
 
-O **Passeio** é uma trilha de leitura para quem nunca programou e só quer viver a experiência. Em cada uma das 30 tarefas a pessoa vê o código JÁ PRONTO e CERTO, lê uma explicação em português simples, bloco por bloco, aperta "Executar" e vê o resultado. Não digita nada. Não grava tentativa, não pontua, não entra no ranking.
+O **Passeio** é uma trilha de leitura para quem nunca programou e só quer viver a experiência. Em cada tarefa da trilha a pessoa vê o código JÁ PRONTO e CERTO, lê uma explicação em português simples, bloco por bloco, aperta "Executar" e vê o resultado. Não digita nada. Não grava tentativa, não pontua, não entra no ranking.
+
+## A trilha: seis tarefas, uma por época
+
+O Passeio percorre só **6 tarefas, a primeira de cada fase**, na ordem das épocas: `asm-1` (1985), `c-1`, `php-1`, `sql-1`, `js-1` e `md-1`. A lista mora em um só lugar, `config('hello.passeio.trilha')` (lida por `App\Passeio\ListaDoPasseio`); `TrilhaDoPasseio`, `PortaDasCenas` e os testes perguntam a ela. Com fases desativadas (`hello.fases_ativas`), a trilha encolhe junto e a barra mostra o novo total.
+
+As outras 24 tarefas continuam no jogo normal e os JSONs delas continuam em `docs/passeio/` (e no contrato), mas não fazem parte da trilha.
+
+**Tarefa fora da trilha: 404.** `GET /passeio/asm-2` e `POST /passeio/asm-2/concluir` dão 404, sem gravar nada (nem `passeios_vistos`), com a mesma resposta de qualquer id inexistente. Escolhi 404 e não redirecionar porque o Passeio só serve a trilha: um redirecionamento esconderia um link errado e daria ao leitor uma tarefa que ele não pediu. Como o Passeio fora da trilha nunca abre, ele também não deixa a tarefa `com_ajuda`: só as 6 da trilha podem ficar assim.
 
 ## Arquivo de conteúdo: `docs/passeio/<id>.json`
 
-Um por tarefa, 30 no total: asm-1..5, c-1..5, php-1..5, sql-1..5, js-1..5, md-1..5.
+Um por tarefa do jogo, 30 no total (asm-1..5, c-1..5, php-1..5, sql-1..5, js-1..5, md-1..5). Os 6 da trilha são obrigatórios; os outros 24 seguem no contrato, mas o Passeio não os serve.
 
 ```jsonc
 {
@@ -34,13 +42,13 @@ Regras do conteúdo (`App\Passeio\CarregadorDePasseio::validar` confere tudo; `t
 
 ## Rotas
 
-Todas com `auth` (visitante vale) e `throttle:passeio` (60/min por jogador, 180 por IP). A fase da tarefa precisa estar ativa (`RotaDaJornada`).
+Todas com `auth` (visitante vale) e `throttle:passeio` (60/min por jogador, 180 por IP). A tarefa precisa estar na trilha e a fase dela ativa (`RotaDaJornada`).
 
 | Rota | O que faz |
 | --- | --- |
-| `GET /passeio` | Redireciona à primeira tarefa ainda não lida (ou ao `/final?passeio=1` se leu todas) |
-| `GET /passeio/{tarefa}` | Página `Passeio`. Registra a tarefa em `passeios_vistos` (`firstOrCreate`) e entrega só o conteúdo de `docs/passeio`. 404 para id fora da forma `asm-1`, fase inativa, arquivo ausente ou fora do contrato |
-| `POST /passeio/{tarefa}/concluir` | Grava `passeio_progresso` e devolve `{tipo, destino}`: a próxima tarefa, `/viagem/N?passeio=1` ao fechar a época, `/final?passeio=1` na última |
+| `GET /passeio` | Redireciona à primeira tarefa da trilha ainda não lida (ou ao `/final?passeio=1` se leu as seis) |
+| `GET /passeio/{tarefa}` | Página `Passeio`. Registra a tarefa em `passeios_vistos` (`firstOrCreate`) e entrega só o conteúdo de `docs/passeio`. 404 para id fora da forma `asm-1`, tarefa fora da trilha, fase inativa, arquivo ausente ou fora do contrato |
+| `POST /passeio/{tarefa}/concluir` | Grava `passeio_progresso` e devolve `{tipo, destino}`: `/viagem/N?passeio=1` (cada tarefa da trilha fecha a época dela), `/final?passeio=1` na última; quem pulou épocas e conclui a última volta à primeira que falta |
 
 ## Tabelas
 
@@ -55,12 +63,12 @@ Abrir o Passeio de uma tarefa a deixa `com_ajuda`: se for resolvida depois (Fác
 
 ## Viagem e final
 
-`PortaDasCenas::faseFechada` conta a tarefa como feita se ela foi concluída no jogo OU lida até o fim no Passeio; assim quem só passeia também abre `/viagem/N` e `/final`. A viagem aberta com `?passeio=1` termina em `/passeio` (próxima época), e não em `/fase/N`. O Passeio nunca vira progresso do jogo.
+`PortaDasCenas::faseFechada` fecha a fase se todas as tarefas dela foram concluídas no jogo OU se a tarefa dela na trilha foi lida até o fim no Passeio; assim quem só passeia também abre `/viagem/N` e `/final`. (Quem ler a tarefa da trilha de uma época também abre a viagem dela, mesmo sem ter jogado as outras quatro: é só cena, nunca progresso.) A viagem aberta com `?passeio=1` termina em `/passeio` (próxima época), e não em `/fase/N`. O Passeio nunca vira progresso do jogo.
 
 ## Tela
 
-`resources/js/paginas/Passeio.tsx` + `passeio.css`: código à esquerda com o bloco atual destacado e linhas numeradas, explicação à direita, "Bloco anterior"/"Próximo bloco", "Executar" depois do último bloco (mostra `saida` e `o_que_mudou` numa região `aria-live`), "Próxima tarefa", glossário recolhível, link fixo "Quero tentar eu mesmo" para `/modo` e barra "tarefa N de 5 · ano". Cores da época por `data-epoca`. Em 390 px vira uma coluna e o código rola por dentro do painel.
+`resources/js/paginas/Passeio.tsx` + `passeio.css`: código à esquerda com o bloco atual destacado e linhas numeradas, explicação à direita, "Bloco anterior"/"Próximo bloco", "Executar" depois do último bloco (mostra `saida` e `o_que_mudou` numa região `aria-live`), "Próxima tarefa", glossário recolhível, link fixo "Quero tentar eu mesmo" para `/modo` e barra "tarefa N de 6 · ano" (o total vem do servidor); "Voltar à tarefa anterior" leva à tarefa da época de trás. Cores da época por `data-epoca`. Em 390 px vira uma coluna e o código rola por dentro do painel.
 
 ## Testes
 
-`tests/Feature/Passeio/PasseioTest.php`, `tests/Unit/Passeio/CarregadorDePasseioTest.php`, `tests/Feature/Passeio/ContratoDosRoteirosTest.php` (o teste dos 30 pula, com mensagem, enquanto `docs/passeio` tiver menos de 30), `tests/Feature/NadaEscondidoVaiAoNavegadorTest.php`, `resources/js/paginas/Passeio.test.tsx`. Fixtures em `tests/Fixtures/passeio/`.
+`tests/Feature/Passeio/PasseioTest.php`, `tests/Unit/Passeio/CarregadorDePasseioTest.php`, `tests/Feature/Passeio/ContratoDosRoteirosTest.php` (os 6 da trilha são obrigatórios e válidos; os demais arquivos seguem validados), `tests/Feature/NadaEscondidoVaiAoNavegadorTest.php`, `resources/js/paginas/Passeio.test.tsx`. Fixtures em `tests/Fixtures/passeio/`.

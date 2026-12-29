@@ -149,6 +149,7 @@ it('o Passeio é a única rota que serve solução, e só a de docs/passeio: nun
     config([
         'hello.fases_ativas' => [1, 2, 3, 4, 5, 6],
         'hello.passeio.pasta' => base_path('tests/Fixtures/passeio'),
+        'hello.passeio.trilha' => ['asm-1', 'md-4'],
     ]);
     $this->post('/visitante');
     $conteudos = app(CarregadorDeDificuldade::class);
