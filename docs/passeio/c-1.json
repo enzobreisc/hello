@@ -1,0 +1,90 @@
+{
+  "id": "c-1",
+  "titulo": "Uma caixa de ovos que cresce sozinha",
+  "em_uma_frase": "O programa guarda os boletins de urna numa lista que aumenta quando enche e nunca perde o que já foi contado.",
+  "codigo": "typedef struct { int *v; int n, cap; } Vetor;\n\nint incluir(Vetor *a, int x)\n{\n    int cap, *novo;\n\n    if (a->n == a->cap) {\n        /* Conta de segurança: dobrar a capacidade e multiplicar por sizeof(int) tem de caber num int. */\n        if (a->cap > INT_MAX / 2 / (int)sizeof(int)) return 0;\n        cap = a->cap ? a->cap * 2 : 2;\n        /* (size_t) antes da conta: o produto é feito em tamanho de memória, não em int. */\n        novo = realloc(a->v, (size_t)cap * sizeof(int));\n        if (novo == NULL) return 0;\n        a->v = novo;\n        a->cap = cap;\n    }\n    a->v[a->n++] = x;\n    return 1;\n}\n\nint tirar_ultimo(Vetor *a, int *x)\n{\n    int *novo;\n\n    /* Vetor vazio: não há o que tirar. */\n    if (a->n == 0) return 0;\n    /* --a->n diminui o contador primeiro; o último item vai para onde x aponta. */\n    *x = a->v[--a->n];\n    /* Sobrou no máximo um quarto? Então devolve metade da memória (nunca abaixo de 2). */\n    if (a->cap > 2 && a->n <= a->cap / 4) {\n        novo = realloc(a->v, (size_t)(a->cap / 2) * sizeof(int));\n        /* Encolher é só economia: se falhar, o vetor segue como estava e tudo bem. */\n        if (novo != NULL) {\n            a->v = novo;\n            a->cap /= 2;\n        }\n    }\n    return 1;\n}\n\nvoid liberar(Vetor *a)\n{\n    /* Devolve o bloco, e zera tudo para ninguém usar o endereço velho. */\n    free(a->v);\n    a->v = NULL;\n    a->n = a->cap = 0;\n}\n",
+  "blocos": [
+    {
+      "linhas": [
+        1,
+        2
+      ],
+      "titulo": "A caixa e suas três informações",
+      "explica": "Aqui se descreve a caixa: v diz onde ela está na memória, n quantos números já estão dentro e cap quantos cabem. Sem esse molde, o programa não saberia quando a caixa encheu."
+    },
+    {
+      "linhas": [
+        3,
+        9
+      ],
+      "titulo": "Encheu? Confira se dá para dobrar",
+      "explica": "incluir recebe a caixa e um número novo. Se n chegou em cap, a caixa está cheia. Antes de pedir uma maior, uma conta de segurança recusa tamanhos grandes demais, como um odômetro que só vai até 99999."
+    },
+    {
+      "linhas": [
+        10,
+        16
+      ],
+      "titulo": "Pedir uma caixa maior sem perder nada",
+      "explica": "A capacidade nova é o dobro (ou 2, se a caixa estava vazia). O realloc pede a caixa maior e a resposta fica à parte: só se veio certa a caixa velha é trocada, e se faltar memória tudo continua como estava."
+    },
+    {
+      "linhas": [
+        17,
+        20
+      ],
+      "titulo": "Guardar o número",
+      "explica": "Com espaço garantido, o número vai para a próxima posição livre e o contador n sobe um. Devolver 1 avisa quem chamou que deu certo. Os 0 de antes avisavam que não deu."
+    },
+    {
+      "linhas": [
+        21,
+        28
+      ],
+      "titulo": "Tirar o último número",
+      "explica": "tirar_ultimo faz o contrário: retira o último boletim da caixa. Se ela está vazia, devolve 0, pois não há o que tirar. Se não, o contador diminui e o número vai para o lugar que x indica."
+    },
+    {
+      "linhas": [
+        29,
+        40
+      ],
+      "titulo": "Encolher quando sobra espaço",
+      "explica": "Se a caixa ficou com um quarto ou menos ocupado, o programa devolve metade da memória, sem passar de 2 para baixo. Em 1989 cada pedaço conta, no PC de 640 KB. Se o pedido falhar, só sobra espaço, e nada se perde."
+    },
+    {
+      "linhas": [
+        41,
+        47
+      ],
+      "titulo": "Devolver a caixa inteira",
+      "explica": "liberar entrega o bloco de volta ao computador e zera tudo, para ninguém usar por engano um endereço que já não vale. Sem isso, a memória ficaria ocupada até o programa acabar."
+    }
+  ],
+  "executar": {
+    "saida": "n=5  cap=8",
+    "o_que_mudou": "Os cinco números dos boletins entram numa caixa que cresceu até 8 posições, sem perder nenhum."
+  },
+  "glossario": [
+    {
+      "termo": "memória",
+      "definicao": "O espaço do computador onde o programa guarda seus dados enquanto roda. No PC de 1989, são só 640 KB."
+    },
+    {
+      "termo": "ponteiro",
+      "definicao": "Um valor que guarda o endereço de algo na memória, como o número de uma casa numa rua."
+    },
+    {
+      "termo": "struct",
+      "definicao": "Um molde que junta várias informações sob um nome só, como uma ficha de cadastro."
+    },
+    {
+      "termo": "realloc",
+      "definicao": "Pede ao computador um bloco de memória de outro tamanho, mantendo o que já estava guardado."
+    },
+    {
+      "termo": "NULL",
+      "definicao": "O valor que significa 'nenhum lugar'. O realloc devolve NULL quando não há memória."
+    }
+  ]
+}

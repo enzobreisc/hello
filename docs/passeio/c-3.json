@@ -1,0 +1,70 @@
+{
+  "id": "c-3",
+  "titulo": "Inverter a fila sem fazer cópias",
+  "em_uma_frase": "O programa vira a lista de boletins de trás para frente só trocando para onde cada item aponta, e recusa listas que dão voltas.",
+  "codigo": "struct no {\n    int val;\n    struct no *prox;\n};\n\nstruct no *inverter(struct no *p)\n{\n    /* lento anda 1 nó por vez; rapido anda 2. Se houver ciclo, o rápido alcança o lento por trás. */\n    struct no *lento = p, *rapido = p, *ant = NULL, *prox;\n\n    /* Primeira passada: SÓ olha, não muda nenhum ponteiro. */\n    while (rapido != NULL && rapido->prox != NULL) {\n        lento = lento->prox;\n        rapido = rapido->prox->prox;\n        /* Se os dois chegaram ao mesmo nó, a lista dá voltas: recuse sem ter mexido em nada. */\n        if (lento == rapido) return NULL;\n    }\n    /* Segunda passada: a mesma inversão da etapa 1, com um laço (sem recursão, para a pilha não estourar). */\n    while (p != NULL) {\n        prox = p->prox;\n        p->prox = ant;\n        ant = p;\n        p = prox;\n    }\n    return ant;\n}\n",
+  "blocos": [
+    {
+      "linhas": [
+        1,
+        5
+      ],
+      "titulo": "Cada item aponta para o próximo",
+      "explica": "Um nó é um item da lista: guarda um valor e o endereço do próximo nó, como uma fila de pessoas em que cada uma segura o ombro da seguinte. O último não aponta para ninguém (NULL)."
+    },
+    {
+      "linhas": [
+        6,
+        10
+      ],
+      "titulo": "Preparar quem vai percorrer a lista",
+      "explica": "A função recebe o primeiro nó. Cria dois marcadores, lento e rápido, que partem do início, e um chamado ant, que guarda 'o item de antes' e começa vazio. O rápido vai detectar listas que dão voltas."
+    },
+    {
+      "linhas": [
+        11,
+        17
+      ],
+      "titulo": "Primeira volta: só olhar, sem mexer",
+      "explica": "O lento anda um passo e o rápido dois. Se a lista tem uma volta, o rápido alcança o lento por trás, como dois corredores numa pista redonda. Se isso acontecer, devolve NULL sem ter alterado nada."
+    },
+    {
+      "linhas": [
+        18,
+        24
+      ],
+      "titulo": "Segunda volta: virar as setas",
+      "explica": "Para cada nó: guarda quem era o próximo, faz o nó apontar para o anterior, avança o 'anterior' e passa ao próximo guardado. É o ato de virar cada seta ao contrário, sem copiar ou criar nenhum nó."
+    },
+    {
+      "linhas": [
+        25,
+        26
+      ],
+      "titulo": "Devolver o novo começo",
+      "explica": "Ao final, ant aponta para o último item original, que agora é o primeiro. Devolvê-lo permite ao resto do programa percorrer o relatório do mais recente para o mais antigo."
+    }
+  ],
+  "executar": {
+    "saida": "3 2 1",
+    "o_que_mudou": "A lista 1, 2, 3 passa a ser lida como 3, 2, 1 sem nenhum nó novo."
+  },
+  "glossario": [
+    {
+      "termo": "nó",
+      "definicao": "Um item de uma lista ligada, com um valor e o endereço do próximo item."
+    },
+    {
+      "termo": "ponteiro",
+      "definicao": "Um valor que guarda o endereço de algo na memória, como o número de uma casa numa rua."
+    },
+    {
+      "termo": "NULL",
+      "definicao": "O valor que significa 'nenhum lugar'. Marca o fim da lista."
+    },
+    {
+      "termo": "ciclo",
+      "definicao": "Defeito em que um item volta a apontar para um anterior, e a lista nunca termina."
+    }
+  ]
+}
