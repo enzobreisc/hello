@@ -19,8 +19,7 @@ Não há worker. `CorrigirTentativa` roda na própria requisição, como em `doc
 1. **Neon, dois projetos.** Um para o jogo e um para o banco descartável. Use a conexão **direta** nos dois (o endereço sem `-pooler`). O pooler do Neon não foi testado com este projeto, e o banco descartável depende de `SET`, de papéis por tentativa e do cancelamento por uma segunda conexão.
 2. **Chave da aplicação.** Gere com `php artisan key:generate --show` em uma máquina local e cole em `APP_KEY` no painel. Não grave a chave no repositório.
 3. **Render.** Crie um Blueprint a partir do repositório (ele lê `render.yaml`) e preencha as variáveis marcadas como `sync: false`.
-4. **`APP_URL`** recebe a URL pública do serviço no Render. Os links de "Esqueci a senha" usam esse valor.
-5. **Resend.** Verifique um domínio antes de usar `MAIL_FROM_ADDRESS`. Sem domínio verificado, o Resend só entrega para o dono da conta.
+4. **`APP_URL`** recebe a URL pública do serviço no Render. Serve de base para os links absolutos (imagem de prévia dos links).
 6. **Primeiro deploy.** Veja os logs: as migrações devem rodar sem erro. Depois confira que `request()->ip()` mostra o IP do jogador, e não o do proxy (`docs/seguranca.md`, seção 4).
 
 ## Variáveis de ambiente
@@ -30,7 +29,7 @@ Valores de exemplo não são segredos. Quem não tem valor aqui deve ser preench
 | Variável | Valor de produção | Obrigatória | Observação |
 | --- | --- | --- | --- |
 | `APP_KEY` | gerada com `php artisan key:generate --show` | sim | Segredo. Trocá-la derruba as sessões. |
-| `APP_URL` | URL pública do Render | sim | Usada nos links de e-mail. |
+| `APP_URL` | URL pública do Render | sim | Usada nos links absolutos. |
 | `APP_ENV` | `production` | sim | |
 | `APP_DEBUG` | `false` | sim | Com `true`, erros técnicos vazam para o jogador. |
 | `APP_NAME` | `hello.*` | não | |
@@ -49,9 +48,6 @@ Valores de exemplo não são segredos. Quem não tem valor aqui deve ser preench
 | `SESSION_SECURE_COOKIE` | `true` | sim | Cookies só vão por HTTPS. |
 | `CACHE_STORE` | `database` | sim | Contadores dos limites de uso. |
 | `QUEUE_CONNECTION` | `sync` | sim | Sem worker: a correção roda na requisição. |
-| `MAIL_MAILER` | `resend` | sim | O Render grátis bloqueia SMTP de saída. |
-| `RESEND_API_KEY` | chave da API do Resend | sim | Segredo. O `config/services.php` lê esse nome. |
-| `MAIL_FROM_ADDRESS` | endereço de um domínio verificado no Resend | sim | Sem domínio verificado, o envio falha ou só chega ao dono da conta. |
 | `MAIL_FROM_NAME` | `hello.*` | não | |
 | `AI_PROVIDER` | `groq` | sim | |
 | `GROQ_API_KEY` | chave do Groq | sim | Segredo. Sem ela, a fase de IA reproduz a gravação e avisa o jogador. |
@@ -71,7 +67,6 @@ As variáveis do `.env.example` que não aparecem aqui (Redis, Memcached, AWS, P
 - **Papel do banco descartável.** O módulo `BancoDescartavel` cria um papel e um esquema por tentativa, e apaga os restos. O papel de `DB_DESCARTAVEL_USERNAME` precisa poder fazer isso (no CI, ele é criado com `CREATEROLE`). Confirme no Neon, com uma tentativa de SQL no primeiro deploy.
 - **Pooler.** Os dois bancos usam conexão direta. Não troque para o pooler sem refazer os testes de ataque (`docs/seguranca.md`).
 - **Cota por IP.** Com o proxy confiável, o limite por IP separa jogadores. Vale conferir com dois navegadores em redes diferentes.
-- **Esqueci a senha.** Enviar um e-mail real pelo Resend, conferir caixa de entrada e spam. A igualdade de tempo entre conta existente e inexistente depende de o PHP-FPM fechar a resposta antes do envio (`fastcgi_finish_request`). Isso não foi medido.
 
 ## Verificar localmente
 
@@ -87,5 +82,5 @@ Não rode `php artisan route:cache` nem grave `config:cache` no build: a config 
 ## O que não foi verificado nesta etapa
 
 - O `docker build` e o contêiner: não havia Docker na máquina de desenvolvimento. A configuração do nginx e do PHP-FPM não foi executada.
-- O deploy no Render, a criação dos bancos no Neon, o envio pelo Resend e a chamada real ao Groq.
-- O custo: a conta gratuita do Neon, do Resend e do Render foi conferida só na documentação, sem cadastro.
+- O deploy no Render, a criação dos bancos no Neon e a chamada real ao Groq.
+- O custo: a conta gratuita do Neon e do Render foi conferida só na documentação, sem cadastro.

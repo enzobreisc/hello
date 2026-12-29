@@ -10,7 +10,6 @@ use App\Agentes\Seguranca\PoliticaDeAcesso;
 use App\BancoDescartavel\Esquema;
 use App\BancoDescartavel\Limites;
 use App\BancoDescartavel\Servidor;
-use App\Contas\EmailDeRecuperacao;
 use App\Contas\Jogador;
 use App\Correcao\Tentativa;
 use App\Jornada\Http\LimitesDeUso;
@@ -19,8 +18,6 @@ use App\Jornada\RotaDaJornada;
 use App\Montador\Maquina;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Route;
 
@@ -172,35 +169,12 @@ it('linha 8, cota por IP atrás do proxy: o balde é o IP do cliente, e um X-For
         ->get('/saude')->assertHeader('Strict-Transport-Security');
 });
 
-it('linha 9, recuperar senha: a resposta não diz se a conta existe, o banco só guarda o hash e o link serve uma vez', function () {
-    Mail::fake();
-    Jogador::create(['nome' => 'Bia', 'email' => 'bia@exemplo.com', 'password' => 'senha-antiga-1']);
-
-    $com = $this->post('/senha/esqueci', ['email' => 'bia@exemplo.com']);
-    $sem = $this->post('/senha/esqueci', ['email' => 'ninguem@exemplo.com']);
-    expect([$com->getStatusCode(), $com->headers->get('Location'), session('aviso')])
-        ->toBe([$sem->getStatusCode(), $sem->headers->get('Location'), session('aviso')]);
-
-    $link = null;
-    Mail::assertSent(EmailDeRecuperacao::class, function ($m) use (&$link) {
-        $link = $m->link;
-
-        return true;
-    });
-    $token = (string) preg_replace('#^.*/senha/nova/#', '', (string) $link);
-    expect(DB::table('recuperacoes_de_senha')->value('token_hash'))->toBe(hash('sha256', $token));
-
-    $corpo = ['token' => $token, 'password' => 'senha-nova-123', 'password_confirmation' => 'senha-nova-123'];
-    $this->post('/senha/nova', $corpo)->assertRedirect('/entrar');
-    $this->post('/senha/nova', $corpo)->assertSessionHasErrors('token');
-});
-
 // O mapa em docs/seguranca.md
-it('docs/seguranca.md cobre as 9 linhas da tabela de estrutura.md e cada teste citado existe', function () {
+it('docs/seguranca.md cobre as 8 linhas da tabela de estrutura.md e cada teste citado existe', function () {
     $estrutura = file_get_contents(base_path('docs/estrutura.md'));
     preg_match('/## Segurança\n(.*?)\n## /s', $estrutura, $secao);
     preg_match_all('/^\| (?!Risco|---)(.+?) \| /m', $secao[1], $riscos);
-    expect($riscos[1])->toHaveCount(9);
+    expect($riscos[1])->toHaveCount(8);
 
     $doc = file_get_contents(base_path('docs/seguranca.md'));
     foreach ($riscos[1] as $risco) {

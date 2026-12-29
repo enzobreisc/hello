@@ -58,16 +58,6 @@ services:
       - key: QUEUE_CONNECTION
         value: sync
 
-      # E-mail de "Esqueci a senha": o Render grátis bloqueia SMTP, então a saída é a API do Resend.
-      - key: MAIL_MAILER
-        value: resend
-      - key: RESEND_API_KEY
-        sync: false
-      - key: MAIL_FROM_ADDRESS
-        sync: false
-      - key: MAIL_FROM_NAME
-        value: "hello.*"
-
       # Agente de IA (Groq, plano grátis).
       - key: AI_PROVIDER
         value: groq

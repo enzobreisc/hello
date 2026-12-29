@@ -1,5 +1,7 @@
 # hello.\*: QA
 
+> Nota de 29/12/2026: a recuperação de senha por e-mail foi removida do jogo. As linhas abaixo sobre ela são histórico.
+
 ## Fases 2, 3 e 5 ligadas ao jogo (23 de dezembro de 2026)
 
 Cards ENZ-180, ENZ-181 e ENZ-185. C (1989), PHP (2000) e JavaScript (2015) agora são parte da rota padrão: `HELLO_FASES_ATIVAS` sem valor liga as seis fases, com as viagens 1 a 5 e o final. A rota da versão 1 continua em `HELLO_FASES_ATIVAS=1,4,6`.
@@ -69,13 +71,10 @@ No navegador (servidor de QA, som mudo): recuperação de senha de ponta a ponta
 - Um `php artisan cache:clear` rodado por engano esvaziou a tabela `cache` do `hello`. Ela só guarda contadores de limite de pedidos e travas curtas; nenhum dado de jogo.
 
 - Antes de existir o `qa:servidor`, as passadas de hoje criaram **visitantes sem e-mail** no banco `hello` (cenas, efeitos e o teste do próprio servidor de QA). A regra só deixa apagar contas `@exemplo.com`, então ficaram.
-- Configurar de verdade o envio no Render: conta no Resend (conferir que o plano grátis segue sem cartão), domínio verificado e as variáveis `MAIL_MAILER=resend` e `RESEND_API_KEY`. Sem domínio próprio, o Resend só entrega ao dono da conta.
-- O tempo de resposta de "Esqueci a senha" só fica igual com e sem conta se o servidor de produção fechar a conexão antes do envio (PHP-FPM). O `Dockerfile` (nginx e PHP-FPM, `docs/producao.md`) existe, mas o tempo não foi medido.
 - O filtro de apelidos é uma lista: ofensa criativa passa.
 
 ### Para testar à mão
 
-- **E-mail de verdade:** com o Resend configurado, pedir o link, conferir caixa de entrada e spam, abrir no celular.
 - **Luz e paralaxe** num monitor de verdade (gosto: a tinta da noite de 1985 fica um pouco rosada) e com "reduzir movimento" ligado no sistema.
 - **Quadros finais** da ponte asm→sql e do final no celular de verdade.
 - **Som**, Safari, Firefox, leitor de tela e Groq ao vivo, como antes.

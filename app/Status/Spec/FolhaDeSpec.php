@@ -3,7 +3,7 @@
 namespace App\Status\Spec;
 
 /**
- * Conteúdo fixo da folha /spec. Os nove riscos são os da tabela "Segurança" de docs/estrutura.md, na mesma ordem.
+ * Conteúdo fixo da folha /spec. Os oito riscos são os da tabela "Segurança" de docs/estrutura.md, na mesma ordem.
  * Cada "teste" aponta para um teste que existe em tests/ com o título exato (SpecTest confere arquivo e título,
  * e confere que os títulos batem com docs/seguranca.md).
  */
@@ -64,12 +64,6 @@ final class FolhaDeSpec
                 'risco' => 'Alguém gastando a cota de IA',
                 'regra' => 'limite por jogador e por IP',
                 'teste' => ['arquivo' => self::TABELA, 'titulo' => 'linha 8, abuso da cota de IA: o limite por minuto do agente é por jogador e por IP e o teto diário também'],
-            ],
-            [
-                'linha' => 9,
-                'risco' => 'Recuperar senha usada para descobrir ou tomar contas',
-                'regra' => 'token de uso único, 30 min, só o hash guardado',
-                'teste' => ['arquivo' => self::TABELA, 'titulo' => 'linha 9, recuperar senha: a resposta não diz se a conta existe, o banco só guarda o hash e o link serve uma vez'],
             ],
         ];
     }

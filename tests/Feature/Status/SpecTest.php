@@ -32,7 +32,7 @@ it('abre sem login e sem jogador, com a página Spec', function () {
     $this->assertGuest();
 });
 
-it('lista as 9 linhas da tabela Segurança de docs/estrutura.md, com os mesmos riscos e na mesma ordem', function () {
+it('lista as 8 linhas da tabela Segurança de docs/estrutura.md, com os mesmos riscos e na mesma ordem', function () {
     specNumerosEm(null);
 
     $estrutura = file_get_contents(base_path('docs/estrutura.md'));
@@ -40,7 +40,7 @@ it('lista as 9 linhas da tabela Segurança de docs/estrutura.md, com os mesmos r
     preg_match_all('/^\| (?!Risco|---)(.+?) \| /m', $secao[1], $riscos);
 
     $this->get('/spec')->assertInertia(fn (AssertableInertia $p) => $p
-        ->has('protecoes', 9)
+        ->has('protecoes', 8)
         ->where('protecoes', collect($riscos[1])->values()->map(fn ($risco, $i) => [
             'linha' => $i + 1,
             'risco' => $risco,

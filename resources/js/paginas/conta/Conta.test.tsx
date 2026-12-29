@@ -5,8 +5,6 @@ import { errosDoServidor, post, props } from '../../componentes/inertiaFalso';
 import Criar from './Criar';
 import Entrar from './Entrar';
 import Escolher from './Escolher';
-import EsqueciASenha from './EsqueciASenha';
-import NovaSenha from './NovaSenha';
 
 vi.mock('@inertiajs/react', async () => (await import('../../componentes/inertiaFalso')).falso);
 
@@ -90,9 +88,8 @@ describe('Entrar', () => {
         expect(screen.getByLabelText('Senha')).toHaveValue('');
     });
 
-    it('leva a trocar a senha por e-mail e a criar conta', () => {
+    it('leva a criar conta', () => {
         render(<Entrar visitante={false} />);
-        expect(screen.getByRole('link', { name: 'Trocar por e-mail' })).toHaveAttribute('href', '/senha/esqueci');
         expect(screen.getAllByRole('link', { name: 'Criar conta' }).map((a) => a.getAttribute('href'))).toContain('/conta/criar');
     });
 
@@ -140,34 +137,6 @@ describe('Escolher o progresso', () => {
     });
 });
 
-describe('Esqueci a senha', () => {
-    it('pede só o e-mail e envia para o servidor', () => {
-        render(<EsqueciASenha />);
-        digitar('E-mail', 'bia@exemplo.com');
-        fireEvent.click(screen.getByRole('button', { name: 'Enviar o link' }));
-        expect(post).toHaveBeenCalledWith('/senha/esqueci', expect.anything());
-    });
-});
-
-describe('Esqueci a senha: formato do e-mail', () => {
-    it('não envia o que não é e-mail e diz o motivo no campo', () => {
-        render(<EsqueciASenha />);
-        digitar('E-mail', 'abc');
-        fireEvent.click(screen.getByRole('button', { name: 'Enviar o link' }));
-        expect(post).not.toHaveBeenCalled();
-        expect(screen.getByLabelText('E-mail')).toHaveAttribute('aria-invalid', 'true');
-        expect(screen.getByRole('alert')).toHaveTextContent('Esse e-mail não parece válido.');
-    });
-
-    it('o erro some quando a pessoa volta a digitar', () => {
-        render(<EsqueciASenha />);
-        digitar('E-mail', 'abc');
-        fireEvent.click(screen.getByRole('button', { name: 'Enviar o link' }));
-        digitar('E-mail', 'abc@');
-        expect(screen.queryByRole('alert')).toBeNull();
-    });
-});
-
 describe('Criar conta: senhas diferentes', () => {
     it('o erro de confirmação marca "Repita a senha", não "Senha"', () => {
         errosDoServidor.current = { password_confirmation: 'As duas senhas precisam ser iguais.' };
@@ -176,21 +145,5 @@ describe('Criar conta: senhas diferentes', () => {
         expect(screen.getByLabelText('Repita a senha')).toHaveAttribute('aria-invalid', 'true');
         expect(screen.getByLabelText('Repita a senha')).toHaveFocus();
         expect(screen.getByLabelText('Senha')).not.toHaveAttribute('aria-invalid');
-    });
-});
-
-describe('Nova senha', () => {
-    it('com link válido pede a senha duas vezes', () => {
-        render(<NovaSenha token="t" valido />);
-        expect(screen.getByLabelText('Senha nova')).toBeInTheDocument();
-        expect(screen.getByLabelText('Repita a senha nova')).toBeInTheDocument();
-        fireEvent.click(screen.getByRole('button', { name: 'Trocar a senha' }));
-        expect(post).toHaveBeenCalledWith('/senha/nova', expect.anything());
-    });
-
-    it('com link vencido não mostra formulário e leva a pedir outro', () => {
-        render(<NovaSenha token="t" valido={false} />);
-        expect(screen.queryByLabelText('Senha nova')).not.toBeInTheDocument();
-        expect(screen.getByRole('link', { name: 'Pedir outro link' })).toHaveAttribute('href', '/senha/esqueci');
     });
 });

@@ -16,7 +16,6 @@ const protecoes: ProtecaoSpec[] = [
     { linha: 6, risco: 'JavaScript, C ou PHP hostil', regra: 'roda no navegador', teste: { arquivo: TABELA, titulo: 'linha 6, js' } },
     { linha: 7, risco: 'Texto que dá ordens ao agente', regra: 'lista fixa', teste: { arquivo: TABELA, titulo: 'linha 7, texto' } },
     { linha: 8, risco: 'Alguém gastando a cota de IA', regra: 'limite por jogador e por IP', teste: { arquivo: TABELA, titulo: 'linha 8, cota' } },
-    { linha: 9, risco: 'Recuperar senha usada para descobrir ou tomar contas', regra: 'token de uso único', teste: { arquivo: TABELA, titulo: 'linha 9, senha' } },
 ];
 
 const camadas = [
@@ -36,11 +35,11 @@ afterEach(() => {
 });
 
 describe('Folha de especificações', () => {
-    it('mostra as nove proteções, cada uma com o teste que a cobre', () => {
+    it('mostra as oito proteções, cada uma com o teste que a cobre', () => {
         render(<Spec protecoes={protecoes} camadas={camadas} numeros={null} />);
 
-        const linhas = screen.getAllByRole('row').slice(1, 10);
-        expect(linhas).toHaveLength(9);
+        const linhas = screen.getAllByRole('row').slice(1, 9);
+        expect(linhas).toHaveLength(8);
         expect(within(linhas[0]).getByRole('rowheader', { name: 'Laço infinito em Assembly' })).toBeInTheDocument();
         expect(within(linhas[0]).getByText('✓ teste')).toBeInTheDocument();
         const link = within(linhas[0]).getByRole('link', { name: /TabelaDeSegurancaTest\.php/ });
@@ -54,7 +53,7 @@ describe('Folha de especificações', () => {
 
         const tabela = screen.getByRole('table', { name: /Riscos, regra de cada proteção/ });
         const linhas = within(tabela).getAllByRole('row').slice(1);
-        expect(linhas).toHaveLength(9);
+        expect(linhas).toHaveLength(8);
         for (const linha of linhas) {
             const rotulos = Array.from(linha.querySelectorAll('[data-rotulo]')).map((c) => c.getAttribute('data-rotulo'));
             expect(rotulos).toEqual(['Nº', 'Risco', 'Limite ou regra', 'Teste']);

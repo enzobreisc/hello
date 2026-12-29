@@ -163,7 +163,6 @@ The full table, with the test of each line, is in [docs/seguranca.md](docs/segur
 | Hostile JavaScript, C or PHP            | Runs in the browser of whoever wrote it, never on the server                                   |
 | Text that gives orders to the agent     | Read content is data; fixed tool list; nothing leaves the fake repository                      |
 | Someone burning the AI quota            | Limit per player and per IP, daily cap for the judge, no card on file                          |
-| Password recovery used to find accounts | Same answer with or without an account; one-use token stored only as a hash; valid 30 minutes |
 
 Every protection has an automated test (`tests/Feature/Seguranca/TabelaDeSegurancaTest.php` and the tests of each module). No secret is in the repository.
 
@@ -240,7 +239,7 @@ Without Docker, use SQLite: in `.env` set `DB_CONNECTION=sqlite` and `DB_DATABAS
 | `npm test`         | Vitest                  |
 | `npm run build`    | Front-end build         |
 
-Deploying to Render and Neon is in [docs/producao.md](docs/producao.md). Without a Groq key the agent uses recordings; without a verified domain on Resend, recovery e-mails only go to the log.
+Deploying to Render and Neon is in [docs/producao.md](docs/producao.md). Without a Groq key the agent uses recordings.
 
 ## Documentation
 

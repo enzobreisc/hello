@@ -163,7 +163,6 @@ A tabela completa, com o teste de cada linha, está em [docs/seguranca.md](docs/
 | JavaScript, C ou PHP hostil           | Roda no navegador de quem escreveu, nunca no servidor                                                 |
 | Texto que dá ordens ao agente         | Conteúdo lido é só dado; lista fixa de ferramentas; nada sai do repositório de mentira                |
 | Alguém gastando a cota de IA          | Limite por jogador e por IP, teto diário para o juiz, sem cartão cadastrado                           |
-| Recuperar senha para descobrir contas | Resposta idêntica com ou sem conta; token de uso único guardado só como hash; validade de 30 minutos |
 
 Toda proteção tem teste automatizado (`tests/Feature/Seguranca/TabelaDeSegurancaTest.php` e os de cada módulo). Nenhum segredo fica no repositório.
 
@@ -240,7 +239,7 @@ Sem Docker, use SQLite: no `.env`, troque por `DB_CONNECTION=sqlite` e `DB_DATAB
 | `npm test`         | Vitest                      |
 | `npm run build`    | Build do front              |
 
-Publicar no Render e no Neon está em [docs/producao.md](docs/producao.md). Sem a chave do Groq, o agente usa gravações; sem um domínio verificado no Resend, o e-mail de recuperar senha só vai para o log.
+Publicar no Render e no Neon está em [docs/producao.md](docs/producao.md). Sem a chave do Groq, o agente usa gravações.
 
 ## Documentação
 

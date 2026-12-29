@@ -99,7 +99,7 @@ export default function Spec({ protecoes, camadas, numeros }: Props) {
                 <header className="spec-cabeca">
                     <p className="spec-selo">Folha de especificações</p>
                     <div className="spec-titulo-linha">
-                        <h1>hello.* · seis épocas, nove proteções</h1>
+                        <h1>hello.* · seis épocas, oito proteções</h1>
                         <p className="spec-meta">
                             Leitura aberta.
                             <br />
