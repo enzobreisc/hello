@@ -1,0 +1,88 @@
+<style>
+.hv2, .hv2 * { box-sizing: border-box; margin: 0; }
+.hv2 {
+  --tinta:#101218; --papel:#F2F0E8; --ambar:#FFB23E; --linha:#343846; --suave:#B9BCC8; --superficie:#1C1F28;
+  --era-cor:#8AA6FF;        /* cor da extensão da época (identidade.md) */
+  --era-fundo:#7A2E5D;      /* cartão da época */
+  --era-texto:#FFFFFF;
+  font-family:"Space Grotesk",system-ui,sans-serif; color:var(--papel); background:var(--tinta);
+  position:relative; overflow:hidden; font-size:15px; line-height:1.35;
+}
+.hv2 .mono { font-family:"IBM Plex Mono",ui-monospace,monospace; }
+.hv2 .retro { font-family:"VT323",monospace; }
+
+/* barra de cima */
+.hv2 .hud { position:absolute; left:0; right:0; top:0; height:56px; display:flex; align-items:center; gap:14px; padding:0 18px; background:var(--tinta); border-bottom:3px solid var(--linha); z-index:5; }
+.hv2 .hud .era { background:var(--era-fundo); color:var(--era-texto); border:3px solid var(--era-cor); border-radius:8px; padding:4px 12px; font:600 14px "IBM Plex Mono",monospace; white-space:nowrap; }
+.hv2 .hud .arquivo { font:600 15px "IBM Plex Mono",monospace; color:var(--papel); }
+.hv2 .hud .arquivo b { color:var(--era-cor); font-weight:600; }
+.hv2 .hud .sp { flex:1; }
+.hv2 .cal { display:flex; align-items:center; gap:6px; font:600 13px "IBM Plex Mono",monospace; color:var(--suave); }
+.hv2 .cal i { width:16px; height:16px; border:3px solid var(--papel); border-radius:4px; display:block; }
+.hv2 .cal i.on { background:var(--era-cor); border-color:var(--era-cor); }
+.hv2 .som { width:44px; height:44px; border:3px solid var(--linha); border-radius:10px; background:var(--superficie); display:grid; place-items:center; }
+
+/* botões */
+.hv2 .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:44px; padding:0 18px; border:3px solid var(--tinta); border-radius:10px; background:var(--ambar); color:var(--tinta); font:700 15px "Space Grotesk",sans-serif; box-shadow:0 4px 0 #A8741F; }
+.hv2 .btn.sec { background:var(--superficie); color:var(--papel); border-color:var(--linha); box-shadow:0 4px 0 #0A0C10; }
+.hv2 .btn.era { background:var(--era-cor); color:var(--tinta); box-shadow:0 4px 0 rgba(0,0,0,.45); }
+
+/* objeto tocável */
+.hv2 .alvo { position:absolute; border:3px dashed var(--ambar); border-radius:10px; z-index:3; }
+.hv2 .rotulo { position:absolute; z-index:4; display:inline-flex; align-items:center; gap:8px; background:var(--papel); color:var(--tinta); border:3px solid var(--tinta); border-radius:99px; padding:4px 12px 4px 6px; font:700 14px "Space Grotesk",sans-serif; white-space:nowrap; box-shadow:0 3px 0 rgba(0,0,0,.35); }
+.hv2 .rotulo kbd { background:var(--tinta); color:var(--ambar); border-radius:99px; min-width:24px; height:24px; display:grid; place-items:center; font:700 13px "IBM Plex Mono",monospace; }
+.hv2 .plaquinha { position:absolute; z-index:4; background:var(--papel); color:var(--tinta); border:3px solid var(--tinta); border-radius:99px; padding:1px 10px; font:600 13px "IBM Plex Mono",monospace; white-space:nowrap; }
+
+/* painel "Aqui perto" */
+.hv2 .perto { position:absolute; z-index:6; background:var(--tinta); border:3px solid var(--linha); border-radius:14px; padding:14px; width:300px; }
+.hv2 .perto h3 { font:600 13px "IBM Plex Mono",monospace; color:var(--suave); letter-spacing:.04em; text-transform:uppercase; margin-bottom:10px; }
+.hv2 .perto ul { list-style:none; padding:0; display:grid; gap:8px; }
+.hv2 .perto li { display:flex; align-items:center; gap:10px; min-height:44px; padding:0 10px; background:var(--superficie); border:3px solid var(--linha); border-radius:10px; font-weight:500; }
+.hv2 .perto li.sel { border-color:var(--ambar); }
+.hv2 .perto li .ic { width:26px; height:26px; flex:none; }
+.hv2 .perto li .novo { margin-left:auto; background:var(--ambar); color:var(--tinta); font:700 11px "IBM Plex Mono",monospace; padding:2px 7px; border-radius:99px; }
+.hv2 .perto li kbd { margin-left:auto; color:var(--suave); font:600 12px "IBM Plex Mono",monospace; }
+
+/* tarefa em curso */
+.hv2 .tarefa { position:absolute; z-index:6; background:var(--papel); color:var(--tinta); border:3px solid var(--tinta); border-radius:12px; padding:10px 14px; box-shadow:0 4px 0 rgba(0,0,0,.35); max-width:320px; }
+.hv2 .tarefa small { display:block; font:600 12px "IBM Plex Mono",monospace; color:#5B5F6E; }
+.hv2 .tarefa b { display:block; font-size:16px; }
+
+/* cortina e caixa de conversa */
+.hv2 .cortina { position:absolute; inset:56px 0 0 0; background:rgba(7,9,13,.72); z-index:7; }
+.hv2 .caixa { position:absolute; z-index:8; background:var(--papel); color:var(--tinta); border:4px solid var(--tinta); border-radius:14px; box-shadow:0 6px 0 rgba(0,0,0,.45); }
+.hv2 .caixa .topo { display:flex; align-items:center; gap:10px; padding:10px 14px; border-bottom:3px solid var(--tinta); font:700 14px "IBM Plex Mono",monospace; background:var(--era-fundo); color:var(--era-texto); border-radius:10px 10px 0 0; }
+.hv2 .caixa .corpo { padding:14px; display:grid; gap:10px; }
+.hv2 .fala { max-width:90%; padding:9px 12px; border:3px solid var(--tinta); border-radius:12px; font-size:15px; }
+.hv2 .fala.eles { background:#fff; justify-self:start; }
+.hv2 .fala.voce { background:var(--ambar); justify-self:end; }
+.hv2 .fala small { display:block; font:600 12px "IBM Plex Mono",monospace; color:#5B5F6E; margin-bottom:2px; }
+
+
+/* --- 2000: tudo que e da epoca leva e2000- --- */
+.hv2 .e2000-cena { position:absolute; left:0; top:0; display:block; }
+.hv2 .e2000-win { background:#D2D2CB; color:#101218; font-family:Verdana,Tahoma,Arial,sans-serif; border:2px solid; border-color:#FFFFFF #77776F #77776F #FFFFFF; outline:2px solid #101218; }
+.hv2 .e2000-tit { background:#7A2E5D; color:#fff; font:700 13px Verdana,Tahoma,sans-serif; padding:4px 6px; display:flex; align-items:center; gap:6px; }
+.hv2 .e2000-tit .x { margin-left:auto; display:flex; gap:3px; }
+.hv2 .e2000-tit .x i { width:18px; height:16px; background:#D2D2CB; border:2px solid; border-color:#fff #77776F #77776F #fff; display:block; position:relative; }
+.hv2 .e2000-tit .x i.f::after { content:""; position:absolute; left:3px; top:3px; width:8px; height:7px; border:2px solid #101218; }
+.hv2 .e2000-chat { background:#FFFFFF; border:2px solid; border-color:#77776F #FFFFFF #FFFFFF #77776F; padding:10px 12px; display:grid; gap:9px; font-size:14px; line-height:1.4; }
+.hv2 .e2000-msg .nick { font-weight:700; }
+.hv2 .e2000-msg .hora { color:#5B5F6E; font-size:13px; font-weight:400; margin-left:6px; }
+.hv2 .e2000-msg p { white-space:pre-wrap; margin:1px 0 0 0; }
+.hv2 .e2000-tabs { display:flex; gap:4px; padding:5px 4px 0; }
+.hv2 .e2000-tab { display:flex; align-items:center; gap:6px; min-height:34px; padding:0 10px; background:#D2D2CB; border:2px solid; border-color:#FFFFFF #77776F #77776F #FFFFFF; font-size:13px; font-weight:700; }
+.hv2 .e2000-tab.sel { background:#FFFFFF; }
+.hv2 .e2000-tab .pt { width:10px; height:10px; border-radius:50%; border:2px solid #101218; display:block; }
+.hv2 .e2000-bt { display:flex; align-items:center; min-height:44px; padding:6px 12px; background:#D2D2CB; color:#101218; border:2px solid; border-color:#FFFFFF #77776F #77776F #FFFFFF; outline:2px solid #101218; font:400 14px/1.3 Verdana,Tahoma,sans-serif; text-align:left; }
+.hv2 .e2000-doc { background:#FFFFCC; border:2px solid #101218; padding:8px 12px; font:400 14px/1.4 Verdana,Tahoma,sans-serif; }
+.hv2 .e2000-doc b { font-size:13px; letter-spacing:.02em; }
+.hv2 .e2000-icone { width:26px; height:26px; flex:none; }
+.hv2 .e2000-novo-ponto { position:absolute; z-index:4; width:18px; height:18px; border-radius:50%; background:#FFB23E; border:3px solid #101218; }
+.hv2 .e2000-vazio { flex:1; }
+
+
+</style>
+<div class="hv2 e2000-tela e2000-m-conversa" style="width:390px;height:844px">
+<div class="hud" style="gap:10px;padding:0 12px"><span class="btn sec" style="min-height:44px;padding:0 12px">← Sala</span><span class="era" style="padding:3px 8px">2000 · PHP</span><span class="sp"></span><div class="som"><svg viewBox="0 0 26 26" width="26" height="26" aria-hidden="true"><path d="M3 10H8L14 5V21L8 16H3z" fill="#B9BCC8"/><path d="M4 22L22 4" stroke="#FFB23E" stroke-width="3"/></svg></div></div><div style="position:absolute;left:0;right:0;top:56px;bottom:76px;background:#2C7A7B;padding:8px;z-index:2"><div class="e2000-win" style="height:100%;display:flex;flex-direction:column;outline-offset:0"><div class="e2000-tit">Psiu — conversa com Kelly<span class="x"><i></i><i class="f"></i><i></i></span></div><div class="e2000-tabs"><span class="e2000-tab sel"><span class="pt" style="background:#E57AC0"></span>Kelly</span><span class="e2000-tab"><span class="pt" style="background:#D7E36A"></span>Tico</span><span class="e2000-tab"><span class="pt" style="background:#8AA6FF"></span>Hello</span></div><div style="padding:0 4px 4px;flex:1;min-height:0"><div class="e2000-chat" style="height:100%;align-content:start;overflow:hidden"><div style="text-align:center;color:#5B5F6E;font-size:13px">▲ 1 mensagem anterior · seg, 16 de outubro</div><div class="e2000-msg"><span class="nick" style="color:#1E5C3A">Você diz:</span><span class="hora"></span><p>Abrindo. Antes que ele veja.</p></div><div class="e2000-msg"><span class="nick" style="color:#B0388A">Kelly diz:</span><span class="hora"></span><p>abrindo. certo. o recado ainda está lá, piscando</p></div><div class="e2000-msg"><span class="nick" style="color:#2D4FC4">Hello diz:</span><span class="hora">00:20</span><p>achei o recado. tem &lt;script&gt; dentro do recado e &lt;b&gt; dentro do nome</p><p>se o recado é do visitante, por que o navegador obedece ele??</p><p>memória: 64 mega. e nenhuma pra guardar susto.</p></div></div></div><div style="padding:0 4px 6px;display:grid;gap:6px"><div class="e2000-bt">Porque a gente mandou ele obedecer. Vou parar.</div><div class="e2000-bt">Calma, Hello. Já vira texto.</div><div class="e2000-doc" style="font-size:13px;padding:6px 10px"><b>O QUE FAZER</b><br>Mostre o nome e o recado de cada visita sempre como texto, até quando trazem uma etiqueta de script.</div></div></div></div><div style="position:absolute;left:0;right:0;bottom:0;height:76px;background:#101218;border-top:3px solid #343846;display:flex;align-items:center;padding:0 12px;z-index:6"><span class="btn" style="flex:1">Ir para a tarefa →</span></div>
+</div>
