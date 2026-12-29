@@ -22,7 +22,7 @@ const passeio: ConteudoDoPasseio = {
 };
 
 function montar(extra: Partial<Parameters<typeof Passeio>[0]> = {}) {
-    return render(<Passeio passeio={passeio} fase={{ numero: 1, ano: 1985, linguagem: 'Assembly', arquivo: 'hello.asm' }} posicao={{ n: 2, total: 5 }} anterior="asm-1" concluido={false} {...extra} />);
+    return render(<Passeio passeio={passeio} fase={{ numero: 1, ano: 1985, linguagem: 'Assembly', arquivo: 'hello.asm' }} posicao={{ n: 2, total: 6 }} anterior="asm-1" concluido={false} {...extra} />);
 }
 
 function respostaDoServidor(destino: { tipo: string; destino: string }, ok = true) {
@@ -100,7 +100,7 @@ describe('Passeio', () => {
         expect(visitar).toHaveBeenCalledWith('/passeio/asm-3');
     });
 
-    it('ao fechar a quinta tarefa, o botão leva à viagem de época', async () => {
+    it('ao fechar a tarefa da época, o botão leva à viagem', async () => {
         await ateExecutar({ tipo: 'viagem', destino: '/viagem/1?passeio=1' });
         const botao = screen.getByRole('button', { name: 'Viajar para a próxima época' });
         await act(async () => {
@@ -140,10 +140,10 @@ describe('Passeio', () => {
         expect(screen.getByRole('link', { name: 'Quero tentar eu mesmo' })).toHaveAttribute('href', '/modo');
     });
 
-    it('mostra "tarefa N de 5" e a época na barra de progresso', () => {
+    it('mostra "tarefa N de 6" e a época na barra de progresso', () => {
         montar();
-        expect(screen.getByRole('progressbar', { name: 'Tarefa 2 de 5' })).toHaveAttribute('aria-valuenow', '2');
-        expect(screen.getByText('tarefa 2 de 5 · 1985')).toBeInTheDocument();
+        expect(screen.getByRole('progressbar', { name: 'Tarefa 2 de 6' })).toHaveAttribute('aria-valuenow', '2');
+        expect(screen.getByText('tarefa 2 de 6 · 1985')).toBeInTheDocument();
     });
 
     it('o glossário fica num painel recolhível', () => {

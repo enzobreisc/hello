@@ -4,8 +4,8 @@ use App\Jornada\CatalogoDeTarefas;
 use App\Passeio\CarregadorDePasseio;
 
 /*
- * Os 30 roteiros chegam de outras frentes (docs/passeio/<id>.json). Aqui eles são conferidos contra o contrato
- * de docs/passeio.md, sem depender do tamanho da pasta: vazia ou ausente passa.
+ * Os roteiros de docs/passeio/<id>.json são conferidos contra o contrato de docs/passeio.md. Os 6 da trilha são
+ * obrigatórios; os outros continuam validados se existirem.
  */
 
 function pastaDosRoteirosDoPasseio(): string
@@ -55,14 +55,29 @@ it('todo arquivo de docs/passeio cumpre o contrato', function () {
     expect($problemas)->toBe([], implode("\n", $problemas));
 });
 
-it('existem os 30 roteiros', function () {
-    $presentes = array_map(fn ($a) => basename($a, '.json'), glob(pastaDosRoteirosDoPasseio().'/*.json') ?: []);
-    $faltam = array_values(array_diff(idsDoJogoNoPasseio(), $presentes));
+it('os 6 roteiros da trilha existem e cumprem o contrato', function () {
+    $trilha = config('hello.passeio.trilha');
+    $catalogo = app(CatalogoDeTarefas::class);
+    $faltam = [];
+    $problemas = [];
 
-    if (count($presentes) < 30) {
-        $this->markTestSkipped('docs/passeio tem '.count($presentes).' de 30 roteiros ainda (faltam: '.implode(', ', $faltam).'). O teste passa a valer quando a pasta estiver cheia.');
+    expect($trilha)->toBe(['asm-1', 'c-1', 'php-1', 'sql-1', 'js-1', 'md-1']);
+
+    foreach ($trilha as $id) {
+        $arquivo = pastaDosRoteirosDoPasseio()."/{$id}.json";
+        if (! is_file($arquivo)) {
+            $faltam[] = $id;
+
+            continue;
+        }
+        $dados = json_decode((string) file_get_contents($arquivo), true);
+        foreach (CarregadorDePasseio::validar(is_array($dados) ? $dados : [], $id) as $erro) {
+            $problemas[] = "{$id}: {$erro}";
+        }
     }
 
-    expect($faltam)->toBe([], 'Faltam roteiros do Passeio: '.implode(', ', $faltam));
-    expect(count(idsDoJogoNoPasseio()))->toBe(30);
+    expect($faltam)->toBe([], 'Faltam roteiros da trilha: '.implode(', ', $faltam))
+        ->and($problemas)->toBe([], implode("\n", $problemas))
+        // Uma por fase, na ordem das épocas.
+        ->and(array_map(fn ($id) => $catalogo->tarefa($id)->fase, $trilha))->toBe([1, 2, 3, 4, 5, 6]);
 });

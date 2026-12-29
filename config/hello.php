@@ -135,6 +135,9 @@ return [
     */
     'passeio' => [
         'pasta' => base_path('docs/passeio'),
+        // A trilha: uma tarefa por fase (a primeira de cada época), na ordem das épocas. É a única lista do Passeio;
+        // as outras 24 tarefas ficam só no jogo normal. Tarefa fora daqui dá 404 em /passeio/{tarefa}.
+        'trilha' => ['asm-1', 'c-1', 'php-1', 'sql-1', 'js-1', 'md-1'],
     ],
 
     /*

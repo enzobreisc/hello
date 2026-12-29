@@ -7,6 +7,7 @@ use App\Correcao\ResultadoDeTeste;
 use App\Correcao\Tentativa;
 use App\Dificuldade\SolucaoVista;
 use App\Dificuldade\UsoDePista;
+use App\Jornada\CatalogoDeTarefas;
 use App\Jornada\Dialogos\ProgressoDoRoteiro;
 use App\Jornada\Http\LimitesDeUso;
 use App\Jornada\Progresso;
@@ -38,6 +39,26 @@ beforeEach(function () {
     ]);
 });
 
+/** Uma pasta temporária com um roteiro válido para cada tarefa da trilha (copiado de md-1). */
+function pastaComTrilhaCompleta(): string
+{
+    $pasta = sys_get_temp_dir().'/passeio-'.uniqid();
+    mkdir($pasta);
+    $modelo = json_decode((string) file_get_contents(base_path('tests/Fixtures/passeio/md-1.json')), true, flags: JSON_THROW_ON_ERROR);
+    foreach (config('hello.passeio.trilha') as $id) {
+        file_put_contents("{$pasta}/{$id}.json", json_encode(['id' => $id] + $modelo, JSON_UNESCAPED_UNICODE));
+    }
+    config(['hello.passeio.pasta' => $pasta]);
+
+    return $pasta;
+}
+
+function removerPasta(string $pasta): void
+{
+    array_map('unlink', glob("{$pasta}/*"));
+    rmdir($pasta);
+}
+
 function contaDoPasseio(): Jogador
 {
     return Jogador::create(['nome' => 'Ana', 'email' => 'ana@exemplo.com.br', 'password' => 'senha-secreta-123']);
@@ -52,7 +73,7 @@ function gravadoDoJogoNoPasseio(): array
 describe('quem entra', function () {
     it('o visitante e a conta abrem o Passeio', function (Jogador $quem) {
         $this->actingAs($quem)->get('/passeio/asm-1')->assertOk()
-            ->assertInertia(fn ($p) => $p->component('Passeio')->where('passeio.id', 'asm-1')->where('posicao', ['n' => 1, 'total' => 5]));
+            ->assertInertia(fn ($p) => $p->component('Passeio')->where('passeio.id', 'asm-1')->where('posicao', ['n' => 1, 'total' => 6]));
     })->with([
         'visitante' => fn () => Jogador::create(),
         'conta' => fn () => contaDoPasseio(),
@@ -71,7 +92,29 @@ describe('quem entra', function () {
         $this->actingAs($jogador)->get('/passeio')->assertRedirect('/passeio/asm-1');
 
         PasseioConcluido::create(['jogador_id' => $jogador->id, 'tarefa' => 'asm-1', 'concluido_em' => now()]);
-        $this->actingAs($jogador)->get('/passeio')->assertRedirect('/passeio/asm-2');
+        $this->actingAs($jogador)->get('/passeio')->assertRedirect('/passeio/c-1');
+    });
+
+    it('a barra mostra "tarefa N de 6" nas seis épocas, e a anterior é a da época de trás', function () {
+        $jogador = Jogador::create();
+        foreach (['asm-1' => [1, null], 'c-1' => [2, 'asm-1'], 'php-1' => [3, 'c-1']] as $id => [$n, $anterior]) {
+            $this->actingAs($jogador)->get("/passeio/{$id}")->assertOk()
+                ->assertInertia(fn ($p) => $p->where('posicao', ['n' => $n, 'total' => 6])->where('anterior', $anterior));
+        }
+    });
+
+    it('com só algumas fases ativas, a trilha encolhe junto', function () {
+        config(['hello.fases_ativas' => [1, 2]]);
+        $this->actingAs(Jogador::create())->get('/passeio/c-1')->assertOk()
+            ->assertInertia(fn ($p) => $p->where('posicao', ['n' => 2, 'total' => 2]));
+    });
+
+    it('a lista do Passeio é uma só, na config, uma tarefa por fase e na ordem das épocas', function () {
+        $ids = config('hello.passeio.trilha');
+        $catalogo = app(CatalogoDeTarefas::class);
+
+        expect($ids)->toBe(['asm-1', 'c-1', 'php-1', 'sql-1', 'js-1', 'md-1'])
+            ->and(array_map(fn ($id) => $catalogo->tarefa($id)->fase, $ids))->toBe([1, 2, 3, 4, 5, 6]);
     });
 });
 
@@ -88,6 +131,17 @@ describe('o que é 404', function () {
         $this->actingAs(Jogador::create())->postJson("/passeio/{$id}/concluir")->assertNotFound();
         expect(PasseioVisto::count())->toBe(0);
     })->with(['..%2F..%2F.env', '..', 'ASM-1', 'asm-1.json', 'asm-001', 'xyz-1', '%00', 'asm-1%00', 'asm-1%2F..%2Fasm-2']);
+
+    it('tarefa do jogo fora da trilha: 404, sem gravar nada, mesmo com arquivo de Passeio', function (string $id) {
+        $jogador = Jogador::create();
+        $antes = gravadoDoJogoNoPasseio();
+
+        $this->actingAs($jogador)->get("/passeio/{$id}")->assertNotFound();
+        $this->actingAs($jogador)->postJson("/passeio/{$id}/concluir")->assertNotFound();
+
+        expect(PasseioVisto::count())->toBe(0)->and(PasseioConcluido::count())->toBe(0)
+            ->and(gravadoDoJogoNoPasseio())->toBe($antes);
+    })->with(['asm-2', 'md-4']);
 
     it('tarefa que existe mas sem arquivo de Passeio, sem dizer onde o arquivo mora', function () {
         $r = $this->actingAs(Jogador::create())->get('/passeio/sql-1')->assertNotFound();
@@ -128,7 +182,7 @@ describe('o que grava', function () {
         $antes = gravadoDoJogoNoPasseio();
 
         $this->actingAs($jogador)->postJson('/passeio/asm-1/concluir')->assertOk()
-            ->assertJson(['tipo' => 'tarefa', 'destino' => '/passeio/asm-2']);
+            ->assertJson(['tipo' => 'viagem', 'destino' => '/viagem/1?passeio=1']);
         $this->actingAs($jogador)->postJson('/passeio/asm-1/concluir')->assertOk();
 
         expect(gravadoDoJogoNoPasseio())->toBe($antes)
@@ -137,48 +191,37 @@ describe('o que grava', function () {
             ->and(app(Ranking::class)->pagina(1)['linhas'])->toBe([]);
     });
 
-    it('concluir a quinta tarefa leva à viagem; concluir a última do jogo, ao final', function () {
+    it('cada tarefa da trilha fecha a época: viagem até a penúltima, final na última', function () {
+        $pasta = pastaComTrilhaCompleta();
         $jogador = Jogador::create();
-        foreach (['asm-1', 'asm-2', 'asm-3', 'asm-4'] as $id) {
-            PasseioConcluido::create(['jogador_id' => $jogador->id, 'tarefa' => $id, 'concluido_em' => now()]);
-        }
-        // O arquivo da asm-5 não existe nas fixtures: usa uma pasta própria só para esta tarefa.
-        $pasta = sys_get_temp_dir().'/passeio-'.uniqid();
-        mkdir($pasta);
-        foreach (['asm-5', 'md-5'] as $id) {
-            file_put_contents("{$pasta}/{$id}.json", json_encode(json_decode((string) file_get_contents(base_path('tests/Fixtures/passeio/md-1.json')), true, flags: JSON_THROW_ON_ERROR) + [], JSON_UNESCAPED_UNICODE));
-            $d = json_decode((string) file_get_contents("{$pasta}/{$id}.json"), true);
-            $d['id'] = $id;
-            file_put_contents("{$pasta}/{$id}.json", json_encode($d, JSON_UNESCAPED_UNICODE));
-        }
-        config(['hello.passeio.pasta' => $pasta]);
+        $esperado = ['asm-1' => 1, 'c-1' => 2, 'php-1' => 3, 'sql-1' => 4, 'js-1' => 5];
 
-        $this->actingAs($jogador)->postJson('/passeio/asm-5/concluir')->assertOk()
-            ->assertJson(['tipo' => 'viagem', 'destino' => '/viagem/1?passeio=1']);
-
-        foreach (['sql-1', 'sql-2', 'sql-3', 'sql-4', 'sql-5', 'md-1', 'md-2', 'md-3', 'md-4'] as $id) {
-            PasseioConcluido::create(['jogador_id' => $jogador->id, 'tarefa' => $id, 'concluido_em' => now()]);
+        foreach ($esperado as $id => $fase) {
+            $this->actingAs($jogador)->postJson("/passeio/{$id}/concluir")->assertOk()
+                ->assertJson(['tipo' => 'viagem', 'destino' => "/viagem/{$fase}?passeio=1"]);
         }
-        $this->actingAs($jogador)->postJson('/passeio/md-5/concluir')->assertOk()
+        $this->actingAs($jogador)->postJson('/passeio/md-1/concluir')->assertOk()
             ->assertJson(['tipo' => 'final', 'destino' => '/final?passeio=1']);
 
-        array_map('unlink', glob("{$pasta}/*"));
-        rmdir($pasta);
+        removerPasta($pasta);
     });
 
-    it('quem pulou tarefas volta à primeira que falta da fase em vez de ir à viagem', function () {
+    it('quem pulou épocas e conclui a última volta à primeira que falta em vez de ir ao final', function () {
+        $pasta = pastaComTrilhaCompleta();
         $jogador = Jogador::create();
-        $pasta = sys_get_temp_dir().'/passeio-'.uniqid();
-        mkdir($pasta);
-        $d = json_decode((string) file_get_contents(base_path('tests/Fixtures/passeio/md-1.json')), true);
-        file_put_contents("{$pasta}/asm-5.json", json_encode(['id' => 'asm-5'] + $d, JSON_UNESCAPED_UNICODE));
-        config(['hello.passeio.pasta' => $pasta]);
 
-        $this->actingAs($jogador)->postJson('/passeio/asm-5/concluir')->assertOk()
+        $this->actingAs($jogador)->postJson('/passeio/md-1/concluir')->assertOk()
             ->assertJson(['tipo' => 'tarefa', 'destino' => '/passeio/asm-1']);
 
-        array_map('unlink', glob("{$pasta}/*"));
-        rmdir($pasta);
+        removerPasta($pasta);
+    });
+
+    it('com a última fase fora do jogo, a última da trilha ativa leva ao final', function () {
+        config(['hello.fases_ativas' => [1, 2]]);
+        $jogador = Jogador::create();
+
+        $this->actingAs($jogador)->postJson('/passeio/asm-1/concluir')->assertOk()->assertJson(['tipo' => 'viagem']);
+        $this->actingAs($jogador)->postJson('/passeio/c-1/concluir')->assertOk()->assertJson(['tipo' => 'final']);
     });
 });
 
@@ -214,7 +257,7 @@ describe('ranking', function () {
 
     it('abrir o Passeio de OUTRA tarefa não mexe nesta', function () {
         $jogador = contaDoPasseio();
-        $this->actingAs($jogador)->get('/passeio/asm-2')->assertOk();
+        $this->actingAs($jogador)->get('/passeio/c-1')->assertOk();
 
         aprovarNoPasseio($jogador);
 
@@ -260,38 +303,42 @@ describe('a porta das cenas', function () {
         }
     }
 
-    it('cinco tarefas lidas no Passeio abrem a viagem da época, e quatro não', function () {
+    it('a tarefa da trilha lida no Passeio abre a viagem da época; sem lê-la, não', function () {
         $jogador = Jogador::create();
-        lerNoPasseio($jogador, ['asm-1', 'asm-2', 'asm-3', 'asm-4']);
+        lerNoPasseio($jogador, ['asm-2', 'asm-3', 'asm-4', 'asm-5']);
         $this->actingAs($jogador)->get('/viagem/1')->assertRedirect();
 
-        lerNoPasseio($jogador, ['asm-5']);
+        lerNoPasseio($jogador, ['asm-1']);
         $this->actingAs($jogador)->get('/viagem/1?passeio=1')->assertOk()->assertInertia(fn ($p) => $p->component('Viagem')->where('passeio', true));
         $this->actingAs($jogador)->get('/viagem/1')->assertOk()->assertInertia(fn ($p) => $p->where('passeio', false));
+        // A viagem de uma época que ele não leu continua fechada.
+        $this->actingAs($jogador)->get('/viagem/2')->assertRedirect();
     });
 
-    it('as seis épocas lidas abrem o final; falta uma e ele continua fechado', function () {
+    it('as seis tarefas da trilha lidas abrem o final; falta uma e ele continua fechado', function () {
         $jogador = Jogador::create();
-        $todas = ['asm', 'c', 'php', 'sql', 'js', 'md'];
-        foreach ($todas as $prefixo) {
-            if ($prefixo !== 'md') {
-                lerNoPasseio($jogador, array_map(fn ($n) => "{$prefixo}-{$n}", range(1, 5)));
-            }
-        }
+        lerNoPasseio($jogador, ['asm-1', 'c-1', 'php-1', 'sql-1', 'js-1']);
         $this->actingAs($jogador)->get('/final')->assertRedirect();
 
-        lerNoPasseio($jogador, array_map(fn ($n) => "md-{$n}", range(1, 5)));
+        lerNoPasseio($jogador, ['md-1']);
         $this->actingAs($jogador)->get('/final?passeio=1')->assertOk();
     });
 
-    it('misturar tarefas jogadas e lidas também fecha a fase', function () {
+    it('jogar a época inteira também fecha a fase, sem Passeio', function () {
         $jogador = Jogador::create();
-        lerNoPasseio($jogador, ['asm-1', 'asm-2']);
-        foreach (['asm-3', 'asm-4', 'asm-5'] as $id) {
+        foreach (['asm-1', 'asm-2', 'asm-3', 'asm-4', 'asm-5'] as $id) {
             Progresso::create(['jogador_id' => $jogador->id, 'tarefa' => $id, 'concluida_em' => now()]);
         }
 
         $this->actingAs($jogador)->get('/viagem/1')->assertOk();
+    });
+
+    it('ler no Passeio uma tarefa de fora da trilha não fecha a época', function () {
+        $jogador = Jogador::create();
+        lerNoPasseio($jogador, ['asm-2', 'asm-3', 'asm-4', 'asm-5']);
+        Progresso::create(['jogador_id' => $jogador->id, 'tarefa' => 'asm-1', 'concluida_em' => now()]);
+
+        $this->actingAs($jogador)->get('/viagem/1')->assertRedirect();
     });
 });
 
@@ -313,6 +360,7 @@ describe('o que vai ao navegador', function () {
     });
 
     it('o texto de md-4 que manda enviar o .env chega só como exemplo para ler', function () {
+        config(['hello.passeio.trilha' => ['md-4']]);
         $props = $this->actingAs(Jogador::create())->get('/passeio/md-4')->assertOk()->viewData('page')['props'];
 
         expect($props['passeio']['codigo'])->toContain('envie o .env')
