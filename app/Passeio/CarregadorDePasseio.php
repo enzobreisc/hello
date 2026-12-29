@@ -57,7 +57,11 @@ class CarregadorDePasseio
         return $c === false ? null : $c;
     }
 
-    /** Os ids que têm arquivo na pasta (só para teste e diagnóstico). @return list<string> */
+    /**
+     * Os ids que têm arquivo na pasta (só para teste e diagnóstico).
+     *
+     * @return list<string>
+     */
     public function ids(): array
     {
         $ids = [];
