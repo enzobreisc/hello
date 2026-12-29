@@ -87,9 +87,9 @@
 /* balão do Hello */
 .hv2 .pas-balao { padding:14px 18px 16px; position:absolute; z-index:9; background:var(--papel); color:var(--tinta); border:4px solid var(--tinta); border-radius:16px; box-shadow:0 5px 0 rgba(0,0,0,.4); }
 .hv2 .pas-balao::after { content:""; position:absolute; width:20px; height:20px; background:var(--papel); border-right:4px solid var(--tinta); border-bottom:4px solid var(--tinta); transform:rotate(45deg); }
-.hv2 .pas-balao.base-esq::after { left:34px; bottom:-14px; }
-.hv2 .pas-balao.base-dir::after { right:34px; bottom:-14px; }
-.hv2 .pas-balao.lado-esq::after { left:-14px; top:34px; transform:rotate(135deg); }
+.hv2 .pas-balao.pas-base-esq::after { left:34px; bottom:-14px; }
+.hv2 .pas-balao.pas-base-dir::after { right:34px; bottom:-14px; }
+.hv2 .pas-balao.pas-lado-esq::after { left:-14px; top:34px; transform:rotate(135deg); }
 .hv2 .pas-balao.retro { font:400 25px/1 "VT323",monospace; padding:10px 16px 12px; letter-spacing:.01em; }
 
 /* trilha de seis épocas */
@@ -98,8 +98,8 @@
 .hv2 .pas-trilha .pas-quem b { color:var(--papel); }
 .hv2 .pas-par { flex:1 1 auto; display:flex; align-items:center; gap:7px; height:40px; padding:0 9px; border:3px solid var(--linha); border-radius:10px; background:var(--superficie); font:600 13px "IBM Plex Mono",monospace; color:var(--suave); white-space:nowrap; min-width:0; }
 .hv2 .pas-par i { width:14px; height:14px; border-radius:3px; flex:none; display:block; border:2px solid var(--tinta); }
-.hv2 .pas-par.agora { border-color:var(--ambar); color:var(--papel); background:var(--tinta); }
-.hv2 .pas-par.lido { color:var(--papel); }
+.hv2 .pas-par.pas-agora { border-color:var(--ambar); color:var(--papel); background:var(--tinta); }
+.hv2 .pas-par.pas-lido { color:var(--papel); }
 
 .hv2.pas-visita-d { width:1280px; height:800px; }
 
@@ -109,12 +109,12 @@
 <div class="hud"><span class="era">1985 · Assembly</span><span class="arquivo">hello<b>.asm</b></span><span class="pas-tag">Passeio</span><span class="sp"></span><span class="pas-selo"><svg class="pas-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12Q12 3 22 12Q12 21 2 12z" fill="#F2F0E8" stroke="#101218" stroke-width="2.6" stroke-linejoin="round"/><circle cx="12" cy="12" r="3.6" fill="#101218"/></svg>Só leitura · 0 ponto · fora do ranking</span><span class="som"><svg class="pas-mudo" viewBox="0 0 24 24" fill="none" stroke="#B9BCC8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-label="Som desligado"><path d="M4 9v6h4l5 4V5L8 9z" fill="#B9BCC8"/><path d="M3 3l18 18" stroke="#FFB23E"/></svg></span><span class="btn sec">Sair do Passeio</span></div>
 <span class="alvo" style="left:668px;top:338px;width:216px;height:226px"></span>
 <span class="rotulo" style="left:690px;top:298px"><kbd>1</kbd>Computador</span>
-<div class="pas-balao retro base-esq" style="left:372px;top:454px;width:238px">OI! SOU O HELLO.<br>256K DE MEMÓRIA.<br>IMPRESSIONANTE, NÉ?</div>
+<div class="pas-balao retro pas-base-esq" style="left:372px;top:454px;width:238px">OI! SOU O HELLO.<br>256K DE MEMÓRIA.<br>IMPRESSIONANTE, NÉ?</div>
 <div style="position:absolute;left:482.0px;top:537.2px;z-index:5"><svg class="pas-hello" xmlns="http://www.w3.org/2000/svg" viewBox="-70 -164 184 176" width="220.8" height="211.2" role="img" aria-label="Hello, o arquivo que guia o Passeio"><ellipse cx="0" cy="0" rx="50" ry="7" fill="#101218" opacity=".28"/><path d="M-16 -32V-12" stroke="#101218" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M16 -32V-12" stroke="#101218" stroke-width="6" stroke-linecap="round" fill="none"/><ellipse cx="-20" cy="-7" rx="15" ry="8" fill="#FFD84A" stroke="#101218" stroke-width="4"/><ellipse cx="20" cy="-7" rx="15" ry="8" fill="#FFD84A" stroke="#101218" stroke-width="4"/><path d="M-40 -88Q-62 -82 -58 -58" stroke="#101218" stroke-width="5.5" stroke-linecap="round" fill="none"/><circle cx="-58" cy="-54" r="8.5" fill="#FFD84A" stroke="#101218" stroke-width="3.5"/><path d="M40 -88Q70 -111 100 -150" stroke="#101218" stroke-width="5.5" stroke-linecap="round" fill="none"/><circle cx="100" cy="-150" r="9.5" fill="#FFD84A" stroke="#101218" stroke-width="3.5"/><path d="M-40 -150H12L40 -122V-30H-40z" fill="#F2F0E8"/><rect x="-40.00" y="-62" width="13.4" height="32" fill="#5CFF8F"/><rect x="-26.66" y="-62" width="13.4" height="32" fill="#C9C6BC"/><rect x="-13.32" y="-62" width="13.4" height="32" fill="#4F74E8"/><rect x="0.02" y="-62" width="13.4" height="32" fill="#FF8A4C"/><rect x="13.36" y="-62" width="13.4" height="32" fill="#FFD84A"/><rect x="26.70" y="-62" width="13.4" height="32" fill="#B79CFF"/><path d="M12 -150V-122H40z" fill="#A9A79F" stroke="#101218" stroke-width="4" stroke-linejoin="round"/><path d="M-40 -150H12L40 -122V-30H-40z" fill="none" stroke="#101218" stroke-width="4" stroke-linejoin="round"/><path d="M-40 -62H40" stroke="#101218" stroke-width="3"/><g transform="translate(-31.6 -104) scale(.6)"><path d="M30 20H40V38Q44 33 50 33Q62 33 62 46V64H52V48Q52 42 47 42Q40 42 40 50V64H30z" fill="#101218"/></g><circle cx="-14" cy="-122" r="5.5" fill="#101218"/><circle cx="8" cy="-122" r="5.5" fill="#101218"/><path d="M-16 -108Q-3 -98 10 -108" stroke="#101218" stroke-width="3.5" stroke-linecap="round" fill="none"/></svg></div>
 <div class="pas-cartao" style="left:896px;top:76px;width:360px">
 <div class="pas-topo"><span>A VISITA · 1985</span><span class="pas-pontos" aria-label="objeto 1 de 5"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
 <div class="pas-corpo"><small>Objeto 1 de 5</small><h2>O micro da sala</h2><p>Em 1985, o micro de escritório era nacional: a reserva de mercado, de 1984, limitava a importação. “XT” vinha do PC XT da IBM, e os compatíveis feitos aqui ficaram com o apelido. Tela verde, disquete de 5¼ polegadas e uns 256K de memória.</p>
 <div class="pas-acoes"><span class="btn">Ler o programa<svg class="pas-seta" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10H16M11 4L17 10L11 16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="btn sec">Próximo objeto: Telefone</span></div></div>
 </div>
-<div class="pas-trilha"><span class="pas-quem">Trilha · tarefa <b>1 de 6</b></span><span class="pas-par agora"><i style="background:#5CFF8F"></i>1985 Assembly</span><span class="pas-par"><i style="background:#C9C6BC"></i>1989 C</span><span class="pas-par"><i style="background:#4F74E8"></i>2000 PHP</span><span class="pas-par"><i style="background:#FF8A4C"></i>2005 SQL</span><span class="pas-par"><i style="background:#FFD84A"></i>2015 JavaScript</span><span class="pas-par"><i style="background:#B79CFF"></i>2026 Agentes de IA</span></div>
+<div class="pas-trilha"><span class="pas-quem">Trilha · tarefa <b>1 de 6</b></span><span class="pas-par pas-agora"><i style="background:#5CFF8F"></i>1985 Assembly</span><span class="pas-par"><i style="background:#C9C6BC"></i>1989 C</span><span class="pas-par"><i style="background:#4F74E8"></i>2000 PHP</span><span class="pas-par"><i style="background:#FF8A4C"></i>2005 SQL</span><span class="pas-par"><i style="background:#FFD84A"></i>2015 JavaScript</span><span class="pas-par"><i style="background:#B79CFF"></i>2026 Agentes de IA</span></div>
 </div>
