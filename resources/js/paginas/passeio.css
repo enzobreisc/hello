@@ -1,0 +1,384 @@
+/* O Passeio: a trilha de leitura. As cores vêm da época (design/epocas); aqui só se ligam os papéis desta tela. */
+.passeio {
+    --pp-fundo: var(--ep-fundo);
+    --pp-codigo-bg: var(--ep-fundo);
+    --pp-codigo-fg: var(--ep-codigo);
+    --pp-destaque-bg: var(--ep-destaque-bg);
+    --pp-destaque-fg: var(--ep-destaque-fg);
+    --pp-num: var(--ep-numero-linha, #8d94a2);
+    --pp-painel-bg: var(--ep-painel, var(--ep-fundo));
+    --pp-painel-fg: var(--ep-texto);
+    --pp-linha: var(--ep-contorno, currentColor);
+    --pp-acao-bg: var(--ep-acao-bg);
+    --pp-acao-fg: var(--ep-acao-fg);
+    --pp-terminal-bg: #000;
+    --pp-terminal-fg: #e8e8e8;
+    --pp-sobre-fundo: var(--ep-texto);
+
+    background: var(--pp-fundo);
+    color: var(--pp-sobre-fundo);
+    display: flex;
+    flex-direction: column;
+}
+
+.passeio[data-epoca='1985'] {
+    --pp-codigo-bg: var(--ep-tela);
+    --pp-destaque-bg: rgb(79 217 119 / 22%);
+    --pp-num: #6fa97e;
+    --pp-linha: var(--ep-moldura);
+    --pp-terminal-bg: var(--ep-tela);
+    --pp-terminal-fg: var(--ep-codigo);
+    --pp-sobre-fundo: #fbf7ea;
+}
+
+.passeio[data-epoca='1989'] {
+    --pp-painel-bg: var(--ep-barra-bg);
+    --pp-painel-fg: var(--ep-barra-fg);
+    --pp-linha: var(--ep-borda);
+    --pp-terminal-bg: var(--ep-saida-bg);
+    --pp-terminal-fg: var(--ep-texto);
+}
+
+.passeio[data-epoca='2000'] {
+    --pp-codigo-bg: var(--ep-campo);
+    --pp-painel-bg: var(--ep-janela);
+    --pp-linha: var(--ep-bisel-escuro);
+    --pp-num: #555a63;
+    --pp-terminal-bg: #101218;
+    --pp-terminal-fg: #d2d2cb;
+    --pp-sobre-fundo: #fff;
+}
+
+.passeio[data-epoca='2005'] {
+    --pp-codigo-bg: var(--ep-campo);
+    --pp-linha: var(--ep-painel-borda);
+    --pp-terminal-bg: #16202b;
+    --pp-terminal-fg: #f1efe8;
+    --pp-sobre-fundo: #fff;
+}
+
+.passeio[data-epoca='2015'] {
+    --pp-painel-bg: var(--ep-lateral);
+    --pp-linha: var(--ep-linha);
+    --pp-terminal-bg: #111418;
+    --pp-terminal-fg: var(--ep-texto);
+}
+
+.passeio[data-epoca='2026'] {
+    --pp-painel-bg: var(--ep-selecao-bg);
+    --pp-linha: var(--ep-linha);
+    --pp-terminal-bg: var(--ep-terminal);
+    --pp-terminal-fg: var(--ep-texto);
+}
+
+.passeio-topo {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 16px 24px;
+    padding: 12px 24px;
+    border-bottom: 1px solid var(--pp-linha);
+}
+
+.passeio-marca {
+    font-family: var(--fonte-codigo, monospace);
+    font-weight: 600;
+    font-size: 22px;
+    text-decoration: none;
+    color: inherit;
+}
+
+.passeio-marca span {
+    color: var(--ep-acao-bg);
+}
+
+.passeio-progresso {
+    min-width: 0;
+}
+
+.passeio-progresso p {
+    margin: 4px 0 0;
+    font-size: 14px;
+}
+
+.passeio-barra {
+    height: 8px;
+    border: 1px solid var(--pp-linha);
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.passeio-barra span {
+    display: block;
+    height: 100%;
+    background: var(--pp-acao-bg);
+}
+
+.passeio-tentar {
+    padding: 10px 14px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    border: 2px solid currentcolor;
+    border-radius: var(--ep-raio, 4px);
+    color: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    text-align: center;
+}
+
+.passeio-tentar:hover {
+    background: var(--pp-acao-bg);
+    color: var(--pp-acao-fg);
+    border-color: var(--pp-acao-bg);
+}
+
+.passeio-corpo {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 24px 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.passeio-titulo h1 {
+    font-size: clamp(24px, 4vw, 34px);
+    line-height: 1.15;
+}
+
+.passeio-titulo p {
+    margin: 6px 0 0;
+    max-width: 70ch;
+}
+
+.passeio-titulo .passeio-arquivo {
+    margin: 0 0 6px;
+    font-family: var(--ep-fonte-codigo);
+    font-size: 15px;
+    opacity: 0.85;
+}
+
+.passeio-grade {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+}
+
+.passeio-codigo {
+    min-width: 0;
+    background: var(--pp-codigo-bg);
+    color: var(--pp-codigo-fg);
+    border: 2px solid var(--pp-linha);
+    border-radius: var(--ep-raio, 4px);
+}
+
+.passeio-codigo pre {
+    margin: 0;
+    padding: 10px 0;
+    max-height: 62vh;
+    overflow: auto;
+    font-family: var(--ep-fonte-codigo);
+    font-size: var(--ep-tam-codigo, 16px);
+    line-height: var(--ep-alt-linha-codigo, 1.5);
+}
+
+.passeio-codigo code {
+    display: block;
+    width: max-content;
+    min-width: 100%;
+    font: inherit;
+}
+
+.passeio-linha {
+    display: flex;
+    gap: 14px;
+    padding: 0 14px 0 0;
+    border-left: 4px solid transparent;
+}
+
+.passeio-linha[data-atual='sim'] {
+    background: var(--pp-destaque-bg);
+    color: var(--pp-destaque-fg, inherit);
+    border-left-color: var(--pp-acao-bg);
+}
+
+.passeio-num {
+    flex: none;
+    min-width: 3ch;
+    padding-left: 8px;
+    text-align: right;
+    color: var(--pp-num);
+    user-select: none;
+}
+
+.passeio-linha[data-atual='sim'] .passeio-num {
+    color: inherit;
+}
+
+.passeio-texto {
+    white-space: pre;
+}
+
+.passeio-explica {
+    min-width: 0;
+    padding: 18px;
+    background: var(--pp-painel-bg);
+    color: var(--pp-painel-fg);
+    border: 2px solid var(--pp-linha);
+    border-radius: var(--ep-raio, 4px);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.passeio-bloco-n {
+    margin: 0;
+    font-size: 14px;
+    opacity: 0.85;
+}
+
+.passeio-explica h2 {
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+
+.passeio-explica p {
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.5;
+}
+
+.passeio-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.passeio-botao {
+    min-height: 44px;
+    padding: 10px 18px;
+    border: 2px solid var(--pp-acao-bg);
+    border-radius: var(--ep-raio, 4px);
+    background: var(--pp-acao-bg);
+    color: var(--pp-acao-fg);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.passeio-botao.secundario {
+    background: transparent;
+    color: inherit;
+    border-color: currentcolor;
+}
+
+.passeio-botao:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.passeio-glossario {
+    border-top: 1px solid var(--pp-linha);
+    padding-top: 10px;
+}
+
+.passeio-glossario summary {
+    cursor: pointer;
+    font-weight: 600;
+    min-height: 32px;
+}
+
+.passeio-glossario dl {
+    margin: 8px 0 0;
+    display: grid;
+    gap: 10px;
+}
+
+.passeio-glossario dt {
+    font-weight: 600;
+}
+
+.passeio-glossario dd {
+    margin: 2px 0 0;
+    font-size: 16px;
+}
+
+.passeio-resultado {
+    background: var(--pp-painel-bg);
+    color: var(--pp-painel-fg);
+    border: 2px solid var(--pp-linha);
+    border-radius: var(--ep-raio, 4px);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.passeio-resultado[hidden] {
+    display: none;
+}
+
+.passeio-terminal {
+    margin: 0;
+    padding: 12px 14px;
+    background: var(--pp-terminal-bg);
+    color: var(--pp-terminal-fg);
+    font-family: var(--ep-fonte-codigo);
+    font-size: var(--ep-tam-codigo, 16px);
+    overflow-x: auto;
+    border-radius: var(--ep-raio, 4px);
+    white-space: pre;
+}
+
+.passeio-mudou {
+    margin: 0;
+    font-size: 18px;
+}
+
+.passeio-erro {
+    margin: 0;
+    font-weight: 600;
+}
+
+.passeio-volta {
+    margin: 0;
+}
+
+@media (max-width: 899px) {
+    .passeio-topo {
+        grid-template-columns: minmax(0, 1fr) auto;
+        padding: 10px 16px;
+    }
+
+    .passeio-progresso {
+        grid-column: 1 / -1;
+        grid-row: 2;
+    }
+
+    .passeio-tentar {
+        padding: 8px 10px;
+        font-size: 14px;
+    }
+
+    .passeio-corpo {
+        padding: 16px 16px 40px;
+    }
+
+    .passeio-grade {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .passeio-codigo pre {
+        max-height: 40vh;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .passeio * {
+        scroll-behavior: auto !important;
+        transition: none !important;
+        animation: none !important;
+    }
+}

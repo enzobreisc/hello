@@ -130,6 +130,14 @@ return [
     ],
 
     /*
+    | O Passeio (docs/passeio.md): a trilha de leitura. Serve só os arquivos de docs/passeio/<id>.json;
+    | a pasta pode ser trocada nos testes.
+    */
+    'passeio' => [
+        'pasta' => base_path('docs/passeio'),
+    ],
+
+    /*
     | A mesa do dev: conversas de cada tarefa, abertura e pontes (docs/mensagens/README.md).
     | A pasta pode ser trocada nos testes.
     */

@@ -79,7 +79,8 @@ class CalculadoraDoEstado
             falhasNaEtapa: $falhas,
             // O botão só abre quando há o que entregar: sem a solução da etapa no arquivo, o jogador fica com as pistas.
             solucaoDisponivel: ! $concluida && $modo === Modo::Facil && $falhas >= $minimo && $conteudo !== null && $conteudo->temSolucao($etapa),
-            comAjuda: $solucoes->isNotEmpty(),
+            // Só a solução comentada trava o modo da etapa (tem etapa); o Passeio não, mas vale com_ajuda do mesmo jeito.
+            comAjuda: $solucoes->isNotEmpty() || SolucaoVista::tarefaComAjuda($jogadorId, $tarefa->id),
             custoDePistas: (int) $pistas->sum('custo'),
         );
     }

@@ -64,3 +64,7 @@ Em nenhum modo: testes escondidos, `solucao_comentada` (só sai na resposta do p
 - Os arquivos `docs/dificuldade/<id>.json` e os guias vêm de outro trabalho; até chegarem, os modos mudam as regras mas não o conteúdo.
 - O ranking ainda não existe: `progressos.pontos` e `progressos.com_ajuda` são os campos que ele vai ler.
 - Fases da versão 2 (C, PHP, JS) rodam no navegador e não têm corretor no servidor; os modos delas dependem dessa etapa.
+
+## O Passeio (trilha de leitura)
+
+Além dos três modos, quem não quer digitar nada pode fazer o **Passeio** (`docs/passeio.md`): o código pronto, explicado bloco a bloco, sem tentativa nem pontos. Abrir o Passeio de uma tarefa a deixa `com_ajuda` (0 ponto, fora do ranking) se ela for resolvida depois, pela mesma via da solução comentada (`SolucaoVista::tarefaComAjuda`), sem prender o modo da etapa. A tela tem o link "Quero tentar eu mesmo" para a escolha de modo.

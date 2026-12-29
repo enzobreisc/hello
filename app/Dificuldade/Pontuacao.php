@@ -12,7 +12,7 @@ use App\Jornada\Tarefa;
  *
  * O modo que vale é o MAIS FÁCIL usado em qualquer envio ou pista da tarefa. Assim, vencer a etapa 1 no Fácil
  * e a 3 no Difícil não rende o multiplicador do Difícil. As pistas do Fácil custam 0, as do Normal custam 10, 25 e 50.
- * O multiplicador é 0,5, 1 e 1,5. Quem viu a solução comentada fica com 0 pontos e fora do ranking.
+ * O multiplicador é 0,5, 1 e 1,5. Quem viu a solução comentada, ou abriu o Passeio da tarefa, fica com 0 pontos e fora do ranking.
  */
 class Pontuacao
 {
@@ -38,7 +38,7 @@ class Pontuacao
             $modo = Modo::Normal;
         }
 
-        $comAjuda = SolucaoVista::where('jogador_id', $jogadorId)->where('tarefa', $tarefa->id)->exists();
+        $comAjuda = SolucaoVista::tarefaComAjuda($jogadorId, $tarefa->id);
         $custo = (int) $pistas->sum('custo');
         $base = (int) config($tarefa->extras['chefe'] ?? false ? 'hello.pontos.desafio' : 'hello.pontos.base', 100);
 
