@@ -2,14 +2,14 @@
 
 O andar do time de produto, em Belo Horizonte, numa sexta-feira de dezembro, no fim da tarde. Cena em `cena.svg` (1280 x 800, estado 2/5, 17:51), reaproveitada inline nos cinco HTML. Fichas e pontos: `docs/v2/escritorios/2026.md`. Guia de estilo: `../ESTILO.md`.
 
-**Tarefa mostrada:** `md-3` (Ferramentas e custo), etapa 1. Calendário em 2/5, então a terceira tarefa está em curso, e é a que melhor mostra 2026: a demanda chega como **alerta do Painel** (canal que só existe nesta época) e a etapa 1 chega pelo **chat da Neide**. Mensagens reais de `docs/mensagens/md-3.json`: `md-3-demanda` (com o anexo de log), `md-3-demanda-r1`, `md-3-demanda-r1-rep` e `md-3-e1`. A porta usa `md-5-fim` e `md-5-fim-r1` (Tânia, 17:57).
+**Tarefa mostrada:** `md-3` (Ferramentas e custo), etapa 1. Calendário em 2/5, então a terceira tarefa está em curso, e é a que melhor mostra 2026: a demanda chega como **alerta do Painel** (canal que só existe nesta época) e a etapa 1 chega pelo **chat da Neide**. Mensagens reais de `docs/mensagens/md-3.json`: `md-3-demanda` (com o anexo de log), `md-3-demanda-r1`, `md-3-demanda-r1-rep` e `md-3-e1`. A porta usa `md-5-fim` (Tânia, `hora` 18:28), a resposta `md-5-fim-r1` do jogador e a réplica `md-5-fim-r1` da Tânia (18:29). O relógio da parede mostra 18:28.
 
 | Arquivo | Mostra |
 | --- | --- |
 | `cena.svg` | Cena sem interface, cada objeto tocável num `<g id="obj-...">` |
 | `desktop-explorar.html` | Dev de costas na mesa, três objetos realçados (Painel de alertas, Notebook e monitor, Celular), "Aqui perto", tarefa em curso, 2/5 |
 | `desktop-conversa.html` | Painel de alertas sobre a cena escurecida: demanda, log anexado, resposta do jogador, ACK, "O que fazer" e "Ir para a tarefa" |
-| `desktop-porta.html` | 5/5, 17:57: porta aberta e acesa, frota toda verde, Painel "login no ar", parede de lembranças realçada, fala da Tânia e "Ver as lembranças →" |
+| `desktop-porta.html` | 5/5, 18:28: porta aberta e acesa, escritório vazio, frota toda verde, Painel "login no ar", parede de lembranças cheia e realçada, fala da Tânia no chat, resposta real do jogador e "Ver as lembranças →" |
 | `mobile-explorar.html` | Recorte de 390 x 448 que segue o dev, faixa da tarefa, "Aqui perto" com alvos de 44 px, "Ir direto ao código" |
 | `mobile-conversa.html` | Chat da Neide em tela cheia (`md-3-e1`), com as duas respostas reais e "Ir para a tarefa" |
 
@@ -26,10 +26,10 @@ O andar do time de produto, em Belo Horizonte, numa sexta-feira de dezembro, no 
 | `obj-estante` | Estante com o livro "o guia dos agentes" | 7 | Guia de agentes |
 | `obj-relogio` | Relógio digital (17:51; 17:57 no 5/5) | 8 | Hora da conversa e `feitas/5` |
 | `obj-porta` | Porta da sala de reunião com a placa "Reunião às 18:00": trancada com cadeado de papel e "2/5"; aberta, acesa e "5/5" | 9 | `/final` com 5/5 |
-| `obj-tania`, `obj-caio`, `obj-neide` | NPCs de frente com plaquinha (ver abaixo; no 5/5 só a Tânia fica) | 10, 11, 12 | Fala curta e, havendo mensagem, o chat |
+| `obj-tania`, `obj-caio`, `obj-neide` | NPCs de frente com plaquinha (ver abaixo; somem no 5/5) | 10, 11, 12 | Fala curta e, havendo mensagem, o chat |
 | `obj-hello` (+ `obj-hello-balao`) | Ficha "h" lilás no monitor e balão "quer que eu explique?" | 14 | Passeio, com aviso de 0 ponto |
 | `obj-planta` | Samambaia no vaso de terracota | 15 | Segredo "Planta" |
-| `obj-lembrancas` | Cinco lembranças: folha do caderno (1985), disquete (1989), crachá (2000), boleto (2005), adesivo (2015) | 16 | Cartões e Final |
+| `obj-lembrancas` | Moldura vazia até o 5/5; depois, cinco lembranças: folha do caderno (1985), disquete (1989), crachá (2000), boleto (2005), adesivo (2015) | 16 | Cartões e Final |
 | `obj-quadro` | Quadro de vidro com os quatro blocos de `md-1` | cenário | |
 | `obj-janela`, `obj-fones`, `obj-dias`, `obj-cafe` | Janela (céu mais escuro no 5/5), fones pendurados, quadro "dias sem incidente: 0", caneca "h" | cenário | |
 
@@ -50,8 +50,9 @@ O dev (`id="dev"`) é o de `dev-2026.svg`: de costas, cabelo grisalho, suéter v
 - **Cena das lembranças:** o desenho de cada objeto (folha com onda azul, disquete azul com etiqueta, crachá com foto e cordão coral, boleto com código de barras, adesivo amarelo) é meu. Nada de nome nos objetos.
 - **Layout:** sala de reunião de vidro em corte, porta fora da sala, quadro de vidro dentro, tudo numa vista de casa de bonecas. O wireframe do plano tinha a porta dentro da vista da sala, e eu a puxei para a direita para caber o painel "Aqui perto".
 - **Cores extras de cena:** terracota `#B65A3A`/`#8E432A` (porta, vaso), sala `#38325A`, vidro `#5B5486`. O total passa de 9 cores por causa dos NPCs e das cores de estado (verde, azul, coral, lilás).
-- **Hora e dia:** 17:51 no explorar e na conversa (`hora` de `md-3-demanda`), 17:57 na porta (`md-5-fim`). A data da cena (sexta, 11 de dezembro de 2026) é do plano e não aparece escrita.
-- No 5/5 o dev anda até a porta e só a Tânia fica. O plano diz "todos saem"; eu mantive uma pessoa para dar a fala de fechamento.
+- **Hora e dia:** 17:51 no explorar e na conversa (`hora` de `md-3-demanda`), 18:28 na porta (`hora` de `md-5-fim`); o Painel no 5/5 diz 17:57, que é o horário que o texto de `md-5-fim` dá para o fechamento. A data da cena (sexta, 11 de dezembro de 2026) é do plano e não aparece escrita.
+- No 5/5 todos saem (como no plano) e o dev fica sozinho junto à porta; a fala de fechamento chega pelo chat.
+- **Aparência dos NPCs:** nada em `docs/historia.md`, `docs/dialogos/` nem em `resources/js/canais/2026/` descreve roupa ou cabelo de Tânia, Caio e Neide, só cor de remetente e bordão.
 
 ## Precisa de fonte ("a conferir")
 
@@ -67,5 +68,9 @@ O dev (`id="dev"`) é o de `dev-2026.svg`: de costas, cabelo grisalho, suéter v
 1. **A tarefa mostrada.** Usei `md-3` por causa do Painel de alertas. A `md-1` mostraria melhor o chat com a Tânia e o Caio, mas teria de ser 0/5.
 2. **O dev em pé.** Nas telas ele anda de pé e de costas na faixa de piso; nos SVGs de `design/svg/` ele está sentado. Manter o dev sempre em pé ou voltar à cadeira no ponto 1?
 3. **Quantos NPCs no 5/5.** Só a Tânia fica (para falar) ou todos saem e a fala vem só do chat?
-4. **A parede de lembranças.** Ela já aparece, pequena, em todos os estados (as cinco são de épocas anteriores, então o jogador já as tem). O plano diz "só as que o jogador ganhou": mostrar molduras vazias quando faltar alguma?
+4. **A parede de lembranças.** Antes do 5/5 ela aparece com cinco molduras tracejadas vazias e o ano de cada uma; no 5/5 enche (o plano a lista como mudança de `md-5`). Se o jogador não tiver ganho alguma lembrança, a moldura dela fica vazia também. É isso mesmo, ou a parede só nasce no 5/5?
 5. **Hello como objeto.** Hoje ele é uma ficha "h" no monitor e um balão. Vale um objeto próprio (totem, mascote) para o Passeio ser mais fácil de achar?
+
+## Vizinha
+
+`../2015` ainda não existia quando fiz estas telas, então a coerência com ela não foi conferida. Usei 1989 e 2000 como referência de estrutura.
