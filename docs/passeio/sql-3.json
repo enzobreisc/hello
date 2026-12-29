@@ -1,0 +1,58 @@
+{
+  "id": "sql-3",
+  "titulo": "Deixar a tela de pedidos rápida",
+  "em_uma_frase": "O programa cria índices para a lista de pedidos abertos deixar de ler a tabela inteira.",
+  "codigo": "CREATE INDEX idx_pedidos_abertos               -- índice PARCIAL: só guarda as linhas que passam no WHERE\n  ON pedidos (criado_em)                       -- só a data: a situação já é conhecida\n  WHERE situacao = 'aberto';                   -- só os ~2% de pedidos abertos entram no índice\n\nCREATE INDEX idx_pedidos_cliente               -- pedidos de um cliente, por data\n  ON pedidos (cliente_id, criado_em);\n\nEXPLAIN\nSELECT id, criado_em\nFROM pedidos\nWHERE situacao = 'aberto'\nORDER BY criado_em\nLIMIT 20;\n",
+  "blocos": [
+    {
+      "linhas": [
+        1,
+        3
+      ],
+      "titulo": "Um índice só dos abertos",
+      "explica": "Cria um índice apenas para os pedidos abertos, cerca de 2% da tabela, já ordenados por data. É como um fichário só com as notas pendentes: pequeno, fácil de folhear e barato de manter."
+    },
+    {
+      "linhas": [
+        5,
+        6
+      ],
+      "titulo": "Um índice por cliente",
+      "explica": "Cria outro índice para achar os pedidos de um cliente, já em ordem de data. Atende a segunda tela da loja. Sem ele, olhar o histórico de uma pessoa obrigaria o banco a ler todos os pedidos."
+    },
+    {
+      "linhas": [
+        8,
+        13
+      ],
+      "titulo": "Pedir o plano da consulta",
+      "explica": "A palavra EXPLAIN pede ao banco que mostre o caminho que ele usaria, sem rodar de verdade. A consulta busca os 20 pedidos abertos mais antigos. Antes, o plano lia tudo e ordenava à parte."
+    }
+  ],
+  "executar": {
+    "saida": "Limit  (cost=0.00..1.12 rows=20 width=12)\n  ->  Index Scan using idx_pedidos_abertos on pedidos  (cost=0.00..56.00 rows=1000 width=12)\n\nConsulta: 0,01 s · 20 linhas lidas",
+    "o_que_mudou": "O plano da tela de pedidos abertos troca a leitura da tabela inteira pelo uso do índice, e a consulta fica rápida."
+  },
+  "glossario": [
+    {
+      "termo": "índice",
+      "definicao": "Uma lista auxiliar, como o índice de um livro, que leva o banco direto às linhas certas."
+    },
+    {
+      "termo": "índice parcial",
+      "definicao": "Um índice que guarda só parte das linhas, aqui os pedidos abertos. Fica pequeno e é mais barato de manter."
+    },
+    {
+      "termo": "Seq Scan",
+      "definicao": "Leitura de todas as linhas da tabela, uma a uma. Com 50 mil pedidos, é o que deixa a tela lenta."
+    },
+    {
+      "termo": "EXPLAIN",
+      "definicao": "Comando que mostra o plano do banco para uma consulta, sem executá-la."
+    },
+    {
+      "termo": "plano",
+      "definicao": "O caminho que o banco escolhe para achar o resultado, como um roteiro de viagem."
+    }
+  ]
+}
