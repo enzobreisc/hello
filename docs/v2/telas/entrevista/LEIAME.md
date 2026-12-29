@@ -15,7 +15,7 @@ As alturas passam do que o pedido sugeria (2000, 2600, 1400 e 1800) porque o con
 
 ## O que é inventado
 
-- **Todos os números de `/status` marcados "exemplo"**: mediana de 38 ms (Assembly) e 620 ms (SQL), 41 de 200 execuções de IA hoje, aprovação por tarefa (15 barras), distribuição por modo (22, 61 e 17%), mediana e p95 por corretor, gravadas × ao vivo por dia, "Atualizado às 14:32". O limite de 200 da cota global é um palpite.
+- **Todos os números de `/status` marcados "exemplo"**: mediana de 41 ms (Assembly) e 640 ms (SQL), os mesmos nos cartões da `/entrevista` e no `/status`; 41 execuções de IA hoje, aprovação por tarefa (15 barras), distribuição por modo (22, 61 e 17%), mediana e p95 por corretor, gravadas × ao vivo por dia, "Atualizado às 14:32".
 - Os pares (mediana, p95) por corretor mostram que a de IA é a mais lenta; é uma hipótese, não medição.
 - As três perguntas do Roteiro de conversa e o texto de cada parada do percurso. A tarefa certa de cada uma é real (`asm-3` "Imprimir em decimal", `sql-4` "Venda em dobro", `md-4` "Injeção e avaliação").
 - Os rótulos "Entra como visitante", "Não grava ranking" e "Passeio só de leitura" resumem `docs/v2/ideias.md` §1.1.
@@ -23,6 +23,7 @@ As alturas passam do que o pedido sugeria (2000, 2600, 1400 e 1800) porque o con
 
 ## O que é real
 
+- A cota global de IA é 100 por dia (`config/hello.php`, `AGENTES_COTA_GLOBAL`, padrão 100); só o "41 de 100" usado é exemplo.
 - A tabela de segurança: as 8 linhas e o nome do teste vêm de `docs/seguranca.md` (`TabelaDeSegurancaTest` › linha N, mais o teste de perto). Os limites (10 mil instruções, 5 s, 10 minutos) também.
 - O teste de carga do `/status`, tal como em `docs/carga.md` (28/12): `/saude` completa (200 de 200, 8,0 req/s, p50 204 ms, p95 1197 ms), `/` e `/spec` abortadas (94 e 197 de 200), `/status` e `/ranking` não executadas. Ele está marcado "medido".
 - Os arquivos de código e de teste citados nos cartões existem no repositório (`Maquina.php`, `ExecutorSql.php`, `app/Agentes/Ferramentas/`, `LimitesETracoTest`, `AtaquesSqlTest`, `Agentes/AtaquesTest`).
@@ -31,7 +32,8 @@ As alturas passam do que o pedido sugeria (2000, 2600, 1400 e 1800) porque o con
 ## Precisa de fonte ("a conferir")
 
 - Os números que o cartão de cada prova deveria mostrar vêm do `/status` real. Hoje o `PainelDeStatus` só entrega mediana e p95 por fase e a cota de IA; **não há** aprovação por tarefa, distribuição por modo nem gravadas × ao vivo por dia. Esses três gráficos exigem consultas novas sobre `progressos`, `tentativas` e as gravações do agente, sempre como contagem.
-- O corte de 5 s da linha de tempo vem de `docs/seguranca.md`. O gráfico supõe que o p95 do SQL fica abaixo dele.
+- O corte de 5 s (só na linha do SQL) vem de `docs/seguranca.md`. O gráfico supõe que o p95 do SQL fica abaixo dele.
+- **O cartão de Segurança é o único sem número do `/status`:** "8 de 8" é a contagem de linhas da tabela de `docs/seguranca.md`, porque o `PainelDeStatus` não expõe nada de segurança. Decisão do dono: aceitar, ou criar um campo (por exemplo, pedidos barrados por limite de uso nos 7 dias, só como contagem).
 - O teste de carga de `/status` e `/ranking` ainda não foi feito.
 
 ## Decisões para o dono
