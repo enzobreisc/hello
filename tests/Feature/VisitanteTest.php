@@ -5,7 +5,7 @@ use App\Contas\Jogador;
 it('cria um visitante e entra no jogo', function () {
     $this->assertGuest();
 
-    $this->post('/visitante')->assertRedirect('/abertura');
+    $this->post('/visitante')->assertRedirect('/introducao');
 
     $this->assertAuthenticated();
     expect(Jogador::count())->toBe(1);
@@ -59,6 +59,6 @@ it('criar o visitante de dentro de uma fase volta para a mesma fase, sem passar 
     expect(Jogador::count())->toBe(1);
 });
 
-it('só volta para uma fase do próprio jogo: endereço de fora ou estranho cai na abertura', function (string $volta) {
-    $this->post('/visitante', ['volta' => $volta])->assertRedirect('/abertura');
+it('só volta para uma fase do próprio jogo: endereço de fora ou estranho cai na introdução', function (string $volta) {
+    $this->post('/visitante', ['volta' => $volta])->assertRedirect('/introducao');
 })->with(['https://exemplo.com/fase/1', '//exemplo.com', '/fase/1/../../admin', '/fase/0', '/ranking', '/fase/123', 'fase/1']);

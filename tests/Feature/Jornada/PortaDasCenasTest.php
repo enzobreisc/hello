@@ -12,7 +12,7 @@ describe('viagens e final por URL', function () {
     })->with(['/viagem/1', '/viagem/5', '/final']);
 
     it('jornada nova: a viagem e o final voltam para a abertura, sem spoiler', function (string $url) {
-        $this->actingAs(Jogador::create())->get($url)->assertRedirect('/abertura');
+        $this->actingAs(Jogador::create())->get($url)->assertRedirect('/introducao');
     })->with(['/viagem/1', '/viagem/3', '/final']);
 
     it('com a fase 1 fechada, abre a viagem 1 e continua fechada a viagem 2', function () {

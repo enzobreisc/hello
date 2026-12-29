@@ -12,6 +12,8 @@ interface Props {
     modos: CartaoDeModo[];
     atual: ModoDeJogo;
     primeiraFase: number;
+    /** Para onde a escolha leva: a abertura na primeira vez, a fase para quem já começou. */
+    proximo?: string;
     /** Já escolheu um modo antes? Só na primeira vez a tela abre com a pergunta. */
     jaEscolheu?: boolean;
 }
@@ -26,13 +28,14 @@ const EXTENSAO_DA_FASE: Record<number, { ext: string; ano: number }> = {
 };
 
 /**
- * A escolha do modo, logo depois da abertura e antes da fase 1. Três cartões, cada um com o que muda.
+ * A escolha do modo, logo depois da introdução e antes da abertura. Três cartões, cada um com o que muda.
  * Dá para trocar de novo na tela da fase, entre uma tarefa e outra.
  */
 export default function Modo({
     modos,
     atual,
     primeiraFase,
+    proximo = "/abertura",
     jaEscolheu = false,
 }: Props) {
     const [escolhido, setEscolhido] = useState<ModoDeJogo>(atual);
@@ -56,7 +59,7 @@ export default function Modo({
         setErro(null);
         try {
             await escolherModo(modo);
-            router.visit(`/fase/${primeiraFase}`);
+            router.visit(proximo);
         } catch (e) {
             setErro(
                 e instanceof Error
@@ -72,7 +75,7 @@ export default function Modo({
         setErro(null);
         try {
             await escolherModo(escolhido);
-            router.visit(`/fase/${primeiraFase}`);
+            router.visit(proximo);
         } catch (e) {
             setErro(
                 e instanceof Error

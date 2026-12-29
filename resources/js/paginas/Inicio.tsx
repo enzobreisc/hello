@@ -57,7 +57,7 @@ export default function Inicio({ fasesAtivas, jornada }: { fasesAtivas: number[]
                             Continuar a jornada
                         </Link>
                     ) : jogador ? (
-                        <Link href={jornada?.destino ?? '/abertura'} className="botao inicio-jornada">
+                        <Link href={jornada?.destino ?? '/introducao'} className="botao inicio-jornada">
                             Começar a jornada <span className="mono">1985</span>
                         </Link>
                     ) : (

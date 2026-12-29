@@ -56,6 +56,12 @@ describe('entrada estática: página e workflows', () => {
         expect(html).toContain('pingar(() => {});');
     });
 
+    it('abre o jogo pela introdução, a primeira cena da entrada (e não pela abertura de 1985)', () => {
+        expect(html).toContain('const destino = `${SERVIDOR}/introducao`;');
+        expect(html).toContain('href="https://hello-mlfb.onrender.com/introducao"');
+        expect(html).not.toMatch(/onrender\.com\/abertura/);
+    });
+
     it('mostra o estado do servidor no menu e uma espera viva na abertura', () => {
         expect(html).toMatch(/id="estado"[^>]*role="status"/);
         expect(html).toContain('Servidor acordando');

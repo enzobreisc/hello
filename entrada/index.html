@@ -102,7 +102,7 @@ footer{margin:0;font:400 13px/1.5 'IBM Plex Mono',monospace;color:#b9bcc8}
     <div class="tela" aria-hidden="true"><p id="linhas"></p><span class="cursor"></span></div>
     <p id="aviso" role="status" aria-live="polite">Acordando o servidor. Leva cerca de 25 segundos.</p>
     <div class="acoes">
-      <a class="botao" id="abrir" href="https://hello-mlfb.onrender.com/abertura" hidden>Abrir o jogo agora</a>
+      <a class="botao" id="abrir" href="https://hello-mlfb.onrender.com/introducao" hidden>Abrir o jogo agora</a>
       <button type="button" class="botao" id="voltar">Voltar ao menu</button>
     </div>
   </section>
@@ -112,7 +112,7 @@ import { acordar, SERVIDOR } from './acordar.js';
 
 const $ = (id) => document.getElementById(id);
 const reduzir = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const destino = `${SERVIDOR}/abertura`;
+const destino = `${SERVIDOR}/introducao`;
 const inicio = Date.now();
 let pronto = false;
 let ctl = null;
