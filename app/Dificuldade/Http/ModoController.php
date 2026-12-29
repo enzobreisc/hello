@@ -24,6 +24,8 @@ class ModoController
             'modos' => array_map(fn (Modo $m) => $m->cartao(), Modo::cases()),
             'atual' => ($jogador instanceof Jogador ? $jogador->modo : Modo::daTexto($request->session()->get('modo_escolhido')))->value,
             'primeiraFase' => $rota->primeira(),
+            // A pergunta "Você já programou?" é só da primeira vez: quem já guardou um modo vê os cartões direto.
+            'jaEscolheu' => $request->session()->has('modo_escolhido') || ($jogador instanceof Jogador && $jogador->modo !== Modo::Normal),
         ]);
     }
 
@@ -63,6 +65,8 @@ class ModoController
         }
 
         $jogador->forceFill(['modo' => $modo])->save();
+        // Marca que já houve escolha, para a tela /modo não repetir a pergunta "Você já programou?".
+        $request->session()->put('modo_escolhido', $modo->value);
 
         return response()->json(['modo' => $modo->value, 'guardado' => 'jogador']);
     }
