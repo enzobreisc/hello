@@ -1,0 +1,66 @@
+{
+  "id": "md-3",
+  "titulo": "Dar a cada agente só as chaves que precisa",
+  "em_uma_frase": "Os Agentes 3 e 4 recebem uma lista do que podem ler e escrever, tetos de gasto e de passos, dentro do orçamento do time.",
+  "codigo": "agente 3:\n  ferramentas:\n    <!-- caminhos exatos, sem \"docs/../.env\" e sem \".\" ou \"todos\": lista de PERMISSÃO, o que não está nela é negado -->\n    ler:      src/, docs/\n    escrever: docs/incidente.md\n  limite:\n    tokens: 500\n    passos: 3                     <!-- bem abaixo do teto da plataforma (6) -->\n    ao repetir: parar e avisar\n\nagente 4:\n  ferramentas:\n    ler:      src/, docs/, test/\n  limite:\n    tokens: 600\n    passos: 4\n    ao repetir: parar e avisar\n\norcamento:\n  restante: 1.300 tokens\n  reserva: 130 tokens",
+  "blocos": [
+    {
+      "linhas": [
+        1,
+        5
+      ],
+      "titulo": "O Agente 3 só mexe no que deve",
+      "explica": "Ferramentas são as coisas que o agente pode usar, e a lista é de permissão: o que não está nela é proibido. Ele lê src/ e docs/ e escreve só em docs/incidente.md. Terminal não está na lista, então ele não tem."
+    },
+    {
+      "linhas": [
+        6,
+        9
+      ],
+      "titulo": "Tetos para ele não rodar em círculos",
+      "explica": "Tokens são os pedaços de texto que o agente lê e escreve, e é por eles que se gasta. Ele tem 500 tokens e 3 passos (3 ações). Se repetir a mesma ação, para e avisa uma pessoa."
+    },
+    {
+      "linhas": [
+        11,
+        17
+      ],
+      "titulo": "O Agente 4 só lê",
+      "explica": "O Agente 4 é o revisor e não escreve em arquivo nenhum: só lê src/, docs/ e test/. O limite dele é maior, 600 tokens e 4 passos, porque revisar exige ler mais coisas."
+    },
+    {
+      "linhas": [
+        19,
+        21
+      ],
+      "titulo": "O orçamento do time fecha",
+      "explica": "Sobraram 1.300 tokens para os dois. A reserva de 10% (130) guarda uma folga para imprevistos. Os tetos 500 e 600 somam 1.100, mais 130 dão 1.230, e isso cabe nos 1.300."
+    }
+  ],
+  "executar": {
+    "saida": "Agente 3\n■ parado por você\n● limite novo: 500 tokens, 3 passos\n● docs/incidente.md salvo\n● encerrado",
+    "o_que_mudou": "O Agente 3 sai do ciclo de ler e reescrever, passa a ter limite de 500 tokens e 3 passos, e termina salvando docs/incidente.md."
+  },
+  "glossario": [
+    {
+      "termo": "agente de IA",
+      "definicao": "Programa que usa inteligência artificial para receber uma tarefa e fazer sozinho, como um estagiário muito rápido que não se cansa."
+    },
+    {
+      "termo": "ferramenta",
+      "definicao": "Algo que o agente pode usar para agir, como ler um arquivo, escrever um arquivo ou abrir um terminal."
+    },
+    {
+      "termo": "lista de permissão",
+      "definicao": "Lista do que é permitido. O que ficou de fora é negado automaticamente."
+    },
+    {
+      "termo": "token",
+      "definicao": "Pedacinho de texto, quase uma sílaba, que o agente lê ou escreve. O gasto do agente é contado em tokens."
+    },
+    {
+      "termo": "reserva",
+      "definicao": "Uma parte do orçamento deixada de lado de propósito, para imprevistos."
+    }
+  ]
+}
