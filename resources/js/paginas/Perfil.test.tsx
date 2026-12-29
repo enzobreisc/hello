@@ -46,3 +46,13 @@ describe('Perfil: tempo e cartões de modo', () => {
         expect(within(numero as HTMLElement).getByText('tarefas')).toHaveClass('conta-rotulo');
     });
 });
+
+describe('Perfil: aviso de tarefa com ajuda', () => {
+    it('cobre a solução comentada e o Passeio, sem dizer "solução à vista"', () => {
+        const comAjuda = { ...perfil, resumo: { ...perfil.resumo, com_ajuda: 2 } };
+        const { container } = render(<Perfil perfil={comAjuda} meu={null} />);
+
+        expect(container.textContent).not.toMatch(/solução à vista/);
+        expect(screen.getByText(/2 tarefas feitas com ajuda \(solução comentada ou Passeio\)/)).toBeInTheDocument();
+    });
+});

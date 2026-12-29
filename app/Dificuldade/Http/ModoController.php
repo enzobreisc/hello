@@ -25,7 +25,8 @@ class ModoController
             'atual' => ($jogador instanceof Jogador ? $jogador->modo : Modo::daTexto($request->session()->get('modo_escolhido')))->value,
             'primeiraFase' => $rota->primeira(),
             // A pergunta "Você já programou?" é só da primeira vez: quem já guardou um modo vê os cartões direto.
-            'jaEscolheu' => $request->session()->has('modo_escolhido') || ($jogador instanceof Jogador && $jogador->modo !== Modo::Normal),
+            // A resposta fica na conta (`modo_escolhido_em`), não só na sessão, para valer em outro aparelho.
+            'jaEscolheu' => $request->session()->has('modo_escolhido') || ($jogador instanceof Jogador && ($jogador->modo_escolhido_em !== null || $jogador->modo !== Modo::Normal)),
         ]);
     }
 
@@ -64,7 +65,7 @@ class ModoController
             }
         }
 
-        $jogador->forceFill(['modo' => $modo])->save();
+        $jogador->forceFill(['modo' => $modo, 'modo_escolhido_em' => $jogador->modo_escolhido_em ?? now()])->save();
         // Marca que já houve escolha, para a tela /modo não repetir a pergunta "Você já programou?".
         $request->session()->put('modo_escolhido', $modo->value);
 

@@ -21,7 +21,10 @@ class Visitante
         }
 
         // O modo escolhido na tela de escolha antes de o visitante existir fica na sessão.
-        $jogador = Jogador::create(['modo' => Modo::daTexto(session('modo_escolhido'))]);
+        $jogador = Jogador::create([
+            'modo' => Modo::daTexto(session('modo_escolhido')),
+            'modo_escolhido_em' => session()->has('modo_escolhido') ? now() : null,
+        ]);
         $guard->login($jogador, remember: true);
 
         return $jogador;

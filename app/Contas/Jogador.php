@@ -5,6 +5,7 @@ namespace App\Contas;
 use App\Dificuldade\Modo;
 use App\Support\TimestampsEmPortugues;
 use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Support\Carbon;
 
 /**
  * Quem joga. Começa como visitante (sem e-mail nem senha) e, se criar conta
@@ -18,6 +19,7 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
  * @property string|null $apelido
  * @property string|null $codigo_publico
  * @property bool $fora_do_ranking
+ * @property Carbon|null $modo_escolhido_em
  */
 class Jogador extends Authenticatable
 {
@@ -29,7 +31,7 @@ class Jogador extends Authenticatable
     protected $attributes = ['modo' => 'normal', 'fora_do_ranking' => false];
 
     /** @var list<string> */
-    protected $fillable = ['nome', 'email', 'password', 'modo', 'apelido', 'fora_do_ranking'];
+    protected $fillable = ['nome', 'email', 'password', 'modo', 'apelido', 'fora_do_ranking', 'modo_escolhido_em'];
 
     /** @var list<string> */
     protected $hidden = ['password', 'remember_token'];
@@ -37,7 +39,7 @@ class Jogador extends Authenticatable
     /** @return array<string, string> */
     protected function casts(): array
     {
-        return ['password' => 'hashed', 'modo' => Modo::class, 'fora_do_ranking' => 'boolean'];
+        return ['password' => 'hashed', 'modo' => Modo::class, 'fora_do_ranking' => 'boolean', 'modo_escolhido_em' => 'datetime'];
     }
 
     protected static function booted(): void
