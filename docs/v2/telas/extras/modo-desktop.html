@@ -1,0 +1,97 @@
+<style>
+/* hello.* v2 — chrome compartilhado das telas de escritório. Copie para dentro do <style> de cada tela.
+   Mude só as variáveis --era-*. Prefixe as classes específicas da época com e<ano>-. */
+.hv2, .hv2 * { box-sizing: border-box; margin: 0; }
+.hv2 {
+  --tinta:#101218; --papel:#F2F0E8; --ambar:#FFB23E; --linha:#343846; --suave:#B9BCC8; --superficie:#1C1F28;
+  --era-cor:#5CFF8F;        /* cor da extensão da época (identidade.md) */
+  --era-fundo:#07130B;      /* cartão da época */
+  --era-texto:#8FF0AC;
+  font-family:"Space Grotesk",system-ui,sans-serif; color:var(--papel); background:var(--tinta);
+  position:relative; overflow:hidden; font-size:15px; line-height:1.35;
+}
+.hv2 .mono { font-family:"IBM Plex Mono",ui-monospace,monospace; }
+.hv2 .retro { font-family:"VT323",monospace; }
+
+/* barra de cima */
+.hv2 .hud { position:absolute; left:0; right:0; top:0; height:56px; display:flex; align-items:center; gap:14px; padding:0 18px; background:var(--tinta); border-bottom:3px solid var(--linha); z-index:5; }
+.hv2 .hud .era { background:var(--era-fundo); color:var(--era-texto); border:3px solid var(--era-cor); border-radius:8px; padding:4px 12px; font:600 14px "IBM Plex Mono",monospace; white-space:nowrap; }
+.hv2 .hud .arquivo { font:600 15px "IBM Plex Mono",monospace; color:var(--papel); }
+.hv2 .hud .arquivo b { color:var(--era-cor); font-weight:600; }
+.hv2 .hud .sp { flex:1; }
+.hv2 .cal { display:flex; align-items:center; gap:6px; font:600 13px "IBM Plex Mono",monospace; color:var(--suave); }
+.hv2 .cal i { width:16px; height:16px; border:3px solid var(--papel); border-radius:4px; display:block; }
+.hv2 .cal i.on { background:var(--era-cor); border-color:var(--era-cor); }
+.hv2 .som { width:44px; height:44px; border:3px solid var(--linha); border-radius:10px; background:var(--superficie); display:grid; place-items:center; }
+
+/* botões */
+.hv2 .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:44px; padding:0 18px; border:3px solid var(--tinta); border-radius:10px; background:var(--ambar); color:var(--tinta); font:700 15px "Space Grotesk",sans-serif; box-shadow:0 4px 0 #A8741F; }
+.hv2 .btn.sec { background:var(--superficie); color:var(--papel); border-color:var(--linha); box-shadow:0 4px 0 #0A0C10; }
+.hv2 .btn.era { background:var(--era-cor); color:var(--tinta); box-shadow:0 4px 0 rgba(0,0,0,.45); }
+
+/* objeto tocável */
+.hv2 .alvo { position:absolute; border:3px dashed var(--ambar); border-radius:10px; z-index:3; }
+.hv2 .rotulo { position:absolute; z-index:4; display:inline-flex; align-items:center; gap:8px; background:var(--papel); color:var(--tinta); border:3px solid var(--tinta); border-radius:99px; padding:4px 12px 4px 6px; font:700 14px "Space Grotesk",sans-serif; white-space:nowrap; box-shadow:0 3px 0 rgba(0,0,0,.35); }
+.hv2 .rotulo kbd { background:var(--tinta); color:var(--ambar); border-radius:99px; min-width:24px; height:24px; display:grid; place-items:center; font:700 13px "IBM Plex Mono",monospace; }
+.hv2 .plaquinha { position:absolute; z-index:4; background:var(--papel); color:var(--tinta); border:3px solid var(--tinta); border-radius:99px; padding:1px 10px; font:600 13px "IBM Plex Mono",monospace; white-space:nowrap; }
+
+/* painel "Aqui perto" */
+.hv2 .perto { position:absolute; z-index:6; background:var(--tinta); border:3px solid var(--linha); border-radius:14px; padding:14px; width:300px; }
+.hv2 .perto h3 { font:600 13px "IBM Plex Mono",monospace; color:var(--suave); letter-spacing:.04em; text-transform:uppercase; margin-bottom:10px; }
+.hv2 .perto ul { list-style:none; padding:0; display:grid; gap:8px; }
+.hv2 .perto li { display:flex; align-items:center; gap:10px; min-height:44px; padding:0 10px; background:var(--superficie); border:3px solid var(--linha); border-radius:10px; font-weight:500; }
+.hv2 .perto li.sel { border-color:var(--ambar); }
+.hv2 .perto li .ic { width:26px; height:26px; flex:none; }
+.hv2 .perto li .novo { margin-left:auto; background:var(--ambar); color:var(--tinta); font:700 11px "IBM Plex Mono",monospace; padding:2px 7px; border-radius:99px; }
+.hv2 .perto li kbd { margin-left:auto; color:var(--suave); font:600 12px "IBM Plex Mono",monospace; }
+
+/* tarefa em curso */
+.hv2 .tarefa { position:absolute; z-index:6; background:var(--papel); color:var(--tinta); border:3px solid var(--tinta); border-radius:12px; padding:10px 14px; box-shadow:0 4px 0 rgba(0,0,0,.35); max-width:320px; }
+.hv2 .tarefa small { display:block; font:600 12px "IBM Plex Mono",monospace; color:#5B5F6E; }
+.hv2 .tarefa b { display:block; font-size:16px; }
+
+/* cortina e caixa de conversa */
+.hv2 .cortina { position:absolute; inset:56px 0 0 0; background:rgba(7,9,13,.72); z-index:7; }
+.hv2 .caixa { position:absolute; z-index:8; background:var(--papel); color:var(--tinta); border:4px solid var(--tinta); border-radius:14px; box-shadow:0 6px 0 rgba(0,0,0,.45); }
+.hv2 .caixa .topo { display:flex; align-items:center; gap:10px; padding:10px 14px; border-bottom:3px solid var(--tinta); font:700 14px "IBM Plex Mono",monospace; background:var(--era-fundo); color:var(--era-texto); border-radius:10px 10px 0 0; }
+.hv2 .caixa .corpo { padding:14px; display:grid; gap:10px; }
+.hv2 .fala { max-width:90%; padding:9px 12px; border:3px solid var(--tinta); border-radius:12px; font-size:15px; }
+.hv2 .fala.eles { background:#fff; justify-self:start; }
+.hv2 .fala.voce { background:var(--ambar); justify-self:end; }
+.hv2 .fala small { display:block; font:600 12px "IBM Plex Mono",monospace; color:#5B5F6E; margin-bottom:2px; }
+.hv2.x-d { width:1280px; height:800px; }
+.hv2 .x-topo { position:absolute; left:48px; right:48px; top:26px; height:44px; display:flex; align-items:center; gap:12px; }
+.hv2 .x-topo .nome { font:600 26px "IBM Plex Mono",monospace; letter-spacing:-1px; } .hv2 .x-topo .nome b { color:var(--ambar); font-weight:600; }
+.hv2 .x-passos { margin-left:auto; display:flex; gap:8px; font:600 13px "IBM Plex Mono",monospace; }
+.hv2 .x-passos span { border:3px solid var(--linha); border-radius:99px; padding:3px 12px; color:var(--suave); }
+.hv2 .x-passos span.ok { color:var(--tinta); background:var(--suave); border-color:var(--suave); }
+.hv2 .x-passos span.at { border-color:var(--ambar); color:var(--papel); }
+.hv2 h1 { position:absolute; left:0; right:0; top:92px; text-align:center; font:700 54px/1.05 "Space Grotesk",sans-serif; }
+.hv2 .x-lede { position:absolute; left:0; right:0; top:160px; text-align:center; font:500 19px/1.4 "Space Grotesk",sans-serif; color:var(--suave); }
+.hv2 .x-cartao { position:absolute; top:226px; width:360px; height:454px; background:var(--papel); color:var(--tinta); border:4px solid var(--tinta); border-radius:18px; box-shadow:0 8px 0 #000, 0 0 0 4px var(--linha); overflow:hidden; }
+.hv2 .x-cartao .arte { height:200px; display:grid; place-items:center; border-bottom:4px solid var(--tinta); }
+.hv2 .x-cartao .txt { padding:18px 22px 0; }
+.hv2 .x-cartao .pill { display:inline-block; font:600 13px "IBM Plex Mono",monospace; letter-spacing:.05em; text-transform:uppercase; background:var(--tinta); color:var(--papel); border-radius:99px; padding:3px 12px; }
+.hv2 .x-cartao h2 { font:700 25px/1.15 "Space Grotesk",sans-serif; margin:10px 0 8px; }
+.hv2 .x-cartao p { font:500 17px/1.4 "Space Grotesk",sans-serif; color:#3A3E4C; }
+.hv2 .x-cartao .rod { position:absolute; left:22px; right:22px; bottom:20px; display:flex; align-items:center; gap:10px; }
+.hv2 .x-cartao .nota { font:600 13px "IBM Plex Mono",monospace; color:#4A4E5C; flex:1; }
+.hv2 .x-cartao .btn { background:var(--tinta); color:var(--ambar); box-shadow:0 4px 0 #000; min-width:116px; }
+.hv2 .x-rodape { position:absolute; left:0; right:0; top:716px; text-align:center; font:600 15px "IBM Plex Mono",monospace; color:var(--suave); }
+.hv2 .x-volta { position:absolute; left:48px; top:736px; }
+</style>
+<div class="hv2 x-d">
+ <div class="x-topo"><svg viewBox="0 0 100 100" width="40" height="40" aria-hidden="true"><path d="M14 6H62L86 30V94H14z" fill="#F2F0E8"/><rect x="14" y="72" width="12.2" height="22" fill="#5CFF8F"/><rect x="26" y="72" width="12.2" height="22" fill="#C9C6BC"/><rect x="38" y="72" width="12.2" height="22" fill="#4F74E8"/><rect x="50" y="72" width="12.2" height="22" fill="#FF8A4C"/><rect x="62" y="72" width="12.2" height="22" fill="#FFD84A"/><rect x="74" y="72" width="12.2" height="22" fill="#B79CFF"/><path d="M62 6V30H86z" fill="#A9A79F"/><path d="M30 20H40V38Q44 33 50 33Q62 33 62 46V64H52V48Q52 42 47 42Q40 42 40 50V64H30z" fill="#101218"/></svg><span class="nome">hello<b>.*</b></span>
+  <div class="x-passos"><span class="ok">1 · Introdução</span><span class="at">2 · Seu ritmo</span><span>3 · Abertura</span></div></div>
+ <h1>Você já programou?</h1>
+ <p class="x-lede">Só para ajustar o jogo ao seu ritmo. Dá para mudar de ideia depois.</p>
+ <div class="x-cartao" style="left:70px"><div class="arte" style="background:#2D6CA2"><svg viewBox="0 0 200 160" width="250" height="200" aria-hidden="true"><rect x="14" y="30" width="124" height="100" rx="9" fill="#101218" stroke="#F2F0E8" stroke-width="4"/><rect x="26" y="44" width="50" height="8" rx="2" fill="#5CFF8F"/><rect x="36" y="61" width="70" height="8" rx="2" fill="#B9BCC8"/><rect x="36" y="78" width="40" height="8" rx="2" fill="#8AA6FF"/><rect x="26" y="95" width="62" height="8" rx="2" fill="#B9BCC8"/><rect x="36" y="112" width="46" height="8" rx="2" fill="#FFD84A"/><rect x="20" y="78" width="112" height="14" fill="#5A4318"/><rect x="36" y="78" width="70" height="8" rx="2" fill="#B9BCC8"/><path d="M104 14H186Q192 14 192 20V64Q192 70 186 70H132L118 86L120 70H110Q104 70 104 64V20Q104 14 110 14z" fill="#F2F0E8" stroke="#101218" stroke-width="4" stroke-linejoin="round"/><rect x="114" y="26" width="62" height="7" rx="2" fill="#101218"/><rect x="114" y="40" width="44" height="7" rx="2" fill="#101218"/><rect x="114" y="54" width="54" height="7" rx="2" fill="#101218"/><ellipse cx="150" cy="122" rx="30" ry="19" fill="#F2F0E8" stroke="#101218" stroke-width="4"/><circle cx="150" cy="122" r="10" fill="#101218"/><circle cx="154" cy="118" r="3.5" fill="#F2F0E8"/></svg></div>
+<div class="txt"><span class="pill">Passeio</span><h2>Nunca. Quero só ver como é.</h2><p>Passeio: você vê o código pronto e lê o que cada parte faz, sem digitar nada.</p></div>
+<div class="rod"><span class="nota">Fora do ranking</span><span class="btn">Escolher <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 12H19M13 5L20 12L13 19" fill="none" stroke="#FFB23E" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></div><div class="x-cartao" style="left:458px"><div class="arte" style="background:#5E8F8A"><svg viewBox="0 0 200 160" width="250" height="200" aria-hidden="true"><rect x="14" y="30" width="124" height="100" rx="9" fill="#101218" stroke="#F2F0E8" stroke-width="4"/><rect x="26" y="44" width="50" height="8" rx="2" fill="#5CFF8F"/><rect x="36" y="61" width="70" height="8" rx="2" fill="#B9BCC8"/><rect x="36" y="78" width="40" height="8" rx="2" fill="#8AA6FF"/><rect x="32" y="82" width="92" height="18" rx="4" fill="none" stroke="#FFB23E" stroke-width="3.5" stroke-dasharray="7 5"/><text x="40" y="96" font-family="IBM Plex Mono" font-weight="600" font-size="13" fill="#FFB23E">TODO</text><rect x="26" y="108" width="62" height="8" rx="2" fill="#B9BCC8"/><g stroke="#F2F0E8" stroke-width="4" stroke-linecap="round"><path d="M150 8V16M178 18L172 24M122 18L128 24M186 46H178M114 46H122"/></g><circle cx="150" cy="46" r="22" fill="#FFB23E" stroke="#101218" stroke-width="4"/><path d="M140 40Q144 33 152 33" fill="none" stroke="#F2F0E8" stroke-width="4" stroke-linecap="round"/><rect x="138" y="68" width="24" height="14" rx="3" fill="#A8741F" stroke="#101218" stroke-width="4"/><rect x="142" y="82" width="16" height="7" rx="3" fill="#101218"/></svg></div>
+<div class="txt"><span class="pill">Fácil</span><h2>Um pouco.</h2><p>Modo Fácil: código guiado, pistas grátis e a solução comentada se travar.</p></div>
+<div class="rod"><span class="nota">Pistas grátis</span><span class="btn">Escolher <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 12H19M13 5L20 12L13 19" fill="none" stroke="#FFB23E" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></div><div class="x-cartao" style="left:846px"><div class="arte" style="background:#D9533B"><svg viewBox="0 0 200 160" width="250" height="200" aria-hidden="true"><rect x="14" y="30" width="124" height="100" rx="9" fill="#101218" stroke="#F2F0E8" stroke-width="4"/><rect x="26" y="44" width="50" height="8" rx="2" fill="#5CFF8F"/><rect x="36" y="61" width="70" height="8" rx="2" fill="#B9BCC8"/><rect x="36" y="78" width="40" height="8" rx="2" fill="#8AA6FF"/><rect x="26" y="95" width="62" height="8" rx="2" fill="#B9BCC8"/><path d="M36 100q7 -9 14 0t14 0t14 0t14 0" fill="none" stroke="#FF6B5B" stroke-width="4" stroke-linecap="round"/><rect x="36" y="108" width="56" height="8" rx="2" fill="#B9BCC8"/><g transform="translate(150 50) rotate(14)"><path d="M-30 -22H14L34 0L14 22H-30z" fill="#F2F0E8" stroke="#101218" stroke-width="4" stroke-linejoin="round"/><circle cx="14" cy="0" r="5" fill="#101218"/><circle cx="-12" cy="0" r="12" fill="#FFB23E" stroke="#101218" stroke-width="3.5"/><rect x="-18" y="-2.5" width="12" height="5" fill="#101218"/></g><g stroke="#101218" stroke-width="3.5" stroke-linecap="round"><path d="M142 112L132 104M144 124H130M142 136L132 144M170 112L180 104M168 124H182M170 136L180 144"/></g><ellipse cx="156" cy="124" rx="13" ry="17" fill="#F2F0E8" stroke="#101218" stroke-width="4"/><circle cx="156" cy="104" r="8" fill="#F2F0E8" stroke="#101218" stroke-width="4"/><path d="M156 108V140" stroke="#101218" stroke-width="3"/></svg></div>
+<div class="txt"><span class="pill">Normal</span><h2>Sim, bastante.</h2><p>Modo Normal: o jogo como foi desenhado, com pistas que custam pontos.</p></div>
+<div class="rod"><span class="nota">Pistas custam pontos</span><span class="btn">Escolher <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 12H19M13 5L20 12L13 19" fill="none" stroke="#FFB23E" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></div>
+ <p class="x-rodape">O Passeio não vale pontos nem ranking.</p>
+ <button class="btn sec x-volta" type="button">← Voltar</button>
+</div>
