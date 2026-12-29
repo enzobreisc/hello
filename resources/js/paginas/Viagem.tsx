@@ -12,6 +12,7 @@ export default function Viagem({
     proxima,
     roteiro,
     progresso,
+    passeio = false,
 }: {
     /** Fase de onde o jogador sai. */
     numero: number;
@@ -19,6 +20,8 @@ export default function Viagem({
     proxima: { fase: number; linguagem: string | null };
     roteiro: Roteiro;
     progresso: ProgressoSalvo | null;
+    /** Vindo do Passeio: ao fim da cena volta à trilha de leitura, e não à fase. */
+    passeio?: boolean;
 }) {
     const reduzirMovimento = useReduzirMovimento();
     const { jogador } = usePage<PropsCompartilhadas>().props;
@@ -35,8 +38,8 @@ export default function Viagem({
                     progresso={progresso}
                     reduzirMovimento={reduzirMovimento}
                     salvarProgresso={jogador !== null}
-                    rotuloFinal={proxima.linguagem ? `Começar ${proxima.linguagem}` : 'Continuar'}
-                    onFim={() => router.visit(`/fase/${proxima.fase}`)}
+                    rotuloFinal={passeio ? 'Continuar o Passeio' : proxima.linguagem ? `Começar ${proxima.linguagem}` : 'Continuar'}
+                    onFim={() => router.visit(passeio ? '/passeio' : `/fase/${proxima.fase}`)}
                 />
             </Suspense>
         </div>

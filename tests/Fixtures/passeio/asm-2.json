@@ -1,0 +1,36 @@
+{
+  "id": "asm-2",
+  "titulo": "Contar as vendas",
+  "em_uma_frase": "O programa conta quantos números há na lista.",
+  "codigo": "INICIO: XOR AX, AX\n        MOV CX, 3\nCONTA:  INC AX\n        LOOP CONTA\n        NOP\n",
+  "blocos": [
+    {
+      "linhas": [
+        1,
+        2
+      ],
+      "titulo": "Começar do zero",
+      "explica": "O programa zera a contagem e diz quantas voltas vai dar."
+    },
+    {
+      "linhas": [
+        3,
+        4
+      ],
+      "titulo": "Contar",
+      "explica": "Cada volta soma um à contagem, como riscar um traço no caderno."
+    },
+    {
+      "linhas": [
+        5,
+        5
+      ],
+      "titulo": "Parar",
+      "explica": "Aqui o programa termina sem fazer mais nada."
+    }
+  ],
+  "executar": {
+    "saida": "AX = 3",
+    "o_que_mudou": "O painel mostra 3 vendas contadas."
+  }
+}

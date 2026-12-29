@@ -2,6 +2,7 @@
 
 use App\Contas\Ranking;
 use App\Correcao\Navegador\PacoteDeCasos;
+use App\Dificuldade\CarregadorDeDificuldade;
 use App\Jornada\CatalogoDeTarefas;
 use App\Jornada\Progresso;
 
@@ -140,4 +141,45 @@ it('versão 2: C, PHP e JavaScript mandam os testes ao navegador, mas só valem 
     $this->postJson('/tarefas/js-1/tentativas', ['codigo' => 'x', 'chave' => 'nada-escondido', 'selo' => $selo, 'resultados' => $resultados])->assertCreated();
 
     expect(Progresso::where('tarefa', 'js-1')->sole()->conta_no_ranking)->toBeFalse();
+});
+
+it('o Passeio é a única rota que serve solução, e só a de docs/passeio: nunca a comentada de docs/dificuldade', function () {
+    // O Passeio (docs/passeio.md) mostra o código pronto de propósito. Por isso ele é o único caso, e tem regra própria:
+    // sai só o que está no arquivo docs/passeio/<id>.json, campo a campo, e nada de docs/dificuldade ou docs/testes.
+    config([
+        'hello.fases_ativas' => [1, 2, 3, 4, 5, 6],
+        'hello.passeio.pasta' => base_path('tests/Fixtures/passeio'),
+    ]);
+    $this->post('/visitante');
+    $conteudos = app(CarregadorDeDificuldade::class);
+
+    foreach (['asm-1', 'md-4'] as $id) {
+        $props = $this->get("/passeio/{$id}")->assertOk()->viewData('page')['props'];
+        $chaves = [];
+        $textos = [];
+        folhas($props, $chaves, $textos);
+        $arquivo = json_decode((string) file_get_contents(base_path("tests/Fixtures/passeio/{$id}.json")), true);
+
+        expect($props['passeio']['codigo'])->toBe($arquivo['codigo'])
+            ->and($chaves)->not->toContain('solucao_comentada')->not->toContain('restricoes')->not->toContain('solucao')
+            ->not->toContain('testes')->not->toContain('testes_escondidos')->not->toContain('fim')->not->toContain('pistas');
+
+        // A solução comentada e as restrições de docs/dificuldade não pegam carona no Passeio.
+        foreach ($conteudos->tarefa($id)?->solucaoComentada ?? [] as $solucao) {
+            foreach ($textos as $texto) {
+                expect($texto === $solucao)->toBeFalse("o Passeio de {$id} serviu a solução comentada de docs/dificuldade");
+            }
+        }
+    }
+});
+
+it('as telas da fase e as respostas de tentativa continuam sem solução, mesmo para quem abriu o Passeio', function () {
+    config(['hello.passeio.pasta' => base_path('tests/Fixtures/passeio')]);
+    $this->post('/visitante');
+    $this->get('/passeio/asm-1')->assertOk();
+
+    $json = json_encode($this->get('/fase/1')->viewData('page')['props'], JSON_UNESCAPED_UNICODE);
+    foreach (['NAO PODE SAIR', 'solucao_comentada', '"solucao"', 'em_uma_frase'] as $proibido) {
+        expect($json)->not->toContain($proibido);
+    }
 });

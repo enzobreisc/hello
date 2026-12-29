@@ -30,6 +30,8 @@ final class LimitesDeUso
 
     public const NOVA_JORNADA = 'nova_jornada';
 
+    public const PASSEIO = 'passeio';
+
     /** Rotas sem jogador: o limite é só por IP. */
     public const SO_POR_IP = [self::VISITANTES, self::STATUS];
 
@@ -42,6 +44,8 @@ final class LimitesDeUso
         self::STATUS => [0, 30],
         // Zerar a jornada apaga o avanço: poucos por minuto, por jogador, e um teto por IP (vários visitantes no mesmo IP).
         self::NOVA_JORNADA => [3, 10],
+        // O Passeio só lê arquivos pequenos e grava uma linha por tarefa: folgado para ler, curto o bastante para não virar raspagem.
+        self::PASSEIO => [60, 180],
     ];
 
     public static function registrar(): void

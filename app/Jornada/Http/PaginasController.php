@@ -73,6 +73,8 @@ class PaginasController
         return Inertia::render('Viagem', [
             'numero' => $n,
             'proxima' => ['fase' => $destino, 'linguagem' => $catalogo->fase($destino)?->linguagem],
+            // Vindo do Passeio (?passeio=1), a cena devolve à trilha, não à fase.
+            'passeio' => $request->boolean('passeio'),
             ...$this->roteiro($request, $roteiros, $id),
         ]);
     }

@@ -20,6 +20,7 @@ use App\Jornada\Http\NomeController;
 use App\Jornada\Http\NovaJornadaController;
 use App\Jornada\Http\PaginasController;
 use App\Jornada\Http\PistaController;
+use App\Passeio\Http\PasseioController;
 use App\Status\Http\SpecController;
 use App\Status\Http\StatusController;
 use Illuminate\Contracts\Http\Kernel;
@@ -103,6 +104,14 @@ Route::get('/guias/{linguagem}', [GuiaController::class, 'show'])
     ->whereIn('linguagem', ['asm', 'sql', 'md', 'c', 'php', 'js'])
     ->middleware(['auth', 'throttle:60,1'])
     ->name('guias.show');
+
+// O Passeio (docs/passeio.md): a trilha de leitura, com o código pronto e a explicação bloco a bloco.
+// Visitante vale; fase inativa, id estranho e arquivo ausente ou fora do contrato são 404. Não grava tentativa nem ponto.
+Route::middleware(['auth', 'throttle:'.LimitesDeUso::PASSEIO])->group(function () {
+    Route::get('/passeio', [PasseioController::class, 'inicio'])->name('passeio');
+    Route::get('/passeio/{tarefa}', [PasseioController::class, 'mostrar'])->where('tarefa', '[a-z]{1,5}-[0-9]{1,2}')->name('passeio.mostrar');
+    Route::post('/passeio/{tarefa}/concluir', [PasseioController::class, 'concluir'])->where('tarefa', '[a-z]{1,5}-[0-9]{1,2}')->name('passeio.concluir');
+});
 
 // A mesa: papéis abertos, resposta opcional (muda só o tom) e o nome do jogador nas mensagens.
 Route::post('/mensagens/lidas', [MensagensController::class, 'lidas'])

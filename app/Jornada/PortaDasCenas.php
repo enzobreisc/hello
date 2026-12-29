@@ -4,6 +4,7 @@ namespace App\Jornada;
 
 use App\Contas\Jogador;
 use App\Jornada\Dialogos\ProgressoDoRoteiro;
+use App\Passeio\PasseioConcluido;
 
 /**
  * Quem já pode abrir uma cena por URL. A viagem N só abre para quem fechou a fase N (ou já viu a cena), e o final
@@ -51,14 +52,21 @@ class PortaDasCenas
         return $jogador === null ? '/' : $this->continuar->de($jogador)['destino'];
     }
 
-    private function faseFechada(Jogador $jogador, int $fase): bool
+    /**
+     * A fase está fechada quando cada tarefa dela foi concluída no jogo ou lida até o fim no Passeio. O Passeio
+     * conta só para abrir as cenas (quem o percorre também viaja): nunca vira progresso, ponto nem ranking.
+     */
+    public function faseFechada(Jogador $jogador, int $fase): bool
     {
         $ids = array_map(fn (Tarefa $t) => $t->id, $this->catalogo->fase($fase)->tarefas ?? []);
         if ($ids === []) {
             return false;
         }
-        $feitas = Progresso::where('jogador_id', $jogador->id)->whereIn('tarefa', $ids)->whereNotNull('concluida_em')->count();
+        $feitas = array_merge(
+            Progresso::where('jogador_id', $jogador->id)->whereIn('tarefa', $ids)->whereNotNull('concluida_em')->pluck('tarefa')->all(),
+            PasseioConcluido::where('jogador_id', $jogador->id)->whereIn('tarefa', $ids)->pluck('tarefa')->all(),
+        );
 
-        return $feitas >= count($ids);
+        return count(array_intersect($ids, $feitas)) >= count($ids);
     }
 }

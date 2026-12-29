@@ -1,0 +1,59 @@
+{
+  "id": "asm-1",
+  "titulo": "Somar as vendas da semana",
+  "em_uma_frase": "O programa soma os ingressos vendidos e mostra o total.",
+  "codigo": "DADOS   SEGMENT\nNUMS    DW   12, 7, 30\nDADOS   ENDS\nCODIGO  SEGMENT\n        ASSUME CS:CODIGO, DS:DADOS\nINICIO: MOV  AX, DADOS\n        MOV  DS, AX\n        XOR  AX, AX\n        MOV  CX, 3\n        MOV  SI, OFFSET NUMS\nSOMA:   ADD  AX, [SI]\n        ADD  SI, 2\n        LOOP SOMA\nCODIGO  ENDS\n        END  INICIO\n",
+  "blocos": [
+    {
+      "linhas": [
+        1,
+        3
+      ],
+      "titulo": "Guardar os números",
+      "explica": "Aqui ficam anotadas as vendas de cada dia, como uma lista num caderno. O programa vai ler essa lista mais adiante."
+    },
+    {
+      "linhas": [
+        4,
+        8
+      ],
+      "titulo": "Preparar a conta",
+      "explica": "O computador aponta para o caderno e zera o total, como quem aperta o C da calculadora antes de começar."
+    },
+    {
+      "linhas": [
+        9,
+        13
+      ],
+      "titulo": "Somar um por um",
+      "explica": "O programa repete três voltas. A cada volta soma um número ao total e passa para o próximo da lista."
+    },
+    {
+      "linhas": [
+        14,
+        15
+      ],
+      "titulo": "Terminar",
+      "explica": "Fecha o programa. O total fica guardado no registrador AX."
+    }
+  ],
+  "executar": {
+    "saida": "AX = 49",
+    "o_que_mudou": "O contador da bilheteria passou a mostrar 49 ingressos."
+  },
+  "glossario": [
+    {
+      "termo": "registrador",
+      "definicao": "Uma gaveta minúscula dentro do processador, onde cabe um número por vez."
+    }
+  ],
+  "solucao_comentada": [
+    "NAO PODE SAIR"
+  ],
+  "restricoes": {
+    "max_instrucoes": 5
+  },
+  "testes": [
+    "teste escondido"
+  ]
+}
