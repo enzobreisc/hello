@@ -24,7 +24,7 @@ O andar do time de produto, em Belo Horizonte, numa sexta-feira de dezembro, no 
 | `obj-email` | Bandeja com envelope e bolinha coral | 5 | E-mail da Tânia |
 | `obj-frota` | Tela da sala de reunião: A1 a A4 com ícone e cor, barra de tokens | 6 | Saída da última partida |
 | `obj-estante` | Estante com o livro "o guia dos agentes" | 7 | Guia de agentes |
-| `obj-relogio` | Relógio digital (17:51; 17:57 no 5/5) | 8 | Hora da conversa e `feitas/5` |
+| `obj-relogio` | Relógio digital (17:51; 18:28 no 5/5) | 8 | Hora da conversa e `feitas/5` |
 | `obj-porta` | Porta da sala de reunião com a placa "Reunião às 18:00": trancada com cadeado de papel e "2/5"; aberta, acesa e "5/5" | 9 | `/final` com 5/5 |
 | `obj-tania`, `obj-caio`, `obj-neide` | NPCs de frente com plaquinha (ver abaixo; somem no 5/5) | 10, 11, 12 | Fala curta e, havendo mensagem, o chat |
 | `obj-hello` (+ `obj-hello-balao`) | Ficha "h" lilás no monitor e balão "quer que eu explique?" | 14 | Passeio, com aviso de 0 ponto |
@@ -67,7 +67,7 @@ O dev (`id="dev"`) é o de `dev-2026.svg`: de costas, cabelo grisalho, suéter v
 
 1. **A tarefa mostrada.** Usei `md-3` por causa do Painel de alertas. A `md-1` mostraria melhor o chat com a Tânia e o Caio, mas teria de ser 0/5.
 2. **O dev em pé.** Nas telas ele anda de pé e de costas na faixa de piso; nos SVGs de `design/svg/` ele está sentado. Manter o dev sempre em pé ou voltar à cadeira no ponto 1?
-3. **Quantos NPCs no 5/5.** Só a Tânia fica (para falar) ou todos saem e a fala vem só do chat?
+3. **Escritório vazio no 5/5.** Todos saem e a fala chega só pelo chat. Vale deixar a Tânia na cena para a despedida?
 4. **A parede de lembranças.** Antes do 5/5 ela aparece com cinco molduras tracejadas vazias e o ano de cada uma; no 5/5 enche (o plano a lista como mudança de `md-5`). Se o jogador não tiver ganho alguma lembrança, a moldura dela fica vazia também. É isso mesmo, ou a parede só nasce no 5/5?
 5. **Hello como objeto.** Hoje ele é uma ficha "h" no monitor e um balão. Vale um objeto próprio (totem, mascote) para o Passeio ser mais fácil de achar?
 
