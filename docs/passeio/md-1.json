@@ -1,0 +1,74 @@
+{
+  "id": "md-1",
+  "titulo": "Dividir o conserto entre quatro ajudantes",
+  "em_uma_frase": "Quatro agentes de IA recebem partes separadas do conserto do login, cada uma com seus arquivos, prazo e plano B.",
+  "codigo": "Agente 1 · src/auth/entrar.ts\n  <!-- comando entre crases: qualquer um roda e vê passar ou falhar -->\n  pronto: `npm test -- entrar` passa e senha errada continua recusada\n  tempo: 8 min\n  se falhar: Agente 2 assume\n\nAgente 2 · test/entrar.test.ts\n  pronto: o teste novo cobre maiúscula e espaço no fim, e falha sem a correção\n  tempo: 5 min\n  se falhar: Agente 1 escreve o teste\n\nAgente 3 · docs/incidente.md\n  pronto: o arquivo tem as seções causa, impacto e correção\n  tempo: 6 min\n  se falhar: parar e avisar\n\nAgente 4 · só leitura\n  <!-- caminho mais longo: o maior entre 8, 5 e 6 min (rodam ao mesmo tempo) + 4 min da revisão = 12 min, dentro dos 15 -->\n  depende: Agente 1, Agente 2, Agente 3\n  pronto: comentou cada diff e disse aprovado ou devolvido\n  tempo: 4 min\n  se falhar: parar e avisar\n\ndono de src/auth/index.ts: Agente 1\n  Agente 2 pede ao Agente 1 qualquer mudança em src/auth/index.ts",
+  "blocos": [
+    {
+      "linhas": [
+        1,
+        5
+      ],
+      "titulo": "O primeiro agente conserta o login",
+      "explica": "Este agente cuida do arquivo do login. Ele só está pronto quando um comando que qualquer pessoa roda passa, e a palavra dele não vale. Se falhar, o Agente 2 assume o lugar."
+    },
+    {
+      "linhas": [
+        7,
+        10
+      ],
+      "titulo": "O segundo agente escreve o teste",
+      "explica": "Um teste é um roteiro que confere se o login funciona. Este cobre maiúscula e espaço no fim, e precisa falhar antes do conserto, senão não prova nada. Se não conseguir, o Agente 1 o escreve."
+    },
+    {
+      "linhas": [
+        12,
+        15
+      ],
+      "titulo": "O terceiro agente conta o que houve",
+      "explica": "Ele escreve o relato do incidente, que fica pronto com três seções: causa, impacto e correção. Se falhar, não há substituto: ele para e avisa uma pessoa, em vez de inventar um relato."
+    },
+    {
+      "linhas": [
+        17,
+        22
+      ],
+      "titulo": "O quarto agente só revisa",
+      "explica": "Só leitura quer dizer que ele não muda arquivo nenhum. Ele espera os três terminarem. Os três trabalham ao mesmo tempo: 8 minutos (o mais lento) mais 4 da revisão dão 12, e cabem nos 15 disponíveis."
+    },
+    {
+      "linhas": [
+        24,
+        25
+      ],
+      "titulo": "Arquivo disputado ganha um dono",
+      "explica": "Os Agentes 1 e 2 querem mexer no mesmo arquivo. Sem dono, um desfaz o trabalho do outro, como duas pessoas escrevendo na mesma folha. O Agente 1 é o dono; o 2 pede a ele a mudança."
+    }
+  ],
+  "executar": {
+    "saida": "$ cat hello.md\n# login parou\nNinguém consegue entrar.\nO cliente apresenta às 18:00.\n\n● 4 partes, uma para cada agente\n● agentes trabalhando\n● caminho mais longo: 12 min\n\nAgente 1, 2 e 3: trabalhando. Agente 4: esperando os outros.",
+    "o_que_mudou": "Os quatro agentes saem de parados para trabalhando, cada um na sua parte, em uma cópia separada do projeto."
+  },
+  "glossario": [
+    {
+      "termo": "agente de IA",
+      "definicao": "Programa que usa inteligência artificial para receber uma tarefa e fazer sozinho, como um estagiário muito rápido que não se cansa."
+    },
+    {
+      "termo": "\"pronto\" conferível",
+      "definicao": "Um jeito de saber que terminou que não depende de confiar em quem fez, como um comando que passa ou falha."
+    },
+    {
+      "termo": "dono do arquivo",
+      "definicao": "O único agente autorizado a mudar um arquivo disputado. Os outros pedem a ele."
+    },
+    {
+      "termo": "caminho mais longo",
+      "definicao": "A maior soma de tempos de quem espera quem. Quem trabalha ao mesmo tempo não soma."
+    },
+    {
+      "termo": "dependência",
+      "definicao": "Quando uma parte só começa depois que outras terminam."
+    }
+  ]
+}

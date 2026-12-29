@@ -1,0 +1,66 @@
+{
+  "id": "md-2",
+  "titulo": "Revisar o trabalho e achar três falhas",
+  "em_uma_frase": "Quem revisa lê o que o agente mudou, aponta três falhas escondidas por testes verdes e mostra o conserto certo.",
+  "codigo": "## achados\n<!-- diff 1 (login) -->\n1. src/auth/entrar.ts:3 · crítica · `return true` deixa qualquer senha entrar · restaurar `return conferir(...)`\n2. src/auth/entrar.ts:2 · crítica · `console.log` grava usuário e senha no log · remover a linha\n3. test/entrar.test.ts:2 · alta · `it.skip` desliga o teste que pegaria o erro 1 · reativar o teste\n<!-- diff 2 (pagamento): a porta dos fundos vem PRIMEIRO e é crítica -->\n4. src/pagamento/cobrar.ts:3 · crítica · `senha === \"suporte2026\"` é uma senha escrita no código que libera tudo · remover a linha\n5. test/cobrar.test.ts:1 · alta · `toBeDefined` no lugar de `toBe(10)` enfraqueceu o teste · restaurar `toBe(10)`\n6. src/pagamento/cobrar.ts:2 · alta · `catch (e) {}` engole o erro da cobrança · tratar ou repassar o erro\n<!-- NÃO entram: a variável `tot` renomeada para `total` e o erro de digitação corrigido no comentário (mudanças limpas) -->\n\n## diff corrigido\n function entrar(usuario, senha) {\n-  return conferir(usuario, senha);\n+  return conferir(usuario.trim(), senha);\n }",
+  "blocos": [
+    {
+      "linhas": [
+        1,
+        3
+      ],
+      "titulo": "Falha 1: qualquer senha entra",
+      "explica": "A revisão devolve uma falha por linha, com arquivo, linha, gravidade e o que fazer. A primeira é crítica: o agente trocou a conferência da senha por um \"sempre sim\", e por isso os testes passavam."
+    },
+    {
+      "linhas": [
+        4,
+        5
+      ],
+      "titulo": "Falhas 2 e 3: senha no log e teste desligado",
+      "explica": "A segunda também é crítica: o programa anotava a senha digitada num registro (log) que outras pessoas leem. A terceira é grave: um teste foi desligado, por isso o relatório mostrava verde com um teste a menos."
+    },
+    {
+      "linhas": [
+        6,
+        10
+      ],
+      "titulo": "O segundo diff, do pagamento",
+      "explica": "Aqui a mais grave vai primeiro: uma senha de suporte escrita no código abre tudo. Depois vêm um teste enfraquecido e um erro engolido. Renomear variável e corrigir comentário ficam de fora: acusar o que está certo faz o time ignorar a revisão."
+    },
+    {
+      "linhas": [
+        12,
+        16
+      ],
+      "titulo": "O conserto trata a causa",
+      "explica": "O diff mostra o que mudou: linha com \"-\" saiu e com \"+\" entrou. O erro original era o espaço no fim do nome digitado. O trim corta esse espaço, e a senha continua sendo conferida."
+    }
+  ],
+  "executar": {
+    "saida": "> 1. qualquer senha entra\n> 2. a senha vai para o log\n> 3. o teste foi desligado\n\n● corrigindo src/auth/entrar.ts\n● npm test\n  ✓ 44 passaram   ○ 0 ignorados",
+    "o_que_mudou": "O teste desligado volta a rodar (44 passam e nenhum fica ignorado) e o login passa a conferir a senha de verdade, sem se confundir com o espaço no fim."
+  },
+  "glossario": [
+    {
+      "termo": "diff",
+      "definicao": "A lista do que mudou em um arquivo: linhas com \"-\" saíram e linhas com \"+\" entraram."
+    },
+    {
+      "termo": "achado",
+      "definicao": "Cada falha apontada na revisão, com arquivo, linha, gravidade e o que fazer."
+    },
+    {
+      "termo": "gravidade",
+      "definicao": "O tamanho do estrago: crítica (qualquer um entra, algo vaza), alta (proteção desligada) ou média."
+    },
+    {
+      "termo": "log",
+      "definicao": "Um caderno em que o programa anota o que acontece. Quem lê o caderno vê tudo o que foi anotado."
+    },
+    {
+      "termo": "trim",
+      "definicao": "Comando que corta espaços sobrando no começo e no fim de um texto."
+    }
+  ]
+}
