@@ -633,3 +633,15 @@ it('depois de vencer a etapa 2, a resposta traz só os testes das etapas 1 e 2 e
         // Nada de explicação de erro (a da etapa 1, por exemplo) colada num teste da etapa que ainda nem abriu.
         ->and(collect($r->json('resultados'))->pluck('didatico')->filter()->all())->toBe([]);
 });
+
+it('a tela de modo só abre com a pergunta na primeira vez; depois de escolher, vai direto aos cartões', function () {
+    $this->get('/modo')->assertInertia(fn ($p) => $p->component('Modo')->where('jaEscolheu', false));
+
+    $this->postJson('/modo', ['modo' => 'normal'])->assertOk();
+    $this->get('/modo')->assertInertia(fn ($p) => $p->where('jaEscolheu', true)->where('atual', 'normal'));
+});
+
+it('conta com modo diferente do padrão também vê os cartões direto', function () {
+    jogadorNoModo(Modo::Dificil);
+    $this->get('/modo')->assertInertia(fn ($p) => $p->where('jaEscolheu', true));
+});
