@@ -1,0 +1,82 @@
+{
+  "id": "sql-4",
+  "titulo": "Não vender o que não existe",
+  "em_uma_frase": "O programa faz a compra baixar o estoque com segurança, mesmo com várias pessoas comprando juntas.",
+  "codigo": "-- preparar (roda uma vez)\nALTER TABLE produtos                           -- mexe na tabela produtos...\n  ADD CONSTRAINT estoque_nao_negativo          -- ...criando uma regra com nome...\n  CHECK (estoque >= 0);                        -- ...que o BANCO impõe: nenhum UPDATE descuidado deixa o estoque negativo\n\n-- compra(:pedido, :produto, :qtd)\nBEGIN;                                         -- abre a transação\n\nSELECT estoque FROM produtos\nWHERE id = :produto\nFOR UPDATE;                                    -- trava a linha: uma compra de cada vez por produto\n\nUPDATE produtos\nSET estoque = estoque - :qtd                   -- baixa o estoque\nWHERE id = :produto AND estoque >= :qtd;       -- só se houver o bastante (primeira defesa)\n\nINSERT INTO itens (pedido_id, produto_id, qtd, preco)\nSELECT :pedido, id, :qtd, preco                -- grava o item com o preço atual\nFROM produtos WHERE id = :produto;\n\nCOMMIT;                                        -- confirma\n",
+  "blocos": [
+    {
+      "linhas": [
+        1,
+        4
+      ],
+      "titulo": "Uma regra de última defesa",
+      "explica": "Põe uma regra na tabela de produtos: o estoque nunca pode ficar abaixo de zero. É como a trava de uma porta: mesmo que alguém escreva um comando descuidado no futuro, o banco recusa."
+    },
+    {
+      "linhas": [
+        6,
+        7
+      ],
+      "titulo": "Abrir a compra",
+      "explica": "Daqui para a frente, a compra roda como um bloco só. Abre a transação, um pacote do tipo 'ou tudo ou nada'. Sem isso, a baixa do estoque poderia ficar feita enquanto o resto da compra falhasse."
+    },
+    {
+      "linhas": [
+        9,
+        11
+      ],
+      "titulo": "Trancar o produto",
+      "explica": "Lê o estoque e tranca a linha do produto. Quem chegar junto precisa esperar a vez, como na fila do caixa. Sem a tranca, duas pessoas leriam 'sobrou 1' ao mesmo tempo e as duas comprariam."
+    },
+    {
+      "linhas": [
+        13,
+        15
+      ],
+      "titulo": "Baixar só se tiver",
+      "explica": "Tira a quantidade comprada do estoque, mas só se houver quantidade suficiente. Se não houver, nenhuma linha muda. Esta é a guarda dentro do próprio comando, o que protege contra a venda em dobro."
+    },
+    {
+      "linhas": [
+        17,
+        19
+      ],
+      "titulo": "Gravar o item",
+      "explica": "Grava o item no pedido, com o preço do produto no momento da compra. O pedido e a quantidade vêm dos dados informados, e o preço, direto do cadastro, para a nota ficar certa."
+    },
+    {
+      "linhas": [
+        21,
+        21
+      ],
+      "titulo": "Confirmar tudo",
+      "explica": "O COMMIT confirma o pacote inteiro de uma vez. Só agora as mudanças ficam valendo para os outros clientes, e a tranca do produto é liberada para a próxima compra."
+    }
+  ],
+  "executar": {
+    "saida": "venda  estoque lido  resultado\nA      1             confirmada\nB      0             recusada\n\nEstoque final: 0",
+    "o_que_mudou": "Das duas vendas do kit jantar a dois, só a primeira é confirmada, e o estoque termina em 0 em vez de -1."
+  },
+  "glossario": [
+    {
+      "termo": "transação",
+      "definicao": "Um pacote de comandos que vale tudo ou nada: ou todos são confirmados, ou nenhum deixa marca."
+    },
+    {
+      "termo": "COMMIT",
+      "definicao": "O comando que confirma a transação e faz as mudanças valerem."
+    },
+    {
+      "termo": "FOR UPDATE",
+      "definicao": "Pede ao banco para trancar a linha lida. Outras compras esperam até a trava acabar."
+    },
+    {
+      "termo": "CHECK",
+      "definicao": "Uma regra da tabela que recusa qualquer linha em que a condição seja falsa."
+    },
+    {
+      "termo": "estoque",
+      "definicao": "A quantidade de unidades de um produto que a loja ainda tem para vender."
+    }
+  ]
+}

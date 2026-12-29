@@ -1,0 +1,74 @@
+{
+  "id": "sql-1",
+  "titulo": "Montar as tabelas dos pedidos",
+  "em_uma_frase": "O programa cria as tabelas de pedidos e de itens, ligadas aos clientes e produtos da loja.",
+  "codigo": "CREATE TABLE pedidos (\n  id         SERIAL PRIMARY KEY,                      -- número do pedido\n  cliente_id INT NOT NULL REFERENCES clientes (id),   -- sem CASCADE aqui: apagar cliente que tem pedido é RECUSADO\n  situacao   VARCHAR(10) NOT NULL DEFAULT 'aberto'    -- nasce 'aberto'\n             CHECK (situacao IN ('aberto', 'pago', 'enviado', 'cancelado')), -- só estes quatro valores\n  criado_em  TIMESTAMP NOT NULL DEFAULT now()         -- momento do pedido\n);\n\nCREATE TABLE itens (\n  pedido_id  INT NOT NULL REFERENCES pedidos (id) ON DELETE CASCADE, -- apagar o pedido leva os itens junto\n  produto_id INT NOT NULL REFERENCES produtos (id),   -- sem CASCADE: produto vendido não se apaga\n  qtd        INT NOT NULL CHECK (qtd > 0),            -- maior que zero\n  preco      NUMERIC(10,2) NOT NULL CHECK (preco >= 0), -- dinheiro exato\n  PRIMARY KEY (pedido_id, produto_id)                 -- o produto aparece uma vez por pedido\n);\n\nCREATE INDEX idx_pedidos_cliente ON pedidos (cliente_id); -- o PostgreSQL não cria índice sozinho para chave estrangeira: este acelera \"pedidos do cliente X\"\nCREATE INDEX idx_itens_produto   ON itens (produto_id);   -- e este acelera \"itens do produto Y\"\n",
+  "blocos": [
+    {
+      "linhas": [
+        1,
+        7
+      ],
+      "titulo": "A ficha de cada pedido",
+      "explica": "Cria a tabela pedidos, como uma ficha de papel: número, cliente, situação e hora. O pedido nasce 'aberto' e só aceita quatro situações. Sem essas regras, qualquer palavra errada entraria na ficha."
+    },
+    {
+      "linhas": [
+        9,
+        10
+      ],
+      "titulo": "Itens presos ao pedido",
+      "explica": "Cria a tabela itens, que lista o que cada pedido leva. A primeira coluna amarra o item ao pedido: se o pedido for apagado, os itens vão junto, como as folhas de uma nota rasgada."
+    },
+    {
+      "linhas": [
+        11,
+        12
+      ],
+      "titulo": "Produto e quantidade",
+      "explica": "Cada item aponta para um produto que existe e tem quantidade maior que zero. Não há apagar em cascata aqui: um produto já vendido não pode sumir do cadastro e deixar a nota sem explicação."
+    },
+    {
+      "linhas": [
+        13,
+        15
+      ],
+      "titulo": "Preço pago e item único",
+      "explica": "O preço fica gravado no item, em formato exato de dinheiro, sem perder centavo. Assim a nota de ontem não muda se o produto encarecer. A chave de dois campos impede o mesmo produto duas vezes no pedido."
+    },
+    {
+      "linhas": [
+        17,
+        18
+      ],
+      "titulo": "Atalhos para achar rápido",
+      "explica": "Cria dois índices, como o índice no fim de um livro: um para achar os pedidos de um cliente e outro para achar os itens de um produto. O PostgreSQL não faz isso sozinho, e sem eles a busca leria tudo."
+    }
+  ],
+  "executar": {
+    "saida": "CREATE TABLE\nCREATE TABLE\nCREATE INDEX\nCREATE INDEX\n\nTabela    Liga com\npedidos   clientes\nitens     pedidos, produtos\n\n2 tabelas e 2 índices criados",
+    "o_que_mudou": "A loja de Campinas ganha as tabelas de pedidos e itens, ligadas aos clientes e produtos que já existiam."
+  },
+  "glossario": [
+    {
+      "termo": "tabela",
+      "definicao": "Uma grade de linhas e colunas onde o banco guarda informações, parecida com uma planilha."
+    },
+    {
+      "termo": "chave estrangeira",
+      "definicao": "Uma coluna que só aceita um número que já existe em outra tabela, como um pedido que precisa ter um cliente de verdade."
+    },
+    {
+      "termo": "índice",
+      "definicao": "Uma lista auxiliar, como o índice remissivo de um livro, que ajuda o banco a achar linhas sem ler a tabela toda."
+    },
+    {
+      "termo": "NUMERIC(10,2)",
+      "definicao": "Tipo de número exato, com duas casas depois da vírgula. É o tipo certo para dinheiro."
+    },
+    {
+      "termo": "PostgreSQL",
+      "definicao": "O programa de banco de dados que a loja usa em 2005. Ele guarda e organiza as tabelas."
+    }
+  ]
+}

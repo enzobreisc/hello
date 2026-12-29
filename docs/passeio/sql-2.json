@@ -1,0 +1,74 @@
+{
+  "id": "sql-2",
+  "titulo": "O relatório de vendas de março",
+  "em_uma_frase": "A consulta mostra, para cada cliente, quantos pedidos fez em março de 2005 e quanto gastou.",
+  "codigo": "SELECT c.nome,                                 -- o nome do cliente\n       COUNT(DISTINCT p.id) AS pedidos,        -- pedidos distintos (0 se não houver)\n       COALESCE(SUM(i.qtd * i.preco), 0.00) AS total -- COALESCE troca o \"nada\" (NULL) por 0.00\nFROM clientes c                                -- TODOS os clientes entram\nLEFT JOIN pedidos p ON p.cliente_id = c.id     -- LEFT JOIN: mantém o cliente mesmo sem pedido\n                   AND p.criado_em >= '2005-03-01' -- o filtro de data fica no ON, para não eliminar o cliente\n                   AND p.criado_em <  '2005-04-01' -- fim exclusivo: início de abril\n                   AND p.situacao <> 'cancelado'   -- cancelados não entram\nLEFT JOIN itens i ON i.pedido_id = p.id        -- itens dos pedidos que sobraram\nGROUP BY c.id, c.nome                          -- uma linha por cliente\nORDER BY total DESC, c.nome;                   -- maior total primeiro; no empate, ordem alfabética\n",
+  "blocos": [
+    {
+      "linhas": [
+        1,
+        3
+      ],
+      "titulo": "O que mostrar",
+      "explica": "Pede três colunas: o nome do cliente, quantos pedidos ele fez e quanto gastou. O gasto é quantidade vezes preço de cada item, somado. Quem não comprou fica com valor vazio, trocado por 0.00."
+    },
+    {
+      "linhas": [
+        4,
+        4
+      ],
+      "titulo": "Começar por todos os clientes",
+      "explica": "A lista parte da tabela de clientes inteira, como o caderno de fregueses da Dona Marlene. Isso garante que quem não comprou nada em março também apareça, e é para essas pessoas que ela quer mandar cupom."
+    },
+    {
+      "linhas": [
+        5,
+        8
+      ],
+      "titulo": "Só os pedidos de março",
+      "explica": "Une cada cliente aos pedidos de março que não foram cancelados. O 'LEFT' mantém o cliente mesmo sem pedido. O filtro vai junto da ligação, para não esconder quem não comprou. O dia 31 entra, porque o limite é 1º de abril."
+    },
+    {
+      "linhas": [
+        9,
+        9
+      ],
+      "titulo": "Trazer os itens",
+      "explica": "Para cada pedido que sobrou, busca as linhas de itens. É daí que vêm quantidades e preços para somar. Um pedido com dois itens vira duas linhas, por isso os pedidos são contados sem repetir."
+    },
+    {
+      "linhas": [
+        10,
+        11
+      ],
+      "titulo": "Agrupar e ordenar",
+      "explica": "Junta tudo numa linha por cliente e ordena do maior gasto para o menor, pelo nome em caso de empate. Clientes com o mesmo nome continuam em linhas separadas, porque o grupo usa o número do cliente."
+    }
+  ],
+  "executar": {
+    "saida": "nome    pedidos  total\nAna     2        312.50\nBruno   1        189.90\nCélia   1        75.00\nAna     1        10.00\nDavi    0        0.00\nElisa   0        0.00\nFred    0        0.00\n\n7 linhas em 0,03 s",
+    "o_que_mudou": "A tela mostra o fechamento de março: sete clientes, de quem mais gastou a quem não comprou nada."
+  },
+  "glossario": [
+    {
+      "termo": "consulta",
+      "definicao": "Um pedido de informação feito ao banco, que devolve uma tabela de resultado sem mudar nada."
+    },
+    {
+      "termo": "LEFT JOIN",
+      "definicao": "Junta duas tabelas mantendo todas as linhas da primeira, mesmo quando a segunda não tem par."
+    },
+    {
+      "termo": "GROUP BY",
+      "definicao": "Reúne as linhas parecidas em uma só, para poder contar e somar por grupo, como por cliente."
+    },
+    {
+      "termo": "COALESCE",
+      "definicao": "Troca um valor vazio por outro, aqui o 0.00, para a conta não ficar em branco."
+    },
+    {
+      "termo": "NULL",
+      "definicao": "A marca de 'sem valor'. Não é zero nem texto vazio: é a ausência de resposta."
+    }
+  ]
+}
