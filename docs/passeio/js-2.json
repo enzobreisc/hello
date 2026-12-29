@@ -1,0 +1,86 @@
+{
+  "id": "js-2",
+  "titulo": "Seis downloads, só dois por vez",
+  "em_uma_frase": "Uma fila baixa os relatórios no máximo dois por vez e devolve tudo na ordem pedida.",
+  "codigo": "function emFila(tarefas, limite, opcoes) {\n  opcoes = opcoes || {};\n\n  if (!(Number.isInteger(limite) && limite >= 1)) {\n    return Promise.reject(new TypeError('limite invalido'));\n  }\n\n  return new Promise((resolver, rejeitar) => {\n    const saida = new Array(tarefas.length);\n    let proxima = 0, ativas = 0, concluidas = 0, parou = false;\n\n    if (tarefas.length === 0) return resolver(saida);\n\n    function iniciar() {\n      while (!parou && ativas < limite && proxima < tarefas.length) {\n        const n = proxima++;\n        let p;\n        ativas++;\n        /* A tarefa pode LANÇAR uma exceção antes de devolver a Promise: try/catch a transforma em rejeição. */\n        try {\n          p = Promise.resolve(tarefas[n]());\n        } catch (e) {\n          p = Promise.reject(e);\n        }\n        p.then(\n          /* Deu certo: guarda o valor (ou { ok: true, valor } no modo continuarNoErro). */\n          valor => { saida[n] = opcoes.continuarNoErro ? { ok: true, valor } : valor; },\n          /* Deu errado: ou guarda o erro e segue, ou rejeita a fila inteira e para de iniciar novas. */\n          erro => {\n            if (opcoes.continuarNoErro) saida[n] = { ok: false, erro };\n            else if (!parou) { parou = true; rejeitar(erro); }\n          }\n        ).then(() => {\n          ativas--;\n          concluidas++;\n          if (parou) return;\n          if (concluidas === tarefas.length) resolver(saida);\n          else iniciar();   /* cada .then roda numa volta nova da fila de microtarefas: a pilha não cresce */\n        });\n      }\n    }\n\n    iniciar();\n  });\n}\n",
+  "blocos": [
+    {
+      "linhas": [
+        1,
+        6
+      ],
+      "titulo": "Conferir o limite antes de começar",
+      "explica": "Antes de tudo, a fila confere se o limite é um número inteiro maior que zero. Se alguém pedir limite 0 ou 1,5, ela recusa com um aviso claro, em vez de travar sem explicar."
+    },
+    {
+      "linhas": [
+        8,
+        12
+      ],
+      "titulo": "Montar o quadro de controle",
+      "explica": "Aqui nascem a prancheta e os contadores: onde guardar cada resultado, qual é a próxima tarefa, quantas estão rodando e quantas terminaram. Lista vazia termina na hora com resultado vazio."
+    },
+    {
+      "linhas": [
+        14,
+        18
+      ],
+      "titulo": "Abrir vagas enquanto houver espaço",
+      "explica": "Como um guichê com duas atendentes: enquanto houver atendente livre e gente na fila, chama-se mais um. Cada tarefa tem número fixo, e é ele que define onde o resultado vai ficar."
+    },
+    {
+      "linhas": [
+        19,
+        24
+      ],
+      "titulo": "Se a tarefa já nasce quebrada",
+      "explica": "Algumas tarefas podem dar erro antes mesmo de começar. O try/catch pega esse tombo e o trata como qualquer outro erro. Sem ele, um erro assim derrubaria a fila inteira de forma confusa."
+    },
+    {
+      "linhas": [
+        25,
+        32
+      ],
+      "titulo": "Guardar o resultado ou o erro",
+      "explica": "Quando a tarefa acaba, o resultado vai para a posição dela, e não na ordem de chegada. Se deu erro, ou a fila anota o erro e segue, ou rejeita tudo e para de chamar novas tarefas."
+    },
+    {
+      "linhas": [
+        33,
+        39
+      ],
+      "titulo": "Liberar a vaga e chamar a próxima",
+      "explica": "Ao terminar cada tarefa, a vaga é liberada e conta-se mais uma concluída. Se todas acabaram, a fila entrega a prancheta. Senão, abre-se a vaga para a próxima, e assim nunca passam de duas juntas."
+    },
+    {
+      "linhas": [
+        40,
+        45
+      ],
+      "titulo": "Dar a partida",
+      "explica": "Depois de explicar como se abrem as vagas, falta apertar o botão: iniciar() roda uma vez, e dali em diante cada tarefa que termina chama a seguinte. O resultado final sai na ordem original."
+    }
+  ],
+  "executar": {
+    "saida": "[1, 2, 3, 4, 5, 6]",
+    "o_que_mudou": "Os seis relatórios foram baixados com no máximo duas conexões abertas ao mesmo tempo, e chegaram na ordem pedida."
+  },
+  "glossario": [
+    {
+      "termo": "Promise",
+      "definicao": "Um recibo que diz: o valor vem depois. Quando chega, você é avisado; se falhar, recebe o erro."
+    },
+    {
+      "termo": "ordem original",
+      "definicao": "A posição da tarefa na lista, e não a ordem em que ela terminou de baixar."
+    },
+    {
+      "termo": "rejeitar",
+      "definicao": "Avisar que deu errado. A fila inteira falha com aquele erro."
+    },
+    {
+      "termo": "try/catch",
+      "definicao": "Uma rede de segurança: tenta fazer algo e, se der erro, cai num plano B em vez de quebrar tudo."
+    }
+  ]
+}

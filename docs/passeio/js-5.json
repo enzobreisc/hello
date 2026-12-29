@@ -1,0 +1,98 @@
+{
+  "id": "js-5",
+  "titulo": "A busca de pessoas, de ponta a ponta",
+  "em_uma_frase": "A busca espera a digitação, baixa todas as páginas e as fotos com educação e nunca mostra resultado velho.",
+  "codigo": "const pausa = ms => new Promise(ok => setTimeout(ok, ms));\n\n/* debounce completo (tarefa 1): cancelar() esquece a espera pendente. */\nfunction debounce(fn, ms) {\n  let espera, ultimo = null;\n  function disparar() {\n    const u = ultimo;\n    espera = undefined;\n    ultimo = null;\n    if (u) fn.apply(u.ctx, u.args);\n  }\n  function debounced(...args) {\n    ultimo = { ctx: this, args };\n    clearTimeout(espera);\n    espera = setTimeout(disparar, ms);\n  }\n  debounced.cancelar = function () { clearTimeout(espera); espera = undefined; ultimo = null; };\n  debounced.agora = function () { clearTimeout(espera); disparar(); };\n  return debounced;\n}\n\nfunction emFila(tarefas, limite, opcoes) {\n  opcoes = opcoes || {};\n  if (!(Number.isInteger(limite) && limite >= 1)) return Promise.reject(new TypeError('limite invalido'));\n  return new Promise((resolver, rejeitar) => {\n    const saida = new Array(tarefas.length);\n    let proxima = 0, ativas = 0, concluidas = 0, parou = false;\n    if (tarefas.length === 0) return resolver(saida);\n    function iniciar() {\n      while (!parou && ativas < limite && proxima < tarefas.length) {\n        const n = proxima++;\n        let p;\n        ativas++;\n        try { p = Promise.resolve(tarefas[n]()); } catch (e) { p = Promise.reject(e); }\n        p.then(\n          valor => { saida[n] = opcoes.continuarNoErro ? { ok: true, valor } : valor; },\n          erro => {\n            if (opcoes.continuarNoErro) saida[n] = { ok: false, erro };\n            else if (!parou) { parou = true; rejeitar(erro); }\n          }\n        ).then(() => {\n          ativas--; concluidas++;\n          if (parou) return;\n          if (concluidas === tarefas.length) resolver(saida); else iniciar();\n        });\n      }\n    }\n    iniciar();\n  });\n}\n\nfunction pedir(url, tentativa = 1) {\n  return fetch(url)\n    .then(r => {\n      if (r.ok) return r.json();\n      const e = new Error(String(r.status));\n      e.definitivo = r.status >= 400 && r.status < 500 && r.status !== 429;\n      throw e;\n    })\n    .catch(erro => {\n      if (erro.definitivo || tentativa >= 3) throw erro;\n      return pausa(500 * Math.pow(2, tentativa - 1)).then(() => pedir(url, tentativa + 1));\n    });\n}\n\nclass Busca {\n  constructor(raiz, api) {\n    this.raiz = raiz;\n    this.lista = api && api.lista ? api.lista : raiz;\n    this.estado = { termo: '', carregando: false, erro: null, pessoas: [] };\n    this.rodada = 0;          /* número da busca mais recente: uma busca velha descobre que ficou para trás */\n    this.vivo = true;         /* vira false em destruir() */\n    this.buscar = debounce(termo => this.carregar(termo), 300);\n    this.aoDigitar = e => this.buscar(e.target.value);   /* guardada para poder ser removida */\n    raiz.addEventListener('input', this.aoDigitar);\n    this.desenhar();\n  }\n\n  mudar(parte) {\n    this.estado = Object.assign({}, this.estado, parte);\n    this.desenhar();\n  }\n\n  carregar(termo) {\n    const minha = ++this.rodada;        /* esta busca é a número \"minha\" */\n    termo = termo.trim();\n    if (termo === '') return this.mudar({ termo, carregando: false, erro: null, pessoas: [] });\n    this.mudar({ termo, carregando: true, erro: null });\n    this.todas(termo)\n      .then(pessoas => emFila(pessoas.map(p => () => pedir('/api/foto/' + p.id).then(\n        f => Object.assign({}, p, { foto: f.url }), () => p)), 2))\n      /* Só desenha se ainda estiver vivo E esta ainda for a busca mais recente. Senão, o resultado velho é descartado. */\n      .then(pessoas => { if (this.vivo && minha === this.rodada) this.mudar({ carregando: false, pessoas }); })\n      .catch(() => { if (this.vivo && minha === this.rodada) this.mudar({ carregando: false, erro: 'Não foi possível buscar agora.' }); });\n  }\n\n  todas(termo) {\n    let lista = [];\n    const pagina = n => n > 100 ? Promise.reject(new Error('limite de paginas')) :\n      pedir('/api/pessoas?pagina=' + n + '&q=' + encodeURIComponent(termo))\n        .then(({ itens, ultima }) => { lista = lista.concat(itens); return ultima ? lista : pagina(n + 1); });\n    return pagina(1);\n  }\n\n  desenhar() {\n    const e = this.estado;\n    this.lista.textContent = e.erro ? e.erro : e.carregando ? 'Buscando...' : e.pessoas.map(p => p.nome).join(', ');\n  }\n\n  /* destruir(): nenhuma tecla futura, nenhuma resposta pendente, nenhum timer. */\n  destruir() {\n    this.vivo = false;\n    this.buscar.cancelar();\n    this.raiz.removeEventListener('input', this.aoDigitar);\n  }\n}\n",
+  "blocos": [
+    {
+      "linhas": [
+        1,
+        20
+      ],
+      "titulo": "Peça da tarefa 1: esperar a digitação",
+      "explica": "A pausa e o debounce vêm da tarefa 1. A busca só dispara 300 ms depois da última tecla, e tem como ser cancelada. Assim, digitar rápido não derruba o servidor da campanha da Carol."
+    },
+    {
+      "linhas": [
+        22,
+        50
+      ],
+      "titulo": "Peça da tarefa 2: a fila de duas por vez",
+      "explica": "O emFila vem da tarefa 2: roda no máximo 2 tarefas juntas e devolve os resultados na ordem. Aqui ela será usada para baixar as fotos sem entupir a rede do celular."
+    },
+    {
+      "linhas": [
+        52,
+        64
+      ],
+      "titulo": "Peça da tarefa 3: pedir com tentativas",
+      "explica": "pedir() vem da tarefa 3: se o servidor falha, tenta de novo até 3 vezes, esperando 500 ms e depois 1.000 ms. Erros como 404 desistem logo, pois repetir não adianta."
+    },
+    {
+      "linhas": [
+        66,
+        82
+      ],
+      "titulo": "Peça da tarefa 4: o estado e a tela",
+      "explica": "O estado guarda termo, carregando, erro e pessoas. Cada mudança cria um estado novo e redesenha, como na tarefa 4. A rodada numera as buscas, e vivo avisa se a tela ainda existe."
+    },
+    {
+      "linhas": [
+        84,
+        95
+      ],
+      "titulo": "Buscar sem confundir respostas",
+      "explica": "Cada busca ganha um número. Termo vazio limpa a lista sem pedir nada. Páginas e fotos só são desenhadas se a busca ainda for a mais recente, e resposta velha é descartada."
+    },
+    {
+      "linhas": [
+        97,
+        103
+      ],
+      "titulo": "Juntar todas as páginas da busca",
+      "explica": "Pede página por página, juntando os nomes, até a última ou o teto de 100. O termo passa por encodeURIComponent, que protege letras como acento e espaço dentro do endereço."
+    },
+    {
+      "linhas": [
+        105,
+        108
+      ],
+      "titulo": "Mostrar o resultado",
+      "explica": "A tela mostra o erro, ou a palavra Buscando..., ou a lista de nomes separados por vírgula. Tudo entra como texto puro, então nome malicioso com HTML não vira comando."
+    },
+    {
+      "linhas": [
+        110,
+        116
+      ],
+      "titulo": "Fechar tudo com destruir()",
+      "explica": "destruir() marca a busca como morta, cancela a espera do debounce e tira o ouvinte. Assim nenhuma resposta atrasada desenha nada depois e nenhum timer fica sobrando."
+    }
+  ],
+  "executar": {
+    "saida": "57 pessoas, 3 páginas",
+    "o_que_mudou": "Digitar na busca esperou a pausa de 300 ms, mostrou Buscando... e depois listou as 57 pessoas, com as fotos baixadas duas por vez."
+  },
+  "glossario": [
+    {
+      "termo": "estado",
+      "definicao": "O placar da tela: termo digitado, se está carregando, erro e lista de pessoas."
+    },
+    {
+      "termo": "corrida",
+      "definicao": "Quando duas respostas disputam a vez e a mais velha chega por último, podendo apagar a mais nova."
+    },
+    {
+      "termo": "debounce",
+      "definicao": "Esperar a pessoa parar de digitar antes de buscar."
+    },
+    {
+      "termo": "textContent",
+      "definicao": "Jeito de pôr texto na tela como texto puro, sem interpretar HTML."
+    },
+    {
+      "termo": "encodeURIComponent",
+      "definicao": "Um tradutor que deixa letras especiais seguras para viajar dentro de um endereço da internet."
+    }
+  ]
+}

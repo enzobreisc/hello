@@ -1,0 +1,82 @@
+{
+  "id": "js-3",
+  "titulo": "Juntar as páginas e tentar de novo",
+  "em_uma_frase": "O programa junta todas as páginas da lista de prestadores e repete o pedido quando o servidor falha.",
+  "codigo": "/* pausa(ms): uma Promise que termina depois de ms milissegundos. */\nconst pausa = ms => new Promise(ok => setTimeout(ok, ms));\n\nfunction pedir(url, tentativa = 1) {\n  return fetch(url)\n    .then(r => {\n      if (r.ok) {\n        return r.json().catch(() => {\n          const e = new Error('resposta invalida');\n          e.definitivo = true;\n          throw e;\n        });\n      }\n      const e = new Error(String(r.status));\n      e.status = r.status;\n      /* Retry-After vem em SEGUNDOS: o servidor diz quanto quer que esperemos. Sem o cabeçalho, vira NaN (e é ignorado). */\n      e.espera = Number(r.headers && r.headers.get && r.headers.get('Retry-After')) * 1000;\n      e.definitivo = r.status >= 400 && r.status < 500 && r.status !== 429;\n      throw e;\n    })\n    .catch(erro => {\n      if (erro.definitivo || tentativa >= 3) throw erro;\n      /* Espera o que o servidor mandou; senão, 500 ms na 1ª falha e 1.000 ms na 2ª (dobra a cada tentativa). */\n      const espera = erro.espera > 0 ? erro.espera : 500 * Math.pow(2, tentativa - 1);\n      return pausa(espera).then(() => pedir(url, tentativa + 1));\n    });\n}\n\nfunction todas(opcoes) {\n  /* Um servidor com defeito pode nunca dizer ultima: true; por isso há um limite de páginas (100 por padrão). */\n  const limite = (opcoes && opcoes.limitePaginas) || 100;\n  let lista = [];\n\n  function pagina(n) {\n    if (n > limite) return Promise.reject(new Error('limite de paginas'));\n    return pedir('/api/pessoas?pagina=' + n).then(({ itens, ultima }) => {\n      lista = lista.concat(itens);\n      return ultima ? lista : pagina(n + 1);\n    });\n  }\n\n  return pagina(1);\n}\n",
+  "blocos": [
+    {
+      "linhas": [
+        1,
+        2
+      ],
+      "titulo": "Uma pausa de verdade",
+      "explica": "pausa(ms) devolve uma Promise, um recibo que só fica pronto depois do tempo combinado. É como pedir: me avise daqui a meio segundo. Assim o programa pode esperar antes de tentar de novo."
+    },
+    {
+      "linhas": [
+        4,
+        13
+      ],
+      "titulo": "Pedir e conferir a resposta",
+      "explica": "Pede-se a página à internet. Se vem tudo certo, lê-se o texto da resposta. Se o texto estiver quebrado, marca-se como erro definitivo, porque repetir o pedido não vai consertar uma resposta ruim."
+    },
+    {
+      "linhas": [
+        14,
+        20
+      ],
+      "titulo": "Quando o servidor reclama",
+      "explica": "Se a resposta traz um código de erro, guarda-se qual foi e quantos segundos o servidor pediu para esperar, se pediu. Erros 4xx, como o 404 de página inexistente, não passam sozinhos e não são repetidos. O 429, que pede calma, é repetido."
+    },
+    {
+      "linhas": [
+        21,
+        27
+      ],
+      "titulo": "Esperar e tentar outra vez",
+      "explica": "Se o erro é definitivo ou já foram 3 tentativas, desiste. Senão, espera o tempo pedido pelo servidor ou, sem pedido, 500 ms na primeira falha e 1.000 ms na segunda, e tenta de novo."
+    },
+    {
+      "linhas": [
+        29,
+        32
+      ],
+      "titulo": "Ter um limite de páginas",
+      "explica": "Um servidor com defeito pode nunca dizer que a lista acabou. Por isso há um teto de 100 páginas, e a lista começa vazia. Sem o teto, o programa pediria páginas para sempre."
+    },
+    {
+      "linhas": [
+        34,
+        43
+      ],
+      "titulo": "Colher página por página",
+      "explica": "Pede-se a página 1, junta-se os itens à lista e, se não é a última, pede-se a seguinte. Ao chegar na última, entrega-se a lista inteira, na ordem. Passar do teto é recusado com o aviso limite de paginas."
+    }
+  ],
+  "executar": {
+    "saida": "3 páginas, 57 pessoas",
+    "o_que_mudou": "A lista completa de 57 prestadores foi montada a partir de 3 páginas, mesmo com um erro 503 passageiro no caminho."
+  },
+  "glossario": [
+    {
+      "termo": "503",
+      "definicao": "Código de erro que significa: o servidor está ocupado agora, tente de novo em instantes."
+    },
+    {
+      "termo": "404",
+      "definicao": "Código de erro que significa: aquilo que você pediu não existe. Tentar de novo não muda isso."
+    },
+    {
+      "termo": "API",
+      "definicao": "Uma porta de atendimento pela qual um programa pede dados a outro."
+    },
+    {
+      "termo": "página",
+      "definicao": "Um pedaço da lista. A API entrega os prestadores aos poucos, uma página por vez."
+    },
+    {
+      "termo": "Retry-After",
+      "definicao": "Um aviso do servidor, em segundos, dizendo quanto esperar antes de pedir de novo."
+    }
+  ]
+}
