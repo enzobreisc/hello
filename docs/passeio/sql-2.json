@@ -26,7 +26,7 @@
         8
       ],
       "titulo": "Só os pedidos de março",
-      "explica": "Une cada cliente aos pedidos de março que não foram cancelados. O 'LEFT' mantém o cliente mesmo sem pedido. O filtro vai junto da ligação, para não esconder quem não comprou. O dia 31 entra, porque o limite é 1º de abril."
+      "explica": "Une cada cliente aos pedidos de março que não foram cancelados, e o 'LEFT' mantém o cliente mesmo sem pedido. O filtro vai junto da ligação, para não esconder quem não comprou. O dia 31 entra, porque o limite é 1º de abril."
     },
     {
       "linhas": [

@@ -29,7 +29,7 @@ class CarregadorDePasseio
 
     public const MAX_GLOSSARIO = 6;
 
-    public const MAX_CODIGO = 8_000;
+    public const MAX_CODIGO = 16_000;
 
     public const MAX_SAIDA = 4_000;
 
