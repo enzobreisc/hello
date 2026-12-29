@@ -34,7 +34,7 @@ Conferido no repositório em 29 de dezembro de 2026:
 1. **O lugar conta a época.** Cada escritório é um retrato do trabalho no Brasil daquele ano, feito só de objetos, canais e pessoas que existiam. Se não existia, não entra.
 2. **O jogo continua sendo as 30 tarefas.** O escritório nunca decide ponto, etapa, pista, modo, ranking ou ordem. Tudo isso fica nas rotas de hoje. O escritório dá contexto e descoberta, não regra.
 3. **Sempre há um caminho direto.** Todo escritório tem "Ir direto ao código" e a lista de objetos. Quem usa teclado, leitor de tela, celular fraco ou só quer resolver a tarefa nunca é obrigado a andar.
-4. **Portfólio primeiro.** Cada novidade precisa provar algo (back-end, segurança, banco, IA) ou tornar a prova visível (entrevista técnica, métricas, teste por proteção).
+4. **Portfólio primeiro.** Cada novidade precisa provar algo (back-end, segurança, banco, IA) ou tornar a prova visível ("Ver por dentro" no escritório de 2026, métricas, teste por proteção).
 5. **Custo zero.** Sem serviço novo, sem cartão, sem worker. SVG, JSON e áudio sintetizado.
 6. **Nada escondido vai ao navegador.** O JSON do escritório é montado por lista fixa de campos e varrido pelo `VazamentoTest`.
 
@@ -46,7 +46,7 @@ Conferido no repositório em 29 de dezembro de 2026:
 - Mudança nas 30 tarefas, nos testes escondidos, na pontuação ou nos modos.
 - Marca real, logotipo real ou interface copiada de produto real (`direcao-v2.md` §2).
 - Qualquer coisa que exija domínio, e-mail, cartão ou servidor novo.
-- Tradução do jogo inteiro (só entrevista, status e README ganham inglês, e só se o dono quiser).
+- Tradução do jogo inteiro (só status e README ganham inglês, e só se o dono quiser).
 
 ## 2. Resumo dos seis escritórios
 
@@ -80,7 +80,7 @@ Conferido no repositório em 29 de dezembro de 2026:
 
 ## 4. Outras ideias: o resumo
 
-Entram na v2: **entrevista técnica** para recrutador, **painel de métricas** ampliado, **segurança nova** com teste, **conquistas e parede de lembranças**, **sons de época** sintetizados e **easter eggs**. Ficam para depois (v2.1): modo desafio, ranking por temporada, cartão de compartilhar, bicos, novos corretores (Regex, HTTP, Git) e inglês parcial. Ficam fora: NPC com IA, trilha gravada, multijogador, loja. Tabela completa e prioridade em `ideias.md`.
+Entram na v2: **"Ver por dentro"** (`/spec` e `/status` como objeto do escritório de 2026), **painel de métricas** ampliado, **segurança nova** com teste, **conquistas e parede de lembranças**, **sons de época** sintetizados e **easter eggs**. Ficam para depois (v2.1): modo desafio, ranking por temporada, cartão de compartilhar, bicos, novos corretores (Regex, HTTP, Git) e inglês parcial. Ficam fora: NPC com IA, trilha gravada, multijogador, loja. Tabela completa e prioridade em `ideias.md`.
 
 ## 5. Arquitetura: o resumo
 
@@ -92,7 +92,7 @@ Entram na v2: **entrevista técnica** para recrutador, **painel de métricas** a
 
 ## 6. Roteiro: o resumo
 
-`E0 contrato` → `E1 motor + 1985` → em paralelo `E3 1989`, `E4 2000`, `E5 2005`, `E6 2015`, `E7 2026` → `E12 ligar e lançar`. Em paralelo desde o início: `E2 marcos`, `E8 sons`, `E9 entrevista e métricas`, `E10 segurança`. Cada etapa termina com testes passando e algo no ar atrás do flag. Detalhe, dependências e worktrees em `roteiro.md`.
+`E0 contrato` → `E1 motor + 1985` → em paralelo `E3 1989`, `E4 2000`, `E5 2005`, `E6 2015`, `E7 2026` → `E12 ligar e lançar`. Em paralelo desde o início: `E2 marcos`, `E8 sons`, `E9 "Ver por dentro" e métricas`, `E10 segurança`. Cada etapa termina com testes passando e algo no ar atrás do flag. Detalhe, dependências e worktrees em `roteiro.md`.
 
 ## 7. Decisões que só o dono toma (as principais)
 

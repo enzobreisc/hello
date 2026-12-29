@@ -15,7 +15,7 @@ Cada etapa termina com **testes passando e algo no ar atrás do flag `HELLO_ESCR
 | **E6. Escritório de 2015** | idem, com o quadro de cartões | idem | M | E1 |
 | **E7. Escritório de 2026 e a parede de lembranças** | idem, com a tela de alertas e a parede que alimenta o Final | idem + `LembrancasTest` (derivadas de `progressos`) | M | E1, E2 |
 | **E8. Sons de época** | Síntese por época, controle único, selos visuais | `som.test.ts` ampliado | M | E1 (pode andar em paralelo com E3 a E7) |
-| **E9. Entrevista técnica e métricas** | `/entrevista`, `docs/entrevista.json`, `/status` ampliado | `EntrevistaTest`, `StatusTest` ampliado, `VazamentoTest` | M | E0; melhor depois de E1 para usar a cena |
+| **E9. "Ver por dentro" e métricas** | `/spec` e `/status` como objeto do escritório de 2026, `/status` ampliado | `StatusTest` ampliado, `VazamentoTest` | M | E0; melhor depois de E1 para usar a cena |
 | **E10. Segurança nova** | CSP report, `audit` e segredos no CI, fuzz do Lexer, troca e exclusão de conta | um teste por item (ver `ideias.md` §1.3) | M | nada (paralela) |
 | **E11. Passeio no escritório** | Passeio guiado dentro da cena | `PasseioTest` ampliado, `ContratoDosEscritoriosTest` | M | E1 |
 | **E12. Ligar e lançar** | Flag ligado por padrão, README, vídeo, teste de carga com o escritório, tabela de segurança atualizada | `TabelaDeSegurancaTest` lendo as linhas E1 a E13 | M | tudo acima |
@@ -38,7 +38,7 @@ Regra de ouro: **só depois de E0 e E1**. O contrato precisa estar fechado e o m
 | `esc-2026` | E7 | idem, `2026`, mais a parede de lembranças | `Final` (se mexer) |
 | `esc-sons` | E8 | `resources/js/cutscenes/comum/som*.ts`, `escritorio/sons/` | `som.ts` |
 | `esc-seguranca` | E10 | `.github/workflows/`, `tests/Feature/Seguranca/`, `app/Contas/` | `docs/seguranca.md` (uma linha por item) |
-| `esc-entrevista` | E9 | `app/Entrevista/`, `resources/js/paginas/Entrevista.tsx`, `app/Status/` | `Status` |
+| `esc-por-dentro` | E9 | `app/Status/`, `resources/js/paginas/Status.tsx`, objeto no escritório de 2026 | `Status` |
 
 Combinados para não colidir:
 

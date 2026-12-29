@@ -12,12 +12,12 @@ Cada decisão tem a **recomendação** deste plano. Só o dono decide.
 | **D4** | Tecnologia de movimento: SVG com pontos de passagem (D), grade com tiles, isométrico ou ponto-e-clique? | **D (SVG com waypoints)** de `tecnologia.md`, com lista de objetos como plano B | Grade com tiles: GG e fora do custo zero de arte |
 | **D5** | O dev **anda de verdade** ou só vai ao ponto clicado? | Anda entre waypoints em até 800 ms, com atalho de cancelar. Sem colisão | Sem andar (ponto-e-clique puro, C) economiza M, mas perde "se mover" do briefing |
 | **D6** | Mais tarefas por fase: os "bicos" opcionais? | **Depois de E12**, um por fase, bônus e fora da contagem de 5 | Aumentar as 5 tarefas muda ranking, pontos e testes de todas as fases |
-| **D7** | Idioma: manter só pt-BR ou traduzir parte? | pt-BR no jogo; **inglês só em entrevista, status e README** | Tudo em inglês é GG |
+| **D7** | Idioma: manter só pt-BR ou traduzir parte? | pt-BR no jogo; **inglês só em status e README** | Tudo em inglês é GG |
 | **D8** | Domínio próprio, verificação de e-mail e recuperação de senha? | **Não na v2.** Sem domínio não há e-mail confiável (`contas.md`). O `README` mostra a decisão | Se houver domínio, abre E-mail, verificação e recuperação |
 | **D9** | O jogo pode ler o **relógio do dispositivo** (por exemplo, para "Pulso único" depois da meia-noite)? | **Não.** Tudo derivado de progresso e da data da conversa. Sem dado pessoal e sem leitura de relógio | Ler o relógio é inofensivo, mas muda a privacidade que o jogo promete |
 | **D10** | O escritório de 2026 termina no Final? E a **parede de lembranças** vira parte do Final? | **Sim.** As cinco lembranças derivadas de `progressos` entram no início do Final, sem mudar `final.json` | Mexer no Final pede revisão de texto de `historia.md` |
 | **D11** | Um **novo corretor** (Regex, HTTP, Git) entra na v2 ou fica para depois? | **Depois.** O escritório é a v2; corretor novo é v2.1 | Um corretor novo é G cada, com ataques na suíte |
-| **D12** | Entrevista técnica: página aberta ou só com link? | **Aberta**, sem login, sem gravar tentativa; é a vitrine | Fechada não serve para recrutador |
+| **D12** | ~~Entrevista técnica para recrutador~~ | **Cortada (29/12).** O README já explica o projeto; `/spec` e `/status` viram o objeto "Ver por dentro" do escritório de 2026 | Uma página dedicada ao recrutador destoa da ficção e duplica o README |
 | **D13** | Trilha sonora gravada? | **Não.** Só síntese Web Audio, mudo por padrão | Gravada exige direitos, peso e tempo |
 | **D14** | A parte "NPC com IA" entra? | **Não na v2.** Cota do Groq é do agente, e a injeção precisa de testes novos | Se entrar, cota própria e teste de injeção por NPC |
 | **D15** | Repositório público e nome no GitHub (herdadas de `estrutura.md`) | **Público desde já**; resolver o nome | Privado muda o plano de custo zero (GitHub Pages) |

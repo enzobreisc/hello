@@ -8,7 +8,7 @@ A lente de todas as ideias é a do `CLAUDE.md`: provar back-end, segurança, ban
 
 | # | Ideia | Grupo | Valor | Esforço | Prioridade |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Modo "entrevista técnica" para recrutador | Portfólio | A | M | **1** |
+| 1 | ~~Modo "entrevista técnica"~~ → **"Ver por dentro"**: `/spec` e `/status` como objeto do escritório de 2026 | Portfólio | B | M | **1** |
 | 2 | Painel de métricas e observabilidade ampliado | Portfólio | A | P a M | **1** |
 | 3 | Segurança nova, cada uma com teste | Portfólio | A | M | **1** |
 | 4 | Conquistas e lembranças (parede do Final) | Jogabilidade | B | M | **1** |
@@ -28,7 +28,9 @@ A lente de todas as ideias é a do `CLAUDE.md`: provar back-end, segurança, ban
 
 ## 1. Portfólio e recrutador
 
-### 1.1 Modo "entrevista técnica" (prioridade 1)
+### 1.1 "Ver por dentro" no escritório de 2026 (prioridade 1)
+
+> **Decisão de 29/12/2026:** a página `/entrevista` para recrutador foi **cortada** (parecia forçada, quebrava a ficção e o README já explica o projeto). Fica só o que está abaixo: `/spec` (tabela de segurança) e `/status` (números) viram um **objeto dentro do escritório de 2026**, no mesmo estilo chapado. As telas estão em `docs/v2/telas/ver-por-dentro/`. O texto abaixo é o plano original, mantido como histórico.
 
 **O que é.** Uma rota `/entrevista` (ou `/para-recrutadores`) que não exige jogar o jogo todo. Em 15 minutos o recrutador vê o que o projeto prova:
 
@@ -122,7 +124,7 @@ A fase de Assembly já devolve o traço passo a passo; um replay compartilhável
 
 ### 4.3 Multi-idioma (prioridade 2, só parte)
 
-O jogo é em pt-BR por regra de projeto. Traduzir as 30 tarefas, as mensagens e as cenas é GG. O que vale: **entrevista, status, página de recrutador e README em inglês**, para recrutador de fora do Brasil. Esforço G. Decisão D7.
+O jogo é em pt-BR por regra de projeto. Traduzir as 30 tarefas, as mensagens e as cenas é GG. O que vale: **status e README em inglês**, para recrutador de fora do Brasil. Esforço G. Decisão D7.
 
 ## 5. Ferramentas do dono
 
