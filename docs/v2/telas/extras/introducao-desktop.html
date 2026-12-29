@@ -1,0 +1,225 @@
+<style>
+/* hello.* v2 — chrome compartilhado das telas de escritório. Copie para dentro do <style> de cada tela.
+   Mude só as variáveis --era-*. Prefixe as classes específicas da época com e<ano>-. */
+.hv2, .hv2 * { box-sizing: border-box; margin: 0; }
+.hv2 {
+  --tinta:#101218; --papel:#F2F0E8; --ambar:#FFB23E; --linha:#343846; --suave:#B9BCC8; --superficie:#1C1F28;
+  --era-cor:#5CFF8F;        /* cor da extensão da época (identidade.md) */
+  --era-fundo:#07130B;      /* cartão da época */
+  --era-texto:#8FF0AC;
+  font-family:"Space Grotesk",system-ui,sans-serif; color:var(--papel); background:var(--tinta);
+  position:relative; overflow:hidden; font-size:15px; line-height:1.35;
+}
+.hv2 .mono { font-family:"IBM Plex Mono",ui-monospace,monospace; }
+.hv2 .retro { font-family:"VT323",monospace; }
+
+/* barra de cima */
+.hv2 .hud { position:absolute; left:0; right:0; top:0; height:56px; display:flex; align-items:center; gap:14px; padding:0 18px; background:var(--tinta); border-bottom:3px solid var(--linha); z-index:5; }
+.hv2 .hud .era { background:var(--era-fundo); color:var(--era-texto); border:3px solid var(--era-cor); border-radius:8px; padding:4px 12px; font:600 14px "IBM Plex Mono",monospace; white-space:nowrap; }
+.hv2 .hud .arquivo { font:600 15px "IBM Plex Mono",monospace; color:var(--papel); }
+.hv2 .hud .arquivo b { color:var(--era-cor); font-weight:600; }
+.hv2 .hud .sp { flex:1; }
+.hv2 .cal { display:flex; align-items:center; gap:6px; font:600 13px "IBM Plex Mono",monospace; color:var(--suave); }
+.hv2 .cal i { width:16px; height:16px; border:3px solid var(--papel); border-radius:4px; display:block; }
+.hv2 .cal i.on { background:var(--era-cor); border-color:var(--era-cor); }
+.hv2 .som { width:44px; height:44px; border:3px solid var(--linha); border-radius:10px; background:var(--superficie); display:grid; place-items:center; }
+
+/* botões */
+.hv2 .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:44px; padding:0 18px; border:3px solid var(--tinta); border-radius:10px; background:var(--ambar); color:var(--tinta); font:700 15px "Space Grotesk",sans-serif; box-shadow:0 4px 0 #A8741F; }
+.hv2 .btn.sec { background:var(--superficie); color:var(--papel); border-color:var(--linha); box-shadow:0 4px 0 #0A0C10; }
+.hv2 .btn.era { background:var(--era-cor); color:var(--tinta); box-shadow:0 4px 0 rgba(0,0,0,.45); }
+
+/* objeto tocável */
+.hv2 .alvo { position:absolute; border:3px dashed var(--ambar); border-radius:10px; z-index:3; }
+.hv2 .rotulo { position:absolute; z-index:4; display:inline-flex; align-items:center; gap:8px; background:var(--papel); color:var(--tinta); border:3px solid var(--tinta); border-radius:99px; padding:4px 12px 4px 6px; font:700 14px "Space Grotesk",sans-serif; white-space:nowrap; box-shadow:0 3px 0 rgba(0,0,0,.35); }
+.hv2 .rotulo kbd { background:var(--tinta); color:var(--ambar); border-radius:99px; min-width:24px; height:24px; display:grid; place-items:center; font:700 13px "IBM Plex Mono",monospace; }
+.hv2 .plaquinha { position:absolute; z-index:4; background:var(--papel); color:var(--tinta); border:3px solid var(--tinta); border-radius:99px; padding:1px 10px; font:600 13px "IBM Plex Mono",monospace; white-space:nowrap; }
+
+/* painel "Aqui perto" */
+.hv2 .perto { position:absolute; z-index:6; background:var(--tinta); border:3px solid var(--linha); border-radius:14px; padding:14px; width:300px; }
+.hv2 .perto h3 { font:600 13px "IBM Plex Mono",monospace; color:var(--suave); letter-spacing:.04em; text-transform:uppercase; margin-bottom:10px; }
+.hv2 .perto ul { list-style:none; padding:0; display:grid; gap:8px; }
+.hv2 .perto li { display:flex; align-items:center; gap:10px; min-height:44px; padding:0 10px; background:var(--superficie); border:3px solid var(--linha); border-radius:10px; font-weight:500; }
+.hv2 .perto li.sel { border-color:var(--ambar); }
+.hv2 .perto li .ic { width:26px; height:26px; flex:none; }
+.hv2 .perto li .novo { margin-left:auto; background:var(--ambar); color:var(--tinta); font:700 11px "IBM Plex Mono",monospace; padding:2px 7px; border-radius:99px; }
+.hv2 .perto li kbd { margin-left:auto; color:var(--suave); font:600 12px "IBM Plex Mono",monospace; }
+
+/* tarefa em curso */
+.hv2 .tarefa { position:absolute; z-index:6; background:var(--papel); color:var(--tinta); border:3px solid var(--tinta); border-radius:12px; padding:10px 14px; box-shadow:0 4px 0 rgba(0,0,0,.35); max-width:320px; }
+.hv2 .tarefa small { display:block; font:600 12px "IBM Plex Mono",monospace; color:#5B5F6E; }
+.hv2 .tarefa b { display:block; font-size:16px; }
+
+/* cortina e caixa de conversa */
+.hv2 .cortina { position:absolute; inset:56px 0 0 0; background:rgba(7,9,13,.72); z-index:7; }
+.hv2 .caixa { position:absolute; z-index:8; background:var(--papel); color:var(--tinta); border:4px solid var(--tinta); border-radius:14px; box-shadow:0 6px 0 rgba(0,0,0,.45); }
+.hv2 .caixa .topo { display:flex; align-items:center; gap:10px; padding:10px 14px; border-bottom:3px solid var(--tinta); font:700 14px "IBM Plex Mono",monospace; background:var(--era-fundo); color:var(--era-texto); border-radius:10px 10px 0 0; }
+.hv2 .caixa .corpo { padding:14px; display:grid; gap:10px; }
+.hv2 .fala { max-width:90%; padding:9px 12px; border:3px solid var(--tinta); border-radius:12px; font-size:15px; }
+.hv2 .fala.eles { background:#fff; justify-self:start; }
+.hv2 .fala.voce { background:var(--ambar); justify-self:end; }
+.hv2 .fala small { display:block; font:600 12px "IBM Plex Mono",monospace; color:#5B5F6E; margin-bottom:2px; }
+.hv2.x-d { width:1280px; height:800px; }
+.hv2 .x-logo { position:absolute; left:74px; top:58px; font:600 156px/1 "IBM Plex Mono",monospace; letter-spacing:-6.2px; color:var(--papel); white-space:nowrap; }
+.hv2 .x-logo b { color:var(--ambar); font-weight:600; }
+.hv2 .x-frase { position:absolute; left:80px; top:236px; font:700 36px/1.1 "Space Grotesk",sans-serif; }
+.hv2 .x-sub { position:absolute; left:80px; top:290px; font:500 18px/1.4 "Space Grotesk",sans-serif; color:var(--suave); width:560px; }
+.hv2 .x-go { position:absolute; left:80px; top:352px; min-height:56px; padding:0 30px; font-size:20px; }
+.hv2 .x-cena { position:absolute; left:700px; top:8px; }
+.hv2 .x-cena svg { width:540px; height:auto; display:block; }
+.hv2 .x-leg { position:absolute; left:80px; top:424px; font:600 14px "IBM Plex Mono",monospace; color:var(--suave); letter-spacing:.04em; text-transform:uppercase; }
+.hv2 .x-arq { position:absolute; display:block; }
+.hv2 .x-trilha { position:absolute; left:80px; right:80px; top:726px; height:30px; display:flex; align-items:center; gap:14px; font:600 14px "IBM Plex Mono",monospace; color:var(--suave); }
+.hv2 .x-trilha .lin { flex:1; border-top:3px dashed var(--linha); position:relative; }
+.hv2 .x-trilha .lin::after { content:""; position:absolute; right:-2px; top:-9px; border-left:12px solid var(--ambar); border-top:7px solid transparent; border-bottom:7px solid transparent; }
+.hv2 .x-faixa { position:absolute; left:0; right:0; bottom:0; height:10px; display:flex; }
+.hv2 .x-faixa i { flex:1; display:block; }
+.hv2 .x-sk, .hv2 .x-sk * { fill:none; stroke:#FFB23E; stroke-width:4.5; stroke-dasharray:9 8; stroke-linejoin:round; }
+</style>
+<div class="hv2 x-d">
+ <div class="x-logo" aria-label="hello ponto asterisco">hello<b>.*</b></div>
+ <div class="x-frase">cinco tarefas, seis épocas</div>
+ <p class="x-sub">Um jogo sobre a vida de dev. Um PC, um dev e quarenta anos de programação, de 1985 a 2026.</p>
+ <button class="btn x-go" type="button">Continuar <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 12H19M13 5L20 12L13 19" fill="none" stroke="#101218" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+ <div class="x-cena"><svg viewBox="0 0 460 330" width="460" height="330" role="img" aria-label="Um dev e um PC sendo desenhados: metade pronta, metade em esboço">
+<defs><clipPath id="d1L"><rect x="0" y="0" width="300" height="330"/></clipPath><clipPath id="d1R"><rect x="300" y="0" width="160" height="330"/></clipPath></defs>
+<g clip-path="url(#d1L)">
+ <rect x="20" y="296" width="420" height="34" fill="#6B4A32"/><rect x="20" y="296" width="420" height="8" fill="#8A6244"/>
+ <g transform="translate(170 8) scale(.6) translate(-420 -220)">
+  <rect x="430" y="512" width="420" height="88" fill="#CDBF98" rx="4" />
+  <rect x="660" y="530" width="170" height="14" fill="#4B4433" />
+  <rect x="660" y="558" width="170" height="14" fill="#4B4433" />
+  <rect x="452" y="560" width="22" height="12" fill="#5CFF8F" />
+  <rect x="560" y="494" width="160" height="18" fill="#A89B76" />
+  <rect x="480" y="236" width="320" height="258" fill="#DCCFA8" rx="10" />
+  <rect x="515" y="260" width="250" height="200" fill="#2B2A25" rx="12" />
+  <rect x="455" y="632" width="370" height="46" fill="#CDBF98" rx="5" />
+  <rect x="465.0" y="640" width="22.0" height="8" fill="#F0E7C8" rx="1" />
+  <rect x="490.0" y="640" width="22.0" height="8" fill="#F0E7C8" rx="1" />
+  <rect x="515.0" y="640" width="22.0" height="8" fill="#F0E7C8" rx="1" />
+  <rect x="540.0" y="640" width="22.0" height="8" fill="#F0E7C8" rx="1" />
+  <rect x="565.0" y="640" width="22.0" height="8" fill="#F0E7C8" rx="1" />
+  <rect x="590.0" y="640" width="22.0" height="8" fill="#F0E7C8" rx="1" />
+  <rect x="615.0" y="640" width="22.0" height="8" fill="#F0E7C8" rx="1" />
+  <rect x="640.0" y="640" width="22.0" height="8" fill="#F0E7C8" rx="1" />
+  <rect x="665.0" y="640" width="22.0" height="8" fill="#F0E7C8" rx="1" />
+  <rect x="690.0" y="640" width="22.0" height="8" fill="#F0E7C8" rx="1" />
+  <rect x="715.0" y="640" width="22.0" height="8" fill="#F0E7C8" rx="1" />
+  <rect x="740.0" y="640" width="22.0" height="8" fill="#F0E7C8" rx="1" />
+  <rect x="765.0" y="640" width="22.0" height="8" fill="#F0E7C8" rx="1" />
+  <rect x="790.0" y="640" width="22.0" height="8" fill="#F0E7C8" rx="1" />
+  <rect x="465.0" y="651" width="22.0" height="8" fill="#F0E7C8" rx="1" />
+  <rect x="490.0" y="651" width="22.0" height="8" fill="#F0E7C8" rx="1" />
+  <rect x="515.0" y="651" width="22.0" height="8" fill="#F0E7C8" rx="1" />
+  <rect x="540.0" y="651" width="22.0" height="8" fill="#F0E7C8" rx="1" />
+  <rect x="565.0" y="651" width="22.0" height="8" fill="#F0E7C8" rx="1" />
+  <rect x="590.0" y="651" width="22.0" height="8" fill="#F0E7C8" rx="1" />
+  <rect x="615.0" y="651" width="22.0" height="8" fill="#F0E7C8" rx="1" />
+  <rect x="640.0" y="651" width="22.0" height="8" fill="#F0E7C8" rx="1" />
+  <rect x="665.0" y="651" width="22.0" height="8" fill="#F0E7C8" rx="1" />
+  <rect x="690.0" y="651" width="22.0" height="8" fill="#F0E7C8" rx="1" />
+  <rect x="715.0" y="651" width="22.0" height="8" fill="#F0E7C8" rx="1" />
+  <rect x="740.0" y="651" width="22.0" height="8" fill="#F0E7C8" rx="1" />
+  <rect x="765.0" y="651" width="22.0" height="8" fill="#F0E7C8" rx="1" />
+  <rect x="790.0" y="651" width="22.0" height="8" fill="#F0E7C8" rx="1" />
+  <rect x="465.0" y="662" width="22.0" height="8" fill="#F0E7C8" rx="1" />
+  <rect x="490.0" y="662" width="22.0" height="8" fill="#F0E7C8" rx="1" />
+  <rect x="515.0" y="662" width="22.0" height="8" fill="#F0E7C8" rx="1" />
+  <rect x="540.0" y="662" width="22.0" height="8" fill="#F0E7C8" rx="1" />
+  <rect x="565.0" y="662" width="22.0" height="8" fill="#F0E7C8" rx="1" />
+  <rect x="590.0" y="662" width="22.0" height="8" fill="#F0E7C8" rx="1" />
+  <rect x="615.0" y="662" width="22.0" height="8" fill="#F0E7C8" rx="1" />
+  <rect x="640.0" y="662" width="22.0" height="8" fill="#F0E7C8" rx="1" />
+  <rect x="665.0" y="662" width="22.0" height="8" fill="#F0E7C8" rx="1" />
+  <rect x="690.0" y="662" width="22.0" height="8" fill="#F0E7C8" rx="1" />
+  <rect x="715.0" y="662" width="22.0" height="8" fill="#F0E7C8" rx="1" />
+  <rect x="740.0" y="662" width="22.0" height="8" fill="#F0E7C8" rx="1" />
+  <rect x="765.0" y="662" width="22.0" height="8" fill="#F0E7C8" rx="1" />
+  <rect x="790.0" y="662" width="22.0" height="8" fill="#F0E7C8" rx="1" />
+  <rect x="530" y="275" width="220" height="170" fill="#07130B" />
+  <text x="542" y="301" font-family="monospace" font-size="14" font-weight="400" fill="#4FD977">A&gt;EDLIN HELLO.ASM</text>
+  <rect x="560" y="313" width="110" height="5" fill="#3AA65B" />
+  <rect x="560" y="326" width="130" height="5" fill="#3AA65B" />
+  <rect x="560" y="339" width="96" height="5" fill="#3AA65B" />
+  <rect x="560" y="352" width="140" height="5" fill="#3AA65B" />
+  <rect x="560" y="365" width="84" height="5" fill="#3AA65B" />
+  <text x="542" y="397" font-family="monospace" font-size="14" font-weight="400" fill="#4FD977">A&gt;HELLO</text>
+  <text x="542" y="423" font-family="monospace" font-size="15" font-weight="700" fill="#D8FFE3">TAREFAS 4/4 OK</text>
+
+</g>
+ <g transform="translate(222 178) scale(.5) translate(-740 -380)">
+  <g><path d="M801 606Q800 700 762 656" fill="none" stroke="#D9533B" stroke-width="44" stroke-linecap="round" /><circle cx="758" cy="650" r="20" fill="#C98F6B" /><path d="M767 800Q765 596 851 568H959Q1045 596 1043 800z" fill="#D9533B" /><clipPath id="cdd1"><path d="M767 800Q765 596 851 568H959Q1045 596 1043 800z" /></clipPath><g clip-path="url(#cdd1)"><rect x="755" y="612" width="300" height="11" fill="#EFE3C2" /><rect x="755" y="642" width="300" height="11" fill="#EFE3C2" /><rect x="755" y="672" width="300" height="11" fill="#EFE3C2" /><rect x="755" y="702" width="300" height="11" fill="#EFE3C2" /></g><rect x="883" y="515" width="44" height="62" fill="#C98F6B" rx="10" /><circle cx="855" cy="478" r="12" fill="#C98F6B" /><circle cx="955" cy="478" r="12" fill="#C98F6B" /><ellipse cx="905" cy="472" rx="50" ry="58" fill="#C98F6B" /><path d="M853 492Q845 404 905 402Q965 404 957 492Q935 520 905 516Q875 520 853 492z" fill="#4A2E1C" /><path d="M891 408Q901 384 921 390Q909 396 915 410z" fill="#4A2E1C" /><rect x="813" y="650" width="184" height="150" fill="#7A5230" rx="22" /></g>
+
+</g>
+</g>
+<g clip-path="url(#d1R)" class="x-sk">
+ <rect x="20" y="296" width="420" height="34"/>
+ <g transform="translate(170 8) scale(.6) translate(-420 -220)"><rect x="430" y="512" width="420" height="88" fill="#CDBF98" rx="4" /><rect x="480" y="236" width="320" height="258" fill="#DCCFA8" rx="10" /><rect x="515" y="260" width="250" height="200" fill="#2B2A25" rx="12" /><rect x="455" y="632" width="370" height="46" fill="#CDBF98" rx="5" /><rect x="530" y="275" width="220" height="170" fill="#07130B" /></g>
+ <g transform="translate(222 178) scale(.5) translate(-740 -380)">
+  <g><path d="M801 606Q800 700 762 656" fill="none" stroke="#D9533B" stroke-width="44" stroke-linecap="round" /><circle cx="758" cy="650" r="20" fill="#C98F6B" /><path d="M767 800Q765 596 851 568H959Q1045 596 1043 800z" fill="#D9533B" /><rect x="883" y="515" width="44" height="62" fill="#C98F6B" rx="10" /><circle cx="855" cy="478" r="12" fill="#C98F6B" /><circle cx="955" cy="478" r="12" fill="#C98F6B" /><ellipse cx="905" cy="472" rx="50" ry="58" fill="#C98F6B" /><path d="M853 492Q845 404 905 402Q965 404 957 492Q935 520 905 516Q875 520 853 492z" fill="#4A2E1C" /><path d="M891 408Q901 384 921 390Q909 396 915 410z" fill="#4A2E1C" /><rect x="813" y="650" width="184" height="150" fill="#7A5230" rx="22" /></g>
+
+</g>
+</g>
+<path d="M300 4V326" stroke="#FFB23E" stroke-width="3" stroke-dasharray="3 9" stroke-linecap="round"/>
+<g transform="translate(330 96) rotate(-38)"><rect x="0" y="-7" width="74" height="14" rx="2" fill="#FFB23E" stroke="#101218" stroke-width="3"/><path d="M0 -7L-20 0L0 7z" fill="#F2F0E8" stroke="#101218" stroke-width="3" stroke-linejoin="round"/><path d="M-20 0L-14 -2.6V2.6z" fill="#101218"/><rect x="62" y="-7" width="12" height="14" fill="#D9533B" stroke="#101218" stroke-width="3"/></g>
+<g stroke="#FFB23E" stroke-width="3" stroke-linecap="round"><path d="M16 20h14M23 13v14"/><path d="M430 60h14M437 53v14"/><path d="M26 270h12M32 264v12"/></g>
+</svg></div>
+ <div class="x-leg">seis arquivos, um por época</div>
+ <div style="position:absolute;left:77px;top:454px;width:176px;height:242px"><svg class="x-arq" viewBox="0 0 176 242" width="176" height="242" role="img" aria-label="hello.asm, 1985, Assembly">
+<path d="M4 4H134L172 42V238H4z" fill="#07130B" stroke="#3AA65B" stroke-width="4" stroke-linejoin="round"/>
+<path d="M134 4V42H172z" fill="#000" fill-opacity=".3" stroke="#101218" stroke-width="4" stroke-linejoin="round"/>
+<path d="M4 188H172V238H4z" fill="#5CFF8F" stroke="#101218" stroke-width="4" stroke-linejoin="round"/>
+<text x="16" y="34" font-family="IBM Plex Mono" font-weight="600" font-size="15" fill="#8FF0AC">1/6</text>
+<g transform="translate(46 54) scale(1.000 1.000)"><rect x="4" y="2" width="76" height="52" rx="7" fill="#DCCFA8" stroke="#101218" stroke-width="4"/><rect x="12" y="10" width="60" height="36" rx="3" fill="#07130B"/><rect x="18" y="17" width="26" height="4" fill="#4FD977"/><rect x="18" y="26" width="38" height="4" fill="#4FD977"/><rect x="18" y="35" width="20" height="4" fill="#4FD977"/><rect x="30" y="54" width="24" height="8" fill="#DCCFA8" stroke="#101218" stroke-width="3"/><rect x="18" y="62" width="48" height="8" rx="2" fill="#DCCFA8" stroke="#101218" stroke-width="3"/></g>
+<text x="16" y="164" font-family="IBM Plex Mono" font-weight="600" font-size="22" fill="#8FF0AC">hello<tspan fill="#5CFF8F">.asm</tspan></text>
+<text x="16" y="208" font-family="IBM Plex Mono" font-weight="600" font-size="15" fill="#101218">1985</text>
+<text x="16" y="228" font-family="Space Grotesk" font-weight="700" font-size="17" fill="#101218">Assembly</text>
+</svg></div><div style="position:absolute;left:267px;top:468px;width:176px;height:242px"><svg class="x-arq" viewBox="0 0 176 242" width="176" height="242" role="img" aria-label="hello.c, 1989, C">
+<path d="M4 4H134L172 42V238H4z" fill="#0000A8" stroke="#101218" stroke-width="4" stroke-linejoin="round"/>
+<path d="M134 4V42H172z" fill="#000" fill-opacity=".3" stroke="#101218" stroke-width="4" stroke-linejoin="round"/>
+<path d="M4 188H172V238H4z" fill="#C9C6BC" stroke="#101218" stroke-width="4" stroke-linejoin="round"/>
+<text x="16" y="34" font-family="IBM Plex Mono" font-weight="600" font-size="15" fill="#FFFFFF">2/6</text>
+<g transform="translate(46 54) scale(1.000 1.000)"><rect x="4" y="2" width="76" height="52" rx="7" fill="#C9C6BC" stroke="#101218" stroke-width="4"/><rect x="12" y="10" width="60" height="36" rx="3" fill="#0000A8"/><rect x="18" y="17" width="26" height="4" fill="#FFFF55"/><rect x="18" y="26" width="38" height="4" fill="#FFFF55"/><rect x="18" y="35" width="20" height="4" fill="#FFFF55"/><rect x="30" y="54" width="24" height="8" fill="#C9C6BC" stroke="#101218" stroke-width="3"/><rect x="18" y="62" width="48" height="8" rx="2" fill="#C9C6BC" stroke="#101218" stroke-width="3"/></g>
+<text x="16" y="164" font-family="IBM Plex Mono" font-weight="600" font-size="22" fill="#FFFFFF">hello<tspan fill="#C9C6BC">.c</tspan></text>
+<text x="16" y="208" font-family="IBM Plex Mono" font-weight="600" font-size="15" fill="#101218">1989</text>
+<text x="16" y="228" font-family="Space Grotesk" font-weight="700" font-size="17" fill="#101218">C</text>
+</svg></div><div style="position:absolute;left:457px;top:454px;width:176px;height:242px"><svg class="x-arq" viewBox="0 0 176 242" width="176" height="242" role="img" aria-label="hello.php, 2000, PHP">
+<path d="M4 4H134L172 42V238H4z" fill="#7A2E5D" stroke="#101218" stroke-width="4" stroke-linejoin="round"/>
+<path d="M134 4V42H172z" fill="#000" fill-opacity=".3" stroke="#101218" stroke-width="4" stroke-linejoin="round"/>
+<path d="M4 188H172V238H4z" fill="#8AA6FF" stroke="#101218" stroke-width="4" stroke-linejoin="round"/>
+<text x="16" y="34" font-family="IBM Plex Mono" font-weight="600" font-size="15" fill="#FFFFFF">3/6</text>
+<g transform="translate(46 54) scale(1.000 1.000)"><rect x="4" y="2" width="76" height="52" rx="7" fill="#D2D2CB" stroke="#101218" stroke-width="4"/><rect x="12" y="10" width="60" height="36" rx="3" fill="#2C7A7B"/><rect x="18" y="17" width="26" height="4" fill="#F2F0E8"/><rect x="18" y="26" width="38" height="4" fill="#F2F0E8"/><rect x="18" y="35" width="20" height="4" fill="#F2F0E8"/><rect x="30" y="54" width="24" height="8" fill="#D2D2CB" stroke="#101218" stroke-width="3"/><rect x="18" y="62" width="48" height="8" rx="2" fill="#D2D2CB" stroke="#101218" stroke-width="3"/></g>
+<text x="16" y="164" font-family="IBM Plex Mono" font-weight="600" font-size="22" fill="#FFFFFF">hello<tspan fill="#FFFFFF">.php</tspan></text>
+<text x="16" y="208" font-family="IBM Plex Mono" font-weight="600" font-size="15" fill="#101218">2000</text>
+<text x="16" y="228" font-family="Space Grotesk" font-weight="700" font-size="17" fill="#101218">PHP</text>
+</svg></div><div style="position:absolute;left:647px;top:468px;width:176px;height:242px"><svg class="x-arq" viewBox="0 0 176 242" width="176" height="242" role="img" aria-label="hello.sql, 2005, SQL">
+<path d="M4 4H134L172 42V238H4z" fill="#2D6CA2" stroke="#101218" stroke-width="4" stroke-linejoin="round"/>
+<path d="M134 4V42H172z" fill="#000" fill-opacity=".3" stroke="#101218" stroke-width="4" stroke-linejoin="round"/>
+<path d="M4 188H172V238H4z" fill="#FF9A5C" stroke="#101218" stroke-width="4" stroke-linejoin="round"/>
+<text x="16" y="34" font-family="IBM Plex Mono" font-weight="600" font-size="15" fill="#FFFFFF">4/6</text>
+<g transform="translate(46 54) scale(1.000 1.000)"><rect x="4" y="2" width="76" height="52" rx="7" fill="#3A3D46" stroke="#101218" stroke-width="4"/><rect x="12" y="10" width="60" height="36" rx="3" fill="#7E96AA"/><rect x="18" y="17" width="26" height="4" fill="#F1EFE8"/><rect x="18" y="26" width="38" height="4" fill="#F1EFE8"/><rect x="18" y="35" width="20" height="4" fill="#F1EFE8"/><rect x="30" y="54" width="24" height="8" fill="#3A3D46" stroke="#101218" stroke-width="3"/><rect x="18" y="62" width="48" height="8" rx="2" fill="#3A3D46" stroke="#101218" stroke-width="3"/></g>
+<text x="16" y="164" font-family="IBM Plex Mono" font-weight="600" font-size="22" fill="#FFFFFF">hello<tspan fill="#FFFFFF">.sql</tspan></text>
+<text x="16" y="208" font-family="IBM Plex Mono" font-weight="600" font-size="15" fill="#101218">2005</text>
+<text x="16" y="228" font-family="Space Grotesk" font-weight="700" font-size="17" fill="#101218">SQL</text>
+</svg></div><div style="position:absolute;left:837px;top:454px;width:176px;height:242px"><svg class="x-arq" viewBox="0 0 176 242" width="176" height="242" role="img" aria-label="hello.js, 2015, JavaScript">
+<path d="M4 4H134L172 42V238H4z" fill="#FFD84A" stroke="#101218" stroke-width="4" stroke-linejoin="round"/>
+<path d="M134 4V42H172z" fill="#000" fill-opacity=".3" stroke="#101218" stroke-width="4" stroke-linejoin="round"/>
+<path d="M4 188H172V238H4z" fill="#FFD84A" stroke="#101218" stroke-width="4" stroke-linejoin="round"/>
+<text x="16" y="34" font-family="IBM Plex Mono" font-weight="600" font-size="15" fill="#101218">5/6</text>
+<g transform="translate(46 54) scale(1.000 1.000)"><rect x="4" y="2" width="76" height="52" rx="7" fill="#2A2D36" stroke="#101218" stroke-width="4"/><rect x="12" y="10" width="60" height="36" rx="3" fill="#23272F"/><rect x="18" y="17" width="26" height="4" fill="#FFD84A"/><rect x="18" y="26" width="38" height="4" fill="#FFD84A"/><rect x="18" y="35" width="20" height="4" fill="#FFD84A"/><rect x="30" y="54" width="24" height="8" fill="#2A2D36" stroke="#101218" stroke-width="3"/><rect x="18" y="62" width="48" height="8" rx="2" fill="#2A2D36" stroke="#101218" stroke-width="3"/></g>
+<text x="16" y="164" font-family="IBM Plex Mono" font-weight="600" font-size="22" fill="#101218">hello<tspan fill="#101218">.js</tspan></text>
+<text x="16" y="208" font-family="IBM Plex Mono" font-weight="600" font-size="15" fill="#101218">2015</text>
+<text x="16" y="228" font-family="Space Grotesk" font-weight="700" font-size="17" fill="#101218">JavaScript</text>
+</svg></div><div style="position:absolute;left:1027px;top:468px;width:176px;height:242px"><svg class="x-arq" viewBox="0 0 176 242" width="176" height="242" role="img" aria-label="hello.md, 2026, Agentes de IA">
+<path d="M4 4H134L172 42V238H4z" fill="#B79CFF" stroke="#101218" stroke-width="4" stroke-linejoin="round"/>
+<path d="M134 4V42H172z" fill="#000" fill-opacity=".3" stroke="#101218" stroke-width="4" stroke-linejoin="round"/>
+<path d="M4 188H172V238H4z" fill="#B79CFF" stroke="#101218" stroke-width="4" stroke-linejoin="round"/>
+<text x="16" y="34" font-family="IBM Plex Mono" font-weight="600" font-size="15" fill="#101218">6/6</text>
+<g transform="translate(46 54) scale(1.000 1.000)"><rect x="4" y="2" width="76" height="52" rx="7" fill="#20232C" stroke="#101218" stroke-width="4"/><rect x="12" y="10" width="60" height="36" rx="3" fill="#14161D"/><rect x="18" y="17" width="26" height="4" fill="#B79CFF"/><rect x="18" y="26" width="38" height="4" fill="#B79CFF"/><rect x="18" y="35" width="20" height="4" fill="#B79CFF"/><rect x="30" y="54" width="24" height="8" fill="#20232C" stroke="#101218" stroke-width="3"/><rect x="18" y="62" width="48" height="8" rx="2" fill="#20232C" stroke="#101218" stroke-width="3"/></g>
+<text x="16" y="164" font-family="IBM Plex Mono" font-weight="600" font-size="22" fill="#101218">hello<tspan fill="#101218">.md</tspan></text>
+<text x="16" y="208" font-family="IBM Plex Mono" font-weight="600" font-size="15" fill="#101218">2026</text>
+<text x="16" y="228" font-family="Space Grotesk" font-weight="700" font-size="17" fill="#101218">Agentes de IA</text>
+</svg></div>
+ <div class="x-trilha"><span>1985</span><span class="lin"></span><span>2026</span></div>
+ <div class="x-faixa"><i style="background:#5CFF8F"></i><i style="background:#C9C6BC"></i><i style="background:#4F74E8"></i><i style="background:#FF8A4C"></i><i style="background:#FFD84A"></i><i style="background:#B79CFF"></i></div>
+</div>
