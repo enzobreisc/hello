@@ -1,0 +1,109 @@
+<style>
+/* hello.* v2 — chrome compartilhado das telas de escritório. Copie para dentro do <style> de cada tela.
+   Mude só as variáveis --era-*. Prefixe as classes específicas da época com e<ano>-. */
+.hv2, .hv2 * { box-sizing: border-box; margin: 0; }
+.hv2 {
+  --tinta:#101218; --papel:#F2F0E8; --ambar:#FFB23E; --linha:#343846; --suave:#B9BCC8; --superficie:#1C1F28;
+  --era-cor:#5CFF8F;        /* cor da extensão da época (identidade.md) */
+  --era-fundo:#07130B;      /* cartão da época */
+  --era-texto:#8FF0AC;
+  font-family:"Space Grotesk",system-ui,sans-serif; color:var(--papel); background:var(--tinta);
+  position:relative; overflow:hidden; font-size:15px; line-height:1.35;
+}
+.hv2 .mono { font-family:"IBM Plex Mono",ui-monospace,monospace; }
+.hv2 .retro { font-family:"VT323",monospace; }
+
+/* barra de cima */
+.hv2 .hud { position:absolute; left:0; right:0; top:0; height:56px; display:flex; align-items:center; gap:14px; padding:0 18px; background:var(--tinta); border-bottom:3px solid var(--linha); z-index:5; }
+.hv2 .hud .era { background:var(--era-fundo); color:var(--era-texto); border:3px solid var(--era-cor); border-radius:8px; padding:4px 12px; font:600 14px "IBM Plex Mono",monospace; white-space:nowrap; }
+.hv2 .hud .arquivo { font:600 15px "IBM Plex Mono",monospace; color:var(--papel); }
+.hv2 .hud .arquivo b { color:var(--era-cor); font-weight:600; }
+.hv2 .hud .sp { flex:1; }
+.hv2 .cal { display:flex; align-items:center; gap:6px; font:600 13px "IBM Plex Mono",monospace; color:var(--suave); }
+.hv2 .cal i { width:16px; height:16px; border:3px solid var(--papel); border-radius:4px; display:block; }
+.hv2 .cal i.on { background:var(--era-cor); border-color:var(--era-cor); }
+.hv2 .som { width:44px; height:44px; border:3px solid var(--linha); border-radius:10px; background:var(--superficie); display:grid; place-items:center; }
+
+/* botões */
+.hv2 .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:44px; padding:0 18px; border:3px solid var(--tinta); border-radius:10px; background:var(--ambar); color:var(--tinta); font:700 15px "Space Grotesk",sans-serif; box-shadow:0 4px 0 #A8741F; }
+.hv2 .btn.sec { background:var(--superficie); color:var(--papel); border-color:var(--linha); box-shadow:0 4px 0 #0A0C10; }
+.hv2 .btn.era { background:var(--era-cor); color:var(--tinta); box-shadow:0 4px 0 rgba(0,0,0,.45); }
+
+/* objeto tocável */
+.hv2 .alvo { position:absolute; border:3px dashed var(--ambar); border-radius:10px; z-index:3; }
+.hv2 .rotulo { position:absolute; z-index:4; display:inline-flex; align-items:center; gap:8px; background:var(--papel); color:var(--tinta); border:3px solid var(--tinta); border-radius:99px; padding:4px 12px 4px 6px; font:700 14px "Space Grotesk",sans-serif; white-space:nowrap; box-shadow:0 3px 0 rgba(0,0,0,.35); }
+.hv2 .rotulo kbd { background:var(--tinta); color:var(--ambar); border-radius:99px; min-width:24px; height:24px; display:grid; place-items:center; font:700 13px "IBM Plex Mono",monospace; }
+.hv2 .plaquinha { position:absolute; z-index:4; background:var(--papel); color:var(--tinta); border:3px solid var(--tinta); border-radius:99px; padding:1px 10px; font:600 13px "IBM Plex Mono",monospace; white-space:nowrap; }
+
+/* painel "Aqui perto" */
+.hv2 .perto { position:absolute; z-index:6; background:var(--tinta); border:3px solid var(--linha); border-radius:14px; padding:14px; width:300px; }
+.hv2 .perto h3 { font:600 13px "IBM Plex Mono",monospace; color:var(--suave); letter-spacing:.04em; text-transform:uppercase; margin-bottom:10px; }
+.hv2 .perto ul { list-style:none; padding:0; display:grid; gap:8px; }
+.hv2 .perto li { display:flex; align-items:center; gap:10px; min-height:44px; padding:0 10px; background:var(--superficie); border:3px solid var(--linha); border-radius:10px; font-weight:500; }
+.hv2 .perto li.sel { border-color:var(--ambar); }
+.hv2 .perto li .ic { width:26px; height:26px; flex:none; }
+.hv2 .perto li .novo { margin-left:auto; background:var(--ambar); color:var(--tinta); font:700 11px "IBM Plex Mono",monospace; padding:2px 7px; border-radius:99px; }
+.hv2 .perto li kbd { margin-left:auto; color:var(--suave); font:600 12px "IBM Plex Mono",monospace; }
+
+/* tarefa em curso */
+.hv2 .tarefa { position:absolute; z-index:6; background:var(--papel); color:var(--tinta); border:3px solid var(--tinta); border-radius:12px; padding:10px 14px; box-shadow:0 4px 0 rgba(0,0,0,.35); max-width:320px; }
+.hv2 .tarefa small { display:block; font:600 12px "IBM Plex Mono",monospace; color:#5B5F6E; }
+.hv2 .tarefa b { display:block; font-size:16px; }
+
+/* cortina e caixa de conversa */
+.hv2 .cortina { position:absolute; inset:56px 0 0 0; background:rgba(7,9,13,.72); z-index:7; }
+.hv2 .caixa { position:absolute; z-index:8; background:var(--papel); color:var(--tinta); border:4px solid var(--tinta); border-radius:14px; box-shadow:0 6px 0 rgba(0,0,0,.45); }
+.hv2 .caixa .topo { display:flex; align-items:center; gap:10px; padding:10px 14px; border-bottom:3px solid var(--tinta); font:700 14px "IBM Plex Mono",monospace; background:var(--era-fundo); color:var(--era-texto); border-radius:10px 10px 0 0; }
+.hv2 .caixa .corpo { padding:14px; display:grid; gap:10px; }
+.hv2 .fala { max-width:90%; padding:9px 12px; border:3px solid var(--tinta); border-radius:12px; font-size:15px; }
+.hv2 .fala.eles { background:#fff; justify-self:start; }
+.hv2 .fala.voce { background:var(--ambar); justify-self:end; }
+.hv2 .fala small { display:block; font:600 12px "IBM Plex Mono",monospace; color:#5B5F6E; margin-bottom:2px; }
+.hv2.x-d { width:1280px; height:800px; }
+.hv2 .x-cena { position:absolute; left:0; top:0; }
+.hv2 .x-vt { font-family:"VT323",monospace; white-space:pre; }
+.hv2 .x-levanta { padding:0 16px; }
+.hv2 .x-esc { background:var(--tinta); color:var(--ambar); border-radius:6px; padding:1px 7px; font:700 13px "IBM Plex Mono",monospace; }
+.hv2 .rotulo { z-index:4; }
+</style>
+<div class="hv2 x-d"><svg class="x-cena" viewBox="0 0 1280 800" width="1280" height="800" role="img" aria-label="O PC de 1985 em primeiro plano, com o editor da tarefa asm-1 na tela">
+<rect x="0" y="56" width="1280" height="274" fill="#CFC8A4"/><rect x="0" y="330" width="1280" height="386" fill="#5E8F8A"/><path d="M0 338V716M48 338V716M96 338V716M144 338V716M192 338V716M240 338V716M288 338V716M336 338V716M384 338V716M432 338V716M480 338V716M528 338V716M576 338V716M624 338V716M672 338V716M720 338V716M768 338V716M816 338V716M864 338V716M912 338V716M960 338V716M1008 338V716M1056 338V716M1104 338V716M1152 338V716M1200 338V716M1248 338V716M1296 338V716M0 374H1280M0 422H1280M0 470H1280M0 518H1280M0 566H1280M0 614H1280M0 662H1280M0 710H1280" stroke="#4D7C77" stroke-width="3" fill="none"/><rect x="0" y="322" width="1280" height="14" fill="#E6DFC8"/><rect x="0" y="336" width="1280" height="5" fill="#B8AB84"/><rect x="422" y="64" width="435" height="12" rx="4" fill="#F2F0E8" stroke="#101218" stroke-width="3"/><rect x="24" y="104" width="150" height="210" fill="#E6DFC8" stroke="#101218" stroke-width="4"/><rect x="32" y="112" width="134" height="194" fill="#22334F"/><rect x="38" y="262" width="22" height="44" fill="#16233A"/><rect x="64" y="244" width="26" height="62" fill="#16233A"/><rect x="44" y="270" width="6" height="8" fill="#FFD84A"/><rect x="46" y="282" width="6" height="8" fill="#FFD84A"/><rect x="70" y="252" width="6" height="8" fill="#FFD84A"/><rect x="70" y="268" width="6" height="8" fill="#FFD84A"/><rect x="80" y="252" width="6" height="8" fill="#FFD84A"/><path d="M76 112V306M120 112V306" stroke="#101218" stroke-width="4"/><rect x="1124" y="98" width="112" height="118" fill="#FBF7EA" stroke="#101218" stroke-width="4"/><rect x="1124" y="98" width="112" height="30" fill="#D9533B" stroke="#101218" stroke-width="4"/><text x="1180.0" y="119" text-anchor="middle" font-family="IBM Plex Mono" font-weight="600" font-size="14" fill="#FBF7EA">JAN 1985</text><rect x="1134" y="140" width="13" height="9" fill="#22334F" opacity="0.55"/><rect x="1152" y="140" width="13" height="9" fill="#22334F" opacity="1"/><rect x="1171" y="140" width="13" height="9" fill="#22334F" opacity="1"/><rect x="1189" y="140" width="13" height="9" fill="#22334F" opacity="0.55"/><rect x="1208" y="140" width="13" height="9" fill="#22334F" opacity="1"/><rect x="1134" y="158" width="13" height="9" fill="#22334F" opacity="1"/><rect x="1152" y="158" width="13" height="9" fill="#22334F" opacity="0.55"/><rect x="1171" y="158" width="13" height="9" fill="#22334F" opacity="1"/><rect x="1189" y="158" width="13" height="9" fill="#22334F" opacity="1"/><rect x="1208" y="158" width="13" height="9" fill="#22334F" opacity="0.55"/><rect x="1134" y="176" width="13" height="9" fill="#22334F" opacity="1"/><rect x="1152" y="176" width="13" height="9" fill="#22334F" opacity="1"/><rect x="1171" y="176" width="13" height="9" fill="#22334F" opacity="0.55"/><rect x="1189" y="176" width="13" height="9" fill="#22334F" opacity="1"/><rect x="1208" y="176" width="13" height="9" fill="#22334F" opacity="1"/><rect x="1134" y="194" width="13" height="9" fill="#22334F" opacity="0.55"/><rect x="1152" y="194" width="13" height="9" fill="#22334F" opacity="1"/><rect x="1171" y="194" width="13" height="9" fill="#22334F" opacity="1"/><rect x="1189" y="194" width="13" height="9" fill="#22334F" opacity="0.55"/><rect x="1208" y="194" width="13" height="9" fill="#22334F" opacity="1"/><ellipse cx="1180" cy="176" rx="47" ry="11" fill="none" stroke="#D9533B" stroke-width="3"/>
+<rect x="1124" y="640" width="96" height="76" fill="#CDBF98" stroke="#101218" stroke-width="4"/><rect x="1136" y="650" width="72" height="28" fill="#F2F0E8" stroke="#101218" stroke-width="3"/><text x="1172" y="670" text-anchor="middle" font-family="IBM Plex Mono" font-weight="600" font-size="13" fill="#101218">DISQUETES</text>
+<rect x="150" y="650" width="980" height="68" rx="8" fill="#B5A67E"/><rect x="150" y="640" width="980" height="70" rx="8" fill="#CDBF98" stroke="#101218" stroke-width="4"/>
+<rect x="760" y="662" width="140" height="14" fill="#4B4433"/><rect x="930" y="662" width="140" height="14" fill="#4B4433"/><rect x="176" y="668" width="26" height="14" fill="#5CFF8F" stroke="#101218" stroke-width="3"/>
+<rect x="190" y="114" width="900" height="544" rx="22" fill="#A89B76"/><rect x="190" y="104" width="900" height="544" rx="22" fill="#DCCFA8" stroke="#101218" stroke-width="4"/><rect x="218" y="132" width="844" height="480" rx="16" fill="#2B2A25"/><rect x="236" y="150" width="808" height="444" rx="6" fill="#07130B"/>
+<rect x="230" y="616" width="26" height="12" fill="#5CFF8F" stroke="#101218" stroke-width="2"/>
+<text x="272" y="627" font-family="IBM Plex Mono" font-weight="600" font-size="14" fill="#6B6244">MICRO XT · 256K</text>
+<path d="M880 612V632M894 612V632M908 612V632M922 612V632M936 612V632M950 612V632" stroke="#A89B76" stroke-width="4"/>
+<rect x="0" y="716" width="1280" height="84" fill="#6B4A32"/><rect x="0" y="716" width="1280" height="8" fill="#8A6244"/>
+<rect x="300" y="730" width="680" height="66" rx="8" fill="#B5A67E"/><rect x="300" y="724" width="680" height="66" rx="8" fill="#CDBF98" stroke="#101218" stroke-width="4"/>
+<rect x="318" y="736" width="24" height="9" rx="2" fill="#F0E7C8"/><rect x="349" y="736" width="24" height="9" rx="2" fill="#F0E7C8"/><rect x="380" y="736" width="24" height="9" rx="2" fill="#F0E7C8"/><rect x="411" y="736" width="24" height="9" rx="2" fill="#F0E7C8"/><rect x="442" y="736" width="24" height="9" rx="2" fill="#F0E7C8"/><rect x="473" y="736" width="24" height="9" rx="2" fill="#F0E7C8"/><rect x="504" y="736" width="24" height="9" rx="2" fill="#F0E7C8"/><rect x="535" y="736" width="24" height="9" rx="2" fill="#F0E7C8"/><rect x="566" y="736" width="24" height="9" rx="2" fill="#F0E7C8"/><rect x="597" y="736" width="24" height="9" rx="2" fill="#F0E7C8"/><rect x="628" y="736" width="24" height="9" rx="2" fill="#F0E7C8"/><rect x="659" y="736" width="24" height="9" rx="2" fill="#F0E7C8"/><rect x="690" y="736" width="24" height="9" rx="2" fill="#F0E7C8"/><rect x="721" y="736" width="24" height="9" rx="2" fill="#F0E7C8"/><rect x="752" y="736" width="24" height="9" rx="2" fill="#F0E7C8"/><rect x="783" y="736" width="24" height="9" rx="2" fill="#F0E7C8"/><rect x="814" y="736" width="24" height="9" rx="2" fill="#F0E7C8"/><rect x="845" y="736" width="24" height="9" rx="2" fill="#F0E7C8"/><rect x="876" y="736" width="24" height="9" rx="2" fill="#F0E7C8"/><rect x="907" y="736" width="24" height="9" rx="2" fill="#F0E7C8"/><rect x="938" y="736" width="24" height="9" rx="2" fill="#F0E7C8"/><rect x="318" y="751" width="24" height="9" rx="2" fill="#F0E7C8"/><rect x="349" y="751" width="24" height="9" rx="2" fill="#F0E7C8"/><rect x="380" y="751" width="24" height="9" rx="2" fill="#F0E7C8"/><rect x="411" y="751" width="24" height="9" rx="2" fill="#F0E7C8"/><rect x="442" y="751" width="24" height="9" rx="2" fill="#F0E7C8"/><rect x="473" y="751" width="24" height="9" rx="2" fill="#F0E7C8"/><rect x="504" y="751" width="24" height="9" rx="2" fill="#F0E7C8"/><rect x="535" y="751" width="24" height="9" rx="2" fill="#F0E7C8"/><rect x="566" y="751" width="24" height="9" rx="2" fill="#F0E7C8"/><rect x="597" y="751" width="24" height="9" rx="2" fill="#F0E7C8"/><rect x="628" y="751" width="24" height="9" rx="2" fill="#F0E7C8"/><rect x="659" y="751" width="24" height="9" rx="2" fill="#F0E7C8"/><rect x="690" y="751" width="24" height="9" rx="2" fill="#F0E7C8"/><rect x="721" y="751" width="24" height="9" rx="2" fill="#F0E7C8"/><rect x="752" y="751" width="24" height="9" rx="2" fill="#F0E7C8"/><rect x="783" y="751" width="24" height="9" rx="2" fill="#F0E7C8"/><rect x="814" y="751" width="24" height="9" rx="2" fill="#F0E7C8"/><rect x="845" y="751" width="24" height="9" rx="2" fill="#F0E7C8"/><rect x="876" y="751" width="24" height="9" rx="2" fill="#F0E7C8"/><rect x="907" y="751" width="24" height="9" rx="2" fill="#F0E7C8"/><rect x="938" y="751" width="24" height="9" rx="2" fill="#F0E7C8"/><rect x="318" y="766" width="24" height="9" rx="2" fill="#F0E7C8"/><rect x="349" y="766" width="24" height="9" rx="2" fill="#F0E7C8"/><rect x="380" y="766" width="24" height="9" rx="2" fill="#F0E7C8"/><rect x="411" y="766" width="24" height="9" rx="2" fill="#F0E7C8"/><rect x="442" y="766" width="24" height="9" rx="2" fill="#F0E7C8"/><rect x="473" y="766" width="24" height="9" rx="2" fill="#F0E7C8"/><rect x="504" y="766" width="24" height="9" rx="2" fill="#F0E7C8"/><rect x="535" y="766" width="24" height="9" rx="2" fill="#F0E7C8"/><rect x="566" y="766" width="24" height="9" rx="2" fill="#F0E7C8"/><rect x="597" y="766" width="24" height="9" rx="2" fill="#F0E7C8"/><rect x="628" y="766" width="24" height="9" rx="2" fill="#F0E7C8"/><rect x="659" y="766" width="24" height="9" rx="2" fill="#F0E7C8"/><rect x="690" y="766" width="24" height="9" rx="2" fill="#F0E7C8"/><rect x="721" y="766" width="24" height="9" rx="2" fill="#F0E7C8"/><rect x="752" y="766" width="24" height="9" rx="2" fill="#F0E7C8"/><rect x="783" y="766" width="24" height="9" rx="2" fill="#F0E7C8"/><rect x="814" y="766" width="24" height="9" rx="2" fill="#F0E7C8"/><rect x="845" y="766" width="24" height="9" rx="2" fill="#F0E7C8"/><rect x="876" y="766" width="24" height="9" rx="2" fill="#F0E7C8"/><rect x="907" y="766" width="24" height="9" rx="2" fill="#F0E7C8"/><rect x="938" y="766" width="24" height="9" rx="2" fill="#F0E7C8"/>
+<rect x="40" y="722" width="150" height="62" rx="3" fill="#FBF7EA" stroke="#101218" stroke-width="4" transform="rotate(-3 115 753)"/>
+<path d="M56 742h118M56 754h118M56 766h90" stroke="#A9BEDD" stroke-width="3" transform="rotate(-3 115 753)"/>
+<g>
+ <rect x="236" y="150" width="808" height="28" fill="#4FD977"/>
+ <text x="248" y="171" class="x-vt" font-size="21" fill="#07130B">HELLO.ASM</text>
+ <text x="640" y="171" class="x-vt" font-size="21" fill="#07130B" text-anchor="middle">asm-1 · SOMAR UMA LISTA</text>
+ <text x="1032" y="171" class="x-vt" font-size="21" fill="#07130B" text-anchor="end">ETAPA 1/3</text>
+ <text x="246" y="206" class="x-vt" font-size="20" fill="#4FD977">A&gt;EDLIN HELLO.ASM</text><text x="246" y="226" class="x-vt" font-size="20" fill="#4FD977">*L</text><text x="246" y="246" class="x-vt" font-size="20" fill="#4FD977">       1:*DADOS   SEGMENT</text><text x="246" y="266" class="x-vt" font-size="20" fill="#4FD977">       2: NUMS    DW   12, 7, 30, 1, 5</text><text x="246" y="286" class="x-vt" font-size="20" fill="#4FD977">       3: N       EQU  ($-NUMS)/2</text><text x="246" y="306" class="x-vt" font-size="20" fill="#4FD977">       4: DADOS   ENDS</text><text x="246" y="326" class="x-vt" font-size="20" fill="#4FD977">       5: CODIGO  SEGMENT</text><text x="246" y="346" class="x-vt" font-size="20" fill="#4FD977">       6:         ASSUME CS:CODIGO, DS:DADOS</text><text x="246" y="366" class="x-vt" font-size="20" fill="#4FD977">       7: INICIO: MOV  AX, DADOS</text><text x="246" y="386" class="x-vt" font-size="20" fill="#4FD977">       8:         MOV  DS, AX</text><text x="246" y="406" class="x-vt" font-size="20" fill="#4FD977">       9:         MOV  SI, OFFSET NUMS</text><text x="246" y="426" class="x-vt" font-size="20" fill="#4FD977">      10:         MOV  CX, N</text><rect x="240" y="430.4" width="396" height="20" fill="#4FD977"/><text x="246" y="446" class="x-vt" font-size="20" fill="#07130B">      11: SOMA:   ADD  AX, [SI]</text><text x="246" y="466" class="x-vt" font-size="20" fill="#4FD977">      12:         ADD  SI, 1</text><text x="246" y="486" class="x-vt" font-size="20" fill="#4FD977">      13:         LOOP SOMA</text><text x="246" y="506" class="x-vt" font-size="20" fill="#4FD977">      14: FIM:    NOP</text><text x="246" y="526" class="x-vt" font-size="20" fill="#4FD977">      15: CODIGO  ENDS</text><text x="246" y="546" class="x-vt" font-size="20" fill="#4FD977">      16:         END  INICIO</text><text x="246" y="566" class="x-vt" font-size="20" fill="#4FD977">*E</text><text x="246" y="586" class="x-vt" font-size="20" fill="#4FD977">A&gt;_</text><rect x="270" y="571.6" width="8.0" height="16.0" fill="#4FD977"/>
+ <rect x="650" y="184" width="3" height="402" fill="#3AA65B"/>
+ <text x="666" y="206" class="x-vt" font-size="20" fill="#D8FFE3">TAREFA</text>
+ <text x="666" y="228" class="x-vt" font-size="20" fill="#4FD977">Some os números de NUMS em AX e</text>
+ <text x="666" y="248" class="x-vt" font-size="20" fill="#4FD977">pare em FIM. Tem de funcionar com</text>
+ <text x="666" y="268" class="x-vt" font-size="20" fill="#4FD977">qualquer tamanho de lista, até</text>
+ <text x="666" y="288" class="x-vt" font-size="20" fill="#4FD977">com a lista vazia.</text>
+ <text x="666" y="334" class="x-vt" font-size="20" fill="#D8FFE3">ETAPA 1 DE 3: FAZER SOMAR</text>
+ <text x="666" y="356" class="x-vt" font-size="20" fill="#4FD977">A soma da lista de exemplo chega</text>
+ <text x="666" y="376" class="x-vt" font-size="20" fill="#4FD977">em AX, lendo palavra por palavra.</text>
+ <rect x="666" y="396" width="18" height="18" fill="#4FD977"/><rect x="692" y="396" width="18" height="18" fill="none" stroke="#4FD977" stroke-width="3"/><rect x="718" y="396" width="18" height="18" fill="none" stroke="#4FD977" stroke-width="3"/>
+ <path d="M666 436H1030" stroke="#3AA65B" stroke-width="3"/>
+ <text x="666" y="464" class="x-vt" font-size="20" fill="#D8FFE3">RESULTADO</text>
+ <text x="666" y="486" class="x-vt" font-size="20" fill="#3AA65B">ainda não executado</text>
+ <rect x="656" y="560" width="382" height="26" fill="#4FD977"/>
+ <text x="666" y="580" class="x-vt" font-size="20" fill="#07130B">F5 EXECUTAR   F1 AJUDA   ESC MESA</text>
+</g>
+</svg><div class="hud"><span class="era">1985 · Assembly</span><span class="arquivo">hello<b>.asm</b></span><span class="sp"></span>
+<span class="cal" aria-label="feitas 0 de 5"><span>feitas 0/5</span><i></i><i></i><i></i><i></i><i></i></span><span class="som" aria-label="Som desligado"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 9H7L12 4V20L7 15H3z" fill="#F2F0E8"/><path d="M15 9Q18 12 15 15" fill="none" stroke="#B9BCC8" stroke-width="2.5" stroke-linecap="round"/><path d="M4 21L21 3" stroke="#FFB23E" stroke-width="3" stroke-linecap="round"/></svg></span>
+<span class="btn x-levanta"><kbd class="x-esc">Esc</kbd> Levantar da mesa</span></div>
+ <div class="rotulo" style="left:700px;top:600px"><kbd>F5</kbd> Executar o programa</div>
+</div>
