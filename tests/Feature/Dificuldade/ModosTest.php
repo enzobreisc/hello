@@ -645,3 +645,32 @@ it('conta com modo diferente do padrão também vê os cartões direto', functio
     jogadorNoModo(Modo::Dificil);
     $this->get('/modo')->assertInertia(fn ($p) => $p->where('jaEscolheu', true));
 });
+
+it('a resposta de "Você já programou?" fica na conta: outra sessão (outro aparelho) não repete a pergunta', function () {
+    $this->post('/visitante');
+    $this->postJson('/modo', ['modo' => 'normal'])->assertOk();
+    $jogador = Jogador::query()->latest('id')->firstOrFail();
+
+    // Outro aparelho: sessão nova, mesmo jogador (modo continua o padrão, Normal).
+    $this->flushSession();
+    expect(session()->has('modo_escolhido'))->toBeFalse();
+
+    $this->actingAs($jogador)->get('/modo')
+        ->assertInertia(fn ($p) => $p->where('atual', 'normal')->where('jaEscolheu', true));
+});
+
+it('conta que ainda não respondeu a pergunta continua vendo a pergunta em qualquer aparelho', function () {
+    $jogador = Jogador::create([]);
+
+    $this->actingAs($jogador)->get('/modo')->assertInertia(fn ($p) => $p->where('jaEscolheu', false));
+});
+
+it('o visitante que escolheu o modo antes de existir já nasce com a pergunta respondida', function () {
+    $this->postJson('/modo', ['modo' => 'normal'])->assertOk();
+    $this->post('/visitante');
+    $jogador = Jogador::query()->latest('id')->firstOrFail();
+
+    $this->flushSession();
+
+    $this->actingAs($jogador)->get('/modo')->assertInertia(fn ($p) => $p->where('jaEscolheu', true));
+});
