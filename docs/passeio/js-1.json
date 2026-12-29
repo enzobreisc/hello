@@ -1,0 +1,74 @@
+{
+  "id": "js-1",
+  "titulo": "A busca que espera você parar de digitar",
+  "em_uma_frase": "A busca só dispara quando a pessoa para de digitar, e não a cada letra.",
+  "codigo": "function debounce(fn, ms) {\n  /* espera: timer em andamento; ultimo: o que a última chamada trouxe (this e argumentos). */\n  let espera, ultimo = null;\n\n  function disparar() {\n    const u = ultimo;\n    /* Limpa o estado ANTES de chamar fn: se fn lançar erro, as próximas chamadas começam do zero. */\n    espera = undefined;\n    ultimo = null;\n    if (u) fn.apply(u.ctx, u.args);\n  }\n\n  function debounced(...args) {\n    /* Guarda o this e os argumentos desta chamada, e reinicia a contagem. */\n    ultimo = { ctx: this, args };\n    clearTimeout(espera);\n    espera = setTimeout(disparar, ms);\n  }\n\n  /* cancelar(): esquece a chamada pendente e desliga o timer. */\n  debounced.cancelar = function () {\n    clearTimeout(espera);\n    espera = undefined;\n    ultimo = null;\n  };\n\n  /* agora(): desliga o timer e dispara já. Sem pendência, disparar() não faz nada. */\n  debounced.agora = function () {\n    clearTimeout(espera);\n    disparar();\n  };\n\n  return debounced;\n}\n",
+  "blocos": [
+    {
+      "linhas": [
+        1,
+        3
+      ],
+      "titulo": "Duas anotações guardadas",
+      "explica": "Imagine um caderninho que a função carrega consigo. Nele ficam o cronômetro em andamento e o que a última digitação trouxe. Sem o caderninho, a função esqueceria tudo entre uma tecla e outra."
+    },
+    {
+      "linhas": [
+        5,
+        11
+      ],
+      "titulo": "Fazer a busca de verdade",
+      "explica": "Aqui está a ação final: pegar o que foi anotado, apagar a anotação e só então chamar a busca. Apagar antes é como limpar a mesa antes de trabalhar: se der erro, a próxima vez começa limpa."
+    },
+    {
+      "linhas": [
+        13,
+        18
+      ],
+      "titulo": "A cada tecla, recomeçar a contagem",
+      "explica": "Toda vez que alguém digita, anota-se o que veio, desliga-se o cronômetro antigo e liga-se um novo de 300 milésimos de segundo. Se vem outra letra antes do fim, o cronômetro reinicia. Só a última letra chega ao fim."
+    },
+    {
+      "linhas": [
+        20,
+        25
+      ],
+      "titulo": "Desistir da busca marcada",
+      "explica": "cancelar() é o botão de desistir: apaga a anotação e desliga o cronômetro. Serve, por exemplo, quando a pessoa sai da página e a busca já não faz sentido."
+    },
+    {
+      "linhas": [
+        27,
+        31
+      ],
+      "titulo": "Buscar agora, sem esperar",
+      "explica": "agora() faz o contrário de esperar: desliga o cronômetro e dispara a busca na hora. Se não havia nada anotado, nada acontece, então não há busca repetida por engano."
+    },
+    {
+      "linhas": [
+        33,
+        34
+      ],
+      "titulo": "Entregar a função pronta",
+      "explica": "No fim, a função devolve a versão com espera, já com cancelar e agora grudados nela. É essa que o site usa no lugar da busca comum, para não derrubar o servidor a cada letra."
+    }
+  ],
+  "executar": {
+    "saida": "hello",
+    "o_que_mudou": "Das três digitações (h, he, hello) só a última chegou ao servidor, depois da pausa de 300 ms."
+  },
+  "glossario": [
+    {
+      "termo": "milissegundo",
+      "definicao": "Um milésimo de segundo. 300 deles são pouco mais que um piscar de olhos."
+    },
+    {
+      "termo": "timer",
+      "definicao": "Um cronômetro de cozinha: depois do tempo marcado, ele chama uma função."
+    },
+    {
+      "termo": "closure",
+      "definicao": "Uma função que carrega consigo as anotações do lugar onde nasceu, mesmo depois que esse lugar terminou."
+    }
+  ]
+}

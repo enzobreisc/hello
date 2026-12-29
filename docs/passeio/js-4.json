@@ -1,0 +1,86 @@
+{
+  "id": "js-4",
+  "titulo": "Um contador que se desenha sozinho",
+  "em_uma_frase": "Um contador mostra hello, N na tela e soma 1 a cada clique, com um teste que confere se ele funciona.",
+  "codigo": "class Contador {\n  constructor(raiz, opcoes) {\n    this.raiz = raiz;\n    /* O rótulo vem da opção, ou \"hello\" se não houver. */\n    this.rotulo = (opcoes && opcoes.rotulo) || 'hello';\n    this.estado = { n: 0 };\n    /* Guardamos a função do ouvinte numa propriedade: só assim dá para removê-la depois. */\n    this.aoClicar = () => this.mudar({ n: this.estado.n + 1 });\n    raiz.addEventListener('click', this.aoClicar);\n    this.desenhar();\n  }\n\n  mudar(parte) {\n    const novo = Object.assign({}, this.estado, parte);\n    const igual = Object.keys(novo).every(k => novo[k] === this.estado[k]);\n    if (igual) return;\n    this.estado = novo;\n    this.desenhar();\n  }\n\n  desenhar() {\n    /* textContent: o texto nunca vira HTML, mesmo que o rótulo traga <b>. */\n    this.raiz.textContent = `${this.rotulo}, ${this.estado.n}`;\n  }\n\n  /* destruir(): tira o ouvinte, para o botão não continuar mexendo num contador que não existe mais. */\n  destruir() {\n    this.raiz.removeEventListener('click', this.aoClicar);\n  }\n}\n\n/* testar(Contador): recebe a classe e confere o comportamento com console.assert (que só reclama se a condição for falsa). */\nfunction testar(Contador) {\n  const novoBotao = () => document.createElement('button');\n  const a = novoBotao(), b = novoBotao();\n  const ca = new Contador(a), cb = new Contador(b);\n  /* Pega o defeito \"não redesenha\": o texto inicial e depois dos cliques tem de aparecer. */\n  console.assert(a.textContent === 'hello, 0', 'deve começar em 0');\n  a.click(); a.click();\n  console.assert(a.textContent === 'hello, 2', 'dois cliques dão 2');\n  /* Pega o defeito \"estado compartilhado\": o outro contador tem estado e texto próprios. */\n  console.assert(b.textContent === 'hello, 0' && cb.estado.n === 0, 'outro contador não muda');\n  b.click();\n  console.assert(b.textContent === 'hello, 1', 'o outro contador conta a partir do seu próprio zero');\n  /* Pega o defeito \"muda o estado antigo\": o objeto guardado antes não pode mudar. */\n  const antes = ca.estado;\n  a.click();\n  console.assert(antes.n === 2 && ca.estado !== antes, 'o estado antigo não pode mudar');\n}\n",
+  "blocos": [
+    {
+      "linhas": [
+        1,
+        6
+      ],
+      "titulo": "Montar o contador",
+      "explica": "Ao nascer, o contador guarda o lugar da tela onde vai aparecer, o rótulo (hello, se ninguém mandar outro) e o número, que começa em 0. É o placar: a tela sempre se baseia nele."
+    },
+    {
+      "linhas": [
+        7,
+        11
+      ],
+      "titulo": "Ouvir os cliques",
+      "explica": "O contador fica de ouvido no clique. A cada clique, pede para o número subir um e, no fim, desenha a primeira vez. A função do ouvido fica guardada com nome, para poder ser desligada depois."
+    },
+    {
+      "linhas": [
+        13,
+        19
+      ],
+      "titulo": "Mudar sem estragar o antigo",
+      "explica": "Em vez de riscar o placar velho, mudar() cria um novo cartão com o número atualizado e guarda o antigo intacto. Se nada mudou de verdade, não redesenha, e a tela não pisca à toa."
+    },
+    {
+      "linhas": [
+        21,
+        24
+      ],
+      "titulo": "Desenhar a tela a partir do estado",
+      "explica": "A tela nunca é mexida diretamente: ela é sempre refeita a partir do placar. O texto entra como texto puro, então até um rótulo com símbolos estranhos aparece como letras, sem virar comando."
+    },
+    {
+      "linhas": [
+        26,
+        30
+      ],
+      "titulo": "Desligar o ouvido",
+      "explica": "destruir() tira o ouvinte de clique. Sem isso, um contador que já saiu da tela continuaria reagindo a cliques escondidos, gastando memória e causando confusão."
+    },
+    {
+      "linhas": [
+        32,
+        36
+      ],
+      "titulo": "O teste: dois contadores lado a lado",
+      "explica": "testar() cria dois botões, cada um com seu contador, para ver se um interfere no outro. É como pôr duas calculadoras na mesa e conferir se cada uma tem seu próprio visor."
+    },
+    {
+      "linhas": [
+        37,
+        49
+      ],
+      "titulo": "As conferências do teste",
+      "explica": "Cada console.assert confere um fato: começa em 0, dois cliques dão 2, o outro contador ficou em paz, o cartão antigo continua igual. Se algum fato falhar, o teste reclama em voz alta."
+    }
+  ],
+  "executar": {
+    "saida": "Nada aparece no console: o contador desenha hello, 0 no botão, e os testes passam em silêncio, sem mensagem de erro.",
+    "o_que_mudou": "O botão passou a mostrar hello, 0 e a contar a cada clique, e o teste confirmou que ele se comporta como deve."
+  },
+  "glossario": [
+    {
+      "termo": "estado",
+      "definicao": "O placar guardado do componente. A tela é sempre refeita a partir dele."
+    },
+    {
+      "termo": "ouvinte",
+      "definicao": "Uma função que fica de guarda esperando um evento, como o clique, para agir."
+    },
+    {
+      "termo": "console.assert",
+      "definicao": "Uma conferência: se a condição for falsa, o navegador avisa no console. Se for verdadeira, fica calado."
+    },
+    {
+      "termo": "componente",
+      "definicao": "Uma peça da tela com comportamento próprio, como este contador."
+    }
+  ]
+}
