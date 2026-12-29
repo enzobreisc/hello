@@ -175,13 +175,13 @@ export default function Perfil({ perfil, meu }: Props) {
                 <div className="perfil-corpo">
                     <div className="perfil-principal">
                         <p className="suave perfil-explicacao">
-                            Pontos: cada tarefa vale pontos-base × o multiplicador do modo, menos o custo das pistas; com a solução à vista, vale 0.
+                            Pontos: cada tarefa vale pontos-base × o multiplicador do modo, menos o custo das pistas; com ajuda (solução comentada ou Passeio), vale 0.
                             Só contam para o ranking as {resumo.de} tarefas das fases corrigidas no servidor
                             {resumo.total_do_jogo ? ` (o jogo todo tem ${resumo.total_do_jogo})` : ''}.
                         </p>
                         <p className="suave perfil-explicacao">
                             Tempo até aprovar: a soma, das tarefas que contam para o ranking, do primeiro envio até a aprovação de cada uma.
-                            Tarefa feita com a solução à vista não entra.
+                            Tarefa feita com ajuda não entra.
                         </p>
                         {!ranking && meu && (
                             <p className="suave">
@@ -210,7 +210,7 @@ export default function Perfil({ perfil, meu }: Props) {
                             </ul>
                             {resumo.com_ajuda > 0 && (
                                 <p className="suave">
-                                    {resumo.com_ajuda} {resumo.com_ajuda === 1 ? 'tarefa feita' : 'tarefas feitas'} com a solução à vista:
+                                    {resumo.com_ajuda} {resumo.com_ajuda === 1 ? 'tarefa feita' : 'tarefas feitas'} com ajuda (solução comentada ou Passeio):
                                     vale 0 ponto e fica fora do ranking.
                                 </p>
                             )}

@@ -12,7 +12,7 @@ export default function ResumoDaTarefa({ resumo, modoAtual, foraDoRanking = fals
             </p>
             {resumo.com_ajuda ? (
                 <p className="resumo-pontos" role="status">
-                    <strong>0 pontos.</strong> Você viu a solução comentada, então esta tarefa conta como feita com ajuda e fica fora do ranking.
+                    <strong>0 pontos.</strong> Você abriu a solução comentada ou o Passeio desta tarefa, então ela conta como feita com ajuda e fica fora do ranking.
                 </p>
             ) : (
                 <p className="resumo-pontos" role="status">
