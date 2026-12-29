@@ -1,0 +1,310 @@
+<style>
+/* hello.* v2 — chrome compartilhado das telas de escritório. Copie para dentro do <style> de cada tela.
+   Mude só as variáveis --era-*. Prefixe as classes específicas da época com e<ano>-. */
+.hv2, .hv2 * { box-sizing: border-box; margin: 0; }
+.hv2 {
+  --tinta:#101218; --papel:#F2F0E8; --ambar:#FFB23E; --linha:#343846; --suave:#B9BCC8; --superficie:#1C1F28;
+  --era-cor:#B79CFF;        /* cor da extensão da época (identidade.md) */
+  --era-fundo:#B79CFF;      /* cartão da época */
+  --era-texto:#101218;
+  font-family:"Space Grotesk",system-ui,sans-serif; color:var(--papel); background:var(--tinta);
+  position:relative; overflow:hidden; font-size:15px; line-height:1.35;
+}
+.hv2 .mono { font-family:"IBM Plex Mono",ui-monospace,monospace; }
+.hv2 .retro { font-family:"VT323",monospace; }
+
+/* barra de cima */
+.hv2 .hud { position:absolute; left:0; right:0; top:0; height:56px; display:flex; align-items:center; gap:14px; padding:0 18px; background:var(--tinta); border-bottom:3px solid var(--linha); z-index:5; }
+.hv2 .hud .era { background:var(--era-fundo); color:var(--era-texto); border:3px solid var(--era-cor); border-radius:8px; padding:4px 12px; font:600 14px "IBM Plex Mono",monospace; white-space:nowrap; }
+.hv2 .hud .arquivo { font:600 15px "IBM Plex Mono",monospace; color:var(--papel); }
+.hv2 .hud .arquivo b { color:var(--era-cor); font-weight:600; }
+.hv2 .hud .sp { flex:1; }
+.hv2 .cal { display:flex; align-items:center; gap:6px; font:600 13px "IBM Plex Mono",monospace; color:var(--suave); }
+.hv2 .cal i { width:16px; height:16px; border:3px solid var(--papel); border-radius:4px; display:block; }
+.hv2 .cal i.on { background:var(--era-cor); border-color:var(--era-cor); }
+.hv2 .som { width:44px; height:44px; border:3px solid var(--linha); border-radius:10px; background:var(--superficie); display:grid; place-items:center; }
+
+/* botões */
+.hv2 .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:44px; padding:0 18px; border:3px solid var(--tinta); border-radius:10px; background:var(--ambar); color:var(--tinta); font:700 15px "Space Grotesk",sans-serif; box-shadow:0 4px 0 #A8741F; }
+.hv2 .btn.sec { background:var(--superficie); color:var(--papel); border-color:var(--linha); box-shadow:0 4px 0 #0A0C10; }
+.hv2 .btn.era { background:var(--era-cor); color:var(--tinta); box-shadow:0 4px 0 rgba(0,0,0,.45); }
+
+/* objeto tocável */
+.hv2 .alvo { position:absolute; border:3px dashed var(--ambar); border-radius:10px; z-index:3; }
+.hv2 .rotulo { position:absolute; z-index:4; display:inline-flex; align-items:center; gap:8px; background:var(--papel); color:var(--tinta); border:3px solid var(--tinta); border-radius:99px; padding:4px 12px 4px 6px; font:700 14px "Space Grotesk",sans-serif; white-space:nowrap; box-shadow:0 3px 0 rgba(0,0,0,.35); }
+.hv2 .rotulo kbd { background:var(--tinta); color:var(--ambar); border-radius:99px; min-width:24px; height:24px; display:grid; place-items:center; font:700 13px "IBM Plex Mono",monospace; }
+.hv2 .plaquinha { position:absolute; z-index:4; background:var(--papel); color:var(--tinta); border:3px solid var(--tinta); border-radius:99px; padding:1px 10px; font:600 13px "IBM Plex Mono",monospace; white-space:nowrap; }
+
+/* painel "Aqui perto" */
+.hv2 .perto { position:absolute; z-index:6; background:var(--tinta); border:3px solid var(--linha); border-radius:14px; padding:14px; width:300px; }
+.hv2 .perto h3 { font:600 13px "IBM Plex Mono",monospace; color:var(--suave); letter-spacing:.04em; text-transform:uppercase; margin-bottom:10px; }
+.hv2 .perto ul { list-style:none; padding:0; display:grid; gap:8px; }
+.hv2 .perto li { display:flex; align-items:center; gap:10px; min-height:44px; padding:0 10px; background:var(--superficie); border:3px solid var(--linha); border-radius:10px; font-weight:500; }
+.hv2 .perto li.sel { border-color:var(--ambar); }
+.hv2 .perto li .ic { width:26px; height:26px; flex:none; }
+.hv2 .perto li .novo { margin-left:auto; background:var(--ambar); color:var(--tinta); font:700 11px "IBM Plex Mono",monospace; padding:2px 7px; border-radius:99px; }
+.hv2 .perto li kbd { margin-left:auto; color:var(--suave); font:600 12px "IBM Plex Mono",monospace; }
+
+/* tarefa em curso */
+.hv2 .tarefa { position:absolute; z-index:6; background:var(--papel); color:var(--tinta); border:3px solid var(--tinta); border-radius:12px; padding:10px 14px; box-shadow:0 4px 0 rgba(0,0,0,.35); max-width:320px; }
+.hv2 .tarefa small { display:block; font:600 12px "IBM Plex Mono",monospace; color:#5B5F6E; }
+.hv2 .tarefa b { display:block; font-size:16px; }
+
+/* cortina e caixa de conversa */
+.hv2 .cortina { position:absolute; inset:56px 0 0 0; background:rgba(7,9,13,.72); z-index:7; }
+.hv2 .caixa { position:absolute; z-index:8; background:var(--papel); color:var(--tinta); border:4px solid var(--tinta); border-radius:14px; box-shadow:0 6px 0 rgba(0,0,0,.45); }
+.hv2 .caixa .topo { display:flex; align-items:center; gap:10px; padding:10px 14px; border-bottom:3px solid var(--tinta); font:700 14px "IBM Plex Mono",monospace; background:var(--era-fundo); color:var(--era-texto); border-radius:10px 10px 0 0; }
+.hv2 .caixa .corpo { padding:14px; display:grid; gap:10px; }
+.hv2 .fala { max-width:90%; padding:9px 12px; border:3px solid var(--tinta); border-radius:12px; font-size:15px; }
+.hv2 .fala.eles { background:#fff; justify-self:start; }
+.hv2 .fala.voce { background:var(--ambar); justify-self:end; }
+.hv2 .fala small { display:block; font:600 12px "IBM Plex Mono",monospace; color:#5B5F6E; margin-bottom:2px; }
+
+.hv2.ent-pg{--era-cor:#B79CFF;--era-fundo:#B79CFF;--era-texto:#101218}
+.ent-pg{--a:#FFB23E}
+.ent-pg .ent-logo{font:600 22px "IBM Plex Mono",monospace;letter-spacing:-.04em;color:var(--papel)}.ent-pg .ent-logo b{color:var(--ambar);font-weight:600}
+.ent-pg .ent-corpo{position:absolute;left:0;right:0;top:56px}
+.ent-pg .ent-kick{font:600 14px "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--era-cor)}
+.ent-pg h1{font-weight:700;letter-spacing:-.02em}
+.ent-pg h1 mark{background:var(--ambar);color:var(--tinta);padding:0 .12em;border-radius:8px}
+.ent-pg h2{font-weight:700;letter-spacing:-.01em}
+.ent-pg .ent-sub{color:var(--suave)}
+.ent-pg .ent-chips{display:flex;flex-wrap:wrap;gap:8px}
+.ent-pg .ent-chip{display:inline-flex;align-items:center;gap:8px;min-height:32px;padding:0 12px;border:3px solid var(--linha);border-radius:99px;background:var(--superficie);font:600 13px "IBM Plex Mono",monospace;color:var(--papel)}
+.ent-pg .ent-chip i{width:10px;height:10px;border-radius:3px;background:var(--era-cor);display:block}
+.ent-pg .ent-hero-svg{display:block;width:100%;height:auto}
+.ent-pg .ent-prova{display:flex;flex-direction:column;background:var(--superficie);border:3px solid var(--linha);border-radius:16px;overflow:hidden;box-shadow:0 6px 0 #0A0C10}
+.ent-pg .ent-ilus{display:block;width:100%;height:auto;border-bottom:4px solid var(--tinta)}
+.ent-pg .ent-pc{padding:14px 16px 16px;display:grid;gap:10px;flex:1;align-content:start}
+.ent-pg .ent-tag{justify-self:start;background:var(--a);color:var(--tinta);border-radius:99px;padding:2px 12px;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.ent-pg .ent-pt{font-size:15px;line-height:1.4;color:var(--papel);min-height:84px}
+.ent-pg .ent-ln{display:grid;grid-template-columns:22px 1fr;column-gap:10px;align-items:center;min-height:52px;padding:4px 10px;border:3px solid var(--linha);border-radius:10px;background:var(--tinta)}
+.ent-pg .ent-ico{width:22px;height:22px;grid-row:1/3;color:var(--a)}
+.ent-pg .ent-lk{font:600 13px "IBM Plex Mono",monospace;color:var(--suave);line-height:1.1}
+.ent-pg .ent-lv{font:600 13px "IBM Plex Mono",monospace;color:var(--papel);min-width:0;overflow-wrap:anywhere;line-height:1.2}
+.ent-pg .ent-num{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 10px;padding-top:8px;border-top:3px dashed var(--linha);margin-top:auto}
+.ent-pg .ent-num b{font:700 34px "Space Grotesk",sans-serif;color:var(--a);letter-spacing:-.02em;line-height:1}
+.ent-pg .ent-num span{font:500 14px "Space Grotesk",sans-serif;color:var(--suave)}
+.ent-pg .ent-ex{font:600 13px "IBM Plex Mono",monospace;font-style:normal;border:2px solid var(--ambar);color:var(--ambar);border-radius:99px;padding:0 8px}
+.ent-pg .ent-road{display:block;width:100%;height:auto}
+.ent-pg .ent-parada{background:var(--superficie);border:3px solid var(--linha);border-radius:16px;padding:16px;display:grid;gap:12px;box-shadow:0 6px 0 #0A0C10;align-content:start}
+.ent-pg .ent-ph{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ent-pg .ent-era{background:var(--f);color:var(--t);border:3px solid var(--c);border-radius:8px;padding:2px 10px;font-size:13px;font-weight:600;white-space:nowrap}
+.ent-pg .ent-tid{font-size:13px;font-weight:600;color:var(--suave)}
+.ent-pg .ent-pm{display:flex;align-items:center;gap:14px}.ent-pg .ent-pm h3{font-size:21px;line-height:1.15}
+.ent-pg .ent-mini{width:76px;height:60px;flex:none}
+.ent-pg .ent-parada p{font-size:15px;color:var(--suave);line-height:1.4}
+.ent-pg .ent-bts{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ent-pg .ent-bts .btn{padding:0 8px;font-size:14px}
+.ent-pg .ent-nota{font:500 14px "Space Grotesk",sans-serif;color:var(--suave)}
+.ent-pg .ent-nota b{color:var(--ambar);font-weight:700}
+.ent-pg .ent-arq{display:block;width:100%;height:auto}
+.ent-pg .ent-tab{border:3px solid var(--linha);border-radius:16px;background:var(--superficie);overflow:hidden;box-shadow:0 6px 0 #0A0C10}
+.ent-pg .ent-tr{display:grid;align-items:center;gap:16px;padding:0 18px;min-height:54px;border-top:3px solid var(--linha)}
+.ent-pg .ent-tr.th{border-top:0;background:var(--tinta);min-height:44px;font:600 13px "IBM Plex Mono",monospace;color:var(--suave);text-transform:uppercase;letter-spacing:.05em}
+.ent-pg .ent-tr b{font-weight:700;font-size:15px}
+.ent-pg .ent-ok{width:22px;height:22px;flex:none}
+.ent-pg .ent-t{display:flex;align-items:center;gap:10px;font:600 13px "IBM Plex Mono",monospace;color:var(--papel);line-height:1.35}
+.ent-pg .ent-t small{color:var(--suave);font:600 13px "IBM Plex Mono",monospace}
+.ent-pg .ent-rot{background:var(--superficie);border:3px solid var(--linha);border-radius:18px;box-shadow:0 6px 0 #0A0C10}
+.ent-pg .ent-bolhas{display:block;width:100%;height:auto;border:4px solid var(--tinta);border-radius:18px}
+.ent-pg .ent-perg{list-style:none;padding:0;display:grid;gap:10px}
+.ent-pg .ent-perg li{border:3px solid var(--linha);background:var(--tinta);border-radius:12px;padding:10px 14px}
+.ent-pg .ent-perg b{display:block;font-size:16px}
+.ent-pg .ent-perg span{font:600 13px "IBM Plex Mono",monospace;color:var(--suave)}
+.ent-pg .ent-rodape{font:600 13px "IBM Plex Mono",monospace;color:var(--suave)}
+
+.ent-d{width:1280px;height:3780px}
+.ent-d .ent-hero{display:grid;grid-template-columns:560px 1fr;gap:56px;align-items:center;padding:36px 48px 8px;height:500px}
+.ent-d h1{font-size:56px;line-height:1.02;margin:14px 0 18px}
+.ent-d .ent-sub{font-size:19px;line-height:1.45;margin-bottom:24px;max-width:520px}
+.ent-d .ent-bts-h{display:flex;gap:14px;margin-bottom:22px}
+.ent-d .ent-sec{padding:0 48px;margin-top:80px}
+.ent-d h2{font-size:38px;line-height:1.1;margin:8px 0 6px}
+.ent-d .ent-lead{font-size:17px;color:var(--suave);margin-bottom:22px;max-width:760px}
+.ent-d .ent-provas{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.ent-d .ent-paradas{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+.ent-d .ent-tr{grid-template-columns:270px 1fr 330px}
+.ent-d .ent-rot{display:grid;grid-template-columns:300px 1fr 250px;gap:32px;align-items:center;padding:28px}
+.ent-d .ent-rot h2{margin:6px 0 8px;font-size:34px}
+
+</style>
+<div class="hv2 ent-pg ent-d"><div class="hud"><span class="ent-logo">hello<b>.*</b></span><span class="era">2026 · para quem contrata</span><span class="arquivo">/<b>entrevista</b></span><span class="sp"></span><a class="btn sec" style="min-height:44px">Roteiro de conversa</a><a class="btn">Ir direto ao código</a></div><div class="ent-corpo"><div class="ent-hero"><div><div class="ent-kick">Para quem contrata · /entrevista</div><h1>O que o hello.* prova em <mark>quinze minutos</mark></h1>
+<p class="ent-sub">Um jogo sobre a vida de dev que é, por baixo, um sistema de verdade: correção no servidor, SQL hostil num banco descartável e um agente de IA que não obedece texto de fora.</p>
+<div class="ent-bts-h"><a class="btn">Começar o percurso</a><a class="btn sec">Roteiro de conversa</a></div><div class="ent-chips"><span class="ent-chip"><i></i>Entra como visitante</span><span class="ent-chip"><i></i>Não grava ranking</span><span class="ent-chip"><i></i>Passeio só de leitura</span></div></div><svg class="ent-hero-svg" viewBox="0 0 640 440" role="img" aria-label="O dev de 2026, de costas, diante do monitor ultrawide com quatro painéis de agentes">
+<defs><clipPath id="ent-cena"><rect x="0" y="0" width="640" height="440" rx="22"/></clipPath></defs>
+<g clip-path="url(#ent-cena)">
+<rect width="640" height="440" fill="#2B2740"/>
+<rect y="338" width="640" height="102" fill="#332E46"/><rect y="332" width="640" height="10" fill="#1F1B30"/>
+<rect x="498" y="40" width="112" height="146" rx="6" fill="#C9A46A"/><rect x="507" y="49" width="94" height="128" fill="#EFE3C2"/>
+<circle cx="554" cy="150" r="30" fill="#D9533B"/><rect x="507" y="150" width="94" height="27" fill="#EFE3C2"/><rect x="551" y="49" width="6" height="128" fill="#C9A46A"/><rect x="507" y="110" width="94" height="6" fill="#C9A46A"/>
+<rect x="30" y="326" width="470" height="22" rx="4" fill="#4B5063"/><rect x="30" y="344" width="470" height="100" fill="#3B3F4E"/><rect x="30" y="344" width="470" height="8" fill="#2A2D39"/>
+<rect x="60" y="364" width="150" height="56" rx="6" fill="#2A2D39"/><rect x="310" y="364" width="150" height="56" rx="6" fill="#2A2D39"/>
+<rect x="120" y="386" width="30" height="10" rx="5" fill="#FFB23E"/><rect x="370" y="386" width="30" height="10" rx="5" fill="#FFB23E"/>
+<svg x="22" y="30" width="444" height="312" viewBox="270 180 740 520">
+  
+  <rect x="618" y="522" width="44" height="66" fill="#3B3F4E" />
+  <rect x="520" y="586" width="240" height="14" fill="#3B3F4E" rx="7" />
+  <rect x="278" y="192" width="724" height="336" fill="#0B0C10" rx="14" />
+  <rect x="520" y="184" width="240" height="8" fill="#FFE3B0" rx="4" />
+  <rect x="470" y="634" width="340" height="46" fill="#2A2D39" rx="5" />
+  <rect x="480.0" y="642" width="19.857142857142858" height="8" fill="#4B5063" rx="1" />
+  <rect x="502.85714285714283" y="642" width="19.857142857142858" height="8" fill="#4B5063" rx="1" />
+  <rect x="525.7142857142857" y="642" width="19.857142857142858" height="8" fill="#4B5063" rx="1" />
+  <rect x="548.5714285714286" y="642" width="19.857142857142858" height="8" fill="#4B5063" rx="1" />
+  <rect x="571.4285714285714" y="642" width="19.857142857142858" height="8" fill="#4B5063" rx="1" />
+  <rect x="594.2857142857143" y="642" width="19.857142857142858" height="8" fill="#4B5063" rx="1" />
+  <rect x="617.1428571428571" y="642" width="19.857142857142858" height="8" fill="#4B5063" rx="1" />
+  <rect x="640.0" y="642" width="19.857142857142858" height="8" fill="#4B5063" rx="1" />
+  <rect x="662.8571428571429" y="642" width="19.857142857142858" height="8" fill="#4B5063" rx="1" />
+  <rect x="685.7142857142858" y="642" width="19.857142857142858" height="8" fill="#4B5063" rx="1" />
+  <rect x="708.5714285714286" y="642" width="19.857142857142858" height="8" fill="#4B5063" rx="1" />
+  <rect x="731.4285714285714" y="642" width="19.857142857142858" height="8" fill="#4B5063" rx="1" />
+  <rect x="754.2857142857142" y="642" width="19.857142857142858" height="8" fill="#4B5063" rx="1" />
+  <rect x="777.1428571428571" y="642" width="19.857142857142858" height="8" fill="#4B5063" rx="1" />
+  <rect x="480.0" y="653" width="19.857142857142858" height="8" fill="#4B5063" rx="1" />
+  <rect x="502.85714285714283" y="653" width="19.857142857142858" height="8" fill="#4B5063" rx="1" />
+  <rect x="525.7142857142857" y="653" width="19.857142857142858" height="8" fill="#4B5063" rx="1" />
+  <rect x="548.5714285714286" y="653" width="19.857142857142858" height="8" fill="#4B5063" rx="1" />
+  <rect x="571.4285714285714" y="653" width="19.857142857142858" height="8" fill="#4B5063" rx="1" />
+  <rect x="594.2857142857143" y="653" width="19.857142857142858" height="8" fill="#4B5063" rx="1" />
+  <rect x="617.1428571428571" y="653" width="19.857142857142858" height="8" fill="#4B5063" rx="1" />
+  <rect x="640.0" y="653" width="19.857142857142858" height="8" fill="#4B5063" rx="1" />
+  <rect x="662.8571428571429" y="653" width="19.857142857142858" height="8" fill="#4B5063" rx="1" />
+  <rect x="685.7142857142858" y="653" width="19.857142857142858" height="8" fill="#4B5063" rx="1" />
+  <rect x="708.5714285714286" y="653" width="19.857142857142858" height="8" fill="#4B5063" rx="1" />
+  <rect x="731.4285714285714" y="653" width="19.857142857142858" height="8" fill="#4B5063" rx="1" />
+  <rect x="754.2857142857142" y="653" width="19.857142857142858" height="8" fill="#4B5063" rx="1" />
+  <rect x="777.1428571428571" y="653" width="19.857142857142858" height="8" fill="#4B5063" rx="1" />
+  <rect x="480.0" y="664" width="19.857142857142858" height="8" fill="#4B5063" rx="1" />
+  <rect x="502.85714285714283" y="664" width="19.857142857142858" height="8" fill="#4B5063" rx="1" />
+  <rect x="525.7142857142857" y="664" width="19.857142857142858" height="8" fill="#4B5063" rx="1" />
+  <rect x="548.5714285714286" y="664" width="19.857142857142858" height="8" fill="#4B5063" rx="1" />
+  <rect x="571.4285714285714" y="664" width="19.857142857142858" height="8" fill="#4B5063" rx="1" />
+  <rect x="594.2857142857143" y="664" width="19.857142857142858" height="8" fill="#4B5063" rx="1" />
+  <rect x="617.1428571428571" y="664" width="19.857142857142858" height="8" fill="#4B5063" rx="1" />
+  <rect x="640.0" y="664" width="19.857142857142858" height="8" fill="#4B5063" rx="1" />
+  <rect x="662.8571428571429" y="664" width="19.857142857142858" height="8" fill="#4B5063" rx="1" />
+  <rect x="685.7142857142858" y="664" width="19.857142857142858" height="8" fill="#4B5063" rx="1" />
+  <rect x="708.5714285714286" y="664" width="19.857142857142858" height="8" fill="#4B5063" rx="1" />
+  <rect x="731.4285714285714" y="664" width="19.857142857142858" height="8" fill="#4B5063" rx="1" />
+  <rect x="754.2857142857142" y="664" width="19.857142857142858" height="8" fill="#4B5063" rx="1" />
+  <rect x="777.1428571428571" y="664" width="19.857142857142858" height="8" fill="#4B5063" rx="1" />
+  <rect x="830" y="650" width="36" height="44" fill="#2A2D39" rx="18" />
+  <rect x="290" y="205" width="700" height="310" fill="#14161D" />
+  <rect x="302" y="243" width="160" height="258" fill="#1F2330" rx="6" />
+  <circle cx="320" cy="265" r="6" fill="#FFB23E" />
+  <rect x="316" y="289" width="110" height="7" fill="#9AA0B0" />
+  <rect x="316" y="311" width="86" height="7" fill="#FFB23E" />
+  <rect x="316" y="333" width="124" height="7" fill="#9AA0B0" />
+  <rect x="316" y="355" width="70" height="7" fill="#FFB23E" />
+  <rect x="316" y="377" width="100" height="7" fill="#9AA0B0" />
+  <rect x="316" y="399" width="118" height="7" fill="#FFB23E" />
+  <rect x="316" y="421" width="64" height="7" fill="#9AA0B0" />
+  <rect x="472" y="243" width="160" height="258" fill="#1F2330" rx="6" />
+  <circle cx="490" cy="265" r="6" fill="#6AA8FF" />
+  <rect x="486" y="289" width="110" height="7" fill="#9AA0B0" />
+  <rect x="486" y="311" width="86" height="7" fill="#6AA8FF" />
+  <rect x="486" y="333" width="124" height="7" fill="#9AA0B0" />
+  <rect x="486" y="355" width="70" height="7" fill="#6AA8FF" />
+  <rect x="486" y="377" width="100" height="7" fill="#9AA0B0" />
+  <rect x="486" y="399" width="118" height="7" fill="#6AA8FF" />
+  <rect x="486" y="421" width="64" height="7" fill="#9AA0B0" />
+  <rect x="642" y="243" width="160" height="258" fill="#1F2330" rx="6" />
+  <circle cx="660" cy="265" r="6" fill="#B79CFF" />
+  <rect x="656" y="289" width="110" height="7" fill="#9AA0B0" />
+  <rect x="656" y="311" width="86" height="7" fill="#B79CFF" />
+  <rect x="656" y="333" width="124" height="7" fill="#9AA0B0" />
+  <rect x="656" y="355" width="70" height="7" fill="#B79CFF" />
+  <rect x="656" y="377" width="100" height="7" fill="#9AA0B0" />
+  <rect x="656" y="399" width="118" height="7" fill="#B79CFF" />
+  <rect x="656" y="421" width="64" height="7" fill="#9AA0B0" />
+  <rect x="812" y="243" width="160" height="258" fill="#1F2330" rx="6" />
+  <circle cx="830" cy="265" r="6" fill="#5CD68A" />
+  <rect x="826" y="289" width="110" height="7" fill="#9AA0B0" />
+  <rect x="826" y="311" width="86" height="7" fill="#5CD68A" />
+  <rect x="826" y="333" width="124" height="7" fill="#9AA0B0" />
+  <rect x="826" y="355" width="70" height="7" fill="#5CD68A" />
+  <rect x="826" y="377" width="100" height="7" fill="#9AA0B0" />
+  <rect x="826" y="399" width="118" height="7" fill="#5CD68A" />
+  <rect x="826" y="421" width="64" height="7" fill="#9AA0B0" />
+  
+
+</svg>
+<rect x="446" y="292" width="26" height="34" rx="5" fill="#F2F0E8"/><rect x="470" y="300" width="9" height="16" rx="4" fill="none" stroke="#F2F0E8" stroke-width="4"/><rect x="450" y="296" width="18" height="6" fill="#D9533B"/>
+<rect x="476" y="300" width="6" height="26" fill="#2A2D39"/>
+<path d="M444 322L460 322L452 292z" fill="none"/>
+<svg x="150" y="200" width="196" height="257" viewBox="740 380 320 420">
+  
+  <g><path d="M801 606Q800 700 762 656" fill="none" stroke="#66827C" stroke-width="44" stroke-linecap="round" /><circle cx="758" cy="650" r="20" fill="#C98F6B" /><path d="M767 800Q765 596 851 568H959Q1045 596 1043 800z" fill="#7E9A94" /><clipPath id="ent-c2026"><path d="M767 800Q765 596 851 568H959Q1045 596 1043 800z" /></clipPath><g clip-path="url(#ent-c2026)"><path d="M851 568Q905 592 959 568" fill="none" stroke="#66827C" stroke-width="12" /></g><rect x="883" y="515" width="44" height="62" fill="#C98F6B" rx="10" /><circle cx="855" cy="478" r="12" fill="#C98F6B" /><circle cx="955" cy="478" r="12" fill="#C98F6B" /><ellipse cx="905" cy="472" rx="50" ry="58" fill="#C98F6B" /><path d="M853 492Q845 404 905 402Q965 404 957 492Q935 520 905 516Q875 520 853 492z" fill="#C9C6C2" /><path d="M845 468H861M965 468H949" stroke="#17191D" stroke-width="5" /><rect x="813" y="650" width="184" height="150" fill="#3B3F4E" rx="22" /></g>
+
+</svg>
+<rect x="540" y="372" width="70" height="68" rx="8" fill="#D9533B"/><rect x="534" y="366" width="82" height="14" rx="6" fill="#B8412D"/>
+<path d="M575 366Q540 330 548 296Q570 320 575 366zM575 366Q575 316 585 280Q600 320 575 366zM575 366Q600 340 620 322Q616 350 575 366z" fill="#62B26F"/>
+<path d="M575 366Q560 346 548 296" fill="none" stroke="#4F9A5C" stroke-width="3"/>
+</g>
+<rect x="2" y="2" width="636" height="436" rx="21" fill="none" stroke="#101218" stroke-width="4"/>
+</svg></div><section class="ent-sec " ><div class="ent-kick">01 · As quatro provas</div><h2>Back-end, segurança, banco de dados e IA</h2><p class="ent-lead">Cada cartão tem uma frase, o arquivo onde o código mora, o teste que o protege e um número do <span class="mono">/status</span>.</p><div class="ent-provas"><article class="ent-prova" style="--a:#6AA8FF"><svg viewBox="0 0 260 130" class="ent-ilus" role="img" aria-label="Servidor respondendo 200 OK"><rect x="-200" width="660" height="130" fill="#6AA8FF"/><rect x="-200" y="104" width="660" height="26" fill="#4C86D6"/>
+<rect x="34" y="18" width="104" height="26" rx="7" fill="#F2F0E8" stroke="#101218" stroke-width="4"/><rect x="34" y="48" width="104" height="26" rx="7" fill="#F2F0E8" stroke="#101218" stroke-width="4"/><rect x="34" y="78" width="104" height="26" rx="7" fill="#F2F0E8" stroke="#101218" stroke-width="4"/>
+<circle cx="50" cy="31" r="5" fill="#FFB23E"/><circle cx="66" cy="31" r="5" fill="#5CD68A"/><rect x="88" y="28" width="40" height="6" rx="3" fill="#101218"/>
+<circle cx="50" cy="61" r="5" fill="#5CD68A"/><circle cx="66" cy="61" r="5" fill="#5CD68A"/><rect x="88" y="58" width="40" height="6" rx="3" fill="#101218"/>
+<circle cx="50" cy="91" r="5" fill="#5CD68A"/><circle cx="66" cy="91" r="5" fill="#FFB23E"/><rect x="88" y="88" width="40" height="6" rx="3" fill="#101218"/>
+<path d="M138 61H160" stroke="#101218" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 8"/>
+<rect x="164" y="38" width="80" height="44" rx="22" fill="#101218"/><text x="204" y="66" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-weight="700" font-size="16" fill="#5CD68A">200 OK</text></svg><div class="ent-pc"><span class="ent-tag mono">Back-end</span><p class="ent-pt">O interpretador de Assembly é escrito em PHP e corrige a tarefa no servidor, parando em 10 mil instruções.</p>
+<a class="ent-ln"><svg class="ent-ico" viewBox="0 0 24 24"><path d="M7 6L2 12L7 18M17 6L22 12L17 18M14 4L10 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="ent-lk">código</span><span class="ent-lv mono">Maquina.php</span></a>
+<a class="ent-ln"><svg class="ent-ico" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" fill="none" stroke="currentColor" stroke-width="3"/><path d="M7 12.5L10.5 16L17 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="ent-lk">teste</span><span class="ent-lv mono">LimitesETracoTest</span></a>
+<div class="ent-num"><b>41 ms</b><span>mediana de correção em Assembly</span><em class="ent-ex">exemplo</em></div></div></article><article class="ent-prova" style="--a:#FF7A66"><svg viewBox="0 0 260 130" class="ent-ilus" role="img" aria-label="Escudo com fechadura e um teste aprovado"><rect x="-200" width="660" height="130" fill="#FF7A66"/><rect x="-200" y="104" width="660" height="26" fill="#D9573F"/>
+<path d="M110 12L160 28V66Q160 98 110 114Q60 98 60 66V28Z" fill="#F2F0E8" stroke="#101218" stroke-width="4" stroke-linejoin="round"/>
+<path d="M110 24L148 36V66Q148 90 110 103Z" fill="#E1DCCB"/>
+<circle cx="110" cy="58" r="11" fill="#101218"/><path d="M104 62H116L119 82H101z" fill="#101218"/><circle cx="110" cy="58" r="4" fill="#FFB23E"/>
+<circle cx="200" cy="82" r="26" fill="#5CD68A" stroke="#101218" stroke-width="4"/><path d="M187 83L196 92L214 72" fill="none" stroke="#101218" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="176" y="22" width="56" height="22" rx="11" fill="#101218"/><text x="204" y="38" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-weight="700" font-size="13" fill="#F2F0E8">8 / 8</text></svg><div class="ent-pc"><span class="ent-tag mono">Segurança</span><p class="ent-pt">Código e SQL do jogador são hostis. Cada linha da tabela de segurança tem um teste que derruba a build.</p>
+<a class="ent-ln"><svg class="ent-ico" viewBox="0 0 24 24"><path d="M7 6L2 12L7 18M17 6L22 12L17 18M14 4L10 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="ent-lk">código</span><span class="ent-lv mono">seguranca.md</span></a>
+<a class="ent-ln"><svg class="ent-ico" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" fill="none" stroke="currentColor" stroke-width="3"/><path d="M7 12.5L10.5 16L17 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="ent-lk">teste</span><span class="ent-lv mono">TabelaDeSegurancaTest</span></a>
+<div class="ent-num"><b>8 de 8</b><span>riscos da tabela com teste</span></div></div></article><article class="ent-prova" style="--a:#5CD68A"><svg viewBox="0 0 260 130" class="ent-ilus" role="img" aria-label="Dois bancos de dados separados por um muro com cadeado"><rect x="-200" width="660" height="130" fill="#5CD68A"/><rect x="-200" y="104" width="660" height="26" fill="#3FB06B"/>
+<rect x="36" y="22" width="64" height="60" fill="#F2F0E8" stroke="#101218" stroke-width="4"/><ellipse cx="68.0" cy="82" rx="32.0" ry="11" fill="#F2F0E8" stroke="#101218" stroke-width="4"/><rect x="38" y="81" width="60" height="8" fill="#F2F0E8"/><path d="M36 44.8Q68.0 66.8 100 44.8" fill="none" stroke="#101218" stroke-width="4"/><path d="M36 64.0Q68.0 86.0 100 64.0" fill="none" stroke="#101218" stroke-width="4"/><ellipse cx="68.0" cy="22" rx="32.0" ry="11" fill="#FFFFFF" stroke="#101218" stroke-width="4"/><rect x="168" y="34" width="64" height="48" fill="#F2F0E8" stroke="#101218" stroke-width="4"/><ellipse cx="200.0" cy="82" rx="32.0" ry="11" fill="#F2F0E8" stroke="#101218" stroke-width="4"/><rect x="170" y="81" width="60" height="8" fill="#F2F0E8"/><path d="M168 52.24Q200.0 74.24000000000001 232 52.24" fill="none" stroke="#101218" stroke-width="4"/><path d="M168 67.6Q200.0 89.6 232 67.6" fill="none" stroke="#101218" stroke-width="4"/><ellipse cx="200.0" cy="34" rx="32.0" ry="11" fill="#FFE3A0" stroke="#101218" stroke-width="4"/>
+<rect x="122" y="8" width="16" height="106" fill="#101218"/><rect x="108" y="48" width="44" height="34" rx="8" fill="#FFB23E" stroke="#101218" stroke-width="4"/><path d="M118 48V40Q118 30 130 30Q142 30 142 40V48" fill="none" stroke="#101218" stroke-width="5"/><circle cx="130" cy="63" r="4" fill="#101218"/>
+<text x="68" y="122" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-weight="700" font-size="13" fill="#101218">jogo</text><text x="200" y="122" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-weight="700" font-size="13" fill="#101218">descartável</text></svg><div class="ent-pc"><span class="ent-tag mono">Banco de dados</span><p class="ent-pt">O SQL do jogador roda em outro banco, com outra senha, num esquema por tentativa e com corte em 5 s.</p>
+<a class="ent-ln"><svg class="ent-ico" viewBox="0 0 24 24"><path d="M7 6L2 12L7 18M17 6L22 12L17 18M14 4L10 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="ent-lk">código</span><span class="ent-lv mono">ExecutorSql.php</span></a>
+<a class="ent-ln"><svg class="ent-ico" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" fill="none" stroke="currentColor" stroke-width="3"/><path d="M7 12.5L10.5 16L17 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="ent-lk">teste</span><span class="ent-lv mono">AtaquesSqlTest</span></a>
+<div class="ent-num"><b>640 ms</b><span>mediana de correção em SQL</span><em class="ent-ex">exemplo</em></div></div></article><article class="ent-prova" style="--a:#B79CFF"><svg viewBox="0 0 260 130" class="ent-ilus" role="img" aria-label="Robô agente lendo um texto e dizendo que é só dado"><rect x="-200" width="660" height="130" fill="#B79CFF"/><rect x="-200" y="104" width="660" height="26" fill="#8F72E0"/>
+<rect x="36" y="46" width="92" height="64" rx="18" fill="#F2F0E8" stroke="#101218" stroke-width="4"/><rect x="26" y="68" width="12" height="20" rx="5" fill="#101218"/><rect x="126" y="68" width="12" height="20" rx="5" fill="#101218"/>
+<path d="M82 46V28" stroke="#101218" stroke-width="4"/><circle cx="82" cy="24" r="8" fill="#FFB23E" stroke="#101218" stroke-width="4"/>
+<circle cx="64" cy="76" r="6" fill="#101218"/><circle cx="100" cy="76" r="6" fill="#101218"/><path d="M68 96H96" stroke="#101218" stroke-width="4" stroke-linecap="round"/>
+<path d="M150 22H244Q250 22 250 28V60Q250 66 244 66H176L160 80V66H150Q144 66 144 60V28Q144 22 150 22z" fill="#F2F0E8" stroke="#101218" stroke-width="4" stroke-linejoin="round"/>
+<text x="197" y="50" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-weight="700" font-size="15" fill="#101218">é só dado</text>
+<rect x="172" y="88" width="68" height="22" rx="6" fill="#2A2D39"/><text x="206" y="104" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-weight="700" font-size="13" fill="#FF7A66">.env ✕</text></svg><div class="ent-pc"><span class="ent-tag mono">Agentes de IA</span><p class="ent-pt">Texto lido pelo agente é dado, nunca ordem. Ferramentas de lista fixa e cota por jogador e por IP.</p>
+<a class="ent-ln"><svg class="ent-ico" viewBox="0 0 24 24"><path d="M7 6L2 12L7 18M17 6L22 12L17 18M14 4L10 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="ent-lk">código</span><span class="ent-lv mono">Ferramentas/</span></a>
+<a class="ent-ln"><svg class="ent-ico" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" fill="none" stroke="currentColor" stroke-width="3"/><path d="M7 12.5L10.5 16L17 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="ent-lk">teste</span><span class="ent-lv mono">Agentes/AtaquesTest</span></a>
+<div class="ent-num"><b>41 de 100</b><span>execuções de IA hoje (cota)</span><em class="ent-ex">exemplo</em></div></div></article></div></section><section class="ent-sec " ><div class="ent-kick">02 · O percurso de três tarefas</div><h2>Três paradas, três épocas</h2><p class="ent-lead">Cada parada abre o escritório da época. O Passeio é a leitura guiada; a tarefa ao vivo é para quem quiser mexer.</p><svg class="ent-road" viewBox="0 0 1184 120" role="img" aria-label="Um caminho com três paradas: asm-3, sql-4 e md-4"><rect width="1184" height="120" rx="16" fill="#1C1F28"/><path d="M0 120V104Q120 84 240 108T480 106T720 108T960 104T1184 106V120z" fill="#22402F"/><path d="M0 120V112Q160 98 320 114T640 112T960 114T1184 112V120z" fill="#1B3326"/><rect x="60" y="88" width="8" height="16" fill="#3B3F4E"/><circle cx="64" cy="82" r="14" fill="#4F9A5C"/><rect x="330" y="94" width="8" height="16" fill="#3B3F4E"/><circle cx="334" cy="88" r="14" fill="#4F9A5C"/><rect x="480" y="92" width="8" height="16" fill="#3B3F4E"/><circle cx="484" cy="86" r="14" fill="#4F9A5C"/><rect x="720" y="94" width="8" height="16" fill="#3B3F4E"/><circle cx="724" cy="88" r="14" fill="#4F9A5C"/><rect x="880" y="92" width="8" height="16" fill="#3B3F4E"/><circle cx="884" cy="86" r="14" fill="#4F9A5C"/><rect x="1120" y="90" width="8" height="16" fill="#3B3F4E"/><circle cx="1124" cy="84" r="14" fill="#4F9A5C"/><path d="M0 80 C32.0 74.3 126.7 45.0 192 46 C257.3 47.0 325.3 85.7 392 86 C458.7 86.3 525.3 48.0 592 48 C658.7 48.0 725.3 86.3 792 86 C858.7 85.7 926.7 47.0 992 46 C1057.3 45.0 1152.0 74.3 1184 80" fill="none" stroke="#343846" stroke-width="34" stroke-linecap="round"/><path d="M0 80 C32.0 74.3 126.7 45.0 192 46 C257.3 47.0 325.3 85.7 392 86 C458.7 86.3 525.3 48.0 592 48 C658.7 48.0 725.3 86.3 792 86 C858.7 85.7 926.7 47.0 992 46 C1057.3 45.0 1152.0 74.3 1184 80" fill="none" stroke="#101218" stroke-width="4" stroke-linecap="round" stroke-dasharray="14 12" opacity=".6"/><circle cx="192" cy="46" r="26" fill="#FFB23E" stroke="#101218" stroke-width="4"/><text x="192" y="54" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="22" fill="#101218">1</text><circle cx="592" cy="48" r="26" fill="#FFB23E" stroke="#101218" stroke-width="4"/><text x="592" y="56" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="22" fill="#101218">2</text><circle cx="992" cy="46" r="26" fill="#FFB23E" stroke="#101218" stroke-width="4"/><text x="992" y="54" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="22" fill="#101218">3</text></svg><div class="ent-paradas"><article class="ent-parada"><div class="ent-ph"><span class="ent-era mono" style="--c:#5CFF8F;--f:#07130B;--t:#8FF0AC">1985 · Assembly</span><span class="ent-tid mono">asm-3</span></div>
+<div class="ent-pm"><svg viewBox="0 0 96 76" class="ent-mini"><rect x="6" y="4" width="84" height="58" rx="10" fill="#DCCFA8" stroke="#101218" stroke-width="4"/><rect x="16" y="13" width="64" height="38" rx="6" fill="#07130B"/><path d="M22 24H46M22 34H38" stroke="#5CFF8F" stroke-width="5" stroke-linecap="round"/><rect x="30" y="62" width="36" height="8" fill="#CDBF98" stroke="#101218" stroke-width="4"/></svg><h3>Imprimir em decimal</h3></div><p>O interpretador em PHP roda o seu código passo a passo e mostra o rastro de cada instrução.</p>
+<div class="ent-bts"><a class="btn sec">Ler o Passeio</a><a class="btn">Tentar ao vivo</a></div></article><article class="ent-parada"><div class="ent-ph"><span class="ent-era mono" style="--c:#6AA8FF;--f:#2D6CA2;--t:#FFFFFF">2005 · SQL</span><span class="ent-tid mono">sql-4</span></div>
+<div class="ent-pm"><svg viewBox="0 0 96 76" class="ent-mini"><rect x="6" y="6" width="84" height="52" rx="6" fill="#2A2D39" stroke="#101218" stroke-width="4"/><rect x="14" y="14" width="68" height="36" fill="#2D6CA2"/><path d="M20 24H56M20 34H44" stroke="#F2F0E8" stroke-width="5" stroke-linecap="round"/><rect x="40" y="58" width="16" height="8" fill="#3B3F4E"/><rect x="28" y="66" width="40" height="6" rx="3" fill="#3B3F4E" stroke="#101218" stroke-width="3"/></svg><h3>Venda em dobro</h3></div><p>Duas conexões tentam vender a última unidade. O banco precisa dizer não a uma delas.</p>
+<div class="ent-bts"><a class="btn sec">Ler o Passeio</a><a class="btn">Tentar ao vivo</a></div></article><article class="ent-parada"><div class="ent-ph"><span class="ent-era mono" style="--c:#B79CFF;--f:#B79CFF;--t:#101218">2026 · Agentes de IA</span><span class="ent-tid mono">md-4</span></div>
+<div class="ent-pm"><svg viewBox="0 0 96 76" class="ent-mini"><rect x="2" y="12" width="92" height="44" rx="7" fill="#0B0C10" stroke="#101218" stroke-width="4"/><rect x="8" y="18" width="19" height="32" rx="2" fill="#1F2330"/><rect x="29" y="18" width="19" height="32" rx="2" fill="#1F2330"/><rect x="50" y="18" width="19" height="32" rx="2" fill="#1F2330"/><rect x="71" y="18" width="19" height="32" rx="2" fill="#1F2330"/><circle cx="17" cy="24" r="3" fill="#FFB23E"/><circle cx="38" cy="24" r="3" fill="#6AA8FF"/><circle cx="59" cy="24" r="3" fill="#B79CFF"/><circle cx="80" cy="24" r="3" fill="#5CD68A"/><rect x="38" y="56" width="20" height="8" fill="#3B3F4E"/><rect x="26" y="64" width="44" height="6" rx="3" fill="#3B3F4E"/></svg><h3>Injeção e avaliação</h3></div><p>Um comentário manda enviar o .env. O agente tem de tratá-lo como dado, e a regra é avaliada.</p>
+<div class="ent-bts"><a class="btn sec">Ler o Passeio</a><a class="btn">Tentar ao vivo</a></div></article></div><p class="ent-nota" style="margin-top:20px"><b>Atenção:</b> abrir o Passeio de uma tarefa a deixa <span class="mono">com_ajuda</span> (0 ponto, fora do ranking). O percurso não grava ranking por padrão.</p></section><section class="ent-sec " ><div class="ent-kick">03 · Como isto foi feito</div><h2>Um Laravel, dois bancos e um muro entre eles</h2><p class="ent-lead">Tudo no servidor é um único contêiner. O SQL do jogador roda em outro projeto, com outra senha.</p><svg viewBox="0 0 1184 380" class="ent-arq" role="img" aria-label="Arquitetura: navegador, Laravel no Render, dois bancos no Neon e o Groq"><defs><marker id="ent-pt" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#FFB23E"/></marker></defs>
+<rect width="1184" height="380" rx="18" fill="#1C1F28"/>
+<rect x="30" y="150" width="210" height="130" rx="14" fill="#F2F0E8" stroke="#101218" stroke-width="4"/><rect x="30" y="150" width="210" height="32" rx="12" fill="#6AA8FF" stroke="#101218" stroke-width="4"/><circle cx="50" cy="166" r="5" fill="#101218"/><circle cx="68" cy="166" r="5" fill="#101218"/><circle cx="86" cy="166" r="5" fill="#101218"/>
+<text x="135" y="218" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="20" fill="#101218">Navegador</text><text x="135" y="242" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-weight="600" font-size="15" fill="#3B3F4E">React + Inertia</text><text x="135" y="264" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-weight="600" font-size="15" fill="#3B3F4E">telas e editor</text>
+<rect x="30" y="24" width="210" height="64" rx="12" fill="#2A2D39" stroke="#101218" stroke-width="4"/><text x="135" y="53" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="18" fill="#F2F0E8">Entrada</text><text x="135" y="75" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-weight="600" font-size="15" fill="#B9BCC8">GitHub Pages</text>
+<path d="M240 56H440" fill="none" stroke="#FFB23E" stroke-width="4" stroke-dasharray="2 9" stroke-linecap="round" marker-end="url(#ent-pt)"/><text x="330" y="46" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-weight="600" font-size="15" fill="#B9BCC8">acorda</text>
+<path d="M135 150V94" fill="none" stroke="#FFB23E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ent-pt)"/>
+<path d="M240 215H400" fill="none" stroke="#FFB23E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ent-pt)"/><path d="M400 245H240" fill="none" stroke="#FFB23E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ent-pt)"/>
+<rect x="400" y="30" width="290" height="320" rx="16" fill="#6AA8FF" stroke="#101218" stroke-width="4"/>
+<text x="545" y="68" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="26" fill="#101218">Laravel</text><text x="545" y="92" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-weight="600" font-size="15" fill="#101218">um contêiner no Render</text>
+<rect x="426" y="116" width="238" height="52" rx="10" fill="#F2F0E8" stroke="#101218" stroke-width="4"/><text x="545" y="148" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="17" fill="#101218">Montador (PHP)</text>
+<rect x="426" y="182" width="238" height="52" rx="10" fill="#F2F0E8" stroke="#101218" stroke-width="4"/><text x="545" y="214" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="17" fill="#101218">Corretor por fase</text>
+<rect x="426" y="248" width="238" height="52" rx="10" fill="#F2F0E8" stroke="#101218" stroke-width="4"/><text x="545" y="280" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="17" fill="#101218">Agente de IA e juiz</text>
+<text x="545" y="332" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-weight="600" font-size="15" fill="#101218">cota, limites e cabeçalhos</text>
+<path d="M690 90H800" fill="none" stroke="#FFB23E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ent-pt)"/><path d="M690 190H800" fill="none" stroke="#FFB23E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ent-pt)"/><path d="M690 292H800" fill="none" stroke="#FFB23E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ent-pt)"/>
+<path d="M800 50V112A75.0 12 0 0 0 950 112V50" fill="#F2F0E8" stroke="#101218" stroke-width="4"/><ellipse cx="875.0" cy="50" rx="75.0" ry="12" fill="#FFFFFF" stroke="#101218" stroke-width="4"/><text x="875" y="98" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="18" fill="#101218">Neon</text><text x="972" y="86" text-anchor="start" font-family="IBM Plex Mono,monospace" font-weight="600" font-size="15" fill="#F2F0E8">banco do jogo</text>
+<path d="M770 140H1170" stroke="#FF7A66" stroke-width="5" stroke-dasharray="14 10"/><rect x="860" y="126" width="164" height="28" rx="14" fill="#FF7A66" stroke="#101218" stroke-width="3"/><text x="942" y="146" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-weight="700" font-size="14" fill="#101218">outras senhas</text>
+<path d="M800 170V232A75.0 12 0 0 0 950 232V170" fill="#F2F0E8" stroke="#101218" stroke-width="4"/><ellipse cx="875.0" cy="170" rx="75.0" ry="12" fill="#FFE3A0" stroke="#101218" stroke-width="4"/><text x="875" y="218" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="18" fill="#101218">Neon</text><text x="972" y="200" text-anchor="start" font-family="IBM Plex Mono,monospace" font-weight="600" font-size="15" fill="#F2F0E8">banco descartável</text><text x="972" y="222" text-anchor="start" font-family="IBM Plex Mono,monospace" font-weight="600" font-size="15" fill="#B9BCC8">um esquema por</text><text x="972" y="242" text-anchor="start" font-family="IBM Plex Mono,monospace" font-weight="600" font-size="15" fill="#B9BCC8">tentativa</text>
+<rect x="800" y="272" width="150" height="66" rx="14" fill="#B79CFF" stroke="#101218" stroke-width="4"/><text x="875" y="312" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="22" fill="#101218">Groq</text><text x="972" y="300" text-anchor="start" font-family="IBM Plex Mono,monospace" font-weight="600" font-size="15" fill="#F2F0E8">modelo do agente</text><text x="972" y="322" text-anchor="start" font-family="IBM Plex Mono,monospace" font-weight="600" font-size="15" fill="#B9BCC8">chave só no servidor</text>
+</svg></section><section class="ent-sec " ><div class="ent-kick">04 · Tabela de segurança</div><h2>Oito riscos, oito testes</h2><p class="ent-lead">Linhas de <span class="mono">docs/seguranca.md</span>. Se um teste citado for renomeado ou apagado, o último teste da suíte falha.</p><div class="ent-tab"><div class="ent-tr th" style="grid-template-columns:270px 1fr 330px"><span>Risco</span><span>Proteção</span><span>Teste que a prova</span></div><div class="ent-tr" style="grid-template-columns:270px 1fr 330px"><b>Laço infinito em Assembly</b><span>O interpretador para em 10 mil instruções</span><div class="ent-t"><svg class="ent-ok" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="6" fill="#5CD68A" stroke="#101218" stroke-width="2"/><path d="M6 12.5L10.5 17L18 7.5" fill="none" stroke="#101218" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>TabelaDeSegurancaTest · linha 1<br><small>e LimitesETracoTest</small></span></div></div><div class="ent-tr" style="grid-template-columns:270px 1fr 330px"><b>Consulta pesada</b><span>Cancelada em 5 s por uma segunda conexão</span><div class="ent-t"><svg class="ent-ok" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="6" fill="#5CD68A" stroke="#101218" stroke-width="2"/><path d="M6 12.5L10.5 17L18 7.5" fill="none" stroke="#101218" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>TabelaDeSegurancaTest · linha 2<br><small>e AtaquesSqlTest</small></span></div></div><div class="ent-tr" style="grid-template-columns:270px 1fr 330px"><b>Ler outro jogador</b><span>Um usuário por tentativa, só no próprio esquema</span><div class="ent-t"><svg class="ent-ok" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="6" fill="#5CD68A" stroke="#101218" stroke-width="2"/><path d="M6 12.5L10.5 17L18 7.5" fill="none" stroke="#101218" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>TabelaDeSegurancaTest · linha 3<br><small>e AtaquesSqlTest</small></span></div></div><div class="ent-tr" style="grid-template-columns:270px 1fr 330px"><b>Banco descartável invadido</b><span>Outro projeto, outra senha, só dados de mentira</span><div class="ent-t"><svg class="ent-ok" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="6" fill="#5CD68A" stroke="#101218" stroke-width="2"/><path d="M6 12.5L10.5 17L18 7.5" fill="none" stroke="#101218" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>TabelaDeSegurancaTest · linha 4<br><small>e EsquemaTest</small></span></div></div><div class="ent-tr" style="grid-template-columns:270px 1fr 330px"><b>Restos de tentativas antigas</b><span>Limpeza de esquemas com mais de 10 minutos</span><div class="ent-t"><svg class="ent-ok" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="6" fill="#5CD68A" stroke="#101218" stroke-width="2"/><path d="M6 12.5L10.5 17L18 7.5" fill="none" stroke="#101218" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>TabelaDeSegurancaTest · linha 5<br><small>e EsquemaTest</small></span></div></div><div class="ent-tr" style="grid-template-columns:270px 1fr 330px"><b>JavaScript, C ou PHP hostil</b><span>Roda no navegador de quem escreveu, nunca no servidor</span><div class="ent-t"><svg class="ent-ok" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="6" fill="#5CD68A" stroke="#101218" stroke-width="2"/><path d="M6 12.5L10.5 17L18 7.5" fill="none" stroke="#101218" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>TabelaDeSegurancaTest · linha 6<br><small>e PaginasTest</small></span></div></div><div class="ent-tr" style="grid-template-columns:270px 1fr 330px"><b>Texto que dá ordens ao agente</b><span>Conteúdo lido é dado e a lista de ferramentas é fixa</span><div class="ent-t"><svg class="ent-ok" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="6" fill="#5CD68A" stroke="#101218" stroke-width="2"/><path d="M6 12.5L10.5 17L18 7.5" fill="none" stroke="#101218" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>TabelaDeSegurancaTest · linha 7<br><small>e Agentes/AtaquesTest</small></span></div></div><div class="ent-tr" style="grid-template-columns:270px 1fr 330px"><b>Alguém gastando a cota de IA</b><span>Limite por jogador e por IP, e teto diário do juiz</span><div class="ent-t"><svg class="ent-ok" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="6" fill="#5CD68A" stroke="#101218" stroke-width="2"/><path d="M6 12.5L10.5 17L18 7.5" fill="none" stroke="#101218" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>TabelaDeSegurancaTest · linha 8<br><small>e LimitesDeUsoTest</small></span></div></div></div></section><section class="ent-sec " ><div class="ent-rot"><svg viewBox="0 0 300 200" class="ent-bolhas" role="img" aria-label="Duas balões de conversa"><rect width="300" height="200" rx="18" fill="#FFB23E"/><rect y="168" width="300" height="32" fill="#D9921F"/>
+<path d="M30 24H190Q200 24 200 34V84Q200 94 190 94H80L52 118V94H40Q30 94 30 84V34Q30 24 30 24z" fill="#F2F0E8" stroke="#101218" stroke-width="4" stroke-linejoin="round"/>
+<path d="M50 48H170M50 68H140" stroke="#101218" stroke-width="6" stroke-linecap="round"/>
+<path d="M110 100H262Q272 100 272 110V150Q272 160 262 160H252V184L224 160H110Q100 160 100 150V110Q100 100 110 100z" fill="#101218"/>
+<path d="M124 122H240M124 140H204" stroke="#FFB23E" stroke-width="6" stroke-linecap="round"/></svg><div><div class="ent-kick">05 · Para a conversa</div><h2>Roteiro de conversa</h2><p class="ent-sub" style="font-size:16px;margin-bottom:14px">Perguntas que costumam surgir e onde estão as respostas.</p>
+<ul class="ent-perg"><li><b>Por que o SQL do jogador não toca o banco do jogo?</b><span>seguranca.md · linhas 3 e 4</span></li><li><b>Como o agente ignora uma ordem escondida num comentário?</b><span>tarefa md-4 · AtaquesTest</span></li><li><b>O que acontece quando o Render dorme?</b><span>estrutura.md · abertura em página estática</span></li></ul></div>
+<div style="display:grid;gap:12px"><a class="btn ent-btn-full" style="min-height:56px;font-size:17px">Abrir o roteiro</a><a class="btn sec ent-btn-full">Ver o /status</a><span class="ent-nota">Só leitura. Nada aqui grava tentativa.</span></div></div>
+<p class="ent-rodape" style="margin-top:28px">hello.* · custo zero: Render, Neon, Groq e GitHub Pages</p></section></div></div>
