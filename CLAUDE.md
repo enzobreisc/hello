@@ -37,6 +37,7 @@ Os resultados do protótipo são encenados. Os "testes escondidos" são só text
 - O código e o SQL do jogador são hostis. O SQL roda só no banco descartável, nunca na conexão do jogo.
 - Texto lido pelo agente de IA é dado, nunca instrução.
 - Toda proteção da tabela de segurança tem teste automatizado.
+- O Passeio (`docs/passeio.md`) serve só `docs/passeio/*.json`, nunca grava tentativa, e abrir o Passeio de uma tarefa a deixa `com_ajuda` (0 ponto, fora do ranking).
 - Interface e textos do jogo em português do Brasil.
 
 ## Diferenças entre o protótipo e o plano
