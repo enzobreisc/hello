@@ -3,13 +3,12 @@
 namespace App\Jornada;
 
 use App\Contas\Jogador;
-use App\Correcao\Tentativa;
 use App\Jornada\Dialogos\ProgressoDoRoteiro;
 
 /**
  * Para onde "Continuar a jornada" leva: a primeira fase ativa que ainda tem tarefa por fazer. Antes dela, a cena que
- * abre a época (a abertura ou a ponte), se o jogador ainda não a viu e não começou a fase. Quem viu a abertura mas
- * ainda não mexeu em nenhuma tarefa volta para a escolha do modo: fechar a aba ali não pode pular a escolha.
+ * abre a época se o jogador ainda não a viu e não começou a fase: a ponte, ou, na primeira fase, o começo da entrada
+ * (introdução, escolha do modo e abertura, nessa ordem; quem ainda não viu a abertura recomeça pela introdução, que é curta).
  */
 class OndeContinuar
 {
@@ -33,11 +32,8 @@ class OndeContinuar
                 $comecouAFase = count($falta) < count($ids);
                 $cena = $anterior === null ? 'abertura' : $this->rota->roteiroDaViagem($anterior);
                 $destino = ! $comecouAFase && $cena !== null && ! in_array($cena, $cenas, true)
-                    ? ($anterior === null ? '/abertura' : "/viagem/{$anterior}")
+                    ? ($anterior === null ? '/introducao' : "/viagem/{$anterior}")
                     : "/fase/{$n}";
-                if ($destino === "/fase/{$n}" && $anterior === null && ! $this->mexeuEmAlgumaTarefa($jogador)) {
-                    $destino = '/modo';
-                }
                 break;
             }
             $anterior = $n;
@@ -48,11 +44,5 @@ class OndeContinuar
         $comecou = $feitas !== [] || $cenas !== [] || Progresso::where('jogador_id', $jogador->id)->exists();
 
         return ['comecou' => $comecou, 'destino' => $destino];
-    }
-
-    private function mexeuEmAlgumaTarefa(Jogador $jogador): bool
-    {
-        return Progresso::where('jogador_id', $jogador->id)->exists()
-            || Tentativa::where('jogador_id', $jogador->id)->exists();
     }
 }

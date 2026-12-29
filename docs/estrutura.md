@@ -135,7 +135,7 @@ Cinco serviços gratuitos sustentam o jogo, e nenhum deles pede cartão. Limites
 | Agente de IA | [Groq](https://klymentiev.com/blog/groq-api-free-tier) | 10 pedidos por minuto e 100 por dia, por modelo |
 | Página de entrada | GitHub Pages | Gratuito para repositório público |
 
-**Como esconder o minuto de espera:** quem abre o link cai na página de entrada, que nunca dorme. Ela chama o Laravel na mesma hora, mostra o menu e roda a abertura de 1984. Se o servidor ainda não respondeu, aparece um PC antigo ligando e contando a memória.
+**Como esconder o minuto de espera:** quem abre o link cai na página de entrada, que nunca dorme. Ela chama o Laravel na mesma hora, mostra o menu. Ao jogar, o fluxo é: **introdução** (`/introducao`, cena curta fora das telas de época, só no primeiro acesso) → **escolha do modo** (`/modo`, "Você já programou?") → **abertura** de 1984/1985 (`/abertura`) → `/fase/1`. A escolha "Nunca" leva ao Passeio, que não passa pela abertura. Quem já tem conta ou progresso pula a introdução e segue para o ponto atual (`OndeContinuar`). Se o servidor ainda não respondeu, aparece um PC antigo ligando e contando a memória.
 
 **Por que não usar o PostgreSQL do Render:** o gratuito expira 30 dias depois de criado. O do Neon não tem prazo.
 

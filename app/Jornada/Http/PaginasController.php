@@ -29,6 +29,23 @@ class PaginasController
         ]);
     }
 
+    /**
+     * A introdução é só do primeiro acesso: quem já tem conta, ou já começou a jogar, segue para o ponto atual da
+     * jornada. Visitante recém-criado e quem ainda não tem jogador veem a cena (ela não pede sessão).
+     */
+    public function introducao(Request $request, OndeContinuar $continuar): Response|RedirectResponse
+    {
+        $jogador = $request->user();
+        if ($jogador instanceof Jogador) {
+            $jornada = $continuar->de($jogador);
+            if (! $jogador->ehVisitante() || $jornada['comecou']) {
+                return redirect($jornada['destino']);
+            }
+        }
+
+        return Inertia::render('Introducao');
+    }
+
     public function abertura(Request $request, RepositorioDeRoteiros $roteiros, RotaDaJornada $rota): Response
     {
         return Inertia::render('Abertura', [

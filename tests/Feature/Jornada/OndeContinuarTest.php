@@ -31,17 +31,17 @@ describe('onde "Continuar a jornada" leva', function () {
         expect(jornadaNoInicio(null))->toBeNull();
     });
 
-    it('conta nova começa pela abertura, e o botão diz "Começar"', function () {
+    it('conta nova começa pela introdução, e o botão diz "Começar"', function () {
         $jogador = Jogador::create();
 
-        expect(jornadaNoInicio($jogador))->toBe(['comecou' => false, 'destino' => '/abertura']);
+        expect(jornadaNoInicio($jogador))->toBe(['comecou' => false, 'destino' => '/introducao']);
     });
 
-    it('quem viu a abertura e fechou a aba na escolha do modo volta para /modo', function () {
+    it('quem já viu a abertura (que vem depois da escolha do modo) vai para a fase 1, sem rever a entrada', function () {
         $jogador = Jogador::create();
         cenaVista($jogador, 'abertura');
 
-        expect(jornadaNoInicio($jogador))->toBe(['comecou' => true, 'destino' => '/modo']);
+        expect(jornadaNoInicio($jogador))->toBe(['comecou' => true, 'destino' => '/fase/1']);
     });
 
     it('quem já mexeu numa tarefa da fase 1 vai direto para ela', function () {
@@ -100,6 +100,6 @@ describe('depois da "Nova jornada"', function () {
         $this->actingAs($jogador)->post('/jornada/nova', ['confirmar' => true]);
         Tentativa::create(['jogador_id' => $jogador->id, 'tarefa' => 'asm-1', 'chave' => 'k1', 'codigo' => 'x']);
 
-        expect(jornadaNoInicio($jogador))->toBe(['comecou' => false, 'destino' => '/abertura']);
+        expect(jornadaNoInicio($jogador))->toBe(['comecou' => false, 'destino' => '/introducao']);
     });
 });

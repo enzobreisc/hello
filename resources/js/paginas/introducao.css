@@ -1,0 +1,41 @@
+/* Introdução: tela curta, fundo neutro (o da marca), centrada. Só a página Introducao usa este arquivo. */
+
+.introducao {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    padding: 32px 24px;
+    text-align: center;
+}
+
+.introducao-simbolo {
+    display: block;
+}
+
+main .introducao-marca {
+    margin: 0;
+    font-family: var(--fonte-codigo);
+    font-weight: 600;
+    font-size: clamp(56px, 12vw, 96px);
+    line-height: 1;
+    letter-spacing: -0.04em;
+}
+
+.introducao-marca span {
+    color: var(--destaque);
+}
+
+.introducao-frase {
+    margin: 0;
+    font-family: var(--fonte-codigo);
+    font-size: clamp(16px, 2.4vw, 20px);
+    color: var(--texto-suave, var(--texto));
+}
+
+.introducao-continuar {
+    margin-top: 12px;
+    min-width: 200px;
+}

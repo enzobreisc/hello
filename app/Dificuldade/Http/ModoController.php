@@ -6,6 +6,7 @@ use App\Contas\Jogador;
 use App\Dificuldade\CalculadoraDoEstado;
 use App\Dificuldade\Modo;
 use App\Jornada\CatalogoDeTarefas;
+use App\Jornada\OndeContinuar;
 use App\Jornada\RotaDaJornada;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -15,8 +16,8 @@ use Inertia\Response;
 
 class ModoController
 {
-    /** A tela de escolha, logo depois da abertura e antes da fase 1. */
-    public function mostrar(Request $request, RotaDaJornada $rota): Response
+    /** A tela de escolha, logo depois da introdução e antes da abertura. */
+    public function mostrar(Request $request, RotaDaJornada $rota, OndeContinuar $continuar): Response
     {
         $jogador = $request->user();
 
@@ -24,6 +25,8 @@ class ModoController
             'modos' => array_map(fn (Modo $m) => $m->cartao(), Modo::cases()),
             'atual' => ($jogador instanceof Jogador ? $jogador->modo : Modo::daTexto($request->session()->get('modo_escolhido')))->value,
             'primeiraFase' => $rota->primeira(),
+            // Para onde a escolha leva: a abertura de 1985 na primeira vez; quem já começou a jogar volta à fase.
+            'proximo' => $jogador instanceof Jogador && $continuar->de($jogador)['comecou'] ? '/fase/'.$rota->primeira() : '/abertura',
             // A pergunta "Você já programou?" é só da primeira vez: quem já guardou um modo vê os cartões direto.
             'jaEscolheu' => $request->session()->has('modo_escolhido') || ($jogador instanceof Jogador && $jogador->modo !== Modo::Normal),
         ]);

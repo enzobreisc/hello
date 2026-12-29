@@ -50,6 +50,8 @@ Route::get('/saude', fn () => response()->noContent()->withHeaders(['Cache-Contr
     ->name('saude');
 
 Route::get('/', [PaginasController::class, 'inicio'])->name('inicio');
+// A cena introdutória, antes da escolha do modo: fora das telas do jogo, sem sessão. Ordem: introdução, modo, abertura, fase 1.
+Route::get('/introducao', [PaginasController::class, 'introducao'])->name('introducao');
 Route::get('/abertura', [PaginasController::class, 'abertura'])->name('abertura');
 Route::get('/fase/{n}', [PaginasController::class, 'fase'])->whereNumber('n')->name('fase');
 Route::get('/viagem/{n}', [PaginasController::class, 'viagem'])->whereNumber('n')->name('viagem');
@@ -61,7 +63,7 @@ Route::get('/status', StatusController::class)->middleware('throttle:status')->n
 // Folha de especificações (ENZ-152): leitura aberta, sem sessão nem jogador. Mesmo limite por IP do /status.
 Route::get('/spec', SpecController::class)->middleware('throttle:status')->name('spec');
 
-// Escolha do modo de dificuldade: a tela logo depois da abertura e o seletor da fase. Quem ainda não entrou
+// Escolha do modo de dificuldade: a tela logo depois da introdução (antes da abertura) e o seletor da fase. Quem ainda não entrou
 // deixa a escolha na sessão (Visitante::entrar a aplica).
 Route::get('/modo', [ModoController::class, 'mostrar'])->name('modo');
 Route::post('/modo', [ModoController::class, 'atualizar'])->middleware('throttle:60,1')->name('modo.atualizar');

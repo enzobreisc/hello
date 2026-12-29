@@ -74,7 +74,7 @@ it('joga as seis fases: progresso, pontos, viagens e final, com o navegador fora
 
     foreach ([1, 2, 3, 4, 5, 6] as $fase) {
         // A viagem da fase anterior já foi vista (fim do laço): o jogo leva direto à fase.
-        $esperado = $fase === 1 ? '/abertura' : "/fase/{$fase}";
+        $esperado = $fase === 1 ? '/introducao' : "/fase/{$fase}";
         expect($this->get('/')->viewData('page')['props']['jornada']['destino'])->toBe($esperado);
 
         if (in_array($fase, [2, 3, 5], true)) {

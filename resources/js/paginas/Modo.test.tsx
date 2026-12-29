@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
@@ -122,7 +122,7 @@ describe("Tela de escolha do modo", () => {
             modo: "facil",
         });
         expect(f.mock.calls[0][0]).toBe("/modo");
-        expect(visit).toHaveBeenCalledWith("/fase/1");
+        expect(visit).toHaveBeenCalledWith("/abertura");
     });
 
     it("se o servidor falha, mostra o erro e não segue", async () => {
@@ -197,7 +197,7 @@ describe("Tela de escolha do modo", () => {
             expect(JSON.parse(String(f.mock.calls[0][1]?.body))).toEqual({
                 modo: "facil",
             });
-            expect(visit).toHaveBeenCalledWith("/fase/1");
+            expect(visit).toHaveBeenCalledWith("/abertura");
         });
 
         it('"Sim, bastante" grava o Normal e vai para a fase 1', async () => {
@@ -211,7 +211,7 @@ describe("Tela de escolha do modo", () => {
             expect(JSON.parse(String(f.mock.calls[0][1]?.body))).toEqual({
                 modo: "normal",
             });
-            expect(visit).toHaveBeenCalledWith("/fase/1");
+            expect(visit).toHaveBeenCalledWith("/abertura");
         });
 
         it("se o servidor falha, mostra o erro e fica na pergunta", async () => {
@@ -259,5 +259,33 @@ describe("Tela de escolha do modo", () => {
                 screen.queryByText("Você já programou?"),
             ).not.toBeInTheDocument();
         });
+    });
+});
+
+describe("Ordem da entrada: introdução → modo → abertura → fase", () => {
+    it("depois da escolha vai para a abertura, e para a fase se o servidor mandar (quem já começou)", async () => {
+        vi.spyOn(globalThis, "fetch").mockResolvedValue(
+            new Response(JSON.stringify({ modo: "normal" }), { status: 200 }),
+        );
+        const { unmount } = render(
+            <Modo modos={modos} atual="normal" primeiraFase={1} />,
+        );
+        await act(async () => fireEvent.click(screen.getByText("Sim, bastante.")));
+        await waitFor(() => expect(visit).toHaveBeenCalledWith("/abertura"));
+        unmount();
+        visit.mockReset();
+
+        render(
+            <Modo modos={modos} atual="normal" primeiraFase={1} proximo="/fase/1" />,
+        );
+        await act(async () => fireEvent.click(screen.getByText("Sim, bastante.")));
+        await waitFor(() => expect(visit).toHaveBeenCalledWith("/fase/1"));
+    });
+
+    it('"Nunca" leva ao Passeio, sem passar pela abertura', () => {
+        render(<Modo modos={modos} atual="normal" primeiraFase={1} />);
+        fireEvent.click(screen.getByText("Nunca. Quero só ver como é."));
+        expect(visit).toHaveBeenCalledWith("/passeio");
+        expect(visit).not.toHaveBeenCalledWith("/abertura");
     });
 });
