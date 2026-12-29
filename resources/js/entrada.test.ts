@@ -3,7 +3,6 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { acordar } from '../../entrada/acordar.js';
 import html from '../../entrada/index.html?raw';
 import workflowEntrada from '../../.github/workflows/entrada.yml?raw';
-import workflowPing from '../../.github/workflows/manter-acordado.yml?raw';
 
 afterEach(() => vi.useRealTimers());
 
@@ -50,11 +49,19 @@ describe('entrada estática: página e workflows', () => {
         expect(html).not.toMatch(/(?:src|href)="https?:\/\/(?!hello-mlfb\.onrender\.com|github\.com\/enzobreisc)/);
     });
 
-    it('o workflow de ping roda a cada 10 minutos em /saude, sem segredo', () => {
-        const y = workflowPing;
-        expect(y).toContain("cron: '*/10 * * * *'");
-        expect(y).toContain('https://hello-mlfb.onrender.com/saude');
-        expect(y).not.toContain('secrets.');
+    it('o servidor acorda quando a página abre, sem ping agendado', () => {
+        // O ping de 10 em 10 minutos (manter-acordado.yml) foi removido: gastava ~744 das 750 horas do Render
+        // para um jogo de portfólio. Quem acorda o servidor é a própria página de entrada, ao abrir.
+        expect(Object.keys(import.meta.glob('../../.github/workflows/manter-acordado.yml'))).toHaveLength(0);
+        expect(html).toContain('pingar(() => {});');
+    });
+
+    it('mostra o estado do servidor no menu e uma espera viva na abertura', () => {
+        expect(html).toMatch(/id="estado"[^>]*role="status"/);
+        expect(html).toContain('Servidor acordando');
+        expect(html).toContain('Servidor pronto');
+        expect(html).toContain('ACORDANDO O SERVIDOR');
+        expect(html).toContain('SERVIDOR ACORDADO');
     });
 
     it('o workflow do Pages publica só a pasta entrada/', () => {

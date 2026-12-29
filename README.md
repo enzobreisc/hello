@@ -170,14 +170,13 @@ Every protection has an automated test (`tests/Feature/Seguranca/TabelaDeSeguran
 ## Numbers
 
 - **Tests:** 1091 in PHP (Pest) and 852 in the front end (Vitest), plus `tsc`, Pint and Larastan in CI. Today's numbers come live from [/spec](https://hello-mlfb.onrender.com/spec).
-- **Wake-up:** about 25 s on the first visit after idle (Render free plan). A ping every 10 minutes helps but is no guarantee.
+- **Wake-up:** about 25 s on the first visit after idle (Render free plan). The entry page wakes the server as soon as it opens and plays an animation until it answers.
 - **Load:** a light read-only test with 5 connections: `/saude` served 200 of 200 requests at 8 req/s with p95 of 1.2 s and no failures; the full pages (`/` and `/spec`) hit the client timeout. The free plan is meant for a few players at a time. Details and command in [docs/carga.md](docs/carga.md).
 
 ## Engineering
 
 - `.github/workflows/ci.yml` runs Pest, Pint, Larastan, `tsc`, Vitest and the build on every pull request.
 - `.github/workflows/entrada.yml` publishes the entry page to GitHub Pages.
-- `.github/workflows/manter-acordado.yml` pings the server every 10 minutes.
 - Hidden tests of server-graded phases never reach the browser. In browser phases the tests travel with the page, the result is progress only, and the solution never leaves.
 
 ### Stack

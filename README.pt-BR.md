@@ -170,14 +170,13 @@ Toda proteção tem teste automatizado (`tests/Feature/Seguranca/TabelaDeSeguran
 ## Números
 
 - **Testes:** 1091 de PHP (Pest) e 852 do front (Vitest), mais `tsc`, Pint e Larastan no CI. Os números de hoje saem ao vivo em [/spec](https://hello-mlfb.onrender.com/spec).
-- **Acordar:** cerca de 25 s na primeira visita depois de parado (plano grátis do Render). Um ping a cada 10 minutos ajuda, mas não é garantia.
+- **Acordar:** cerca de 25 s na primeira visita depois de parado (plano grátis do Render). A página de entrada acorda o servidor assim que abre e mostra uma animação até ele responder.
 - **Carga:** teste leve, só leitura, com 5 conexões: `/saude` atendeu 200 de 200 requisições a 8 req/s, p95 de 1,2 s e sem falhas; as páginas completas (`/` e `/spec`) estouraram o tempo do cliente. O plano grátis é feito para poucos jogadores ao mesmo tempo. Detalhes e comando em [docs/carga.md](docs/carga.md).
 
 ## Engenharia
 
 - `.github/workflows/ci.yml` roda Pest, Pint, Larastan, `tsc`, Vitest e o build em cada pull request.
 - `.github/workflows/entrada.yml` publica a página de entrada no GitHub Pages.
-- `.github/workflows/manter-acordado.yml` pinga o servidor a cada 10 minutos.
 - Os testes escondidos das fases corrigidas no servidor nunca vão para o navegador. Nas fases de navegador, os testes vão junto, o resultado vale só como progresso e a solução nunca sai.
 
 ### Stack

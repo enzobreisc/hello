@@ -53,14 +53,18 @@ footer{margin:0;font:400 13px/1.5 'IBM Plex Mono',monospace;color:#b9bcc8}
 /* abertura: o PC de 1985 ligando enquanto o servidor acorda */
 [hidden]{display:none!important}
 .tela{background:#07130b;border:1px solid #343846;border-radius:4px;padding:24px;min-height:220px;font:400 clamp(18px,4.5vw,24px)/1.5 'IBM Plex Mono',monospace;color:#4fd977;text-shadow:0 0 6px rgba(79,217,119,.45)}
-.tela p{margin:0}
+.tela p{margin:0;white-space:pre;overflow:hidden}
 .cursor{display:inline-block;width:.6em;height:1em;background:#4fd977;vertical-align:-.15em;animation:pisca 1s steps(1) infinite}
 @keyframes pisca{50%{opacity:0}}
 #aviso{margin:16px 0 0;color:#b9bcc8}
 #aviso strong{color:#f2f0e8}
 .acoes{display:flex;gap:12px;margin-top:16px;flex-wrap:wrap}
 .acoes .botao{flex:1 1 160px}
-@media(prefers-reduced-motion:reduce){.cursor{animation:none}}
+.estado{display:flex;align-items:center;gap:10px;margin:-8px 0 0;font:400 13px/1.4 'IBM Plex Mono',monospace;color:#b9bcc8}
+.estado i{width:9px;height:9px;border-radius:50%;background:#ffb23e;animation:respira 1.4s ease-in-out infinite}
+@keyframes respira{50%{opacity:.25}}
+.estado[data-estado=pronto] i{background:#4fd977;animation:none}
+@media(prefers-reduced-motion:reduce){.cursor,.estado i{animation:none}}
 </style>
 </head>
 <body>
@@ -71,6 +75,7 @@ footer{margin:0;font:400 13px/1.5 'IBM Plex Mono',monospace;color:#b9bcc8}
       <h1>hello<span>.*</span></h1>
       <p class="lede">Um PC e um dev, do Assembly de 1985 aos agentes de IA de 2026. Resolva as tarefas de cada época e veja a sua mesa mudar de década.</p>
       <button type="button" class="botao botao--principal" id="jogar">Jogar <span class="mono">1985</span></button>
+      <p class="estado" id="estado" data-estado="acordando" role="status"><i aria-hidden="true"></i><span>Servidor acordando…</span></p>
       <section aria-labelledby="epocas">
         <h2 id="epocas">Ir direto para uma época</h2>
         <ul>
@@ -108,34 +113,61 @@ import { acordar, SERVIDOR } from './acordar.js';
 const $ = (id) => document.getElementById(id);
 const reduzir = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const destino = `${SERVIDOR}/abertura`;
+const inicio = Date.now();
 let pronto = false;
 let ctl = null;
 let timer = null;
+
+function marcar(estado) {
+    $('estado').dataset.estado = estado;
+    $('estado').querySelector('span').textContent = estado === 'pronto' ? 'Servidor pronto' : 'Servidor acordando…';
+}
 
 // Já na primeira visita o servidor começa a acordar, antes de o jogador clicar em "Jogar".
 function pingar(aoMudar) {
     ctl?.abort();
     ctl = new AbortController();
+    marcar('acordando');
     const p = acordar({ aoMudar, sinal: ctl.signal });
-    p.then((ok) => { if (ok) pronto = true; });
+    p.then((ok) => { if (ok) { pronto = true; marcar('pronto'); } });
     return p;
 }
 pingar(() => {});
 
-const linhas = ['MEMORIA', '', 'A>HELLO'];
+// Abertura de 1985: a memória conta até 256K, aparece o prompt e uma barra vai e volta, com o relógio de verdade,
+// até o servidor responder. Nada aqui finge progresso: a barra não enche, só mostra que está esperando.
+const PISTA = 18;
+const FATIA = 4;
+const tempo = () => {
+    const s = Math.floor((Date.now() - inicio) / 1000);
+    return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+};
+function barra(passo) {
+    const curso = PISTA - FATIA;
+    const k = passo % (curso * 2);
+    const pos = k <= curso ? k : curso * 2 - k;
+    return `[${' '.repeat(pos)}${'='.repeat(FATIA)}${' '.repeat(curso - pos)}]`;
+}
 function digitar() {
     clearInterval(timer);
-    const alvo = $('linhas');
-    if (reduzir) { alvo.innerHTML = linhas.join('<br>') + '<br>256K OK'; return; }
-    let k = 0;
-    timer = setInterval(() => {
-        k = Math.min(k + 8, 256);
-        alvo.innerHTML = `MEMORIA<br>${String(k).padStart(3, '0')}K${k >= 256 ? ' OK' : ''}<br><br>${k >= 256 ? 'A>HELLO' : ''}`;
-        if (k >= 256) clearInterval(timer);
-    }, 70);
+    let n = reduzir ? 100 : 0;
+    const quadro = () => {
+        n++;
+        const mem = Math.min(n * 8, 256);
+        const memoria = `MEMORIA ${String(mem).padStart(3, '0')}K${mem >= 256 ? ' OK' : ''}`;
+        if (mem < 256) { $('linhas').innerHTML = memoria; return; }
+        const depois = n - 32;
+        let html = `${memoria}<br>A&gt;HELLO`;
+        if (depois > 8) html += `<br><br>ACORDANDO O SERVIDOR<br>${reduzir ? `AGUARDE ${tempo()}` : `${barra(Math.floor(depois / 2))} ${tempo()}`}`;
+        $('linhas').innerHTML = html;
+    };
+    quadro();
+    timer = setInterval(quadro, reduzir ? 1000 : 70);
 }
 
 function entrar() {
+    clearInterval(timer);
+    $('linhas').innerHTML = `MEMORIA 256K OK<br>A&gt;HELLO<br><br>SERVIDOR ACORDADO<br>[${'='.repeat(PISTA)}] OK`;
     $('aviso').innerHTML = '<strong>Pronto.</strong> Abrindo o jogo…';
     setTimeout(() => { location.href = destino; }, reduzir ? 0 : 700);
 }
@@ -144,8 +176,8 @@ $('jogar').addEventListener('click', async () => {
     $('menu').hidden = true;
     $('abertura').hidden = false;
     $('voltar').focus();
-    digitar();
     if (pronto) return entrar();
+    digitar();
     const ok = await pingar((estado) => {
         if (estado === 'demorando') {
             $('aviso').innerHTML = 'Está demorando mais que o normal, mas ainda estou tentando. Você pode abrir o jogo direto.';
