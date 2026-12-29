@@ -1,0 +1,90 @@
+{
+  "id": "asm-3",
+  "titulo": "Mostrar um número na tela",
+  "em_uma_frase": "O programa pega o número 1985 e o escreve na tela algarismo por algarismo, e também sabe escrever números negativos.",
+  "codigo": "DADOS   SEGMENT                    ; abre o bloco de dados\nVALOR   DW   1985                  ; o número a imprimir (16 bits)\nSINAL   DB   0                     ; 0 = sem sinal; 1 = VALOR é um número com sinal\nDADOS   ENDS                       ; fecha o bloco de dados\nCODIGO  SEGMENT                    ; abre o bloco do programa\n        ASSUME CS:CODIGO, DS:DADOS ; avisa o montador quem é código e quem é dado\nINICIO: MOV  AX, DADOS             ; AX recebe o endereço do bloco de dados...\n        MOV  DS, AX                ; ...e DS aponta para ele\n        MOV  AX, VALOR             ; AX = o número\n        CMP  SINAL, 0              ; SINAL é 0 (número sem sinal)?\n        JE   CONVERTE              ; sim: nada de hífen, vai direto converter\n        CMP  AX, 8000H             ; com sinal: é negativo? (8000H ou mais = bit mais alto ligado)\n        JB   CONVERTE              ; menor que 8000H: positivo, converte direto\n        PUSH AX                    ; negativo: guarda o número (a função 2 vai mexer em AX)\n        MOV  DL, '-'               ; DL = o caractere hífen\n        MOV  AH, 2                 ; função 2: escrever DL\n        INT  21H                   ; escreve o hífen\n        POP  AX                    ; recupera o número\n        XOR  AX, 0FFFFH            ; inverte todos os bits...\n        INC  AX                    ; ...e soma 1: isso troca o sinal (não existe NEG aqui). -32768 continua 8000H, que vale 32768 sem sinal\nCONVERTE: MOV BX, 10               ; BX = 10, o divisor\n        XOR  CX, CX                ; CX = 0: conta os algarismos\nDIVIDE: XOR  DX, DX                ; zera DX\n        DIV  BX                    ; AX = quociente, DX = resto\n        PUSH DX                    ; guarda o resto\n        INC  CX                    ; conta o algarismo\n        OR   AX, AX                ; acabou?\n        JNZ  DIVIDE                ; não: continua\nMOSTRA: POP  DX                    ; tira o algarismo da frente\n        ADD  DL, '0'               ; vira caractere\n        MOV  AH, 2                 ; função 2: escrever DL\n        INT  21H                   ; escreve\n        LOOP MOSTRA                ; repete CX vezes\n        MOV  DL, 13                ; CR: volta o cursor ao começo da linha\n        MOV  AH, 2                 ; função 2 do DOS: escrever o caractere de DL\n        INT  21H                   ; escreve o CR\n        MOV  DL, 10                ; LF: desce uma linha\n        INT  21H                   ; escreve o LF\n        MOV  AH, 4CH               ; função 4CH = encerrar\n        INT  21H                   ; executa\nCODIGO  ENDS                       ; fecha o bloco do programa\n        END  INICIO                ; o programa começa em INICIO",
+  "blocos": [
+    {
+      "linhas": [
+        1,
+        6
+      ],
+      "titulo": "O número e a chave do sinal",
+      "explica": "Guarda o número a mostrar (1985) e uma chave SINAL: 0 é um número comum, 1 quer dizer que pode ser negativo, como o saldo de ingressos devolvidos. O resto abre o programa e avisa onde estão os dados."
+    },
+    {
+      "linhas": [
+        7,
+        9
+      ],
+      "titulo": "Pegar o número",
+      "explica": "Aponta o programa para os dados e coloca o número em AX, a gaveta onde as contas são feitas."
+    },
+    {
+      "linhas": [
+        10,
+        13
+      ],
+      "titulo": "Precisa de hífen?",
+      "explica": "Se SINAL é 0, segue direto. Senão, olha se o número é 8000H ou mais, que é como o micro marca um número negativo. Se for menor, é positivo e também segue direto."
+    },
+    {
+      "linhas": [
+        14,
+        20
+      ],
+      "titulo": "Escrever o hífen e virar positivo",
+      "explica": "Guarda o número, escreve o '-', pega o número de volta e troca o sinal: inverte os bits e soma 1, o truque do computador para achar o oposto. Assim a parte seguinte só lida com o valor, sem sinal."
+    },
+    {
+      "linhas": [
+        21,
+        28
+      ],
+      "titulo": "Quebrar em algarismos",
+      "explica": "Divide por 10: o resto é o último algarismo (1985 dá resto 5 e sobra 198). Guarda cada resto na pilha, conta quantos saíram e repete até o número chegar a zero. O zero passa uma vez e sai como 0."
+    },
+    {
+      "linhas": [
+        29,
+        33
+      ],
+      "titulo": "Mostrar do primeiro ao último",
+      "explica": "Os restos saíram do último algarismo para o primeiro, e a pilha devolve na ordem contrária: 1, 9, 8, 5. Cada um vira o caractere certo, somando o código do '0', e é escrito. CX repete até acabarem."
+    },
+    {
+      "linhas": [
+        34,
+        42
+      ],
+      "titulo": "Pular a linha e encerrar",
+      "explica": "Escreve CR e LF para o cursor descer para a linha de baixo, e pede ao DOS que encerre (função 4CH). As duas últimas linhas fecham o programa e dizem que ele começa em INICIO."
+    }
+  ],
+  "executar": {
+    "saida": "A>MASM HELLO;\nA>LINK HELLO;\nA>HELLO\n1985\nA>_",
+    "o_que_mudou": "O terminal passou a mostrar 1985 e o cursor desceu para a linha de baixo."
+  },
+  "glossario": [
+    {
+      "termo": "resto da divisão",
+      "definicao": "O que sobra quando a divisão não é exata. 1985 dividido por 10 dá 198, e sobram 5."
+    },
+    {
+      "termo": "pilha",
+      "definicao": "Espaço da memória que funciona como pilha de pratos: o último valor guardado é o primeiro a sair."
+    },
+    {
+      "termo": "número negativo",
+      "definicao": "O micro só tem bits. Para marcar o negativo, usa o 'complemento de dois', em que os números a partir de 8000H valem menos que zero."
+    },
+    {
+      "termo": "DOS",
+      "definicao": "O sistema do micro em 1985. Escreve na tela, um caractere por vez, quando o programa pede."
+    },
+    {
+      "termo": "CR e LF",
+      "definicao": "CR volta o cursor ao começo da linha e LF desce uma linha."
+    }
+  ]
+}

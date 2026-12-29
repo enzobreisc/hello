@@ -1,0 +1,82 @@
+{
+  "id": "asm-1",
+  "titulo": "Somar os ingressos vendidos",
+  "em_uma_frase": "O programa soma a lista de números e deixa o total guardado, sem errar nem quando a lista está vazia ou o total é enorme.",
+  "codigo": "DADOS   SEGMENT                    ; abre o bloco onde ficam os dados\nNUMS    DW   12, 7, 30, 1, 5       ; a lista de números (cada um com 2 bytes)\nN       EQU  ($-NUMS)/2            ; N = quantos números há\nDADOS   ENDS                       ; fecha o bloco de dados\nCODIGO  SEGMENT                    ; abre o bloco do programa\n        ASSUME CS:CODIGO, DS:DADOS ; avisa o montador qual bloco é código e qual é dado\nINICIO: MOV  AX, DADOS             ; AX recebe o endereço do bloco de dados...\n        MOV  DS, AX                ; ...e DS passa a apontar para ele\n        XOR  AX, AX                ; zera AX: o total começa em 0\n        MOV  SI, OFFSET NUMS       ; SI aponta para o primeiro número\n        MOV  CX, N                 ; CX = quantas voltas\n        JCXZ FIM                   ; lista vazia: vai direto para o fim\nSOMA:   ADD  AX, [SI]              ; soma o número da vez; se passar de 65.535, a flag CF acende\n        JC   TRAVA                 ; se CF acendeu (a soma deu a volta), desvia para TRAVA\n        ADD  SI, 2                 ; vai para o próximo número\n        LOOP SOMA                  ; tira 1 de CX; se não zerou, repete\n        JMP  FIM                   ; terminou a lista sem estourar: pula o TRAVA\nTRAVA:  MOV  AX, 0FFFFH            ; estourou: trava o total em 65.535 (FFFF em hexadecimal)\nFIM:    NOP                        ; fim do programa\nCODIGO  ENDS                       ; fecha o bloco do programa\n        END  INICIO                ; o programa começa em INICIO",
+  "blocos": [
+    {
+      "linhas": [
+        1,
+        4
+      ],
+      "titulo": "A lista de vendas",
+      "explica": "Aqui ficam anotados os números que serão somados: 12, 7, 30, 1 e 5, como a lista na prancheta da bilheteria. A linha N faz o programa contar sozinho quantos números existem, então a lista pode ter qualquer tamanho."
+    },
+    {
+      "linhas": [
+        5,
+        8
+      ],
+      "titulo": "Mostrar onde estão os dados",
+      "explica": "Começa a parte que manda de verdade. As duas últimas linhas avisam o computador em que lugar da memória a lista está guardada, como dizer em qual gaveta do arquivo procurar. Sem isso ele leria lixo de outro lugar."
+    },
+    {
+      "linhas": [
+        9,
+        12
+      ],
+      "titulo": "Preparar a mesa de trabalho",
+      "explica": "O total (AX) começa em zero, porque o micro chega com restos de contas antigas. SI é um dedo apontando o primeiro número e CX conta quantos faltam. Se a lista estiver vazia, o programa pula direto para o fim."
+    },
+    {
+      "linhas": [
+        13,
+        16
+      ],
+      "titulo": "Somar um número de cada vez",
+      "explica": "Soma ao total o número apontado, anda o dedo para o próximo (cada número ocupa 2 posições) e repete até CX acabar. Se a soma passar de 65.535, o visor de 16 bits voltaria a zero: o computador acende um aviso e o programa desvia."
+    },
+    {
+      "linhas": [
+        17,
+        19
+      ],
+      "titulo": "Terminar, ou travar o total",
+      "explica": "Se a lista acabou sem aviso, pula a trava. Se o aviso acendeu, o total fica preso em 65.535 (FFFF em hexadecimal), em vez de dar a volta a zero sem ninguém perceber. FIM é o ponto de parada."
+    },
+    {
+      "linhas": [
+        20,
+        21
+      ],
+      "titulo": "Fechar o programa",
+      "explica": "Fecha o bloco do programa e diz ao computador onde começar a executar: em INICIO. É o 'comece por aqui' da primeira página."
+    }
+  ],
+  "executar": {
+    "saida": "A>MASM HELLO;\nA>LINK HELLO;\nA>DEBUG HELLO.EXE\n-G 16\nAX=0037  BX=0000  CX=0000  DX=0000  SP=0000  BP=0000  SI=000A  DI=0000\nDS=0915  ES=0905  SS=0915  CS=0916  IP=0016   NV UP EI PL NZ NA PE NC\n-_",
+    "o_que_mudou": "O registrador AX passou a guardar 0037, que em decimal é 55: a soma de 12, 7, 30, 1 e 5."
+  },
+  "glossario": [
+    {
+      "termo": "registrador",
+      "definicao": "Uma gaveta minúscula dentro do processador, que guarda um número por vez. AX, CX e SI são nomes de gavetas."
+    },
+    {
+      "termo": "16 bits",
+      "definicao": "O tamanho das gavetas: cabem números de 0 a 65.535. Passou disso, o número 'dá a volta' e recomeça do zero."
+    },
+    {
+      "termo": "hexadecimal",
+      "definicao": "Outro jeito de escrever números, com letras de A a F. FFFF em hexadecimal é 65.535 no nosso jeito de contar."
+    },
+    {
+      "termo": "rótulo",
+      "definicao": "Um nome posto numa linha, como SOMA ou FIM, para o programa saber para onde pular."
+    },
+    {
+      "termo": "laço",
+      "definicao": "Um trecho que se repete várias vezes, até uma contagem chegar ao fim."
+    }
+  ]
+}
