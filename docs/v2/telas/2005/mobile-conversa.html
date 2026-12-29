@@ -1,0 +1,98 @@
+<style>
+/* hello.* v2 — chrome compartilhado das telas de escritório. Copie para dentro do <style> de cada tela.
+   Mude só as variáveis --era-*. Prefixe as classes específicas da época com e<ano>-. */
+.hv2, .hv2 * { box-sizing: border-box; margin: 0; }
+.hv2 {
+  --tinta:#101218; --papel:#F2F0E8; --ambar:#FFB23E; --linha:#343846; --suave:#B9BCC8; --superficie:#1C1F28;
+  --era-cor:#FF9A5C;        /* cor da extensão da época (identidade.md) */
+  --era-fundo:#2D6CA2;      /* cartão da época */
+  --era-texto:#FFFFFF;
+  font-family:"Space Grotesk",system-ui,sans-serif; color:var(--papel); background:var(--tinta);
+  position:relative; overflow:hidden; font-size:15px; line-height:1.35;
+}
+.hv2 .mono { font-family:"IBM Plex Mono",ui-monospace,monospace; }
+.hv2 .retro { font-family:"VT323",monospace; }
+
+/* barra de cima */
+.hv2 .hud { position:absolute; left:0; right:0; top:0; height:56px; display:flex; align-items:center; gap:14px; padding:0 18px; background:var(--tinta); border-bottom:3px solid var(--linha); z-index:5; }
+.hv2 .hud .era { background:var(--era-fundo); color:var(--era-texto); border:3px solid var(--era-cor); border-radius:8px; padding:4px 12px; font:600 14px "IBM Plex Mono",monospace; white-space:nowrap; }
+.hv2 .hud .arquivo { font:600 15px "IBM Plex Mono",monospace; color:var(--papel); }
+.hv2 .hud .arquivo b { color:var(--era-cor); font-weight:600; }
+.hv2 .hud .sp { flex:1; }
+.hv2 .cal { display:flex; align-items:center; gap:6px; font:600 13px "IBM Plex Mono",monospace; color:var(--suave); }
+.hv2 .cal i { width:16px; height:16px; border:3px solid var(--papel); border-radius:4px; display:block; }
+.hv2 .cal i.on { background:var(--era-cor); border-color:var(--era-cor); }
+.hv2 .som { width:44px; height:44px; border:3px solid var(--linha); border-radius:10px; background:var(--superficie); display:grid; place-items:center; }
+
+/* botões */
+.hv2 .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:44px; padding:0 18px; border:3px solid var(--tinta); border-radius:10px; background:var(--ambar); color:var(--tinta); font:700 15px "Space Grotesk",sans-serif; box-shadow:0 4px 0 #A8741F; }
+.hv2 .btn.sec { background:var(--superficie); color:var(--papel); border-color:var(--linha); box-shadow:0 4px 0 #0A0C10; }
+.hv2 .btn.era { background:var(--era-cor); color:var(--tinta); box-shadow:0 4px 0 rgba(0,0,0,.45); }
+
+/* objeto tocável */
+.hv2 .alvo { position:absolute; border:3px dashed var(--ambar); border-radius:10px; z-index:3; }
+.hv2 .rotulo { position:absolute; z-index:4; display:inline-flex; align-items:center; gap:8px; background:var(--papel); color:var(--tinta); border:3px solid var(--tinta); border-radius:99px; padding:4px 12px 4px 6px; font:700 14px "Space Grotesk",sans-serif; white-space:nowrap; box-shadow:0 3px 0 rgba(0,0,0,.35); }
+.hv2 .rotulo kbd { background:var(--tinta); color:var(--ambar); border-radius:99px; min-width:24px; height:24px; display:grid; place-items:center; font:700 13px "IBM Plex Mono",monospace; }
+.hv2 .plaquinha { position:absolute; z-index:4; background:var(--papel); color:var(--tinta); border:3px solid var(--tinta); border-radius:99px; padding:1px 10px; font:600 13px "IBM Plex Mono",monospace; white-space:nowrap; }
+
+/* painel "Aqui perto" */
+.hv2 .perto { position:absolute; z-index:6; background:var(--tinta); border:3px solid var(--linha); border-radius:14px; padding:14px; width:300px; }
+.hv2 .perto h3 { font:600 13px "IBM Plex Mono",monospace; color:var(--suave); letter-spacing:.04em; text-transform:uppercase; margin-bottom:10px; }
+.hv2 .perto ul { list-style:none; padding:0; display:grid; gap:8px; }
+.hv2 .perto li { display:flex; align-items:center; gap:10px; min-height:44px; padding:0 10px; background:var(--superficie); border:3px solid var(--linha); border-radius:10px; font-weight:500; }
+.hv2 .perto li.sel { border-color:var(--ambar); }
+.hv2 .perto li .ic { width:26px; height:26px; flex:none; }
+.hv2 .perto li .novo { margin-left:auto; background:var(--ambar); color:var(--tinta); font:700 11px "IBM Plex Mono",monospace; padding:2px 7px; border-radius:99px; }
+.hv2 .perto li kbd { margin-left:auto; color:var(--suave); font:600 12px "IBM Plex Mono",monospace; }
+
+/* tarefa em curso */
+.hv2 .tarefa { position:absolute; z-index:6; background:var(--papel); color:var(--tinta); border:3px solid var(--tinta); border-radius:12px; padding:10px 14px; box-shadow:0 4px 0 rgba(0,0,0,.35); max-width:320px; }
+.hv2 .tarefa small { display:block; font:600 12px "IBM Plex Mono",monospace; color:#5B5F6E; }
+.hv2 .tarefa b { display:block; font-size:16px; }
+
+/* cortina e caixa de conversa */
+.hv2 .cortina { position:absolute; inset:56px 0 0 0; background:rgba(7,9,13,.72); z-index:7; }
+.hv2 .caixa { position:absolute; z-index:8; background:var(--papel); color:var(--tinta); border:4px solid var(--tinta); border-radius:14px; box-shadow:0 6px 0 rgba(0,0,0,.45); }
+.hv2 .caixa .topo { display:flex; align-items:center; gap:10px; padding:10px 14px; border-bottom:3px solid var(--tinta); font:700 14px "IBM Plex Mono",monospace; background:var(--era-fundo); color:var(--era-texto); border-radius:10px 10px 0 0; }
+.hv2 .caixa .corpo { padding:14px; display:grid; gap:10px; }
+.hv2 .fala { max-width:90%; padding:9px 12px; border:3px solid var(--tinta); border-radius:12px; font-size:15px; }
+.hv2 .fala.eles { background:#fff; justify-self:start; }
+.hv2 .fala.voce { background:var(--ambar); justify-self:end; }
+.hv2 .fala small { display:block; font:600 12px "IBM Plex Mono",monospace; color:#5B5F6E; margin-bottom:2px; }
+
+
+.hv2.e2005-d{width:1280px;height:800px}
+.hv2.e2005-m{width:390px;height:844px}
+.hv2 .e2005-cena{position:absolute;left:0;top:0;display:block}
+.hv2 .e2005-novo{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--ambar);border:2px solid var(--tinta);margin-left:2px}
+.hv2 .rotulo{font-size:14px}
+.hv2 .e2005-chip{display:inline-block;background:var(--ambar);color:var(--tinta);font:700 11px "IBM Plex Mono",monospace;padding:1px 6px;border-radius:99px;margin-left:4px}
+
+
+.hv2 .e2005-top{position:absolute;left:0;right:0;top:0;height:56px;display:flex;align-items:center;gap:10px;padding:0 12px;background:var(--era-fundo);border-bottom:4px solid var(--tinta);color:#fff;font:700 16px "IBM Plex Mono",monospace;z-index:5}
+.hv2 .e2005-top .voltar{width:44px;height:44px;display:grid;place-items:center;border:3px solid #fff;border-radius:10px;font-size:22px}
+.hv2 .e2005-top .sp{flex:1}
+.hv2 .e2005-top .cal i{border-color:#fff}
+.hv2 .e2005-top .cal i.on{background:var(--era-cor);border-color:var(--era-cor)}
+.hv2 .e2005-mail{position:absolute;left:0;right:0;top:56px;bottom:0;background:var(--papel);color:var(--tinta);overflow:hidden}
+.hv2 .e2005-cabm{padding:14px 16px;border-bottom:3px solid var(--tinta);background:#E3E0D5}
+.hv2 .e2005-cabm h2{font:700 19px/1.2 "Space Grotesk",sans-serif;margin:0 0 8px}
+.hv2 .e2005-cabm div{font:500 13px "IBM Plex Mono",monospace;color:#3A3F4C;line-height:1.5}
+.hv2 .e2005-cabm b{font-weight:700}
+.hv2 .e2005-corpom{padding:16px;font-size:17px;line-height:1.5}
+.hv2 .e2005-corpom p{margin:0 0 12px}
+.hv2 .e2005-anexo{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 12px;border:3px solid var(--tinta);border-radius:10px;background:#fff;font:600 14px "IBM Plex Mono",monospace}
+.hv2 .e2005-anexo i{width:20px;height:24px;background:var(--papel);border:3px solid var(--tinta);border-radius:3px;display:block}
+.hv2 .e2005-tab{width:100%;border-collapse:collapse;margin-top:10px;background:#fff;font-size:14px}
+.hv2 .e2005-tab th,.hv2 .e2005-tab td{border:3px solid var(--tinta);padding:6px 8px;text-align:left;vertical-align:top}
+.hv2 .e2005-tab th{background:var(--era-fundo);color:#fff;font:600 12px "IBM Plex Mono",monospace}
+.hv2 .e2005-tab td:first-child{font:600 13px "IBM Plex Mono",monospace;white-space:nowrap}
+.hv2 .e2005-resp{position:absolute;left:0;right:0;bottom:0;padding:12px 14px 16px;background:#E3E0D5;border-top:4px solid var(--tinta);display:grid;gap:8px}
+.hv2 .e2005-resp h3{font:600 12px "IBM Plex Mono",monospace;color:#5B5F6E;letter-spacing:.04em;text-transform:uppercase;margin:0}
+.hv2 .e2005-resp .r{display:flex;align-items:center;min-height:48px;padding:6px 12px;border:3px solid var(--tinta);border-radius:10px;background:#fff;font-size:16px;font-weight:500}
+.hv2 .e2005-resp .btn{width:100%;margin-top:4px;min-height:52px;font-size:17px}
+
+</style>
+<div class="hv2 e2005-m">
+<div class="e2005-top"><span class="voltar">←</span><span>Pombal · Entrada</span><span class="sp"></span><span class="cal"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span></div><div class="e2005-mail"><div class="e2005-cabm"><h2>A tela ganhou mais três coisas</h2><div><b>De:</b> Dona Marlene</div><div><b>Recebido:</b> seg, 6 de junho · 11:45</div></div><div class="e2005-corpom"><p>Meu bem, o atendimento adorou, mas agora quer <b>mais</b>. Querem a lista dos mais recentes primeiro, a terceira página e os pedidos de um cliente só.</p><p>Se cada uma ficar lenta, é a mesma reclamação de novo.</p><p><b>Marlene</b></p><div class="e2005-anexo"><i></i>As três variações</div><table class="e2005-tab"><tr><th>Tela</th><th>O que mostra</th></tr><tr><td>mais recentes</td><td>20 abertos, do mais novo ao mais velho</td></tr><tr><td>página 3</td><td>20 abertos, pulando 40</td></tr><tr><td>por cliente</td><td>pedidos de um cliente</td></tr></table></div><div class="e2005-resp"><h3>Responder</h3><div class="r">Três telas, três planos. Já testo.</div><div class="r">Quer mais? O atendimento é guloso.</div><span class="btn">Ir para a tarefa</span></div></div>
+</div>
