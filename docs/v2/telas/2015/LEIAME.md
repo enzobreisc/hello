@@ -52,7 +52,6 @@ Bilhete "ACABOU" na máquina de café, "comprar café" como cartão no quadro, p
 
 - **Roupa, cabelo, tom de pele e acessórios** de Bia, Leo e Carol (não há canon em `historia.md` nem em `dialogos/`; só as cores de chat vieram de lá).
 - Cartão "comprar café", cartão 'café?' no 5/5, bilhete "ACABOU", patinho, "AQUÁRIO · reunião", "MAPA DO BAIRRO" e seus pinos (cores dos três pinos), adesivos "v7 beta"/"v6" e os da moldura do notebook (formas sem marca).
-- Título do cartão da Carol no 5/5 e estrela no adesivo (cor e forma).
 - Disposição da sala (a ficha dá só o wireframe).
 - Texto do painel "ciclo de entrega" e do rótulo "Porta · aberta".
 - Estado "etapa 1 de 4" da `js-3` e o conteúdo do selo "novo" no chat.
