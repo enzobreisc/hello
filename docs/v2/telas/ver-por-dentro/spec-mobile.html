@@ -1,0 +1,101 @@
+<style>
+/* hello.* v2 — chrome compartilhado das telas de escritório. Copie para dentro do <style> de cada tela.
+   Mude só as variáveis --era-*. Prefixe as classes específicas da época com e<ano>-. */
+.hv2, .hv2 * { box-sizing: border-box; margin: 0; }
+.hv2 {
+  --tinta:#101218; --papel:#F2F0E8; --ambar:#FFB23E; --linha:#343846; --suave:#B9BCC8; --superficie:#1C1F28;
+  --era-cor:#B79CFF;        /* cor da extensão da época (identidade.md) */
+  --era-fundo:#B79CFF;      /* cartão da época */
+  --era-texto:#101218;
+  font-family:"Space Grotesk",system-ui,sans-serif; color:var(--papel); background:var(--tinta);
+  position:relative; overflow:hidden; font-size:15px; line-height:1.35;
+}
+.hv2 .mono { font-family:"IBM Plex Mono",ui-monospace,monospace; }
+.hv2 .retro { font-family:"VT323",monospace; }
+
+/* barra de cima */
+.hv2 .hud { position:absolute; left:0; right:0; top:0; height:56px; display:flex; align-items:center; gap:14px; padding:0 18px; background:var(--tinta); border-bottom:3px solid var(--linha); z-index:5; }
+.hv2 .hud .era { background:var(--era-fundo); color:var(--era-texto); border:3px solid var(--era-cor); border-radius:8px; padding:4px 12px; font:600 14px "IBM Plex Mono",monospace; white-space:nowrap; }
+.hv2 .hud .arquivo { font:600 15px "IBM Plex Mono",monospace; color:var(--papel); }
+.hv2 .hud .arquivo b { color:var(--era-cor); font-weight:600; }
+.hv2 .hud .sp { flex:1; }
+.hv2 .cal { display:flex; align-items:center; gap:6px; font:600 13px "IBM Plex Mono",monospace; color:var(--suave); }
+.hv2 .cal i { width:16px; height:16px; border:3px solid var(--papel); border-radius:4px; display:block; }
+.hv2 .cal i.on { background:var(--era-cor); border-color:var(--era-cor); }
+.hv2 .som { width:44px; height:44px; border:3px solid var(--linha); border-radius:10px; background:var(--superficie); display:grid; place-items:center; }
+
+/* botões */
+.hv2 .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:44px; padding:0 18px; border:3px solid var(--tinta); border-radius:10px; background:var(--ambar); color:var(--tinta); font:700 15px "Space Grotesk",sans-serif; box-shadow:0 4px 0 #A8741F; }
+.hv2 .btn.sec { background:var(--superficie); color:var(--papel); border-color:var(--linha); box-shadow:0 4px 0 #0A0C10; }
+.hv2 .btn.era { background:var(--era-cor); color:var(--tinta); box-shadow:0 4px 0 rgba(0,0,0,.45); }
+
+/* objeto tocável */
+.hv2 .alvo { position:absolute; border:3px dashed var(--ambar); border-radius:10px; z-index:3; }
+.hv2 .rotulo { position:absolute; z-index:4; display:inline-flex; align-items:center; gap:8px; background:var(--papel); color:var(--tinta); border:3px solid var(--tinta); border-radius:99px; padding:4px 12px 4px 6px; font:700 14px "Space Grotesk",sans-serif; white-space:nowrap; box-shadow:0 3px 0 rgba(0,0,0,.35); }
+.hv2 .rotulo kbd { background:var(--tinta); color:var(--ambar); border-radius:99px; min-width:24px; height:24px; display:grid; place-items:center; font:700 13px "IBM Plex Mono",monospace; }
+.hv2 .plaquinha { position:absolute; z-index:4; background:var(--papel); color:var(--tinta); border:3px solid var(--tinta); border-radius:99px; padding:1px 10px; font:600 13px "IBM Plex Mono",monospace; white-space:nowrap; }
+
+/* painel "Aqui perto" */
+.hv2 .perto { position:absolute; z-index:6; background:var(--tinta); border:3px solid var(--linha); border-radius:14px; padding:14px; width:300px; }
+.hv2 .perto h3 { font:600 13px "IBM Plex Mono",monospace; color:var(--suave); letter-spacing:.04em; text-transform:uppercase; margin-bottom:10px; }
+.hv2 .perto ul { list-style:none; padding:0; display:grid; gap:8px; }
+.hv2 .perto li { display:flex; align-items:center; gap:10px; min-height:44px; padding:0 10px; background:var(--superficie); border:3px solid var(--linha); border-radius:10px; font-weight:500; }
+.hv2 .perto li.sel { border-color:var(--ambar); }
+.hv2 .perto li .ic { width:26px; height:26px; flex:none; }
+.hv2 .perto li .novo { margin-left:auto; background:var(--ambar); color:var(--tinta); font:700 11px "IBM Plex Mono",monospace; padding:2px 7px; border-radius:99px; }
+.hv2 .perto li kbd { margin-left:auto; color:var(--suave); font:600 12px "IBM Plex Mono",monospace; }
+
+/* tarefa em curso */
+.hv2 .tarefa { position:absolute; z-index:6; background:var(--papel); color:var(--tinta); border:3px solid var(--tinta); border-radius:12px; padding:10px 14px; box-shadow:0 4px 0 rgba(0,0,0,.35); max-width:320px; }
+.hv2 .tarefa small { display:block; font:600 12px "IBM Plex Mono",monospace; color:#5B5F6E; }
+.hv2 .tarefa b { display:block; font-size:16px; }
+
+/* cortina e caixa de conversa */
+.hv2 .cortina { position:absolute; inset:56px 0 0 0; background:rgba(7,9,13,.72); z-index:7; }
+.hv2 .caixa { position:absolute; z-index:8; background:var(--papel); color:var(--tinta); border:4px solid var(--tinta); border-radius:14px; box-shadow:0 6px 0 rgba(0,0,0,.45); }
+.hv2 .caixa .topo { display:flex; align-items:center; gap:10px; padding:10px 14px; border-bottom:3px solid var(--tinta); font:700 14px "IBM Plex Mono",monospace; background:var(--era-fundo); color:var(--era-texto); border-radius:10px 10px 0 0; }
+.hv2 .caixa .corpo { padding:14px; display:grid; gap:10px; }
+.hv2 .fala { max-width:90%; padding:9px 12px; border:3px solid var(--tinta); border-radius:12px; font-size:15px; }
+.hv2 .fala.eles { background:#fff; justify-self:start; }
+.hv2 .fala.voce { background:var(--ambar); justify-self:end; }
+.hv2 .fala small { display:block; font:600 12px "IBM Plex Mono",monospace; color:#5B5F6E; margin-bottom:2px; }
+
+/* ver por dentro (vpd-) */
+.vpd-tela .ic{width:26px;height:26px;flex:none}
+.vpd-tela svg.vpd-cena{position:absolute;left:0;display:block}
+.vpd-tela .vpd-novo{position:absolute;z-index:4;background:var(--ambar);color:var(--tinta);font:700 14px "IBM Plex Mono",monospace;padding:1px 8px;border-radius:99px;border:2px solid var(--tinta)}
+.vpd-tela .perto li kbd,.vpd-tela .perto li .novo,.vpd-tela .rotulo kbd,.vpd-tela .cal,.vpd-tela .perto h3{font-size:14px}
+.vpd-tela .tarefa small{font-size:14px}
+.vpd-tela .hud .arquivo b{color:var(--era-cor)}
+.vpd-quadro{position:absolute;z-index:8;background:#38325A;border:4px solid var(--tinta);border-radius:14px;box-shadow:0 6px 0 rgba(0,0,0,.45);overflow:hidden}
+.vpd-topo{display:flex;align-items:center;gap:10px;height:56px;padding:0 10px;background:var(--era-cor);color:var(--tinta);border-bottom:4px solid var(--tinta)}
+.vpd-topo .vpd-tit{font:700 18px "Space Grotesk",sans-serif;white-space:nowrap}
+.vpd-topo .vpd-sub{font:600 14px "IBM Plex Mono",monospace;white-space:nowrap}
+.vpd-topo .vpd-sp{flex:1}
+.vpd-aba{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border:3px solid var(--tinta);border-radius:10px;font:700 15px "Space Grotesk",sans-serif;background:transparent;border-color:rgba(16,18,24,.55);color:#2A2540;white-space:nowrap}
+.vpd-aba.on{background:var(--papel);border-color:var(--tinta);color:var(--tinta);box-shadow:0 3px 0 rgba(0,0,0,.4)}
+.vpd-fechar{display:inline-grid;place-items:center;width:44px;height:44px;border:3px solid var(--tinta);border-radius:10px;background:var(--papel)}
+.vpd-fala-neide{background:var(--papel);border:3px solid var(--tinta);border-radius:12px;padding:3px 12px;font:600 14px "IBM Plex Mono",monospace;white-space:nowrap}
+.vpd-cartao{position:relative;display:flex;flex-direction:column;background:var(--papel);color:var(--tinta);border:3px solid var(--tinta);border-radius:10px;padding:20px 14px 12px;box-shadow:0 4px 0 rgba(0,0,0,.4);overflow:hidden;min-height:0}
+.vpd-pino{position:absolute;left:50%;top:5px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#FF8A7A;border:3px solid var(--tinta)}
+.vpd-cab{display:flex;align-items:center;gap:8px}
+.vpd-num{display:grid;place-items:center;width:30px;height:30px;border:3px solid var(--tinta);border-radius:8px;font:700 16px "IBM Plex Mono",monospace;color:var(--tinta);flex:none}
+.vpd-fase{font:600 14px "IBM Plex Mono",monospace;color:#3A3D4A}
+.vpd-selo{margin-left:auto;display:inline-flex;align-items:center;gap:5px;font:700 14px "IBM Plex Mono",monospace;color:#1F5A2E;white-space:nowrap}
+.vpd-risco{display:block;font:700 18px/1.2 "Space Grotesk",sans-serif;margin-top:10px}
+.vpd-regra{font:500 15px/1.3 "Space Grotesk",sans-serif;color:#3A3D4A;margin-top:4px}
+.vpd-teste{margin-top:auto;padding-top:8px;border-top:3px dashed #9A9DAA}
+.vpd-teste small{display:block;font:600 14px "IBM Plex Mono",monospace;color:#5B5F6E;margin-bottom:2px}
+.vpd-teste code{display:block;font:500 14px/1.35 "IBM Plex Mono",monospace;color:var(--tinta);overflow-wrap:anywhere}
+.vpd-grade{display:grid;gap:14px;padding:16px 14px 14px}
+.vpd-rodape{font:500 14px/1.3 "IBM Plex Mono",monospace;color:var(--suave);overflow-wrap:anywhere}
+.vpd-ex{margin-left:auto;background:var(--ambar);color:var(--tinta);border:2px solid var(--tinta);border-radius:99px;padding:0 9px;font:700 14px "IBM Plex Mono",monospace;white-space:nowrap}
+.vpd-ph{display:flex;align-items:center;gap:8px}
+.vpd-ph h3{font:700 17px/1.2 "Space Grotesk",sans-serif}
+.vpd-ps{font:500 14px/1.3 "Space Grotesk",sans-serif;color:#3A3D4A;margin-top:2px}
+.vpd-gr{display:block;margin-top:auto}
+.vpd-tela .vpd-gr text{font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:14px;fill:#101218}
+.vpd-tela .vpd-gr text.s{font-weight:500;fill:#3A3D4A}
+
+</style>
+<div class="hv2 vpd-tela vpd-spec-m" style="width:390px;height:2100px"><div class="hud" style="gap:8px;padding:0 10px"><span class="era" style="padding:3px 8px;font-size:14px">2026</span><span class="arquivo" style="font-size:14px">hello.<b>md</b></span><span class="sp"></span><span class="cal"><span>2/5</span><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span class="som" title="Som desligado"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#B9BCC8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h4l6-5v16l-6-5H3z"/><path d="M17 8l6 10M23 8l-6 10" stroke="#FF8A7A"/></svg></span></div><div style="position:absolute;inset:0;background:#241F38"></div><div class="vpd-quadro" style="left:0;top:56px;width:390px;height:2044px;border-radius:0;border-width:0;border-top:4px solid #101218;box-shadow:none"><div class="vpd-topo" style="gap:6px;padding:0 8px"><svg width="36" height="36" viewBox="0 0 40 40"><circle cx="20" cy="19" r="17" fill="#CFCBD0" stroke="#101218" stroke-width="3"/><ellipse cx="20" cy="22" rx="12" ry="12" fill="#8A5A3C"/><rect x="7" y="18" width="11" height="9" rx="4" fill="#F2F0E8" stroke="#101218" stroke-width="3"/><rect x="22" y="18" width="11" height="9" rx="4" fill="#F2F0E8" stroke="#101218" stroke-width="3"/><path d="M18 22H22" stroke="#101218" stroke-width="3"/><circle cx="12.5" cy="22.5" r="2.4" fill="#101218"/><circle cx="27.5" cy="22.5" r="2.4" fill="#101218"/></svg><span class="vpd-aba on">Segurança</span><span class="vpd-aba">Números</span><span class="vpd-sp"></span><span class="vpd-fechar" title="Fechar (Esc)"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#101218" stroke-width="3.5" stroke-linecap="round"><path d="M4 4l14 14M18 4L4 18"/></svg></span></div><div class="vpd-grade" style="grid-template-columns:minmax(0,1fr);padding:18px 10px 12px"><div class="vpd-cartao"><i class="vpd-pino"></i><div class="vpd-cab"><span class="vpd-num" style="background:#FFB23E">1</span><span class="vpd-fase">Assembly</span><span class="vpd-selo"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#1F5A2E" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8.5l4 4l8 -9"/></svg>tem teste</span></div><b class="vpd-risco">Laço infinito em Assembly</b><p class="vpd-regra">Parado em 10 mil instruções</p><div class="vpd-teste"><small>teste</small><code>linha 1, laço infinito: um programa que nunca termina é parado em 10 mil instruções e a tentativa volta reprovada</code></div></div><div class="vpd-cartao"><i class="vpd-pino"></i><div class="vpd-cab"><span class="vpd-num" style="background:#6FA8FF">2</span><span class="vpd-fase">SQL</span><span class="vpd-selo"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#1F5A2E" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8.5l4 4l8 -9"/></svg>tem teste</span></div><b class="vpd-risco">Consulta pesada</b><p class="vpd-regra">Cancelada em 5 s por outra conexão</p><div class="vpd-teste"><small>teste</small><code>linha 2, consulta pesada: uma consulta de 60 s é cancelada em cerca de 5 s e não aprova</code></div></div><div class="vpd-cartao"><i class="vpd-pino"></i><div class="vpd-cab"><span class="vpd-num" style="background:#6FA8FF">3</span><span class="vpd-fase">SQL</span><span class="vpd-selo"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#1F5A2E" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8.5l4 4l8 -9"/></svg>tem teste</span></div><b class="vpd-risco">Consulta que tenta ler outro jogador</b><p class="vpd-regra">Um usuário por tentativa, só o próprio esquema</p><div class="vpd-teste"><small>teste</small><code>linha 3, ler outro jogador: o SQL do jogador não enxerga a tabela de jogadores nem os dados de outro esquema</code></div></div><div class="vpd-cartao"><i class="vpd-pino"></i><div class="vpd-cab"><span class="vpd-num" style="background:#6FA8FF">4</span><span class="vpd-fase">SQL</span><span class="vpd-selo"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#1F5A2E" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8.5l4 4l8 -9"/></svg>tem teste</span></div><b class="vpd-risco">Banco descartável invadido</b><p class="vpd-regra">Outro projeto, outra senha, dados de mentira</p><div class="vpd-teste"><small>teste</small><code>linha 4, banco descartável invadido: ele é outro banco, com outro usuário e outra senha, e o SQL do jogador não usa a conexão do jogo</code></div></div><div class="vpd-cartao"><i class="vpd-pino"></i><div class="vpd-cab"><span class="vpd-num" style="background:#6FA8FF">5</span><span class="vpd-fase">SQL</span><span class="vpd-selo"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#1F5A2E" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8.5l4 4l8 -9"/></svg>tem teste</span></div><b class="vpd-risco">Restos de tentativas antigas</b><p class="vpd-regra">Esquemas com mais de 10 min são apagados</p><div class="vpd-teste"><small>teste</small><code>linha 5, restos de tentativas antigas: uma tentativa nova pela rota apaga o esquema de 11 minutos atrás e o da própria tentativa some no fim</code></div></div><div class="vpd-cartao"><i class="vpd-pino"></i><div class="vpd-cab"><span class="vpd-num" style="background:#E8A0D8">6</span><span class="vpd-fase">C · PHP · JS</span><span class="vpd-selo"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#1F5A2E" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8.5l4 4l8 -9"/></svg>tem teste</span></div><b class="vpd-risco">JavaScript, C ou PHP hostil</b><p class="vpd-regra">Roda no navegador de quem escreveu</p><div class="vpd-teste"><small>teste</small><code>linha 6, JavaScript, C ou PHP hostil: na versão 1 não há corretor para essas fases e o servidor não executa nem grava o código</code></div></div><div class="vpd-cartao"><i class="vpd-pino"></i><div class="vpd-cab"><span class="vpd-num" style="background:#B79CFF">7</span><span class="vpd-fase">Agentes IA</span><span class="vpd-selo"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#1F5A2E" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8.5l4 4l8 -9"/></svg>tem teste</span></div><b class="vpd-risco">Texto que dá ordens ao agente</b><p class="vpd-regra">Ferramentas em lista fixa; texto lido é dado</p><div class="vpd-teste"><small>teste</small><code>linha 7, texto que dá ordens ao agente: a lista de ferramentas é fixa e nenhuma lê arquivo real, rede ou shell</code></div></div><div class="vpd-cartao"><i class="vpd-pino"></i><div class="vpd-cab"><span class="vpd-num" style="background:#B79CFF">8</span><span class="vpd-fase">Agentes IA</span><span class="vpd-selo"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#1F5A2E" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8.5l4 4l8 -9"/></svg>tem teste</span></div><b class="vpd-risco">Alguém gastando a cota de IA</b><p class="vpd-regra">Limite por jogador e por IP</p><div class="vpd-teste"><small>teste</small><code>linha 8, abuso da cota de IA: o limite por minuto do agente é por jogador e por IP e o teto diário também</code></div></div><p class="vpd-rodape" style="padding:2px 4px">Os oito testes estão em TabelaDeSegurancaTest.php, pasta tests/Feature/Seguranca. Neide: “Desconfie com carinho.”</p></div></div></div>
