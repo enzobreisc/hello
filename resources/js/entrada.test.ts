@@ -40,7 +40,7 @@ describe('entrada estática: página e workflows', () => {
     it('tem menu, aviso em pt-BR com role=status e o link do jogo', () => {
         expect(html).toContain('<html lang="pt-BR">');
         expect(html).toMatch(/id="aviso" role="status"/);
-        expect(html).toContain('Acordando o servidor. Leva cerca de 1 minuto.');
+        expect(html).toContain('Acordando o servidor. Leva cerca de 25 segundos.');
         expect(html).toContain('https://hello-mlfb.onrender.com/spec');
         expect(html).toContain('https://github.com/enzobreisc/hello');
         expect(html).toContain('prefers-reduced-motion');
