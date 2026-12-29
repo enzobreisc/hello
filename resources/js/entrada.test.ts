@@ -1,3 +1,4 @@
+import { existsSync, readFileSync } from 'node:fs';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { acordar } from '../../entrada/acordar.js';
@@ -61,5 +62,27 @@ describe('entrada estática: página e workflows', () => {
         const y = workflowEntrada;
         expect(y).toContain('path: entrada');
         expect(y).toContain('actions/deploy-pages');
+    });
+});
+
+describe('ícone e prévia dos links', () => {
+    const arquivos = ['favicon.svg', 'favicon-32.png', 'favicon.ico', 'apple-touch-icon.png', 'hello-banner.png'];
+
+    it('a página de entrada e o jogo apontam para o ícone e a imagem de prévia', () => {
+        const blade = readFileSync('resources/views/app.blade.php', 'utf8');
+        for (const pagina of [html, blade]) {
+            expect(pagina).toContain('rel="icon"');
+            expect(pagina).toContain('rel="apple-touch-icon"');
+            expect(pagina).toContain('og:image');
+        }
+    });
+
+    it('os arquivos existem e não estão vazios nas duas pastas publicadas', () => {
+        for (const pasta of ['entrada', 'public']) {
+            for (const a of arquivos) {
+                expect(existsSync(`${pasta}/${a}`), `${pasta}/${a}`).toBe(true);
+                expect(readFileSync(`${pasta}/${a}`).length, `${pasta}/${a}`).toBeGreaterThan(100);
+            }
+        }
     });
 });
