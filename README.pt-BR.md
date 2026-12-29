@@ -59,6 +59,8 @@ Quer ver o projeto sem jogar? O [/spec](https://hello-mlfb.onrender.com/spec) mo
 - **Cinco tarefas por fase**, 30 no total. O PC muda de época quando as cinco terminam. A viagem não é um comando que o jogador digita.
 - **O arquivo se chama sempre `hello`**, e só a extensão muda: `hello.asm`, `hello.c`, `hello.php`, `hello.sql`, `hello.js` e, por fim, um agente.
 - **Três modos:** Fácil (pistas grátis, guia da linguagem e passo a passo, pontos x0,5), Normal e Difícil (sem pistas, tentativas limitadas, pontos x1,5). Nenhuma tarefa começa resolvida, e há teste para isso (`tests/Feature/CodigoInicialTest.php`, `resources/js/executores/codigoInicial.test.ts`).
+- **Entrada:** uma cena de apresentação, a pergunta "Você já programou?" (Nunca leva ao Passeio, Um pouco ao Fácil, Sim ao Normal) e só então a primeira cena do jogo, em 1985.
+- **Passeio:** uma trilha de leitura de seis tarefas, uma por época, com o código pronto e a explicação bloco a bloco. Não grava tentativa, não pontua e fica fora do ranking ([docs/passeio.md](docs/passeio.md)).
 - **Ranking** só com o que o servidor corrigiu. C, PHP e JavaScript rodam no navegador de quem joga, então o resultado vale como progresso.
 
 ## Capturas

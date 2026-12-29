@@ -59,6 +59,8 @@ Want to see the project without playing? [/spec](https://hello-mlfb.onrender.com
 - **Five tasks per phase**, 30 in total. The PC changes era when the five are done. Traveling is not a command the player types.
 - **The file is always `hello`**, and only the extension changes: `hello.asm`, `hello.c`, `hello.php`, `hello.sql`, `hello.js`, and finally an agent.
 - **Three modes:** Easy (free hints, language guide and step-by-step, x0.5 points), Normal, and Hard (no hints, limited attempts, x1.5 points). No task starts solved, and a test enforces it (`tests/Feature/CodigoInicialTest.php`, `resources/js/executores/codigoInicial.test.ts`).
+- **Entry:** an intro scene, the question "Have you programmed before?" (Never leads to the Tour, A little to Easy, Yes to Normal) and only then the first scene of the game, in 1985.
+- **Tour (Passeio):** a reading trail of six tasks, one per era, with finished code and a block-by-block explanation. It records no attempt, scores nothing and stays out of the ranking ([docs/passeio.md](docs/passeio.md)).
 - **Ranking** counts only what the server graded. C, PHP and JavaScript run in the player's browser, so their result is progress only.
 
 ## Screenshots
