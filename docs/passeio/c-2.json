@@ -1,0 +1,66 @@
+{
+  "id": "c-2",
+  "titulo": "Achar os pares que somam o total",
+  "em_uma_frase": "O programa procura, numa lista em ordem, os pares de urnas que somam o total esperado, sem repetir nenhum par.",
+  "codigo": "void pares(const int *v, int n, int alvo)\n{\n    int l = 0, r = n - 1;\n\n    while (l < r) {\n        /* A soma de dois int pode passar de INT_MAX e \"dar a volta\" (virar negativa).\n           Em long long (64 bits) ela nunca estoura com dois int. */\n        long long soma = (long long)v[l] + v[r];\n\n        /* Comparar long long com int é seguro: o int é promovido. */\n        if (soma < alvo) l++;\n        else if (soma > alvo) r--;\n        else {\n            printf(\"%d + %d\\n\", v[l], v[r]);\n            do l++; while (l < r && v[l] == v[l - 1]);\n            do r--; while (l < r && v[r] == v[r + 1]);\n        }\n    }\n}\n",
+  "blocos": [
+    {
+      "linhas": [
+        1,
+        4
+      ],
+      "titulo": "Dois marcadores, um em cada ponta",
+      "explica": "A lista está em ordem crescente. Um marcador (l) começa no menor número e outro (r) no maior. Assim dá para andar pela lista uma só vez, como duas pessoas que se aproximam por pontas opostas de um corredor."
+    },
+    {
+      "linhas": [
+        5,
+        10
+      ],
+      "titulo": "Somar sem estourar",
+      "explica": "Enquanto os marcadores não se encontram, soma-se o número de cada um. O resultado vai para uma variável maior, pois somas grandes podem passar do limite de um int e virar negativas, como o odômetro que volta a zero."
+    },
+    {
+      "linhas": [
+        11,
+        12
+      ],
+      "titulo": "Ajustar os marcadores",
+      "explica": "Soma pequena demais: o marcador da esquerda anda para um número maior. Soma grande demais: o da direita anda para um menor. É como procurar um preço na lista ordenada, sem testar todas as combinações."
+    },
+    {
+      "linhas": [
+        13,
+        14
+      ],
+      "titulo": "Achou um par: mostrar na tela",
+      "explica": "Quando a soma é exatamente o alvo, o programa escreve o par no formato 'a + b'. Cada linha da saída é um par que o fiscal do TRE pode conferir."
+    },
+    {
+      "linhas": [
+        15,
+        19
+      ],
+      "titulo": "Pular valores repetidos",
+      "explica": "Depois de mostrar o par, cada marcador anda até encontrar um número diferente do que acabou de usar. Assim, se o 5 aparece três vezes, o par com 5 sai uma única vez. Sem isso, o fiscal veria fraude onde não há."
+    }
+  ],
+  "executar": {
+    "saida": "1 + 9\n3 + 7\n5 + 5",
+    "o_que_mudou": "A lista de urnas 1, 3, 5, 5, 7, 9 com alvo 10 produz três pares, cada um uma única vez."
+  },
+  "glossario": [
+    {
+      "termo": "int",
+      "definicao": "O tipo de número inteiro comum do C. Tem um limite: passando dele, a conta 'dá a volta' e o resultado fica errado."
+    },
+    {
+      "termo": "long long",
+      "definicao": "Um tipo de número inteiro bem maior que o int, que comporta somas grandes sem estourar."
+    },
+    {
+      "termo": "laço (while)",
+      "definicao": "Uma instrução que repete um trecho enquanto uma condição for verdadeira."
+    }
+  ]
+}

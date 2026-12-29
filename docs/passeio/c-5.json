@@ -1,0 +1,94 @@
+{
+  "id": "c-5",
+  "titulo": "A apuração completa das urnas",
+  "em_uma_frase": "O programa lê os boletins, acha os pares que somam o alvo, mostra do maior para o menor e devolve toda a memória.",
+  "codigo": "typedef struct { int *v; int n, cap; } Vetor;\nstruct par { int a, b; struct par *prox; };\n\n/* Da tarefa 1: realloc seguro (resultado em outra variável). */\nint incluir(Vetor *a, int x)\n{\n    int cap, *novo;\n\n    if (a->n == a->cap) {\n        /* dobrar e multiplicar por sizeof(int) tem de caber num int: senão, recuse sem chamar o realloc */\n        if (a->cap > INT_MAX / 2 / (int)sizeof(int)) return 0;\n        cap = a->cap ? a->cap * 2 : 2;\n        novo = realloc(a->v, (size_t)cap * sizeof(int));\n        if (novo == NULL) return 0;       /* falta de memória: o vetor continua como estava */\n        a->v = novo;\n        a->cap = cap;\n    }\n    a->v[a->n++] = x;\n    return 1;\n}\n\nvoid liberar(Vetor *a)\n{\n    free(a->v);\n    a->v = NULL;\n    a->n = a->cap = 0;\n}\n\n/* Agora com validação: devolve quantos leu, ou -1 (com o vetor liberado) se algo der errado. */\nint ler_urnas(const char *texto, Vetor *a)\n{\n    const char *p = texto;\n    char *fim;\n    long x;\n\n    for (;;) {\n        while (*p && isspace((unsigned char)*p)) p++;    /* pula qualquer espaço em branco */\n        if (*p == '\\0') break;                           /* acabou o texto */\n        /* strtol lê um número e põe em \"fim\" o ponto onde parou de entender. */\n        x = strtol(p, &fim, 10);\n        /* fim == p: nem começou um número. *fim sem espaço: sobrou lixo grudado (\"7x\"). */\n        if (fim == p || (*fim && !isspace((unsigned char)*fim))\n            || x < INT_MIN || x > INT_MAX || !incluir(a, (int)x)) {\n            liberar(a);\n            return -1;\n        }\n        p = fim;\n    }\n    return a->n;\n}\n\n/* Subtrair dois int pode estourar (2147483647 - (-1)). Comparar nunca estoura: (a > b) vale 1 ou 0. */\nint comparar(const void *x, const void *y)\n{\n    int a = *(const int *)x, b = *(const int *)y;\n    return (a > b) - (a < b);\n}\n\nvoid liberar_pares(struct par *p)\n{\n    struct par *prox;\n\n    while (p != NULL) {\n        prox = p->prox;\n        free(p);\n        p = prox;\n    }\n}\n\n/* Agora confere o malloc, pula repetidos e, se faltar memória, desfaz o que já fez. */\nstruct par *achar_pares(const Vetor *o, int alvo, int *erro)\n{\n    struct par *lista = NULL, *ultimo = NULL, *novo;\n    int l = 0, r = o->n - 1;\n\n    *erro = 0;\n    while (l < r) {\n        long long soma = (long long)o->v[l] + o->v[r];   /* a soma de dois int cabe em 64 bits */\n        if (soma < alvo) l++;\n        else if (soma > alvo) r--;\n        else {\n            novo = malloc(sizeof *novo);\n            if (novo == NULL) {              /* faltou memória no meio da construção */\n                liberar_pares(lista);        /* desfaz os nós já criados */\n                *erro = 1;\n                return NULL;\n            }\n            novo->a = o->v[l]; novo->b = o->v[r];\n            novo->prox = NULL;\n            if (ultimo == NULL) lista = novo;\n            else ultimo->prox = novo;\n            ultimo = novo;\n            /* pula os valores repetidos, sem sair da lista */\n            do l++; while (l < r && o->v[l] == o->v[l - 1]);\n            do r--; while (l < r && o->v[r] == o->v[r + 1]);\n        }\n    }\n    return lista;\n}\n\nstruct par *inverter(struct par *p)\n{\n    struct par *ant = NULL, *prox;\n\n    while (p != NULL) {\n        prox = p->prox;\n        p->prox = ant;\n        ant = p;\n        p = prox;\n    }\n    return ant;\n}\n\nvoid apurar(const char *texto, int alvo)\n{\n    Vetor urnas = { NULL, 0, 0 };\n    struct par *pares, *q;\n    int n, erro;\n\n    n = ler_urnas(texto, &urnas);\n    if (n < 0) {                             /* lixo no texto: a leitura já liberou o vetor */\n        printf(\"urna invalida\\n\");\n        return;\n    }\n    qsort(urnas.v, urnas.n, sizeof(int), comparar);\n    pares = achar_pares(&urnas, alvo, &erro);\n    if (erro) {                              /* achar_pares já liberou os pares */\n        printf(\"sem memoria\\n\");\n        liberar(&urnas);\n        return;\n    }\n    pares = inverter(pares);\n    for (q = pares; q != NULL; q = q->prox)\n        printf(\"%d + %d\\n\", q->a, q->b);\n    liberar_pares(pares);\n    liberar(&urnas);\n}\n",
+  "blocos": [
+    {
+      "linhas": [
+        1,
+        27
+      ],
+      "titulo": "Peças da tarefa 1: a caixa que cresce",
+      "explica": "Aqui estão os dois moldes (a caixa de números e o par de urnas) e as funções incluir e liberar da tarefa 1. A caixa cresce quando enche e, se faltar memória, continua intacta. Liberar devolve tudo ao computador."
+    },
+    {
+      "linhas": [
+        28,
+        50
+      ],
+      "titulo": "Ler o texto dos boletins",
+      "explica": "ler_urnas lê números separados por qualquer espaço e os guarda na caixa. Se achar lixo, como '7x', um número gigante ou falta de memória, devolve a caixa e responde -1. Se tudo deu certo, responde quantos leu."
+    },
+    {
+      "linhas": [
+        51,
+        57
+      ],
+      "titulo": "Ordenar sem estourar",
+      "explica": "comparar diz qual de dois números é o maior, para o qsort pôr a lista em ordem crescente. Subtrair os dois poderia estourar o limite do int. Comparar com maior e menor dá sempre 1, 0 ou -1."
+    },
+    {
+      "linhas": [
+        58,
+        68
+      ],
+      "titulo": "Peça da tarefa 4: devolver os pares",
+      "explica": "liberar_pares percorre a lista de pares e devolve cada nó. Antes de liberar, ela anota o próximo, a mesma ordem cuidadosa da tarefa 4. Sem isso, o programa leria memória que já não é dele."
+    },
+    {
+      "linhas": [
+        69,
+        99
+      ],
+      "titulo": "Peça da tarefa 2: achar os pares",
+      "explica": "Dois marcadores andam pela lista ordenada, como na tarefa 2, somando sem estourar e pulando repetidos. Cada par vira um nó novo. Se faltar memória no meio, os nós já criados são devolvidos e o erro é avisado."
+    },
+    {
+      "linhas": [
+        100,
+        112
+      ],
+      "titulo": "Peça da tarefa 3: inverter a lista",
+      "explica": "Os pares saem em ordem crescente, mas o juiz quer do maior para o menor. Como na tarefa 3, cada nó passa a apontar para o anterior, sem cópias. O último vira o primeiro."
+    },
+    {
+      "linhas": [
+        113,
+        124
+      ],
+      "titulo": "Começar a apuração e ler as urnas",
+      "explica": "apurar prepara a caixa vazia e chama ler_urnas. Se o texto tinha lixo, escreve 'urna invalida' e para. A leitura já devolveu a memória, então nada fica sobrando."
+    },
+    {
+      "linhas": [
+        125,
+        137
+      ],
+      "titulo": "Ordenar, achar, mostrar e limpar",
+      "explica": "Põe as urnas em ordem, acha os pares, inverte a lista e imprime cada 'a + b'. Se faltou memória, escreve 'sem memoria'. Em todos os caminhos, a caixa e os pares são devolvidos antes do fim."
+    }
+  ],
+  "executar": {
+    "saida": "5 + 5\n3 + 7\n1 + 9",
+    "o_que_mudou": "A apuração do 1º turno mostra os pares do maior para o menor, e o programa termina sem nenhum bloco de memória sobrando."
+  },
+  "glossario": [
+    {
+      "termo": "qsort",
+      "definicao": "Função pronta do C que coloca uma lista de números em ordem."
+    },
+    {
+      "termo": "strtol",
+      "definicao": "Função pronta do C que lê um número escrito num texto e avisa onde parou de entender."
+    },
+    {
+      "termo": "vazamento",
+      "definicao": "Memória pedida e nunca devolvida."
+    },
+    {
+      "termo": "nó",
+      "definicao": "Um item de uma lista ligada, com um valor e o endereço do próximo item."
+    }
+  ]
+}

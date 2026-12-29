@@ -1,0 +1,78 @@
+{
+  "id": "c-4",
+  "titulo": "Devolver a memória na ordem certa",
+  "em_uma_frase": "O programa libera a lista e os nomes sem deixar sobras, pode ser chamado duas vezes e também remove um nome pelo nome.",
+  "codigo": "struct no {\n    char *nome;          /* veio de malloc */\n    struct no *prox;\n};\n\nvoid limpar(struct no *p)\n{\n    struct no *prox;\n\n    while (p != NULL) {\n        prox = p->prox;\n        free(p->nome);\n        free(p);\n        p = prox;\n    }\n}\n\n/* Recebe o ENDEREÇO da cabeça (struct no **) para poder trocá-la por NULL. */\nvoid limpar_seguro(struct no **cab)\n{\n    limpar(*cab);\n    /* Depois do free o endereço velho não vale mais: zere-o. Uma segunda chamada vê NULL e não faz nada. */\n    *cab = NULL;\n}\n\nint remover(struct no **cab, const char *nome)\n{\n    struct no *p, *ant = NULL;     /* ant: o nó anterior ao que estamos olhando */\n\n    for (p = *cab; p != NULL; ant = p, p = p->prox) {\n        /* Um nome pode ser NULL: só compare se existir. */\n        if (p->nome != NULL && strcmp(p->nome, nome) == 0) {\n            /* Religue ANTES de liberar: o anterior (ou a cabeça) passa a apontar para o seguinte. */\n            if (ant == NULL) *cab = p->prox;\n            else ant->prox = p->prox;\n            free(p->nome);\n            free(p);\n            return 1;     /* tirou o primeiro com esse nome */\n        }\n    }\n    return 0;             /* não achou; nada foi alterado */\n}\n",
+  "blocos": [
+    {
+      "linhas": [
+        1,
+        5
+      ],
+      "titulo": "Um item com nome",
+      "explica": "Cada nó guarda um nome (um texto que foi pedido ao computador) e o endereço do próximo nó. Isso importa: cada nó tem dois pedaços de memória, e os dois precisam ser devolvidos."
+    },
+    {
+      "linhas": [
+        6,
+        16
+      ],
+      "titulo": "Limpar a lista na ordem certa",
+      "explica": "Antes de liberar um nó, o programa anota quem é o próximo. Depois libera o nome e o nó. Liberar primeiro e ler o próximo depois é como demolir a casa e então olhar o endereço do vizinho que estava dentro dela."
+    },
+    {
+      "linhas": [
+        17,
+        24
+      ],
+      "titulo": "Limpar duas vezes sem problema",
+      "explica": "limpar_seguro chama a limpeza e depois troca a cabeça da lista por NULL. Numa segunda chamada, a cabeça já é NULL e nada acontece. Sem isso, liberar o mesmo bloco duas vezes poderia derrubar o programa."
+    },
+    {
+      "linhas": [
+        25,
+        32
+      ],
+      "titulo": "Procurar o nome na lista",
+      "explica": "remover anda pela lista guardando também o nó anterior. Para cada nó, confere se o nome existe e se é o procurado. A conferência de NULL evita derrubar o programa quando algum nome estiver vazio."
+    },
+    {
+      "linhas": [
+        33,
+        35
+      ],
+      "titulo": "Religar a lista antes de liberar",
+      "explica": "Achado o nó, quem vinha antes passa a apontar para o seguinte, e se era o primeiro, é a cabeça que muda. É como tirar um elo da corrente e reconectar as pontas antes de jogar o elo fora."
+    },
+    {
+      "linhas": [
+        36,
+        42
+      ],
+      "titulo": "Liberar e avisar o resultado",
+      "explica": "Libera o nome e o nó removido e devolve 1, avisando que achou. Se o laço terminar sem achar, devolve 0 e a lista fica intacta. Só o primeiro nome igual é removido."
+    }
+  ],
+  "executar": {
+    "saida": "0 nomes perdidos\n0 leituras depois do free",
+    "o_que_mudou": "Nenhum nome ficou sem dono na memória e nenhum bloco liberado foi lido de novo."
+  },
+  "glossario": [
+    {
+      "termo": "free",
+      "definicao": "Devolve ao computador um bloco de memória que foi pedido antes."
+    },
+    {
+      "termo": "vazamento",
+      "definicao": "Memória pedida e nunca devolvida. A cada rodada, sobra menos para o programa."
+    },
+    {
+      "termo": "ponteiro",
+      "definicao": "Um valor que guarda o endereço de algo na memória, como o número de uma casa numa rua."
+    },
+    {
+      "termo": "NULL",
+      "definicao": "O valor que significa 'nenhum lugar'."
+    }
+  ]
+}
