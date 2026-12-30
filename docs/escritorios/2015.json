@@ -30,7 +30,7 @@
     {
       "id": "obj-notebook", "numero": 1, "tipo": "editor", "rotulo": "Notebook", "chegada": "Você está no notebook.", "atalho": 1,
       "descricao": "Notebook com adesivos e vinte abas abertas. Abre o editor da tarefa.",
-      "area": { "x": 738, "y": 472, "w": 258, "h": 142 }, "para": "w-notebook"
+      "area": { "x": 738, "y": 500, "w": 258, "h": 114 }, "para": "w-notebook"
     },
     {
       "id": "obj-quadro", "numero": 2, "tipo": "canal", "rotulo": "Quadro branco", "chegada": "Você está no quadro branco.", "atalho": 2,
@@ -41,7 +41,7 @@
     {
       "id": "obj-chat", "numero": 3, "tipo": "canal", "rotulo": "Chat da equipe", "chegada": "Você está no chat da equipe.", "atalho": 3,
       "descricao": "O chat da equipe, aberto no notebook. Bia, Leo e o Hello escrevem aqui.",
-      "area": { "x": 772, "y": 418, "w": 132, "h": 52 }, "para": "w-notebook",
+      "area": { "x": 772, "y": 418, "w": 132, "h": 44 }, "para": "w-notebook",
       "canal": "chat", "de": ["bia", "leo", "hello"]
     },
     {
@@ -112,9 +112,9 @@
       "area": { "x": 198, "y": 398, "w": 162, "h": 212 }, "para": "w-cafe"
     },
     {
-      "id": "obj-passeio", "numero": 16, "tipo": "passeio", "rotulo": "Passeio com o Hello", "chegada": "Você está no Hello, no canto do notebook.",
+      "id": "obj-passeio", "numero": 16, "tipo": "passeio", "rotulo": "Hello", "chegada": "Você está no Hello, sobre o notebook.",
       "descricao": "O Hello oferece o Passeio da tarefa: o programa pronto, explicado. Vale 0 ponto e fica fora do ranking.",
-      "area": { "x": 908, "y": 418, "w": 52, "h": 52 }, "para": "w-notebook"
+      "area": { "x": 926, "y": 364, "w": 52, "h": 48 }, "para": "w-notebook"
     }
   ],
   "npcs": [
@@ -158,11 +158,11 @@
   "segredo": {
     "objeto": "obj-mapa",
     "falas": [
-      "Mapa do bairro: três pinos, eletricista, diarista e professor.",
-      "Máquina de café: o bilhete diz ACABOU. Sempre diz, na hora de fechar o cartão.",
-      "Mapa do bairro: o pino azul é o eletricista. Às 18h alguém vai precisar dele.",
-      "Máquina de café: a cápsula nova fica para amanhã. A de ontem também ficou.",
-      "Mapa do bairro: a busca de pessoas existe para ligar um desses pinos a quem precisa."
+      "Na Mão na Roda, cada canto guarda um pedaço da história de quem passou por aqui.",
+      "Tem coisa que só o time sabe. O resto fica para quem olhar com calma.",
+      "Às 18h alguém vai precisar achar um profissional por perto. Tudo isso começa num canto assim.",
+      "Esse canto já viu muita sexta-feira de lançamento.",
+      "Quem tem pressa abre o cartão. Quem tem calma repara no detalhe."
     ]
   },
   "porta": {

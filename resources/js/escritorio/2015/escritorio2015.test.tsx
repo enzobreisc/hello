@@ -83,10 +83,10 @@ describe('a arte de 2015', () => {
         }
     });
 
-    it('não desenha nome de pessoa: o nome do NPC é a pílula do motor, não um segundo rótulo na arte', () => {
+    it('desenha a plaquinha de nome de Bia, Leo e Carol: o CSS do motor esconde a pílula do NPC porque a cena já a traz', () => {
         const { container } = desenhar('mar', 2);
         const textos = [...container.querySelectorAll('text')].map((t) => t.textContent);
-        for (const nome of ['Bia', 'Leo', 'Carol']) expect(textos).not.toContain(nome);
+        for (const nome of ['Bia', 'Leo', 'Carol']) expect(textos).toContain(nome);
     });
 
     it('o quadro de cartões anda com as tarefas: A FAZER, FAZENDO e FEITO', () => {
@@ -266,9 +266,9 @@ describe('a cena de 2015 montada pelo motor', () => {
         const p = props();
         await montar(p);
         fireEvent.click(objeto('obj-mapa'));
-        expect(screen.getByRole('status').textContent).toMatch(/Mapa do bairro|Máquina de café/);
+        expect(conteudo.segredo.falas).toContain(screen.getByRole('status').textContent);
         fireEvent.click(objeto('obj-cafe'));
-        expect(screen.getByRole('status').textContent).toMatch(/Mapa do bairro|Máquina de café/);
+        expect(conteudo.segredo.falas).toContain(screen.getByRole('status').textContent);
         expect(p.mesa.abrirMesa).not.toHaveBeenCalled();
     });
 

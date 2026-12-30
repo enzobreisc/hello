@@ -10,9 +10,9 @@
 //  - separa o dev (que o motor move) do resto do cenário;
 //  - troca as peças que mudam com o progresso por código que lê `feitas` e `epoca`: o quadro de cartões (os cartões
 //    andam de A FAZER para FAZENDO e FEITO), o painel "ciclo de entrega", a porta (trancada ou aberta) e o adesivo (com estrela);
-//  - tira as plaquinhas de nome da Bia, do Leo e da Carol (o motor já põe o nome de cada NPC por cima);
+//  - mantém as plaquinhas de nome desenhadas (o CSS do motor esconde a pílula do NPC porque a cena já a traz);
 //  - acrescenta três peças pequenas que as telas aprovadas não desenham: a caixa de e-mail (pontos 5), o bilhete do
-//    Seu Armando (13) e o Hello no canto do notebook (16). Todas chapadas, no mesmo traço;
+//    Seu Armando (13) e o Hello sobre o notebook (16). Todas chapadas, no mesmo traço;
 //  - converte atributos para JSX. A arte não leva evento, script, foreignObject nem href: o contrato confere.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
@@ -95,7 +95,7 @@ const adesivoDez = textoDe(dez, 'obj-adesivo').replace(/^<g id="[^"]+"\s*>/, '<g
 // ---------- peças novas (chapadas, no traço das aprovadas)
 const caixaDeEmail = `<g><rect x="668" y="594" width="58" height="16" rx="4" fill="#8D929B" stroke="#101218" stroke-width="3"/><rect x="674" y="568" width="44" height="30" rx="3" fill="#F5F6F8" stroke="#101218" stroke-width="3" transform="rotate(-6 696 583)"/><path d="M674 570l22 14l22 -14" fill="none" stroke="#101218" stroke-width="3" stroke-linejoin="round" transform="rotate(-6 696 583)"/><rect x="680" y="574" width="44" height="30" rx="3" fill="#FFF6CC" stroke="#101218" stroke-width="3" transform="rotate(5 702 589)"/><path d="M680 576l22 14l22 -14" fill="none" stroke="#101218" stroke-width="3" stroke-linejoin="round" transform="rotate(5 702 589)"/></g>`;
 const bilheteDoArmando = `<g transform="rotate(2 676 370)"><rect x="616" y="342" width="120" height="58" rx="3" fill="#A5D67B" stroke="#101218" stroke-width="3"/><text x="624" y="362" ${FONTE} font-size="13" font-weight="700" fill="#101218">Quem testa</text><text x="624" y="379" ${FONTE} font-size="13" font-weight="700" fill="#101218">o seu teste?</text><text x="624" y="394" ${FONTE} font-size="11" font-weight="600" fill="#394050">Armando</text></g>`;
-const helloNoCanto = `<g><path d="M920 466l-6 10l16 -8z" fill="#FFD84A" stroke="#101218" stroke-width="3" stroke-linejoin="round"/><rect x="912" y="424" width="44" height="40" rx="12" fill="#FFD84A" stroke="#101218" stroke-width="3"/><circle cx="926" cy="441" r="3.5" fill="#101218"/><circle cx="942" cy="441" r="3.5" fill="#101218"/><path d="M924 452Q934 459 944 452" fill="none" stroke="#101218" stroke-width="3" stroke-linecap="round"/></g>`;
+const helloNoCanto = `<g><path d="M944 412l-6 -10l16 0z" fill="#FFD84A" stroke="#101218" stroke-width="3" stroke-linejoin="round"/><rect x="930" y="368" width="44" height="40" rx="12" fill="#FFD84A" stroke="#101218" stroke-width="3"/><circle cx="944" cy="385" r="3.5" fill="#101218"/><circle cx="960" cy="385" r="3.5" fill="#101218"/><path d="M942 396Q952 403 962 396" fill="none" stroke="#101218" stroke-width="3" stroke-linecap="round"/></g>`;
 
 // ---------- o resto do cenário, com marcas no lugar do que varia
 let sem = base;
@@ -114,11 +114,6 @@ sem = depoisDe(sem, 'obj-caneca', '@@email@@');
 sem = depoisDe(sem, 'obj-notebook', '@@hello@@');
 // A cena só desenha; o objeto é um botão HTML por cima. Os ids dos grupos saem do DOM.
 sem = sem.replace(/<g id="obj-[a-z-]+"/g, '<g');
-// As plaquinhas de nome (a Bia, o Leo e a Carol) são do motor: duas pílulas por pessoa seriam ruído.
-const antes = sem.length;
-sem = sem.replace(/<rect x="-?[\d.]+" y="-\d+" width="\d+" height="26" rx="13" fill="#F2F0E8" stroke="#101218" stroke-width="3"\s*\/><text [^>]*>(Bia|Leo|Carol)<\/text>/g, '');
-if (antes - sem.length < 300) throw new Error('as plaquinhas de nome não saíram: reveja o gerador');
-
 const pontos = (base.match(/<g id="obj-/g) ?? []).length;
 if (pontos < 19) throw new Error(`a cena aprovada mudou (${pontos} grupos)`);
 
