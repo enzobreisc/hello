@@ -228,6 +228,43 @@ describe("Tela de escolha do modo", () => {
             expect(visit).not.toHaveBeenCalled();
         });
 
+        it("mostra os passos da entrada, com o segundo marcado", () => {
+            render(<Modo modos={modos} atual="normal" primeiraFase={1} />);
+            const passos = screen.getAllByRole("listitem");
+            expect(passos.map((p) => p.textContent)).toEqual([
+                "1 · Introdução",
+                "2 · Seu ritmo",
+                "3 · Abertura",
+            ]);
+            expect(passos[1]).toHaveAttribute("aria-current", "step");
+        });
+
+        it("cada cartão traz a nota do que muda e o aviso sai do nome do botão", () => {
+            render(<Modo modos={modos} atual="normal" primeiraFase={1} />);
+            expect(screen.getByText("Fora do ranking")).toBeInTheDocument();
+            expect(screen.getByText("Pistas grátis")).toBeInTheDocument();
+            expect(screen.getByText("Pistas custam pontos")).toBeInTheDocument();
+            expect(
+                screen.getByRole("button", { name: /Um pouco\./ }),
+            ).toHaveAccessibleDescription(/Modo Fácil: código guiado/);
+        });
+
+        it('"Voltar" leva à introdução, mas só na primeira vez', () => {
+            const { unmount } = render(
+                <Modo modos={modos} atual="normal" primeiraFase={1} />,
+            );
+            expect(
+                screen.getByRole("link", { name: /Voltar/ }),
+            ).toHaveAttribute("href", "/introducao");
+            unmount();
+            render(
+                <Modo modos={modos} atual="normal" primeiraFase={1} jaEscolheu />,
+            );
+            expect(
+                screen.queryByRole("link", { name: /Voltar/ }),
+            ).not.toBeInTheDocument();
+        });
+
         it('o link "Prefiro escolher o modo eu mesmo" mostra os três cartões', () => {
             render(<Modo modos={modos} atual="normal" primeiraFase={1} />);
             fireEvent.click(

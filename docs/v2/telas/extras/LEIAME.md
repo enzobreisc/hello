@@ -45,3 +45,16 @@ Oito telas HTML, no contrato do `../ESTILO.md`: um `<style>` (com o `base.css` i
 4. **O esboço da introdução** tem a divisão no meio do monitor. Ela pode virar animação (o lápis desenhando a outra metade) se a introdução puder ter movimento. Em estático, fica como está.
 5. **Modo sem cartão pré-escolhido.** Nenhum dos três vem marcado, como na tela atual. Se o dono quiser sugerir um (por exemplo "Um pouco"), é só um contorno âmbar.
 6. **Botão "Levantar da mesa"** está na barra de cima (âmbar) no desktop e embaixo no mobile. Se o `Esc` for ligado a isso, o atalho aparece só no desktop.
+
+## Implementação de introdução e modo (React) e o que divergiu do desenho
+
+`resources/js/paginas/Introducao.tsx` e `Modo.tsx` passam a seguir `introducao-*.html` e `modo-*.html`, sem flag. A lógica, as rotas, os textos de acessibilidade e os testes da v1 ficaram. Divergências:
+
+- **Modo mantém o cabeçalho do jogo** (`Layout`, com a marca e o menu de conta) em vez da barra própria do desenho. Por isso a marca não se repete: só os passos "1 · Introdução, 2 · Seu ritmo, 3 · Abertura" aparecem (`<ol>` com `aria-current="step"`; no celular viram as três barrinhas, e o texto fica para o leitor de tela). Os testes da v1 exigem o topo com a navegação da conta.
+- **"← Voltar" só aparece na primeira vez** (leva a `/introducao`). Quem volta pela fase para trocar de modo não deve ver um botão que o manda à introdução.
+- **O cartão inteiro é o botão.** "Escolher" é só o desenho do que o clique faz (`aria-hidden`), para não haver botão dentro de botão. O nome do botão é o título da resposta e a descrição vem por `aria-describedby`, como na v1.
+- **"Prefiro escolher o modo eu mesmo" fica** no rodapé (não está no desenho). A tela que ele abre, com as três colunas e o multiplicador, também não foi desenhada: foi reestilizada no mesmo tom (cartões de papel, contorno de tinta, escolhido com aro âmbar, "(•) escolhido" em texto) e mantém o "a seguir: hello.ext · ano".
+- **Os seis arquivos da introdução são HTML + SVG pequeno**, não um SVG por arquivo: a folha com canto dobrado (desktop, a partir de 1240 px) e a linha de 54 px (abaixo disso) são o mesmo elemento com CSS diferente. Entre 600 e 1239 px (não desenhado) a página fica numa coluna: logo, frase, texto, cena, linhas, botão.
+- **O texto "Um jogo sobre a vida de dev…" some abaixo de 600 px**, como no desenho do celular.
+- **O lápis fica parado** (decisão 4 do dono: só vira animação se ele pedir). Todo movimento do Modo (cartão sobe 3 px ao passar o mouse, botão afunda ao apertar) só existe sem `prefers-reduced-motion: reduce`.
+- Contraste conferido nos pares de cada cartão; a faixa da extensão segue o que está em "De onde veio cada coisa".

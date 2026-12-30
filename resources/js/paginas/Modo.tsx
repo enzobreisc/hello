@@ -1,7 +1,14 @@
-import { Head, router } from "@inertiajs/react";
-import { useEffect, useId, useRef, useState } from "react";
+import { Head, Link, router } from "@inertiajs/react";
+import { useEffect, useId, useRef, useState, type CSSProperties, type ReactElement } from "react";
 
 import Layout from "../componentes/Layout";
+import {
+    IlustracaoFacil,
+    IlustracaoNormal,
+    IlustracaoPasseio,
+} from "../entrada/Ilustracoes";
+import Seta from "../entrada/Seta";
+import "../entrada/entrada.css";
 import { escolherModo } from "../fase/api";
 import { MULTIPLICADOR_DO_MODO } from "../fase/modos";
 import { corDaFase } from "../tema";
@@ -26,6 +33,47 @@ const EXTENSAO_DA_FASE: Record<number, { ext: string; ano: number }> = {
     5: { ext: "js", ano: 2015 },
     6: { ext: "md", ano: 2026 },
 };
+
+/** As três respostas de "Você já programou?": o texto de cada uma é o da v1. `modo` vazio = Passeio (não grava modo). */
+const RESPOSTAS: {
+    pilula: string;
+    titulo: string;
+    explica: string;
+    nota: string;
+    arte: string;
+    modo?: ModoDeJogo;
+    Arte: () => ReactElement;
+}[] = [
+    {
+        pilula: "Passeio",
+        titulo: "Nunca. Quero só ver como é.",
+        explica:
+            "Passeio: você vê o código pronto e lê o que cada parte faz, sem digitar nada.",
+        nota: "Fora do ranking",
+        arte: "#2D6CA2",
+        Arte: IlustracaoPasseio,
+    },
+    {
+        pilula: "Fácil",
+        titulo: "Um pouco.",
+        explica:
+            "Modo Fácil: código guiado, pistas grátis e a solução comentada se travar.",
+        nota: "Pistas grátis",
+        arte: "#5E8F8A",
+        modo: "facil",
+        Arte: IlustracaoFacil,
+    },
+    {
+        pilula: "Normal",
+        titulo: "Sim, bastante.",
+        explica:
+            "Modo Normal: o jogo como foi desenhado, com pistas que custam pontos.",
+        nota: "Pistas custam pontos",
+        arte: "#D9533B",
+        modo: "normal",
+        Arte: IlustracaoNormal,
+    },
+];
 
 /**
  * A escolha do modo, logo depois da introdução e antes da abertura. Três cartões, cada um com o que muda.
@@ -70,6 +118,15 @@ export default function Modo({
         }
     };
 
+    /** Sem modo é o Passeio: vai direto, sem gravar nada. */
+    const escolherResposta = (modo?: ModoDeJogo) => {
+        if (modo) {
+            void responder(modo);
+        } else {
+            router.visit("/passeio");
+        }
+    };
+
     const seguir = async () => {
         setEnviando(true);
         setErro(null);
@@ -87,19 +144,23 @@ export default function Modo({
     };
 
     return (
-        <Layout>
+        <Layout larga>
             <Head title="Escolha o modo" />
-            <div className="modo-tela">
-                {/* O arquivo que vem a seguir: a mesma linha "hello.ext · ano" do início e das cenas. */}
-                {ext && (
-                    <p className="modo-a-seguir mono">
-                        a seguir: hello
-                        <span style={{ color: corDaFase[primeiraFase] }}>
-                            .{ext.ext}
-                        </span>{" "}
-                        <span className="suave">· {ext.ano}</span>
-                    </p>
-                )}
+            <div className="entrada modo-tela">
+                <ol className="modo-passos" aria-label="Passos da entrada">
+                    <li className="ok">
+                        <span className="modo-passo-n">1</span>
+                        <span className="modo-passo-nome"> · Introdução</span>
+                    </li>
+                    <li className="at" aria-current="step">
+                        <span className="modo-passo-n">2</span>
+                        <span className="modo-passo-nome"> · Seu ritmo</span>
+                    </li>
+                    <li>
+                        <span className="modo-passo-n">3</span>
+                        <span className="modo-passo-nome"> · Abertura</span>
+                    </li>
+                </ol>
                 {!escolhendoSozinho ? (
                     <section
                         className="modo-pergunta"
@@ -111,62 +172,47 @@ export default function Modo({
                             de ideia depois.
                         </p>
                         <div className="modo-respostas">
-                            <button
-                                type="button"
-                                className="modo-resposta"
-                                disabled={enviando}
-                                aria-describedby={`${prefixo}-r1`}
-                                onClick={() => router.visit("/passeio")}
-                            >
-                                <span className="modo-resposta-titulo">
-                                    Nunca. Quero só ver como é.
-                                </span>
-                                <span
-                                    className="modo-resposta-explica"
-                                    id={`${prefixo}-r1`}
+                            {RESPOSTAS.map((r, i) => (
+                                <button
+                                    key={r.pilula}
+                                    type="button"
+                                    className="modo-resposta"
+                                    style={{ "--arte": r.arte } as CSSProperties}
+                                    disabled={enviando}
+                                    aria-describedby={`${prefixo}-r${i + 1}`}
+                                    onClick={() => escolherResposta(r.modo)}
                                 >
-                                    Passeio: você vê o código pronto e lê o que
-                                    cada parte faz, sem digitar nada.
-                                </span>
-                            </button>
-                            <button
-                                type="button"
-                                className="modo-resposta"
-                                disabled={enviando}
-                                aria-describedby={`${prefixo}-r2`}
-                                onClick={() => void responder("facil")}
-                            >
-                                <span className="modo-resposta-titulo">
-                                    Um pouco.
-                                </span>
-                                <span
-                                    className="modo-resposta-explica"
-                                    id={`${prefixo}-r2`}
-                                >
-                                    Modo Fácil: código guiado, pistas grátis e a
-                                    solução comentada se travar.
-                                </span>
-                            </button>
-                            <button
-                                type="button"
-                                className="modo-resposta"
-                                disabled={enviando}
-                                aria-describedby={`${prefixo}-r3`}
-                                onClick={() => void responder("normal")}
-                            >
-                                <span className="modo-resposta-titulo">
-                                    Sim, bastante.
-                                </span>
-                                <span
-                                    className="modo-resposta-explica"
-                                    id={`${prefixo}-r3`}
-                                >
-                                    Modo Normal: o jogo como foi desenhado, com
-                                    pistas que custam pontos.
-                                </span>
-                            </button>
+                                    <span className="modo-resposta-arte">
+                                        <r.Arte />
+                                        <span className="modo-pilula modo-pilula-arte" aria-hidden="true">
+                                            {r.pilula}
+                                        </span>
+                                    </span>
+                                    <span className="modo-resposta-txt">
+                                        <span className="modo-pilula" aria-hidden="true">
+                                            {r.pilula}
+                                        </span>
+                                        <span className="modo-resposta-titulo">
+                                            {r.titulo}
+                                        </span>
+                                        <span
+                                            className="modo-resposta-explica"
+                                            id={`${prefixo}-r${i + 1}`}
+                                        >
+                                            {r.explica}
+                                        </span>
+                                    </span>
+                                    <span className="modo-resposta-rodape">
+                                        <span className="modo-nota">{r.nota}</span>
+                                        <span className="entrada-btn modo-escolher" aria-hidden="true">
+                                            Escolher
+                                            <Seta cor="#FFB23E" />
+                                        </span>
+                                    </span>
+                                </button>
+                            ))}
                         </div>
-                        <p className="modo-passeio-aviso mono suave">
+                        <p className="modo-passeio-aviso mono">
                             O Passeio não vale pontos nem ranking.
                         </p>
                         {erro && (
@@ -174,19 +220,36 @@ export default function Modo({
                                 {erro}
                             </p>
                         )}
-                        <button
-                            type="button"
-                            className="modo-link"
-                            onClick={() => {
-                                veioDaPergunta.current = true;
-                                setEscolhendoSozinho(true);
-                            }}
-                        >
-                            Prefiro escolher o modo eu mesmo
-                        </button>
+                        <div className="modo-rodape">
+                            {!jaEscolheu && (
+                                <Link href="/introducao" className="entrada-btn sec modo-voltar">
+                                    ← Voltar
+                                </Link>
+                            )}
+                            <button
+                                type="button"
+                                className="modo-link"
+                                onClick={() => {
+                                    veioDaPergunta.current = true;
+                                    setEscolhendoSozinho(true);
+                                }}
+                            >
+                                Prefiro escolher o modo eu mesmo
+                            </button>
+                        </div>
                     </section>
                 ) : (
                     <>
+                        {/* O arquivo que vem a seguir: a mesma linha "hello.ext · ano" do início e das cenas. */}
+                        {ext && (
+                            <p className="modo-a-seguir mono">
+                                a seguir: hello
+                                <span style={{ color: corDaFase[primeiraFase] }}>
+                                    .{ext.ext}
+                                </span>{" "}
+                                <span className="suave">· {ext.ano}</span>
+                            </p>
+                        )}
                         <fieldset className="modo-escolha">
                             <legend>
                                 <h1 ref={titulo} tabIndex={-1}>

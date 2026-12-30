@@ -1,42 +1,66 @@
-/* Escolha do modo (direção B, moldura escura): três colunas com o multiplicador grande e o que muda em lista.
-   A coluna escolhida ganha fundo #161922 e barra âmbar em cima; o estado também sai em texto "(•) escolhido". */
+/* Escolha do modo, na estética indie chapada de docs/v2/telas/extras/modo-*.html.
+   Desktop: "Você já programou?" com três cartões ilustrados lado a lado. Celular: cartões em linha, ilustração à esquerda.
+   O cartão inteiro é o botão: "Escolher" é só o desenho do que ele faz. A escolha detalhada (três colunas com o multiplicador)
+   segue o mesmo tom, em cartões de papel. */
+
+/* A moldura larga (como a do início): sem isto, o CSS do início só chega se aquela página tiver sido aberta antes. */
+.palco-larga {
+    max-width: 1240px;
+}
 
 .modo-tela {
-    --fundo-moldura: #101218;
-    --grade: #171a22;
-    --texto-moldura: #f2f0e8;
-    --secundario: #b9bcc8;
-    --borda: #343846;
-    --borda-forte: #4a5062;
-    --cartao: #161922;
-    --ambar: #ffb23e;
-    --verde: #5cff8f;
-
     display: flex;
     flex-direction: column;
     gap: 0;
-    padding: 28px 40px 40px;
+    padding: 24px 40px 40px;
     border-radius: 4px;
-    color: var(--texto-moldura);
-    background-color: var(--fundo-moldura);
-    background-image:
-        linear-gradient(var(--grade) 1px, transparent 1px),
-        linear-gradient(90deg, var(--grade) 1px, transparent 1px);
-    background-size: 48px 48px;
-    font-family: var(--fonte-ui);
-}
-
-.modo-tela :focus-visible {
-    outline: 2px solid var(--ambar);
-    outline-offset: 3px;
+    color: var(--e-papel);
+    background: var(--e-tinta);
 }
 
 .modo-tela .mono {
-    font-family: var(--fonte-codigo);
+    font-family: var(--e-mono);
 }
 
 .modo-tela .suave {
-    color: var(--secundario);
+    color: var(--e-suave);
+}
+
+/* Passos: "1 · Introdução, 2 · Seu ritmo, 3 · Abertura". No celular só as barrinhas (o texto fica para o leitor de tela). */
+.modo-passos {
+    list-style: none;
+    margin: 0 0 0 auto;
+    padding: 0;
+    display: flex;
+    gap: 6px;
+    font: 600 13px var(--e-mono);
+}
+
+.modo-passos li {
+    display: block;
+    width: 22px;
+    height: 8px;
+    border-radius: 99px;
+    background: var(--e-linha);
+    overflow: hidden;
+}
+
+.modo-passos li.ok {
+    background: var(--e-suave);
+}
+
+.modo-passos li.at {
+    background: var(--e-ambar);
+}
+
+.modo-passos li > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
 }
 
 .modo-a-seguir {
@@ -44,9 +68,327 @@
     margin: 0;
 }
 
+/* ----- A pergunta ----- */
+
+.modo-pergunta {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.modo-pergunta h1 {
+    margin: 0;
+    font: 700 32px / 1.05 var(--e-ui);
+    letter-spacing: normal;
+}
+
+.modo-explica {
+    margin: 10px 0 0;
+    max-width: 60ch;
+    font: 500 15px / 1.4 var(--e-ui);
+    text-align: left;
+}
+
+.modo-respostas {
+    display: grid;
+    gap: 22px;
+    margin-top: 22px;
+}
+
+.modo-resposta {
+    position: relative;
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+    min-height: 176px;
+    padding: 0;
+    border: 4px solid var(--e-tinta);
+    border-radius: 16px;
+    background: var(--e-papel);
+    color: var(--e-tinta);
+    font-family: var(--e-ui);
+    text-align: left;
+    cursor: pointer;
+    box-shadow: 0 5px 0 #000, 0 0 0 3px var(--e-linha);
+    overflow: hidden;
+}
+
+.modo-resposta:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+.modo-resposta-arte {
+    width: 122px;
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: var(--arte);
+    border-right: 4px solid var(--e-tinta);
+}
+
+.modo-resposta-arte svg {
+    width: 114px;
+    height: auto;
+}
+
+.modo-pilula {
+    display: inline-block;
+    align-self: flex-start;
+    padding: 2px 10px;
+    border-radius: 99px;
+    background: var(--e-tinta);
+    color: var(--e-papel);
+    font: 600 13px var(--e-mono);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.modo-pilula-arte {
+    align-self: center;
+}
+
+.modo-resposta-txt {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 12px 14px 40px;
+}
+
+.modo-resposta-txt .modo-pilula {
+    display: none;
+}
+
+.modo-resposta-titulo {
+    font: 700 19px / 1.15 var(--e-ui);
+    margin-bottom: 6px;
+}
+
+.modo-resposta-explica {
+    font: 500 14px / 1.35 var(--e-ui);
+    color: #3a3e4c;
+}
+
+.modo-resposta-rodape {
+    position: absolute;
+    left: 140px;
+    right: 14px;
+    bottom: 8px;
+    text-align: right;
+}
+
+.modo-nota {
+    font: 600 13px var(--e-mono);
+    color: #4a4e5c;
+}
+
+.modo-escolher {
+    display: none;
+}
+
+.modo-passeio-aviso {
+    margin: 20px 0 0;
+    font: 600 13px var(--e-mono);
+    color: var(--e-suave);
+}
+
+.modo-rodape {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 20px;
+    margin-top: 18px;
+}
+
+.modo-voltar {
+    padding-top: 0;
+}
+
+.modo-link {
+    min-height: 44px;
+    padding: 0 4px;
+    border: 0;
+    background: none;
+    color: var(--e-suave);
+    font: 400 15px var(--e-ui);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+}
+
+.modo-link:hover {
+    color: var(--e-ambar);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .modo-resposta {
+        transition: transform 120ms ease-out;
+    }
+
+    .modo-resposta:hover:not(:disabled) {
+        transform: translateY(-3px);
+    }
+}
+
+.modo-resposta:hover:not(:disabled),
+.modo-resposta:focus-visible {
+    outline: 3px solid var(--e-ambar);
+    outline-offset: 3px;
+}
+
+.modo-tela .aviso-erro {
+    margin-top: 16px;
+    color: #ff8a7a;
+}
+
+/* ----- Desktop ----- */
+
+@media (min-width: 901px) {
+    .modo-tela {
+        padding: 26px 48px 40px;
+    }
+
+    .modo-passos li {
+        width: auto;
+        height: auto;
+        padding: 3px 12px;
+        border: 3px solid var(--e-linha);
+        border-radius: 99px;
+        background: none;
+        color: var(--e-suave);
+        overflow: visible;
+    }
+
+    .modo-passos li.ok {
+        color: var(--e-tinta);
+        background: var(--e-suave);
+        border-color: var(--e-suave);
+    }
+
+    .modo-passos li.at {
+        background: none;
+        border-color: var(--e-ambar);
+        color: var(--e-papel);
+    }
+
+    .modo-passos li > span {
+        position: static;
+        width: auto;
+        height: auto;
+        margin: 0;
+        clip: auto;
+        overflow: visible;
+    }
+
+    .modo-pergunta {
+        margin-top: 12px;
+        align-items: stretch;
+        text-align: center;
+    }
+
+    .modo-pergunta h1 {
+        font-size: 54px;
+        text-align: center;
+    }
+
+    .modo-pergunta .modo-explica {
+        margin: 14px auto 0;
+        max-width: none;
+        text-align: center;
+        font-size: 19px;
+        color: var(--e-suave);
+    }
+
+    .modo-respostas {
+        grid-template-columns: repeat(3, minmax(0, 360px));
+        justify-content: center;
+        gap: 28px;
+        margin-top: 36px;
+    }
+
+    .modo-resposta {
+        flex-direction: column;
+        min-height: 454px;
+        border-radius: 18px;
+        box-shadow: 0 8px 0 #000, 0 0 0 4px var(--e-linha);
+    }
+
+    .modo-resposta-arte {
+        width: auto;
+        height: 200px;
+        border-right: 0;
+        border-bottom: 4px solid var(--e-tinta);
+        justify-content: center;
+    }
+
+    .modo-resposta-arte svg {
+        width: 250px;
+    }
+
+    .modo-pilula-arte {
+        display: none;
+    }
+
+    .modo-resposta-txt {
+        padding: 18px 22px 0;
+    }
+
+
+    .modo-resposta-txt .modo-pilula {
+        display: inline-block;
+    }
+
+    .modo-resposta-titulo {
+        margin: 10px 0 8px;
+        font-size: 25px;
+    }
+
+    .modo-resposta-explica {
+        font-size: 17px;
+        line-height: 1.4;
+    }
+
+    .modo-resposta-rodape {
+        position: static;
+        margin-top: auto;
+        padding: 14px 22px 20px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .modo-nota {
+        flex: 1;
+    }
+
+    .modo-escolher {
+        display: inline-flex;
+        min-width: 116px;
+        background: var(--e-tinta);
+        color: var(--e-ambar);
+        box-shadow: 0 4px 0 #000;
+    }
+
+    .modo-passeio-aviso {
+        margin-top: 28px;
+        text-align: center;
+        font-size: 15px;
+    }
+
+    .modo-rodape {
+        justify-content: space-between;
+    }
+}
+
+/* ----- A escolha detalhada ("Prefiro escolher o modo eu mesmo"): três colunas com o multiplicador ----- */
+
 .modo-escolha {
     border: 0;
-    margin: 28px 0 0;
+    margin: 20px 0 0;
     padding: 0;
     min-width: 0;
 }
@@ -57,24 +399,19 @@
 
 .modo-escolha h1 {
     margin: 6px 0 0;
-    font-size: 64px;
-    line-height: 1;
-    letter-spacing: -2px;
-    font-weight: 700;
+    font: 700 32px / 1.05 var(--e-ui);
+    letter-spacing: normal;
 }
 
-.modo-explica {
-    margin: 14px 0 0;
-    max-width: 60ch;
-    font-size: 17px;
-    text-align: left;
+.modo-escolha h1:focus {
+    outline: none;
 }
 
 .modo-colunas {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    margin-top: 30px;
-    border-right: 1px solid var(--borda);
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    margin-top: 24px;
 }
 
 .modo-coluna {
@@ -83,67 +420,63 @@
     flex-direction: column;
     gap: 6px;
     min-width: 0;
-    padding: 0 28px;
-    border-left: 1px solid var(--borda);
+    padding: 4px 18px 18px;
+    border: 4px solid var(--e-tinta);
+    border-radius: 16px;
+    background: var(--e-papel);
+    color: var(--e-tinta);
+    box-shadow: 0 5px 0 #000, 0 0 0 3px var(--e-linha);
     cursor: pointer;
     /* O multiplicador se dimensiona pela largura da própria coluna (cqi), não pela janela. */
     container-type: inline-size;
 }
 
 .modo-coluna input {
-    /* O radio continua no DOM (teclado e leitor de tela); a escolha se vê pela coluna. */
+    /* O radio continua no DOM (teclado e leitor de tela); a escolha se vê pelo cartão. */
     position: absolute;
     opacity: 0;
     pointer-events: none;
 }
 
 .modo-coluna.escolhido {
-    background: var(--cartao);
-    box-shadow: inset 0 3px 0 var(--ambar);
+    box-shadow: 0 5px 0 #000, 0 0 0 5px var(--e-ambar);
 }
 
 .modo-coluna:focus-within {
-    outline: 2px solid var(--ambar);
-    outline-offset: -2px;
+    outline: 3px solid var(--e-ambar);
+    outline-offset: 5px;
 }
 
 .modo-marca {
-    margin-top: 18px;
+    margin-top: 14px;
     font-size: 13px;
     letter-spacing: 0.1em;
-    color: #9296a6;
+    color: #4a4e5c;
 }
 
 .modo-coluna.escolhido .modo-marca {
-    color: var(--ambar);
+    color: var(--e-tinta);
+    font-weight: 700;
 }
 
-/* O multiplicador é o dado, não o título: menor que o nome do modo, em mono. Cabe em qualquer largura de coluna. */
 .modo-multiplicador {
-    margin-top: 10px;
-    font-size: 30px;
+    margin-top: 6px;
     font-size: clamp(24px, calc(100cqi / 6), 36px);
     font-weight: 600;
     line-height: 1;
     letter-spacing: -0.02em;
     white-space: nowrap;
-    color: var(--texto-moldura);
-}
-
-.modo-coluna.escolhido .modo-multiplicador {
-    color: var(--ambar);
+    color: var(--e-tinta);
 }
 
 .modo-nome {
-    font-size: 44px;
-    line-height: 1.05;
-    font-weight: 700;
+    font: 700 36px / 1.05 var(--e-ui);
 }
 
 .modo-para {
     min-height: 46px;
     font-size: 17px;
-    color: var(--secundario);
+    color: #3a3e4c;
 }
 
 .modo-muda-titulo {
@@ -151,6 +484,10 @@
     font-size: 13px;
     letter-spacing: 0.08em;
     text-transform: uppercase;
+}
+
+.modo-coluna .modo-muda-titulo {
+    color: #4a4e5c;
 }
 
 .modo-muda {
@@ -161,10 +498,10 @@
 
 .modo-muda li {
     padding: 6px 0;
-    border-bottom: 1px dotted var(--borda-forte);
+    border-bottom: 2px dotted #8a8d98;
     font-size: 15px;
-    font-family: var(--fonte-codigo);
-    color: var(--texto-moldura);
+    font-family: var(--e-mono);
+    color: var(--e-tinta);
 }
 
 /* A ação fica colada no rodapé da moldura: o jogador vê o "Começar" sem rolar, em qualquer altura de tela. */
@@ -174,20 +511,23 @@
     z-index: 2;
     display: flex;
     justify-content: flex-start;
-    margin: 34px -40px -40px;
-    padding: 14px 40px;
-    border-top: 1px solid var(--borda);
-    background: var(--fundo-moldura);
+    margin: 24px -18px -40px;
+    padding: 12px 18px 16px;
+    border-top: 3px solid var(--e-linha);
+    background: var(--e-tinta);
 }
 
-.modo-seguir {
+.modo-tela .modo-seguir {
+    margin-top: 0;
     min-height: 56px;
+    width: 100%;
     padding: 0 30px;
-    border: 1px solid var(--ambar);
-    border-radius: 4px;
-    background: var(--ambar);
-    color: #101218;
-    font: 700 20px var(--fonte-ui);
+    border: 3px solid var(--e-tinta);
+    border-radius: 10px;
+    background: var(--e-ambar);
+    color: var(--e-tinta);
+    font: 700 20px var(--e-ui);
+    box-shadow: 0 4px 0 #a8741f;
     cursor: pointer;
 }
 
@@ -196,153 +536,32 @@
     cursor: default;
 }
 
-.modo-tela .aviso-erro {
-    margin-top: 16px;
-    color: #ff8a7a;
-}
+@media (min-width: 901px) {
+    .modo-escolha h1 {
+        font-size: 54px;
+    }
 
-/* A pergunta de entrada: três respostas grandes, empilhadas, com a frase do que cada uma faz. */
-.modo-pergunta {
-    margin-top: 28px;
-    max-width: 760px;
-}
+    .modo-colunas {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 28px;
+    }
 
-.modo-pergunta h1 {
-    margin: 6px 0 0;
-    font-size: 64px;
-    line-height: 1;
-    letter-spacing: -2px;
-    font-weight: 700;
-}
+    .modo-acao {
+        margin: 34px -48px -40px;
+        padding: 14px 48px;
+    }
 
-.modo-escolha h1:focus {
-    outline: none;
-}
-
-.modo-respostas {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    margin-top: 28px;
-}
-
-.modo-resposta {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    width: 100%;
-    min-height: 56px;
-    padding: 16px 22px;
-    border: 1px solid var(--borda-forte);
-    border-left: 4px solid var(--borda-forte);
-    border-radius: 4px;
-    background: var(--cartao);
-    color: var(--texto-moldura);
-    font-family: var(--fonte-ui);
-    text-align: left;
-    cursor: pointer;
-}
-
-.modo-resposta:hover:not(:disabled) {
-    border-color: var(--ambar);
-}
-
-.modo-resposta:disabled {
-    opacity: 0.6;
-    cursor: default;
-}
-
-.modo-resposta-titulo {
-    font-size: 26px;
-    font-weight: 700;
-    line-height: 1.15;
-}
-
-.modo-resposta-explica {
-    font-size: 16px;
-    color: var(--secundario);
-}
-
-.modo-passeio-aviso {
-    margin: 16px 0 0;
-    font-size: 14px;
-}
-
-.modo-link {
-    margin: 22px 0 0;
-    padding: 8px 0;
-    border: 0;
-    background: none;
-    color: var(--secundario);
-    font: 400 15px var(--fonte-ui);
-    text-decoration: underline;
-    text-underline-offset: 3px;
-    cursor: pointer;
-}
-
-.modo-link:hover {
-    color: var(--ambar);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-    .modo-resposta {
-        transition: border-color 0.15s, background-color 0.15s;
+    .modo-seguir {
+        width: auto;
     }
 }
 
 @media (max-width: 900px) {
-    .modo-pergunta h1 {
-        font-size: 40px;
-    }
-
-    .modo-resposta-titulo {
-        font-size: 22px;
-    }
-
     .modo-tela {
-        padding: 20px 18px 0;
+        padding: 16px 20px 0;
     }
 
-    .modo-colunas {
-        grid-template-columns: minmax(0, 1fr);
-        border-right: 0;
-    }
-
-    .modo-coluna {
-        border-left: 0;
-        border-bottom: 1px solid var(--borda);
-        padding: 0 4px 12px;
-    }
-
-    .modo-coluna.escolhido {
-        box-shadow: none;
-        border-left: 3px solid var(--ambar);
-    }
-
-    .modo-multiplicador {
-        font-size: 28px;
-    }
-
-    .modo-nome {
-        font-size: 36px;
-    }
-
-    .modo-acao {
-        margin: 24px -18px 0;
-        padding: 12px 18px;
-    }
-
-    .modo-seguir {
-        width: 100%;
-        padding: 0 16px;
-    }
-
-    .modo-escolha h1 {
-        font-size: 40px;
-    }
-
-    .modo-explica {
-        text-align: left;
-        margin-left: 0;
+    .modo-pergunta {
+        padding-bottom: 20px;
     }
 }
