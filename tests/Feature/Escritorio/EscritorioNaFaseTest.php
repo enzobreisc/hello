@@ -46,7 +46,7 @@ it('com o flag ligado a fase 1 recebe o escritório de 1985, sem mudar o resto d
 });
 
 it('fase sem arquivo de escritório continua sendo a fase de hoje, com o flag ligado', function () {
-    config(['hello.escritorio' => true]);
+    config(['hello.escritorio' => true, 'hello.escritorio_pasta' => pastaDeEscritorioCom([])]);
     entrarComTudoFechado();
 
     foreach (['/fase/4', '/fase/6'] as $url) {
