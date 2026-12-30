@@ -1,0 +1,6 @@
+/* A única coisa que a época de 2026 muda na moldura: a cor da extensão (.md). O resto é do motor. */
+.esc[data-epoca='2026'] {
+    --esc-era-cor: var(--hello-ext-md, #b79cff);
+    --esc-era-fundo: var(--hello-ext-md-cartao-bg, #b79cff);
+    --esc-era-texto: var(--hello-ext-md-cartao-fg, #101218);
+}
