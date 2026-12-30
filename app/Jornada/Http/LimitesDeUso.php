@@ -32,6 +32,8 @@ final class LimitesDeUso
 
     public const PASSEIO = 'passeio';
 
+    public const MARCOS = 'marcos';
+
     /** Rotas sem jogador: o limite é só por IP. */
     public const SO_POR_IP = [self::VISITANTES, self::STATUS];
 
@@ -46,6 +48,8 @@ final class LimitesDeUso
         self::NOVA_JORNADA => [3, 10],
         // O Passeio só lê arquivos pequenos e grava uma linha por tarefa: folgado para ler, curto o bastante para não virar raspagem.
         self::PASSEIO => [60, 180],
+        // Marcos do escritório: o front manda um lote a cada 20 s, no máximo; o teto protege o banco contra inundação.
+        self::MARCOS => [60, 180],
     ];
 
     public static function registrar(): void

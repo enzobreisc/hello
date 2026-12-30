@@ -10,6 +10,7 @@ use App\Correcao\Http\TentativaController;
 use App\Dificuldade\Http\GuiaController;
 use App\Dificuldade\Http\ModoController;
 use App\Dificuldade\Http\SolucaoController;
+use App\Escritorio\Http\MarcosController;
 use App\Http\Middleware\HandleInertiaRequests;
 use App\Jornada\Dialogos\Http\ProgressoController;
 use App\Jornada\Http\CabecalhosDeSeguranca;
@@ -108,6 +109,12 @@ Route::middleware(['auth', 'throttle:'.LimitesDeUso::PASSEIO])->group(function (
     Route::get('/passeio/{tarefa}', [PasseioController::class, 'mostrar'])->where('tarefa', '[a-z]{1,5}-[0-9]{1,2}')->name('passeio.mostrar');
     Route::post('/passeio/{tarefa}/concluir', [PasseioController::class, 'concluir'])->where('tarefa', '[a-z]{1,5}-[0-9]{1,2}')->name('passeio.concluir');
 });
+
+// Marcos do escritório (cosméticos, em lote). A rota existe sempre; com HELLO_ESCRITORIO desligado o controlador responde 404.
+Route::post('/escritorio/{fase}/marcos', [MarcosController::class, 'store'])
+    ->whereNumber('fase')
+    ->middleware(['auth', 'throttle:'.LimitesDeUso::MARCOS])
+    ->name('escritorio.marcos');
 
 // A mesa: papéis abertos, resposta opcional (muda só o tom) e o nome do jogador nas mensagens.
 Route::post('/mensagens/lidas', [MensagensController::class, 'lidas'])

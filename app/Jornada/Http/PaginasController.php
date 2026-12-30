@@ -4,6 +4,7 @@ namespace App\Jornada\Http;
 
 use App\Contas\Jogador;
 use App\Dificuldade\PreparadorDaFase;
+use App\Escritorio\EstadoDoEscritorio;
 use App\Jornada\CatalogoDeTarefas;
 use App\Jornada\Dialogos\ProgressoDoRoteiro;
 use App\Jornada\Dialogos\RepositorioDeRoteiros;
@@ -54,7 +55,7 @@ class PaginasController
         ]);
     }
 
-    public function fase(Request $request, int $n, CatalogoDeTarefas $catalogo, RotaDaJornada $rota, PreparadorDaFase $preparador, EntregaDeMensagens $mesa): Response
+    public function fase(Request $request, int $n, CatalogoDeTarefas $catalogo, RotaDaJornada $rota, PreparadorDaFase $preparador, EntregaDeMensagens $mesa, EstadoDoEscritorio $estado): Response
     {
         $fase = $catalogo->fase($n);
         abort_if($fase === null || ! $rota->ativa($n), 404);
@@ -71,6 +72,8 @@ class PaginasController
             'limites' => ['tentativas_por_minuto' => 30],
             // Para onde "Fechar a fase" leva: a viagem (ou ponte) desta fase, ou o final.
             'proxima' => $rota->proximaDe($n) === null ? '/final' : "/viagem/{$n}",
+            // O escritório é uma camada opcional (HELLO_ESCRITORIO): desligado, a chave nem existe e a página é a da versão 1.
+            ...(config('hello.escritorio') === true ? ['escritorio' => ['estado' => $estado->paraFase($n, $request->user())]] : []),
         ]);
     }
 
