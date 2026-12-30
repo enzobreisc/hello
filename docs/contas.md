@@ -11,6 +11,9 @@ O jogo começa sem cadastro (visitante) e, quando a pessoa quiser, o mesmo regis
 | `GET /conta/criar`, `POST /conta` | Criar conta. O visitante atual recebe nome, e-mail e senha no mesmo registro (tentativas e progresso ficam). Sem visitante, nasce uma conta nova |
 | `GET /entrar`, `POST /entrar` | Entrar com e-mail e senha |
 | `GET /entrar/escolher`, `POST /entrar/escolher` | Só aparece depois de a senha ser conferida, quando o visitante tem progresso e a conta já existe |
+| `PUT /conta/senha` | Trocar a senha (pede a senha atual; só conta) |
+| `DELETE /conta` | Excluir a conta (pede a senha atual e a confirmação; só conta). Apaga tudo do jogador em cascata e libera o apelido e o e-mail. A cota de IA continua contando |
+| `PUT /perfil` | Trocar o apelido (vazio volta ao código público) |
 | `POST /sair` | Conta: sai e tudo fica no servidor. Visitante: só sai com `apagar=1`, e aí o jogador e o progresso são apagados |
 
 Código em `app/Contas` (`Cadastro`, `Entrada`, `TrocaDeProgresso`, `ResumoDoProgresso`, `Email`) e telas em `resources/js/paginas/conta` e `resources/js/componentes` (menu, `ConfirmarSaida`).
@@ -36,11 +39,15 @@ A escolha pendente fica na sessão (conta e visitante, nunca vindos do pedido), 
 | Senha | Hash bcrypt (cast `hashed`), de 8 a 72 caracteres (o bcrypt ignora o que passa de 72), nunca volta nas props nem nas respostas. Ao virar conta, o cookie "lembrar" do visitante é trocado |  |
 | Apagar sem querer | `POST /sair` de visitante sem `apagar` é recusado no servidor, não só no botão | `ContasTest` › sair |
 
+## Trocar a senha e excluir a conta
+
+Na página `/perfil` (só para quem tem conta). As duas ações pedem a **senha atual**: uma sessão roubada não basta para trancar ou apagar a conta. O jogador vem sempre da sessão. Os testes estão em `ContasTest` (grupo "trocar apelido e senha, excluir a conta") e as proteções, em `docs/seguranca.md`.
+
 ## Limitações conhecidas
 
 - **Criar conta revela se o e-mail já existe.** Sem verificação por e-mail não há como esconder isso e ainda dizer à pessoa o motivo. A mensagem é neutra ("Não foi possível criar a conta com este e-mail. Se você já tem conta, entre."), e a rota tem limite por minuto, mas quem tentar muitos e-mails devagar descobre quais existem.
 - **Não há verificação de e-mail.** O endereço não é confirmado: serve só para entrar.
-- **Não há recuperação de senha** (ela existiu e foi removida em 29/12/2026: portfólio sem domínio para enviar e-mail). Também não há trocar senha e e-mail estando logado nem excluir a conta.
+- **Não há recuperação de senha** (ela existiu e foi removida em 29/12/2026: portfólio sem domínio para enviar e-mail). Estando logado, dá para trocar a senha e excluir a conta (abaixo). Trocar o e-mail não existe.
 - O limite de erros usa o cache do Laravel (`CACHE_STORE`). Atrás do proxy do Render o IP só será o do jogador com `trustProxies` configurado (infraestrutura, fora desta etapa), senão todos dividem o mesmo IP.
 - Sair como visitante apaga o jogador, mas não as linhas de `usos_ia` (sem chave estrangeira), que continuam contando para a cota de IA.
 - As telas das fases (tela cheia) não têm o menu de conta; a pessoa chega a ele pelo início.

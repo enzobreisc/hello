@@ -4,6 +4,7 @@ use App\Contas\Jogador;
 use App\Correcao\Tentativa;
 use App\Jornada\Dialogos\ProgressoDoRoteiro;
 use App\Jornada\Progresso;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 
 /** Um visitante logado, com ou sem progresso. */
@@ -325,5 +326,165 @@ describe('sair', function () {
 
     it('sair sem ninguém logado não quebra', function () {
         $this->post('/sair')->assertRedirect('/');
+    });
+});
+
+describe('trocar apelido e senha, excluir a conta', function () {
+    it('trocar o apelido: vale o novo, libera o antigo e recusa o que já é de outra pessoa', function () {
+        $ana = conta();
+        $ana->forceFill(['apelido' => 'ana_dev'])->save();
+        conta('bia@exemplo.com.br', 'segredo-forte', 'Bia')->forceFill(['apelido' => 'bia_dev'])->save();
+
+        $this->actingAs($ana)->put('/perfil', ['apelido' => 'bia_dev', 'fora_do_ranking' => false])->assertSessionHasErrors('apelido');
+        expect($ana->fresh()->apelido)->toBe('ana_dev');
+
+        $this->actingAs($ana)->put('/perfil', ['apelido' => 'ana_nova', 'fora_do_ranking' => false])->assertRedirect('/perfil');
+        expect($ana->fresh()->apelido)->toBe('ana_nova');
+
+        // O antigo ficou livre: outra pessoa pode pegar.
+        $bia = Jogador::where('email', 'bia@exemplo.com.br')->firstOrFail();
+        $this->actingAs($bia)->put('/perfil', ['apelido' => 'ana_dev', 'fora_do_ranking' => false])->assertSessionHasNoErrors();
+        expect($bia->fresh()->apelido)->toBe('ana_dev');
+    });
+
+    it('trocar a senha: a nova entra, a antiga não, e o apelido e o progresso ficam', function () {
+        $ana = conta();
+        darProgresso($ana, 'asm-1');
+
+        $this->actingAs($ana)->put('/conta/senha', ['senha_atual' => 'segredo-forte', 'password' => 'outra-senha-forte', 'password_confirmation' => 'outra-senha-forte'])
+            ->assertRedirect('/perfil')->assertSessionHas('aviso', 'Senha trocada.');
+
+        expect(Hash::check('outra-senha-forte', (string) $ana->fresh()->password))->toBeTrue()
+            ->and(Hash::check('segredo-forte', (string) $ana->fresh()->password))->toBeFalse()
+            ->and(Progresso::count())->toBe(1);
+
+        auth()->logout();
+        $this->post('/entrar', ['email' => 'ana@exemplo.com.br', 'password' => 'segredo-forte'])->assertSessionHasErrors();
+        $this->post('/entrar', ['email' => 'ana@exemplo.com.br', 'password' => 'outra-senha-forte'])->assertSessionHasNoErrors();
+    });
+
+    it('trocar a senha troca o id da sessão e o token de "continuar conectado"', function () {
+        $ana = conta();
+        $ana->forceFill(['remember_token' => 'antigo-token'])->save();
+        $this->actingAs($ana)->withSession(['x' => 1]);
+        $antes = session()->getId();
+
+        $this->put('/conta/senha', ['senha_atual' => 'segredo-forte', 'password' => 'outra-senha-forte', 'password_confirmation' => 'outra-senha-forte']);
+
+        expect(session()->getId())->not->toBe($antes)->and($ana->fresh()->remember_token)->not->toBe('antigo-token');
+    });
+
+    it('trocar a senha exige a senha atual certa, regras da nova e confirmação', function (array $corpo, string $campo) {
+        $ana = conta();
+
+        $this->actingAs($ana)->put('/conta/senha', $corpo)->assertSessionHasErrors($campo);
+
+        expect(Hash::check('segredo-forte', (string) $ana->fresh()->password))->toBeTrue();
+    })->with([
+        'senha atual errada' => [['senha_atual' => 'errada-errada', 'password' => 'outra-senha-forte', 'password_confirmation' => 'outra-senha-forte'], 'senha_atual'],
+        'sem senha atual' => [['password' => 'outra-senha-forte', 'password_confirmation' => 'outra-senha-forte'], 'senha_atual'],
+        'nova curta' => [['senha_atual' => 'segredo-forte', 'password' => 'curta', 'password_confirmation' => 'curta'], 'password'],
+        'nova longa demais (bcrypt corta em 72)' => [['senha_atual' => 'segredo-forte', 'password' => str_repeat('a', 73), 'password_confirmation' => str_repeat('a', 73)], 'password'],
+        'nova igual à atual' => [['senha_atual' => 'segredo-forte', 'password' => 'segredo-forte', 'password_confirmation' => 'segredo-forte'], 'password'],
+        'confirmação diferente' => [['senha_atual' => 'segredo-forte', 'password' => 'outra-senha-forte', 'password_confirmation' => 'outra-senha-fort0'], 'password_confirmation'],
+    ]);
+
+    it('excluir conta apaga tudo e libera o apelido', function () {
+        $ana = conta();
+        $ana->forceFill(['apelido' => 'ana_dev'])->save();
+        $outra = conta('bia@exemplo.com.br', 'segredo-forte', 'Bia');
+        darProgresso($ana, 'asm-1');
+        darProgresso($outra, 'asm-1');
+        ProgressoDoRoteiro::create(['jogador_id' => $ana->id, 'roteiro' => 'abertura', 'no' => 'inicio', 'escolhas' => []]);
+        DB::table('passeios_vistos')->insert(['jogador_id' => $ana->id, 'tarefa' => 'asm-1', 'visto_em' => now()]);
+
+        $this->actingAs($ana)->delete('/conta', ['senha_atual' => 'segredo-forte', 'confirmar' => true])->assertRedirect('/');
+
+        expect(Jogador::where('email', 'ana@exemplo.com.br')->exists())->toBeFalse()
+            ->and(Tentativa::where('jogador_id', $ana->id)->count())->toBe(0)
+            ->and(Progresso::where('jogador_id', $ana->id)->count())->toBe(0)
+            ->and(ProgressoDoRoteiro::where('jogador_id', $ana->id)->count())->toBe(0)
+            ->and(DB::table('passeios_vistos')->where('jogador_id', $ana->id)->count())->toBe(0)
+            // A conta de outra pessoa não é tocada.
+            ->and(Jogador::count())->toBe(1)->and(Progresso::count())->toBe(1)->and(Tentativa::count())->toBe(1);
+        $this->assertGuest();
+
+        // Apelido e e-mail ficam livres: uma conta nova pega os dois.
+        $nova = $this->post('/conta', dadosDeCadastro(['nome' => 'Ana de novo']));
+        $nova->assertRedirect('/');
+        $nova2 = Jogador::where('email', 'ana@exemplo.com.br')->firstOrFail();
+        $this->put('/perfil', ['apelido' => 'ana_dev', 'fora_do_ranking' => false])->assertSessionHasNoErrors();
+        expect($nova2->fresh()->apelido)->toBe('ana_dev')->and(Progresso::where('jogador_id', $nova2->id)->count())->toBe(0);
+    });
+
+    it('excluir conta tira o jogador do ranking e o perfil público dá 404', function () {
+        $ana = conta();
+        $ana->forceFill(['apelido' => 'ana_dev'])->save();
+        darProgresso($ana, 'asm-1');
+        $this->get('/jogador/ana_dev')->assertOk();
+
+        $this->actingAs($ana)->delete('/conta', ['senha_atual' => 'segredo-forte', 'confirmar' => true]);
+
+        $this->get('/jogador/ana_dev')->assertNotFound();
+    });
+
+    it('excluir exige a senha certa e a confirmação: sem elas nada é apagado', function (array $corpo, string $campo) {
+        $ana = conta();
+        darProgresso($ana, 'asm-1');
+
+        $this->actingAs($ana)->delete('/conta', $corpo)->assertSessionHasErrors($campo);
+
+        expect(Jogador::count())->toBe(1)->and(Progresso::count())->toBe(1);
+        $this->assertAuthenticatedAs($ana);
+    })->with([
+        'senha errada' => [['senha_atual' => 'nao-e-essa', 'confirmar' => true], 'senha_atual'],
+        'sem senha' => [['confirmar' => true], 'senha_atual'],
+        'sem confirmar' => [['senha_atual' => 'segredo-forte'], 'confirmar'],
+        'confirmar falso' => [['senha_atual' => 'segredo-forte', 'confirmar' => false], 'confirmar'],
+    ]);
+
+    it('a cota de IA não renasce: a linha de uso fica, sem o vínculo com a pessoa', function () {
+        $ana = conta();
+        darProgresso($ana, 'asm-1');
+        $tentativa = Tentativa::where('jogador_id', $ana->id)->firstOrFail();
+        DB::table('usos_ia')->insert([
+            ['jogador_id' => $ana->id, 'tentativa_id' => null, 'ip' => '203.0.113.9', 'modelo' => 'm', 'criado_em' => now(), 'atualizado_em' => now()],
+            ['jogador_id' => null, 'tentativa_id' => $tentativa->id, 'ip' => '203.0.113.9', 'modelo' => 'm', 'criado_em' => now(), 'atualizado_em' => now()],
+        ]);
+
+        $this->actingAs($ana)->delete('/conta', ['senha_atual' => 'segredo-forte', 'confirmar' => true]);
+
+        expect(DB::table('usos_ia')->count())->toBe(2)->and(DB::table('usos_ia')->whereNotNull('jogador_id')->orWhereNotNull('tentativa_id')->count())->toBe(0);
+    });
+
+    it('visitante e quem não entrou não trocam senha nem excluem conta por estas rotas', function () {
+        $this->put('/conta/senha', ['senha_atual' => 'x'])->assertRedirect('/');
+        $this->deleteJson('/conta', [])->assertUnauthorized();
+
+        $visitante = visitanteComProgresso();
+        $this->putJson('/conta/senha', ['senha_atual' => 'x', 'password' => 'abcdefgh1', 'password_confirmation' => 'abcdefgh1'])->assertForbidden();
+        $this->deleteJson('/conta', ['senha_atual' => 'x', 'confirmar' => true])->assertForbidden();
+
+        expect(Jogador::find($visitante->id))->not->toBeNull();
+    });
+
+    it('o alvo é sempre o jogador da sessão: um id no corpo não muda de quem é a conta', function () {
+        $ana = conta();
+        $bia = conta('bia@exemplo.com.br', 'segredo-forte', 'Bia');
+
+        $this->actingAs($ana)->delete('/conta', ['senha_atual' => 'segredo-forte', 'confirmar' => true, 'id' => $bia->id, 'jogador_id' => $bia->id, 'email' => $bia->email]);
+
+        expect(Jogador::find($bia->id))->not->toBeNull()->and(Jogador::find($ana->id))->toBeNull();
+    });
+
+    it('a senha atual errada na exclusão tem limite por minuto (429)', function () {
+        $ana = conta();
+
+        for ($i = 0; $i < 5; $i++) {
+            $this->actingAs($ana)->deleteJson('/conta', ['senha_atual' => 'errada-errada', 'confirmar' => true])->assertStatus(422);
+        }
+        $this->actingAs($ana)->deleteJson('/conta', ['senha_atual' => 'segredo-forte', 'confirmar' => true])->assertStatus(429);
+
+        expect(Jogador::count())->toBe(1);
     });
 });

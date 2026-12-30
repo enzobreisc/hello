@@ -26,6 +26,8 @@ it('recusa sem token (419): tentativa, pista, solução, agente, modo, visitante
     ['POST', '/modo', ['modo' => 'facil']],
     ['POST', '/visitante', []],
     ['PUT', '/perfil', ['apelido' => 'invasor', 'fora_do_ranking' => true]],
+    ['PUT', '/conta/senha', ['senha_atual' => 'x', 'password' => 'nova-senha-1', 'password_confirmation' => 'nova-senha-1']],
+    ['DELETE', '/conta', ['senha_atual' => 'x', 'confirmar' => true]],
     ['POST', '/roteiros/abertura/progresso', ['no' => 'inicio', 'escolhas' => []]],
 ]);
 
