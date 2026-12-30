@@ -5,6 +5,7 @@ import { vi } from 'vitest';
 /** Só para os testes: um `@inertiajs/react` mínimo (Link, router, usePage e um useForm que guarda estado). */
 export const post = vi.fn();
 export const put = vi.fn();
+export const apagar = vi.fn();
 export const routerPost = vi.fn();
 export const props: { current: Record<string, unknown> } = {
     current: { jogador: null },
@@ -29,6 +30,9 @@ export function useForm<T extends Record<string, unknown>>(inicial: T) {
             })),
         put: (url: string) => {
             put(url, data);
+        },
+        delete: (url: string) => {
+            apagar(url, data);
         },
         post: (url: string, opcoes?: { onError?: () => void }) => {
             post(url, data);

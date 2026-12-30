@@ -1,0 +1,16 @@
+# Varredura de segredos do CI (gitleaks). Parte das regras padrão e libera só o que é falso de propósito:
+# os testes que escrevem "chaves" de mentira para provar que o detector e o filtro de saída funcionam.
+# Cada arquivo liberado aqui também está na lista de SegredosTest. Não libere por padrão de texto.
+title = "hello.*"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Arquivos de teste com chaves falsas de propósito"
+paths = [
+  '''tests/Unit/Agentes/FerramentasTest\.php''',
+  '''tests/Feature/Seguranca/SegredosTest\.php''',
+  '''tests/Feature/Seguranca/VazamentoTest\.php''',
+  '''tests/Feature/RankingTest\.php''',
+]

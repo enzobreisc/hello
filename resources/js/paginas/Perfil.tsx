@@ -132,6 +132,98 @@ function Preferencias({ meu }: { meu: NonNullable<Props['meu']> }) {
     );
 }
 
+/** Trocar a senha e excluir a conta. Só quem tem conta (visitante não tem senha): ambas pedem a senha atual. */
+function SuaConta() {
+    const senha = useForm({ senha_atual: '', password: '', password_confirmation: '' });
+    const exclusao = useForm({ senha_atual: '', confirmar: false });
+
+    const trocar = (e: FormEvent) => {
+        e.preventDefault();
+        senha.put('/conta/senha', { preserveScroll: true, onSuccess: () => senha.reset() });
+    };
+    const excluir = (e: FormEvent) => {
+        e.preventDefault();
+        exclusao.delete('/conta', { preserveScroll: true, onFinish: () => exclusao.reset('senha_atual') });
+    };
+
+    return (
+        <>
+            <form className="preferencias conta-form" onSubmit={trocar} noValidate aria-labelledby="trocar-senha">
+                <h2 id="trocar-senha">Trocar a senha</h2>
+                <Campo
+                    rotulo="Senha atual"
+                    name="senha_atual"
+                    type="password"
+                    autoComplete="current-password"
+                    valor={senha.data.senha_atual}
+                    onChange={(v) => senha.setData('senha_atual', v)}
+                    erro={senha.errors.senha_atual}
+                />
+                <Campo
+                    rotulo="Nova senha"
+                    name="password"
+                    type="password"
+                    autoComplete="new-password"
+                    maxLength={72}
+                    valor={senha.data.password}
+                    onChange={(v) => senha.setData('password', v)}
+                    erro={senha.errors.password}
+                    ajuda="De 8 a 72 caracteres, diferente da atual."
+                />
+                <Campo
+                    rotulo="Repita a nova senha"
+                    name="password_confirmation"
+                    type="password"
+                    autoComplete="new-password"
+                    maxLength={72}
+                    valor={senha.data.password_confirmation}
+                    onChange={(v) => senha.setData('password_confirmation', v)}
+                    erro={senha.errors.password_confirmation}
+                />
+                <div className="conta-acoes">
+                    <button type="submit" className="botao" disabled={senha.processing}>
+                        {senha.processing ? 'Trocando…' : 'Trocar a senha'}
+                    </button>
+                </div>
+            </form>
+
+            <form className="preferencias conta-form conta-perigo" onSubmit={excluir} noValidate aria-labelledby="excluir-conta">
+                <h2 id="excluir-conta">Excluir a conta</h2>
+                <p className="suave">
+                    Apaga a conta, as tentativas, o progresso e o perfil. O apelido e o e-mail ficam livres para outra pessoa. Não dá para desfazer.
+                </p>
+                <Campo
+                    rotulo="Sua senha"
+                    name="senha_atual"
+                    type="password"
+                    autoComplete="current-password"
+                    valor={exclusao.data.senha_atual}
+                    onChange={(v) => exclusao.setData('senha_atual', v)}
+                    erro={exclusao.errors.senha_atual}
+                />
+                <label className="mostrar">
+                    <input
+                        type="checkbox"
+                        checked={exclusao.data.confirmar}
+                        onChange={(e) => exclusao.setData('confirmar', e.target.checked)}
+                    />
+                    Entendi: excluir apaga tudo e não volta.
+                </label>
+                {exclusao.errors.confirmar && (
+                    <p className="erro" role="alert">
+                        {exclusao.errors.confirmar}
+                    </p>
+                )}
+                <div className="conta-acoes">
+                    <button type="submit" className="botao perigo" disabled={exclusao.processing || !exclusao.data.confirmar}>
+                        {exclusao.processing ? 'Excluindo…' : 'Excluir a minha conta'}
+                    </button>
+                </div>
+            </form>
+        </>
+    );
+}
+
 export default function Perfil({ perfil, meu }: Props) {
     const { resumo, ranking } = perfil;
 
@@ -293,6 +385,7 @@ export default function Perfil({ perfil, meu }: Props) {
                     {meu && (
                         <aside className="perfil-lado" aria-label="Preferências do perfil">
                             <Preferencias meu={meu} />
+                            {!meu.visitante && <SuaConta />}
                         </aside>
                     )}
                 </div>

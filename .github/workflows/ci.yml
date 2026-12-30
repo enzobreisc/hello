@@ -73,6 +73,38 @@ jobs:
       - name: spec:numeros (números da folha /spec)
         run: php artisan spec:numeros
 
+  # Cadeia de suprimentos e segredos (docs/seguranca.md). Falha em gravidade alta ou em segredo achado no histórico.
+  seguranca:
+    name: Auditoria de dependências e varredura de segredos
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # Histórico inteiro: o segredo apagado de um commit antigo continua vazado.
+          fetch-depth: 0
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          coverage: none
+
+      - name: composer audit (falha em gravidade alta)
+        # Só alta (e crítica) derruba; baixa e média aparecem no log. O Composer não tem --severity, então ignoramos as duas menores.
+        run: composer audit --locked --ignore-severity=low --ignore-severity=medium --abandoned=report
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: npm audit (falha em gravidade alta)
+        run: npm audit --audit-level=high
+
+      - name: gitleaks (varredura de segredos)
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
   front:
     name: TypeScript e build do front
     runs-on: ubuntu-latest

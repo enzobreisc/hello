@@ -32,8 +32,10 @@ final class LimitesDeUso
 
     public const PASSEIO = 'passeio';
 
+    public const CSP = 'csp';
+
     /** Rotas sem jogador: o limite é só por IP. */
-    public const SO_POR_IP = [self::VISITANTES, self::STATUS];
+    public const SO_POR_IP = [self::VISITANTES, self::STATUS, self::CSP];
 
     /** @var array<string, array{0: int, 1: int}> */
     public const VALORES = [
@@ -46,6 +48,8 @@ final class LimitesDeUso
         self::NOVA_JORNADA => [3, 10],
         // O Passeio só lê arquivos pequenos e grava uma linha por tarefa: folgado para ler, curto o bastante para não virar raspagem.
         self::PASSEIO => [60, 180],
+        // Relatório de violação da CSP: quem manda é o navegador, sem jogador. Poucos por minuto por IP: uma página quebrada não vira enchente.
+        self::CSP => [0, 20],
     ];
 
     public static function registrar(): void

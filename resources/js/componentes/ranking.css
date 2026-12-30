@@ -384,6 +384,17 @@
     padding: 28px 30px;
 }
 
+.perfil-lado {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+}
+
+.conta-perigo {
+    border-color: var(--erro, #ff8f80);
+}
+
 @media (max-width: 960px) {
     .perfil-corpo {
         grid-template-columns: minmax(0, 1fr);

@@ -145,3 +145,41 @@ describe('cookies', function () {
         expect(config('session.http_only'))->toBeTrue()->and(config('session.same_site'))->toBe('lax')->and(config('session.encrypt'))->not->toBeNull();
     });
 });
+
+// ---- E10: Cross-Origin-Resource-Policy e Cache-Control: no-store nas rotas de sessão ----
+
+it('toda resposta leva Cross-Origin-Resource-Policy: same-origin, inclusive erro e JSON', function () {
+    foreach (['/', '/ranking', '/nada-aqui', '/saude', '/status'] as $url) {
+        $this->get($url)->assertHeader('Cross-Origin-Resource-Policy', 'same-origin');
+    }
+    $this->postJson('/tarefas/asm-1/tentativas', [])->assertHeader('Cross-Origin-Resource-Policy', 'same-origin');
+    $this->post('/csp-relatorio', [], ['CONTENT_TYPE' => 'application/csp-report'])->assertHeader('Cross-Origin-Resource-Policy', 'same-origin');
+});
+
+it('rotas de sessão (as que definem o cookie de sessão) saem com Cache-Control: no-store', function (string $metodo, string $url) {
+    $r = $this->call($metodo, $url);
+    $controle = (string) $r->headers->get('Cache-Control');
+
+    expect(array_map(fn ($c) => $c->getName(), $r->headers->getCookies()))->toContain(config('session.cookie'));
+    expect($controle)->toContain('no-store')->toContain('private');
+})->with([
+    ['GET', '/'],
+    ['GET', '/fase/1'],
+    ['GET', '/entrar'],
+    ['GET', '/perfil'],
+    ['POST', '/visitante'],
+    ['POST', '/sair'],
+]);
+
+it('com o jogador logado, página e JSON do jogo também saem com no-store', function () {
+    segComo(segJogador());
+
+    $this->get('/fase/1')->assertHeader('Cache-Control', 'no-store, private');
+    $this->get('/perfil')->assertHeader('Cache-Control', 'no-store, private');
+    $this->postJson('/tarefas/asm-1/pistas')->assertHeader('Cache-Control', 'no-store, private');
+});
+
+it('o /saude e o relatório da CSP, que não têm sessão, mantêm o próprio Cache-Control', function () {
+    expect((string) $this->get('/saude')->headers->get('Cache-Control'))->toContain('no-store');
+    expect($this->post('/csp-relatorio', [], ['CONTENT_TYPE' => 'application/csp-report'])->headers->get('Cache-Control'))->not->toContain('no-store');
+});
