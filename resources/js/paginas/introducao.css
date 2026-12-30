@@ -1,41 +1,397 @@
-/* Introdução: tela curta, fundo neutro (o da marca), centrada. Só a página Introducao usa este arquivo. */
+/* Introdução: a primeira tela. Estética indie chapada de docs/v2/telas/extras/introducao-*.html.
+   Celular (padrão): logo, frase, cena, seis arquivos em linhas de 54 px e o "Continuar" colado embaixo.
+   Desktop (>= 1240 px): texto à esquerda, cena à direita, seis arquivos em folhas, trilha 1985 → 2026. */
 
 .introducao {
     min-height: 100vh;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 20px;
-    padding: 32px 24px;
-    text-align: center;
+    background: var(--e-tinta);
 }
 
-.introducao-simbolo {
+.intro-palco {
+    flex: 1;
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 24px 20px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.intro-texto {
+    display: contents;
+}
+
+main .intro-logo {
+    order: 1;
+    margin: 0;
+    align-self: flex-start;
+    font: 600 clamp(64px, 19.5vw, 76px) / 1 var(--e-mono);
+    letter-spacing: -0.04em;
+    color: var(--e-papel);
+    white-space: nowrap;
+}
+
+.intro-logo span {
+    color: var(--e-ambar);
+}
+
+.intro-frase {
+    order: 2;
+    align-self: flex-start;
+    margin: 8px 0 0;
+    font: 700 24px / 1.1 var(--e-ui);
+}
+
+.intro-sub {
+    display: none;
+    margin: 12px 0 0;
+    max-width: 560px;
+    font: 500 18px / 1.4 var(--e-ui);
+    color: var(--e-suave);
+}
+
+.intro-cena {
+    order: 3;
+    width: min(280px, 100%);
+    height: auto;
+    margin: 12px 0 8px;
+}
+
+/* O traço do esboço: a metade ainda por desenhar. */
+.intro-esboco,
+.intro-esboco * {
+    fill: none;
+    stroke: #ffb23e;
+    stroke-width: 4.5;
+    stroke-dasharray: 9 8;
+    stroke-linejoin: round;
+}
+
+.intro-legenda {
+    order: 4;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+.intro-arquivos {
+    order: 5;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    max-width: 350px;
+    display: grid;
+    gap: 8px;
+}
+
+/* Cada arquivo, em linha: monitor de bolso, nome, ano · linguagem e o número na barra da cor da época. */
+.intro-arq {
+    position: relative;
+    display: grid;
+    grid-template-columns: 52px minmax(0, 1fr) 60px;
+    grid-template-rows: auto auto;
+    align-items: center;
+    column-gap: 2px;
+    min-height: 54px;
+    border: 4px solid var(--arq-borda);
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--arq-fundo);
+    color: var(--arq-nome);
+}
+
+.intro-arq-forma {
+    display: none;
+}
+
+.intro-arq-n {
+    grid-column: 3;
+    grid-row: 1 / 3;
+    align-self: stretch;
+    display: grid;
+    place-items: center;
+    background: var(--arq-faixa);
+    color: #101218;
+    font-weight: 600;
+    font-size: 20px;
+}
+
+.intro-arq-de {
+    display: none;
+}
+
+.intro-arq-monitor {
+    grid-column: 1;
+    grid-row: 1 / 3;
+    justify-self: center;
+    width: 40px;
+    height: auto;
+}
+
+.intro-arq-nome {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: end;
+    font-weight: 600;
+    font-size: 19px;
+    line-height: 1.1;
+}
+
+.intro-arq-nome span {
+    color: var(--arq-ext);
+}
+
+.intro-arq-info {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: start;
+    display: flex;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.2;
+    padding-bottom: 4px;
+}
+
+.intro-arq-ano::after {
+    content: " ·";
+}
+
+.intro-trilha {
+    display: none;
+}
+
+.introducao .intro-continuar {
+    order: 6;
+    position: sticky;
+    bottom: 12px;
+    z-index: 2;
+    align-self: stretch;
+    margin: 14px 0 16px;
+    min-height: 52px;
+    font-size: 19px;
+}
+
+.intro-faixa {
+    display: flex;
+    height: 8px;
+}
+
+.intro-faixa i {
+    flex: 1;
     display: block;
 }
 
-main .introducao-marca {
-    margin: 0;
-    font-family: var(--fonte-codigo);
-    font-weight: 600;
-    font-size: clamp(56px, 12vw, 96px);
-    line-height: 1;
-    letter-spacing: -0.04em;
+/* Telas médias: a coluna fica estreita no meio, sem esticar as linhas. */
+@media (min-width: 600px) {
+    .intro-palco {
+        padding-top: 40px;
+    }
+
+    .intro-sub {
+        display: block;
+        order: 3;
+        align-self: flex-start;
+    }
+
+    .intro-cena {
+        order: 4;
+        width: 360px;
+    }
+
+    .intro-arquivos {
+        order: 6;
+    }
+
+    .introducao .intro-continuar {
+        order: 7;
+        align-self: center;
+        min-width: 280px;
+    }
 }
 
-.introducao-marca span {
-    color: var(--destaque);
-}
+@media (min-width: 1240px) {
+    .intro-palco {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 540px;
+        grid-template-rows: auto auto auto auto;
+        align-items: start;
+        padding: 0 64px;
+        column-gap: 32px;
+    }
 
-.introducao-frase {
-    margin: 0;
-    font-family: var(--fonte-codigo);
-    font-size: clamp(16px, 2.4vw, 20px);
-    color: var(--texto-suave, var(--texto));
-}
+    .intro-texto {
+        display: block;
+        grid-column: 1;
+        grid-row: 1;
+        padding-top: 58px;
+    }
 
-.introducao-continuar {
-    margin-top: 12px;
-    min-width: 200px;
+    main .intro-logo {
+        font-size: 156px;
+        letter-spacing: -6.2px;
+    }
+
+    .intro-frase {
+        margin: 22px 0 0;
+        font-size: 36px;
+    }
+
+    .intro-sub {
+        margin-top: 16px;
+    }
+
+    .introducao .intro-continuar {
+        position: static;
+        margin: 28px 0 0;
+        min-height: 56px;
+        padding: 0 30px;
+        font-size: 20px;
+        min-width: 0;
+    }
+
+    .intro-cena {
+        grid-column: 2;
+        grid-row: 1;
+        width: 540px;
+        margin: 8px 0 0;
+    }
+
+    .intro-legenda {
+        grid-column: 1 / 3;
+        grid-row: 2;
+        position: static;
+        width: auto;
+        height: auto;
+        overflow: visible;
+        clip: auto;
+        margin: 0 0 14px;
+        font: 600 14px var(--e-mono);
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: var(--e-suave);
+    }
+
+    .intro-arquivos {
+        grid-column: 1 / 3;
+        grid-row: 3;
+        max-width: none;
+        grid-template-columns: repeat(6, 176px);
+        justify-content: space-between;
+        gap: 0;
+    }
+
+    .intro-arq {
+        display: block;
+        width: 176px;
+        height: 242px;
+        min-height: 0;
+        border: 0;
+        border-radius: 0;
+        overflow: visible;
+        background: none;
+    }
+
+    .intro-arq:nth-child(even) {
+        margin-top: 14px;
+    }
+
+    .intro-arq-forma {
+        display: block;
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+    }
+
+    .intro-arq-n {
+        position: absolute;
+        left: 16px;
+        top: 14px;
+        display: block;
+        background: none;
+        color: var(--arq-numero);
+        font-size: 15px;
+    }
+
+    .intro-arq-de {
+        display: inline;
+    }
+
+    .intro-arq-monitor {
+        position: absolute;
+        left: 46px;
+        top: 50px;
+        width: 84px;
+    }
+
+    .intro-arq-nome {
+        position: absolute;
+        left: 16px;
+        top: 142px;
+        font-size: 22px;
+    }
+
+    .intro-arq-info {
+        position: absolute;
+        left: 16px;
+        bottom: 10px;
+        flex-direction: column;
+        gap: 2px;
+        padding: 0;
+        color: #101218;
+    }
+
+    .intro-arq-ano {
+        font-size: 15px;
+        font-weight: 600;
+    }
+
+    .intro-arq-ano::after {
+        content: none;
+    }
+
+    .intro-arq-lang {
+        font-size: 17px;
+        font-weight: 700;
+    }
+
+    .intro-trilha {
+        grid-column: 1 / 3;
+        grid-row: 4;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        height: 30px;
+        margin: 8px 0 14px;
+        font: 600 14px var(--e-mono);
+        color: var(--e-suave);
+    }
+
+    .intro-trilha-linha {
+        flex: 1;
+        position: relative;
+        border-top: 3px dashed var(--e-linha);
+    }
+
+    .intro-trilha-linha::after {
+        content: "";
+        position: absolute;
+        right: -2px;
+        top: -9px;
+        border-left: 12px solid var(--e-ambar);
+        border-top: 7px solid transparent;
+        border-bottom: 7px solid transparent;
+    }
+
+    .intro-faixa {
+        height: 10px;
+    }
 }

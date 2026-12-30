@@ -1,0 +1,81 @@
+/* Estética indie chapada das duas telas de entrada (Introdução e Modo): tinta, papel, âmbar, contorno grosso e bloco no lugar de sombra.
+   Referência: docs/v2/telas/extras/ e docs/v2/telas/ESTILO.md. Só estas duas páginas usam este arquivo. */
+
+.entrada {
+    --e-tinta: #101218;
+    --e-papel: #f2f0e8;
+    --e-ambar: #ffb23e;
+    --e-linha: #343846;
+    --e-suave: #b9bcc8;
+    --e-superficie: #1c1f28;
+    --e-ui: "Space Grotesk", system-ui, sans-serif;
+    --e-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+    font-family: var(--e-ui);
+    color: var(--e-papel);
+}
+
+/* O botão chapado: âmbar com contorno de tinta e um bloco embaixo. */
+.entrada-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 18px;
+    border: 3px solid var(--e-tinta);
+    border-radius: 10px;
+    background: var(--e-ambar);
+    color: var(--e-tinta);
+    font: 700 15px var(--e-ui);
+    text-decoration: none;
+    box-shadow: 0 4px 0 #a8741f;
+    cursor: pointer;
+}
+
+.entrada-btn.sec {
+    background: var(--e-superficie);
+    color: var(--e-papel);
+    border-color: var(--e-linha);
+    box-shadow: 0 4px 0 #0a0c10;
+}
+
+.entrada-btn:focus-visible,
+.entrada a:focus-visible,
+.entrada button:focus-visible {
+    outline: 3px solid var(--e-ambar);
+    outline-offset: 3px;
+}
+
+.entrada-btn:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .entrada-btn {
+        transition: transform 80ms ease-out, box-shadow 80ms ease-out;
+    }
+
+    .entrada-btn:active:not(:disabled) {
+        transform: translateY(3px);
+        box-shadow: 0 1px 0 #a8741f;
+    }
+}
+
+.entrada-seta {
+    flex: none;
+}
+
+/* Texto só para leitor de tela. */
+.entrada-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+}
