@@ -5,6 +5,7 @@ import type { MensagemDeTarefa } from '../../canais/tipos';
 import type { TarefaDoJogo } from '../../tipos';
 import Escritorio from '../Escritorio';
 import type { JogoDoEscritorio, MesaDoEscritorio, PropsDoEscritorio } from '../Escritorio';
+import { vizinhoNaDirecao } from '../motor/teclado';
 import { carregarEscritorio, temEscritorio } from '../registro';
 import type { EscritorioDoServidor } from '../tipos';
 import { Cenario2000, cenarioDe, Dev2000 } from './Arte2000';
@@ -213,10 +214,11 @@ describe('o escritório de 2000 ligado às mensagens da fase de PHP', () => {
         expect(marcado('obj-psiu')).toBe(false);
     });
 
-    it('Kelly e Tico abrem a conversa do Carteiro quando há e-mail novo e, sem novidade, falam o bordão; o Rubão não abre nada sem mensagem', async () => {
+    it('Kelly e Tico abrem a conversa do primeiro canal deles no JSON (o Carteiro) quando há e-mail novo; sem novidade, falam o bordão', async () => {
         const p = props();
         await montar(p);
-        // Em php-3 o e-mail novo é o do Tico (etapa 2): o Carteiro é o primeiro canal dos dois.
+        // Comportamento conhecido do motor (objetoDoCanalDoNpc): vale o PRIMEIRO objeto de canal que lista o remetente, e o
+        // Carteiro vem antes do Psiu. Em php-3 o e-mail novo é o do Tico (etapa 2), e é ele que abre.
         fireEvent.click(objeto('obj-kelly'));
         expect(p.mesa.abrirMesa).toHaveBeenLastCalledWith('php-3-e2');
         cleanup();
@@ -231,7 +233,7 @@ describe('o escritório de 2000 ligado às mensagens da fase de PHP', () => {
         fireEvent.click(objeto('obj-tico'));
         expect(legenda().getByText('Fica melhor com animação. Mas ainda não tem nada pra eu testar.')).toBeInTheDocument();
 
-        // O Rubão só fala pelo modem: a conversa dele abre pelo objeto do modem, com a mensagem de php-3 (etapa 3).
+        // O Rubão só escreve no modem: a conversa dele abre pelo objeto do modem, com a mensagem de php-3 (etapa 3).
         fireEvent.click(objeto('obj-rubao'));
         expect(q.mesa.abrirMesa).toHaveBeenLastCalledWith('php-3-e3');
     });
@@ -280,3 +282,36 @@ describe('o escritório de 2000 ligado às mensagens da fase de PHP', () => {
         expect(textos).not.toMatch(/[<>]/);
     });
 });
+
+describe('o teclado em 2000', () => {
+    const alcancaveis = (objetos: EscritorioDoServidor['objetos'], de: string) => {
+        const vistos = new Set<string>([de]);
+        const fila = [de];
+        while (fila.length) {
+            const atual = fila.shift()!;
+            for (const d of ['esquerda', 'direita', 'cima', 'baixo'] as const) {
+                const v = vizinhoNaDirecao(objetos, atual, d);
+                if (v && !vistos.has(v.id)) {
+                    vistos.add(v.id);
+                    fila.push(v.id);
+                }
+            }
+        }
+        return [...vistos].sort();
+    };
+
+    it('de qualquer objeto dá para chegar a todos os outros só com as setas, com e sem o crachá', () => {
+        const todos = conteudo.objetos;
+        const semCracha = todos.filter((o) => o.id !== 'obj-cracha');
+        for (const objetos of [todos, semCracha]) {
+            for (const partida of objetos) expect(alcancaveis(objetos, partida.id)).toEqual(objetos.map((o) => o.id).sort());
+        }
+    });
+
+    it('as teclas 1 a 9 vão cada uma a um objeto diferente e o número dos pontos não repete', () => {
+        const atalhos = conteudo.objetos.filter((o) => o.atalho).map((o) => o.atalho);
+        expect(new Set(atalhos).size).toBe(atalhos.length);
+        expect(atalhos.sort()).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9]);
+    });
+});
+

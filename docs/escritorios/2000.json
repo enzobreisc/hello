@@ -138,12 +138,12 @@
   "segredo": {
     "objeto": "obj-telefone",
     "falas": [
-      "Madrugada na agência. Só os monitores estão acesos.",
-      "Pulso único depois da meia-noite: o telefone toca à toa.",
-      "O fax do Dr. Fausto chega quando ele quer deixar claro.",
-      "Hoje é calabresa. Ontem também.",
-      "Três e doze. A pizza esfriou e o telefone ainda toca.",
-      "O estabilizador apita baixinho. Ninguém foi embora."
+      "Madrugada na agência. Só a luz dos monitores.",
+      "Três e doze da manhã e ninguém foi embora.",
+      "Depois da meia-noite, aqui tudo toca, apita ou esfria.",
+      "O Dr. Fausto manda recado quando quer deixar claro.",
+      "Casa velha, fiação aparente, estabilizador que não desliga.",
+      "Amanhã é segunda-feira. Já era pra ontem."
     ]
   },
   "porta": {
