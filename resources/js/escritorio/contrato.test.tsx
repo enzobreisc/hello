@@ -25,13 +25,14 @@ vi.mock('@inertiajs/react', () => ({
 const artes = import.meta.glob<string>('./*/Arte*.tsx', { query: '?raw', import: 'default', eager: true });
 
 describe('registro das épocas', () => {
-    it('tem uma linha por época: hoje 1985 e 2000, e o resto não tem escritório', () => {
+    it('tem uma linha por época com arquivo em docs/escritorios, e o resto não tem escritório', () => {
+        const entregues = Object.keys(import.meta.glob('../../../docs/escritorios/*.json')).map((c) => Number(c.match(/(\d{4})\.json$/)![1]));
         const linhas = registroFonte.match(/^\s+\d{4}: \(\) => import\(.+\)\.then\(.+\),$/gm) ?? [];
-        expect(linhas).toHaveLength(2);
-        expect(temEscritorio(1985)).toBe(true);
-        expect(temEscritorio(2000)).toBe(true);
-        for (const ano of [1989, 2005, 2015, 2026]) expect(temEscritorio(ano)).toBe(false);
-        expect(carregarEscritorio(1989)).toBeNull();
+        expect(entregues).toContain(1985);
+        expect(entregues).toContain(2005);
+        expect(linhas).toHaveLength(entregues.length);
+        for (const ano of [1985, 1989, 2000, 2005, 2015, 2026]) expect(temEscritorio(ano)).toBe(entregues.includes(ano));
+        expect(carregarEscritorio(1989) === null).toBe(!entregues.includes(1989));
         // Nome que vem de fora nunca vira chave do registro.
         expect(temEscritorio('constructor' as unknown as number)).toBe(false);
     });

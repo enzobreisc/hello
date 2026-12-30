@@ -49,7 +49,7 @@ return [
         1 => ['xt', 'telefone', 'bandeja', 'mural', 'matricial', 'estante', 'balde', 'calendario', 'porta', 'naldo', 'dalva', 'aristides', 'passeio'],
         2 => ['pc', 'fax', 'bandeja', 'bbs', 'mural', 'impressora', 'telefone', 'estante', 'radio', 'cartaz', 'porta', 'vania', 'beto', 'cartao', 'passeio'],
         3 => ['pc', 'carteiro', 'psiu', 'modem', 'fax', 'telefone', 'estante', 'quadro', 'porta', 'kelly', 'tico', 'rubao', 'pizza', 'passeio'],
-        4 => ['pc-dev', 'email', 'mensageiro', 'celular', 'impressora', 'armario', 'estante', 'calendario', 'porta', 'marlene', 'gustavo', 'anselmo', 'passeio', 'panelas'],
+        4 => ['pc-dev', 'email', 'mensageiro', 'impressora', 'armario', 'estante', 'calendario', 'porta', 'marlene', 'gustavo', 'passeio', 'panelas'],
         5 => ['notebook', 'quadro', 'chat', 'celular', 'email', 'mapa', 'estante', 'painel', 'porta', 'bia', 'leo', 'carol', 'armando', 'cafe', 'passeio'],
         6 => ['notebook', 'chat', 'celular', 'alertas', 'email', 'reuniao', 'estante', 'relogio', 'porta', 'tania', 'caio', 'neide', 'otavio', 'passeio', 'planta'],
     ],

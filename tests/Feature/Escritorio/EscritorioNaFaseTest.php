@@ -1,5 +1,6 @@
 <?php
 
+use App\Escritorio\Catalogo;
 use Illuminate\Support\Facades\DB;
 
 /**
@@ -49,7 +50,10 @@ it('fase sem arquivo de escritório continua sendo a fase de hoje, com o flag li
     config(['hello.escritorio' => true]);
     entrarComTudoFechado();
 
-    foreach (['/fase/4', '/fase/6'] as $url) {
+    // As fases cujo arquivo ainda não existe em docs/escritorios (a lista encolhe a cada época entregue) e que o jogo serve.
+    $semArquivo = array_filter(array_keys(Catalogo::ANO_DA_FASE), fn (int $fase) => in_array($fase, config('hello.fases_ativas'), true) && ! is_file(base_path('docs/escritorios/'.Catalogo::ANO_DA_FASE[$fase].'.json')));
+    foreach ($semArquivo as $fase) {
+        $url = "/fase/{$fase}";
         $this->get($url)->assertOk()->assertInertia(fn ($page) => $page->component('Fase')->where('escritorio', null));
     }
 });

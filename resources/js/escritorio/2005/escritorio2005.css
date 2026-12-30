@@ -1,0 +1,6 @@
+/* A única coisa que a época de 2005 muda na moldura: a cor da extensão (.sql). O resto é do motor. */
+.esc[data-epoca='2005'] {
+    --esc-era-cor: var(--hello-ext-sql, #ff9a5c);
+    --esc-era-fundo: var(--hello-ext-sql-cartao-bg, #2d6ca2);
+    --esc-era-texto: var(--hello-ext-sql-cartao-fg, #fff);
+}

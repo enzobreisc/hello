@@ -1,0 +1,140 @@
+{
+  "ano": 2005,
+  "fase": 4,
+  "titulo": "Fundos do Galpão",
+  "descricao_da_cena": "Escritório nos fundos do galpão de uma loja virtual, Campinas, 2005",
+  "cena": { "largura": 1280, "altura": 800, "recorte_celular": 560 },
+  "dev": { "ancora": [520, 780], "inicio": "w-meio" },
+  "waypoints": [
+    { "id": "w-estante", "x": 130, "y": 780 },
+    { "id": "w-email", "x": 335, "y": 780 },
+    { "id": "w-meio", "x": 520, "y": 780 },
+    { "id": "w-pc", "x": 770, "y": 780 },
+    { "id": "w-servidor", "x": 900, "y": 780 },
+    { "id": "w-panelas", "x": 1010, "y": 780 },
+    { "id": "w-porta", "x": 1170, "y": 780 }
+  ],
+  "ligacoes": [
+    ["w-estante", "w-email"],
+    ["w-email", "w-meio"],
+    ["w-meio", "w-pc"],
+    ["w-pc", "w-servidor"],
+    ["w-servidor", "w-panelas"],
+    ["w-panelas", "w-porta"]
+  ],
+  "objetos": [
+    {
+      "id": "obj-pc-dev", "numero": 1, "tipo": "editor", "rotulo": "PC do dev", "chegada": "Você está no PC do dev.", "atalho": 1,
+      "descricao": "Monitor de tubo e gabinete escuro, com post-its. Abre o editor de SQL da tarefa.",
+      "area": { "x": 722, "y": 568, "w": 244, "h": 56 }, "para": "w-pc"
+    },
+    {
+      "id": "obj-email", "numero": 2, "tipo": "canal", "rotulo": "E-mail da Marlene", "chegada": "Você está no PC da Marlene.", "atalho": 2,
+      "descricao": "O PC da Dona Marlene, com o cliente de e-mail aberto. Os e-mails dela e do Sr. Valadares chegam aqui, sempre com cópia.",
+      "area": { "x": 222, "y": 356, "w": 160, "h": 244 }, "para": "w-email",
+      "canal": "email", "de": ["marlene", "valadares"]
+    },
+    {
+      "id": "obj-mensageiro", "numero": 3, "tipo": "canal", "rotulo": "Mensageiro", "chegada": "Você está no mensageiro.", "atalho": 3,
+      "descricao": "O mensageiro na tela do PC do dev: Gustavo, Anselmo, Marlene e Hello, com status e chamar atenção.",
+      "area": { "x": 704, "y": 430, "w": 190, "h": 136 }, "para": "w-pc",
+      "canal": "mensageiro", "de": ["gustavo", "anselmo", "marlene", "hello"]
+    },
+    {
+      "id": "obj-impressora", "numero": 5, "tipo": "saida", "rotulo": "Impressora", "chegada": "Você está na impressora.", "atalho": 4,
+      "descricao": "Impressora de jato de tinta. Imprime o resultado da última consulta, a tabela que o servidor devolveu.",
+      "area": { "x": 380, "y": 414, "w": 80, "h": 84 }, "para": "w-email"
+    },
+    {
+      "id": "obj-armario", "numero": 6, "tipo": "segredo", "rotulo": "Armário do servidor", "chegada": "Você está no armário do servidor.", "atalho": 5,
+      "descricao": "O servidor da loja, num armário de metal com nobreak e luzes de disco. Em cima, um micro-ondas.",
+      "area": { "x": 800, "y": 322, "w": 108, "h": 100 }, "para": "w-servidor"
+    },
+    {
+      "id": "obj-estante", "numero": 8, "tipo": "guia", "rotulo": "Estante", "chegada": "Você está na estante.", "atalho": 6,
+      "descricao": "Estante com o livro de modelagem. Abre o guia de SQL.",
+      "area": { "x": 40, "y": 246, "w": 176, "h": 354 }, "para": "w-estante",
+      "guia": "sql"
+    },
+    {
+      "id": "obj-calendario", "numero": 9, "tipo": "calendario", "rotulo": "Calendário", "chegada": "Você está perto do calendário.", "atalho": 7,
+      "descricao": "Calendário de parede, com o Dia dos Namorados marcado. Mostra quantas das cinco tarefas estão feitas.",
+      "area": { "x": 70, "y": 86, "w": 138, "h": 136 }, "para": "w-estante"
+    },
+    {
+      "id": "obj-porta", "numero": 10, "tipo": "porta", "rotulo": "Porta de saída", "chegada": "Você está na porta de saída.", "atalho": 8,
+      "descricao": "A porta de saída do escritório, trancada com um cadeado de papel até as cinco tarefas terminarem.",
+      "area": { "x": 1090, "y": 206, "w": 170, "h": 394 }, "para": "w-porta"
+    },
+    {
+      "id": "obj-marlene", "numero": 11, "tipo": "npc", "rotulo": "Dona Marlene", "chegada": "Você está embaixo da janela do estoque.",
+      "descricao": "Dona Marlene, na janela interna do estoque, de cardigã verde.",
+      "area": { "x": 590, "y": 88, "w": 140, "h": 208 }, "para": "w-meio",
+      "npc": "marlene"
+    },
+    {
+      "id": "obj-gustavo", "numero": 12, "tipo": "npc", "rotulo": "Gustavo", "chegada": "Você está ao lado do Gustavo.",
+      "descricao": "Gustavo, na mesa do adesivo de pinguim, de fone no pescoço.",
+      "area": { "x": 488, "y": 296, "w": 156, "h": 194 }, "para": "w-meio",
+      "npc": "gustavo"
+    },
+    {
+      "id": "obj-boleto", "numero": 14, "tipo": "lembranca", "rotulo": "Boleto emoldurado", "chegada": "Você está perto do boleto emoldurado.",
+      "descricao": "Um boleto quitado, emoldurado, em cima da mesa do dev. Aparece quando a fase fecha.",
+      "area": { "x": 636, "y": 508, "w": 86, "h": 94 }, "para": "w-pc"
+    },
+    {
+      "id": "obj-passeio", "numero": 15, "tipo": "passeio", "rotulo": "Passeio com o Hello", "chegada": "Você está no mensageiro, com o Hello.",
+      "descricao": "O Hello, no mensageiro, oferece o Passeio da tarefa: a consulta pronta, explicada. Vale 0 ponto e fica fora do ranking.",
+      "area": { "x": 812, "y": 460, "w": 70, "h": 52 }, "para": "w-pc"
+    },
+    {
+      "id": "obj-panelas", "numero": 16, "tipo": "segredo", "rotulo": "Caixas de panelas", "chegada": "Você está perto das caixas de panelas.", "atalho": 9,
+      "descricao": "Caixas de panelas empilhadas até o teto: o estoque do Sr. Valadares.",
+      "area": { "x": 962, "y": 364, "w": 96, "h": 236 }, "para": "w-panelas"
+    }
+  ],
+  "npcs": [
+    {
+      "id": "marlene", "objeto": "obj-marlene", "nome": "Dona Marlene",
+      "bordao": "Cliente parado é dinheiro que vai embora.",
+      "reacoes": {
+        "nenhuma": "Meu bem, cliente parado é dinheiro que vai embora.",
+        "passou": "Passou, meu bem. Mas cliente parado é dinheiro que vai embora, então não demora.",
+        "falhou": "Não passou, meu bem. Cliente parado é dinheiro que vai embora."
+      }
+    },
+    {
+      "id": "gustavo", "objeto": "obj-gustavo", "nome": "Gustavo", "remetente": "gustavo",
+      "bordao": "Em Linux isso é um comando!",
+      "reacoes": {
+        "nenhuma": "Em Linux isso é um comando! Aposto um café.",
+        "passou": "Passou. O café de hoje é por minha conta. Mas em Linux isso é um comando!",
+        "falhou": "Não passou. Esse café já é meu! Em Linux isso é um comando!"
+      }
+    }
+  ],
+  "segredo": {
+    "objeto": "obj-armario",
+    "falas": [
+      "O nobreak apita baixinho. Quem mexe no cabo de rede é o dono da loja, não o dev.",
+      "Mil panelas, dez boletos. As caixas do galpão não acabam.",
+      "As luzes de disco do armário piscam sem pressa. Está tudo certo, parece.",
+      "Dona Marlene jura que o cabo de rede é dela. O servidor nem pisca.",
+      "Cada caixa de panelas tem uma etiqueta e, em algum lugar, um boleto."
+    ]
+  },
+  "porta": {
+    "objeto": "obj-porta",
+    "fechamento": "sql-5-fim",
+    "trancada": "O cadeado de papel ainda segura a porta. Faltam tarefas para ela abrir.",
+    "sem_fechamento": "As cinco tarefas estão feitas. Falta ler o e-mail da Dona Marlene, o último do dia.",
+    "aberta": "Porta aberta. Do outro lado, 2015."
+  },
+  "lembranca": {
+    "objeto": "obj-boleto",
+    "fala": "O boleto do Dia dos Namorados, quitado, ganhou moldura. Está escrito: pago uma só vez.",
+    "frente": "pago uma só vez",
+    "verso": "boleto quitado"
+  }
+}
