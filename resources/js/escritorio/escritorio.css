@@ -1,0 +1,689 @@
+/* O escritório da versão 2 (docs/v2/motor.md). A moldura é a do jogo (tokens de design/tokens.css); a época só troca as
+   três variáveis --esc-era-* (cada pacote em <ano>/escritorio<ano>.css). Classes com prefixo esc-. Nada aqui anima mais
+   que transform e opacity, e prefers-reduced-motion tira o que anda. */
+
+.esc {
+    --esc-tinta: var(--hello-cor-tinta, #101218);
+    --esc-papel: var(--hello-cor-papel, #f2f0e8);
+    --esc-ambar: var(--hello-cor-ambar, #ffb23e);
+    --esc-linha: var(--hello-cor-linha, #343846);
+    --esc-suave: var(--hello-cor-texto-suave, #b9bcc8);
+    --esc-superficie: var(--hello-cor-superficie, #1c1f28);
+    --esc-era-cor: #5cff8f;
+    --esc-era-fundo: #07130b;
+    --esc-era-texto: #8ff0ac;
+    --esc-hud: 56px;
+
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+    background: var(--esc-tinta);
+    color: var(--esc-papel);
+    font-family: var(--hello-fonte-ui, 'Space Grotesk', system-ui, sans-serif);
+    font-size: 15px;
+    line-height: 1.35;
+    overflow: hidden;
+}
+
+.esc *,
+.esc *::before,
+.esc *::after {
+    box-sizing: border-box;
+}
+
+.esc .visualmente-oculto {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+.esc-espera {
+    background: var(--esc-tinta);
+}
+
+/* ---------- barra de cima */
+.esc-hud {
+    position: relative;
+    z-index: 5;
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 14px;
+    height: var(--esc-hud);
+    padding: 0 18px;
+    background: var(--esc-tinta);
+    border-bottom: 3px solid var(--esc-linha);
+}
+
+.esc-hud-epoca {
+    padding: 4px 12px;
+    border: 3px solid var(--esc-era-cor);
+    border-radius: 8px;
+    background: var(--esc-era-fundo);
+    color: var(--esc-era-texto);
+    font: 600 14px var(--hello-fonte-mono, 'IBM Plex Mono', monospace);
+    white-space: nowrap;
+}
+
+.esc-hud-arquivo {
+    font: 600 15px var(--hello-fonte-mono, 'IBM Plex Mono', monospace);
+}
+
+.esc-hud-arquivo b {
+    color: var(--esc-era-cor);
+    font-weight: 600;
+}
+
+.esc-hud-folga {
+    flex: 1;
+}
+
+.esc-hud-cal {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--esc-suave);
+    font: 600 13px var(--hello-fonte-mono, 'IBM Plex Mono', monospace);
+    white-space: nowrap;
+}
+
+.esc-hud-cal i {
+    display: block;
+    width: 16px;
+    height: 16px;
+    border: 3px solid var(--esc-papel);
+    border-radius: 4px;
+}
+
+.esc-hud-cal i.on {
+    border-color: var(--esc-era-cor);
+    background: var(--esc-era-cor);
+}
+
+.esc-hud-som {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 3px solid var(--esc-linha);
+    border-radius: 10px;
+    background: var(--esc-superficie);
+    color: var(--esc-papel);
+    cursor: pointer;
+}
+
+.esc-hud-som svg {
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.esc-hud-som svg path:first-child {
+    fill: currentColor;
+}
+
+/* ---------- botões */
+.esc-botao {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 18px;
+    border: 3px solid var(--esc-tinta);
+    border-radius: 10px;
+    background: var(--esc-ambar);
+    color: var(--esc-tinta);
+    font: 700 15px var(--hello-fonte-ui, 'Space Grotesk', system-ui, sans-serif);
+    box-shadow: 0 4px 0 #a8741f;
+    cursor: pointer;
+}
+
+.esc-botao-sec {
+    border-color: var(--esc-linha);
+    background: var(--esc-superficie);
+    color: var(--esc-papel);
+    box-shadow: 0 4px 0 #0a0c10;
+}
+
+.esc button:focus-visible,
+.esc a:focus-visible {
+    outline: 3px solid var(--esc-papel);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 6px var(--esc-tinta);
+}
+
+/* ---------- o palco: a cena em 1280 x 800, sem cortar */
+.esc-palco {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    background: var(--esc-tinta);
+}
+
+.esc-recorte {
+    position: relative;
+    width: min(100%, calc((100dvh - var(--esc-hud)) * 1.6));
+    aspect-ratio: 1280 / 800;
+    margin: 0 auto;
+    overflow: hidden;
+}
+
+.esc-mundo {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+}
+
+.esc-arte {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* ---------- os objetos: botões de verdade por cima do desenho */
+.esc-obj {
+    position: absolute;
+    min-width: 44px;
+    min-height: 44px;
+    margin: 0;
+    padding: 0;
+    border: 3px dashed transparent;
+    border-radius: 10px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+.esc-obj:hover,
+.esc-obj[data-destacado],
+.esc-obj[data-selecionado] {
+    border-color: var(--esc-ambar);
+}
+
+.esc-obj[data-tipo='npc']:not(:hover):not([data-selecionado]) {
+    border-color: transparent;
+}
+
+.esc-obj:focus-visible {
+    z-index: 4;
+    border-color: var(--esc-ambar);
+}
+
+.esc-pilula {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    z-index: 4;
+    display: none;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 12px 4px 6px;
+    border: 3px solid var(--esc-tinta);
+    border-radius: 99px;
+    background: var(--esc-papel);
+    color: var(--esc-tinta);
+    font: 700 14px var(--hello-fonte-ui, 'Space Grotesk', system-ui, sans-serif);
+    white-space: nowrap;
+    box-shadow: 0 3px 0 rgb(0 0 0 / 35%);
+    transform: translate(-50%, -62%);
+    pointer-events: none;
+}
+
+.esc-pilula kbd {
+    display: grid;
+    place-items: center;
+    min-width: 24px;
+    height: 24px;
+    border-radius: 99px;
+    background: var(--esc-tinta);
+    color: var(--esc-ambar);
+    font: 700 13px var(--hello-fonte-mono, 'IBM Plex Mono', monospace);
+}
+
+.esc-obj:hover .esc-pilula,
+.esc-obj:focus-visible .esc-pilula,
+.esc-obj[data-destacado] .esc-pilula,
+.esc-obj[data-selecionado] .esc-pilula {
+    display: inline-flex;
+}
+
+/* O NPC já traz a plaquinha com o nome desenhada na cena: o botão só mostra o contorno. */
+.esc-obj[data-tipo='npc'] .esc-pilula {
+    display: none;
+}
+
+/* O Hello fica em cima da tela do XT: o rótulo vai para baixo, para não cobrir o do computador. */
+.esc-obj[data-tipo='passeio'] .esc-pilula {
+    top: auto;
+    bottom: 0;
+    transform: translate(-50%, 70%);
+}
+
+.esc-novo {
+    position: absolute;
+    right: -6px;
+    bottom: -12px;
+    z-index: 4;
+    padding: 2px 8px;
+    border: 2px solid var(--esc-tinta);
+    border-radius: 99px;
+    background: var(--esc-ambar);
+    color: var(--esc-tinta);
+    font: 700 12px var(--hello-fonte-mono, 'IBM Plex Mono', monospace);
+    pointer-events: none;
+}
+
+/* ---------- a tarefa em curso */
+.esc-tarefa {
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    z-index: 6;
+    max-width: 320px;
+    padding: 10px 14px;
+    border: 3px solid var(--esc-tinta);
+    border-radius: 12px;
+    background: var(--esc-papel);
+    color: var(--esc-tinta);
+    box-shadow: 0 4px 0 rgb(0 0 0 / 35%);
+}
+
+.esc-tarefa small {
+    display: block;
+    color: #5b5f6e;
+    font: 600 12px var(--hello-fonte-mono, 'IBM Plex Mono', monospace);
+}
+
+.esc-tarefa b {
+    display: block;
+    font-size: 16px;
+}
+
+/* ---------- a legenda de fala (NPC, objeto, porta) */
+.esc-legenda {
+    position: absolute;
+    left: 16px;
+    bottom: 16px;
+    z-index: 7;
+    /* Não cobre a lista "Aqui perto" (300 px mais as margens), que fica à direita. */
+    width: min(760px, calc(100% - 364px));
+    border: 4px solid var(--esc-tinta);
+    border-radius: 14px;
+    background: var(--esc-papel);
+    color: var(--esc-tinta);
+    box-shadow: 0 6px 0 rgb(0 0 0 / 45%);
+    overflow: hidden;
+    animation: esc-entra 160ms ease-out;
+}
+
+.esc-legenda-quem {
+    padding: 8px 14px;
+    border-bottom: 3px solid var(--esc-tinta);
+    background: var(--esc-era-fundo);
+    color: var(--esc-era-texto);
+    font: 700 14px var(--hello-fonte-mono, 'IBM Plex Mono', monospace);
+}
+
+.esc-legenda p {
+    margin: 0;
+    padding: 12px 16px;
+    font-size: 16px;
+}
+
+/* ---------- a lista "Aqui perto" (e o botão da porta, em cima dela) */
+.esc-embaixo {
+    position: absolute;
+    right: 16px;
+    bottom: 16px;
+    z-index: 6;
+    display: grid;
+    gap: 10px;
+    width: 300px;
+}
+
+.esc-perto {
+    padding: 14px;
+    border: 3px solid var(--esc-linha);
+    border-radius: 14px;
+    background: var(--esc-tinta);
+}
+
+.esc-perto h3 {
+    margin: 0 0 10px;
+    color: var(--esc-suave);
+    font: 600 13px var(--hello-fonte-mono, 'IBM Plex Mono', monospace);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.esc-perto ul {
+    display: grid;
+    gap: 8px;
+    max-height: 46dvh;
+    margin: 0;
+    padding: 0;
+    overflow-y: auto;
+    list-style: none;
+}
+
+.esc-perto-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 44px;
+    padding: 0 10px;
+    border: 3px solid var(--esc-linha);
+    border-radius: 10px;
+    background: var(--esc-superficie);
+    color: var(--esc-papel);
+    font: 500 15px var(--hello-fonte-ui, 'Space Grotesk', system-ui, sans-serif);
+    text-align: left;
+    cursor: pointer;
+}
+
+.esc-perto-item[data-selecionado] {
+    border-color: var(--esc-ambar);
+}
+
+.esc-icone {
+    flex: none;
+    width: 26px;
+    height: 26px;
+}
+
+.esc-perto-nome {
+    flex: 1;
+}
+
+.esc-selo {
+    padding: 2px 7px;
+    border-radius: 99px;
+    background: var(--esc-ambar);
+    color: var(--esc-tinta);
+    font: 700 11px var(--hello-fonte-mono, 'IBM Plex Mono', monospace);
+}
+
+.esc-estado,
+.esc-perto-item kbd {
+    color: var(--esc-suave);
+    font: 600 12px var(--hello-fonte-mono, 'IBM Plex Mono', monospace);
+}
+
+.esc-perto-todos {
+    width: 100%;
+    min-height: 44px;
+    margin-top: 8px;
+    border: 3px solid var(--esc-linha);
+    border-radius: 10px;
+    background: transparent;
+    color: var(--esc-suave);
+    font: 600 14px var(--hello-fonte-ui, 'Space Grotesk', system-ui, sans-serif);
+    cursor: pointer;
+}
+
+.esc-atravessar {
+    display: block;
+    width: 100%;
+    min-height: 64px;
+    padding: 10px 14px;
+    border: 3px solid var(--esc-tinta);
+    border-radius: 12px;
+    background: var(--esc-era-cor);
+    color: var(--esc-tinta);
+    text-align: left;
+    box-shadow: 0 4px 0 rgb(0 0 0 / 45%);
+    cursor: pointer;
+}
+
+.esc-atravessar small {
+    display: block;
+    font: 600 12px var(--hello-fonte-mono, 'IBM Plex Mono', monospace);
+}
+
+.esc-atravessar b {
+    display: block;
+    font-size: 16px;
+}
+
+.esc-barra {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+}
+
+/* ---------- quadros por cima da cena */
+.esc-cortina {
+    position: fixed;
+    inset: 0;
+    z-index: 55;
+    display: grid;
+    place-items: center;
+    padding: 16px;
+    background: rgb(7 9 13 / 72%);
+    animation: esc-entra 160ms ease-out;
+}
+
+.esc-janela {
+    display: flex;
+    flex-direction: column;
+    width: min(560px, 100%);
+    max-height: min(86dvh, 720px);
+    border: 4px solid var(--esc-tinta);
+    border-radius: 14px;
+    background: var(--esc-papel);
+    color: var(--esc-tinta);
+    box-shadow: 0 6px 0 rgb(0 0 0 / 45%);
+    overflow: hidden;
+}
+
+.esc-janela:focus {
+    outline: none;
+}
+
+.esc-janela-larga {
+    width: min(760px, 100%);
+}
+
+.esc-janela-topo {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border-bottom: 3px solid var(--esc-tinta);
+    background: var(--esc-era-fundo);
+    color: var(--esc-era-texto);
+}
+
+.esc-janela-topo h2 {
+    flex: 1;
+    margin: 0;
+    font: 700 15px var(--hello-fonte-mono, 'IBM Plex Mono', monospace);
+}
+
+.esc-janela-rotulo {
+    font: 600 12px var(--hello-fonte-mono, 'IBM Plex Mono', monospace);
+}
+
+.esc-janela-fechar {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin: -8px -8px -8px 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font-size: 26px;
+    cursor: pointer;
+}
+
+.esc-janela-corpo {
+    padding: 16px;
+    overflow-y: auto;
+}
+
+.esc-janela-corpo p {
+    margin: 0 0 12px;
+}
+
+.esc-janela-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.esc-aviso-passeio {
+    padding: 10px 12px;
+    border: 3px solid var(--esc-tinta);
+    border-radius: 10px;
+    background: var(--esc-ambar);
+}
+
+.esc-formulario {
+    margin: 0;
+    padding: 12px 28px;
+    background: #f4f9f1;
+    box-shadow:
+        inset 14px 0 0 #dbe8d5,
+        inset -14px 0 0 #dbe8d5;
+    color: var(--esc-tinta);
+    font: 600 16px/1.6 var(--hello-fonte-mono, 'IBM Plex Mono', monospace);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.esc-vazio {
+    color: #4a4d5a;
+}
+
+.esc-folha {
+    display: grid;
+    gap: 8px;
+    margin-bottom: 12px;
+    padding: 16px;
+    border: 3px solid var(--esc-tinta);
+    border-radius: 6px;
+    background: #fbf7ea;
+    transform: rotate(-1.5deg);
+}
+
+.esc-folha-lado {
+    margin: 0;
+    color: #22334f;
+    font: italic 700 28px var(--hello-fonte-ui, 'Space Grotesk', system-ui, sans-serif);
+}
+
+.esc-folha .esc-folha-verso {
+    font-size: 20px;
+}
+
+.esc-folha-fala {
+    font-style: italic;
+}
+
+@keyframes esc-entra {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+}
+
+/* ---------- celular: um recorte que segue o dev, a lista embaixo, a barra de ações no pé */
+.esc[data-celular] {
+    --esc-hud: 56px;
+}
+
+.esc[data-celular] .esc-hud {
+    gap: 8px;
+    padding: 0 12px;
+}
+
+.esc[data-celular] .esc-hud-arquivo,
+.esc[data-celular] .esc-hud-rotulo {
+    display: none;
+}
+
+.esc[data-celular] .esc-hud-epoca {
+    padding: 4px 10px;
+}
+
+.esc[data-celular] .esc-hud-folga {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+.esc[data-celular] .esc-palco {
+    flex: none;
+}
+
+.esc[data-celular] .esc-tarefa {
+    position: static;
+    max-width: none;
+    padding: 8px 14px;
+    border: 0;
+    border-radius: 0;
+    border-bottom: 3px solid var(--esc-tinta);
+    box-shadow: none;
+}
+
+.esc[data-celular] .esc-recorte {
+    width: 100%;
+    height: clamp(300px, 104vw, 460px);
+    aspect-ratio: auto;
+}
+
+.esc[data-celular] .esc-mundo {
+    top: auto;
+    bottom: 0;
+}
+
+.esc[data-celular] .esc-legenda {
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    width: auto;
+}
+
+.esc[data-celular] .esc-embaixo {
+    position: static;
+    width: auto;
+    padding: 12px;
+}
+
+.esc[data-celular] .esc-perto ul {
+    max-height: none;
+}
+
+.esc[data-movimento] .esc-mundo,
+.esc[data-celular] .esc-mundo[data-movimento='cheio'] {
+    transition: left 500ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .esc-legenda,
+    .esc-cortina {
+        animation: none;
+    }
+
+    .esc[data-celular] .esc-mundo {
+        transition: none;
+    }
+}

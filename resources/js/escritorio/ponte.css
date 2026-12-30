@@ -1,0 +1,27 @@
+/* O que a página do código leva do escritório mesmo antes de o motor descer (docs/v2/motor.md). */
+/* ---------- na página do código: o atalho de volta ao escritório (só com o flag ligado) */
+.fase-codigo:focus,
+.fase-escritorio:focus {
+    outline: none;
+}
+
+.escritorio-voltar {
+    position: fixed;
+    left: 12px;
+    bottom: 12px;
+    z-index: 40;
+    min-height: 44px;
+    padding: 0 16px;
+    border: 3px solid var(--hello-cor-tinta, #101218);
+    border-radius: 10px;
+    background: var(--hello-cor-ambar, #ffb23e);
+    color: var(--hello-cor-tinta, #101218);
+    font: 700 15px var(--hello-fonte-ui, 'Space Grotesk', system-ui, sans-serif);
+    box-shadow: 0 4px 0 #a8741f;
+    cursor: pointer;
+}
+
+.escritorio-voltar:focus-visible {
+    outline: 3px solid var(--hello-cor-papel, #f2f0e8);
+    outline-offset: 3px;
+}

@@ -440,3 +440,25 @@
     width: 20px;
     height: 20px;
 }
+
+/* Com o escritório ligado (docs/v2/motor.md) a mesa abre numa caixa sobre a cena escurecida, como na tela aprovada
+   (docs/v2/telas/1985/desktop-conversa.html). No celular ela segue em tela cheia. */
+.mesa-em-caixa:not(.mesa-celular) {
+    inset: 72px 6vw 24px;
+    border: 4px solid var(--hello-cor-tinta, #101218);
+    border-radius: 14px;
+    box-shadow:
+        0 0 0 100vmax rgb(7 9 13 / 72%),
+        0 6px 0 rgba(0, 0, 0, 0.45);
+    overflow: hidden;
+}
+
+.mesa-seguir-sec {
+    border-color: var(--hello-cor-linha, #343846);
+    background: var(--hello-cor-superficie, #1c1f28);
+    color: var(--hello-cor-papel, #f2f0e8);
+}
+
+.mesa-celular .mesa-barra .mesa-seguir-sec {
+    margin-bottom: 8px;
+}

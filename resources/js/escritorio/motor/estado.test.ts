@@ -1,0 +1,128 @@
+import { describe, expect, it } from 'vitest';
+
+import type { MensagemDeTarefa } from '../../canais/tipos';
+import type { RespostaDaTentativa } from '../../tipos';
+import type { EscritorioDoServidor, ObjetoDoEscritorio } from '../tipos';
+import { construirGrafo } from './grafo';
+import { falaDoNpc, mensagemParaAbrir, mensagensDoObjeto, naoLidasDoObjeto, objetoDoCanalDoNpc, objetosVisiveis, ordenarPorProximidade, portaLiberada, resultadoDaTentativa, saidaDaTentativa } from './estado';
+import type { ContextoDoEscritorio } from './estado';
+import conteudoJson from '../../../../docs/escritorios/1985.json';
+import asm1 from '../../../../docs/mensagens/asm-1.json';
+
+const conteudo = { ...conteudoJson, passeio_tarefas: ['asm-1'] } as unknown as EscritorioDoServidor;
+const objeto = (id: string) => conteudo.objetos.find((o) => o.id === id) as ObjetoDoEscritorio;
+const todas = asm1 as unknown as MensagemDeTarefa[];
+const doRemetente = todas.filter((m) => m.de.id !== 'voce');
+
+function ctx(extra: Partial<ContextoDoEscritorio> = {}): ContextoDoEscritorio {
+    return { conteudo, tarefaId: 'asm-1', mensagens: doRemetente, lidas: new Set(), feitas: 0, total: 5, fechamentoLido: false, ...extra };
+}
+
+describe('objetos e mensagens', () => {
+    it('cada objeto de canal só pega o canal e o remetente dele', () => {
+        const telefone = mensagensDoObjeto(objeto('obj-telefone'), todas);
+        expect(telefone.length).toBeGreaterThan(0);
+        expect(telefone.every((m) => m.canal === 'telefone' && m.de.id === 'zilda')).toBe(true);
+        const mural = mensagensDoObjeto(objeto('obj-mural'), todas);
+        expect(mural.every((m) => m.canal === 'bilhete' && ['dalva', 'naldo'].includes(m.de.id))).toBe(true);
+        // As respostas do jogador (de.id "voce") nunca contam.
+        const minha = { ...todas[0], id: 'resposta-do-jogador', canal: 'telefone', de: { id: 'voce', nome: 'Dev' } } as MensagemDeTarefa;
+        expect(mensagensDoObjeto(objeto('obj-telefone'), [...todas, minha]).some((m) => m.id === minha.id)).toBe(false);
+        // Objeto que não é de canal não tem mensagens.
+        expect(mensagensDoObjeto(objeto('obj-xt'), todas)).toEqual([]);
+    });
+
+    it('a conversa que o objeto abre é a primeira não lida, ou a última se tudo foi lido', () => {
+        const o = objeto('obj-bandeja');
+        const deles = mensagensDoObjeto(o, doRemetente);
+        expect(mensagemParaAbrir(o, doRemetente, new Set())?.id).toBe(deles[0].id);
+        expect(mensagemParaAbrir(o, doRemetente, new Set([deles[0].id]))?.id).toBe(deles[1].id);
+        expect(mensagemParaAbrir(o, doRemetente, new Set(deles.map((m) => m.id)))?.id).toBe(deles[deles.length - 1].id);
+        expect(mensagemParaAbrir(o, [], new Set())).toBeNull();
+        expect(naoLidasDoObjeto(o, doRemetente, new Set([deles[0].id]))).toBe(deles.length - 1);
+    });
+
+    it('o NPC que escreve num canal abre a conversa pelo objeto do canal', () => {
+        const naldo = conteudo.npcs.find((n) => n.id === 'naldo')!;
+        expect(objetoDoCanalDoNpc(conteudo, naldo)?.id).toBe('obj-mural');
+        expect(objetoDoCanalDoNpc(conteudo, { ...naldo, remetente: null })).toBeNull();
+    });
+});
+
+describe('o que existe agora', () => {
+    it('a folha só depois da porta aberta; o Hello só nas tarefas do Passeio', () => {
+        const ids = (c: ContextoDoEscritorio) => objetosVisiveis(c).map((o) => o.id);
+        expect(ids(ctx())).not.toContain('obj-folha');
+        expect(ids(ctx())).toContain('obj-passeio');
+        expect(ids(ctx({ tarefaId: 'asm-2' }))).not.toContain('obj-passeio');
+        const aberta = ctx({ feitas: 5, fechamentoLido: true });
+        expect(ids(aberta)).toContain('obj-folha');
+        expect(ids(aberta)).toHaveLength(14);
+        expect(ids(ctx())).toHaveLength(13);
+    });
+
+    it('a porta abre com as cinco tarefas feitas E o fechamento lido', () => {
+        expect(portaLiberada(ctx({ feitas: 4, fechamentoLido: true }))).toBe(false);
+        expect(portaLiberada(ctx({ feitas: 5, fechamentoLido: false }))).toBe(false);
+        expect(portaLiberada(ctx({ feitas: 5, fechamentoLido: true }))).toBe(true);
+        expect(portaLiberada(ctx({ feitas: 0, total: 0, fechamentoLido: true }))).toBe(false);
+    });
+
+    it('a lista "Aqui perto" ordena pela distância até onde o dev para, e empata pelo número', () => {
+        const g = construirGrafo(conteudo.waypoints, conteudo.ligacoes);
+        const ordem = ordenarPorProximidade(objetosVisiveis(ctx()), g, 'w-xt').map((o) => o.id);
+        expect(ordem.slice(0, 2)).toEqual(['obj-xt', 'obj-passeio']);
+        expect(ordem[2]).toBe('obj-telefone');
+        // Estante, balde, calendário e a Dalva param no mesmo ponto: empatam, e vale o número.
+        expect(ordem.slice(-4)).toEqual(['obj-estante', 'obj-balde', 'obj-calendario', 'obj-dalva']);
+        // De outro ponto a ordem muda; o conjunto não.
+        const daPorta = ordenarPorProximidade(objetosVisiveis(ctx()), g, 'w-porta').map((o) => o.id);
+        expect(daPorta[0]).toBe('obj-porta');
+        expect([...daPorta].sort()).toEqual([...ordem].sort());
+    });
+});
+
+describe('o resultado da última tentativa', () => {
+    const base = { tarefa: 'asm-1', situacao: 'aprovada', concluida: true, etapas_total: 1, etapas_concluidas: 1, proxima_etapa: null, fase_concluida: false, duracao_ms: 4, resultados: [] } satisfies Omit<RespostaDaTentativa, 'exemplo'>;
+    const traco = (saida: string, ax: number | null) => ({
+        versao: 1,
+        status: 'concluido',
+        encerramento: null,
+        mensagem: null,
+        erro: null,
+        limites: { instrucoes: 10000, memoria: 65536 },
+        instrucoes: [],
+        simbolos: { dados: {}, rotulos: {} },
+        inicial: null,
+        passos: [],
+        final: { registradores: ax === null ? {} : { AX: ax }, flags: {}, saida, instrucoes: 3, profundidade_da_pilha: 0 },
+    });
+
+    it('a impressora imprime só o que a resposta da tentativa trouxe', () => {
+        const r = { ...base, exemplo: traco('Total: 120', 37) } as unknown as RespostaDaTentativa;
+        expect(saidaDaTentativa(r, 'asm-1', 2)).toEqual({ tentativa: 2, linhas: ['Total: 120', 'AX=0025'] });
+        expect(saidaDaTentativa({ ...r, exemplo: traco('', 37) } as unknown as RespostaDaTentativa, 'asm-1', null)?.linhas).toEqual(['AX=0025']);
+        expect(saidaDaTentativa({ ...r, exemplo: traco('', null) } as unknown as RespostaDaTentativa, 'asm-1', null)?.linhas).toEqual(['(nada impresso)']);
+    });
+
+    it('sem resposta, ou com a resposta de outra tarefa, não imprime nada', () => {
+        const r = { ...base, exemplo: traco('Total: 120', 37) } as unknown as RespostaDaTentativa;
+        expect(saidaDaTentativa(null, 'asm-1', null)).toBeNull();
+        expect(saidaDaTentativa(r, 'asm-2', null)).toBeNull();
+    });
+
+    it('resposta sem traço (um erro do servidor) não inventa saída', () => {
+        const r = { ...base, concluida: false, situacao: 'reprovada', exemplo: null } as RespostaDaTentativa;
+        expect(saidaDaTentativa(r, 'asm-1', 1)?.linhas.join(' ')).toContain('Sem saída');
+    });
+
+    it('o NPC reage ao resultado: passou, falhou ou nenhum', () => {
+        const naldo = conteudo.npcs.find((n) => n.id === 'naldo')!;
+        expect(resultadoDaTentativa(null)).toBe('nenhuma');
+        expect(resultadoDaTentativa({ ...base, exemplo: null })).toBe('passou');
+        expect(resultadoDaTentativa({ ...base, concluida: false, exemplo: null })).toBe('falhou');
+        expect(falaDoNpc(naldo, 'passou', false)).toBe(naldo.reacoes.passou);
+        expect(falaDoNpc(naldo, 'falhou', false)).toBe(naldo.reacoes.falhou);
+        expect(falaDoNpc(naldo, 'nenhuma', true)).toBe(naldo.bordao);
+    });
+});

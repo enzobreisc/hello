@@ -52,3 +52,25 @@ it('com o debug desligado o erro 500 também vira a tela amigável, sem vazar o 
         ->assertInertia(fn ($page) => $page->component('Erro')->where('status', 500))
         ->assertDontSee('segredo-interno');
 });
+
+it('com o escritório desligado (o padrão) a fase é a da versão 1: a prop escritorio é nula e nada mais mudou', function () {
+    expect(config('hello.escritorio'))->toBeFalse();
+    entrarComTudoFechado();
+
+    $r = $this->get('/fase/1')->assertOk();
+    $props = $r->viewData('page')['props'];
+
+    expect($props)->toHaveKey('escritorio')->and($props['escritorio'])->toBeNull();
+    // As props da fase de sempre continuam todas lá, com a mesma forma.
+    foreach (['fase', 'progresso', 'dificuldade', 'mesa', 'limites', 'proxima'] as $chave) {
+        expect($props)->toHaveKey($chave);
+    }
+    expect($props['proxima'])->toBe('/viagem/1')->and($props['fase']['numero'])->toBe(1);
+    expect($r->getContent())->not->toContain('obj-xt')->not->toContain('w-xt');
+});
+
+it('o padrão de fábrica do flag do escritório é desligado', function () {
+    // Lê o arquivo, não o valor carregado: o .env de quem roda os testes pode ligar o flag.
+    expect((string) file_get_contents(base_path('config/hello.php')))->toContain("(bool) env('HELLO_ESCRITORIO', false)");
+    expect((string) file_get_contents(base_path('.env.example')))->toContain('HELLO_ESCRITORIO=false');
+});

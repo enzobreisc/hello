@@ -1,7 +1,7 @@
-import { Link } from '@inertiajs/react';
 import { useEffect, useRef } from 'react';
 import type { ReactNode } from 'react';
 
+import FecharAFase from '../../escritorio/FecharAFase';
 import { Aviso, rodaNoNavegador } from '../Comum';
 import type { PropsDoLayout } from '../Comum';
 import Resultados, { contarResultados } from '../Resultados';
@@ -112,9 +112,7 @@ export default function ConsoleDeResultado({ jogo, config, proxima, logado, abas
                             </button>
                         )}
                         {faseFeita && (
-                            <Link href={proxima} className="botao-era acao-proxima">
-                                {config.rotuloFechar}
-                            </Link>
+                            <FecharAFase proxima={proxima} rotulo={config.rotuloFechar} classe="botao-era acao-proxima" />
                         )}
                         {onPedirPista && !concluida && jogo.modo !== 'dificil' && (
                             <button type="button" className="botao-era vazado" onClick={onPedirPista}>

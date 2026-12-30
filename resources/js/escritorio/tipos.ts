@@ -1,0 +1,62 @@
+/** O contrato de docs/escritorios/<ano>.json como chega na prop `escritorio` de /fase/{n} (app/Escritorio). */
+
+export interface Area {
+    x: number;
+    y: number;
+    w: number;
+    h: number;
+}
+
+export interface Waypoint {
+    id: string;
+    x: number;
+    y: number;
+}
+
+export type TipoDeObjeto = 'editor' | 'canal' | 'npc' | 'guia' | 'saida' | 'calendario' | 'lembranca' | 'segredo' | 'passeio' | 'porta';
+
+export interface ObjetoDoEscritorio {
+    id: string;
+    numero: number;
+    tipo: TipoDeObjeto;
+    rotulo: string;
+    descricao: string;
+    /** A frase que o leitor de tela ouve quando o dev chega: "Você está no telefone." */
+    chegada: string;
+    area: Area;
+    /** O waypoint onde o dev para para usar o objeto. */
+    para: string;
+    /** Tecla de 1 a 9; os pontos sem tecla se alcançam por Tab, setas e pela lista. */
+    atalho: number | null;
+    canal?: string;
+    de?: string[];
+    guia?: string;
+    npc?: string;
+}
+
+export interface NpcDoEscritorio {
+    id: string;
+    objeto: string;
+    nome: string;
+    remetente: string | null;
+    bordao: string;
+    reacoes: { nenhuma: string; passou: string; falhou: string };
+}
+
+export interface EscritorioDoServidor {
+    ano: number;
+    fase: number;
+    titulo: string;
+    descricao_da_cena: string;
+    cena: { largura: number; altura: number; recorte_celular: number };
+    dev: { ancora: [number, number]; inicio: string };
+    waypoints: Waypoint[];
+    ligacoes: [string, string][];
+    objetos: ObjetoDoEscritorio[];
+    npcs: NpcDoEscritorio[];
+    segredo: { objeto: string; falas: string[] };
+    porta: { objeto: string; fechamento: string; trancada: string; sem_fechamento: string; aberta: string };
+    lembranca: { objeto: string; fala: string; frente: string; verso: string };
+    /** As tarefas que têm Passeio: o objeto do Hello só se oferece nelas. */
+    passeio_tarefas: string[];
+}

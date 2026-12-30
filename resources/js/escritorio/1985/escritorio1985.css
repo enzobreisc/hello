@@ -1,0 +1,6 @@
+/* A única coisa que a época de 1985 muda na moldura: a cor da extensão (.asm). O resto é do motor. */
+.esc[data-epoca='1985'] {
+    --esc-era-cor: var(--hello-ext-asm, #5cff8f);
+    --esc-era-fundo: var(--hello-ext-asm-cartao-bg, #07130b);
+    --esc-era-texto: var(--hello-ext-asm-cartao-fg, #8ff0ac);
+}

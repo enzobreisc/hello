@@ -242,6 +242,8 @@ export function useMesa(mesa: MesaDoServidor | null, fase: number, tarefaId: str
     return {
         temMesa: mesa !== null && (lista.length > 0 || grupos.length > 0),
         temConversa: lista.length > 0,
+        /** A conversa crua da tarefa atual, em ordem de chegada (o escritório conta daqui o "novo" de cada objeto). */
+        daTarefa: lista,
         aberta,
         visao,
         era: eraDaVisao,

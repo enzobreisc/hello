@@ -65,7 +65,12 @@ export interface ProximaTarefa {
     ir: () => void;
 }
 
-export default function MesaDaEra({ mesa, saindo = false, proxima }: { mesa: EstadoDaMesa; saindo?: boolean; /** Tarefa atual concluída: o botão leva à seguinte, e não de volta ao código que já passou. */ proxima?: ProximaTarefa | null }) {
+/** Com o escritório ligado a mesa abre numa caixa sobre a cena, e quem fecha volta ao escritório (ou segue para a tarefa). */
+export interface NoEscritorio {
+    irParaATarefa: () => void;
+}
+
+export default function MesaDaEra({ mesa, saindo = false, proxima, emCaixa = null }: { mesa: EstadoDaMesa; saindo?: boolean; /** Tarefa atual concluída: o botão leva à seguinte, e não de volta ao código que já passou. */ proxima?: ProximaTarefa | null; emCaixa?: NoEscritorio | null }) {
     const reduzir = useReduzirMovimento();
     const celular = useCelular();
     const { Canal, fundo } = canalDaEra(mesa.era);
@@ -87,7 +92,13 @@ export default function MesaDaEra({ mesa, saindo = false, proxima }: { mesa: Est
 
     const emChegada = mesa.visao.tipo === 'chegada';
     const levaAProxima = !emChegada && !!proxima;
-    const rotulo = levaAProxima ? `Próxima tarefa: ${proxima.titulo}` : !emChegada ? 'Ir para o código' : mesa.eUltimoGrupo ? 'Ir para a tarefa' : 'Seguir';
+    const rotulo = levaAProxima ? `Próxima tarefa: ${proxima.titulo}` : !emChegada ? (emCaixa ? 'Voltar ao escritório' : 'Ir para o código') : mesa.eUltimoGrupo ? 'Ir para a tarefa' : 'Seguir';
+    // No escritório, o botão principal volta à cena; levar direto ao código é o secundário.
+    const irParaATarefa = emCaixa && !emChegada && !levaAProxima ? (
+        <button type="button" className="mesa-seguir mesa-seguir-sec" onClick={() => { if (saindo) return; mesa.seguir(); emCaixa.irParaATarefa(); }}>
+            Ir para a tarefa
+        </button>
+    ) : null;
     const pularMesa = (
         <label className="mesa-pular">
             <input type="checkbox" checked={mesa.pular} onChange={(e) => mesa.definirPular(e.target.checked)} /> Da próxima vez, ir direto ao código
@@ -105,7 +116,7 @@ export default function MesaDaEra({ mesa, saindo = false, proxima }: { mesa: Est
     return (
         <div
             ref={raiz}
-            className={['mesa', saindo && 'mesa-saindo', celular && 'mesa-celular'].filter(Boolean).join(' ')}
+            className={['mesa', saindo && 'mesa-saindo', celular && 'mesa-celular', emCaixa && 'mesa-em-caixa'].filter(Boolean).join(' ')}
             data-movimento={reduzir ? 'fade' : 'cheio'}
             data-celular-vista={celular ? vista : undefined}
             style={{ '--mesa-fundo': fundo } as CSSProperties}
@@ -159,6 +170,7 @@ export default function MesaDaEra({ mesa, saindo = false, proxima }: { mesa: Est
             {celular ? (
                 <div className="mesa-barra">
                     {pularMesa}
+                    {irParaATarefa}
                     <button type="button" className="mesa-seguir" onClick={seguir}>
                         {rotulo} <span aria-hidden="true">▸</span>
                     </button>
@@ -167,6 +179,7 @@ export default function MesaDaEra({ mesa, saindo = false, proxima }: { mesa: Est
                 <div className="mesa-controles">
                     <NomeDoJogador nome={mesa.nome} onSalvar={mesa.salvarNome} />
                     {pularMesa}
+                    {irParaATarefa}
                     <button type="button" className="mesa-seguir" onClick={seguir}>
                         {rotulo} <span aria-hidden="true">▸</span>
                     </button>

@@ -176,3 +176,34 @@ it('o ranking e o perfil nunca trazem e-mail, senha, nome verdadeiro, código en
         }
     }
 });
+
+it('a prop do escritório não carrega nada escondido', function () {
+    // Marcadores únicos plantados num arquivo de escritório: campos fora do contrato nunca chegam ao navegador.
+    $d = json_decode((string) file_get_contents(base_path('docs/escritorios/1985.json')), true);
+    $d['anotacao_interna'] = 'MARCADOR-ESCRITORIO-TOPO-4242';
+    $d['objetos'][0]['nota_do_autor'] = 'MARCADOR-ESCRITORIO-OBJETO-4242';
+    $d['porta']['rascunho'] = 'MARCADOR-ESCRITORIO-PORTA-4242';
+    $pasta = sys_get_temp_dir().'/escritorio-vazamento-'.uniqid();
+    mkdir($pasta);
+    file_put_contents("{$pasta}/1985.json", json_encode($d));
+    register_shutdown_function(function () use ($pasta) {
+        array_map('unlink', glob("{$pasta}/*") ?: []);
+        @rmdir($pasta);
+    });
+    config(['hello.escritorio' => true, 'hello.escritorio_pasta' => $pasta]);
+
+    $jogador = segJogador('ana');
+    Progresso::create(['jogador_id' => $jogador->id, 'tarefa' => 'asm-1', 'concluida_em' => now(), 'pontos' => 100]);
+    segComo($jogador);
+
+    $r = $this->get('/fase/1')->assertOk();
+    $props = $r->viewData('page')['props'];
+    expect($props['escritorio'])->not->toBeNull();
+
+    $corpo = $r->getContent();
+    expect($corpo)->not->toContain('MARCADOR-ESCRITORIO');
+    semSegredosNem(json_encode($props['escritorio'], JSON_UNESCAPED_UNICODE), 'a prop escritorio');
+    expect(array_intersect(chavesDe($props['escritorio']), CHAVES_PROIBIDAS))->toBe([]);
+    // Nem a solução, nem o `fim`, nem os testes, nem as pistas: o escritório é cena e texto de cena.
+    expect(array_intersect(chavesDe($props['escritorio']), ['solucao', 'solucao_comentada', 'pista', 'pistas', 'dica', 'dicas', 'codigo', 'code', 'fim', 'testes', 'restricoes', 'hl']))->toBe([]);
+});
