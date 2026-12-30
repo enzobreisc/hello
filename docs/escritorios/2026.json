@@ -1,0 +1,189 @@
+{
+  "ano": 2026,
+  "fase": 6,
+  "titulo": "Andar do Time de Produto",
+  "descricao_da_cena": "Andar do time de produto, 2026, sexta-feira no fim da tarde",
+  "cena": { "largura": 1280, "altura": 800, "recorte_celular": 560 },
+  "dev": { "ancora": [730, 790], "inicio": "w-notebook" },
+  "waypoints": [
+    { "id": "w-tania", "x": 180, "y": 790 },
+    { "id": "w-caio", "x": 265, "y": 790 },
+    { "id": "w-neide", "x": 350, "y": 790 },
+    { "id": "w-alertas", "x": 450, "y": 790 },
+    { "id": "w-frota", "x": 560, "y": 790 },
+    { "id": "w-chat", "x": 650, "y": 790 },
+    { "id": "w-notebook", "x": 730, "y": 790 },
+    { "id": "w-hello", "x": 805, "y": 790 },
+    { "id": "w-email", "x": 880, "y": 790 },
+    { "id": "w-celular", "x": 945, "y": 790 },
+    { "id": "w-porta", "x": 1050, "y": 790 },
+    { "id": "w-estante", "x": 1150, "y": 790 },
+    { "id": "w-planta", "x": 1214, "y": 790 }
+  ],
+  "ligacoes": [
+    ["w-tania", "w-caio"],
+    ["w-caio", "w-neide"],
+    ["w-neide", "w-alertas"],
+    ["w-alertas", "w-frota"],
+    ["w-frota", "w-chat"],
+    ["w-chat", "w-notebook"],
+    ["w-notebook", "w-hello"],
+    ["w-hello", "w-email"],
+    ["w-email", "w-celular"],
+    ["w-celular", "w-porta"],
+    ["w-porta", "w-estante"],
+    ["w-estante", "w-planta"]
+  ],
+  "objetos": [
+    {
+      "id": "obj-notebook", "numero": 1, "tipo": "editor", "rotulo": "Notebook e monitor", "chegada": "Você está no notebook.", "atalho": 1,
+      "descricao": "Notebook com segundo monitor: a frota à esquerda, o diff à direita. Abre o editor de agentes.",
+      "area": { "x": 432, "y": 390, "w": 418, "h": 178 }, "para": "w-notebook"
+    },
+    {
+      "id": "obj-chat", "numero": 2, "tipo": "canal", "rotulo": "Chat da equipe", "chegada": "Você está no chat da equipe.", "atalho": 2,
+      "descricao": "Chat no segundo monitor, com a Tânia, o Caio, a Neide e o Hello.",
+      "area": { "x": 596, "y": 416, "w": 110, "h": 98 }, "para": "w-chat",
+      "canal": "chat", "de": ["tania", "caio", "neide", "hello"]
+    },
+    {
+      "id": "obj-celular", "numero": 3, "tipo": "canal", "rotulo": "Celular", "chegada": "Você está no celular.", "atalho": 3,
+      "descricao": "Celular com uma notificação do Otávio, em tom de favor.",
+      "area": { "x": 924, "y": 510, "w": 40, "h": 58 }, "para": "w-celular",
+      "canal": "celular", "de": ["otavio"]
+    },
+    {
+      "id": "obj-alertas", "numero": 4, "tipo": "canal", "rotulo": "Painel de alertas", "chegada": "Você está no Painel de alertas.", "atalho": 4,
+      "descricao": "Tela de alertas na parede. O Painel avisa o que está errado, sem opinião.",
+      "area": { "x": 377, "y": 72, "w": 306, "h": 166 }, "para": "w-alertas",
+      "canal": "alerta", "de": ["alertas"]
+    },
+    {
+      "id": "obj-email", "numero": 5, "tipo": "canal", "rotulo": "Caixa de e-mail", "chegada": "Você está na caixa de e-mail.", "atalho": 5,
+      "descricao": "Bandeja com o e-mail resumido da Tânia.",
+      "area": { "x": 860, "y": 508, "w": 62, "h": 56 }, "para": "w-email",
+      "canal": "email", "de": ["tania"]
+    },
+    {
+      "id": "obj-reuniao", "numero": 6, "tipo": "saida", "rotulo": "Tela da reunião", "chegada": "Você está na tela da sala de reunião.", "atalho": 6,
+      "descricao": "Tela da sala de reunião com a frota de agentes. Mostra a saída da última partida que o servidor devolveu.",
+      "area": { "x": 438, "y": 260, "w": 306, "h": 134 }, "para": "w-frota"
+    },
+    {
+      "id": "obj-estante", "numero": 7, "tipo": "guia", "rotulo": "Estante", "chegada": "Você está na estante.", "atalho": 7,
+      "descricao": "Estante com o livro \"o guia dos agentes\". Abre o guia de agentes.",
+      "area": { "x": 1162, "y": 246, "w": 112, "h": 334 }, "para": "w-estante",
+      "guia": "md"
+    },
+    {
+      "id": "obj-relogio", "numero": 8, "tipo": "calendario", "rotulo": "Relógio digital", "chegada": "Você está perto do relógio.", "atalho": 8,
+      "descricao": "Relógio digital da parede. Mostra quantas das cinco tarefas estão feitas.",
+      "area": { "x": 255, "y": 90, "w": 108, "h": 52 }, "para": "w-neide"
+    },
+    {
+      "id": "obj-porta", "numero": 9, "tipo": "porta", "rotulo": "Porta da sala de reunião", "chegada": "Você está na porta da sala de reunião.", "atalho": 9,
+      "descricao": "Porta com a placa \"Reunião às 18:00\". Trancada até as cinco tarefas terminarem.",
+      "area": { "x": 1040, "y": 240, "w": 120, "h": 360 }, "para": "w-porta"
+    },
+    {
+      "id": "obj-tania", "numero": 10, "tipo": "npc", "rotulo": "Tânia", "chegada": "Você está ao lado da Tânia.",
+      "descricao": "Tânia, líder do time, de pé, com um tablet cheio de linhas de diff.",
+      "area": { "x": 18, "y": 521, "w": 160, "h": 261 }, "para": "w-tania",
+      "npc": "tania"
+    },
+    {
+      "id": "obj-caio", "numero": 11, "tipo": "npc", "rotulo": "Caio", "chegada": "Você está ao lado do Caio.",
+      "descricao": "Caio, com o notebook e um botão verde enorme de aceitar tudo.",
+      "area": { "x": 181, "y": 535, "w": 108, "h": 247 }, "para": "w-caio",
+      "npc": "caio"
+    },
+    {
+      "id": "obj-neide", "numero": 12, "tipo": "npc", "rotulo": "Neide", "chegada": "Você está ao lado da Neide.",
+      "descricao": "Neide, da segurança, de óculos, com um chaveiro de chaves grandes.",
+      "area": { "x": 298, "y": 523, "w": 124, "h": 259 }, "para": "w-neide",
+      "npc": "neide"
+    },
+    {
+      "id": "obj-otavio", "numero": 13, "tipo": "npc", "rotulo": "Otávio", "chegada": "Você está ouvindo o Otávio, no celular.",
+      "descricao": "Otávio, o cliente, não está no andar: aparece só pelo celular.",
+      "area": { "x": 924, "y": 462, "w": 44, "h": 44 }, "para": "w-celular",
+      "npc": "otavio"
+    },
+    {
+      "id": "obj-passeio", "numero": 14, "tipo": "passeio", "rotulo": "Hello, agente do time", "chegada": "Você está no monitor, com o Hello.",
+      "descricao": "O Hello oferece o Passeio da tarefa: o programa pronto, explicado. Vale 0 ponto e fica fora do ranking.",
+      "area": { "x": 788, "y": 484, "w": 56, "h": 48 }, "para": "w-hello"
+    },
+    {
+      "id": "obj-planta", "numero": 15, "tipo": "segredo", "rotulo": "Planta", "chegada": "Você está perto da planta.",
+      "descricao": "Uma samambaia num vaso de terracota.",
+      "area": { "x": 1168, "y": 583, "w": 112, "h": 192 }, "para": "w-planta"
+    },
+    {
+      "id": "obj-lembrancas", "numero": 16, "tipo": "lembranca", "rotulo": "Parede de lembranças", "chegada": "Você está na parede de lembranças.",
+      "descricao": "Parede com uma moldura para cada época. Só se enche com o que você ganhou, quando a fase fecha.",
+      "area": { "x": 934, "y": 70, "w": 322, "h": 162 }, "para": "w-porta"
+    }
+  ],
+  "npcs": [
+    {
+      "id": "tania", "objeto": "obj-tania", "nome": "Tânia", "remetente": "tania",
+      "bordao": "Mostra o diff.",
+      "reacoes": {
+        "nenhuma": "Mostra o diff.",
+        "passou": "Passou. Mostra o diff mesmo assim.",
+        "falhou": "Não passou. Mostra o diff."
+      }
+    },
+    {
+      "id": "caio", "objeto": "obj-caio", "nome": "Caio", "remetente": "caio",
+      "bordao": "Aceitei tudo e deu certo! Acho.",
+      "reacoes": {
+        "nenhuma": "Aceitei tudo e deu certo! Acho.",
+        "passou": "Passou! Eu aceitei tudo, então acho que ajudei.",
+        "falhou": "Não passou? Mas eu aceitei tudo!"
+      }
+    },
+    {
+      "id": "neide", "objeto": "obj-neide", "nome": "Neide", "remetente": "neide",
+      "bordao": "Desconfie com carinho.",
+      "reacoes": {
+        "nenhuma": "Desconfie com carinho.",
+        "passou": "Passou. O que o teste verde não está te mostrando?",
+        "falhou": "Não passou. O que a falha está tentando te contar?"
+      }
+    },
+    {
+      "id": "otavio", "objeto": "obj-otavio", "nome": "Otávio", "remetente": "otavio",
+      "bordao": "É só um detalhe.",
+      "reacoes": {
+        "nenhuma": "É só um detalhe.",
+        "passou": "Passou? Ótimo. E a tela que eu vou ver? É só um detalhe.",
+        "falhou": "Não passou? É só um detalhe, né? Né?"
+      }
+    }
+  ],
+  "segredo": {
+    "objeto": "obj-planta",
+    "falas": [
+      "É uma samambaia. Está aí.",
+      "A samambaia não pediu atualização nenhuma.",
+      "Alguém rega toda segunda. Ninguém sabe quem.",
+      "Verde, parada e sem erro de sintaxe.",
+      "A luz do vaso é a mesma desde 1985. Uma samambaia nunca morre."
+    ]
+  },
+  "porta": {
+    "objeto": "obj-porta",
+    "fechamento": "md-5-fim",
+    "trancada": "Reunião às 18:00. Faltam tarefas para a porta abrir.",
+    "sem_fechamento": "As cinco tarefas estão feitas. Falta ler o fechamento da Tânia, no chat.",
+    "aberta": "Porta aberta. Do outro lado, o final."
+  },
+  "lembranca": {
+    "objeto": "obj-lembrancas",
+    "fala": "Anotou? Então existe. Cada coisa aí na parede veio de uma mesa por onde você passou.",
+    "frente": "cinco mesas",
+    "verso": "uma parede"
+  }
+}

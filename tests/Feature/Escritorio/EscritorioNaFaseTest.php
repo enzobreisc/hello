@@ -47,7 +47,7 @@ it('com o flag ligado a fase 1 recebe o escritório de 1985, sem mudar o resto d
 });
 
 it('fase sem arquivo de escritório continua sendo a fase de hoje, com o flag ligado', function () {
-    config(['hello.escritorio' => true]);
+    config(['hello.escritorio' => true, 'hello.escritorio_pasta' => pastaDeEscritorioCom([])]);
     entrarComTudoFechado();
 
     // As fases cujo arquivo ainda não existe em docs/escritorios (a lista encolhe a cada época entregue) e que o jogo serve.
