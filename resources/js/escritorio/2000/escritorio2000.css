@@ -1,0 +1,6 @@
+/* A única coisa que a época de 2000 muda na moldura: a cor da extensão (.php). O resto é do motor. */
+.esc[data-epoca='2000'] {
+    --esc-era-cor: var(--hello-ext-php, #8aa6ff);
+    --esc-era-fundo: var(--hello-ext-php-cartao-bg, #7a2e5d);
+    --esc-era-texto: var(--hello-ext-php-cartao-fg, #ffffff);
+}
