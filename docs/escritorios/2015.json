@@ -41,7 +41,7 @@
     {
       "id": "obj-chat", "numero": 3, "tipo": "canal", "rotulo": "Chat da equipe", "chegada": "Você está no chat da equipe.", "atalho": 3,
       "descricao": "O chat da equipe, aberto no notebook. Bia, Leo e o Hello escrevem aqui.",
-      "area": { "x": 772, "y": 418, "w": 174, "h": 52 }, "para": "w-notebook",
+      "area": { "x": 772, "y": 418, "w": 132, "h": 52 }, "para": "w-notebook",
       "canal": "chat", "de": ["bia", "leo", "hello"]
     },
     {
@@ -114,7 +114,7 @@
     {
       "id": "obj-passeio", "numero": 16, "tipo": "passeio", "rotulo": "Passeio com o Hello", "chegada": "Você está no Hello, no canto do notebook.",
       "descricao": "O Hello oferece o Passeio da tarefa: o programa pronto, explicado. Vale 0 ponto e fica fora do ranking.",
-      "area": { "x": 950, "y": 418, "w": 48, "h": 52 }, "para": "w-notebook"
+      "area": { "x": 908, "y": 418, "w": 52, "h": 52 }, "para": "w-notebook"
     }
   ],
   "npcs": [

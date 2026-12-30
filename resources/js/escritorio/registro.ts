@@ -17,6 +17,7 @@ export interface PacoteDoEscritorio extends PacoteDaCena {
  */
 const CARREGAR: Record<number, () => Promise<PacoteDoEscritorio>> = {
     1985: () => import('./1985').then((m) => m.default),
+    2015: () => import('./2015').then((m) => m.default),
 };
 
 const pedidos = new Map<number, Promise<PacoteDoEscritorio>>();
