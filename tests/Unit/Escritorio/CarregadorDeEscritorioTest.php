@@ -46,7 +46,7 @@ it('devolve só os campos do contrato e descarta o resto', function () {
 
     expect(array_keys($c->paraNavegador()))->toBe(['ano', 'fase', 'titulo', 'descricao_da_cena', 'cena', 'dev', 'waypoints', 'ligacoes', 'objetos', 'npcs', 'segredo', 'porta', 'lembranca'])
         ->and(json_encode($c->paraNavegador()))->not->toContain('campo_novo')->not->toContain('segredo_do_objeto');
-    expect(array_keys($c->objetos()[0]))->toBe(['id', 'numero', 'tipo', 'rotulo', 'descricao', 'area', 'para', 'atalho']);
+    expect(array_keys($c->objetos()[0]))->toBe(['id', 'numero', 'tipo', 'rotulo', 'descricao', 'chegada', 'area', 'para', 'atalho']);
 });
 
 it('ano fora da lista e arquivo fora do contrato dão null', function () {

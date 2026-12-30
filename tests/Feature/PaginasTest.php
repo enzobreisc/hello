@@ -70,8 +70,7 @@ it('com o escritório desligado (o padrão) a fase é a da versão 1: a prop esc
 });
 
 it('o padrão de fábrica do flag do escritório é desligado', function () {
-    $config = require base_path('config/hello.php');
-
-    expect($config['escritorio'])->toBeFalse();
+    // Lê o arquivo, não o valor carregado: o .env de quem roda os testes pode ligar o flag.
+    expect((string) file_get_contents(base_path('config/hello.php')))->toContain("(bool) env('HELLO_ESCRITORIO', false)");
     expect((string) file_get_contents(base_path('.env.example')))->toContain('HELLO_ESCRITORIO=false');
 });

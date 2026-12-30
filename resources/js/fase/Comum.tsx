@@ -1,6 +1,6 @@
-import { Link } from '@inertiajs/react';
 import type { ReactNode } from 'react';
 
+import FecharAFase from '../escritorio/FecharAFase';
 import type { FaseDoJogo, TarefaDoJogo } from '../tipos';
 import { useMesaDaFase } from './mesa/contexto';
 import type { ConfigDaEpoca } from './epocas';
@@ -67,9 +67,7 @@ export function Acoes({ jogo, config, proxima, logado, children, classe }: Omit<
                 </button>
             )}
             {faseFeita && (
-                <Link href={proxima} className={`${classe} acao-proxima`}>
-                    {config.rotuloFechar}
-                </Link>
+                <FecharAFase proxima={proxima} rotulo={config.rotuloFechar} classe={`${classe} acao-proxima`} />
             )}
             {children}
         </div>

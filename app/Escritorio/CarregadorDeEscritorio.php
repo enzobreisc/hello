@@ -172,6 +172,7 @@ class CarregadorDeEscritorio
             $tipos[$tipo][] = $id;
             self::texto($o, 'rotulo', 60, $erros, "{$id}.");
             self::texto($o, 'descricao', self::TAMANHO_DO_TEXTO, $erros, "{$id}.");
+            self::texto($o, 'chegada', 80, $erros, "{$id}.");
 
             $numero = self::inteiro($o, 'numero', 1, 99, $erros, "{$id}.");
             if (isset($numeros[$numero])) {
@@ -467,6 +468,7 @@ class CarregadorDeEscritorio
                 'tipo' => (string) $o['tipo'],
                 'rotulo' => (string) $o['rotulo'],
                 'descricao' => (string) $o['descricao'],
+                'chegada' => (string) $o['chegada'],
                 'area' => ['x' => (int) $o['area']['x'], 'y' => (int) $o['area']['y'], 'w' => (int) $o['area']['w'], 'h' => (int) $o['area']['h']],
                 'para' => (string) $o['para'],
                 'atalho' => isset($o['atalho']) ? (int) $o['atalho'] : null,

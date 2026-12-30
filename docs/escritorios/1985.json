@@ -24,79 +24,79 @@
   ],
   "objetos": [
     {
-      "id": "obj-xt", "numero": 1, "tipo": "editor", "rotulo": "Computador", "atalho": 1,
+      "id": "obj-xt", "numero": 1, "tipo": "editor", "rotulo": "Computador", "chegada": "Você está no computador.", "atalho": 1,
       "descricao": "O XT nacional com monitor de fósforo verde. Abre o editor da tarefa.",
       "area": { "x": 670, "y": 374, "w": 210, "h": 221 }, "para": "w-xt"
     },
     {
-      "id": "obj-telefone", "numero": 2, "tipo": "canal", "rotulo": "Telefone", "atalho": 2,
+      "id": "obj-telefone", "numero": 2, "tipo": "canal", "rotulo": "Telefone", "chegada": "Você está no telefone.", "atalho": 2,
       "descricao": "Telefone de disco. Dona Zilda liga a cobrar.",
       "area": { "x": 596, "y": 502, "w": 89, "h": 58 }, "para": "w-telefone",
       "canal": "telefone", "de": ["zilda"]
     },
     {
-      "id": "obj-bandeja", "numero": 3, "tipo": "canal", "rotulo": "Bandeja de protocolo", "atalho": 3,
+      "id": "obj-bandeja", "numero": 3, "tipo": "canal", "rotulo": "Bandeja de protocolo", "chegada": "Você está na bandeja de protocolo.", "atalho": 3,
       "descricao": "Bandeja e carimbo de protocolo. Os memorandos do Aristides chegam aqui.",
       "area": { "x": 500, "y": 432, "w": 92, "h": 136 }, "para": "w-bandeja",
       "canal": "memorando", "de": ["aristides"]
     },
     {
-      "id": "obj-mural", "numero": 4, "tipo": "canal", "rotulo": "Mural de bilhetes", "atalho": 4,
+      "id": "obj-mural", "numero": 4, "tipo": "canal", "rotulo": "Mural de bilhetes", "chegada": "Você está no mural de bilhetes.", "atalho": 4,
       "descricao": "Mural de cortiça com os bilhetes da Dalva e do Naldo.",
       "area": { "x": 270, "y": 75, "w": 196, "h": 210 }, "para": "w-naldo",
       "canal": "bilhete", "de": ["dalva", "naldo"]
     },
     {
-      "id": "obj-matricial", "numero": 5, "tipo": "saida", "rotulo": "Impressora", "atalho": 5,
+      "id": "obj-matricial", "numero": 5, "tipo": "saida", "rotulo": "Impressora", "chegada": "Você está na impressora.", "atalho": 5,
       "descricao": "Impressora matricial com formulário contínuo. Imprime a saída da última execução.",
       "area": { "x": 884, "y": 438, "w": 132, "h": 205 }, "para": "w-matricial"
     },
     {
-      "id": "obj-estante", "numero": 6, "tipo": "guia", "rotulo": "Estante", "atalho": 6,
+      "id": "obj-estante", "numero": 6, "tipo": "guia", "rotulo": "Estante", "chegada": "Você está na estante.", "atalho": 6,
       "descricao": "Estante com a revista Micro Listagem e o caderno da Dalva. Abre o guia de Assembly.",
       "area": { "x": 30, "y": 292, "w": 198, "h": 332 }, "para": "w-dalva",
       "guia": "asm"
     },
     {
-      "id": "obj-balde", "numero": 7, "tipo": "segredo", "rotulo": "Balde", "atalho": 7,
+      "id": "obj-balde", "numero": 7, "tipo": "segredo", "rotulo": "Balde", "chegada": "Você está perto do balde.", "atalho": 7,
       "descricao": "Balde de plástico embaixo da goteira.",
       "area": { "x": 232, "y": 646, "w": 66, "h": 74 }, "para": "w-dalva"
     },
     {
-      "id": "obj-calendario", "numero": 8, "tipo": "calendario", "rotulo": "Calendário", "atalho": 8,
+      "id": "obj-calendario", "numero": 8, "tipo": "calendario", "rotulo": "Calendário", "chegada": "Você está perto do calendário.", "atalho": 8,
       "descricao": "Calendário de parede. Mostra quantas das cinco tarefas estão feitas.",
       "area": { "x": 50, "y": 70, "w": 120, "h": 160 }, "para": "w-dalva"
     },
     {
-      "id": "obj-porta", "numero": 9, "tipo": "porta", "rotulo": "Porta do corredor", "atalho": 9,
+      "id": "obj-porta", "numero": 9, "tipo": "porta", "rotulo": "Porta do corredor", "chegada": "Você está na porta do corredor.", "atalho": 9,
       "descricao": "Porta do corredor, trancada até as cinco tarefas terminarem.",
       "area": { "x": 1086, "y": 146, "w": 168, "h": 478 }, "para": "w-porta"
     },
     {
-      "id": "obj-naldo", "numero": 10, "tipo": "npc", "rotulo": "Naldo",
+      "id": "obj-naldo", "numero": 10, "tipo": "npc", "rotulo": "Naldo", "chegada": "Você está ao lado do Naldo.",
       "descricao": "Naldo, na bancada ao lado, digitando uma listagem.",
       "area": { "x": 351, "y": 390, "w": 138, "h": 210 }, "para": "w-naldo",
       "npc": "naldo"
     },
     {
-      "id": "obj-dalva", "numero": 11, "tipo": "npc", "rotulo": "Dalva",
+      "id": "obj-dalva", "numero": 11, "tipo": "npc", "rotulo": "Dalva", "chegada": "Você está ao lado da Dalva.",
       "descricao": "Professora Dalva, com o caderno aberto.",
       "area": { "x": 71, "y": 483, "w": 146, "h": 295 }, "para": "w-dalva",
       "npc": "dalva"
     },
     {
-      "id": "obj-aristides", "numero": 12, "tipo": "npc", "rotulo": "Aristides",
+      "id": "obj-aristides", "numero": 12, "tipo": "npc", "rotulo": "Aristides", "chegada": "Você está no guichê do Aristides.",
       "descricao": "Aristides, atrás do guichê da chefia do CPD.",
       "area": { "x": 872, "y": 267, "w": 116, "h": 163 }, "para": "w-matricial",
       "npc": "aristides"
     },
     {
-      "id": "obj-folha", "numero": 13, "tipo": "lembranca", "rotulo": "Folha do caderno",
+      "id": "obj-folha", "numero": 13, "tipo": "lembranca", "rotulo": "Folha do caderno", "chegada": "Você está perto da folha do caderno.",
       "descricao": "Uma folha do caderno da Dalva, em cima da mesa. Aparece quando a fase fecha.",
       "area": { "x": 495, "y": 535, "w": 128, "h": 76 }, "para": "w-telefone"
     },
     {
-      "id": "obj-passeio", "numero": 14, "tipo": "passeio", "rotulo": "Hello, na tela de espera",
+      "id": "obj-passeio", "numero": 14, "tipo": "passeio", "rotulo": "Passeio com o Hello", "chegada": "Você está na tela de espera, com o Hello.",
       "descricao": "O Hello oferece o Passeio da tarefa: o programa pronto, explicado. Vale 0 ponto e fica fora do ranking.",
       "area": { "x": 786, "y": 388, "w": 56, "h": 46 }, "para": "w-xt"
     }
