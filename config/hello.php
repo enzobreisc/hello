@@ -141,6 +141,14 @@ return [
     ],
 
     /*
+    | O escritório da versão 2 (docs/v2/): uma camada opcional sobre a página da fase. Desligado por padrão: com o flag
+    | desligado a prop `escritorio` é nula e a fase se comporta como na versão 1. A pasta dos arquivos de conteúdo pode
+    | ser trocada nos testes.
+    */
+    'escritorio' => (bool) env('HELLO_ESCRITORIO', false),
+    'escritorio_pasta' => base_path('docs/escritorios'),
+
+    /*
     | A mesa do dev: conversas de cada tarefa, abertura e pontes (docs/mensagens/README.md).
     | A pasta pode ser trocada nos testes.
     */

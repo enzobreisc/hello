@@ -1,0 +1,156 @@
+{
+  "ano": 1985,
+  "fase": 1,
+  "titulo": "Laboratório de Micros",
+  "descricao_da_cena": "Laboratório de micros, 1985, a mesa do fundo",
+  "cena": { "largura": 1280, "altura": 800, "recorte_celular": 560 },
+  "dev": { "ancora": [771, 784], "inicio": "w-xt" },
+  "waypoints": [
+    { "id": "w-dalva", "x": 300, "y": 784 },
+    { "id": "w-naldo", "x": 440, "y": 784 },
+    { "id": "w-bandeja", "x": 545, "y": 784 },
+    { "id": "w-telefone", "x": 650, "y": 784 },
+    { "id": "w-xt", "x": 771, "y": 784 },
+    { "id": "w-matricial", "x": 950, "y": 784 },
+    { "id": "w-porta", "x": 1130, "y": 784 }
+  ],
+  "ligacoes": [
+    ["w-dalva", "w-naldo"],
+    ["w-naldo", "w-bandeja"],
+    ["w-bandeja", "w-telefone"],
+    ["w-telefone", "w-xt"],
+    ["w-xt", "w-matricial"],
+    ["w-matricial", "w-porta"]
+  ],
+  "objetos": [
+    {
+      "id": "obj-xt", "numero": 1, "tipo": "editor", "rotulo": "Computador", "atalho": 1,
+      "descricao": "O XT nacional com monitor de fósforo verde. Abre o editor da tarefa.",
+      "area": { "x": 670, "y": 374, "w": 210, "h": 221 }, "para": "w-xt"
+    },
+    {
+      "id": "obj-telefone", "numero": 2, "tipo": "canal", "rotulo": "Telefone", "atalho": 2,
+      "descricao": "Telefone de disco. Dona Zilda liga a cobrar.",
+      "area": { "x": 596, "y": 502, "w": 89, "h": 58 }, "para": "w-telefone",
+      "canal": "telefone", "de": ["zilda"]
+    },
+    {
+      "id": "obj-bandeja", "numero": 3, "tipo": "canal", "rotulo": "Bandeja de protocolo", "atalho": 3,
+      "descricao": "Bandeja e carimbo de protocolo. Os memorandos do Aristides chegam aqui.",
+      "area": { "x": 500, "y": 432, "w": 92, "h": 136 }, "para": "w-bandeja",
+      "canal": "memorando", "de": ["aristides"]
+    },
+    {
+      "id": "obj-mural", "numero": 4, "tipo": "canal", "rotulo": "Mural de bilhetes", "atalho": 4,
+      "descricao": "Mural de cortiça com os bilhetes da Dalva e do Naldo.",
+      "area": { "x": 270, "y": 75, "w": 196, "h": 210 }, "para": "w-naldo",
+      "canal": "bilhete", "de": ["dalva", "naldo"]
+    },
+    {
+      "id": "obj-matricial", "numero": 5, "tipo": "saida", "rotulo": "Impressora", "atalho": 5,
+      "descricao": "Impressora matricial com formulário contínuo. Imprime a saída da última execução.",
+      "area": { "x": 884, "y": 438, "w": 132, "h": 205 }, "para": "w-matricial"
+    },
+    {
+      "id": "obj-estante", "numero": 6, "tipo": "guia", "rotulo": "Estante", "atalho": 6,
+      "descricao": "Estante com a revista Micro Listagem e o caderno da Dalva. Abre o guia de Assembly.",
+      "area": { "x": 30, "y": 292, "w": 198, "h": 332 }, "para": "w-dalva",
+      "guia": "asm"
+    },
+    {
+      "id": "obj-balde", "numero": 7, "tipo": "segredo", "rotulo": "Balde", "atalho": 7,
+      "descricao": "Balde de plástico embaixo da goteira.",
+      "area": { "x": 232, "y": 646, "w": 66, "h": 74 }, "para": "w-dalva"
+    },
+    {
+      "id": "obj-calendario", "numero": 8, "tipo": "calendario", "rotulo": "Calendário", "atalho": 8,
+      "descricao": "Calendário de parede. Mostra quantas das cinco tarefas estão feitas.",
+      "area": { "x": 50, "y": 70, "w": 120, "h": 160 }, "para": "w-dalva"
+    },
+    {
+      "id": "obj-porta", "numero": 9, "tipo": "porta", "rotulo": "Porta do corredor", "atalho": 9,
+      "descricao": "Porta do corredor, trancada até as cinco tarefas terminarem.",
+      "area": { "x": 1086, "y": 146, "w": 168, "h": 478 }, "para": "w-porta"
+    },
+    {
+      "id": "obj-naldo", "numero": 10, "tipo": "npc", "rotulo": "Naldo",
+      "descricao": "Naldo, na bancada ao lado, digitando uma listagem.",
+      "area": { "x": 351, "y": 390, "w": 138, "h": 210 }, "para": "w-naldo",
+      "npc": "naldo"
+    },
+    {
+      "id": "obj-dalva", "numero": 11, "tipo": "npc", "rotulo": "Dalva",
+      "descricao": "Professora Dalva, com o caderno aberto.",
+      "area": { "x": 71, "y": 483, "w": 146, "h": 295 }, "para": "w-dalva",
+      "npc": "dalva"
+    },
+    {
+      "id": "obj-aristides", "numero": 12, "tipo": "npc", "rotulo": "Aristides",
+      "descricao": "Aristides, atrás do guichê da chefia do CPD.",
+      "area": { "x": 872, "y": 267, "w": 116, "h": 163 }, "para": "w-matricial",
+      "npc": "aristides"
+    },
+    {
+      "id": "obj-folha", "numero": 13, "tipo": "lembranca", "rotulo": "Folha do caderno",
+      "descricao": "Uma folha do caderno da Dalva, em cima da mesa. Aparece quando a fase fecha.",
+      "area": { "x": 495, "y": 535, "w": 128, "h": 76 }, "para": "w-telefone"
+    },
+    {
+      "id": "obj-passeio", "numero": 14, "tipo": "passeio", "rotulo": "Hello, na tela de espera",
+      "descricao": "O Hello oferece o Passeio da tarefa: o programa pronto, explicado. Vale 0 ponto e fica fora do ranking.",
+      "area": { "x": 786, "y": 388, "w": 56, "h": 46 }, "para": "w-xt"
+    }
+  ],
+  "npcs": [
+    {
+      "id": "naldo", "objeto": "obj-naldo", "nome": "Naldo", "remetente": "naldo",
+      "bordao": "Confere linha por linha!",
+      "reacoes": {
+        "nenhuma": "Já digitou alguma coisa? Confere linha por linha!",
+        "passou": "Passou. Agora confere linha por linha, que a sorte acaba.",
+        "falhou": "Não passou. Confere linha por linha!"
+      }
+    },
+    {
+      "id": "dalva", "objeto": "obj-dalva", "nome": "Dalva", "remetente": "dalva",
+      "bordao": "Anotou? Então existe.",
+      "reacoes": {
+        "nenhuma": "Anotou? Então existe.",
+        "passou": "Isso. Anote o que fez, para existir também amanhã.",
+        "falhou": "Errar também se anota. Anotou?"
+      }
+    },
+    {
+      "id": "aristides", "objeto": "obj-aristides", "nome": "Aristides", "remetente": "aristides",
+      "bordao": "Sem protocolo, não houve pedido.",
+      "reacoes": {
+        "nenhuma": "Sem protocolo, não houve pedido.",
+        "passou": "Registrado. Sem protocolo, não houve pedido.",
+        "falhou": "Não consta aprovação. Sem protocolo, não houve pedido."
+      }
+    }
+  ],
+  "segredo": {
+    "objeto": "obj-balde",
+    "falas": [
+      "Plim.",
+      "Plim. Plim.",
+      "O balde está quase cheio, e ninguém esvazia.",
+      "Plim. Dá para marcar o compasso do programa por ele.",
+      "A goteira só para quando o dono do prédio manda consertar. Ninguém mandou."
+    ]
+  },
+  "porta": {
+    "objeto": "obj-porta",
+    "fechamento": "asm-5-fim",
+    "trancada": "Protocolo pendente. Faltam tarefas para a porta abrir.",
+    "sem_fechamento": "As cinco tarefas estão feitas. Falta atender o telefone: a Zilda quer fechar a conversa.",
+    "aberta": "Porta aberta. Do outro lado do corredor, 1989."
+  },
+  "lembranca": {
+    "objeto": "obj-folha",
+    "fala": "Toma uma folha do meu caderno. De um lado, \"existe\". Do outro, \"versão 2, anotada\". Nunca dei isso a ninguém.",
+    "frente": "existe",
+    "verso": "versão 2, anotada"
+  }
+}

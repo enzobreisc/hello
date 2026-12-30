@@ -4,6 +4,7 @@ namespace App\Jornada\Http;
 
 use App\Contas\Jogador;
 use App\Dificuldade\PreparadorDaFase;
+use App\Escritorio\CarregadorDeEscritorio;
 use App\Jornada\CatalogoDeTarefas;
 use App\Jornada\Dialogos\ProgressoDoRoteiro;
 use App\Jornada\Dialogos\RepositorioDeRoteiros;
@@ -71,7 +72,31 @@ class PaginasController
             'limites' => ['tentativas_por_minuto' => 30],
             // Para onde "Fechar a fase" leva: a viagem (ou ponte) desta fase, ou o final.
             'proxima' => $rota->proximaDe($n) === null ? '/final' : "/viagem/{$n}",
+            // O escritório da versão 2 (docs/v2/): só com o flag ligado e se a época tem arquivo válido. Nulo = a fase de hoje.
+            'escritorio' => $this->escritorio($n),
         ]);
+    }
+
+    /**
+     * A prop do escritório, montada por lista fixa de campos (ConteudoDoEscritorio::paraNavegador). Só o cenário e os
+     * textos de cena: nada de solução, teste, pista nem código passa por aqui.
+     *
+     * @return array<string, mixed>|null
+     */
+    private function escritorio(int $fase): ?array
+    {
+        if (! config('hello.escritorio')) {
+            return null;
+        }
+        $conteudo = CarregadorDeEscritorio::daConfig()->daFase($fase);
+        if ($conteudo === null) {
+            return null;
+        }
+
+        return $conteudo->paraNavegador() + [
+            // As tarefas que têm Passeio: o objeto do Hello só se oferece nelas.
+            'passeio_tarefas' => array_values(array_map('strval', (array) config('hello.passeio.trilha'))),
+        ];
     }
 
     /** {n} é a fase de onde se sai; o roteiro é viagemN ou a ponte configurada, conforme as fases ativas. */
