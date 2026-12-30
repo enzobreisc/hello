@@ -23,14 +23,22 @@ vi.mock('@inertiajs/react', () => ({
 
 // A arte é lida como texto (o Vite entrega o arquivo como string), sem depender de módulos do Node.
 const artes = import.meta.glob<string>('./*/Arte*.tsx', { query: '?raw', import: 'default', eager: true });
+const contratos = import.meta.glob<string>('../../../docs/escritorios/*.json', { query: '?raw', import: 'default', eager: true });
 
 describe('registro das épocas', () => {
-    it('tem uma linha por época: hoje só 1985, e o resto não tem escritório', () => {
+    it('tem uma linha por época, e cada época registrada tem o contrato e a arte', () => {
         const linhas = registroFonte.match(/^\s+\d{4}: \(\) => import\(.+\)\.then\(.+\),$/gm) ?? [];
-        expect(linhas).toHaveLength(1);
-        expect(temEscritorio(1985)).toBe(true);
-        for (const ano of [1989, 2000, 2005, 2015, 2026]) expect(temEscritorio(ano)).toBe(false);
-        expect(carregarEscritorio(1989)).toBeNull();
+        const registrados = linhas.map((l) => Number(l.trim().slice(0, 4)));
+        expect(registrados).toContain(1985);
+        expect(registrados).toContain(2026);
+        expect(new Set(registrados).size).toBe(registrados.length);
+        for (const ano of registrados) {
+            expect(temEscritorio(ano)).toBe(true);
+            expect(Object.keys(contratos)).toContain(`../../../docs/escritorios/${ano}.json`);
+            expect(Object.keys(artes)).toContain(`./${ano}/Arte${ano}.tsx`);
+        }
+        expect(registrados.length).toBeLessThanOrEqual(6);
+        expect(carregarEscritorio(1899)).toBeNull();
         // Nome que vem de fora nunca vira chave do registro.
         expect(temEscritorio('constructor' as unknown as number)).toBe(false);
     });

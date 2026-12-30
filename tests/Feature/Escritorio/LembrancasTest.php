@@ -67,3 +67,80 @@ it('a prop da fase traz as lembranças ganhas, e só as do jogador', function ()
         ->and($deB)->toBe([]);
     expect(DB::table('conquistas')->count())->toBe(0);
 });
+
+// ---- a parede de 2026 (E7): as cinco lembranças da fase 6 saem de `progressos`, e só de lá.
+
+it('a parede de 2026 recebe as cinco lembranças quando as cinco fases anteriores estão fechadas, na ordem das épocas', function () {
+    $jogador = segJogador();
+    foreach ([1, 2, 3, 4, 5] as $fase) {
+        fecharFase($jogador, $fase);
+    }
+    segComo($jogador);
+
+    $props = test()->get('/fase/6')->viewData('page')['props']['escritorio'];
+
+    expect(collect($props['estado']['lembrancas'])->pluck('fase')->all())->toBe([1, 2, 3, 4, 5])
+        ->and(collect($props['estado']['lembrancas'])->pluck('codigo')->all())->toBe(['folha-dalva', 'disquete-vania', 'cracha-kelly', 'boleto-marlene', 'adesivo-bia'])
+        ->and($props['fase'])->toBe(6)
+        ->and($props['lembranca']['objeto'])->toBe('obj-lembrancas');
+});
+
+it('quem pulou épocas (rota reduzida) chega à parede só com o que ganhou: as outras molduras ficam vazias', function () {
+    $jogador = segJogador();
+    fecharFase($jogador, 1);
+    fecharFase($jogador, 4);
+    fecharFase($jogador, 5, 1);
+    segComo($jogador);
+
+    $fases = collect(test()->get('/fase/6')->viewData('page')['props']['escritorio']['estado']['lembrancas'])->pluck('fase')->all();
+
+    expect($fases)->toBe([1, 4]);
+});
+
+it('fechar a própria fase 6 não cria lembrança: a parede é das cinco épocas de antes', function () {
+    $jogador = segJogador();
+    fecharFase($jogador, 6);
+
+    expect(app(Lembrancas::class)->de($jogador))->toBe([]);
+    expect(array_keys(Lembrancas::DA_FASE))->toBe([1, 2, 3, 4, 5]);
+});
+
+it('a parede de um jogador não vaza para outro, e a prop não traz id de jogador nem de linha', function () {
+    $a = segJogador('ana-a');
+    $b = segJogador('bia-b');
+    foreach ([1, 2, 3, 4, 5] as $fase) {
+        fecharFase($a, $fase);
+    }
+
+    segComo($b);
+    $deB = test()->get('/fase/6')->viewData('page')['props']['escritorio']['estado'];
+    segComo($a);
+    $deA = test()->get('/fase/6')->viewData('page')['props']['escritorio']['estado'];
+
+    expect($deB['lembrancas'])->toBe([])->and($deA['lembrancas'])->toHaveCount(5);
+    expect(array_keys($deA))->toBe(['fase', 'marcos', 'conquistas', 'lembrancas'])->and(array_keys($deA['lembrancas'][0]))->toBe(['fase', 'codigo', 'titulo']);
+});
+
+it('com o flag desligado a fase 6 não traz a parede (a v1 não muda)', function () {
+    config(['hello.escritorio' => false]);
+    $jogador = segJogador();
+    foreach ([1, 2, 3, 4, 5] as $fase) {
+        fecharFase($jogador, $fase);
+    }
+    segComo($jogador);
+
+    test()->get('/fase/6')->assertOk()->assertInertia(fn ($page) => $page->component('Fase')->where('escritorio', null));
+});
+
+it('abrir a página da fase 6 nunca grava lembrança nem marco: só lê', function () {
+    $jogador = segJogador();
+    foreach ([1, 2, 3, 4, 5] as $fase) {
+        fecharFase($jogador, $fase);
+    }
+    segComo($jogador);
+    $antes = [DB::table('progressos')->count(), DB::table('conquistas')->count(), DB::table('marcos_escritorio')->count()];
+
+    test()->get('/fase/6')->assertOk();
+
+    expect([DB::table('progressos')->count(), DB::table('conquistas')->count(), DB::table('marcos_escritorio')->count()])->toBe($antes);
+});
