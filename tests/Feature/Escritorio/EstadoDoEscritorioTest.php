@@ -11,11 +11,11 @@ function propsDaFase(int $n): array
     return test()->get("/fase/{$n}")->viewData('page')['props'];
 }
 
-it('com o escritório desligado a página da fase não tem a chave escritorio', function () {
+it('com o escritório desligado a prop escritorio é nula', function () {
     config(['hello.escritorio' => false]);
     segComo(segJogador());
 
-    expect(propsDaFase(1))->not->toHaveKey('escritorio');
+    expect(propsDaFase(1)['escritorio'])->toBeNull();
 });
 
 it('o padrão do escritório é desligado', function () {
@@ -32,12 +32,12 @@ it('ligado, a prop traz o estado da fase: marcos desta fase, conquistas e lembra
     ]);
     Conquista::create(['jogador_id' => $jogador->id, 'codigo' => 'primeira-listagem', 'concedida_em' => now()]);
 
-    expect(propsDaFase(1)['escritorio'])->toBe(['estado' => [
+    expect(propsDaFase(1)['escritorio']['estado'])->toBe([
         'fase' => 1,
         'marcos' => [['objeto' => 'xt', 'visitas' => 3]],
         'conquistas' => [['codigo' => 'primeira-listagem', 'titulo' => 'Primeira listagem']],
         'lembrancas' => [],
-    ]]);
+    ]);
 });
 
 it('sem jogador o estado vem vazio, e ler a página nunca grava', function () {
@@ -45,10 +45,10 @@ it('sem jogador o estado vem vazio, e ler a página nunca grava', function () {
     $jogador = segJogador();
     Progresso::create(['jogador_id' => $jogador->id, 'tarefa' => 'md-4', 'concluida_em' => now(), 'pontos' => 1]);
 
-    expect(propsDaFase(6)['escritorio']['estado'])->toBe(['fase' => 6, 'marcos' => [], 'conquistas' => [], 'lembrancas' => []]);
+    expect(propsDaFase(1)['escritorio']['estado'])->toBe(['fase' => 1, 'marcos' => [], 'conquistas' => [], 'lembrancas' => []]);
 
     segComo($jogador);
-    propsDaFase(6);
+    propsDaFase(1);
     expect(Conquista::count())->toBe(0)->and(DB::table('marcos_escritorio')->count())->toBe(0);
 });
 

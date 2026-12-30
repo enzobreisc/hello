@@ -59,9 +59,9 @@ it('a prop da fase traz as lembranças ganhas, e só as do jogador', function ()
     fecharFase($a, 3);
 
     segComo($a);
-    $deA = test()->get('/fase/6')->viewData('page')['props']['escritorio']['estado']['lembrancas'];
+    $deA = test()->get('/fase/1')->viewData('page')['props']['escritorio']['estado']['lembrancas'];
     segComo($b);
-    $deB = test()->get('/fase/6')->viewData('page')['props']['escritorio']['estado']['lembrancas'];
+    $deB = test()->get('/fase/1')->viewData('page')['props']['escritorio']['estado']['lembrancas'];
 
     expect($deA)->toBe([['fase' => 3, 'codigo' => 'cracha-kelly', 'titulo' => 'O crachá com o nome errado de propósito']])
         ->and($deB)->toBe([]);

@@ -41,12 +41,6 @@ return [
     ],
 
     /*
-    | O escritório de cada época (docs/v2/arquitetura.md): camada opcional por cima da fase, desligada por padrão.
-    | Desligado, a rota da fase e o POST de marcos se comportam como na versão 1 (o POST dá 404).
-    */
-    'escritorio' => (bool) env('HELLO_ESCRITORIO', false),
-
-    /*
     | Objetos de cada escritório (fase => ids) que o POST /escritorio/{fase}/marcos aceita. Lista fixa, escrita a partir de
     | docs/v2/escritorios/*.md, até existir docs/escritorios/<ano>.json (o Catalogo passa a ler os ids de lá). Fica de fora a
     | lembrança: ela é derivada de `progressos`, nunca marcada pelo cliente.
