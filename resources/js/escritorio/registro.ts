@@ -20,6 +20,7 @@ const CARREGAR: Record<number, () => Promise<PacoteDoEscritorio>> = {
     1989: () => import('./1989').then((m) => m.default),
     2000: () => import('./2000').then((m) => m.default),
     2005: () => import('./2005').then((m) => m.default),
+    2015: () => import('./2015').then((m) => m.default),
 };
 
 const pedidos = new Map<number, Promise<PacoteDoEscritorio>>();

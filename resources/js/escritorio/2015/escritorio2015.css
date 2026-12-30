@@ -1,0 +1,6 @@
+/* A única coisa que a época de 2015 muda na moldura: a cor da extensão (.js), o amarelo do editor. O resto é do motor. */
+.esc[data-epoca='2015'] {
+    --esc-era-cor: var(--hello-ext-js, #ffd84a);
+    --esc-era-fundo: var(--hello-ext-js-cartao-bg, #ffd84a);
+    --esc-era-texto: var(--hello-ext-js-cartao-fg, #101218);
+}
