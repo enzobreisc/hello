@@ -33,6 +33,7 @@ final class LimitesDeUso
     public const PASSEIO = 'passeio';
 
     public const CSP = 'csp';
+
     public const MARCOS = 'marcos';
 
     /** Rotas sem jogador: o limite é só por IP. */
