@@ -2,6 +2,7 @@
 
 use App\Agentes\Http\PartidaController;
 use App\Contas\Http\ContaController;
+use App\Contas\Http\ContaPropriaController;
 use App\Contas\Http\EntradaController;
 use App\Contas\Http\RankingController;
 use App\Contas\Http\VisitanteController;
@@ -13,6 +14,7 @@ use App\Dificuldade\Http\SolucaoController;
 use App\Http\Middleware\HandleInertiaRequests;
 use App\Jornada\Dialogos\Http\ProgressoController;
 use App\Jornada\Http\CabecalhosDeSeguranca;
+use App\Jornada\Http\CspRelatorioController;
 use App\Jornada\Http\LimitesDeUso;
 use App\Jornada\Http\MensagensController;
 use App\Jornada\Http\NomeController;
@@ -49,6 +51,20 @@ Route::get('/saude', fn () => response()->noContent()->withHeaders(['Cache-Contr
     ])
     ->name('saude');
 
+// Relatórios de violação da CSP (report-uri/report-to): o navegador os manda sozinho, sem sessão, cookie nem token de CSRF.
+// Corpo curto, JSON válido e limite por IP; só uma contagem em cache (ver CspRelatorioController).
+Route::post(CabecalhosDeSeguranca::ROTA_DE_RELATORIO, CspRelatorioController::class)
+    ->middleware('throttle:'.LimitesDeUso::CSP)
+    ->withoutMiddleware([
+        EncryptCookies::class,
+        AddQueuedCookiesToResponse::class,
+        StartSession::class,
+        ShareErrorsFromSession::class,
+        PreventRequestForgery::class,
+        HandleInertiaRequests::class,
+    ])
+    ->name('csp.relatorio');
+
 Route::get('/', [PaginasController::class, 'inicio'])->name('inicio');
 // A cena introdutória, antes da escolha do modo: fora das telas do jogo, sem sessão. Ordem: introdução, modo, abertura, fase 1.
 Route::get('/introducao', [PaginasController::class, 'introducao'])->name('introducao');
@@ -74,6 +90,9 @@ Route::post('/sair', [VisitanteController::class, 'sair'])->name('sair');
 // Contas. O limite por minuto é da rota; o de erros de senha (por e-mail e IP) é da classe Entrada.
 Route::get('/conta/criar', [ContaController::class, 'criar'])->name('conta.criar');
 Route::post('/conta', [ContaController::class, 'guardar'])->middleware('throttle:10,1')->name('conta.guardar');
+// Trocar a senha e excluir a própria conta: só conta logada, sempre com a senha atual. Limite curto: é senha.
+Route::put('/conta/senha', [ContaPropriaController::class, 'trocarSenha'])->middleware(['auth', 'throttle:5,1'])->name('conta.senha');
+Route::delete('/conta', [ContaPropriaController::class, 'excluir'])->middleware(['auth', 'throttle:5,1'])->name('conta.excluir');
 Route::get('/entrar', [EntradaController::class, 'formulario'])->name('entrar');
 Route::post('/entrar', [EntradaController::class, 'entrar'])->middleware('throttle:20,1')->name('entrar.enviar');
 Route::get('/entrar/escolher', [EntradaController::class, 'escolha'])->name('entrar.escolha');
