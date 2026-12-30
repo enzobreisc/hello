@@ -1,0 +1,181 @@
+{
+  "ano": 2015,
+  "fase": 5,
+  "titulo": "Coworking da Mão na Roda",
+  "descricao_da_cena": "Coworking da Mão na Roda, 2015, a ponta da mesa comprida",
+  "cena": { "largura": 1280, "altura": 800, "recorte_celular": 560 },
+  "dev": { "ancora": [740, 784], "inicio": "w-notebook" },
+  "waypoints": [
+    { "id": "w-estante", "x": 130, "y": 784 },
+    { "id": "w-cafe", "x": 285, "y": 784 },
+    { "id": "w-bia", "x": 410, "y": 784 },
+    { "id": "w-leo", "x": 545, "y": 784 },
+    { "id": "w-notebook", "x": 740, "y": 784 },
+    { "id": "w-mesa", "x": 900, "y": 784 },
+    { "id": "w-celular", "x": 1000, "y": 784 },
+    { "id": "w-carol", "x": 1090, "y": 784 },
+    { "id": "w-porta", "x": 1160, "y": 784 }
+  ],
+  "ligacoes": [
+    ["w-estante", "w-cafe"],
+    ["w-cafe", "w-bia"],
+    ["w-bia", "w-leo"],
+    ["w-leo", "w-notebook"],
+    ["w-notebook", "w-mesa"],
+    ["w-mesa", "w-celular"],
+    ["w-celular", "w-carol"],
+    ["w-carol", "w-porta"]
+  ],
+  "objetos": [
+    {
+      "id": "obj-notebook", "numero": 1, "tipo": "editor", "rotulo": "Notebook", "chegada": "Você está no notebook.", "atalho": 1,
+      "descricao": "Notebook com adesivos e vinte abas abertas. Abre o editor da tarefa.",
+      "area": { "x": 738, "y": 472, "w": 258, "h": 142 }, "para": "w-notebook"
+    },
+    {
+      "id": "obj-quadro", "numero": 2, "tipo": "canal", "rotulo": "Quadro branco", "chegada": "Você está no quadro branco.", "atalho": 2,
+      "descricao": "Quadro com os cartões da Mão na Roda: a fazer, fazendo, feito. Os cartões da Bia chegam aqui.",
+      "area": { "x": 60, "y": 100, "w": 480, "h": 250 }, "para": "w-cafe",
+      "canal": "quadro", "de": ["bia"]
+    },
+    {
+      "id": "obj-chat", "numero": 3, "tipo": "canal", "rotulo": "Chat da equipe", "chegada": "Você está no chat da equipe.", "atalho": 3,
+      "descricao": "O chat da equipe, aberto no notebook. Bia, Leo e o Hello escrevem aqui.",
+      "area": { "x": 772, "y": 418, "w": 174, "h": 52 }, "para": "w-notebook",
+      "canal": "chat", "de": ["bia", "leo", "hello"]
+    },
+    {
+      "id": "obj-celular", "numero": 4, "tipo": "canal", "rotulo": "Celular da Carol", "chegada": "Você está no celular da Carol.", "atalho": 4,
+      "descricao": "O celular de tela grande da Carol, em pé sobre a mesa. Mensagens curtas e áudio.",
+      "area": { "x": 1004, "y": 538, "w": 52, "h": 76 }, "para": "w-celular",
+      "canal": "celular", "de": ["carol"]
+    },
+    {
+      "id": "obj-email", "numero": 5, "tipo": "canal", "rotulo": "Caixa de e-mail", "chegada": "Você está na caixa de e-mail.", "atalho": 5,
+      "descricao": "A caixa de entrada, no canto da mesa. Chegam os e-mails da Carol e as perguntas do Seu Armando.",
+      "area": { "x": 664, "y": 560, "w": 66, "h": 54 }, "para": "w-notebook",
+      "canal": "email", "de": ["armando", "carol"]
+    },
+    {
+      "id": "obj-mapa", "numero": 6, "tipo": "segredo", "rotulo": "Mapa do bairro", "chegada": "Você está no mapa do bairro.", "atalho": 6,
+      "descricao": "O mapa do bairro, com pinos de eletricista, diarista e professor.",
+      "area": { "x": 830, "y": 100, "w": 180, "h": 184 }, "para": "w-mesa"
+    },
+    {
+      "id": "obj-estante", "numero": 7, "tipo": "guia", "rotulo": "Estante", "chegada": "Você está na estante.", "atalho": 7,
+      "descricao": "Estante com o manual de JavaScript, um patinho de borracha e uma caixa de cabos. Abre o guia de JavaScript.",
+      "area": { "x": 30, "y": 372, "w": 160, "h": 230 }, "para": "w-estante",
+      "guia": "js"
+    },
+    {
+      "id": "obj-painel", "numero": 8, "tipo": "calendario", "rotulo": "Ciclo de entrega", "chegada": "Você está no painel do ciclo de entrega.", "atalho": 8,
+      "descricao": "Painel na parede com cinco quadradinhos. Mostra quantas das cinco tarefas estão entregues.",
+      "area": { "x": 600, "y": 100, "w": 180, "h": 76 }, "para": "w-notebook"
+    },
+    {
+      "id": "obj-porta", "numero": 9, "tipo": "porta", "rotulo": "Porta do coworking", "chegada": "Você está na porta do coworking.", "atalho": 9,
+      "descricao": "A porta de saída do coworking, trancada até as cinco tarefas terminarem.",
+      "area": { "x": 1136, "y": 262, "w": 124, "h": 172 }, "para": "w-porta"
+    },
+    {
+      "id": "obj-bia", "numero": 10, "tipo": "npc", "rotulo": "Bia", "chegada": "Você está ao lado da Bia.",
+      "descricao": "Bia, a tech lead, de pé com o pincel do quadro na mão.",
+      "area": { "x": 354, "y": 370, "w": 119, "h": 336 }, "para": "w-bia",
+      "npc": "bia"
+    },
+    {
+      "id": "obj-leo", "numero": 11, "tipo": "npc", "rotulo": "Leo", "chegada": "Você está ao lado do Leo.",
+      "descricao": "Leo, o dev de front-end, sentado no pufe com o notebook no colo.",
+      "area": { "x": 473, "y": 480, "w": 124, "h": 264 }, "para": "w-leo",
+      "npc": "leo"
+    },
+    {
+      "id": "obj-carol", "numero": 12, "tipo": "npc", "rotulo": "Carol", "chegada": "Você está ao lado da Carol.",
+      "descricao": "Carol, do marketing, com um cartaz na mão: \"É só um botão.\"",
+      "area": { "x": 1100, "y": 440, "w": 160, "h": 340 }, "para": "w-carol",
+      "npc": "carol"
+    },
+    {
+      "id": "obj-armando", "numero": 13, "tipo": "npc", "rotulo": "Seu Armando", "chegada": "Você está no bilhete do Seu Armando.",
+      "descricao": "Um bilhete colado no vidro do Aquário. O Seu Armando só aparece por e-mail.",
+      "area": { "x": 614, "y": 338, "w": 124, "h": 66 }, "para": "w-notebook",
+      "npc": "armando"
+    },
+    {
+      "id": "obj-adesivo", "numero": 14, "tipo": "lembranca", "rotulo": "Adesivo do Hello", "chegada": "Você está perto do adesivo.",
+      "descricao": "O adesivo \"Isso é um PR pequeno\", colado no tampo da mesa. Ganha uma estrela quando a fase fecha.",
+      "area": { "x": 864, "y": 650, "w": 188, "h": 70 }, "para": "w-mesa"
+    },
+    {
+      "id": "obj-cafe", "numero": 15, "tipo": "segredo", "rotulo": "Máquina de café", "chegada": "Você está na máquina de café.",
+      "descricao": "Máquina de café de cápsula, com um bilhete colado: ACABOU.",
+      "area": { "x": 198, "y": 398, "w": 162, "h": 212 }, "para": "w-cafe"
+    },
+    {
+      "id": "obj-passeio", "numero": 16, "tipo": "passeio", "rotulo": "Passeio com o Hello", "chegada": "Você está no Hello, no canto do notebook.",
+      "descricao": "O Hello oferece o Passeio da tarefa: o programa pronto, explicado. Vale 0 ponto e fica fora do ranking.",
+      "area": { "x": 950, "y": 418, "w": 48, "h": 52 }, "para": "w-notebook"
+    }
+  ],
+  "npcs": [
+    {
+      "id": "bia", "objeto": "obj-bia", "nome": "Bia", "remetente": "bia",
+      "bordao": "Isso é um PR pequeno.",
+      "reacoes": {
+        "nenhuma": "Ainda sem nada rodando? Lembra: PR pequeno é PR revisado.",
+        "passou": "Passou. Abre o PR pequeno e me marca para revisar.",
+        "falhou": "Não passou. Respira, lê o que falhou e faz o PR menor."
+      }
+    },
+    {
+      "id": "leo", "objeto": "obj-leo", "nome": "Leo", "remetente": "leo",
+      "bordao": "Já viu esse framework novo?",
+      "reacoes": {
+        "nenhuma": "Já viu esse framework novo? Eu resolvia isso em cinco linhas.",
+        "passou": "Passou? No framework novo passava com menos código. Juro.",
+        "falhou": "Não passou? No framework novo esse erro nem existia."
+      }
+    },
+    {
+      "id": "carol", "objeto": "obj-carol", "nome": "Carol", "remetente": "carol",
+      "bordao": "É só um botão.",
+      "reacoes": {
+        "nenhuma": "É só um botão. Quando ficar pronto, eu testo no ônibus.",
+        "passou": "Passou? Amanhã eu testo no ônibus e te conto.",
+        "falhou": "Não passou? Mas era só um botão. Me avisa quando for."
+      }
+    },
+    {
+      "id": "armando", "objeto": "obj-armando", "nome": "Seu Armando", "remetente": "armando",
+      "bordao": "Quem testa o seu teste?",
+      "reacoes": {
+        "nenhuma": "Quem testa o seu teste? Eu pergunto por e-mail, com número.",
+        "passou": "Passou. Mas quem testa o seu teste?",
+        "falhou": "Não passou. Ótimo: o teste está testando alguma coisa."
+      }
+    }
+  ],
+  "segredo": {
+    "objeto": "obj-mapa",
+    "falas": [
+      "Mapa do bairro: três pinos, eletricista, diarista e professor.",
+      "Máquina de café: o bilhete diz ACABOU. Sempre diz, na hora de fechar o cartão.",
+      "Mapa do bairro: o pino azul é o eletricista. Às 18h alguém vai precisar dele.",
+      "Máquina de café: a cápsula nova fica para amanhã. A de ontem também ficou.",
+      "Mapa do bairro: a busca de pessoas existe para ligar um desses pinos a quem precisa."
+    ]
+  },
+  "porta": {
+    "objeto": "obj-porta",
+    "fechamento": "js-5-fim",
+    "trancada": "Ciclo de entrega incompleto. Faltam tarefas para a porta abrir.",
+    "sem_fechamento": "As cinco tarefas estão entregues. Falta ler o chat: o Hello tem a última mensagem.",
+    "aberta": "Porta aberta. Do outro lado, 2026."
+  },
+  "lembranca": {
+    "objeto": "obj-adesivo",
+    "fala": "Cola esse adesivo no notebook. Quando um PR crescer demais, olha para ele antes de abrir.",
+    "frente": "Isso é um PR pequeno",
+    "verso": "agora com uma estrela"
+  }
+}
