@@ -33,6 +33,7 @@ final class LimitesDeUso
     public const PASSEIO = 'passeio';
 
     public const CSP = 'csp';
+    public const MARCOS = 'marcos';
 
     /** Rotas sem jogador: o limite é só por IP. */
     public const SO_POR_IP = [self::VISITANTES, self::STATUS, self::CSP];
@@ -50,6 +51,8 @@ final class LimitesDeUso
         self::PASSEIO => [60, 180],
         // Relatório de violação da CSP: quem manda é o navegador, sem jogador. Poucos por minuto por IP: uma página quebrada não vira enchente.
         self::CSP => [0, 20],
+        // Marcos do escritório: o front manda um lote a cada 20 s, no máximo; o teto protege o banco contra inundação.
+        self::MARCOS => [60, 180],
     ];
 
     public static function registrar(): void
