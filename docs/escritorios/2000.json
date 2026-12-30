@@ -1,0 +1,162 @@
+{
+  "ano": 2000,
+  "fase": 3,
+  "titulo": "Agência de Sites",
+  "descricao_da_cena": "Agência de sites numa casa velha de São Paulo, de madrugada, a mesa do dev",
+  "cena": { "largura": 1280, "altura": 800, "recorte_celular": 560 },
+  "dev": { "ancora": [952, 774], "inicio": "w-pc" },
+  "waypoints": [
+    { "id": "w-estante", "x": 110, "y": 774 },
+    { "id": "w-psiu", "x": 300, "y": 774 },
+    { "id": "w-modem", "x": 430, "y": 774 },
+    { "id": "w-recepcao", "x": 570, "y": 774 },
+    { "id": "w-tico", "x": 690, "y": 774 },
+    { "id": "w-pc", "x": 952, "y": 774 },
+    { "id": "w-porta", "x": 1165, "y": 774 }
+  ],
+  "ligacoes": [
+    ["w-estante", "w-psiu"],
+    ["w-psiu", "w-modem"],
+    ["w-modem", "w-recepcao"],
+    ["w-recepcao", "w-tico"],
+    ["w-tico", "w-pc"],
+    ["w-pc", "w-porta"]
+  ],
+  "objetos": [
+    {
+      "id": "obj-pc", "numero": 1, "tipo": "editor", "rotulo": "PC da mesa", "chegada": "Você está no PC da mesa.", "atalho": 1,
+      "descricao": "Monitor de tubo bege e gabinete torre. Abre o editor da tarefa e o navegador de teste.",
+      "area": { "x": 870, "y": 394, "w": 238, "h": 156 }, "para": "w-pc"
+    },
+    {
+      "id": "obj-carteiro", "numero": 2, "tipo": "canal", "rotulo": "Carteiro", "chegada": "Você está no PC da recepção, com o Carteiro.", "atalho": 2,
+      "descricao": "PC da recepção com o Carteiro, o programa de e-mail da agência. Escrevem por aqui a Kelly, o Dr. Fausto e o Tico.",
+      "area": { "x": 512, "y": 392, "w": 120, "h": 116 }, "para": "w-recepcao",
+      "canal": "email", "de": ["kelly", "fausto", "tico"]
+    },
+    {
+      "id": "obj-psiu", "numero": 3, "tipo": "canal", "rotulo": "Psiu da Kelly", "chegada": "Você está na mesa da Kelly, no Psiu.", "atalho": 3,
+      "descricao": "Mesa da Kelly com o Psiu, o mensageiro da agência. Falam por aqui a Kelly, o Tico e o Hello, tudo em minúsculas.",
+      "area": { "x": 232, "y": 376, "w": 128, "h": 124 }, "para": "w-psiu",
+      "canal": "mensageiro", "de": ["kelly", "tico", "hello"]
+    },
+    {
+      "id": "obj-modem", "numero": 4, "tipo": "canal", "rotulo": "Modem (#agencia)", "chegada": "Você está no modem, ouvindo a sala #agencia.", "atalho": 4,
+      "descricao": "Modem externo de 56 mil, com os LEDs RD e SD piscando. A sala #agencia sai daqui: o Rubão grita e o Tico responde.",
+      "area": { "x": 350, "y": 676, "w": 150, "h": 104 }, "para": "w-modem",
+      "canal": "irc", "de": ["rubao", "tico"]
+    },
+    {
+      "id": "obj-fax", "numero": 5, "tipo": "segredo", "rotulo": "Fax", "chegada": "Você está no fax.", "atalho": 5,
+      "descricao": "Fax com um papel URGENTE saindo. O Dr. Fausto manda fax quando quer deixar claro.",
+      "area": { "x": 500, "y": 646, "w": 110, "h": 134 }, "para": "w-recepcao"
+    },
+    {
+      "id": "obj-telefone", "numero": 6, "tipo": "segredo", "rotulo": "Telefone", "chegada": "Você está no telefone.", "atalho": 6,
+      "descricao": "Telefone fixo, de fio, na prateleira. Toca à toa, em pulso único, depois da meia-noite.",
+      "area": { "x": 366, "y": 186, "w": 163, "h": 84 }, "para": "w-modem"
+    },
+    {
+      "id": "obj-estante", "numero": 7, "tipo": "guia", "rotulo": "Apostila de PHP", "chegada": "Você está na estante da Apostila de PHP.", "atalho": 7,
+      "descricao": "Estante com a Apostila de PHP, disquetes e um CD-R de backup. Abre o guia de PHP.",
+      "area": { "x": 30, "y": 300, "w": 160, "h": 300 }, "para": "w-estante",
+      "guia": "php"
+    },
+    {
+      "id": "obj-quadro", "numero": 8, "tipo": "calendario", "rotulo": "Quadro e calendário", "chegada": "Você está no quadro de cortiça.", "atalho": 8,
+      "descricao": "Cronograma e o calendário impresso da transportadora. Mostra quantas das cinco tarefas estão feitas.",
+      "area": { "x": 40, "y": 84, "w": 300, "h": 178 }, "para": "w-estante"
+    },
+    {
+      "id": "obj-porta", "numero": 9, "tipo": "porta", "rotulo": "Porta da casa", "chegada": "Você está na porta da casa.", "atalho": 9,
+      "descricao": "Porta da casa, trancada até as cinco tarefas terminarem.",
+      "area": { "x": 1090, "y": 352, "w": 150, "h": 248 }, "para": "w-porta"
+    },
+    {
+      "id": "obj-kelly", "numero": 10, "tipo": "npc", "rotulo": "Kelly", "chegada": "Você está ao lado da Kelly.",
+      "descricao": "Kelly, chefe da agência, com o lápis no coque. Cobra de cima.",
+      "area": { "x": 356, "y": 336, "w": 118, "h": 203 }, "para": "w-psiu",
+      "npc": "kelly"
+    },
+    {
+      "id": "obj-tico", "numero": 11, "tipo": "npc", "rotulo": "Tico", "chegada": "Você está ao lado do Tico.",
+      "descricao": "Tico, o webdesigner, de camiseta lima. Testa o site como visitante.",
+      "area": { "x": 636, "y": 535, "w": 107, "h": 239 }, "para": "w-tico",
+      "npc": "tico"
+    },
+    {
+      "id": "obj-rubao", "numero": 12, "tipo": "npc", "rotulo": "Rubão", "chegada": "Você está ouvindo o Rubão, pelo modem.",
+      "descricao": "O Rubão só aparece pela voz, no balão do modem: ele grita da sala #agencia.",
+      "area": { "x": 330, "y": 614, "w": 160, "h": 64 }, "para": "w-modem",
+      "npc": "rubao"
+    },
+    {
+      "id": "obj-cracha", "numero": 13, "tipo": "lembranca", "rotulo": "Crachá", "chegada": "Você está perto do crachá.",
+      "descricao": "Crachá da agência, com o nome digitado errado de propósito. Aparece quando a fase fecha.",
+      "area": { "x": 798, "y": 434, "w": 70, "h": 114 }, "para": "w-pc"
+    },
+    {
+      "id": "obj-pizza", "numero": 14, "tipo": "segredo", "rotulo": "Pizza fria", "chegada": "Você está perto da pizza.",
+      "descricao": "Caixa de pizza aberta na recepção. Fria há horas.",
+      "area": { "x": 684, "y": 427, "w": 56, "h": 53 }, "para": "w-tico"
+    },
+    {
+      "id": "obj-passeio", "numero": 15, "tipo": "passeio", "rotulo": "Passeio com o Hello", "chegada": "Você está no Psiu do PC, com o Hello.",
+      "descricao": "O Hello, no Psiu: \"memória: 64 mega. impressionante, né?\" Ele oferece o Passeio da tarefa. Vale 0 ponto e fica fora do ranking.",
+      "area": { "x": 900, "y": 418, "w": 58, "h": 48 }, "para": "w-pc"
+    }
+  ],
+  "npcs": [
+    {
+      "id": "kelly", "objeto": "obj-kelly", "nome": "Kelly", "remetente": "kelly",
+      "bordao": "É pra ontem.",
+      "reacoes": {
+        "nenhuma": "É pra ontem. Já começou?",
+        "passou": "Passou. Mas era pra ontem.",
+        "falhou": "Não passou. É pra ontem, hein."
+      }
+    },
+    {
+      "id": "tico", "objeto": "obj-tico", "nome": "Tico", "remetente": "tico",
+      "bordao": "Fica melhor com animação.",
+      "reacoes": {
+        "nenhuma": "Fica melhor com animação. Mas ainda não tem nada pra eu testar.",
+        "passou": "Testei como visitante e passou. Fica melhor com animação.",
+        "falhou": "Testei como visitante e quebrou. Fica melhor com animação, mas primeiro funciona."
+      }
+    },
+    {
+      "id": "rubao", "objeto": "obj-rubao", "nome": "Rubão", "remetente": "rubao",
+      "bordao": "ENTROU ALGUÉM!",
+      "reacoes": {
+        "nenhuma": "ENTROU ALGUÉM! Ou foi só o modem.",
+        "passou": "ENTROU ALGUÉM! Dessa vez, só quem devia.",
+        "falhou": "ENTROU ALGUÉM! E NÃO FOI CONVIDADO!"
+      }
+    }
+  ],
+  "segredo": {
+    "objeto": "obj-telefone",
+    "falas": [
+      "Madrugada na agência. Só a luz dos monitores.",
+      "Três e doze da manhã e ninguém foi embora.",
+      "Depois da meia-noite, aqui tudo toca, apita ou esfria.",
+      "O Dr. Fausto manda recado quando quer deixar claro.",
+      "Casa velha, fiação aparente, estabilizador que não desliga.",
+      "Amanhã é segunda-feira. Já era pra ontem."
+    ]
+  },
+  "porta": {
+    "objeto": "obj-porta",
+    "fechamento": "php-5-fim",
+    "trancada": "Porta da casa trancada. Faltam tarefas para o expediente acabar.",
+    "sem_fechamento": "As cinco tarefas estão feitas. Falta abrir o Carteiro: a Kelly escreveu para fechar a fase.",
+    "aberta": "Porta aberta. O modem desliga, e do outro lado está 2005."
+  },
+  "lembranca": {
+    "objeto": "obj-cracha",
+    "fala": "Toma o seu crachá. Digitei o seu nome errado de propósito, para você lembrar de conferir a entrada do usuário.",
+    "frente": "Crachá da agência",
+    "verso": "O nome errado é de propósito."
+  }
+}
