@@ -14,6 +14,9 @@ final class Catalogo
     /** Tipos de ponto (docs/v2/escritorios/_modelo-de-interacao.md). */
     public const TIPOS = ['editor', 'canal', 'npc', 'guia', 'saida', 'calendario', 'lembranca', 'segredo', 'passeio', 'porta'];
 
+    /** Como a lembrança aparece: `folha` (frente e verso, como o caderno de 1985) ou `peca` (um objeto só, com legenda). */
+    public const FORMATOS_DA_LEMBRANCA = ['folha', 'peca'];
+
     /** Canais que as mensagens usam (resources/js/canais/tipos.ts). */
     public const CANAIS = ['memorando', 'bilhete', 'telefone', 'fax', 'bbs', 'listagem', 'email', 'mensageiro', 'irc', 'quadro', 'chat', 'celular', 'alerta'];
 

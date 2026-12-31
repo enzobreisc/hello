@@ -99,6 +99,9 @@ function fundir(s) {
 const [da, db] = grupo(base, 'obj-dev');
 const grupoDoDev = base.slice(da, db);
 const internoDoDev = grupoDoDev.replace(/^<g id="obj-dev"/, '<g');
+// O dev de pé da tela da porta aberta (5/5): sem a cadeira, com as pernas. É a segunda variante do `Dev`.
+const [pa, pb] = grupo(dez, 'obj-dev');
+const internoDoDevDePe = dez.slice(pa, pb).replace(/^<g id="obj-dev"/, '<g');
 
 // ---------- as peças que variam
 // O cronograma do quadro, por barra: [y, largura pintada, x do cinza, largura do cinza, cor] na arte aprovada.
@@ -131,8 +134,8 @@ const variantes = {
 const VARIAVEIS = Object.keys(variantes);
 
 // Outras três peças soltas mudam na tela da porta aberta: a lâmpada sobre a porta apaga, a luz do corredor cai no chão
-// e os dois disquetes saem da mesa (o crachá toma o lugar). A cadeira vazia da tela aprovada fica de fora: o motor
-// move um dev só (sentado), então o desenho dela cobriria o dev quando ele estivesse na mesa.
+// e os dois disquetes saem da mesa (o crachá toma o lugar). A cadeira vazia entra só no 5/5, quando o dev é o de pé
+// (variante `de-pe` do `Dev`): sentado, ele cobriria o desenho dela.
 const LAMPADA = '<rect x="1156" y="334" width="18" height="14" fill="#26282B" rx="2"/>';
 const DISQUETES = base.match(/<g transform="rotate\(-14 819 526\)" >[\s\S]*?<\/g><g transform="rotate\(4 819 526\)" >[\s\S]*?<\/g>/)[0];
 const LUZ = '<path d="M1120 600H1240L1276 704H1090z" fill="#D9AE63" />';
@@ -173,15 +176,19 @@ const jsxDaVariante = (id, estado) => {
     return id === 'obj-porta' ? comContador(t) : t;
 };
 
-let corpo = jsx(fundir(sem)).replace('@@obj-dev@@', '');
+let corpo = jsx(fundir(sem)).replace('@@obj-dev@@', '@@cadeira@@');
 for (const id of ['obj-quadro', 'obj-porta']) {
     const expr = `{epoca === 'dez' ? (${jsxDaVariante(id, 'dez')}) : epoca === 'jan' ? (${jsxDaVariante(id, 'jan')}) : (${jsxDaVariante(id, 'mar')})}`;
     corpo = corpo.replace(`@@${id}@@`, expr);
 }
 const solta = (t) => `<>${jsx(fundir(t))}</>`;
+corpo = corpo.replace('@@cadeira@@', `{epoca === 'dez' && (${solta(CADEIRA_VAZIA)})}`);
 corpo = corpo.replace('@@lampada@@', `{epoca !== 'dez' && (${solta(LAMPADA)})}`);
 corpo = corpo.replace('@@luz@@', `{epoca === 'dez' && (${solta(LUZ)})}`);
-corpo = corpo.replace('@@mesa@@', `{epoca === 'dez' ? (${jsxDaVariante('obj-cracha', 'dez')}) : (${solta(DISQUETES)})}`);
+// O nome do crachá é o do jogador, escrito errado de propósito (cracha.ts); o texto da tela aprovada ("ANNA") é só o exemplo.
+const cracha = jsxDaVariante('obj-cracha', 'dez').replace(/fontSize="17"([^>]*)>ANNA</, 'fontSize={tamanhoDoNomeNoCracha(nome)}$1>{nome}<');
+if (!cracha.includes('{nome}')) throw new Error('o nome do crachá não foi achado na arte');
+corpo = corpo.replace('@@mesa@@', `{epoca === 'dez' ? (${cracha}) : (${solta(DISQUETES)})}`);
 if (corpo.includes('@@')) throw new Error('sobrou marca na arte');
 
 // Os ids dos grupos de objeto não fazem sentido dentro do SVG decorativo (o botão é HTML): saem do DOM.
@@ -193,6 +200,8 @@ const arquivo = `// GERADO por tools/escritorio/gerar-cena-2000.mjs a partir de 
 // É só desenho: nenhum evento, script, foreignObject nem endereço externo. Os objetos que o jogador toca são botões
 // HTML por cima (motor/Cena.tsx), com a área de docs/escritorios/2000.json.
 
+import { nomeNoCracha, tamanhoDoNomeNoCracha } from './cracha';
+
 /** O quadro e a porta têm três variantes: janeiro (0 e 1 tarefa feita), março (2 a 4) e dezembro (5 de 5, porta aberta, crachá na mesa). */
 export type EpocaDoCenario = 'jan' | 'mar' | 'dez';
 
@@ -200,7 +209,8 @@ export function cenarioDe(feitas: number): EpocaDoCenario {
     return feitas >= 5 ? 'dez' : feitas >= 2 ? 'mar' : 'jan';
 }
 
-export function Cenario2000({ epoca, feitas }: { epoca: EpocaDoCenario; feitas: number }) {
+export function Cenario2000({ epoca, feitas, jogador }: { epoca: EpocaDoCenario; feitas: number; jogador?: string }) {
+    const nome = nomeNoCracha(jogador);
     return (
         <>
             ${semIds(corpo)}
@@ -208,8 +218,18 @@ export function Cenario2000({ epoca, feitas }: { epoca: EpocaDoCenario; feitas: 
     );
 }
 
-/** O dev, de costas, na cadeira da mesa. O motor o move por \`transform\`; a âncora (o chão sob a cadeira) fica em docs/escritorios/2000.json. */
-export function Dev2000() {
+/**
+ * O dev, de costas. Sentado na cadeira da mesa é o padrão; \`de-pe\` é o da tela da porta aberta (5/5), ao lado da cadeira vazia.
+ * O motor o move por \`transform\`; a âncora (o chão sob a cadeira) fica em docs/escritorios/2000.json.
+ */
+export function Dev2000({ variante }: { variante?: string }) {
+    if (variante === 'de-pe') {
+        return (
+            <>
+                ${semIds(jsx(fundir(internoDoDevDePe)))}
+            </>
+        );
+    }
     return (
         <>
             ${semIds(jsx(fundir(internoDoDev)))}

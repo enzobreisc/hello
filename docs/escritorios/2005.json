@@ -131,8 +131,14 @@
     "sem_fechamento": "As cinco tarefas estão feitas. Falta ler o e-mail da Dona Marlene, o último do dia.",
     "aberta": "Porta aberta. Do outro lado, 2015."
   },
+  "calendario": {
+    "andamento": "{feitas} de {total} tarefas feitas. Faltam {faltam}.",
+    "fechada": "{feitas} de {total} tarefas feitas. O dia fechou."
+  },
   "lembranca": {
     "objeto": "obj-boleto",
+    "quem": "marlene",
+    "formato": "peca",
     "fala": "O boleto do Dia dos Namorados, quitado, ganhou moldura. Está escrito: pago uma só vez.",
     "frente": "pago uma só vez",
     "verso": "boleto quitado"

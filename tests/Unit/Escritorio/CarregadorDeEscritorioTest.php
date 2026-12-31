@@ -44,7 +44,7 @@ it('devolve só os campos do contrato e descarta o resto', function () {
     $d['objetos'][0]['segredo_do_objeto'] = 'idem';
     $c = carregadorDeEscritorioCom(['1985.json' => json_encode($d)])->doAno(1985);
 
-    expect(array_keys($c->paraNavegador()))->toBe(['ano', 'fase', 'titulo', 'descricao_da_cena', 'cena', 'dev', 'waypoints', 'ligacoes', 'objetos', 'npcs', 'segredo', 'porta', 'lembranca'])
+    expect(array_keys($c->paraNavegador()))->toBe(['ano', 'fase', 'titulo', 'descricao_da_cena', 'cena', 'dev', 'waypoints', 'ligacoes', 'objetos', 'npcs', 'segredo', 'porta', 'lembranca', 'calendario'])
         ->and(json_encode($c->paraNavegador()))->not->toContain('campo_novo')->not->toContain('segredo_do_objeto');
     expect(array_keys($c->objetos()[0]))->toBe(['id', 'numero', 'tipo', 'rotulo', 'descricao', 'chegada', 'area', 'para', 'atalho']);
 });
@@ -106,4 +106,69 @@ it('waypoint, ligação e objeto apontando para o que não existe são recusados
     'canal fora da lista' => [fn (&$d) => $d['objetos'][1]['canal'] = 'pombo-correio', 'canal fora da lista'],
     'fechamento fora da forma' => [fn (&$d) => $d['porta']['fechamento'] = '../asm-5', 'porta.fechamento'],
     'npc que não aponta de volta' => [fn (&$d) => $d['npcs'][0]['objeto'] = 'obj-dalva', 'npc naldo.objeto'],
+    'lembrança sem quem entrega' => [function (&$d) {
+        unset($d['lembranca']['quem']);
+    }, 'lembranca.quem'],
+    'lembrança entregue por quem não é NPC' => [fn (&$d) => $d['lembranca']['quem'] = 'fantasma', 'lembranca.quem'],
+    'lembrança sem formato' => [function (&$d) {
+        unset($d['lembranca']['formato']);
+    }, 'lembranca.formato'],
+    'folha sem verso' => [function (&$d) {
+        unset($d['lembranca']['verso']);
+    }, 'lembranca.verso é obrigatório no formato folha'],
+    'calendário com marcador que não existe' => [fn (&$d) => $d['calendario']['fechada'] = '{feitas} folhas de {ano}', 'só aceita {feitas}, {total} e {faltam}'],
+    'calendário sem texto de andamento' => [function (&$d) {
+        unset($d['calendario']['andamento']);
+    }, 'calendario.andamento'],
+    'falas próprias em objeto que não é segredo' => [fn (&$d) => $d['objetos'][1]['falas'] = ['a', 'b'], 'só existe em objeto do tipo segredo'],
+    'falas próprias com uma só fala' => [fn (&$d) => $d['objetos'][6]['falas'] = ['uma só'], 'obj-balde.falas deve ter de 2 a 10'],
+    'falas próprias repetidas' => [fn (&$d) => $d['objetos'][6]['falas'] = ['igual', 'igual'], 'fala repetida'],
+    'falas próprias com marcação' => [fn (&$d) => $d['objetos'][6]['falas'] = ['ok', '<b>não</b>'], 'texto com marcação'],
+    'NPC que abre objeto que não é canal' => [fn (&$d) => $d['npcs'][0]['abre'] = 'obj-xt', 'npc naldo.abre'],
+    'NPC que abre canal onde o remetente não escreve' => [fn (&$d) => $d['npcs'][0]['abre'] = 'obj-telefone', 'onde o remetente naldo não escreve'],
+    'NPC que sai com valor que não é booleano' => [fn (&$d) => $d['npcs'][0]['sai_ao_fechar'] = 'sim', 'sai_ao_fechar'],
 ]);
+
+it('a lembrança e o calendário de cada época chegam ao navegador campo a campo', function () {
+    $d = escritorioValidoParaTeste();
+    $d['lembranca']['pista'] = 'não';
+    $d['calendario']['extra'] = 'não';
+    expect(implode(' | ', errosDoEscritorio($d)))->toContain('lembranca.pista')->toContain('calendario tem campo fora do contrato');
+    unset($d['lembranca']['pista'], $d['calendario']['extra']);
+
+    $c = carregadorDeEscritorioCom(['1985.json' => json_encode($d)])->doAno(1985)->paraNavegador();
+    expect($c['lembranca'])->toBe(['objeto' => 'obj-folha', 'quem' => 'dalva', 'formato' => 'folha', 'fala' => $d['lembranca']['fala'], 'frente' => 'existe', 'verso' => 'versão 2, anotada'])
+        ->and($c['calendario']['fechada'])->toBe('{feitas} de {total} folhas viradas. A fase está fechada.');
+});
+
+it('o calendário é opcional e o segredo por objeto também: o formato antigo continua válido', function () {
+    $d = escritorioValidoParaTeste();
+    unset($d['calendario']);
+    expect(errosDoEscritorio($d))->toBe([]);
+
+    $c = carregadorDeEscritorioCom(['1985.json' => json_encode($d)])->doAno(1985)->paraNavegador();
+    expect($c)->not->toHaveKey('calendario')
+        ->and(collect($c['objetos'])->contains(fn ($o) => array_key_exists('falas', $o)))->toBeFalse();
+});
+
+it('o segredo de um objeto, o NPC que abre um canal e o NPC que sai chegam ao navegador', function () {
+    $d = escritorioValidoParaTeste();
+    $d['objetos'][6]['falas'] = ['Primeira.', 'Segunda.'];
+    $d['npcs'][1]['abre'] = 'obj-mural';
+    $d['npcs'][1]['sai_ao_fechar'] = true;
+    expect(errosDoEscritorio($d))->toBe([]);
+
+    $c = carregadorDeEscritorioCom(['1985.json' => json_encode($d)])->doAno(1985)->paraNavegador();
+    expect($c['objetos'][6]['falas'])->toBe(['Primeira.', 'Segunda.'])
+        ->and($c['npcs'][1]['abre'])->toBe('obj-mural')->and($c['npcs'][1]['sai_ao_fechar'])->toBeTrue()
+        ->and($c['npcs'][0])->not->toHaveKey('abre')->not->toHaveKey('sai_ao_fechar');
+});
+
+it('cada época diz quem entrega a lembrança, e é um NPC dela', function () {
+    $esperado = [1985 => 'dalva', 1989 => 'vania', 2000 => 'kelly', 2005 => 'marlene', 2015 => 'bia', 2026 => 'tania'];
+    foreach ($esperado as $ano => $quem) {
+        $d = json_decode((string) file_get_contents(base_path("docs/escritorios/{$ano}.json")), true);
+        expect($d['lembranca']['quem'])->toBe($quem, (string) $ano)
+            ->and(collect($d['npcs'])->pluck('id')->all())->toContain($quem);
+    }
+});

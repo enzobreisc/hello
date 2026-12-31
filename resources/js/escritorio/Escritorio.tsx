@@ -12,7 +12,7 @@ import type { FaseDoJogo } from '../tipos';
 import AquiPerto from './motor/AquiPerto';
 import Cena from './motor/Cena';
 import type { EstadoDeObjeto } from './motor/Cena';
-import { falaDoNpc, mensagemParaAbrir, naoLidasDoObjeto, objetoDoCanalDoNpc, objetosVisiveis, ordenarPorProximidade, portaLiberada, resultadoDaTentativa, saidaDaTentativa } from './motor/estado';
+import { falaDoNpc, falasDoSegredo, mensagemParaAbrir, naoLidasDoObjeto, nomeDeQuemEntrega, objetoDoCanalDoNpc, objetosVisiveis, ordenarPorProximidade, portaLiberada, resultadoDaTentativa, saidaDaTentativa, textoDoCalendario } from './motor/estado';
 import type { ContextoDoEscritorio as ContextoDeEstado } from './motor/estado';
 import Janela from './motor/Janela';
 import { useEscritorio } from './motor/useEscritorio';
@@ -21,7 +21,7 @@ import type { EscritorioDoServidor, ObjetoDoEscritorio } from './tipos';
 
 /** O que o escritório lê do jogo: o mínimo, para a cena e a lista nunca decidirem nada. */
 export type JogoDoEscritorio = Pick<Jogo, 'tarefa' | 'indice' | 'totalDeTarefas' | 'etapaAtual' | 'progressoDe' | 'resposta' | 'modo' | 'dificuldade'>;
-export type MesaDoEscritorio = Pick<EstadoDaMesa, 'daTarefa' | 'lidas' | 'abrirMesa' | 'aberta' | 'naoLidas' | 'temMesa'>;
+export type MesaDoEscritorio = Pick<EstadoDaMesa, 'daTarefa' | 'lidas' | 'abrirMesa' | 'aberta' | 'naoLidas' | 'temMesa' | 'nome'>;
 
 export interface PropsDoEscritorio {
     conteudo: EscritorioDoServidor;
@@ -42,12 +42,14 @@ export interface PropsDoEscritorio {
 
 type Janelas = { tipo: 'guia' | 'saida' | 'lembranca' | 'passeio'; objeto: ObjetoDoEscritorio };
 
-const CHAVE_DO_SEGREDO = (fase: number) => `hello:escritorio:segredo:${fase}`;
+/** O bloco `segredo` da época tem um contador por fase; o objeto com falas próprias tem o seu. */
+const CHAVE_DO_SEGREDO = (fase: number, proprio: string | null) => `hello:escritorio:segredo:${fase}${proprio ? `:${proprio}` : ''}`;
 
-function contarVisitaDoSegredo(fase: number): number {
+function contarVisitaDoSegredo(fase: number, proprio: string | null): number {
     try {
-        const n = Number(window.localStorage.getItem(CHAVE_DO_SEGREDO(fase)) ?? '0') || 0;
-        window.localStorage.setItem(CHAVE_DO_SEGREDO(fase), String(n + 1));
+        const chave = CHAVE_DO_SEGREDO(fase, proprio);
+        const n = Number(window.localStorage.getItem(chave) ?? '0') || 0;
+        window.localStorage.setItem(chave, String(n + 1));
         return n;
     } catch {
         return 0;
@@ -159,7 +161,7 @@ export default function Escritorio({ conteudo, fase, jogo, mesa, arquivo, logado
                     setJanela({ tipo: 'saida', objeto: o });
                     return;
                 case 'calendario':
-                    falar(null, c.feitas >= c.total ? `${c.feitas} de ${c.total} folhas viradas. A fase está fechada.` : `${c.feitas} de ${c.total} tarefas feitas. Faltam ${c.total - c.feitas}.`);
+                    falar(null, textoDoCalendario(c.conteudo, c.feitas, c.total));
                     return;
                 case 'porta':
                     if (portaLiberada(c)) {
@@ -172,8 +174,8 @@ export default function Escritorio({ conteudo, fase, jogo, mesa, arquivo, logado
                     }
                     return;
                 case 'segredo': {
-                    const falas = c.conteudo.segredo.falas;
-                    falar(null, falas[contarVisitaDoSegredo(c.conteudo.fase) % falas.length]);
+                    const falas = falasDoSegredo(c.conteudo, o);
+                    falar(null, falas[contarVisitaDoSegredo(c.conteudo.fase, o.falas?.length ? o.id : null) % falas.length]);
                     return;
                 }
                 case 'lembranca':
@@ -216,12 +218,13 @@ export default function Escritorio({ conteudo, fase, jogo, mesa, arquivo, logado
         if (id) window.setTimeout(() => botoes.current.get(id)?.focus({ preventScroll: true }), 0);
     }, []);
 
-    // ---- a porta destrava: a Dalva entrega a folha
+    // ---- a porta destrava: quem o JSON da época indica entrega a lembrança
     const estavaLiberada = useRef(liberada);
+    const quemEntrega = nomeDeQuemEntrega(conteudo);
     useEffect(() => {
-        if (liberada && !estavaLiberada.current) falar('Dalva', conteudo.lembranca.fala);
+        if (liberada && !estavaLiberada.current) falar(quemEntrega, conteudo.lembranca.fala);
         estavaLiberada.current = liberada;
-    }, [liberada, conteudo.lembranca.fala, falar]);
+    }, [liberada, conteudo.lembranca.fala, quemEntrega, falar]);
 
     // ---- teclado: 1 a 9 vão ao objeto; Esc fecha a fala
     const livre = ativo && !mesa.aberta && janela === null;
@@ -248,6 +251,7 @@ export default function Escritorio({ conteudo, fase, jogo, mesa, arquivo, logado
 
     const rotuloDaCena = `${conteudo.titulo}, ${conteudo.ano}, ${feitas} de ${total} tarefas`;
     const epocaDoCenario = pacote.epocaDoCenario(feitas, liberada);
+    const varianteDoDev = pacote.varianteDoDev?.(feitas, liberada);
     const [nome, extensao] = [arquivo.split('.')[0], arquivo.includes('.') ? arquivo.slice(arquivo.indexOf('.')) : ''];
     const naoLidasTotal = mesa.naoLidas;
 
@@ -290,6 +294,8 @@ export default function Escritorio({ conteudo, fase, jogo, mesa, arquivo, logado
                     conteudo={conteudo}
                     pacote={pacote}
                     epoca={epocaDoCenario}
+                    variante={varianteDoDev}
+                    jogador={mesa.nome}
                     feitas={feitas}
                     objetos={visiveis}
                     estados={estados}
@@ -366,9 +372,9 @@ export default function Escritorio({ conteudo, fase, jogo, mesa, arquivo, logado
             )}
             {janela?.tipo === 'lembranca' && (
                 <Janela titulo={janela.objeto.rotulo} onFechar={fecharJanela} classe="esc-janela-folha">
-                    <div className="esc-folha">
+                    <div className={conteudo.lembranca.formato === 'peca' ? 'esc-folha esc-peca' : 'esc-folha'} data-formato={conteudo.lembranca.formato}>
                         <p className="esc-folha-lado">{conteudo.lembranca.frente}</p>
-                        <p className="esc-folha-lado esc-folha-verso">{conteudo.lembranca.verso}</p>
+                        {conteudo.lembranca.verso && <p className="esc-folha-lado esc-folha-verso">{conteudo.lembranca.verso}</p>}
                     </div>
                     <p className="esc-folha-fala">{conteudo.lembranca.fala}</p>
                 </Janela>

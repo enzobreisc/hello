@@ -127,7 +127,7 @@
   ],
   "npcs": [
     {
-      "id": "tania", "objeto": "obj-tania", "nome": "Tânia", "remetente": "tania",
+      "id": "tania", "objeto": "obj-tania", "nome": "Tânia", "remetente": "tania", "sai_ao_fechar": true,
       "bordao": "Mostra o diff.",
       "reacoes": {
         "nenhuma": "Mostra o diff.",
@@ -136,7 +136,7 @@
       }
     },
     {
-      "id": "caio", "objeto": "obj-caio", "nome": "Caio", "remetente": "caio",
+      "id": "caio", "objeto": "obj-caio", "nome": "Caio", "remetente": "caio", "sai_ao_fechar": true,
       "bordao": "Aceitei tudo e deu certo! Acho.",
       "reacoes": {
         "nenhuma": "Aceitei tudo e deu certo! Acho.",
@@ -145,7 +145,7 @@
       }
     },
     {
-      "id": "neide", "objeto": "obj-neide", "nome": "Neide", "remetente": "neide",
+      "id": "neide", "objeto": "obj-neide", "nome": "Neide", "remetente": "neide", "sai_ao_fechar": true,
       "bordao": "Desconfie com carinho.",
       "reacoes": {
         "nenhuma": "Desconfie com carinho.",
@@ -154,7 +154,7 @@
       }
     },
     {
-      "id": "otavio", "objeto": "obj-otavio", "nome": "Otávio", "remetente": "otavio",
+      "id": "otavio", "objeto": "obj-otavio", "nome": "Otávio", "remetente": "otavio", "sai_ao_fechar": true,
       "bordao": "É só um detalhe.",
       "reacoes": {
         "nenhuma": "É só um detalhe.",
@@ -180,8 +180,14 @@
     "sem_fechamento": "As cinco tarefas estão feitas. Falta ler o fechamento da Tânia, no chat.",
     "aberta": "Porta aberta. Do outro lado, o final."
   },
+  "calendario": {
+    "andamento": "{feitas} de {total} tarefas feitas. Faltam {faltam}.",
+    "fechada": "{feitas} de {total} tarefas feitas. A entrega das 18:00 saiu."
+  },
   "lembranca": {
     "objeto": "obj-lembrancas",
+    "quem": "tania",
+    "formato": "peca",
     "fala": "Anotou? Então existe. Cada coisa aí na parede veio de uma mesa por onde você passou.",
     "frente": "cinco mesas",
     "verso": "uma parede"

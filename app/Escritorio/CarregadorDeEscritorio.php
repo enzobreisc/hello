@@ -223,6 +223,13 @@ class CarregadorDeEscritorio
                     }
                 }
             }
+            if (array_key_exists('falas', $o)) {
+                if ($tipo !== 'segredo') {
+                    $erros[] = "{$id}.falas só existe em objeto do tipo segredo.";
+                } else {
+                    self::listaDeFalas($o['falas'], "{$id}.falas", $erros);
+                }
+            }
             if ($tipo === 'guia' && (! is_string($o['guia'] ?? null) || preg_match('/^[a-z]{1,5}$/', $o['guia']) !== 1)) {
                 $erros[] = "{$id}.guia deve ser a linguagem do guia (\"asm\").";
             }
@@ -251,7 +258,7 @@ class CarregadorDeEscritorio
             }
             $id = $npc['id'];
             $npcs[$id] = $npc;
-            $extra = array_diff(array_keys($npc), ['id', 'objeto', 'nome', 'remetente', 'bordao', 'reacoes']);
+            $extra = array_diff(array_keys($npc), ['id', 'objeto', 'nome', 'remetente', 'bordao', 'reacoes', 'abre', 'sai_ao_fechar']);
             if ($extra !== []) {
                 $erros[] = "npc {$id} tem campo fora do contrato: ".implode(', ', $extra).' (NPC não tem pista, solução nem código).';
             }
@@ -268,6 +275,17 @@ class CarregadorDeEscritorio
             if (isset($npc['remetente']) && (! is_string($npc['remetente']) || preg_match(self::ID_CURTO, $npc['remetente']) !== 1)) {
                 $erros[] = "npc {$id}.remetente fora da forma \"naldo\".";
             }
+            if (array_key_exists('sai_ao_fechar', $npc) && ! is_bool($npc['sai_ao_fechar'])) {
+                $erros[] = "npc {$id}.sai_ao_fechar deve ser verdadeiro ou falso.";
+            }
+            if (array_key_exists('abre', $npc)) {
+                $alvo = is_string($npc['abre']) ? ($objetos[$npc['abre']] ?? null) : null;
+                if ($alvo === null || ($alvo['tipo'] ?? '') !== 'canal') {
+                    $erros[] = "npc {$id}.abre deve ser um objeto do tipo canal.";
+                } elseif (is_string($npc['remetente'] ?? null) && ! in_array($npc['remetente'], is_array($alvo['de'] ?? null) ? $alvo['de'] : [], true)) {
+                    $erros[] = "npc {$id}.abre aponta para um canal onde o remetente {$npc['remetente']} não escreve.";
+                }
+            }
             $objeto = $npc['objeto'] ?? null;
             if (! is_string($objeto) || ! isset($objetos[$objeto]) || ($objetos[$objeto]['tipo'] ?? '') !== 'npc' || ($objetos[$objeto]['npc'] ?? null) !== $id) {
                 $erros[] = "npc {$id}.objeto deve ser um objeto do tipo npc que aponta de volta para ele.";
@@ -282,16 +300,7 @@ class CarregadorDeEscritorio
         // Segredo, porta e lembrança.
         $segredo = is_array($d['segredo'] ?? null) ? $d['segredo'] : [];
         self::ligadoAoTipo($segredo, 'segredo', $objetos, $erros);
-        $falas = $segredo['falas'] ?? null;
-        if (! is_array($falas) || ! array_is_list($falas) || count($falas) < 2 || count($falas) > 10) {
-            $erros[] = 'segredo.falas deve ter de 2 a 10 textos.';
-        } else {
-            foreach ($falas as $f) {
-                if (! is_string($f) || trim($f) === '' || mb_strlen($f) > 140) {
-                    $erros[] = 'segredo.falas tem texto vazio ou com mais de 140 caracteres.';
-                }
-            }
-        }
+        self::listaDeFalas($segredo['falas'] ?? null, 'segredo.falas', $erros);
         $porta = is_array($d['porta'] ?? null) ? $d['porta'] : [];
         self::ligadoAoTipo($porta, 'porta', $objetos, $erros);
         if (! is_string($porta['fechamento'] ?? null) || preg_match(self::ID_DE_MENSAGEM, $porta['fechamento']) !== 1) {
@@ -302,8 +311,34 @@ class CarregadorDeEscritorio
         }
         $lembranca = is_array($d['lembranca'] ?? null) ? $d['lembranca'] : [];
         self::ligadoAoTipo($lembranca, 'lembranca', $objetos, $erros);
-        foreach (['fala' => 240, 'frente' => 40, 'verso' => 40] as $campo => $max) {
+        foreach (['fala' => 240, 'frente' => 40] as $campo => $max) {
             self::texto($lembranca, $campo, $max, $erros, 'lembranca.');
+        }
+        if (array_key_exists('verso', $lembranca)) {
+            self::texto($lembranca, 'verso', 40, $erros, 'lembranca.');
+        }
+        $formato = $lembranca['formato'] ?? null;
+        if (! is_string($formato) || ! in_array($formato, Catalogo::FORMATOS_DA_LEMBRANCA, true)) {
+            $erros[] = 'lembranca.formato deve ser '.implode(' ou ', Catalogo::FORMATOS_DA_LEMBRANCA).'.';
+        } elseif ($formato === 'folha' && ! is_string($lembranca['verso'] ?? null)) {
+            $erros[] = 'lembranca.verso é obrigatório no formato folha (frente e verso).';
+        }
+        $quem = $lembranca['quem'] ?? null;
+        if (! is_string($quem) || ! isset($npcs[$quem])) {
+            $erros[] = 'lembranca.quem deve ser o id de um NPC do escritório (quem entrega a lembrança).';
+        }
+        if (array_key_exists('calendario', $d)) {
+            $cal = is_array($d['calendario']) ? $d['calendario'] : [];
+            foreach (['andamento', 'fechada'] as $campo) {
+                $t = self::texto($cal, $campo, 160, $erros, 'calendario.');
+                if (preg_match('/\{(?!feitas\}|total\}|faltam\})[^}]*\}/', $t) === 1) {
+                    $erros[] = "calendario.{$campo} só aceita {feitas}, {total} e {faltam}.";
+                }
+            }
+            $extra = array_diff(array_keys($cal), ['andamento', 'fechada']);
+            if ($extra !== []) {
+                $erros[] = 'calendario tem campo fora do contrato: '.implode(', ', $extra).'.';
+            }
         }
 
         return array_values(array_unique($erros));
@@ -339,6 +374,28 @@ class CarregadorDeEscritorio
                     $erros[] = "texto com emoji em {$aqui}.";
                 }
             }
+        }
+    }
+
+    /**
+     * De 2 a 10 falas curtas (o segredo de uma época ou de um objeto), todas texto não vazio.
+     *
+     * @param  list<string>  $erros
+     */
+    private static function listaDeFalas(mixed $falas, string $onde, array &$erros): void
+    {
+        if (! is_array($falas) || ! array_is_list($falas) || count($falas) < 2 || count($falas) > 10) {
+            $erros[] = "{$onde} deve ter de 2 a 10 textos.";
+
+            return;
+        }
+        foreach ($falas as $f) {
+            if (! is_string($f) || trim($f) === '' || mb_strlen($f) > 140) {
+                $erros[] = "{$onde} tem texto vazio ou com mais de 140 caracteres.";
+            }
+        }
+        if (count(array_unique($falas)) !== count($falas)) {
+            $erros[] = "{$onde} tem fala repetida.";
         }
     }
 
@@ -483,12 +540,15 @@ class CarregadorDeEscritorio
             if ($o['tipo'] === 'npc') {
                 $saida['npc'] = (string) $o['npc'];
             }
+            if ($o['tipo'] === 'segredo' && isset($o['falas'])) {
+                $saida['falas'] = array_values(array_map('strval', $o['falas']));
+            }
             $objetos[] = $saida;
         }
 
         $npcs = [];
         foreach ($d['npcs'] ?? [] as $n) {
-            $npcs[] = [
+            $npc = [
                 'id' => (string) $n['id'],
                 'objeto' => (string) $n['objeto'],
                 'nome' => (string) $n['nome'],
@@ -496,9 +556,27 @@ class CarregadorDeEscritorio
                 'bordao' => (string) $n['bordao'],
                 'reacoes' => ['nenhuma' => (string) $n['reacoes']['nenhuma'], 'passou' => (string) $n['reacoes']['passou'], 'falhou' => (string) $n['reacoes']['falhou']],
             ];
+            if (isset($n['abre'])) {
+                $npc['abre'] = (string) $n['abre'];
+            }
+            if (isset($n['sai_ao_fechar'])) {
+                $npc['sai_ao_fechar'] = (bool) $n['sai_ao_fechar'];
+            }
+            $npcs[] = $npc;
         }
 
-        return [
+        $lembranca = [
+            'objeto' => (string) $d['lembranca']['objeto'],
+            'quem' => (string) $d['lembranca']['quem'],
+            'formato' => (string) $d['lembranca']['formato'],
+            'fala' => (string) $d['lembranca']['fala'],
+            'frente' => (string) $d['lembranca']['frente'],
+        ];
+        if (isset($d['lembranca']['verso'])) {
+            $lembranca['verso'] = (string) $d['lembranca']['verso'];
+        }
+
+        $saida = [
             'ano' => (int) $d['ano'],
             'fase' => (int) $d['fase'],
             'titulo' => (string) $d['titulo'],
@@ -517,12 +595,12 @@ class CarregadorDeEscritorio
                 'sem_fechamento' => (string) $d['porta']['sem_fechamento'],
                 'aberta' => (string) $d['porta']['aberta'],
             ],
-            'lembranca' => [
-                'objeto' => (string) $d['lembranca']['objeto'],
-                'fala' => (string) $d['lembranca']['fala'],
-                'frente' => (string) $d['lembranca']['frente'],
-                'verso' => (string) $d['lembranca']['verso'],
-            ],
+            'lembranca' => $lembranca,
         ];
+        if (isset($d['calendario'])) {
+            $saida['calendario'] = ['andamento' => (string) $d['calendario']['andamento'], 'fechada' => (string) $d['calendario']['fechada']];
+        }
+
+        return $saida;
     }
 }

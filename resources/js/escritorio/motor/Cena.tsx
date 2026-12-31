@@ -8,8 +8,10 @@ import type { Direcao } from './teclado';
 const pct = (v: number, total: number) => `${(v / total) * 100}%`;
 
 export interface PacoteDaCena {
-    Cenario: ComponentType<{ epoca: 'jan' | 'mar' | 'dez'; feitas: number }>;
-    Dev: ComponentType;
+    /** `jogador` é o nome do jogador (só a arte que desenha nome, como o crachá de 2000, usa). */
+    Cenario: ComponentType<{ epoca: 'jan' | 'mar' | 'dez'; feitas: number; jogador?: string }>;
+    /** `variante` é o que `varianteDoDev` do pacote devolve: a arte da época escolhe o sprite (sentado, de pé...). */
+    Dev: ComponentType<{ variante?: string }>;
 }
 
 export interface EstadoDeObjeto {
@@ -35,6 +37,8 @@ export default function Cena({
     estados,
     devRef,
     devX,
+    variante,
+    jogador,
     celular,
     reduzirMovimento,
     caminhando,
@@ -52,6 +56,8 @@ export default function Cena({
     estados: Record<string, EstadoDeObjeto>;
     devRef: (el: SVGGElement | null) => void;
     devX: number;
+    variante?: string;
+    jogador?: string;
     celular: boolean;
     reduzirMovimento: boolean;
     caminhando: boolean;
@@ -88,9 +94,9 @@ export default function Cena({
                 onKeyDown={aoTeclar}
             >
                 <svg className="esc-arte" viewBox={`0 0 ${largura} ${altura}`} aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice">
-                    <Cenario epoca={epoca} feitas={feitas} />
+                    <Cenario epoca={epoca} feitas={feitas} jogador={jogador} />
                     <g ref={devRef} className="esc-dev">
-                        <Dev />
+                        <Dev variante={variante} />
                     </g>
                 </svg>
                 {objetos.map((o) => {
