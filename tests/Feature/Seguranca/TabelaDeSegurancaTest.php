@@ -195,3 +195,35 @@ it('docs/seguranca.md cobre as 8 linhas da tabela de estrutura.md e cada teste c
             ->toBeTrue("{$arquivo} não tem o teste \"{$titulo}\" citado em docs/seguranca.md");
     }
 });
+
+// As treze proteções novas do escritório (v2): docs/v2/arquitetura.md (E1 a E13) e docs/seguranca.md dizem a mesma coisa.
+it('as linhas E1 a E13 de docs/v2/arquitetura.md têm teste que existe, e docs/seguranca.md cita o mesmo teste', function () {
+    $arquitetura = file_get_contents(base_path('docs/v2/arquitetura.md'));
+    preg_match('/## Segurança\n(.*?)\n## /s', $arquitetura, $secao);
+    preg_match_all('/^\| (E\d+) \| (.+)$/m', $secao[1] ?? '', $linhas, PREG_SET_ORDER);
+
+    expect(array_column($linhas, 1))->toBe(array_map(fn ($n) => "E{$n}", range(1, 13)));
+
+    $seguranca = file_get_contents(base_path('docs/seguranca.md'));
+    preg_match_all('/`(?:tests|resources)\/[^`]+`\s*›\s*«[^»]+»/u', $seguranca, $citadasNaDoc);
+    $citadas = array_map(fn ($c) => preg_replace('/\s+/', ' ', $c), $citadasNaDoc[0]);
+
+    foreach ($linhas as [, $id, $resto]) {
+        $colunas = array_map('trim', explode(' | ', rtrim($resto, ' |')));
+        expect($colunas)->toHaveCount(3, "{$id}: a linha precisa de risco, proteção e teste");
+        expect($colunas[0])->not->toBe('')->and($colunas[1])->not->toBe('');
+
+        preg_match_all('/`((?:tests|resources)\/[^`]+\.(?:php|tsx?))`\s*›\s*«([^»]+)»/u', $colunas[2], $testes, PREG_SET_ORDER);
+        expect(count($testes))->toBeGreaterThanOrEqual(1, "{$id} não aponta nenhum teste");
+
+        foreach ($testes as [$citacao, $arquivo, $titulo]) {
+            expect(is_file(base_path($arquivo)))->toBeTrue("{$id}: o arquivo {$arquivo} não existe");
+            $fonte = file_get_contents(base_path($arquivo));
+            $achou = str_contains($fonte, "'{$titulo}'") || str_contains($fonte, "'".str_replace("'", "\\'", $titulo)."'")
+                || str_contains($fonte, "\"{$titulo}\"") || str_contains($fonte, "`{$titulo}`");
+            expect($achou)->toBeTrue("{$id}: {$arquivo} não tem o teste \"{$titulo}\"");
+            expect(in_array(preg_replace('/\s+/', ' ', $citacao), $citadas, true))
+                ->toBeTrue("{$id}: docs/seguranca.md não cita {$arquivo} › «{$titulo}»");
+        }
+    }
+});

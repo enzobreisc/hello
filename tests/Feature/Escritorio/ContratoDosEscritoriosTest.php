@@ -150,3 +150,37 @@ it('os textos de cena de 1985 não trazem dica de solução nem instrução ao j
     // Registradores e instruções do Assembly nunca aparecem na fala de um NPC: a dica de verdade é o botão de pistas.
     expect($textos)->not->toMatch('/\b(MOV|ADD|SUB|INC|DEC|JMP|PUSH|POP|CMP|LOOP|INT)\b|\b[ABCD]X\b/');
 });
+
+// E9 de docs/v2/arquitetura.md. A arte do escritório não é arquivo SVG de fora: são componentes React em
+// resources/js/escritorio. Então a varredura é no código-fonte, sem os comentários e sem os testes.
+it('o código do escritório não tem script, HTML cru, foreignObject nem recurso externo', function () {
+    $proibidos = [
+        '/<script/i' => '<script>',
+        '/dangerouslySetInnerHTML|\binnerHTML\b|insertAdjacentHTML/' => 'HTML cru',
+        '/foreignObject/i' => 'foreignObject',
+        '/javascript:/i' => 'javascript:',
+        '/\beval\s*\(|new\s+Function\s*\(/' => 'eval',
+        '/(?:xlink:)?\bhref\s*=\s*["\'{`]*\s*(?:https?:)?\/\//i' => 'href externo',
+        '/\bsrc\s*=\s*["\'{`]*\s*(?:https?:)?\/\//i' => 'src externo',
+        '/url\(\s*["\']?(?:https?:)?\/\//i' => 'url() externa',
+    ];
+
+    $fontes = collect(new RecursiveIteratorIterator(new RecursiveDirectoryIterator(base_path('resources/js/escritorio'), FilesystemIterator::SKIP_DOTS)))
+        ->map(fn ($f) => $f->getPathname())
+        ->filter(fn ($c) => preg_match('/\.(tsx?|css)$/', $c) && ! preg_match('/\.test\.tsx?$/', $c))
+        ->values();
+    expect($fontes->count())->toBeGreaterThan(20);
+
+    foreach ($fontes as $caminho) {
+        $codigo = (string) file_get_contents($caminho);
+        $codigo = preg_replace(['#/\*.*?\*/#s', '#(?<![:"\'])//[^\n]*#'], '', $codigo);
+        foreach ($proibidos as $padrao => $nome) {
+            expect(preg_match($padrao, $codigo))->toBe(0, "{$caminho} tem {$nome}");
+        }
+    }
+
+    // A arte é só desenho: nenhum evento embutido nos arquivos de Arte (os botões ficam em Cena e Janela).
+    foreach ($fontes->filter(fn ($c) => str_contains(basename($c), 'Arte')) as $caminho) {
+        expect(preg_match('/\bon[A-Z][A-Za-z]*\s*=/', (string) file_get_contents($caminho)))->toBe(0, "{$caminho} tem evento embutido");
+    }
+});
