@@ -4,3 +4,18 @@
     --esc-era-fundo: var(--hello-ext-asm-cartao-bg, #07130b);
     --esc-era-texto: var(--hello-ext-asm-cartao-fg, #8ff0ac);
 }
+
+/* O rótulo da impressora ficava por cima da plaquinha "Aristides" desenhada logo acima dela: desce para baixo do objeto. */
+.esc[data-epoca='1985'] .esc-obj[data-objeto='obj-matricial'] .esc-pilula {
+    top: auto;
+    bottom: 0;
+    transform: translate(-50%, 70%);
+}
+
+/* No celular a área da folha é estreita e fica na borda do recorte: o rótulo centrado saía da tela. Desce para baixo do objeto e alinha à esquerda (em cima ele esbarrava no rótulo do telefone). */
+.esc[data-epoca='1985'][data-celular] .esc-obj[data-objeto='obj-folha'] .esc-pilula {
+    top: auto;
+    bottom: 0;
+    left: 0;
+    transform: translate(0, 70%);
+}

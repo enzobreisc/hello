@@ -94,7 +94,7 @@ const quadradinhos = `{[56, 84, 112, 140, 168].map((x, i) => (
             ))}`;
 
 // Hello na tela do PC: o plano (#16) pede o ponto, as telas aprovadas não o desenharam.
-const HELLO = '<rect x="692" y="384" width="52" height="18" fill="#00A8A8" rx="9"/><text x="718" y="397" font-family="\'IBM Plex Mono\',ui-monospace,monospace" font-size="11" font-weight="700" fill="#0000A8" text-anchor="middle" >Hello</text>';
+const HELLO = '<rect x="692" y="384" width="52" height="18" fill="#00A8A8" rx="9"/><text x="718" y="398" font-family="\'IBM Plex Mono\',ui-monospace,monospace" font-size="13" font-weight="700" fill="#0000A8" text-anchor="middle" >Hello</text>';
 function pc(s) {
     const t = textoDe(s, 'obj-pc-azul');
     return t.replace(/<\/g>$/, `${HELLO}</g>`).replace(/^<g id="obj-pc-azul"\s*>/, '<g>');

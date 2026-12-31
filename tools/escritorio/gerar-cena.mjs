@@ -11,6 +11,7 @@
 //  - separa o dev (que o motor move) do resto do cenário;
 //  - troca as peças que mudam com o progresso (calendário, tela do XT, impressora, janela e porta) por três variantes;
 //  - junta os ladrilhos do piso em dois `<path>` (menos nós SVG);
+//  - acrescenta a etiqueta do Hello na tela do XT (o Passeio abre ali);
 //  - converte atributos para JSX. A arte não leva evento, script, foreignObject nem href: o contrato E9 confere.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
@@ -201,8 +202,14 @@ for (const [a, b] of cortes) {
 }
 sem = juntarRetangulos(juntarPiso(sem));
 
+// O Hello na tela do XT: o Passeio (obj-passeio) abre aqui. As telas aprovadas não o desenharam e o botão ficava sobre um
+// pedaço vazio da tela. Etiqueta no canto de cima da tela, na cor do fósforo, no mesmo gesto do `Hello` de 1989.
+const HELLO = '<rect x="786" y="397" width="50" height="16" fill="#5CFF8F" rx="8"/><text x="811" y="409" font-family="IBM Plex Mono,monospace" font-size="13" font-weight="700" fill="#07130B" text-anchor="middle" >Hello</text>';
+const comHello = (t) => t.replace(/<\/g>$/, `${HELLO}</g>`);
+
 function jsxDaVariante(id, estado) {
-    const t = jsx(juntarRetangulos(variantes[id][estado]).replace(/^<g id="[^"]+"\s*>/, `<g id="${id}">`));
+    const original = id === 'obj-xt' ? comHello(variantes[id][estado]) : variantes[id][estado];
+    const t = jsx(juntarRetangulos(original).replace(/^<g id="[^"]+"\s*>/, `<g id="${id}">`));
     return id === 'obj-porta' ? comContador(t) : t;
 }
 
