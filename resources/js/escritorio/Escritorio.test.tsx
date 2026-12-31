@@ -193,6 +193,9 @@ describe('canais', () => {
         const mural = objeto('obj-mural');
         expect(within(mural).getByText('novo')).toBeInTheDocument();
         expect(mural.getAttribute('aria-label')).toMatch(/\d mensage(ns|m) nova/);
+        // Na lista o "novo" tem classe própria (`.esc-selo` é do selo de som).
+        expect(document.querySelector('.esc-perto-item .esc-perto-novo')).not.toBeNull();
+        expect(document.querySelector('.esc-perto-item .esc-selo')).toBeNull();
         // Tudo lido: o selo some.
         cleanup();
         const lidas = new Set(doRemetente(asm1).map((m) => m.id));

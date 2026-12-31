@@ -39,10 +39,14 @@ describe('revisão visual de 2000 e 2005', () => {
         }
     });
 
-    it('o "novo" do Aqui perto desfaz o posicionamento absoluto do selo de som (mesma classe, em sons/sons.css)', () => {
+    it('o "novo" do Aqui perto tem classe própria: não usa `.esc-selo` (selo de som) nem `.esc-novo` (plaquinha da cena)', () => {
         const css = readFileSync('resources/js/escritorio/escritorio.css', 'utf8');
-        const regra = /\.esc-perto-item \.esc-selo \{([^}]*)\}/.exec(css)?.[1] ?? '';
-        expect(regra).toMatch(/position:\s*static/);
-        expect(regra).toMatch(/transform:\s*none/);
+        const regra = /\.esc-perto-novo \{([^}]*)\}/.exec(css)?.[1] ?? '';
+        expect(regra).toMatch(/display:\s*inline-block/);
+        expect(regra).not.toMatch(/position:\s*absolute/);
+        expect(css).not.toMatch(/\.esc-perto-item \.esc-selo/);
+        const painel = readFileSync('resources/js/escritorio/motor/AquiPerto.tsx', 'utf8');
+        expect(painel).toContain('esc-perto-novo');
+        expect(painel).not.toContain('esc-selo');
     });
 });
