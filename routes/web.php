@@ -11,6 +11,7 @@ use App\Correcao\Http\TentativaController;
 use App\Dificuldade\Http\GuiaController;
 use App\Dificuldade\Http\ModoController;
 use App\Dificuldade\Http\SolucaoController;
+use App\Escritorio\Http\ConquistasController;
 use App\Escritorio\Http\MarcosController;
 use App\Http\Middleware\HandleInertiaRequests;
 use App\Jornada\Dialogos\Http\ProgressoController;
@@ -134,6 +135,11 @@ Route::post('/escritorio/{fase}/marcos', [MarcosController::class, 'store'])
     ->whereNumber('fase')
     ->middleware(['auth', 'throttle:'.LimitesDeUso::MARCOS])
     ->name('escritorio.marcos');
+
+// A página dos selos e lembranças do escritório (só leitura). Com HELLO_ESCRITORIO desligado o controlador responde 404.
+Route::get('/conquistas', ConquistasController::class)
+    ->middleware('throttle:60,1')
+    ->name('conquistas');
 
 // A mesa: papéis abertos, resposta opcional (muda só o tom) e o nome do jogador nas mensagens.
 Route::post('/mensagens/lidas', [MensagensController::class, 'lidas'])

@@ -30,6 +30,8 @@ class HandleInertiaRequests extends Middleware
                 'visitante' => $jogador->ehVisitante(),
                 'modo' => $jogador->modo->value,
             ] : null,
+            // Se a camada do escritório está ligada (o menu só mostra "Conquistas" com ela). Só um booleano.
+            'escritorio_ligado' => config('hello.escritorio') === true,
             // Aviso de uma vez só (por exemplo "Conta criada"), vindo da sessão.
             'aviso' => fn () => $request->session()->get('aviso'),
         ];
