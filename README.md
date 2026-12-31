@@ -29,6 +29,7 @@
 - [Why this exists](#why-this-exists)
 - [Play](#play)
 - [The game](#the-game)
+- [The office](#the-office-optional-layer-off-by-default)
 - [Screenshots](#screenshots)
 - [Architecture](#architecture)
 - [SQL phase](#sql-phase)
@@ -62,6 +63,26 @@ Want to see the project without playing? [/spec](https://hello-mlfb.onrender.com
 - **Entry:** an intro scene, the question "Have you programmed before?" (Never leads to the Tour, A little to Easy, Yes to Normal) and only then the first scene of the game, in 1985.
 - **Tour (Passeio):** a reading trail of six tasks, one per era, with finished code and a block-by-block explanation. It records no attempt, scores nothing and stays out of the ranking ([docs/passeio.md](docs/passeio.md)).
 - **Ranking** counts only what the server graded. C, PHP and JavaScript run in the player's browser, so their result is progress only.
+
+## The office (optional layer, off by default)
+
+On top of each phase there is an optional **office**: a flat-color scene of the era's office, in Brazil, where the dev walks between objects. Each object opens something the game already has (the message desk, the editor, the printer, the guide, the Tour) and the door leads to the trip. **"Go straight to the code"** is always one click away, and a keyboard-friendly "Nearby" list does what the scene does. Details in [docs/v2/motor.md](docs/v2/motor.md).
+
+- **The flag:** `HELLO_ESCRITORIO`, `false` by default. Off, `/fase/N` is the version 1 desk, the `escritorio` prop is `null`, and `/conquistas` is a 404. **The live site runs with the flag off for now.** How to turn it on is in [docs/v2/lancamento.md](docs/v2/lancamento.md).
+- **Six offices:** 1985, 1989, 2000, 2005, 2015 and 2026, each with its objects, NPCs and a keepsake that appears when the five tasks are done. The 2026 office has a wall with the keepsakes of the whole trip.
+- **Achievements:** 16 cosmetic seals, listed at `/conquistas`. They are decided only on the server, from visits and from what was solved, and they never give points, never touch the ranking and never unlock a task.
+- **Sounds:** per era, synthesized in the browser (no audio file, no network), muted by default. Every sound has a visual badge, so playing muted loses nothing.
+- **"Look inside" (Ver por dentro):** a board in the 2026 office that opens the security table (`/spec`) and the numbers of the server (`/status`).
+
+What is real and what is staged:
+
+| Real | Staged |
+| ---- | ------ |
+| The office writes nothing to progress, attempts or points: it only opens screens that already exist. Visits and achievements are two small tables, deleted with the player or by "New journey". | NPC lines are fixed text from the era's JSON file. There is no AI in the office and no NPC gives a hint. |
+| `/spec` and `/status` show the real table and real counts. The office block of `/status` hides a phase until 5 different players have visited it. | The scenes are drawings, and the objects are props that point to real screens. |
+| The keepsakes are derived from progress: the phase is closed, so the keepsake exists. | The sounds are synthesized, not recordings of the period. |
+
+**Known gap before turning the flag on:** the server side of visits and achievements is done and tested (`POST /escritorio/{fase}/marcos`), but the browser does not send visits yet. Until it does, no achievement is granted and the office numbers in `/status` stay empty. This is on the launch checklist.
 
 ## Screenshots
 
@@ -250,6 +271,7 @@ Deploying to Render and Neon is in [docs/producao.md](docs/producao.md). Without
 - [docs/modos.md](docs/modos.md): how Easy, Normal and Hard work.
 - [docs/sql.md](docs/sql.md), [docs/montador.md](docs/montador.md), [docs/agentes.md](docs/agentes.md): the three server-graded phases.
 - [docs/carga.md](docs/carga.md): the light load test.
+- [docs/v2/lancamento.md](docs/v2/lancamento.md): the checklist to turn the office on, and the video script.
 - [CLAUDE.md](CLAUDE.md): the rules the code follows.
 
 ## License

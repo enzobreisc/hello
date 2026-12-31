@@ -29,6 +29,7 @@
 - [Por que existe](#por-que-existe)
 - [Jogar](#jogar)
 - [O jogo](#o-jogo)
+- [O escritório](#o-escritório-camada-opcional-desligada-por-padrão)
 - [Capturas](#capturas)
 - [Arquitetura](#arquitetura)
 - [Fase de SQL](#fase-de-sql)
@@ -62,6 +63,26 @@ Quer ver o projeto sem jogar? O [/spec](https://hello-mlfb.onrender.com/spec) mo
 - **Entrada:** uma cena de apresentação, a pergunta "Você já programou?" (Nunca leva ao Passeio, Um pouco ao Fácil, Sim ao Normal) e só então a primeira cena do jogo, em 1985.
 - **Passeio:** uma trilha de leitura de seis tarefas, uma por época, com o código pronto e a explicação bloco a bloco. Não grava tentativa, não pontua e fica fora do ranking ([docs/passeio.md](docs/passeio.md)).
 - **Ranking** só com o que o servidor corrigiu. C, PHP e JavaScript rodam no navegador de quem joga, então o resultado vale como progresso.
+
+## O escritório (camada opcional, desligada por padrão)
+
+Por cima de cada fase existe um **escritório** opcional: uma cena chapada do escritório da época, no Brasil, onde o dev anda entre objetos. Cada objeto abre algo que o jogo já tem (a mesa de mensagens, o editor, a impressora, o guia, o Passeio) e a porta leva à viagem. **"Ir direto ao código"** está sempre a um clique, e uma lista "Aqui perto", própria para o teclado, faz o que a cena faz. Detalhes em [docs/v2/motor.md](docs/v2/motor.md).
+
+- **O flag:** `HELLO_ESCRITORIO`, `false` por padrão. Desligado, `/fase/N` é a mesa da versão 1, a prop `escritorio` é `null` e `/conquistas` é 404. **O site no ar roda com o flag desligado por enquanto.** O passo a passo para ligar está em [docs/v2/lancamento.md](docs/v2/lancamento.md).
+- **Seis escritórios:** 1985, 1989, 2000, 2005, 2015 e 2026, cada um com seus objetos, NPCs e uma lembrança que aparece quando as cinco tarefas terminam. O de 2026 tem uma parede com as lembranças da viagem inteira.
+- **Conquistas:** 16 selos cosméticos, listados em `/conquistas`. Só o servidor decide, a partir das visitas e do que foi resolvido, e elas nunca dão ponto, nunca mexem no ranking e nunca liberam tarefa.
+- **Sons:** por época, sintetizados no navegador (sem arquivo de áudio, sem rede), mudos por padrão. Todo som tem um selo visual, então jogar no mudo não perde nada.
+- **"Ver por dentro":** um quadro no escritório de 2026 que abre a tabela de segurança (`/spec`) e os números do servidor (`/status`).
+
+O que é real e o que é encenado:
+
+| Real | Encenado |
+| ---- | -------- |
+| O escritório não escreve em progresso, tentativa nem ponto: só abre telas que já existem. Visitas e conquistas são duas tabelas pequenas, apagadas com o jogador ou pela "Nova jornada". | As falas dos NPCs são texto fixo do JSON da época. Não há IA no escritório e nenhum NPC dá pista. |
+| `/spec` e `/status` mostram a tabela de verdade e contagens de verdade. O bloco do escritório em `/status` esconde uma fase até 5 jogadores diferentes a visitarem. | As cenas são desenhos, e os objetos são adereços que apontam para telas reais. |
+| As lembranças são derivadas do progresso: a fase está fechada, então a lembrança existe. | Os sons são sintetizados, não gravações da época. |
+
+**Lacuna conhecida antes de ligar o flag:** o lado do servidor das visitas e das conquistas está pronto e testado (`POST /escritorio/{fase}/marcos`), mas o navegador ainda não envia as visitas. Enquanto não enviar, nenhuma conquista é concedida e os números do escritório em `/status` ficam vazios. Isso está na checklist de lançamento.
 
 ## Capturas
 
@@ -250,6 +271,7 @@ Publicar no Render e no Neon está em [docs/producao.md](docs/producao.md). Sem 
 - [docs/modos.md](docs/modos.md): como funcionam o Fácil, o Normal e o Difícil.
 - [docs/sql.md](docs/sql.md), [docs/montador.md](docs/montador.md), [docs/agentes.md](docs/agentes.md): as três fases corrigidas no servidor.
 - [docs/carga.md](docs/carga.md): o teste de carga leve.
+- [docs/v2/lancamento.md](docs/v2/lancamento.md): a checklist para ligar o escritório e o roteiro do vídeo.
 - [CLAUDE.md](CLAUDE.md): as regras que o código segue.
 
 ## Licença
