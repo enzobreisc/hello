@@ -38,12 +38,12 @@
     {
       "id": "obj-notebook", "numero": 1, "tipo": "editor", "rotulo": "Notebook e monitor", "chegada": "Você está no notebook.", "atalho": 1,
       "descricao": "Notebook com segundo monitor: a frota à esquerda, o diff à direita. Abre o editor de agentes.",
-      "area": { "x": 432, "y": 390, "w": 418, "h": 178 }, "para": "w-notebook"
+      "area": { "x": 432, "y": 384, "w": 418, "h": 184 }, "para": "w-notebook"
     },
     {
       "id": "obj-chat", "numero": 2, "tipo": "canal", "rotulo": "Chat da equipe", "chegada": "Você está no chat da equipe.", "atalho": 2,
       "descricao": "Chat no segundo monitor, com a Tânia, o Caio, a Neide e o Hello.",
-      "area": { "x": 596, "y": 416, "w": 110, "h": 98 }, "para": "w-chat",
+      "area": { "x": 596, "y": 440, "w": 110, "h": 74 }, "para": "w-chat",
       "canal": "chat", "de": ["tania", "caio", "neide", "hello"]
     },
     {
@@ -55,7 +55,7 @@
     {
       "id": "obj-alertas", "numero": 4, "tipo": "canal", "rotulo": "Painel de alertas", "chegada": "Você está no Painel de alertas.", "atalho": 4,
       "descricao": "Tela de alertas na parede. O Painel avisa o que está errado, sem opinião.",
-      "area": { "x": 377, "y": 72, "w": 306, "h": 166 }, "para": "w-alertas",
+      "area": { "x": 377, "y": 60, "w": 306, "h": 178 }, "para": "w-alertas",
       "canal": "alerta", "de": ["alertas"]
     },
     {
@@ -78,7 +78,7 @@
     {
       "id": "obj-relogio", "numero": 8, "tipo": "calendario", "rotulo": "Relógio digital", "chegada": "Você está perto do relógio.", "atalho": 8,
       "descricao": "Relógio digital da parede. Mostra quantas das cinco tarefas estão feitas.",
-      "area": { "x": 255, "y": 90, "w": 108, "h": 52 }, "para": "w-neide"
+      "area": { "x": 255, "y": 76, "w": 108, "h": 66 }, "para": "w-neide"
     },
     {
       "id": "obj-porta", "numero": 9, "tipo": "porta", "rotulo": "Porta da sala de reunião", "chegada": "Você está na porta da sala de reunião.", "atalho": 9,

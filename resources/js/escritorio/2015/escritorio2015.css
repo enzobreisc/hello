@@ -4,3 +4,9 @@
     --esc-era-fundo: var(--hello-ext-js-cartao-bg, #ffd84a);
     --esc-era-texto: var(--hello-ext-js-cartao-fg, #101218);
 }
+
+/* Celular (390 px): o botão de som não pode encolher abaixo do alvo de toque de 44 px quando a pílula da época é comprida. */
+.esc[data-epoca='2015'][data-celular] .esc-hud-som {
+    flex: none;
+    min-width: 44px;
+}
