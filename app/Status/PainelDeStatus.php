@@ -5,6 +5,8 @@ namespace App\Status;
 use App\Agentes\Cota\ControleDeCota;
 use App\Agentes\Partida\ProvedorEmUso;
 use App\Correcao\MedicaoDeCorrecao;
+use App\Escritorio\Catalogo;
+use App\Escritorio\MarcoDoEscritorio;
 use App\Jornada\CatalogoDeTarefas;
 use App\Jornada\Fase;
 use Illuminate\Support\Carbon;
@@ -19,6 +21,9 @@ final class PainelDeStatus
 {
     /** Janela dos tempos de correção, em dias. A página mostra o mesmo número. */
     public const JANELA_DIAS = 7;
+
+    /** Com menos jogadores que isto, a época não mostra número: contagem pequena demais quase aponta uma pessoa. */
+    public const MINIMO_DE_JOGADORES = 5;
 
     /** Nome da linguagem como a fase aparece nas telas. */
     public const NOMES = [
@@ -46,11 +51,13 @@ final class PainelDeStatus
         try {
             $correcao = $this->correcao($agora);
             $ia = $this->ia();
+            $escritorio = $this->escritorio();
             $bancoDoJogo = true;
         } catch (Throwable $e) {
             report($e);
             $correcao = null;
             $ia = null;
+            $escritorio = null;
             $bancoDoJogo = false;
         }
 
@@ -59,6 +66,8 @@ final class PainelDeStatus
             'gerado_em' => $agora->toIso8601String(),
             'correcao' => $correcao,
             'ia' => $ia,
+            // Só com o escritório ligado: com o flag desligado a chave é nula e a página é a da versão 1.
+            'escritorio' => $escritorio,
             'servicos' => $this->servicos->verificar($bancoDoJogo),
         ];
     }
@@ -92,6 +101,45 @@ final class PainelDeStatus
                 'mediana_ms' => Estatistica::mediana($tempos),
                 'p95_ms' => Estatistica::percentil($tempos, 95),
                 'falhas' => $medicoes->whereIn('desfecho', [MedicaoDeCorrecao::ERRO, MedicaoDeCorrecao::INDISPONIVEL])->count(),
+            ];
+        }
+
+        return ['fases' => $fases];
+    }
+
+    /**
+     * Visitas ao escritório por fase, somadas de `marcos_escritorio` (um marco por jogador, fase e objeto). Só entram
+     * a soma de visitas e a contagem de jogadores distintos: nunca o id do jogador nem o id do objeto. A tabela guarda
+     * só a primeira visita e o total, então o número é desde o início, e não dos últimos dias.
+     *
+     * @return array{fases: list<array{numero: int, ano: int, visitas: int|null, jogadores: int|null}>}|null
+     */
+    private function escritorio(): ?array
+    {
+        if (! config('hello.escritorio')) {
+            return null;
+        }
+
+        $porFase = MarcoDoEscritorio::query()
+            ->selectRaw('fase, SUM(visitas) as visitas, COUNT(DISTINCT jogador_id) as jogadores')
+            ->groupBy('fase')
+            ->get()
+            ->keyBy('fase');
+
+        $fases = [];
+        foreach (Catalogo::ANO_DA_FASE as $numero => $ano) {
+            if (! in_array($numero, array_map('intval', (array) config('hello.fases_ativas', [])), true)) {
+                continue;
+            }
+
+            $linha = $porFase->get($numero);
+            $jogadores = $linha === null ? 0 : (int) $linha->getAttribute('jogadores');
+            $visivel = $linha !== null && $jogadores >= self::MINIMO_DE_JOGADORES;
+            $fases[] = [
+                'numero' => $numero,
+                'ano' => $ano,
+                'visitas' => $visivel ? (int) $linha->getAttribute('visitas') : null,
+                'jogadores' => $visivel ? $jogadores : null,
             ];
         }
 

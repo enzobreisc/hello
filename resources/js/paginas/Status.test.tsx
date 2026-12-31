@@ -90,6 +90,32 @@ describe('Status', () => {
         expect(screen.getByRole('link', { name: 'Ver por dentro' })).toHaveAttribute('href', '/spec');
     });
 
+    it('sem o bloco do escritório (flag desligado) a seção não aparece', () => {
+        render(<Status {...base} correcao={{ fases: [] }} ia={{ usados: 0, limite: 100 }} escritorio={null} />);
+        expect(screen.queryByText('Visitas ao escritório por época')).not.toBeInTheDocument();
+    });
+
+    it('com o bloco do escritório mostra visitas e jogadores por época, e "poucos dados" quando o servidor manda nulo', () => {
+        render(
+            <Status
+                {...base}
+                correcao={{ fases: [] }}
+                ia={{ usados: 0, limite: 100 }}
+                escritorio={{
+                    fases: [
+                        { numero: 1, ano: 1985, visitas: 36, jogadores: 6 },
+                        { numero: 2, ano: 1989, visitas: null, jogadores: null },
+                    ],
+                }}
+            />,
+        );
+        const tabela = screen.getByRole('table', { name: 'Visitas ao escritório por época' });
+        const linhas = within(tabela).getAllByRole('row');
+        expect(within(linhas[1]).getByText('36')).toBeInTheDocument();
+        expect(within(linhas[1]).getByText('6')).toBeInTheDocument();
+        expect(within(linhas[2]).getByText('poucos dados')).toBeInTheDocument();
+    });
+
     it('se os números não puderam ser lidos, avisa em vez de quebrar', () => {
         render(<Status {...base} correcao={null} ia={null} />);
 
