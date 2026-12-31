@@ -57,7 +57,7 @@ A arte da época também recebe do motor (todos opcionais, as épocas antigas n�
 - **Mesa numa caixa**: com o escritório, a mesa abre numa caixa sobre a cena, com "Voltar ao escritório" e "Ir para a tarefa".
 - **Preferência**: "ir direto ao código" fica em `localStorage` (`hello:escritorio:local`); a posição do dev, em `hello:escritorio:<fase>`. Nada disso vai ao servidor.
 - **Sem validador em Python**: o contrato é validado em PHP (`CarregadorDeEscritorio::validar`), que é o que roda em produção.
-- **Peso da cena**: o 1985 desenha cerca de 530 nós de DOM por estado (meta do plano: 300). O teste segura em 600. O pacote da época desce sob demanda (chunk do escritório 20 KB, arte 24 KB, 7 KB gzip cada).
+- **Peso da cena**: o 1985 desenha cerca de 295 nós de DOM por estado (meta do plano: 300; eram ~530 até o ENZ-232, quando o gerador passou a juntar formas de mesma cor em `<path>`). O teste do 1985 segura em 300; as outras épocas seguram em 600. O pacote da época desce sob demanda (chunk do escritório 20 KB, arte 24 KB, 7 KB gzip cada).
 
 ## Fora desta etapa
 
