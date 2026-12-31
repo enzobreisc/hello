@@ -40,7 +40,7 @@ describe('revisão visual de 2000 e 2005', () => {
     });
 
     it('o "novo" do Aqui perto desfaz o posicionamento absoluto do selo de som (mesma classe, em sons/sons.css)', () => {
-        const css = readFileSync(new URL('./escritorio.css', import.meta.url), 'utf8');
+        const css = readFileSync('resources/js/escritorio/escritorio.css', 'utf8');
         const regra = /\.esc-perto-item \.esc-selo \{([^}]*)\}/.exec(css)?.[1] ?? '';
         expect(regra).toMatch(/position:\s*static/);
         expect(regra).toMatch(/transform:\s*none/);
