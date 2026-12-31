@@ -18,7 +18,7 @@
         13
       ],
       "titulo": "Pedir e conferir a resposta",
-      "explica": "Pede-se a página à internet. Se vem tudo certo, lê-se o texto da resposta. Se o texto estiver quebrado, marca-se como erro definitivo, porque repetir o pedido não vai consertar uma resposta ruim."
+      "explica": "O programa pede a página à internet. Se vem tudo certo, lê o texto da resposta. Se o texto estiver quebrado, marca erro definitivo, porque repetir o pedido não vai consertar uma resposta ruim."
     },
     {
       "linhas": [
@@ -26,7 +26,7 @@
         20
       ],
       "titulo": "Quando o servidor reclama",
-      "explica": "Se a resposta traz um código de erro, guarda-se qual foi e quantos segundos o servidor pediu para esperar, se pediu. Erros 4xx, como o 404 de página inexistente, não passam sozinhos e não são repetidos. O 429, que pede calma, é repetido."
+      "explica": "Se a resposta traz um código de erro, o programa guarda qual foi e quantos segundos o servidor pediu para esperar, se pediu. Erros 4xx, como o 404 de página inexistente, não passam sozinhos e não são repetidos. O 429, que pede calma, é repetido."
     },
     {
       "linhas": [
@@ -50,7 +50,7 @@
         43
       ],
       "titulo": "Colher página por página",
-      "explica": "Pede-se a página 1, junta-se os itens à lista e, se não é a última, pede-se a seguinte. Ao chegar na última, entrega-se a lista inteira, na ordem. Passar do teto é recusado com o aviso limite de paginas."
+      "explica": "O programa pede a página 1, junta os itens à lista e, se não é a última, pede a seguinte. Ao chegar na última, entrega a lista inteira, na ordem. Passar do teto é recusado com o aviso limite de paginas."
     }
   ],
   "executar": {

@@ -26,7 +26,7 @@
         18
       ],
       "titulo": "A cada tecla, recomeçar a contagem",
-      "explica": "Toda vez que alguém digita, anota-se o que veio, desliga-se o cronômetro antigo e liga-se um novo de 300 milésimos de segundo. Se vem outra letra antes do fim, o cronômetro reinicia. Só a última letra chega ao fim."
+      "explica": "Toda vez que alguém digita, o programa anota o que veio, desliga o cronômetro antigo e liga um novo de 300 milésimos de segundo. Se vem outra letra antes do fim, o cronômetro reinicia. Só a última letra chega ao fim."
     },
     {
       "linhas": [

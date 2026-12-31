@@ -18,7 +18,7 @@
         10
       ],
       "titulo": "Somar sem estourar",
-      "explica": "Enquanto os marcadores não se encontram, soma-se o número de cada um. O resultado vai para uma variável maior, pois somas grandes podem passar do limite de um int e virar negativas, como o odômetro que volta a zero."
+      "explica": "Enquanto os marcadores não se encontram, o programa soma o número de cada um. O resultado vai para uma variável maior, pois somas grandes podem passar do limite de um int e virar negativas, como o odômetro que volta a zero."
     },
     {
       "linhas": [
