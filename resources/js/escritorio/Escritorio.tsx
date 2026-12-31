@@ -98,10 +98,14 @@ export default function Escritorio({ conteudo, fase, jogo, mesa, arquivo, logado
     const botoes = useRef(new Map<string, HTMLButtonElement>());
     const origem = useRef<string | null>(null);
 
+    // Quem não abre janela nem mesa (segredo, porta, calendário, fala de NPC) fala na legenda; o leitor de tela ouve onde o
+    // dev chegou (`chegada`) e a fala, e o foco do teclado vai para o objeto, como nas outras chegadas.
     const falar = useCallback(
-        (quem: string | null, texto: string) => {
+        (quem: string | null, texto: string, objeto?: ObjetoDoEscritorio) => {
             setFala({ quem, texto });
-            esc.anunciar(quem ? `${quem}: ${texto}` : texto);
+            const dita = quem ? `${quem}: ${texto}` : texto;
+            esc.anunciar(objeto ? `${objeto.chegada} ${dita}` : dita);
+            if (objeto) botoes.current.get(objeto.id)?.focus({ preventScroll: true });
         },
         // `esc.anunciar` é o setState do hook: estável.
         // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -148,40 +152,40 @@ export default function Escritorio({ conteudo, fase, jogo, mesa, arquivo, logado
                     p.aoIrAoCodigo();
                     return;
                 case 'canal':
-                    if (!abrirCanal(o)) falar(null, `${o.rotulo}: nada por aqui agora.`);
+                    if (!abrirCanal(o)) falar(null, `${o.rotulo}: nada por aqui agora.`, o);
                     return;
                 case 'npc': {
                     const npc = c.conteudo.npcs.find((n) => n.id === o.npc);
                     if (!npc) return;
                     const doCanal = objetoDoCanalDoNpc(c.conteudo, npc);
                     if (doCanal && naoLidasDoObjeto(doCanal, c.mensagens, c.lidas) > 0 && abrirCanal(doCanal)) return;
-                    falar(npc.nome, falaDoNpc(npc, resultadoDaTentativa(p.jogo.resposta), false));
+                    falar(npc.nome, falaDoNpc(npc, resultadoDaTentativa(p.jogo.resposta), false), o);
                     return;
                 }
                 case 'guia':
-                    if (!p.logado) falar(null, 'Entre para abrir o guia da linguagem.');
-                    else if (p.jogo.modo === 'dificil' || !p.jogo.dificuldade?.guia || !p.jogo.dificuldade.linguagem) falar(null, 'Neste modo a estante não tem guia: só você e o manual.');
+                    if (!p.logado) falar(null, 'Entre para abrir o guia da linguagem.', o);
+                    else if (p.jogo.modo === 'dificil' || !p.jogo.dificuldade?.guia || !p.jogo.dificuldade.linguagem) falar(null, 'Neste modo a estante não tem guia: só você e o manual.', o);
                     else setJanela({ tipo: 'guia', objeto: o });
                     return;
                 case 'saida':
                     setJanela({ tipo: 'saida', objeto: o });
                     return;
                 case 'calendario':
-                    falar(null, textoDoCalendario(c.conteudo, c.feitas, c.total));
+                    falar(null, textoDoCalendario(c.conteudo, c.feitas, c.total), o);
                     return;
                 case 'porta':
                     if (portaLiberada(c)) {
-                        falar(null, c.conteudo.porta.aberta);
+                        falar(null, c.conteudo.porta.aberta, o);
                         p.aoAtravessar();
                     } else if (c.feitas >= c.total) {
-                        falar(null, c.conteudo.porta.sem_fechamento);
+                        falar(null, c.conteudo.porta.sem_fechamento, o);
                     } else {
-                        falar(null, `${c.conteudo.porta.trancada} ${c.feitas}/${c.total}.`);
+                        falar(null, `${c.conteudo.porta.trancada} ${c.feitas}/${c.total}.`, o);
                     }
                     return;
                 case 'segredo': {
                     const falas = falasDoSegredo(c.conteudo, o);
-                    falar(null, falas[contarVisitaDoSegredo(c.conteudo.fase, o.falas?.length ? o.id : null) % falas.length]);
+                    falar(null, falas[contarVisitaDoSegredo(c.conteudo.fase, o.falas?.length ? o.id : null) % falas.length], o);
                     return;
                 }
                 case 'lembranca':

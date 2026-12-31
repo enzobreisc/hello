@@ -439,6 +439,20 @@ describe('calendário, HUD e porta', () => {
         expect(p.aoIrAoCodigo).toHaveBeenCalledTimes(1);
     });
 
+    it('o atalho de um objeto sem janela (segredo, calendário, porta) leva o foco ao objeto e anuncia onde o dev chegou', async () => {
+        await montar(props());
+        for (const id of ['obj-balde', 'obj-calendario', 'obj-porta']) {
+            const o = conteudo.objetos.find((x) => x.id === id)!;
+            expect(o.atalho, id).not.toBeNull();
+            document.body.focus();
+            fireEvent.keyDown(window, { key: String(o.atalho) });
+            expect(document.activeElement, id).toBe(objeto(id));
+            expect(screen.getByRole('status'), id).toHaveTextContent(o.chegada);
+        }
+        // A fala vem junto com a chegada, numa frase só.
+        expect(screen.getByRole('status')).toHaveTextContent(/^Você está na porta do corredor\..+0\/5/);
+    });
+
     it('as teclas de atalho não valem enquanto o jogador digita', async () => {
         const p = props();
         await montar(p);
