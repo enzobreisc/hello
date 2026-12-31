@@ -1,0 +1,16 @@
+# Revisão visual e de acessibilidade · 2005 (fundos do galpão, SQL)
+
+Conferido no navegador (escritório ligado com `HELLO_ESCRITORIO=1`), sempre mudo, a 390 e a 1440 px, com 0/5, 2/5 e 5/5 tarefas (5/5 com o e-mail de fechamento lido, para a porta abrir), contra `desktop-explorar.html`, `desktop-porta.html` e `mobile-explorar.html` desta pasta e contra o 1985. Teclado conferido a 1440 px: Tab (HUD, depois os objetos na ordem do JSON), setas (vizinho pela geometria), Enter, `1`..`9` e Esc (a janela fecha e o foco volta ao objeto).
+
+| Achado | Correção ou decisão |
+| --- | --- |
+| O "novo" do "Aqui perto" saltava para o canto de cima da tela (no celular cobria o contador `5/5`; no desktop caía sobre o cartão da porta). Causa: `sons/sons.css` e o motor usam a mesma classe `.esc-selo`, e a do som é `position: absolute`. Vale para as seis épocas. | **Corrigido** em `escritorio.css` (regra `.esc-perto-item .esc-selo` desfaz o posicionamento do selo de som), com teste. O certo é renomear uma das duas classes: ver o relatório. |
+| "ESTE LADO" na caixa do LCD: contraste 3,2:1 (`#6F4A2E` sobre `#C9A06A`). | **Corrigido** na arte (`#3A2410`, 6,2:1) em `cena.svg` e nas telas; `Arte2005.tsx` regerado. Teste de contraste. |
+| A descrição da porta dizia "trancada com um cadeado de papel" e o leitor de tela ainda acrescentava "Aberta" em 5/5. | **Corrigido** no JSON: a descrição vale trancada e aberta; o estado vem à parte. Teste. |
+| Com 5/5 as caixas de panelas somem da arte (como em `desktop-porta.html`), mas "Caixas de panelas" (tecla 9) continua tocável e fala "perto das caixas", em cima da parede vazia. | **Decisão do dono**: ou as caixas ficam na cena em 5/5 (muda a arte aprovada), ou o motor esconde objeto por estado. O JSON não tem como. |
+| A 390 px os rótulos de "E-mail da Marlene" (esquerda) e "Mensageiro" (direita) ficam cortados na borda do recorte. A câmera começa em `w-meio` e o PC fica no limite do recorte (`mobile-explorar.html` começa no PC). | **Motor** (pílula presa ao recorte). Sobre `dev.inicio`: `w-pc` repete a tela aprovada do celular, mas a tela aprovada do desktop tem o dev em `w-meio`: **decisão do dono**. |
+| "Aqui perto" lista Marlene, Gustavo e E-mail (os mais perto de `w-meio`), mas a cena realça também o Mensageiro, porque tem "novo". | Coerente com a regra do motor (perto **ou** com novidade). Não é defeito; fica registrado. |
+| Alvos de toque a 390 px: todos os botões da cena, da lista e do HUD medidos com 44 px ou mais (o motor impõe o mínimo; o "PC do dev" fica no 44 exato). | Nada a corrigir. |
+| Texto dentro da arte tem 13 px no desenho, mas a cena é escalada: ~11 px a 1440 px e ~9 px a 390 px. | **Decisão do dono**: a regra "mínimo de 13 px no tamanho final" só vale se os letreiros forem redesenhados maiores. |
+| Porta: o cartão diz "Atravessar a porta → 2015" e `/viagem/4` leva à ponte SQL→JS (2015). | Confere com o plano. A dúvida 1 do `LEIAME.md` está resolvida. |
+| Objetos que o plano numera e o contrato não aceita: Celular (4), etiqueta do kit (7) e Seu Anselmo (13). | Ver "Objetos sem canal" no relatório: o tipo `segredo` com `falas` já serve para celular e etiqueta sem mexer no motor, mas muda `config('hello.escritorio_objetos')` e as conquistas: **decisão do dono**. |
