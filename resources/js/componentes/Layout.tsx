@@ -2,6 +2,7 @@ import { Link, router, usePage } from '@inertiajs/react';
 import { useState } from 'react';
 import type { ReactNode } from 'react';
 
+import AvisoDeConquista from '../conquistas/AvisoDeConquista';
 import type { PropsCompartilhadas } from '../tipos';
 import './conta.css';
 
@@ -22,7 +23,7 @@ export default function Layout({
     larga?: boolean;
     epoca?: boolean;
 }) {
-    const { jogador, aviso } = usePage<PropsCompartilhadas & { aviso?: string | null }>().props;
+    const { jogador, aviso, escritorio_ligado: escritorioLigado } = usePage<PropsCompartilhadas & { aviso?: string | null; escritorio_ligado?: boolean }>().props;
     const [menuAberto, setMenuAberto] = useState(false);
     const caminho = typeof window === 'undefined' ? '/' : window.location.pathname;
     const classes = ['palco', larga && 'palco-larga', !epoca && 'moldura'].filter(Boolean).join(' ');
@@ -51,6 +52,11 @@ export default function Layout({
                     <Link href="/ranking" className={classeAtual('/ranking')} aria-current={paginaAtual('/ranking')}>
                         Ranking
                     </Link>
+                    {escritorioLigado === true && (
+                        <Link href="/conquistas" className={classeAtual('/conquistas')} aria-current={paginaAtual('/conquistas')}>
+                            Conquistas
+                        </Link>
+                    )}
                     {jogador && !jogador.visitante && (
                         <>
                             <Link href="/perfil" className={classeAtual('/perfil')} aria-current={paginaAtual('/perfil')}>
@@ -83,6 +89,7 @@ export default function Layout({
                 </p>
             )}
             <main>{children}</main>
+            {escritorioLigado === true && <AvisoDeConquista />}
             {!epoca && (
                 <footer className="rodape-site">
                     <nav aria-label="Sobre o jogo">
