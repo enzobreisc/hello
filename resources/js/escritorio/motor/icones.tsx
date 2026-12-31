@@ -72,6 +72,16 @@ export default function Icone({ tipo }: { tipo: TipoDeObjeto }) {
                     <path d="M10 8l8 5-8 5z" fill="#101218" />
                 </svg>
             );
+        case 'pordentro':
+            return (
+                <svg {...f}>
+                    <rect x="3" y="3" width="20" height="20" rx="2" fill="currentColor" />
+                    <rect x="6" y="9" width="6" height="5" fill="#101218" />
+                    <rect x="14" y="9" width="6" height="5" fill="#101218" />
+                    <rect x="6" y="16" width="6" height="5" fill="#101218" />
+                    <rect x="14" y="16" width="6" height="5" fill="#101218" />
+                </svg>
+            );
         case 'porta':
             return (
                 <svg {...f}>

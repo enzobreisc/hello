@@ -12,7 +12,7 @@ final class Catalogo
     public const ANO_DA_FASE = [1 => 1985, 2 => 1989, 3 => 2000, 4 => 2005, 5 => 2015, 6 => 2026];
 
     /** Tipos de ponto (docs/v2/escritorios/_modelo-de-interacao.md). */
-    public const TIPOS = ['editor', 'canal', 'npc', 'guia', 'saida', 'calendario', 'lembranca', 'segredo', 'passeio', 'porta'];
+    public const TIPOS = ['editor', 'canal', 'npc', 'guia', 'saida', 'calendario', 'lembranca', 'segredo', 'passeio', 'porta', 'pordentro'];
 
     /** Canais que as mensagens usam (resources/js/canais/tipos.ts). */
     public const CANAIS = ['memorando', 'bilhete', 'telefone', 'fax', 'bbs', 'listagem', 'email', 'mensageiro', 'irc', 'quadro', 'chat', 'celular', 'alerta'];

@@ -5,6 +5,7 @@ import { usePage } from '@inertiajs/react';
 import type { PacoteDoEscritorio } from '../registro';
 import { Cenario2026, cenarioDe, Dev2026 } from './Arte2026';
 import type { EpocaDoCenario } from './Arte2026';
+import { QuadroPorDentro2026 } from './QuadroPorDentro2026';
 
 /** O que a prop `escritorio.estado` da página traz sobre as lembranças (app/Escritorio/EstadoDoEscritorio): só a fase de cada uma. */
 type PropsComEstado = {
@@ -29,9 +30,14 @@ function useLembrancasGanhas(): number[] {
     }
 }
 
-/** O cenário de 2026: a arte pura, mais a parede de lembranças alimentada pelo que o servidor derivou. */
+/** O cenário de 2026: a arte pura, o quadro "Por dentro" e a parede de lembranças alimentada pelo que o servidor derivou. */
 function Cenario({ epoca, feitas }: { epoca: EpocaDoCenario; feitas: number }) {
-    return <Cenario2026 epoca={epoca} feitas={feitas} lembrancas={useLembrancasGanhas()} />;
+    return (
+        <>
+            <Cenario2026 epoca={epoca} feitas={feitas} lembrancas={useLembrancasGanhas()} />
+            <QuadroPorDentro2026 />
+        </>
+    );
 }
 
 const pacote: PacoteDoEscritorio = {

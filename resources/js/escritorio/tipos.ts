@@ -13,7 +13,7 @@ export interface Waypoint {
     y: number;
 }
 
-export type TipoDeObjeto = 'editor' | 'canal' | 'npc' | 'guia' | 'saida' | 'calendario' | 'lembranca' | 'segredo' | 'passeio' | 'porta';
+export type TipoDeObjeto = 'editor' | 'canal' | 'npc' | 'guia' | 'saida' | 'calendario' | 'lembranca' | 'segredo' | 'passeio' | 'porta' | 'pordentro';
 
 export interface ObjetoDoEscritorio {
     id: string;
