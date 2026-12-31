@@ -6,16 +6,16 @@ import type { CartaoDeModo } from "../tipos";
 import Modo from "./Modo";
 
 const visit = vi.fn();
+const post = vi.fn();
+const compartilhadas: { jogador: unknown } = { jogador: { id: 1, nome: null, visitante: true } };
 
 vi.mock("@inertiajs/react", () => ({
     Head: () => null,
     Link: ({ href, children }: { href: string; children: ReactNode }) => (
         <a href={href}>{children}</a>
     ),
-    router: { post: vi.fn(), visit: (...a: unknown[]) => visit(...a) },
-    usePage: () => ({
-        props: { jogador: { id: 1, nome: null, visitante: true } },
-    }),
+    router: { post: (...a: unknown[]) => post(...a), visit: (...a: unknown[]) => visit(...a) },
+    usePage: () => ({ props: compartilhadas }),
 }));
 
 const modos: CartaoDeModo[] = [
@@ -45,6 +45,8 @@ const modos: CartaoDeModo[] = [
 afterEach(() => {
     vi.restoreAllMocks();
     visit.mockReset();
+    post.mockReset();
+    compartilhadas.jogador = { id: 1, nome: null, visitante: true };
 });
 
 describe("Tela de escolha do modo", () => {
@@ -325,6 +327,15 @@ describe("Ordem da entrada: introdução → modo → abertura → fase", () => 
         expect(visit).toHaveBeenCalledWith("/passeio");
         expect(visit).not.toHaveBeenCalledWith("/abertura");
     });
+
+    it('"Nunca" sem sessão cria o visitante e volta ao Passeio (o Passeio pede sessão)', () => {
+        compartilhadas.jogador = null;
+        render(<Modo modos={modos} atual="normal" primeiraFase={1} />);
+        fireEvent.click(screen.getByText("Nunca. Quero só ver como é."));
+        expect(post).toHaveBeenCalledWith("/visitante", { volta: "/passeio" });
+        expect(visit).not.toHaveBeenCalled();
+    });
+
     it("vindo do Passeio, abre nos cartões com o Fácil marcado e uma nota, sem gravar nada sozinho", () => {
         const fetchSpy = vi.spyOn(globalThis, "fetch");
         render(<Modo modos={modos} atual="normal" primeiraFase={1} sugerido="facil" />);

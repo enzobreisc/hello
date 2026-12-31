@@ -1,4 +1,4 @@
-import { Head, Link, router } from "@inertiajs/react";
+import { Head, Link, router, usePage } from "@inertiajs/react";
 import { useEffect, useId, useRef, useState, type CSSProperties, type ReactElement } from "react";
 
 import Layout from "../componentes/Layout";
@@ -12,7 +12,7 @@ import "../entrada/entrada.css";
 import { escolherModo } from "../fase/api";
 import { MULTIPLICADOR_DO_MODO } from "../fase/modos";
 import { corDaFase } from "../tema";
-import type { CartaoDeModo, ModoDeJogo } from "../tipos";
+import type { CartaoDeModo, ModoDeJogo, PropsCompartilhadas } from "../tipos";
 import "./modo.css";
 
 interface Props {
@@ -92,6 +92,7 @@ export default function Modo({
     const [escolhido, setEscolhido] = useState<ModoDeJogo>(sugerido ?? atual);
     const [enviando, setEnviando] = useState(false);
     const [erro, setErro] = useState<string | null>(null);
+    const { jogador } = usePage<PropsCompartilhadas>().props;
     const ext = EXTENSAO_DA_FASE[primeiraFase];
     const prefixo = useId();
     const [escolhendoSozinho, setEscolhendoSozinho] = useState(jaEscolheu || sugerido !== null);
@@ -121,12 +122,14 @@ export default function Modo({
         }
     };
 
-    /** Sem modo é o Passeio: vai direto, sem gravar nada. */
+    /** Sem modo é o Passeio: vai direto, sem gravar modo. Quem ainda não entrou vira visitante antes (o Passeio pede sessão). */
     const escolherResposta = (modo?: ModoDeJogo) => {
         if (modo) {
             void responder(modo);
-        } else {
+        } else if (jogador) {
             router.visit("/passeio");
+        } else {
+            router.post("/visitante", { volta: "/passeio" });
         }
     };
 

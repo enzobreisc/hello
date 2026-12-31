@@ -19,12 +19,12 @@ class VisitanteController
         return $this->voltaPara($request) ?? redirect()->route('introducao');
     }
 
-    /** Só aceita "/fase/N": nunca um endereço de fora (redirecionamento aberto). */
+    /** Só aceita "/fase/N" ou "/passeio": nunca um endereço de fora (redirecionamento aberto). */
     private function voltaPara(Request $request): ?RedirectResponse
     {
         $volta = $request->input('volta');
 
-        return is_string($volta) && preg_match('#^/fase/[1-9]\d?$#', $volta) === 1 ? redirect($volta) : null;
+        return is_string($volta) && preg_match('#^(/fase/[1-9]\d?|/passeio)$#', $volta) === 1 ? redirect($volta) : null;
     }
 
     /**
