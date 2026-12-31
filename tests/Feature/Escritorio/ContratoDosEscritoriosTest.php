@@ -173,7 +173,7 @@ it('o código do escritório não tem script, HTML cru, foreignObject nem recurs
 
     foreach ($fontes as $caminho) {
         $codigo = (string) file_get_contents($caminho);
-        $codigo = preg_replace(['#/\*.*?\*/#s', '#(?<![:"\'])//[^\n]*#'], '', $codigo);
+        $codigo = preg_replace(['#/\*.*?\*/#s', '#(?<![:"\'`])//[^\n]*#'], '', $codigo);
         foreach ($proibidos as $padrao => $nome) {
             expect(preg_match($padrao, $codigo))->toBe(0, "{$caminho} tem {$nome}");
         }
