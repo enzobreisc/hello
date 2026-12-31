@@ -1,4 +1,4 @@
-/* A única coisa que a época de 1985 muda na moldura: a cor da extensão (.asm). O resto é do motor. */
+/* A época de 1985 muda a cor da extensão (.asm) e, mais abaixo, a posição de alguns rótulos que cobriam a arte. O resto é do motor. */
 .esc[data-epoca='1985'] {
     --esc-era-cor: var(--hello-ext-asm, #5cff8f);
     --esc-era-fundo: var(--hello-ext-asm-cartao-bg, #07130b);
@@ -12,10 +12,15 @@
     transform: translate(-50%, 70%);
 }
 
-/* No celular a área da folha é estreita e fica na borda do recorte: o rótulo centrado saía da tela. Desce para baixo do objeto e alinha à esquerda (em cima ele esbarrava no rótulo do telefone). */
-.esc[data-epoca='1985'][data-celular] .esc-obj[data-objeto='obj-folha'] .esc-pilula {
+/* O rótulo da folha esbarrava no do telefone (os dois ficam em cima, lado a lado): desce para baixo do objeto. */
+.esc[data-epoca='1985'] .esc-obj[data-objeto='obj-folha'] .esc-pilula {
     top: auto;
     bottom: 0;
+    transform: translate(-50%, 70%);
+}
+
+/* No celular a área da folha é estreita e fica na borda do recorte: o rótulo centrado saía da tela. Alinha à esquerda. */
+.esc[data-epoca='1985'][data-celular] .esc-obj[data-objeto='obj-folha'] .esc-pilula {
     left: 0;
     transform: translate(0, 70%);
 }

@@ -49,6 +49,10 @@ describe('1985: rótulos dos objetos', () => {
         expect(css).toMatch(/obj-matricial'\] \.esc-pilula \{[^}]*bottom: 0/);
     });
 
+    it('o rótulo da folha desce, para não esbarrar no do telefone', () => {
+        expect(css).toMatch(/obj-folha'\] \.esc-pilula \{[^}]*bottom: 0/);
+    });
+
     it('no celular o rótulo da folha desce e alinha à esquerda, para não sair do recorte', () => {
         expect(css).toMatch(/\[data-celular\] \.esc-obj\[data-objeto='obj-folha'\] \.esc-pilula \{[^}]*left: 0/);
     });

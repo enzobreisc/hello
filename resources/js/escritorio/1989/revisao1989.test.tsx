@@ -46,6 +46,10 @@ describe('1989: rótulos dos objetos', () => {
         expect(css).toMatch(/obj-disquete'\] \.esc-pilula \{[^}]*bottom: 0/);
     });
 
+    it('o rótulo do telefone desce, para não cobrir a bandeja', () => {
+        expect(css).toMatch(/obj-telefone'\] \.esc-pilula \{[^}]*bottom: 0/);
+    });
+
     it('o rótulo do PC azul sobe um pouco para não tapar o Hello da tela', () => {
         expect(css).toMatch(/obj-pc'\] \.esc-pilula \{[^}]*translate\(-50%, -88%\)/);
     });
