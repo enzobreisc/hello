@@ -211,7 +211,7 @@ function PasseioDaTarefa({ passeio, fase, posicao, anterior }: Props) {
                 <div ref={resultado} tabIndex={-1} className="passeio-resultado" role="region" aria-label="Resultado da execução" aria-live="polite" hidden={!executado}>
                     {executado && (
                         <>
-                            <pre className="passeio-terminal" aria-label="Saída">
+                            <pre className="passeio-terminal" tabIndex={0} aria-label="Saída">
                                 {passeio.executar.saida}
                             </pre>
                             <p className="passeio-mudou">

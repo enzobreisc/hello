@@ -59,6 +59,12 @@ it('criar o visitante de dentro de uma fase volta para a mesma fase, sem passar 
     expect(Jogador::count())->toBe(1);
 });
 
+it('quem escolhe o Passeio na tela de modo vira visitante e volta ao Passeio', function () {
+    $this->post('/visitante', ['volta' => '/passeio'])->assertRedirect('/passeio');
+
+    $this->assertAuthenticated();
+});
+
 it('só volta para uma fase do próprio jogo: endereço de fora ou estranho cai na introdução', function (string $volta) {
     $this->post('/visitante', ['volta' => $volta])->assertRedirect('/introducao');
-})->with(['https://exemplo.com/fase/1', '//exemplo.com', '/fase/1/../../admin', '/fase/0', '/ranking', '/fase/123', 'fase/1']);
+})->with(['https://exemplo.com/fase/1', '//exemplo.com', '/fase/1/../../admin', '/fase/0', '/ranking', '/fase/123', 'fase/1', '/passeio/asm-1', '/passeio/../admin', '/passeio?x=1']);

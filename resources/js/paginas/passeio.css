@@ -86,6 +86,9 @@
     font-size: 22px;
     text-decoration: none;
     color: inherit;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
 }
 
 .passeio-marca span {
@@ -287,7 +290,9 @@
 .passeio-glossario summary {
     cursor: pointer;
     font-weight: 600;
-    min-height: 32px;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
 }
 
 .passeio-glossario dl {
@@ -346,6 +351,17 @@
     margin: 0;
 }
 
+.passeio-volta a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+}
+
+.passeio-volta a:focus-visible {
+    outline: 3px solid currentcolor;
+    outline-offset: 3px;
+}
+
 @media (max-width: 899px) {
     .passeio-topo {
         grid-template-columns: minmax(0, 1fr) auto;
@@ -400,4 +416,13 @@
     align-items: center;
     justify-content: center;
     text-decoration: none;
+}
+
+/* Foco sempre visível, em qualquer época: o contorno usa a cor do texto e fica fora da borda. */
+.passeio a:focus-visible,
+.passeio button:focus-visible,
+.passeio summary:focus-visible,
+.passeio pre:focus-visible {
+    outline: 3px solid currentcolor;
+    outline-offset: 3px;
 }

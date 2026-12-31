@@ -26,7 +26,7 @@
         18
       ],
       "titulo": "Abrir vagas enquanto houver espaço",
-      "explica": "Como um guichê com duas atendentes: enquanto houver atendente livre e gente na fila, chama-se mais um. Cada tarefa tem número fixo, e é ele que define onde o resultado vai ficar."
+      "explica": "Como um guichê com duas atendentes: enquanto houver atendente livre e gente na fila, o programa chama mais uma tarefa. Cada tarefa tem número fixo, e é ele que define onde o resultado vai ficar."
     },
     {
       "linhas": [
@@ -50,7 +50,7 @@
         39
       ],
       "titulo": "Liberar a vaga e chamar a próxima",
-      "explica": "Ao terminar cada tarefa, a vaga é liberada e conta-se mais uma concluída. Se todas acabaram, a fila entrega a prancheta. Senão, abre-se a vaga para a próxima, e assim nunca passam de duas juntas."
+      "explica": "Ao terminar cada tarefa, a vaga é liberada e soma mais uma concluída. Se todas acabaram, a fila entrega a prancheta. Senão, a vaga abre para a próxima, e assim nunca passam de duas juntas."
     },
     {
       "linhas": [
