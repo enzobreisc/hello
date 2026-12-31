@@ -31,15 +31,17 @@ function tokenXsrf(): string {
 
 /**
  * Manda em lote os objetos visitados e avisa das conquistas que o servidor concedeu. Falha em silêncio: é só enfeite,
- * nunca atrapalha o jogo. Não é chamado pelo escritório ainda (ver o relatório do E3).
+ * nunca atrapalha o jogo. Quem chama é o lote do escritório (`escritorio/motor/marcos.ts`). Com `saindo`, o pedido segue
+ * mesmo que a página se feche (`keepalive`).
  */
-export async function enviarMarcos(fase: number, objetos: string[]): Promise<void> {
+export async function enviarMarcos(fase: number, objetos: string[], saindo = false): Promise<void> {
     try {
         const r = await fetch(`/escritorio/${encodeURIComponent(String(fase))}/marcos`, {
             method: 'POST',
             credentials: 'same-origin',
             headers: { Accept: 'application/json', 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest', 'X-XSRF-TOKEN': tokenXsrf() },
             body: JSON.stringify({ objetos }),
+            keepalive: saindo,
         });
         if (!r.ok) return;
         const corpo: unknown = await r.json();

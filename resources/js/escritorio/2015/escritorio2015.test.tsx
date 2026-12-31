@@ -36,7 +36,7 @@ function mesaDe(extra: Partial<MesaDoEscritorio> = {}): MesaDoEscritorio {
 }
 
 function props(extra: Partial<PropsDoEscritorio> = {}): PropsDoEscritorio {
-    return { conteudo, fase: { numero: 5, tarefas }, jogo: jogoDe(0), mesa: mesaDe(), arquivo: 'hello.js', logado: true, destinoDaPorta: '2026', aoIrAoCodigo: vi.fn(), aoAtravessar: vi.fn(), aoAbrirPasseio: vi.fn(), ...extra } as PropsDoEscritorio;
+    return { conteudo, fase: { numero: 5, tarefas }, jogo: jogoDe(0), mesa: mesaDe(), arquivo: 'hello.js', logado: true, destinoDaPorta: '2026', aoIrAoCodigo: vi.fn(), aoAtravessar: vi.fn(), ...extra } as PropsDoEscritorio;
 }
 
 const objeto = (id: string) => document.querySelector<HTMLButtonElement>(`.esc-obj[data-objeto="${id}"]`)!;

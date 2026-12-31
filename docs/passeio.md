@@ -61,6 +61,10 @@ Ambas caem com o jogador e são zeradas pela "Nova jornada".
 
 Abrir o Passeio de uma tarefa a deixa `com_ajuda`: se for resolvida depois (Fácil, Normal ou Difícil), vale 0 ponto e fica fora do ranking, como "ver solução comentada". A pergunta é uma só, `SolucaoVista::tarefaComAjuda`, usada por `Pontuacao` e `CalculadoraDoEstado`. O Passeio NÃO entra em `solucoes_vistas`: não tem etapa e não prende o modo. Tarefa já concluída antes de abrir o Passeio mantém os pontos.
 
+## O Passeio dentro do escritório (E11)
+
+Com `HELLO_ESCRITORIO` ligado, o objeto do Hello (`obj-passeio`, só nas tarefas da trilha) abre o aviso "0 ponto, fora do ranking"; ao confirmar, o Passeio acontece numa janela sobre a cena (`escritorio/motor/PasseioGuiado.tsx`): selo "Só leitura", código com o bloco em destaque, balão do Hello com título e explicação, "Bloco anterior/Próximo bloco" e "Executar" no último. O conteúdo vem de `GET /passeio/{tarefa}` com `Accept: application/json` (a mesma rota, a mesma marca `passeios_vistos` e o mesmo 404 fora da trilha; com o flag desligado o JSON dá 404 e a página Inertia segue igual). "Executar" grava a leitura (`/concluir`) e "Voltar ao escritório" fecha a janela sem sair da página; "Quero tentar eu mesmo" vai ao editor. A página `/passeio` continua existindo para quem entra pelo link.
+
 ## Viagem e final
 
 `PortaDasCenas::faseFechada` fecha a fase se todas as tarefas dela foram concluídas no jogo OU se a tarefa dela na trilha foi lida até o fim no Passeio; assim quem só passeia também abre `/viagem/N` e `/final`. (Quem ler a tarefa da trilha de uma época também abre a viagem dela, mesmo sem ter jogado as outras quatro: é só cena, nunca progresso.) A viagem aberta com `?passeio=1` termina em `/passeio` (próxima época), e não em `/fase/N`. O Passeio nunca vira progresso do jogo.

@@ -5,6 +5,7 @@ namespace App\Jornada\Http;
 use App\Contas\Jogador;
 use App\Dificuldade\PreparadorDaFase;
 use App\Escritorio\CarregadorDeEscritorio;
+use App\Escritorio\Catalogo;
 use App\Escritorio\EstadoDoEscritorio;
 use App\Jornada\CatalogoDeTarefas;
 use App\Jornada\Dialogos\ProgressoDoRoteiro;
@@ -101,6 +102,8 @@ class PaginasController
             'estado' => $estado->paraFase($fase, $request->user()),
             // As tarefas que têm Passeio: o objeto do Hello só se oferece nelas.
             'passeio_tarefas' => array_values(array_map('strval', (array) config('hello.passeio.trilha'))),
+            // Os ids que o POST de marcos aceita nesta fase (sem o prefixo `obj-` do JSON): o cliente só manda destes.
+            'marcaveis' => Catalogo::de($fase),
         ];
     }
 

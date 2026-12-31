@@ -43,7 +43,8 @@ it('com o flag ligado a fase 1 recebe o escritório de 1985, sem mudar o resto d
         ->has('escritorio.objetos', 14)
         ->has('escritorio.npcs', 3)
         ->where('escritorio.porta.fechamento', 'asm-5-fim')
-        ->where('escritorio.passeio_tarefas', ['asm-1', 'c-1', 'php-1', 'sql-1', 'js-1', 'md-1']));
+        ->where('escritorio.passeio_tarefas', ['asm-1', 'c-1', 'php-1', 'sql-1', 'js-1', 'md-1'])
+        ->where('escritorio.marcaveis', Catalogo::de(1)));
 });
 
 it('fase sem arquivo de escritório continua sendo a fase de hoje, com o flag ligado', function () {

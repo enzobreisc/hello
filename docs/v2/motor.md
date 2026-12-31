@@ -59,6 +59,11 @@ A arte da época também recebe do motor (todos opcionais, as épocas antigas n�
 - **Sem validador em Python**: o contrato é validado em PHP (`CarregadorDeEscritorio::validar`), que é o que roda em produção.
 - **Peso da cena**: o 1985 desenha cerca de 530 nós de DOM por estado (meta do plano: 300). O teste segura em 600. O pacote da época desce sob demanda (chunk do escritório 20 KB, arte 24 KB, 7 KB gzip cada).
 
+## Passeio guiado e marcos (E11)
+
+- **Passeio**: o objeto do Hello abre `PasseioGuiado` numa `Janela` (ver `docs/passeio.md`). Não há mais navegação para `/passeio/{tarefa}` a partir da cena; a prop `aoAbrirPasseio` saiu do `Escritorio`.
+- **Marcos**: `motor/marcos.ts` (`criarLoteDeMarcos`, `useMarcosDoEscritorio`) junta os objetos abertos e chama `enviarMarcos(fase, objetos)` de `conquistas/avisos.ts`, que repassa as conquistas novas a `avisarConquistas`. Só vão ids de `escritorio.marcaveis` (os do `Catalogo`), sem `obj-`, até 20 por lote, no máximo um POST a cada 20 s; ao desmontar, `pagehide` ou esconder a aba, o resto sai com `keepalive`. Erro é engolido. O cliente nunca decide conquista.
+
 ## Fora desta etapa
 
-Marcos e conquistas (E2), as outras cinco épocas, o modo de passear com WASD, som por época.
+As outras cinco épocas, o modo de passear com WASD, som por época.

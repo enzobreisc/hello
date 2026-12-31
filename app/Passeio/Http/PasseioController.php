@@ -31,15 +31,27 @@ class PasseioController
         return redirect($id === null ? '/final?passeio=1' : "/passeio/{$id}");
     }
 
-    public function mostrar(Request $request, string $tarefa, TrilhaDoPasseio $trilha, CarregadorDePasseio $passeios): Response
+    public function mostrar(Request $request, string $tarefa, TrilhaDoPasseio $trilha, CarregadorDePasseio $passeios): Response|JsonResponse
     {
         $jogador = $this->jogador($request);
         [$definicao, $conteudo] = $this->achar($tarefa, $trilha, $passeios);
+
+        // O Passeio guiado dentro do escritório (E11) pede o mesmo conteúdo em JSON; só com a camada ligada, e sem gravar nada antes.
+        $emJson = $request->expectsJson() && ! $request->header('X-Inertia');
+        abort_if($emJson && config('hello.escritorio') !== true, 404);
 
         // O código pronto sai aqui: a tarefa passa a valer 0 ponto se for resolvida depois.
         PasseioVisto::firstOrCreate(['jogador_id' => $jogador->id, 'tarefa' => $definicao->id], ['visto_em' => now()]);
 
         $fase = $trilha->fase($definicao);
+
+        if ($emJson) {
+            return response()->json([
+                'passeio' => $conteudo->paraNavegador(),
+                'posicao' => $trilha->posicao($definicao),
+                'concluido' => PasseioConcluido::where('jogador_id', $jogador->id)->where('tarefa', $definicao->id)->exists(),
+            ]);
+        }
 
         return Inertia::render('Passeio', [
             'passeio' => $conteudo->paraNavegador(),
