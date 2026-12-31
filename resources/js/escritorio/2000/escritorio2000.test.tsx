@@ -40,7 +40,7 @@ function mesaDe(extra: Partial<MesaDoEscritorio> = {}): MesaDoEscritorio {
 }
 
 function props(extra: Partial<PropsDoEscritorio> = {}): PropsDoEscritorio {
-    return { conteudo, fase: { numero: 3, tarefas }, jogo: jogoDe(2), mesa: mesaDe(), arquivo: 'hello.php', logado: true, destinoDaPorta: '2005', aoIrAoCodigo: vi.fn(), aoAtravessar: vi.fn(), aoAbrirPasseio: vi.fn(), ...extra } as PropsDoEscritorio;
+    return { conteudo, fase: { numero: 3, tarefas }, jogo: jogoDe(2), mesa: mesaDe(), arquivo: 'hello.php', logado: true, destinoDaPorta: '2005', aoIrAoCodigo: vi.fn(), aoAtravessar: vi.fn(), ...extra } as PropsDoEscritorio;
 }
 
 async function montar(p: PropsDoEscritorio = props()) {

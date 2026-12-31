@@ -16,6 +16,8 @@ import type { EstadoDeObjeto } from './motor/Cena';
 import { falaDoNpc, falasDoSegredo, mensagemParaAbrir, naoLidasDoObjeto, nomeDeQuemEntrega, objetoDoCanalDoNpc, objetosVisiveis, ordenarPorProximidade, portaLiberada, resultadoDaTentativa, saidaDaTentativa, textoDoCalendario } from './motor/estado';
 import type { ContextoDoEscritorio as ContextoDeEstado } from './motor/estado';
 import Janela from './motor/Janela';
+import { useMarcosDoEscritorio } from './motor/marcos';
+import PasseioGuiado from './motor/PasseioGuiado';
 import { useEscritorio } from './motor/useEscritorio';
 import { usePacoteDoEscritorio } from './registro';
 import SonsDoEscritorio from './sons/SonsDoEscritorio';
@@ -39,10 +41,9 @@ export interface PropsDoEscritorio {
     ativo?: boolean;
     aoIrAoCodigo: () => void;
     aoAtravessar: () => void;
-    aoAbrirPasseio: (tarefaId: string) => void;
 }
 
-type Janelas = { tipo: 'guia' | 'saida' | 'lembranca' | 'passeio' | 'pordentro'; objeto: ObjetoDoEscritorio };
+type Janelas = { tipo: 'guia' | 'saida' | 'lembranca' | 'passeio' | 'passeio-guiado' | 'pordentro'; objeto: ObjetoDoEscritorio };
 
 /** O bloco `segredo` da época tem um contador por fase; o objeto com falas próprias tem o seu. */
 const CHAVE_DO_SEGREDO = (fase: number, proprio: string | null) => `hello:escritorio:segredo:${fase}${proprio ? `:${proprio}` : ''}`;
@@ -70,11 +71,13 @@ function digitando(alvo: EventTarget | null): boolean {
  * viagem e os atalhos. Lê o jogo e a mesa que a página já tem; abre os canais e as telas que já existem. Nada aqui
  * decide tarefa, etapa, pista nem ponto.
  */
-export default function Escritorio({ conteudo, fase, jogo, mesa, arquivo, logado, destinoDaPorta, ativo = true, aoIrAoCodigo, aoAtravessar, aoAbrirPasseio }: PropsDoEscritorio) {
+export default function Escritorio({ conteudo, fase, jogo, mesa, arquivo, logado, destinoDaPorta, ativo = true, aoIrAoCodigo, aoAtravessar }: PropsDoEscritorio) {
     const reduzir = useReduzirMovimento();
     const celular = useCelular();
     const pacote = usePacoteDoEscritorio(conteudo.ano);
     const esc = useEscritorio(conteudo, reduzir);
+    // Os objetos abertos vão ao servidor em lote (cosmético): só ids que ele aceita, sem bloquear nada.
+    const marcar = useMarcosDoEscritorio(conteudo.fase, conteudo.marcaveis);
 
     const feitas = fase.tarefas.filter((t) => jogo.progressoDe(t.id).concluida).length;
     const total = fase.tarefas.length;
@@ -83,8 +86,8 @@ export default function Escritorio({ conteudo, fase, jogo, mesa, arquivo, logado
     const liberada = portaLiberada(ctx);
     const ctxRef = useRef(ctx);
     ctxRef.current = ctx;
-    const propsRef = useRef({ jogo, mesa, aoIrAoCodigo, aoAtravessar, aoAbrirPasseio, logado });
-    propsRef.current = { jogo, mesa, aoIrAoCodigo, aoAtravessar, aoAbrirPasseio, logado };
+    const propsRef = useRef({ jogo, mesa, aoIrAoCodigo, aoAtravessar, logado });
+    propsRef.current = { jogo, mesa, aoIrAoCodigo, aoAtravessar, logado };
 
     const visiveis = objetosVisiveis(ctx);
     const ordenados = useMemo(() => ordenarPorProximidade(visiveis, esc.grafo, esc.destino ?? esc.no), [visiveis, esc.grafo, esc.destino, esc.no]);
@@ -139,6 +142,7 @@ export default function Escritorio({ conteudo, fase, jogo, mesa, arquivo, logado
         (o: ObjetoDoEscritorio) => {
             const c = ctxRef.current;
             const p = propsRef.current;
+            marcar(o.id);
             switch (o.tipo) {
                 case 'editor':
                     p.aoIrAoCodigo();
@@ -191,7 +195,7 @@ export default function Escritorio({ conteudo, fase, jogo, mesa, arquivo, logado
                     return;
             }
         },
-        [abrirCanal, falar],
+        [abrirCanal, falar, marcar],
     );
 
     const ativar = useCallback(
@@ -395,10 +399,22 @@ export default function Escritorio({ conteudo, fase, jogo, mesa, arquivo, logado
                         <button type="button" className="esc-botao esc-botao-sec" onClick={fecharJanela}>
                             Agora não
                         </button>
-                        <button type="button" className="esc-botao" onClick={() => aoAbrirPasseio(jogo.tarefa.id)}>
+                        <button type="button" className="esc-botao" onClick={() => setJanela({ tipo: 'passeio-guiado', objeto: janela.objeto })}>
                             Abrir o Passeio
                         </button>
                     </div>
+                </Janela>
+            )}
+            {janela?.tipo === 'passeio-guiado' && (
+                <Janela titulo="O Hello lê o programa com você" rotulo="Passeio" onFechar={fecharJanela} classe="esc-janela-passeio">
+                    <PasseioGuiado
+                        tarefa={jogo.tarefa.id}
+                        aoFechar={fecharJanela}
+                        aoTentar={() => {
+                            setJanela(null);
+                            aoIrAoCodigo();
+                        }}
+                    />
                 </Janela>
             )}
             {janela?.tipo === 'pordentro' && (

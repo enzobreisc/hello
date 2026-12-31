@@ -1,6 +1,7 @@
 <?php
 
 use App\Escritorio\CarregadorDeEscritorio;
+use App\Escritorio\Catalogo;
 
 /**
  * O contrato de docs/escritorios/<ano>.json, conferido contra os arquivos reais do jogo: as mensagens da mesa
@@ -149,4 +150,31 @@ it('os textos de cena de 1985 não trazem dica de solução nem instrução ao j
 
     // Registradores e instruções do Assembly nunca aparecem na fala de um NPC: a dica de verdade é o botão de pistas.
     expect($textos)->not->toMatch('/\b(MOV|ADD|SUB|INC|DEC|JMP|PUSH|POP|CMP|LOOP|INT)\b|\b[ABCD]X\b/');
+});
+
+it('todo escritório tem o objeto do Hello (Passeio) uma vez só, e as seis tarefas da trilha têm roteiro em docs/passeio', function () {
+    foreach (arquivosDeEscritorio() as $arquivo) {
+        $d = json_decode((string) file_get_contents($arquivo), true);
+        $hellos = array_values(array_filter($d['objetos'], fn ($o) => $o['tipo'] === 'passeio'));
+        expect($hellos)->toHaveCount(1, basename($arquivo));
+        expect($hellos[0]['id'])->toBe('obj-passeio');
+    }
+    foreach (config('hello.passeio.trilha') as $id) {
+        expect(is_file(base_path("docs/passeio/{$id}.json")))->toBeTrue($id);
+    }
+});
+
+it('os ids que o cliente pode marcar (prop marcaveis) são os do servidor, e só a lembrança e o por dentro ficam de fora', function () {
+    foreach (arquivosDeEscritorio() as $arquivo) {
+        $d = json_decode((string) file_get_contents($arquivo), true);
+        $aceitos = Catalogo::de((int) $d['fase']);
+        foreach ($d['objetos'] as $o) {
+            $id = preg_replace('/^obj-/', '', $o['id']);
+            if (in_array($o['tipo'], ['lembranca', 'pordentro'], true)) {
+                expect($aceitos)->not->toContain($id);
+            } else {
+                expect($aceitos)->toContain($id);
+            }
+        }
+    }
 });

@@ -15,6 +15,22 @@ import asm1 from '../../../docs/mensagens/asm-1.json';
 import asm5 from '../../../docs/mensagens/asm-5.json';
 
 const conteudo = { ...conteudoJson, passeio_tarefas: ['asm-1', 'c-1'] } as unknown as EscritorioDoServidor;
+const respostaDoPasseio = {
+    passeio: {
+        id: 'asm-1',
+        titulo: 'Somar as vendas',
+        em_uma_frase: 'O programa soma e mostra.',
+        codigo: 'MOV AX, 1\nADD AX, 41',
+        blocos: [
+            { linhas: [1, 1], titulo: 'Primeiro bloco', explica: 'Guarda o um.' },
+            { linhas: [2, 2], titulo: 'Segundo bloco', explica: 'Soma 41.' },
+        ],
+        executar: { saida: 'TOTAL 42', o_que_mudou: 'O total aparece na tela.' },
+        glossario: [],
+    },
+    posicao: { n: 1, total: 6 },
+    concluido: false,
+};
 const doRemetente = (l: unknown) => (l as MensagemDeTarefa[]).filter((m) => m.de.id !== 'voce');
 
 const tarefas = [1, 2, 3, 4, 5].map((n) => ({ id: `asm-${n}`, nome: `Tarefa ${n}` })) as unknown as TarefaDoJogo[];
@@ -48,7 +64,6 @@ function props(extra: Partial<PropsDoEscritorio> = {}): PropsDoEscritorio {
         destinoDaPorta: '1989',
         aoIrAoCodigo: vi.fn(),
         aoAtravessar: vi.fn(),
-        aoAbrirPasseio: vi.fn(),
         ...extra,
     };
 }
@@ -309,16 +324,62 @@ describe('impressora, guia e Passeio', () => {
         expect(screen.queryByLabelText('Saída da última execução')).toBeNull();
     });
 
-    it('o objeto de Passeio mostra o aviso "0 ponto" antes de abrir, e só abre se o jogador confirmar', async () => {
+    it('o objeto de Passeio mostra o aviso "0 ponto" antes e só pede o conteúdo se o jogador confirmar', async () => {
         const user = userEvent.setup();
-        const p = props();
-        await montar(p);
+        const busca = vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response(JSON.stringify(respostaDoPasseio), { status: 200, headers: { 'Content-Type': 'application/json' } }));
+        await montar();
         await user.click(objeto('obj-passeio'));
         const janela = await screen.findByRole('dialog', { name: /Quer ver este programa pronto/ });
         expect(janela).toHaveTextContent('0 ponto, fora do ranking');
-        expect(p.aoAbrirPasseio).not.toHaveBeenCalled();
+        expect(busca).not.toHaveBeenCalled();
         await user.click(within(janela).getByRole('button', { name: 'Abrir o Passeio' }));
-        expect(p.aoAbrirPasseio).toHaveBeenCalledWith('asm-1');
+        expect(await screen.findByRole('dialog', { name: /O Hello lê o programa com você/ })).toHaveTextContent('Só leitura · 0 ponto · fora do ranking');
+        expect(busca).toHaveBeenCalledWith('/passeio/asm-1', expect.objectContaining({ headers: expect.objectContaining({ Accept: 'application/json' }) }));
+        expect(router.visit).not.toHaveBeenCalled();
+    });
+
+    it('o Passeio guiado anda bloco a bloco, executa, guarda a leitura e volta à cena sem sair da página', async () => {
+        const user = userEvent.setup();
+        const busca = vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response(JSON.stringify(respostaDoPasseio), { status: 200, headers: { 'Content-Type': 'application/json' } }));
+        await montar();
+        await user.click(objeto('obj-passeio'));
+        await user.click(await screen.findByRole('button', { name: 'Abrir o Passeio' }));
+        const guiado = await screen.findByRole('dialog', { name: /O Hello lê o programa com você/ });
+        const g = within(guiado);
+        expect(await g.findByText('Primeiro bloco')).toBeInTheDocument();
+        expect(g.getByRole('button', { name: 'Bloco anterior' })).toBeDisabled();
+        await user.click(g.getByRole('button', { name: 'Próximo bloco' }));
+        expect(g.getByText('Segundo bloco')).toBeInTheDocument();
+        await user.click(g.getByRole('button', { name: 'Executar' }));
+        expect(await g.findByLabelText('Saída')).toHaveTextContent('TOTAL 42');
+        expect(guiado).toHaveTextContent('O total aparece na tela.');
+        const post = busca.mock.calls.find(([u]) => u === '/passeio/asm-1/concluir');
+        expect(post?.[1]).toMatchObject({ method: 'POST' });
+        await user.click(g.getByRole('button', { name: 'Voltar ao escritório' }));
+        expect(screen.queryByRole('dialog')).toBeNull();
+        expect(router.visit).not.toHaveBeenCalled();
+    });
+
+    it('o texto do Passeio entra como texto, nunca como marcação', async () => {
+        const user = userEvent.setup();
+        const perigoso = { ...respostaDoPasseio, passeio: { ...respostaDoPasseio.passeio, titulo: '<img src=x onerror=alert(1)>', blocos: [{ linhas: [1, 1], titulo: '<b>negrito</b>', explica: '<script>x</script>' }] } };
+        vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response(JSON.stringify(perigoso), { status: 200, headers: { 'Content-Type': 'application/json' } }));
+        await montar();
+        await user.click(objeto('obj-passeio'));
+        await user.click(await screen.findByRole('button', { name: 'Abrir o Passeio' }));
+        expect(await screen.findByText('<b>negrito</b>')).toBeInTheDocument();
+        expect(document.querySelector('.esc-janela img, .esc-janela script, .esc-passeio-balao b b')).toBeNull();
+    });
+
+    it('se o Passeio falha, o jogador volta ao escritório sem erro solto', async () => {
+        const user = userEvent.setup();
+        vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response('{}', { status: 404 }));
+        await montar();
+        await user.click(objeto('obj-passeio'));
+        await user.click(await screen.findByRole('button', { name: 'Abrir o Passeio' }));
+        expect(await screen.findByRole('alert')).toHaveTextContent('não achou o programa');
+        await user.click(screen.getByRole('button', { name: 'Voltar ao escritório' }));
+        expect(screen.queryByRole('dialog')).toBeNull();
     });
 
     it('"Agora não" e Esc fecham o aviso do Passeio sem abrir nada', async () => {
@@ -331,7 +392,6 @@ describe('impressora, guia e Passeio', () => {
         await user.click(objeto('obj-passeio'));
         await user.keyboard('{Escape}');
         expect(screen.queryByRole('dialog')).toBeNull();
-        expect(p.aoAbrirPasseio).not.toHaveBeenCalled();
     });
 
     it('o Hello só se oferece nas tarefas que têm Passeio', async () => {
@@ -550,5 +610,59 @@ describe('movimento', () => {
         expect(router.visit).toHaveBeenCalledWith('/status');
         await user.click(within(janela).getByRole('button', { name: 'Ver a folha de segurança' }));
         expect(router.visit).toHaveBeenCalledWith('/spec');
+    });
+});
+
+describe('os marcos (cosméticos) vão ao servidor sem travar a cena', () => {
+    const comMarcaveis = { ...conteudo, marcaveis: ['xt', 'telefone', 'passeio'] } as EscritorioDoServidor;
+    const resposta = () => new Response(JSON.stringify({ conquistas_novas: [{ codigo: 'primeiro', titulo: 'Primeiro passo' }] }), { status: 200, headers: { 'Content-Type': 'application/json' } });
+    const chamadasDeMarcos = (busca: { mock: { calls: unknown[][] } }) => busca.mock.calls.filter(([u]) => String(u) === '/escritorio/1/marcos');
+
+    it('abrir um objeto manda o id do servidor, e a conquista que ele concede vira aviso', async () => {
+        const user = userEvent.setup();
+        const busca = vi.spyOn(globalThis, 'fetch').mockImplementation(async () => resposta());
+        const avisos: unknown[] = [];
+        const ouvir = (e: Event) => avisos.push((e as CustomEvent).detail);
+        window.addEventListener('hello:conquistas', ouvir);
+        await montar(props({ conteudo: comMarcaveis }));
+        await user.click(objeto('obj-telefone'));
+        await waitFor(() => expect(chamadasDeMarcos(busca)).toHaveLength(1));
+        const [, init] = chamadasDeMarcos(busca)[0] as [string, RequestInit];
+        expect(JSON.parse(String(init.body))).toEqual({ objetos: ['telefone'] });
+        expect(init.method).toBe('POST');
+        await waitFor(() => expect(avisos).toEqual([[{ codigo: 'primeiro', titulo: 'Primeiro passo' }]]));
+        window.removeEventListener('hello:conquistas', ouvir);
+    });
+
+    it('objeto fora da lista do servidor (a mesa de lembranças, por exemplo) não é mandado', async () => {
+        const user = userEvent.setup();
+        const busca = vi.spyOn(globalThis, 'fetch').mockImplementation(async () => resposta());
+        await montar(props({ conteudo: { ...comMarcaveis, marcaveis: ['xt'] } as EscritorioDoServidor }));
+        await user.click(objeto('obj-telefone'));
+        await new Promise((r) => setTimeout(r, 30));
+        expect(chamadasDeMarcos(busca)).toHaveLength(0);
+    });
+
+    it('ao sair da fase o que ficou na fila vai com keepalive', async () => {
+        const user = userEvent.setup();
+        const busca = vi.spyOn(globalThis, 'fetch').mockImplementation(async () => resposta());
+        const { unmount } = await montar(props({ conteudo: comMarcaveis }));
+        await user.click(objeto('obj-telefone'));
+        await waitFor(() => expect(chamadasDeMarcos(busca)).toHaveLength(1));
+        await user.click(objeto('obj-xt'));
+        unmount();
+        const chamadas = chamadasDeMarcos(busca);
+        expect(chamadas).toHaveLength(2);
+        expect((chamadas[1][1] as RequestInit).keepalive).toBe(true);
+        expect(JSON.parse(String((chamadas[1][1] as RequestInit).body))).toEqual({ objetos: ['xt'] });
+    });
+
+    it('rede caída não quebra a cena nem mostra erro', async () => {
+        const user = userEvent.setup();
+        vi.spyOn(globalThis, 'fetch').mockRejectedValue(new Error('sem rede'));
+        await montar(props({ conteudo: comMarcaveis }));
+        await user.click(objeto('obj-xt'));
+        await new Promise((r) => setTimeout(r, 30));
+        expect(screen.queryByRole('alert')).toBeNull();
     });
 });

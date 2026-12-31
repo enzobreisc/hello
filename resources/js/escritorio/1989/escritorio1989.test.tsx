@@ -50,7 +50,7 @@ function props(extra: Partial<PropsDoEscritorio> = {}): PropsDoEscritorio {
         destinoDaPorta: '2000',
         aoIrAoCodigo: vi.fn(),
         aoAtravessar: vi.fn(),
-        aoAbrirPasseio: vi.fn(),
+       
         ...extra,
     };
 }

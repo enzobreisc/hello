@@ -701,3 +701,96 @@
         transition: none;
     }
 }
+
+/* ---------- o Passeio guiado dentro da cena (E11): o Hello lê o programa pronto, bloco a bloco */
+.esc-janela-passeio {
+    width: min(820px, 100%);
+}
+
+.esc-passeio-selo {
+    display: inline-block;
+    padding: 4px 10px;
+    border: 3px solid var(--esc-tinta);
+    border-radius: 999px;
+    background: var(--esc-ambar);
+    font: 700 12px var(--hello-fonte-mono, 'IBM Plex Mono', monospace);
+}
+
+.esc-passeio-titulo {
+    margin: 0 0 4px;
+    font: 700 18px var(--hello-fonte-ui, 'Space Grotesk', system-ui, sans-serif);
+}
+
+.esc-passeio-codigo {
+    max-height: 200px;
+    margin: 0 0 12px;
+    padding: 8px 0;
+    border: 3px solid var(--esc-tinta);
+    border-radius: 10px;
+    background: #14171d;
+    color: #e9edf3;
+    font: 500 13px/1.5 var(--hello-fonte-mono, 'IBM Plex Mono', monospace);
+    overflow: auto;
+}
+
+.esc-passeio-linha {
+    display: block;
+    padding: 0 12px 0 0;
+    white-space: pre;
+}
+
+.esc-passeio-linha[data-atual='sim'] {
+    background: #3a3320;
+    box-shadow: inset 4px 0 0 var(--esc-ambar);
+}
+
+.esc-passeio-num {
+    display: inline-block;
+    width: 3ch;
+    margin-right: 12px;
+    text-align: right;
+    opacity: 0.55;
+}
+
+.esc-passeio-balao {
+    position: relative;
+    margin: 0 0 12px 14px;
+    padding: 10px 14px;
+    border: 3px solid var(--esc-tinta);
+    border-radius: 12px;
+    background: #fff;
+}
+
+.esc-passeio-balao small {
+    display: block;
+    font: 600 12px var(--hello-fonte-mono, 'IBM Plex Mono', monospace);
+}
+
+.esc-passeio-balao p {
+    margin: 4px 0 0;
+}
+
+.esc-passeio-resultado {
+    margin: 0 0 12px;
+    padding: 10px 12px;
+    border: 3px solid var(--esc-tinta);
+    border-radius: 10px;
+    background: #f4f9f1;
+}
+
+.esc-passeio-resultado pre {
+    margin: 0 0 8px;
+    white-space: pre-wrap;
+    font: 500 13px/1.5 var(--hello-fonte-mono, 'IBM Plex Mono', monospace);
+}
+
+@media (max-width: 520px) {
+    .esc-passeio-codigo {
+        max-height: 150px;
+        font-size: 12px;
+    }
+
+    .esc-janela-passeio .esc-janela-acoes .esc-botao {
+        flex: 1 1 100%;
+    }
+}

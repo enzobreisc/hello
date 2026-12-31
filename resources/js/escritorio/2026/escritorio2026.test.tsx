@@ -265,7 +265,7 @@ describe('o escritório de 2026 montado', () => {
         destinoDaPorta: 'o final',
         aoIrAoCodigo: vi.fn(),
         aoAtravessar: vi.fn(),
-        aoAbrirPasseio: vi.fn(),
+       
         ...extra,
     });
     const montar = async (p: PropsDoEscritorio) => {

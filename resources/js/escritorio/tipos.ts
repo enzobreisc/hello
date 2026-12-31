@@ -68,4 +68,6 @@ export interface EscritorioDoServidor {
     lembranca: { objeto: string; quem: string; formato: 'folha' | 'peca'; fala: string; frente: string; verso?: string };
     /** As tarefas que têm Passeio: o objeto do Hello só se oferece nelas. */
     passeio_tarefas: string[];
+    /** Os ids que o POST de marcos aceita nesta fase (sem o prefixo `obj-`). Sem eles, nada é marcado. */
+    marcaveis?: string[];
 }

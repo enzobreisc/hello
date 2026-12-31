@@ -442,3 +442,63 @@ describe('a ponte do Passeio para o Fácil', function () {
         $this->actingAs($jogador)->get($url)->assertOk()->assertInertia(fn ($p) => $p->where('sugerido', null));
     })->with([null, 'dificil', 'normal', '<script>alert(1)</script>', '../../etc']);
 });
+
+describe('o Passeio dentro do escritório (JSON, E11)', function () {
+    beforeEach(fn () => config(['hello.escritorio' => true]));
+
+    it('devolve só o conteúdo de docs/passeio, marca a tarefa como vista e não grava nada do jogo', function () {
+        $jogador = Jogador::create();
+        $antes = gravadoDoJogoNoPasseio();
+
+        $r = $this->actingAs($jogador)->getJson('/passeio/asm-1')->assertOk();
+        $r->assertJsonPath('passeio.id', 'asm-1')->assertJsonPath('posicao', ['n' => 1, 'total' => 6])->assertJsonPath('concluido', false);
+        expect(array_keys($r->json()))->toBe(['passeio', 'posicao', 'concluido'])
+            ->and(array_keys($r->json('passeio')))->toEqualCanonicalizing(['id', 'titulo', 'em_uma_frase', 'codigo', 'blocos', 'executar', 'glossario']);
+
+        expect(PasseioVisto::where('jogador_id', $jogador->id)->where('tarefa', 'asm-1')->count())->toBe(1)
+            ->and(gravadoDoJogoNoPasseio())->toBe($antes)
+            ->and(PasseioConcluido::count())->toBe(0);
+    });
+
+    it('abrir o Passeio assim deixa a tarefa com_ajuda (0 ponto, fora do ranking), igual à página', function () {
+        $jogador = Jogador::create();
+        expect(SolucaoVista::tarefaComAjuda($jogador->id, 'asm-1'))->toBeFalse();
+        $this->actingAs($jogador)->getJson('/passeio/asm-1')->assertOk();
+        expect(SolucaoVista::tarefaComAjuda($jogador->id, 'asm-1'))->toBeTrue()
+            ->and(SolucaoVista::count())->toBe(0);
+    });
+
+    it('abrir de novo não duplica a marca', function () {
+        $jogador = Jogador::create();
+        $this->actingAs($jogador)->getJson('/passeio/asm-1')->assertOk();
+        $this->actingAs($jogador)->getJson('/passeio/asm-1')->assertOk();
+        expect(PasseioVisto::count())->toBe(1);
+    });
+
+    it('tarefa fora da trilha, id estranho e visitante sem sessão não leem nada nem gravam', function () {
+        $jogador = Jogador::create();
+        $this->actingAs($jogador)->getJson('/passeio/asm-2')->assertNotFound();
+        $this->actingAs($jogador)->getJson('/passeio/nao-existe-99')->assertNotFound();
+        expect(PasseioVisto::count())->toBe(0);
+    });
+
+    it('sem sessão o JSON é 401 e nada é gravado', function () {
+        $this->getJson('/passeio/asm-1')->assertUnauthorized();
+        expect(PasseioVisto::count())->toBe(0);
+    });
+
+    it('com o escritório desligado a v1 não muda: o JSON não existe e a página segue igual', function () {
+        config(['hello.escritorio' => false]);
+        $jogador = Jogador::create();
+        $this->actingAs($jogador)->getJson('/passeio/asm-1')->assertNotFound();
+        expect(PasseioVisto::count())->toBe(0);
+        $this->actingAs($jogador)->get('/passeio/asm-1')->assertOk()->assertInertia(fn ($p) => $p->component('Passeio'));
+    });
+
+    it('concluir pelo escritório grava só a leitura', function () {
+        $jogador = Jogador::create();
+        $antes = gravadoDoJogoNoPasseio();
+        $this->actingAs($jogador)->postJson('/passeio/asm-1/concluir')->assertOk();
+        expect(PasseioConcluido::count())->toBe(1)->and(gravadoDoJogoNoPasseio())->toBe($antes);
+    });
+});

@@ -144,7 +144,6 @@ function FaseJogavel({ fase, progresso, proxima, Tela, logado, dificuldade, mesa
                                 ativo={noEscritorio}
                                 aoIrAoCodigo={() => escolher('editor')}
                                 aoAtravessar={() => router.visit(proxima)}
-                                aoAbrirPasseio={(tarefa) => router.visit(`/passeio/${tarefa}`)}
                             />
                         </Suspense>
                     </div>
