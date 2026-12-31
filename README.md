@@ -82,7 +82,7 @@ What is real and what is staged:
 | `/spec` and `/status` show the real table and real counts. The office block of `/status` hides a phase until 5 different players have visited it. | The scenes are drawings, and the objects are props that point to real screens. |
 | The keepsakes are derived from progress: the phase is closed, so the keepsake exists. | The sounds are synthesized, not recordings of the period. |
 
-**Known gap before turning the flag on:** the server side of visits and achievements is done and tested (`POST /escritorio/{fase}/marcos`), but the browser does not send visits yet. Until it does, no achievement is granted and the office numbers in `/status` stay empty. This is on the launch checklist.
+The browser sends visits to objects in batches (at most one request every 20 s and one when leaving the phase) to `POST /escritorio/{fase}/marcos`; that is what grants achievements and fills the office numbers in `/status`.
 
 ## Screenshots
 
