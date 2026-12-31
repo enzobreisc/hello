@@ -9,6 +9,7 @@ import { vizinhoNaDirecao } from '../motor/teclado';
 import { carregarEscritorio, temEscritorio } from '../registro';
 import type { EscritorioDoServidor } from '../tipos';
 import { Cenario2000, cenarioDe, Dev2000 } from './Arte2000';
+import { nomeNoCracha, tamanhoDoNomeNoCracha } from './cracha';
 import { Cenario1985, Dev1985 } from '../1985/Arte1985';
 import conteudoJson from '../../../../docs/escritorios/2000.json';
 import php3 from '../../../../docs/mensagens/php-3.json';
@@ -72,6 +73,9 @@ describe('o registro e o pacote de 2000', () => {
         expect(pacote.epocaDoCenario(5, false)).toBe('mar');
         expect(pacote.epocaDoCenario(5, true)).toBe('dez');
         expect(cenarioDe(3)).toBe('mar');
+        // O dev só levanta da cadeira quando a porta abre (a tela aprovada desktop-porta.html).
+        expect(pacote.varianteDoDev?.(5, false)).toBe('sentado');
+        expect(pacote.varianteDoDev?.(5, true)).toBe('de-pe');
     });
 });
 
@@ -79,8 +83,8 @@ describe('a arte de 2000', () => {
     const desenhar = (e: 'jan' | 'mar' | 'dez', feitas = 2) =>
         render(
             <svg>
-                <Cenario2000 epoca={e} feitas={feitas} />
-                <Dev2000 />
+                <Cenario2000 epoca={e} feitas={feitas} jogador="Ana" />
+                <Dev2000 variante={e === 'dez' ? 'de-pe' : undefined} />
             </svg>,
         );
 
@@ -132,6 +136,45 @@ describe('a arte de 2000', () => {
         expect(container.textContent).not.toContain('TRANCADA');
     });
 
+    it('o crachá escreve o nome do jogador errado de propósito, e o nome nunca vira marcação', () => {
+        expect(nomeNoCracha('Ana')).toBe('ANNA');
+        expect(nomeNoCracha('  beto silva ')).toBe('BETTO');
+        expect(nomeNoCracha('Léa')).toBe('LÉAA');
+        expect(nomeNoCracha('')).toBe('DEVV');
+        expect(nomeNoCracha(undefined)).toBe('DEVV');
+        expect(nomeNoCracha('Maximiliano')).toHaveLength(10);
+        expect(tamanhoDoNomeNoCracha('ANNA')).toBe(17);
+        expect(tamanhoDoNomeNoCracha('MAXIMILIANO')).toBeLessThan(17);
+
+        const hostil = '<img src=x onerror=alert(1)>';
+        expect(nomeNoCracha(hostil)).toMatch(/^[\p{L}]+$/u);
+        const { container } = render(
+            <svg>
+                <Cenario2000 epoca="dez" feitas={5} jogador={hostil} />
+            </svg>,
+        );
+        expect(container.querySelector('img, script, [onerror]')).toBeNull();
+        expect(container.textContent).not.toContain('<');
+        expect(container.textContent).toContain(nomeNoCracha(hostil));
+    });
+
+    it('com a porta aberta o dev está de pé e a cadeira da mesa fica vazia; antes, ele está sentado e sem a cadeira vazia', () => {
+        const pernas = (c: HTMLElement) => c.querySelectorAll('rect[width="78"][height="130"]').length;
+        const cadeiraVazia = (c: HTMLElement) => c.querySelector('rect[x="906"][y="690"][width="68"][height="96"]');
+        const sentado = render(
+            <svg>
+                <Cenario2000 epoca="mar" feitas={4} />
+                <Dev2000 variante="sentado" />
+            </svg>,
+        );
+        expect(pernas(sentado.container)).toBe(0);
+        expect(cadeiraVazia(sentado.container)).toBeNull();
+        sentado.unmount();
+        const dePe = desenhar('dez', 5);
+        expect(pernas(dePe.container)).toBe(2);
+        expect(cadeiraVazia(dePe.container)).not.toBeNull();
+    });
+
     it('janeiro é março com o cronograma menos pintado: não tem crachá, nem endereço, nem a porta aberta', () => {
         const larguraDaBarra = (container: HTMLElement) => Number(container.querySelector('path[d^="M70 132h"], rect[x="70"][y="132"]')?.getAttribute('d')?.match(/^M70 132h(\d+)/)?.[1] ?? container.querySelector('rect[x="70"][y="132"]')?.getAttribute('width'));
         const mar = desenhar('mar', 0);
@@ -169,6 +212,19 @@ describe('a arte de 2000', () => {
 });
 
 describe('o escritório de 2000 ligado às mensagens da fase de PHP', () => {
+    it('com a porta aberta o crachá leva o nome do jogador e o dev está de pé, ao lado da cadeira vazia', async () => {
+        const fechamento = conteudo.porta.fechamento;
+        await montar(props({ jogo: jogoDe(5), mesa: mesaDe({ daTarefa: [], lidas: new Set([fechamento]), nome: 'Ana' }) }));
+        const arte = document.querySelector('svg.esc-arte')!;
+        expect(arte.textContent).toContain('ANNA');
+        expect(arte.querySelectorAll('.esc-dev rect[width="78"][height="130"]')).toHaveLength(2);
+        expect(arte.querySelector('rect[x="906"][y="690"][width="68"][height="96"]')).not.toBeNull();
+        cleanup();
+
+        await montar(props({ jogo: jogoDe(2) }));
+        expect(document.querySelectorAll('svg.esc-arte .esc-dev rect[width="78"][height="130"]')).toHaveLength(0);
+    });
+
     it('mostra os 14 pontos (o crachá só com a porta aberta) e a lista tem os mesmos ids da cena', async () => {
         await montar();
         const ids = [...document.querySelectorAll('.esc-obj')].map((b) => b.getAttribute('data-objeto'));
@@ -214,16 +270,17 @@ describe('o escritório de 2000 ligado às mensagens da fase de PHP', () => {
         expect(marcado('obj-psiu')).toBe(false);
     });
 
-    it('Kelly e Tico abrem a conversa do primeiro canal deles no JSON (o Carteiro) quando há e-mail novo; sem novidade, falam o bordão', async () => {
+    it('Kelly e Tico abrem o Psiu (o `abre` do JSON, não o Carteiro, que vem primeiro) quando há mensagem nova; sem novidade, falam o bordão', async () => {
         const p = props();
         await montar(p);
-        // Comportamento conhecido do motor (objetoDoCanalDoNpc): vale o PRIMEIRO objeto de canal que lista o remetente, e o
-        // Carteiro vem antes do Psiu. Em php-3 o e-mail novo é o do Tico (etapa 2), e é ele que abre.
+        // Em php-3 a demanda é da Kelly no Psiu: ela e o Tico abrem essa conversa, e não o e-mail do Tico (php-3-e2).
         fireEvent.click(objeto('obj-kelly'));
-        expect(p.mesa.abrirMesa).toHaveBeenLastCalledWith('php-3-e2');
+        expect(p.mesa.abrirMesa).toHaveBeenLastCalledWith('php-3-demanda');
+        fireEvent.click(objeto('obj-tico'));
+        expect(p.mesa.abrirMesa).toHaveBeenLastCalledWith('php-3-demanda');
         cleanup();
 
-        const lidas = new Set(doRemetente(php3).filter((m) => m.canal === 'email').map((m) => m.id));
+        const lidas = new Set(doRemetente(php3).filter((m) => m.canal === 'mensageiro').map((m) => m.id));
         const q = props({ mesa: mesaDe({ lidas }) });
         await montar(q);
         fireEvent.click(objeto('obj-kelly'));
@@ -238,12 +295,14 @@ describe('o escritório de 2000 ligado às mensagens da fase de PHP', () => {
         expect(q.mesa.abrirMesa).toHaveBeenLastCalledWith('php-3-e3');
     });
 
-    it('o telefone, o fax e a pizza são segredos e falam as falas da casa; a conversa não abre', async () => {
+    it('o telefone, o fax e a pizza são segredos, cada um com as suas falas; a conversa não abre', async () => {
         const p = props();
         await montar(p);
         for (const id of ['obj-telefone', 'obj-fax', 'obj-pizza']) {
+            const proprias = conteudo.objetos.find((o) => o.id === id)!.falas!;
+            expect(proprias.length).toBeGreaterThanOrEqual(2);
             fireEvent.click(objeto(id));
-            await waitFor(() => expect(screen.getByRole('status')).not.toHaveTextContent(''));
+            await waitFor(() => expect(proprias).toContain(screen.getByRole('status').textContent));
         }
         expect(p.mesa.abrirMesa).not.toHaveBeenCalled();
     });

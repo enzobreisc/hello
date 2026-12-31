@@ -4,7 +4,7 @@ import type { MensagemDeTarefa } from '../../canais/tipos';
 import type { RespostaDaTentativa } from '../../tipos';
 import type { EscritorioDoServidor, ObjetoDoEscritorio } from '../tipos';
 import { construirGrafo } from './grafo';
-import { falaDoNpc, mensagemParaAbrir, mensagensDoObjeto, naoLidasDoObjeto, objetoDoCanalDoNpc, objetosVisiveis, ordenarPorProximidade, portaLiberada, resultadoDaTentativa, saidaDaTentativa } from './estado';
+import { falaDoNpc, falasDoSegredo, mensagemParaAbrir, mensagensDoObjeto, naoLidasDoObjeto, nomeDeQuemEntrega, objetoDoCanalDoNpc, objetosVisiveis, ordenarPorProximidade, portaLiberada, resultadoDaTentativa, saidaDaTentativa, textoDoCalendario } from './estado';
 import type { ContextoDoEscritorio } from './estado';
 import conteudoJson from '../../../../docs/escritorios/1985.json';
 import asm1 from '../../../../docs/mensagens/asm-1.json';
@@ -47,6 +47,49 @@ describe('objetos e mensagens', () => {
         expect(objetoDoCanalDoNpc(conteudo, naldo)?.id).toBe('obj-mural');
         expect(objetoDoCanalDoNpc(conteudo, { ...naldo, remetente: null })).toBeNull();
     });
+
+    it('o NPC ligado a um objeto no JSON (`abre`) abre esse, e não o primeiro canal dele', () => {
+        const c = structuredClone(conteudo);
+        // O Naldo escreve só no mural; o telefone ganha o remetente dele para haver dois canais.
+        c.objetos.find((o) => o.id === 'obj-telefone')!.de!.push('naldo');
+        const naldo = c.npcs.find((n) => n.id === 'naldo')!;
+        expect(objetoDoCanalDoNpc(c, naldo)?.id).toBe('obj-telefone');
+        expect(objetoDoCanalDoNpc(c, { ...naldo, abre: 'obj-mural' })?.id).toBe('obj-mural');
+        // `abre` que não existe, que não é canal ou onde o remetente não escreve: volta ao primeiro canal.
+        expect(objetoDoCanalDoNpc(c, { ...naldo, abre: 'obj-fantasma' })?.id).toBe('obj-telefone');
+        expect(objetoDoCanalDoNpc(c, { ...naldo, abre: 'obj-xt' })?.id).toBe('obj-telefone');
+        expect(objetoDoCanalDoNpc(c, { ...naldo, abre: 'obj-bandeja' })?.id).toBe('obj-telefone');
+    });
+});
+
+describe('texto de cada época, vindo do JSON', () => {
+    it('o calendário usa o texto da época; o de 1985 é exatamente o de sempre', () => {
+        expect(textoDoCalendario(conteudo, 2, 5)).toBe('2 de 5 tarefas feitas. Faltam 3.');
+        expect(textoDoCalendario(conteudo, 5, 5)).toBe('5 de 5 folhas viradas. A fase está fechada.');
+        const outro = { ...conteudo, calendario: { andamento: '{faltam} para o fim ({feitas}/{total}).', fechada: 'Fechou: {feitas}.' } };
+        expect(textoDoCalendario(outro, 1, 5)).toBe('4 para o fim (1/5).');
+        expect(textoDoCalendario(outro, 5, 5)).toBe('Fechou: 5.');
+    });
+
+    it('sem o bloco `calendario` o texto é neutro (nunca "folhas viradas")', () => {
+        const { calendario: _fora, ...sem } = conteudo;
+        void _fora;
+        expect(textoDoCalendario(sem as EscritorioDoServidor, 5, 5)).toBe('5 de 5 tarefas feitas. A fase está fechada.');
+        expect(textoDoCalendario(sem as EscritorioDoServidor, 0, 5)).toBe('0 de 5 tarefas feitas. Faltam 5.');
+    });
+
+    it('o segredo usa as falas do objeto e, sem elas, as do bloco da época', () => {
+        const balde = conteudo.objetos.find((o) => o.id === 'obj-balde')!;
+        expect(falasDoSegredo(conteudo, balde)).toBe(conteudo.segredo.falas);
+        expect(falasDoSegredo(conteudo, { ...balde, falas: ['a', 'b'] })).toEqual(['a', 'b']);
+        expect(falasDoSegredo(conteudo, { ...balde, falas: [] })).toBe(conteudo.segredo.falas);
+    });
+
+    it('quem entrega a lembrança é o NPC que o JSON indica', () => {
+        expect(nomeDeQuemEntrega(conteudo)).toBe('Dalva');
+        expect(nomeDeQuemEntrega({ ...conteudo, lembranca: { ...conteudo.lembranca, quem: 'naldo' } })).toBe('Naldo');
+        expect(nomeDeQuemEntrega({ ...conteudo, lembranca: { ...conteudo.lembranca, quem: 'fantasma' } })).toBeNull();
+    });
 });
 
 describe('o que existe agora', () => {
@@ -59,6 +102,19 @@ describe('o que existe agora', () => {
         expect(ids(aberta)).toContain('obj-folha');
         expect(ids(aberta)).toHaveLength(14);
         expect(ids(ctx())).toHaveLength(13);
+    });
+
+    it('o NPC que sai ao fechar some da cena e da lista com a porta aberta, e só então', () => {
+        const c = structuredClone(conteudo);
+        c.npcs.find((n) => n.id === 'dalva')!.sai_ao_fechar = true;
+        const ids = (x: ContextoDoEscritorio) => objetosVisiveis(x).map((o) => o.id);
+        expect(ids(ctx({ conteudo: c }))).toContain('obj-dalva');
+        expect(ids(ctx({ conteudo: c, feitas: 5, fechamentoLido: false }))).toContain('obj-dalva');
+        const aberta = ids(ctx({ conteudo: c, feitas: 5, fechamentoLido: true }));
+        expect(aberta).not.toContain('obj-dalva');
+        expect(aberta).toContain('obj-naldo');
+        // Sem a marca no JSON, ninguém sai (1985 não muda).
+        expect(ids(ctx({ feitas: 5, fechamentoLido: true }))).toContain('obj-dalva');
     });
 
     it('a porta abre com as cinco tarefas feitas E o fechamento lido', () => {

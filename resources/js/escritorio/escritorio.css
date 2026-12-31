@@ -595,6 +595,14 @@
     font-size: 20px;
 }
 
+.esc-peca {
+    transform: none;
+}
+
+.esc-peca .esc-folha-lado {
+    font-style: normal;
+}
+
 .esc-folha-fala {
     font-style: italic;
 }

@@ -254,19 +254,24 @@ describe('canais de 1989', () => {
 });
 
 describe('NPCs de 1989', () => {
-    it('Vânia e Beto abrem a conversa da BBS enquanto há mensagem não lida, e falam o bordão quando não há', async () => {
+    it('a Vânia abre o mural de bilhetes (o `abre` do JSON, e não a BBS que vem primeiro) e o Beto abre a BBS; sem mensagem nova, falam o bordão', async () => {
         const p = props();
         await montar(p);
         fireEvent.click(objeto('obj-vania'));
-        expect(p.mesa.abrirMesa).toHaveBeenCalledWith('c-3-e3');
+        expect(p.mesa.abrirMesa).toHaveBeenLastCalledWith('c-3-e1');
         cleanup();
 
-        // A BBS é um objeto só para os dois (um objeto por canal e por remetente, mas aqui o canal é o mesmo): enquanto a
-        // Vânia tem mensagem não lida nela, os dois abrem a mesma conversa. Lida, o Beto volta a falar o bordão.
-        const q = props({ mesa: mesaDe({ lidas: new Set(['c-3-e3']) }) });
+        // O Beto só escreve na BBS: enquanto há mensagem não lida nela, abre a BBS. Lida, volta ao bordão.
+        const q = props();
         await montar(q);
         fireEvent.click(objeto('obj-beto'));
-        expect(q.mesa.abrirMesa).not.toHaveBeenCalled();
+        expect(q.mesa.abrirMesa).toHaveBeenLastCalledWith('c-3-e3');
+        cleanup();
+
+        const r = props({ mesa: mesaDe({ lidas: new Set(['c-3-e3']) }) });
+        await montar(r);
+        fireEvent.click(objeto('obj-beto'));
+        expect(r.mesa.abrirMesa).not.toHaveBeenCalled();
         expect(screen.getByRole('status')).toHaveTextContent(/Em Pascal isso já saía certo/);
     });
 

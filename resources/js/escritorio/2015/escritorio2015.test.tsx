@@ -265,10 +265,10 @@ describe('a cena de 2015 montada pelo motor', () => {
     it('o mapa e a máquina de café são segredos: um texto curto, sem abrir mesa', async () => {
         const p = props();
         await montar(p);
-        fireEvent.click(objeto('obj-mapa'));
-        expect(conteudo.segredo.falas).toContain(screen.getByRole('status').textContent);
-        fireEvent.click(objeto('obj-cafe'));
-        expect(conteudo.segredo.falas).toContain(screen.getByRole('status').textContent);
+        for (const id of ['obj-mapa', 'obj-cafe']) {
+            fireEvent.click(objeto(id));
+            expect(conteudo.objetos.find((o) => o.id === id)!.falas).toContain(screen.getByRole('status').textContent);
+        }
         expect(p.mesa.abrirMesa).not.toHaveBeenCalled();
     });
 

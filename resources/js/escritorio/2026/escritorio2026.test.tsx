@@ -319,6 +319,20 @@ describe('o escritório de 2026 montado', () => {
         expect(emBranco(3)).toBe(true);
     });
 
+    it('com a porta aberta a sala está vazia: os quatro NPCs saíram da cena e da lista, e antes disso estão lá', async () => {
+        await montar(props({ jogo: jogoDe(5), mesa: mesaDe(md5, []) }));
+        for (const id of ['obj-tania', 'obj-caio', 'obj-neide', 'obj-otavio']) expect(objeto(id)).not.toBeNull();
+        cleanup();
+        await montar(props({ jogo: jogoDe(5), mesa: mesaDe(md5, ['md-5-fim']) }));
+        for (const id of ['obj-tania', 'obj-caio', 'obj-neide', 'obj-otavio']) {
+            expect(objeto(id)).toBeNull();
+            expect(document.querySelector(`[data-lista="${id}"]`)).toBeNull();
+        }
+        // Os objetos continuam: o notebook, o chat e a porta.
+        expect(objeto('obj-notebook')).not.toBeNull();
+        expect(objeto('obj-porta')).not.toBeNull();
+    });
+
     it('a parede abre a janela com o texto do contrato', async () => {
         const user = userEvent.setup();
         await montar(props({ jogo: jogoDe(5), mesa: mesaDe(md5, ['md-5-fim']) }));

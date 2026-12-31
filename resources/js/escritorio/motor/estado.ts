@@ -40,20 +40,50 @@ export function mensagemParaAbrir(o: ObjetoDoEscritorio, mensagens: readonly Men
     return deles.find((m) => !lidas.has(m.id)) ?? deles[deles.length - 1] ?? null;
 }
 
-/** Os NPCs que escrevem no canal de um objeto abrem a conversa pelo objeto do canal. */
+/**
+ * Os NPCs que escrevem no canal de um objeto abrem a conversa pelo objeto do canal: o que o JSON liga a ele (`abre`)
+ * ou, sem isso, o primeiro canal em que o remetente escreve.
+ */
 export function objetoDoCanalDoNpc(conteudo: EscritorioDoServidor, npc: NpcDoEscritorio): ObjetoDoEscritorio | null {
     if (!npc.remetente) return null;
+    if (npc.abre) {
+        const ligado = conteudo.objetos.find((o) => o.id === npc.abre && o.tipo === 'canal' && o.de?.includes(npc.remetente!));
+        if (ligado) return ligado;
+    }
     return conteudo.objetos.find((o) => o.tipo === 'canal' && o.de?.includes(npc.remetente!)) ?? null;
+}
+
+/** As falas de um segredo: as do próprio objeto ou, sem elas, as do bloco `segredo` da época. */
+export function falasDoSegredo(conteudo: EscritorioDoServidor, o: ObjetoDoEscritorio): string[] {
+    return o.falas && o.falas.length > 0 ? o.falas : conteudo.segredo.falas;
+}
+
+const CALENDARIO_NEUTRO = { andamento: '{feitas} de {total} tarefas feitas. Faltam {faltam}.', fechada: '{feitas} de {total} tarefas feitas. A fase está fechada.' };
+
+/** O que o calendário diz: o texto da época (ou o neutro) com {feitas}, {total} e {faltam} no lugar. */
+export function textoDoCalendario(conteudo: EscritorioDoServidor, feitas: number, total: number): string {
+    const modelo = conteudo.calendario ?? CALENDARIO_NEUTRO;
+    return (feitas >= total ? modelo.fechada : modelo.andamento)
+        .replaceAll('{feitas}', String(feitas))
+        .replaceAll('{total}', String(total))
+        .replaceAll('{faltam}', String(Math.max(0, total - feitas)));
+}
+
+/** O nome de quem entrega a lembrança (o NPC que o JSON indica), ou null se o dado não bater. */
+export function nomeDeQuemEntrega(conteudo: EscritorioDoServidor): string | null {
+    return conteudo.npcs.find((n) => n.id === conteudo.lembranca.quem)?.nome ?? null;
 }
 
 export function portaLiberada(c: ContextoDoEscritorio): boolean {
     return c.feitas >= c.total && c.total > 0 && c.fechamentoLido;
 }
 
-/** Os objetos que existem agora: a folha só depois que a porta abre, e o Hello só nas tarefas que têm Passeio. */
+/** Os objetos que existem agora: a lembrança só depois que a porta abre, o Hello só nas tarefas que têm Passeio, e o NPC que já foi embora, nunca depois dela. */
 export function objetosVisiveis(c: ContextoDoEscritorio): ObjetoDoEscritorio[] {
     const liberada = portaLiberada(c);
+    const foram = new Set(c.conteudo.npcs.filter((n) => n.sai_ao_fechar).map((n) => n.objeto));
     return c.conteudo.objetos.filter((o) => {
+        if (liberada && foram.has(o.id)) return false;
         if (o.tipo === 'lembranca') return liberada;
         if (o.tipo === 'passeio') return c.conteudo.passeio_tarefas.includes(c.tarefaId);
         return true;

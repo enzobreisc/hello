@@ -8,6 +8,8 @@ export interface PacoteDoEscritorio extends PacoteDaCena {
     pilula: string;
     /** Que variante do cenário vale para `feitas` tarefas, com a porta aberta ou não. */
     epocaDoCenario: (feitas: number, portaAberta: boolean) => 'jan' | 'mar' | 'dez';
+    /** Que sprite o dev usa (a arte da época decide; sem isto, o único que ela tem). */
+    varianteDoDev?: (feitas: number, portaAberta: boolean) => string;
 }
 
 /**

@@ -242,6 +242,28 @@ describe('NPCs e segredo', () => {
         expect(p.mesa.abrirMesa).toHaveBeenCalledWith(daDalva.id);
     });
 
+    it('cada segredo com falas próprias tem o seu contador, e o bloco da época segue o dele', async () => {
+        const c = structuredClone(conteudo);
+        c.objetos.find((o) => o.id === 'obj-passeio')!.falas = undefined;
+        c.objetos.find((o) => o.id === 'obj-balde')!.falas = ['Balde 1.', 'Balde 2.', 'Balde 3.'];
+        c.objetos.find((o) => o.id === 'obj-estante')!.tipo = 'segredo';
+        c.objetos.find((o) => o.id === 'obj-estante')!.falas = ['Estante 1.', 'Estante 2.'];
+        c.objetos.find((o) => o.id === 'obj-calendario')!.tipo = 'segredo';
+        await montar(props({ conteudo: c, mesa: mesaDe({ daTarefa: [] }) }));
+        const fala = () => document.querySelector('.esc-legenda p')!.textContent;
+        const visita = (id: string) => {
+            fireEvent.click(objeto(id));
+            return fala();
+        };
+        // Intercalados: cada objeto segue a sua própria sequência.
+        expect([visita('obj-balde'), visita('obj-estante'), visita('obj-balde'), visita('obj-estante'), visita('obj-balde'), visita('obj-estante')]).toEqual(['Balde 1.', 'Estante 1.', 'Balde 2.', 'Estante 2.', 'Balde 3.', 'Estante 1.']);
+        // Sem falas próprias, vale o bloco da época e a chave antiga (a sequência de 1985 não zera).
+        expect(visita('obj-calendario')).toBe(c.segredo.falas[0]);
+        expect(visita('obj-calendario')).toBe(c.segredo.falas[1]);
+        expect(window.localStorage.getItem('hello:escritorio:segredo:1')).toBe('2');
+        expect(window.localStorage.getItem('hello:escritorio:segredo:1:obj-balde')).toBe('3');
+    });
+
     it('o balde conta uma fala diferente a cada visita', async () => {
         await montar(props({ mesa: mesaDe({ daTarefa: [] }) }));
         const vistas: string[] = [];
@@ -383,6 +405,18 @@ describe('calendário, HUD e porta', () => {
         expect(screen.getByRole('status')).toHaveTextContent('2 de 5 tarefas feitas. Faltam 3.');
     });
 
+    it('o calendário fechado diz o que o JSON da época diz', async () => {
+        const c = structuredClone(conteudo);
+        c.calendario = { andamento: 'Faltam {faltam}.', fechada: 'Tudo certo: {feitas}/{total}.' };
+        await montar(props({ conteudo: c, jogo: jogoDe(5), mesa: mesaDe({ daTarefa: [] }) }));
+        fireEvent.click(objeto('obj-calendario'));
+        expect(screen.getByRole('status')).toHaveTextContent('Tudo certo: 5/5.');
+        cleanup();
+        await montar(props({ jogo: jogoDe(5), mesa: mesaDe({ daTarefa: [] }) }));
+        fireEvent.click(objeto('obj-calendario'));
+        expect(screen.getByRole('status')).toHaveTextContent('5 de 5 folhas viradas. A fase está fechada.');
+    });
+
     it('a porta fica trancada com o contador até as 5 tarefas, e não viaja', async () => {
         const p = props({ jogo: jogoDe(2), mesa: mesaDe({ daTarefa: [] }) });
         await montar(p);
@@ -424,6 +458,45 @@ describe('calendário, HUD e porta', () => {
         const folha = await screen.findByRole('dialog', { name: 'Folha do caderno' });
         expect(folha).toHaveTextContent('existe');
         expect(folha).toHaveTextContent('versão 2, anotada');
+    });
+
+    it('quem entrega a lembrança, ao destravar a porta, é o NPC que o JSON indica (não sempre a Dalva)', async () => {
+        const c = structuredClone(conteudo);
+        c.lembranca.quem = 'naldo';
+        const fechada = props({ conteudo: c, jogo: jogoDe(5), mesa: mesaDe({ daTarefa: doRemetente(asm5), lidas: new Set() }) });
+        const { rerender } = await montar(fechada);
+        expect(document.querySelector('.esc-legenda')).toBeNull();
+        rerender(<Escritorio {...fechada} mesa={mesaDe({ daTarefa: doRemetente(asm5), lidas: new Set([conteudo.porta.fechamento]) })} />);
+        await waitFor(() => expect(document.querySelector('.esc-legenda-quem')).toHaveTextContent('Naldo'));
+        expect(document.querySelector('.esc-legenda p')).toHaveTextContent(conteudo.lembranca.fala);
+    });
+
+    it('a lembrança em peça mostra um lado só e não vira folha; em folha, os dois', async () => {
+        const user = userEvent.setup();
+        const c = structuredClone(conteudo);
+        c.lembranca.formato = 'peca';
+        delete c.lembranca.verso;
+        await montar(props({ conteudo: c, jogo: jogoDe(5), mesa: mesaDe({ daTarefa: [], lidas: new Set([conteudo.porta.fechamento]) }) }));
+        await user.click(objeto('obj-folha'));
+        const peca = await screen.findByRole('dialog', { name: 'Folha do caderno' });
+        expect(peca).toHaveTextContent('existe');
+        expect(peca.querySelector('.esc-peca')).not.toHaveTextContent('versão 2, anotada');
+        expect(peca.querySelector('.esc-peca[data-formato="peca"]')).not.toBeNull();
+        expect(peca.querySelectorAll('.esc-folha-lado')).toHaveLength(1);
+    });
+
+    it('o NPC que sai ao fechar some da cena e da lista quando a porta abre', async () => {
+        const c = structuredClone(conteudo);
+        c.npcs.find((n) => n.id === 'dalva')!.sai_ao_fechar = true;
+        const aberta = mesaDe({ daTarefa: [], lidas: new Set([conteudo.porta.fechamento]) });
+        await montar(props({ conteudo: c, jogo: jogoDe(2), mesa: mesaDe({ daTarefa: [] }) }));
+        expect(objeto('obj-dalva')).not.toBeNull();
+        cleanup();
+        await montar(props({ conteudo: c, jogo: jogoDe(5), mesa: aberta }));
+        expect(objeto('obj-dalva')).toBeNull();
+        fireEvent.click(screen.getByRole('button', { name: /Ver os \d+ pontos/ }));
+        expect(document.querySelector('[data-lista="obj-dalva"]')).toBeNull();
+        expect(objeto('obj-naldo')).not.toBeNull();
     });
 
     it('a fase sem mensagens (sem mesa) não tranca a porta por causa do fechamento', async () => {

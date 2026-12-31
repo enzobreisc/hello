@@ -32,6 +32,8 @@ export interface ObjetoDoEscritorio {
     de?: string[];
     guia?: string;
     npc?: string;
+    /** Só no `segredo`: as falas deste objeto. Sem elas, vale o bloco `segredo` da época. */
+    falas?: string[];
 }
 
 export interface NpcDoEscritorio {
@@ -41,6 +43,10 @@ export interface NpcDoEscritorio {
     remetente: string | null;
     bordao: string;
     reacoes: { nenhuma: string; passou: string; falhou: string };
+    /** O objeto de canal que este NPC abre (quando o remetente escreve em mais de um). Sem ele, o primeiro canal dele. */
+    abre?: string;
+    /** O NPC já foi embora quando a porta abre: some da cena e da lista. */
+    sai_ao_fechar?: boolean;
 }
 
 export interface EscritorioDoServidor {
@@ -56,7 +62,10 @@ export interface EscritorioDoServidor {
     npcs: NpcDoEscritorio[];
     segredo: { objeto: string; falas: string[] };
     porta: { objeto: string; fechamento: string; trancada: string; sem_fechamento: string; aberta: string };
-    lembranca: { objeto: string; fala: string; frente: string; verso: string };
+    /** O texto do calendário, com {feitas}, {total} e {faltam}. Sem ele, um texto neutro. */
+    calendario?: { andamento: string; fechada: string };
+    /** `quem` é o id do NPC que entrega; `folha` mostra frente e verso, `peca` um objeto só (o verso é opcional). */
+    lembranca: { objeto: string; quem: string; formato: 'folha' | 'peca'; fala: string; frente: string; verso?: string };
     /** As tarefas que têm Passeio: o objeto do Hello só se oferece nelas. */
     passeio_tarefas: string[];
 }
