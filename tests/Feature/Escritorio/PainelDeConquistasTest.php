@@ -48,7 +48,7 @@ it('as regras ficam no servidor: nenhum campo além da lista fixa chega ao naveg
     $props = painel();
 
     // Além das props compartilhadas de sempre, só `selos` e `lembrancas`.
-    expect(array_diff(array_keys($props), ['aviso', 'errors', 'escritorio_ligado', 'jogador']))->toEqualCanonicalizing(['selos', 'lembrancas'])
+    expect(array_values(array_diff(array_keys($props), ['aviso', 'errors', 'escritorio_ligado', 'jogador'])))->toEqualCanonicalizing(['selos', 'lembrancas'])
         ->and(array_keys($props['selos'][0]))->toBe(['codigo', 'titulo', 'fase', 'ano', 'ganha']);
     $texto = json_encode(['selos' => $props['selos'], 'lembrancas' => $props['lembrancas']]);
     foreach (['marcos', 'tarefas', 'sem_pista', 'jogador_id', 'concedida_em', 'sql-4', 'md-2'] as $segredo) {
