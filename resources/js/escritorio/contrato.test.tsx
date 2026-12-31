@@ -85,8 +85,8 @@ describe('a arte do escritório é só desenho', () => {
             return n;
         };
         const nos = { jan: contar('jan'), mar: contar('mar'), dez: contar('dez') };
-        // A meta do plano era 300 nós por estado; o 1985 aprovado tem cerca de 530 (medido). O teto de 600 impede que cresça sem querer.
-        for (const n of Object.values(nos)) expect(n).toBeLessThan(600);
+        // A meta do plano é 300 nós por estado. O gerador (tools/escritorio/gerar-cena.mjs) junta formas de mesma cor e o 1985 caiu de ~530 para ~295 (ENZ-232).
+        for (const n of Object.values(nos)) expect(n).toBeLessThanOrEqual(300);
         expect(nos.jan).toBeGreaterThan(100);
     });
 

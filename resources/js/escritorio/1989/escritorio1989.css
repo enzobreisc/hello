@@ -1,6 +1,25 @@
-/* A única coisa que a época de 1989 muda na moldura: a cor da extensão (.c). O resto é do motor. */
+/* A época de 1989 muda a cor da extensão (.c) e, mais abaixo, a posição de alguns rótulos que cobriam a arte. O resto é do motor. */
 .esc[data-epoca='1989'] {
     --esc-era-cor: var(--hello-ext-c, #c9c6bc);
     --esc-era-fundo: var(--hello-ext-c-cartao-bg, #0000a8);
     --esc-era-texto: var(--hello-ext-c-cartao-fg, #ffffff);
+}
+
+/* O rótulo do disquete cobria a etiqueta "NÃO FORMATAR" desenhada em cima dele: desce para baixo do objeto. */
+.esc[data-epoca='1989'] .esc-obj[data-objeto='obj-disquete'] .esc-pilula {
+    top: auto;
+    bottom: 0;
+    transform: translate(-50%, 70%);
+}
+
+/* O rótulo do PC azul tapava a etiqueta "Hello" (o Passeio) no canto de cima da tela, sobretudo no celular: sobe um pouco. */
+.esc[data-epoca='1989'] .esc-obj[data-objeto='obj-pc'] .esc-pilula {
+    transform: translate(-50%, -88%);
+}
+
+/* O rótulo do telefone cobria a pilha da bandeja, que fica logo acima dele: desce para baixo do objeto. */
+.esc[data-epoca='1989'] .esc-obj[data-objeto='obj-telefone'] .esc-pilula {
+    top: auto;
+    bottom: 0;
+    transform: translate(-50%, 70%);
 }

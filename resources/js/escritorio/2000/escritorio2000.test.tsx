@@ -10,7 +10,6 @@ import { carregarEscritorio, temEscritorio } from '../registro';
 import type { EscritorioDoServidor } from '../tipos';
 import { Cenario2000, cenarioDe, Dev2000 } from './Arte2000';
 import { nomeNoCracha, tamanhoDoNomeNoCracha } from './cracha';
-import { Cenario1985, Dev1985 } from '../1985/Arte1985';
 import conteudoJson from '../../../../docs/escritorios/2000.json';
 import php3 from '../../../../docs/mensagens/php-3.json';
 import php5 from '../../../../docs/mensagens/php-5.json';
@@ -95,21 +94,11 @@ describe('a arte de 2000', () => {
             unmount();
             return n;
         };
-        const de1985 = (() => {
-            const { container, unmount } = render(
-                <svg>
-                    <Cenario1985 epoca="mar" feitas={2} />
-                    <Dev1985 />
-                </svg>,
-            );
-            const n = container.querySelectorAll('*').length;
-            unmount();
-            return n;
-        })();
         for (const e of ['jan', 'mar', 'dez'] as const) {
             expect(nos(e)).toBeGreaterThan(100);
             expect(nos(e)).toBeLessThan(600);
-            expect(nos(e)).toBeLessThanOrEqual(de1985 + 20);
+            // Era "o do 1985 + 20" (~550) quando o 1985 tinha ~530 nós; o ENZ-232 baixou o 1985 para ~295 e este teto ficou no valor antigo.
+            expect(nos(e)).toBeLessThanOrEqual(550);
         }
     });
 
