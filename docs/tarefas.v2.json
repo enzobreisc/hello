@@ -1874,7 +1874,7 @@
         "chefe": true,
         "desc": "Monte o portal inteiro da loja: cadastro, login, pedidos do cliente e livro de visitas, tudo no mesmo arquivo e sem brechas.",
         "historia": "Segunda, 18 de dezembro de 2000. O Dr. Fausto quer o portal do cliente no ar antes do Natal, e o endereço já foi impresso no calendário da transportadora: uma única página, hello.php, com cadastro de visitante, login, 'meus pedidos' e o livro de visitas. O que você consertou nas quatro tarefas (formulário, sessão, recados e SQL) agora convive no mesmo arquivo, e um erro em qualquer parte vira porta aberta para todas as outras.",
-        "enunciado": "Complete hello.php, que escolhe a página por ?acao=:\n\n(sem ação) cadastro: cumprimenta com '<h1>hello, NOME</h1>', com as regras de formulário (vazio, só espaços, ausente, 50 letras, tudo escapado).\nentrar: login com crypt, mesma resposta para qualquer erro, bloqueio depois de 5 falhas em 15 minutos; depois do login vai para ?acao=painel.\npainel: 'Você entrou como LOGIN.', só para quem está logado; os demais vão para ?acao=entrar (cabeçalho Location).\npedidos: os pedidos do cliente logado, e só dele, uma linha 'Pedido NÚMERO: R$ TOTAL' por pedido: nenhum campo enviado pelo navegador escolhe de quem são os pedidos. A tabela pedidos (numero, total, cliente_id) liga ao cliente pelo número dele (cliente_id), e não pelo nome; usuarios tem id, login e hash. Proteções do SQL como na tarefa 4.\nlivro: lista os 10 recados mais novos, tudo escapado. Gravar um recado exige login, e quem escreve o recado é o usuário logado, nunca um nome enviado no formulário.\nsair: apaga a sessão e volta para hello.php.\nQualquer outra ação: cabeçalho 404 e a mensagem 'Página não encontrada.'.\nEm todas as respostas: nada de aviso do PHP, e Content-Type com charset ISO-8859-1. Os testes desta tarefa conferem o cadastro escapado, o login e o painel, o livro escapado, as ações sem login, os pedidos só do dono, o 404, a identidade vinda da sessão, o sair e o charset; as regras de formulário, o bloqueio por falhas e o limite do recado vêm das tarefas anteriores e continuam valendo no portal.",
+        "enunciado": "Complete hello.php, que escolhe a página por ?acao=:\n\n(sem ação) cadastro: cumprimenta com '<h1>hello, NOME</h1>', com as regras de formulário (vazio, só espaços, ausente, 50 letras, tudo escapado).\nentrar: login com crypt, mesma resposta para qualquer erro, bloqueio depois de 5 falhas em 15 minutos; depois do login vai para ?acao=painel.\npainel: 'Você entrou como LOGIN.', só para quem está logado; os demais vão para ?acao=entrar (cabeçalho Location).\npedidos: os pedidos do cliente logado, e só dele, uma linha 'Pedido NÚMERO: R$ TOTAL' por pedido: nenhum campo enviado pelo navegador escolhe de quem são os pedidos. A tabela pedidos (numero, total, cliente_id) liga ao cliente pelo número dele (cliente_id), e não pelo nome; usuarios tem id, login e hash. Proteções do SQL como na tarefa 4.\nlivro: lista os 10 recados mais novos, tudo escapado. Gravar um recado exige login, e quem escreve o recado é o usuário logado, nunca um nome enviado no formulário.\nsair: apaga a sessão e volta para hello.php.\nQualquer outra ação: cabeçalho 404 e a mensagem 'Página não encontrada.'.\nEm todas as respostas: nada de aviso do PHP, e Content-Type com charset ISO-8859-1. Os testes desta tarefa conferem o cadastro escapado, o login e o painel, o livro escapado, as ações sem login, os pedidos só do dono, o 404, a identidade vinda da sessão, o sair e o charset; as regras do formulário ('Escreva o seu nome.', espaços cortados, 50 letras), o erro de login sempre igual ('Login ou senha errados.'), o bloqueio depois de 5 falhas em 15 minutos ('Muitas tentativas. Tente em 15 minutos.', só para aquele login), os 10 recados mais novos e o limite de 500 letras do recado, sem aspas quebrando o SQL.",
         "code": "<?php\n  session_start();\n\n  $acao = $HTTP_GET_VARS['acao'];\n\n  if ($acao == '') {\n    echo \"<h1>hello, \" . $HTTP_POST_VARS['nome'] . \"</h1>\";\n  } else if ($acao == 'entrar') {\n    $u = buscar_usuario($HTTP_POST_VARS['login']);\n    if ($u && $u['senha'] == $HTTP_POST_VARS['senha']) {\n      $id = $u['id'];\n      session_register('id');\n      header('Location: hello.php?acao=painel');\n      exit;\n    }\n    echo '<p>Login ou senha errados.</p>';\n  } else if ($acao == 'painel') {\n    echo '<h1>Painel</h1><p>Você entrou como ' . $u['login'] . '.</p>';\n  } else if ($acao == 'pedidos') {\n    $sql = \"SELECT numero, total FROM pedidos WHERE cliente = '\" . $HTTP_POST_VARS['cliente'] . \"'\";\n    $r = mysql_query($sql);\n    while ($p = mysql_fetch_array($r)) {\n      echo \"Pedido $p[numero]: R$ $p[total]<br>\";\n    }\n  } else if ($acao == 'livro') {\n    $r = mysql_query('SELECT nome, recado FROM visitas');\n    while ($v = mysql_fetch_array($r)) {\n      echo \"<b>$v[nome]</b><br>$v[recado]<hr>\";\n    }\n  }\n  // TODO: sair, ação desconhecida, autorização e gravação de recados\n?>\n",
         "hl": 30,
         "dt": "Autorização: quem pode ver o quê",
@@ -1903,6 +1903,10 @@
               {
                 "id": "php-5-e1-t3",
                 "nome": "livro mostra recados escapados"
+              },
+              {
+                "id": "php-5-e1-t4",
+                "nome": "livro lista só os 10 mais novos"
               }
             ]
           },
@@ -1927,6 +1931,14 @@
               {
                 "id": "php-5-e2-t4",
                 "nome": "ação desconhecida"
+              },
+              {
+                "id": "php-5-e2-t5",
+                "nome": "regras do formulário de cadastro"
+              },
+              {
+                "id": "php-5-e2-t6",
+                "nome": "todo erro de login dá a mesma resposta"
               }
             ]
           },
@@ -1947,6 +1959,18 @@
               {
                 "id": "php-5-e3-t3",
                 "nome": "sair apaga a sessão e o charset está certo"
+              },
+              {
+                "id": "php-5-e3-t4",
+                "nome": "bloqueio depois de 5 falhas"
+              },
+              {
+                "id": "php-5-e3-t5",
+                "nome": "falhas de mais de 15 minutos não contam"
+              },
+              {
+                "id": "php-5-e3-t6",
+                "nome": "recado gravado inteiro, limitado a 500"
               }
             ]
           }

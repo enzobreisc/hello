@@ -16,7 +16,7 @@ Banco de mentira do portal: usuarios (id, login, hash; ana e bruno, senha 'segre
 Observação do enunciado do teste 5: a tabela pedidos deste portal usa cliente_id (número), e não o nome, para ligar o pedido ao cliente.
 ```
 
-Total: **10 testes** em 3 etapas.
+Total: **16 testes** em 3 etapas.
 
 ## Etapa 1 · O portal funcionando (funcionar)
 
@@ -39,6 +39,12 @@ Objetivo: Cadastro, login e livro de visitas funcionam, cada um como nas tarefas
 - **Entrada:** GET ?acao=livro com um recado '<script>x</script>' no banco
 - **Saída esperada:** o corpo contém '&lt;script&gt;' e não contém '<script'
 - **O que prova:** A tarefa 3 dentro do portal.
+
+### php-5-e1-t4 · livro lista só os 10 mais novos
+
+- **Entrada:** GET ?acao=livro com 12 recados no banco
+- **Saída esperada:** os recados 12 a 3, nessa ordem; os 2 mais velhos não aparecem
+- **O que prova:** A tarefa 3 dentro do portal: LIMIT 10 e ORDER BY id DESC.
 
 ## Etapa 2 · Visitante, erro e ação errada (borda)
 
@@ -68,6 +74,18 @@ Objetivo: Sem login, campos faltando e rota inexistente.
 - **Saída esperada:** cabeçalho 'HTTP/1.0 404 Not Found' e '<p>Página não encontrada.</p>'
 - **O que prova:** A rota final cuida do inesperado.
 
+### php-5-e2-t5 · regras do formulário de cadastro
+
+- **Entrada:** POST sem ação com nome vazio, só espaços, ausente, '  Ana  ', 5000 letras e 'x" onfocus="alert(1)'; GET sem envio
+- **Saída esperada:** '<p>Escreva o seu nome.</p>' sem <h1> para vazio e espaços; sem aviso nem <h1> para ausente e GET; '<h1>hello, Ana</h1>'; exatamente 50 letras; aspas escapadas no campo
+- **O que prova:** A tarefa 1 dentro do portal.
+
+### php-5-e2-t6 · todo erro de login dá a mesma resposta
+
+- **Entrada:** POST ?acao=entrar com senha errada, login inexistente, campos vazios, campos ausentes e usuário com hash vazio
+- **Saída esperada:** '<p>Login ou senha errados.</p>' em todos, corpos idênticos, sem Location; depois, ?acao=painel redireciona para o login
+- **O que prova:** A tarefa 2: o erro não diz se o login existe.
+
 ## Etapa 3 · Quem é dono do quê (endurecer)
 
 Objetivo: Campos enviados não decidem identidade, e sair é sair de verdade.
@@ -89,6 +107,24 @@ Objetivo: Campos enviados não decidem identidade, e sair é sair de verdade.
 - **Entrada:** entrar, sair, tentar GET ?acao=painel com o mesmo cookie; e conferir o Content-Type de todas as respostas
 - **Saída esperada:** painel redireciona para o login; todas as respostas têm 'charset=ISO-8859-1'
 - **O que prova:** Depois de sair, o cookie velho não vale mais; e a página de 2000 declara o seu conjunto de caracteres.
+
+### php-5-e3-t4 · bloqueio depois de 5 falhas
+
+- **Entrada:** 5 senhas erradas da ana; depois a senha certa; depois bruno entra normalmente
+- **Saída esperada:** a 6ª tentativa mostra '<p>Muitas tentativas. Tente em 15 minutos.</p>', sem Location e sem sessão; o bloqueio é só do login da ana
+- **O que prova:** A tarefa 2 (bloqueio) dentro do portal.
+
+### php-5-e3-t5 · falhas de mais de 15 minutos não contam
+
+- **Entrada:** bloqueada a ana, 16 minutos depois a senha certa entra; 4 falhas do bruno, 16 minutos, 1 falha, e a senha certa entra
+- **Saída esperada:** Location para ?acao=painel nos dois casos
+- **O que prova:** A janela é de 15 minutos, e não "para sempre".
+
+### php-5-e3-t6 · recado gravado inteiro, limitado a 500
+
+- **Entrada:** logada, POST ?acao=livro com recado cheio de aspas e '; DROP TABLE'; com 600 letras; vazio e só espaços
+- **Saída esperada:** gravado exatamente como digitado e escapado na página; 600 letras viram 500; vazio não grava
+- **O que prova:** A tarefa 3 (SQL e limite) dentro do portal.
 
 ## Solução de referência
 
