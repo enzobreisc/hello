@@ -4,3 +4,14 @@
     --esc-era-fundo: var(--hello-ext-md-cartao-bg, #b79cff);
     --esc-era-texto: var(--hello-ext-md-cartao-fg, #101218);
 }
+
+/* Celular (390 px): "2026 · Agentes de IA" é a pílula mais comprida. Ela encolhe um pouco, e o botão de som mantém o alvo de 44 px dentro da tela. */
+.esc[data-epoca='2026'][data-celular] .esc-hud-epoca {
+    padding: 4px 8px;
+    font-size: 12px;
+}
+
+.esc[data-epoca='2026'][data-celular] .esc-hud-som {
+    flex: none;
+    min-width: 44px;
+}

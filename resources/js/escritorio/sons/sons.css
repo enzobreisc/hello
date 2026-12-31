@@ -1,5 +1,7 @@
-/* O selo de "algo soaria": chapado, sem sombra, canto de cima da cena. Só transform e opacity animam. */
-.esc-selo {
+/* O selo de "algo soaria": chapado, sem sombra, canto de cima da cena. Só transform e opacity animam.
+   Todo seletor leva [data-som]: `.esc-selo` também é o selo "novo" do painel Aqui perto (escritorio.css), e sem o escopo
+   o selo de som o engolia (posição absoluta, no topo da tela). */
+.esc-selo[data-som] {
     position: absolute;
     top: 12px;
     left: 50%;
@@ -19,7 +21,7 @@
     animation: esc-selo-entra 0.25s ease-out;
 }
 
-.esc-selo small {
+.esc-selo[data-som] small {
     font-weight: 400;
     opacity: 0.8;
 }
@@ -29,13 +31,13 @@
     animation: esc-selo-balanca 0.5s ease-in-out 3;
 }
 
-.esc-selo[data-reduzir],
-.esc-selo[data-reduzir] .esc-selo-nota {
+.esc-selo[data-som][data-reduzir],
+.esc-selo[data-som][data-reduzir] .esc-selo-nota {
     animation: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .esc-selo,
+    .esc-selo[data-som],
     .esc-selo-nota {
         animation: none;
     }

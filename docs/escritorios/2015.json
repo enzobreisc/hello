@@ -13,7 +13,7 @@
     { "id": "w-notebook", "x": 740, "y": 784 },
     { "id": "w-mesa", "x": 900, "y": 784 },
     { "id": "w-celular", "x": 1000, "y": 784 },
-    { "id": "w-carol", "x": 1090, "y": 784 },
+    { "id": "w-carol", "x": 1040, "y": 784 },
     { "id": "w-porta", "x": 1160, "y": 784 }
   ],
   "ligacoes": [
@@ -30,7 +30,7 @@
     {
       "id": "obj-notebook", "numero": 1, "tipo": "editor", "rotulo": "Notebook", "chegada": "Você está no notebook.", "atalho": 1,
       "descricao": "Notebook com adesivos e vinte abas abertas. Abre o editor da tarefa.",
-      "area": { "x": 738, "y": 500, "w": 258, "h": 114 }, "para": "w-notebook"
+      "area": { "x": 738, "y": 524, "w": 258, "h": 90 }, "para": "w-notebook"
     },
     {
       "id": "obj-quadro", "numero": 2, "tipo": "canal", "rotulo": "Quadro branco", "chegada": "Você está no quadro branco.", "atalho": 2,
@@ -97,7 +97,7 @@
     {
       "id": "obj-carol", "numero": 12, "tipo": "npc", "rotulo": "Carol", "chegada": "Você está ao lado da Carol.",
       "descricao": "Carol, do marketing, com um cartaz na mão: \"É só um botão.\"",
-      "area": { "x": 1100, "y": 440, "w": 160, "h": 340 }, "para": "w-carol",
+      "area": { "x": 1058, "y": 440, "w": 100, "h": 340 }, "para": "w-carol",
       "npc": "carol"
     },
     {
