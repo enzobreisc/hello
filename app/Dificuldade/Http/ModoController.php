@@ -29,6 +29,8 @@ class ModoController
             'proximo' => $jogador instanceof Jogador && $continuar->de($jogador)['comecou'] ? '/fase/'.$rota->primeira() : '/abertura',
             // A pergunta "Você já programou?" é só da primeira vez: quem já guardou um modo vê os cartões direto.
             // A resposta fica na conta (`modo_escolhido_em`), não só na sessão, para valer em outro aparelho.
+            // O Passeio sugere o Fácil (`/modo?sugerido=facil`): só pré-marca o cartão, quem decide é o jogador.
+            'sugerido' => $request->query('sugerido') === Modo::Facil->value ? Modo::Facil->value : null,
             'jaEscolheu' => $request->session()->has('modo_escolhido') || ($jogador instanceof Jogador && ($jogador->modo_escolhido_em !== null || $jogador->modo !== Modo::Normal)),
         ]);
     }

@@ -23,6 +23,8 @@ interface Props {
     proximo?: string;
     /** Já escolheu um modo antes? Só na primeira vez a tela abre com a pergunta. */
     jaEscolheu?: boolean;
+    /** Vindo do fim do Passeio: o modo que a tela sugere (só pré-marca o cartão). */
+    sugerido?: ModoDeJogo | null;
 }
 
 const EXTENSAO_DA_FASE: Record<number, { ext: string; ano: number }> = {
@@ -85,13 +87,14 @@ export default function Modo({
     primeiraFase,
     proximo = "/abertura",
     jaEscolheu = false,
+    sugerido = null,
 }: Props) {
-    const [escolhido, setEscolhido] = useState<ModoDeJogo>(atual);
+    const [escolhido, setEscolhido] = useState<ModoDeJogo>(sugerido ?? atual);
     const [enviando, setEnviando] = useState(false);
     const [erro, setErro] = useState<string | null>(null);
     const ext = EXTENSAO_DA_FASE[primeiraFase];
     const prefixo = useId();
-    const [escolhendoSozinho, setEscolhendoSozinho] = useState(jaEscolheu);
+    const [escolhendoSozinho, setEscolhendoSozinho] = useState(jaEscolheu || sugerido !== null);
     const titulo = useRef<HTMLHeadingElement>(null);
     const veioDaPergunta = useRef(false);
 
@@ -261,6 +264,14 @@ export default function Modo({
                                 no meio de uma etapa que já começou. O número é
                                 o multiplicador dos pontos.
                             </p>
+                            {sugerido && (
+                                <p className="modo-sugerido" role="note">
+                                    Depois do Passeio, o modo{" "}
+                                    {modos.find((m) => m.id === sugerido)?.nome}{" "}
+                                    costuma ser o melhor começo. Já deixamos
+                                    ele marcado, mas a escolha é sua.
+                                </p>
+                            )}
                             <div className="modo-colunas">
                                 {modos.map((m) => (
                                     <label

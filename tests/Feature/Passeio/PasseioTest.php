@@ -389,3 +389,56 @@ describe('limite de uso', function () {
         $this->postJson('/passeio/asm-1/concluir')->assertStatus(429);
     });
 });
+
+describe('a ponte do Passeio para o Fácil', function () {
+    function leuTudo(Jogador $jogador): void
+    {
+        foreach (['asm-1', 'c-1', 'php-1', 'sql-1', 'js-1', 'md-1'] as $id) {
+            PasseioConcluido::create(['jogador_id' => $jogador->id, 'tarefa' => $id, 'concluido_em' => now()]);
+        }
+    }
+
+    it('o final do Passeio entrega a ponte, com a primeira tarefa da trilha para reler', function () {
+        $jogador = Jogador::create();
+        leuTudo($jogador);
+
+        $this->actingAs($jogador)->get('/final?passeio=1')->assertOk()
+            ->assertInertia(fn ($p) => $p->component('Final')->where('passeio.primeira', 'asm-1'));
+    });
+
+    it('sem ter lido nada no Passeio, o ?passeio=1 sozinho não cria a ponte', function () {
+        // Fechou o jogo, mas nunca abriu o Passeio: o parâmetro sozinho não cria a tela de fim do Passeio.
+        $jogador = Jogador::create();
+        foreach (app(CatalogoDeTarefas::class)->fases() as $fase) {
+            foreach ($fase->tarefas as $tarefa) {
+                Progresso::create(['jogador_id' => $jogador->id, 'tarefa' => $tarefa->id, 'concluida_em' => now()]);
+            }
+        }
+        $this->actingAs($jogador)->get('/final?passeio=1')->assertOk()->assertInertia(fn ($p) => $p->where('passeio', null));
+    });
+
+    it('a ponte só lê: nada é gravado ao abrir o final nem /modo?sugerido=facil, e a regra com_ajuda segue', function () {
+        $jogador = Jogador::create();
+        leuTudo($jogador);
+        PasseioVisto::create(['jogador_id' => $jogador->id, 'tarefa' => 'asm-1', 'visto_em' => now()]);
+        $antes = gravadoDoJogoNoPasseio();
+        $modo = $jogador->fresh()->modo;
+
+        $this->actingAs($jogador)->get('/final?passeio=1')->assertOk();
+        $this->actingAs($jogador)->get('/modo?sugerido=facil')->assertOk()
+            ->assertInertia(fn ($p) => $p->component('Modo')->where('sugerido', 'facil'));
+
+        expect(gravadoDoJogoNoPasseio())->toBe($antes)
+            ->and($jogador->fresh()->modo)->toBe($modo)
+            ->and(PasseioConcluido::where('jogador_id', $jogador->id)->count())->toBe(6)
+            ->and(SolucaoVista::tarefaComAjuda($jogador->id, 'asm-1'))->toBeTrue()
+            ->and(SolucaoVista::tarefaComAjuda($jogador->id, 'asm-2'))->toBeFalse();
+    });
+
+    it('/modo só aceita sugerir o Fácil: outro valor, ou lixo, vira nada', function (?string $valor) {
+        $jogador = Jogador::create();
+        $url = $valor === null ? '/modo' : '/modo?sugerido='.urlencode($valor);
+
+        $this->actingAs($jogador)->get($url)->assertOk()->assertInertia(fn ($p) => $p->where('sugerido', null));
+    })->with([null, 'dificil', 'normal', '<script>alert(1)</script>', '../../etc']);
+});

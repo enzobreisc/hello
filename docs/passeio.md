@@ -69,6 +69,14 @@ Abrir o Passeio de uma tarefa a deixa `com_ajuda`: se for resolvida depois (Fác
 
 `resources/js/paginas/Passeio.tsx` + `passeio.css`: código à esquerda com o bloco atual destacado e linhas numeradas, explicação à direita, "Bloco anterior"/"Próximo bloco", "Executar" depois do último bloco (mostra `saida` e `o_que_mudou` numa região `aria-live`), "Próxima tarefa", glossário recolhível, link fixo "Quero tentar eu mesmo" para `/modo` e barra "tarefa N de 6 · ano" (o total vem do servidor); "Voltar à tarefa anterior" leva à tarefa da época de trás. Cores da época por `data-epoca`. Em 390 px vira uma coluna e o código rola por dentro do painel.
 
+## A ponte para o jogo (fim do Passeio)
+
+Quem lê as seis tarefas cai em `/final?passeio=1`. O servidor só marca `passeio: {primeira}` nas props do `Final` se o jogador tiver ao menos uma tarefa em `passeio_progresso` (`PaginasController::fimDoPasseio`); sem isso o parâmetro sozinho não faz nada. Ao fim da cena do final, em vez de voltar ao início, `Final.tsx` mostra `FimDoPasseio.tsx`: em português claro, o Passeio é só leitura, não vale pontos nem ranking, as tarefas abertas nele valem 0 ponto se forem resolvidas depois, e as outras valem normalmente. Botões: **Jogar no modo Fácil** (`/modo?sugerido=facil`), **Ver os outros modos** (`/modo`) e o link "Reler o Passeio desde o começo" (`/passeio/<primeira da trilha>`). Nada do Passeio é apagado nem gravado pela ponte, e a regra `com_ajuda` continua igual.
+
+`/modo?sugerido=facil` abre direto nos três cartões com o Fácil marcado e uma nota ("Depois do Passeio, o modo Fácil costuma ser o melhor começo"). Só o valor `facil` é aceito; qualquer outro vira nada. A escolha continua sendo do jogador (nada é gravado até ele apertar "Começar").
+
+Na tela de fase, a tarefa `com_ajuda` e ainda aberta mostra `AvisoDeAjuda`: "vale 0 ponto e fica fora do ranking, porque você abriu o Passeio ou a solução comentada dela. Você pode resolver mesmo assim, para praticar."
+
 ## Testes
 
-`tests/Feature/Passeio/PasseioTest.php`, `tests/Unit/Passeio/CarregadorDePasseioTest.php`, `tests/Feature/Passeio/ContratoDosRoteirosTest.php` (os 6 da trilha são obrigatórios e válidos; os demais arquivos seguem validados), `tests/Feature/NadaEscondidoVaiAoNavegadorTest.php`, `resources/js/paginas/Passeio.test.tsx`. Fixtures em `tests/Fixtures/passeio/`.
+`tests/Feature/Passeio/PasseioTest.php`, `tests/Unit/Passeio/CarregadorDePasseioTest.php`, `tests/Feature/Passeio/ContratoDosRoteirosTest.php` (os 6 da trilha são obrigatórios e válidos; os demais arquivos seguem validados), `tests/Feature/NadaEscondidoVaiAoNavegadorTest.php`, `resources/js/paginas/Passeio.test.tsx`, `FimDoPasseio.test.tsx`, `Final.test.tsx` e `fase/AvisoDeAjuda.test.tsx`. Fixtures em `tests/Fixtures/passeio/`.

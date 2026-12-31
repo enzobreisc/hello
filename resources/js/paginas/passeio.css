@@ -382,3 +382,22 @@
         animation: none !important;
     }
 }
+
+/* A tela de fim do Passeio: a ponte para o modo Fácil. */
+.passeio-fim .passeio-corpo {
+    max-width: 640px;
+    margin-inline: auto;
+}
+
+.passeio-fim-caixa {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.passeio-fim .passeio-botao {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+}

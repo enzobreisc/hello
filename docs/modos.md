@@ -67,4 +67,4 @@ Em nenhum modo: testes escondidos, `solucao_comentada` (só sai na resposta do p
 
 ## O Passeio (trilha de leitura)
 
-Além dos três modos, quem não quer digitar nada pode fazer o **Passeio** (`docs/passeio.md`): o código pronto, explicado bloco a bloco, sem tentativa nem pontos. Abrir o Passeio de uma tarefa a deixa `com_ajuda` (0 ponto, fora do ranking) se ela for resolvida depois, pela mesma via da solução comentada (`SolucaoVista::tarefaComAjuda`), sem prender o modo da etapa. A tela tem o link "Quero tentar eu mesmo" para a escolha de modo.
+Além dos três modos, quem não quer digitar nada pode fazer o **Passeio** (`docs/passeio.md`): o código pronto, explicado bloco a bloco, sem tentativa nem pontos. Abrir o Passeio de uma tarefa a deixa `com_ajuda` (0 ponto, fora do ranking) se ela for resolvida depois, pela mesma via da solução comentada (`SolucaoVista::tarefaComAjuda`), sem prender o modo da etapa. A tela tem o link "Quero tentar eu mesmo" para a escolha de modo, e o fim do Passeio oferece "Jogar no modo Fácil" (`/modo?sugerido=facil`, que só pré-marca o cartão; ver `docs/passeio.md`).

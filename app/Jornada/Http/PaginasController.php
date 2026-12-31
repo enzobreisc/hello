@@ -13,6 +13,8 @@ use App\Jornada\Mensagens\EntregaDeMensagens;
 use App\Jornada\OndeContinuar;
 use App\Jornada\PortaDasCenas;
 use App\Jornada\RotaDaJornada;
+use App\Passeio\PasseioConcluido;
+use App\Passeio\TrilhaDoPasseio;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
@@ -124,13 +126,34 @@ class PaginasController
         ]);
     }
 
-    public function final(Request $request, RepositorioDeRoteiros $roteiros, PortaDasCenas $porta): Response|RedirectResponse
+    public function final(Request $request, RepositorioDeRoteiros $roteiros, PortaDasCenas $porta, TrilhaDoPasseio $trilha): Response|RedirectResponse
     {
         if (! $porta->finalLiberado($request->user())) {
             return redirect($porta->pontoAtual($request->user()));
         }
 
-        return Inertia::render('Final', $this->roteiro($request, $roteiros, 'final'));
+        return Inertia::render('Final', $this->roteiro($request, $roteiros, 'final') + [
+            'passeio' => $this->fimDoPasseio($request, $trilha),
+        ]);
+    }
+
+    /**
+     * A ponte do Passeio para o jogo (docs/passeio.md): só com `?passeio=1` e só para quem leu ao menos uma tarefa da
+     * trilha. É só texto e um link: não grava nada, e o Passeio continua como estava (a trilha de volta fica à mão).
+     *
+     * @return array{primeira: string|null}|null
+     */
+    private function fimDoPasseio(Request $request, TrilhaDoPasseio $trilha): ?array
+    {
+        $jogador = $request->user();
+        if ($request->query('passeio') !== '1' || ! $jogador instanceof Jogador) {
+            return null;
+        }
+        if (! PasseioConcluido::where('jogador_id', $jogador->id)->exists()) {
+            return null;
+        }
+
+        return ['primeira' => $trilha->ids()[0] ?? null];
     }
 
     /**
