@@ -100,6 +100,20 @@ describe('a cena', () => {
         expect(document.querySelector('.esc-dev')?.closest('[aria-hidden="true"]')).not.toBeNull();
     });
 
+    it('dev.escala encolhe o dev em torno dos pés, e cena.piso continua o chão sob a cena', async () => {
+        await montar();
+        const [ax, ay] = conteudo.dev.ancora;
+        expect(conteudo.cena.piso).toMatch(/^#[0-9A-Fa-f]{6}$/);
+        expect(document.querySelector('.esc-piso')).toHaveStyle({ background: conteudo.cena.piso });
+        // 1985 não encolhe o dev: sem transform.
+        expect(document.querySelector('.esc-dev > g')?.getAttribute('transform')).toBeNull();
+        cleanup();
+        const c = structuredClone(conteudo);
+        c.dev.escala = 0.8;
+        await montar(props({ conteudo: c }));
+        expect(document.querySelector('.esc-dev > g')?.getAttribute('transform')).toBe(`translate(${ax} ${ay}) scale(0.8) translate(${-ax} ${-ay})`);
+    });
+
     it('cada objeto é um botão de verdade, com nome falado e atalho', async () => {
         await montar();
         const telefone = screen.getByRole('button', { name: /^Telefone\. Telefone de disco/ });

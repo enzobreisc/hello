@@ -127,6 +127,13 @@ it('waypoint, ligação e objeto apontando para o que não existe são recusados
     'NPC que abre objeto que não é canal' => [fn (&$d) => $d['npcs'][0]['abre'] = 'obj-xt', 'npc naldo.abre'],
     'NPC que abre canal onde o remetente não escreve' => [fn (&$d) => $d['npcs'][0]['abre'] = 'obj-telefone', 'onde o remetente naldo não escreve'],
     'NPC que sai com valor que não é booleano' => [fn (&$d) => $d['npcs'][0]['sai_ao_fechar'] = 'sim', 'sai_ao_fechar'],
+    'dev.escala menor que o mínimo' => [fn (&$d) => $d['dev']['escala'] = 0.3, 'dev.escala deve ser um número de 0.5 a 1'],
+    'dev.escala maior que 1' => [fn (&$d) => $d['dev']['escala'] = 1.5, 'dev.escala deve ser um número de 0.5 a 1'],
+    'dev.escala que não é número' => [fn (&$d) => $d['dev']['escala'] = 'grande', 'dev.escala deve ser um número'],
+    'campo a mais em dev' => [fn (&$d) => $d['dev']['velocidade'] = 9, 'dev tem campo fora do contrato: velocidade'],
+    'cena.piso que não é cor' => [fn (&$d) => $d['cena']['piso'] = 'verde', 'cena.piso deve ser uma cor no formato #RRGGBB'],
+    'cena.piso com cor curta' => [fn (&$d) => $d['cena']['piso'] = '#fff', 'cena.piso deve ser uma cor no formato #RRGGBB'],
+    'cena.piso com script' => [fn (&$d) => $d['cena']['piso'] = '#000000;background:url(//x)', 'cena.piso deve ser uma cor no formato #RRGGBB'],
     'some_quando com estado que não existe' => [fn (&$d) => $d['objetos'][6]['some_quando'] = 'sempre', 'obj-balde.some_quando deve ser um de'],
     'so_quando com valor que não é texto' => [fn (&$d) => $d['objetos'][6]['so_quando'] = ['porta_aberta'], 'obj-balde.so_quando deve ser um de'],
     'some_quando e so_quando no mesmo objeto' => [function (&$d) {
@@ -152,6 +159,29 @@ it('some_quando e so_quando de um segredo chegam ao navegador, e só nele', func
     unset($d['objetos'][6]['some_quando']);
     $c = carregadorDeEscritorioCom(['1985.json' => json_encode($d)])->doAno(1985)->paraNavegador();
     expect($c['objetos'][6]['so_quando'])->toBe('porta_aberta')->and($c['objetos'][6])->not->toHaveKey('some_quando');
+});
+
+it('dev.escala e cena.piso chegam ao navegador quando existem, e só então', function () {
+    $d = escritorioValidoParaTeste();
+    unset($d['dev']['escala'], $d['cena']['piso']);
+    $c = carregadorDeEscritorioCom(['1985.json' => json_encode($d)])->doAno(1985)->paraNavegador();
+    expect($c['dev'])->not->toHaveKey('escala')->and($c['cena'])->not->toHaveKey('piso');
+
+    $d['dev']['escala'] = 0.8;
+    $d['cena']['piso'] = '#aabbcc';
+    expect(errosDoEscritorio($d))->toBe([]);
+    $c = carregadorDeEscritorioCom(['1985.json' => json_encode($d)])->doAno(1985)->paraNavegador();
+    expect($c['dev']['escala'])->toBe(0.8)->and($c['cena']['piso'])->toBe('#AABBCC');
+});
+
+it('toda época tem a cor do piso (o desktop a usa sob a cena) e o dev só encolhe onde a revisão pediu', function () {
+    $escala = [1985 => null, 1989 => null, 2000 => null, 2005 => 0.8, 2015 => 0.8, 2026 => 0.8];
+    foreach ($escala as $ano => $esperada) {
+        $d = json_decode((string) file_get_contents(base_path("docs/escritorios/{$ano}.json")), true);
+        expect(errosDoEscritorio($d, $ano))->toBe([], (string) $ano)
+            ->and($d['cena']['piso'] ?? null)->toMatch('/^#[0-9A-F]{6}$/')
+            ->and($d['dev']['escala'] ?? null)->toBe($esperada);
+    }
 });
 
 it('2005 esconde as caixas de panelas quando a porta abre (a arte as tira no mesmo momento)', function () {

@@ -17,6 +17,9 @@ final class Catalogo
     /** Os estados que `some_quando` e `so_quando` aceitam: o mesmo que a arte da época usa para trocar de cenário. */
     public const ESTADOS_DE_VISIBILIDADE = ['porta_aberta', 'porta_trancada'];
 
+    /** Quanto o dev pode encolher na cena (`dev.escala`): menos que isso ele vira um ponto. */
+    public const ESCALA_MINIMA_DO_DEV = 0.5;
+
     /** Os tipos que podem sumir por estado: o resto (editor, porta, calendário, lembrança, canal, NPC...) é peça do jogo. */
     public const TIPOS_QUE_SOMEM = ['segredo', 'guia', 'saida'];
 

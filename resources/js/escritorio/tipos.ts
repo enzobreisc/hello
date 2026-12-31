@@ -61,8 +61,10 @@ export interface EscritorioDoServidor {
     fase: number;
     titulo: string;
     descricao_da_cena: string;
-    cena: { largura: number; altura: number; recorte_celular: number };
-    dev: { ancora: [number, number]; inicio: string };
+    /** `piso` (#RRGGBB): a cor do chão na borda de baixo; no desktop, ela preenche o que sobra do palco sob a cena. */
+    cena: { largura: number; altura: number; recorte_celular: number; piso?: string };
+    /** `escala` (0,5 a 1): o tamanho do dev na cena, em torno da âncora (os pés). Sem ele, 1. */
+    dev: { ancora: [number, number]; inicio: string; escala?: number };
     waypoints: Waypoint[];
     ligacoes: [string, string][];
     objetos: ObjetoDoEscritorio[];

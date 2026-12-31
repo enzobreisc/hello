@@ -3,8 +3,8 @@
   "fase": 5,
   "titulo": "Coworking da Mão na Roda",
   "descricao_da_cena": "Coworking da Mão na Roda, 2015, a ponta da mesa comprida",
-  "cena": { "largura": 1280, "altura": 800, "recorte_celular": 560 },
-  "dev": { "ancora": [740, 784], "inicio": "w-notebook" },
+  "cena": { "largura": 1280, "altura": 800, "recorte_celular": 560, "piso": "#D9B57F" },
+  "dev": { "ancora": [740, 784], "inicio": "w-notebook", "escala": 0.8 },
   "waypoints": [
     { "id": "w-estante", "x": 130, "y": 784 },
     { "id": "w-cafe", "x": 285, "y": 784 },

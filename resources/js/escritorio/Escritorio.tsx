@@ -313,7 +313,7 @@ export default function Escritorio({ conteudo, fase, jogo, mesa, arquivo, logado
                     objetos={visiveis}
                     estados={estados}
                     devRef={esc.devRef}
-                    devX={(esc.grafo.pontos.get(esc.destino ?? esc.no) ?? esc.pos).x}
+                    devPonto={esc.grafo.pontos.get(esc.destino ?? esc.no) ?? esc.pos}
                     celular={celular}
                     reduzirMovimento={reduzir}
                     caminhando={esc.caminhando}

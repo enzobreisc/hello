@@ -117,7 +117,7 @@ it('o JSON de 2015 passa no contrato do carregador', function () {
 
 it('waypoints e objetos de 2015 ficam dentro da cena de 1280 x 800', function () {
     $d = escritorio2015();
-    expect($d['cena'])->toBe(['largura' => 1280, 'altura' => 800, 'recorte_celular' => 560]);
+    expect($d['cena'])->toBe(['largura' => 1280, 'altura' => 800, 'recorte_celular' => 560, 'piso' => '#D9B57F']);
     foreach ($d['waypoints'] as $w) {
         expect($w['x'])->toBeBetween(0, 1280)->and($w['y'])->toBeBetween(0, 800);
     }
