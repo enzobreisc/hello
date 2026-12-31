@@ -10,5 +10,5 @@ Conferido no navegador (escritório ligado com `HELLO_ESCRITORIO=1`), sempre mud
 | A descrição da porta dizia "trancada" e o leitor de tela acrescentava "Aberta" em 5/5. | **Corrigido** no JSON (a descrição vale nos dois estados). Teste. |
 | A 390 px o rótulo "Porta da casa" fica cortado na borda direita do recorte. | **Motor** (pílula presa ao recorte). O PC e a porta aparecem juntos na tela inicial, o que é o certo. |
 | Alvos de toque a 390 px (0/5 e 5/5): todos com 44 px ou mais; a pizza (56 x 53 na cena) fica no mínimo imposto pelo motor. | Nada a corrigir. |
-| Crachá em 5/5 aparece em cima da mesa e o nome errado ("ANNA") vem do motor; "Aqui perto" lista o Crachá. | Confere com `desktop-porta.html`. |
+| Crachá em 5/5 aparece em cima da mesa e o nome errado ("DEVV" para "Dev") vem do motor; "Aqui perto" lista o Crachá. | Confere com `desktop-porta.html`. |
 | Texto dentro da arte tem 13 px no desenho, mas a cena é escalada (~11 px a 1440 px, ~9 px a 390 px). | **Decisão do dono** (igual a 2005). |
