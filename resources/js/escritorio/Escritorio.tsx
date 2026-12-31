@@ -17,6 +17,7 @@ import type { ContextoDoEscritorio as ContextoDeEstado } from './motor/estado';
 import Janela from './motor/Janela';
 import { useEscritorio } from './motor/useEscritorio';
 import { usePacoteDoEscritorio } from './registro';
+import SonsDoEscritorio from './sons/SonsDoEscritorio';
 import type { EscritorioDoServidor, ObjetoDoEscritorio } from './tipos';
 
 /** O que o escritório lê do jogo: o mínimo, para a cena e a lista nunca decidirem nada. */
@@ -313,6 +314,7 @@ export default function Escritorio({ conteudo, fase, jogo, mesa, arquivo, logado
                         else botoes.current.delete(id);
                     }}
                 />
+                <SonsDoEscritorio ano={conteudo.ano} naoLidas={mesa.naoLidas} liberada={liberada} ativo={ativo} />
                 {fala && (
                     <div className="esc-legenda" aria-hidden="true">
                         {fala.quem && <div className="esc-legenda-quem">{fala.quem}</div>}
