@@ -37,7 +37,7 @@ Lidos todos os blocos, glossários, `em_uma_frase`, `saida` e `o_que_mudou` dos 
 - **Piadas internas pouco claras para quem nunca programou.** "o fiscal do TRE" (`c-2`) e "a campanha da Carol" (`js-5`) pressupõem o enredo do jogo; no Passeio solto, quem chega direto não conhece. Vale uma frase de contexto ou trocar por algo geral.
 - **Comparações que ficam fracas.** `c-2` bloco 3 ("como procurar um preço na lista ordenada") não esclarece; `c-4` "demolir a casa e olhar o endereço do vizinho" é boa, mas é a única do roteiro com humor.
 - **Unidade.** `js-1` usa "300 milésimos de segundo" no bloco e "milissegundo" no glossário; vale uma só forma.
-- **Anacronismo a conferir.** `sql-1` diz que a loja usa PostgreSQL "em 2005" e `sql-3` fala em índice parcial. Índice parcial existe desde o PostgreSQL 7.2 (2002), então o texto fecha, mas a saída do `EXPLAIN` mostrada na `sql-3` ("Index Scan … (cost=…)") é do formato atual; para 2005 o formato é igual no essencial.
+- **Anacronismo a conferir (não verifiquei).** `sql-3` mostra um índice parcial e uma saída de `EXPLAIN` no estilo atual do PostgreSQL, numa fase situada em 2005. Vale confirmar com a versão de 2005 se o jogo quiser rigor de época.
 - **Nada promete o que o jogo não faz** além do que o contrato já cobre: nenhum roteiro fala de pontos, ranking, nem de testes escondidos. O Passeio só se descreve como leitura (`docs/passeio.md`).
 
 ## Ambiente da conferência
