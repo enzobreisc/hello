@@ -11,3 +11,8 @@
     bottom: 0;
     transform: translate(-50%, 70%);
 }
+
+/* O rótulo do PC azul tapava a etiqueta "Hello" (o Passeio) no canto de cima da tela, sobretudo no celular: sobe um pouco. */
+.esc[data-epoca='1989'] .esc-obj[data-objeto='obj-pc'] .esc-pilula {
+    transform: translate(-50%, -88%);
+}
