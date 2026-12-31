@@ -47,7 +47,7 @@ export default function AquiPerto({
                                 <Icone tipo={o.tipo} />
                                 <span className="esc-perto-nome">{o.rotulo}</span>
                                 {novas > 0 ? (
-                                    <span className="esc-selo">
+                                    <span className="esc-perto-novo">
                                         novo<span className="visualmente-oculto">: {novas === 1 ? '1 mensagem nova' : `${novas} mensagens novas`}</span>
                                     </span>
                                 ) : e?.estado ? (

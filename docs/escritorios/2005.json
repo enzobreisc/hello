@@ -3,8 +3,8 @@
   "fase": 4,
   "titulo": "Fundos do Galpão",
   "descricao_da_cena": "Escritório nos fundos do galpão de uma loja virtual, Campinas, 2005",
-  "cena": { "largura": 1280, "altura": 800, "recorte_celular": 560 },
-  "dev": { "ancora": [520, 780], "inicio": "w-meio" },
+  "cena": { "largura": 1280, "altura": 800, "recorte_celular": 560, "piso": "#91603C" },
+  "dev": { "ancora": [520, 780], "inicio": "w-meio", "escala": 0.8 },
   "waypoints": [
     { "id": "w-estante", "x": 130, "y": 780 },
     { "id": "w-email", "x": 335, "y": 780 },
@@ -91,7 +91,8 @@
     {
       "id": "obj-panelas", "numero": 16, "tipo": "segredo", "rotulo": "Caixas de panelas", "chegada": "Você está perto das caixas de panelas.", "atalho": 9,
       "descricao": "Caixas de panelas empilhadas até o teto: o estoque do Sr. Valadares.",
-      "area": { "x": 962, "y": 364, "w": 96, "h": 236 }, "para": "w-panelas"
+      "area": { "x": 962, "y": 364, "w": 96, "h": 236 }, "para": "w-panelas",
+      "some_quando": "porta_aberta"
     }
   ],
   "npcs": [

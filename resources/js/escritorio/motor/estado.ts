@@ -1,7 +1,7 @@
 import type { MensagemDeTarefa } from '../../canais/tipos';
 import { ehTraco } from '../../fase/reprodutor';
 import type { RespostaDaTentativa } from '../../tipos';
-import type { EscritorioDoServidor, NpcDoEscritorio, ObjetoDoEscritorio } from '../tipos';
+import type { EscritorioDoServidor, EstadoDeVisibilidade, NpcDoEscritorio, ObjetoDoEscritorio } from '../tipos';
 import { distancia } from './grafo';
 import type { Grafo, Ponto } from './grafo';
 
@@ -78,12 +78,18 @@ export function portaLiberada(c: ContextoDoEscritorio): boolean {
     return c.feitas >= c.total && c.total > 0 && c.fechamentoLido;
 }
 
-/** Os objetos que existem agora: a lembrança só depois que a porta abre, o Hello só nas tarefas que têm Passeio, e o NPC que já foi embora, nunca depois dela. */
+function estadoVale(estado: EstadoDeVisibilidade, liberada: boolean): boolean {
+    return estado === 'porta_aberta' ? liberada : !liberada;
+}
+
+/** Os objetos que existem agora: a lembrança só depois que a porta abre, o Hello só nas tarefas que têm Passeio, o NPC que já foi embora, nunca depois dela, e o objeto com `some_quando`/`so_quando` conforme o estado da porta. */
 export function objetosVisiveis(c: ContextoDoEscritorio): ObjetoDoEscritorio[] {
     const liberada = portaLiberada(c);
     const foram = new Set(c.conteudo.npcs.filter((n) => n.sai_ao_fechar).map((n) => n.objeto));
     return c.conteudo.objetos.filter((o) => {
         if (liberada && foram.has(o.id)) return false;
+        if (o.some_quando && estadoVale(o.some_quando, liberada)) return false;
+        if (o.so_quando && !estadoVale(o.so_quando, liberada)) return false;
         if (o.tipo === 'lembranca') return liberada;
         if (o.tipo === 'passeio') return c.conteudo.passeio_tarefas.includes(c.tarefaId);
         return true;

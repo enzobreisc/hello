@@ -3,7 +3,7 @@
   "fase": 2,
   "titulo": "Laboratório do disquete",
   "descricao_da_cena": "Laboratório de 1989, a sucursal do cartório",
-  "cena": { "largura": 1280, "altura": 800, "recorte_celular": 560 },
+  "cena": { "largura": 1280, "altura": 800, "recorte_celular": 560, "piso": "#9D7B53" },
   "dev": { "ancora": [680, 792], "inicio": "w-pc" },
   "waypoints": [
     { "id": "w-modem", "x": 150, "y": 792 },

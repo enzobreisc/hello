@@ -3,8 +3,8 @@
   "fase": 6,
   "titulo": "Andar do Time de Produto",
   "descricao_da_cena": "Andar do time de produto, 2026, sexta-feira no fim da tarde",
-  "cena": { "largura": 1280, "altura": 800, "recorte_celular": 560 },
-  "dev": { "ancora": [730, 790], "inicio": "w-notebook" },
+  "cena": { "largura": 1280, "altura": 800, "recorte_celular": 560, "piso": "#413B55" },
+  "dev": { "ancora": [730, 790], "inicio": "w-notebook", "escala": 0.8 },
   "waypoints": [
     { "id": "w-tania", "x": 180, "y": 790 },
     { "id": "w-caio", "x": 265, "y": 790 },

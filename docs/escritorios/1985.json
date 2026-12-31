@@ -3,7 +3,7 @@
   "fase": 1,
   "titulo": "Laboratório de Micros",
   "descricao_da_cena": "Laboratório de micros, 1985, a mesa do fundo",
-  "cena": { "largura": 1280, "altura": 800, "recorte_celular": 560 },
+  "cena": { "largura": 1280, "altura": 800, "recorte_celular": 560, "piso": "#736246" },
   "dev": { "ancora": [771, 784], "inicio": "w-xt" },
   "waypoints": [
     { "id": "w-dalva", "x": 300, "y": 784 },

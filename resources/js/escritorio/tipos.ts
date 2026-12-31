@@ -34,7 +34,14 @@ export interface ObjetoDoEscritorio {
     npc?: string;
     /** Só no `segredo`: as falas deste objeto. Sem elas, vale o bloco `segredo` da época. */
     falas?: string[];
+    /** Some da cena, da lista e dos atalhos enquanto o estado vale (só segredo, guia e saída). */
+    some_quando?: EstadoDeVisibilidade;
+    /** Só existe enquanto o estado vale. Não vem junto com `some_quando`. */
+    so_quando?: EstadoDeVisibilidade;
 }
+
+/** `porta_aberta`: 5/5 e fechamento lido, o mesmo momento em que a arte troca para o cenário de dezembro. */
+export type EstadoDeVisibilidade = 'porta_aberta' | 'porta_trancada';
 
 export interface NpcDoEscritorio {
     id: string;
@@ -54,8 +61,10 @@ export interface EscritorioDoServidor {
     fase: number;
     titulo: string;
     descricao_da_cena: string;
-    cena: { largura: number; altura: number; recorte_celular: number };
-    dev: { ancora: [number, number]; inicio: string };
+    /** `piso` (#RRGGBB): a cor do chão na borda de baixo; no desktop, ela preenche o que sobra do palco sob a cena. */
+    cena: { largura: number; altura: number; recorte_celular: number; piso?: string };
+    /** `escala` (0,5 a 1): o tamanho do dev na cena, em torno da âncora (os pés). Sem ele, 1. */
+    dev: { ancora: [number, number]; inicio: string; escala?: number };
     waypoints: Waypoint[];
     ligacoes: [string, string][];
     objetos: ObjetoDoEscritorio[];

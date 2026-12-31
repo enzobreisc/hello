@@ -291,7 +291,7 @@ describe('o escritório de 2000 ligado às mensagens da fase de PHP', () => {
             const proprias = conteudo.objetos.find((o) => o.id === id)!.falas!;
             expect(proprias.length).toBeGreaterThanOrEqual(2);
             fireEvent.click(objeto(id));
-            await waitFor(() => expect(proprias).toContain(screen.getByRole('status').textContent));
+            await waitFor(() => expect(proprias.some((f) => screen.getByRole('status').textContent?.endsWith(f))).toBe(true));
         }
         expect(p.mesa.abrirMesa).not.toHaveBeenCalled();
     });

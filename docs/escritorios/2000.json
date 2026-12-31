@@ -3,7 +3,7 @@
   "fase": 3,
   "titulo": "Agência de Sites",
   "descricao_da_cena": "Agência de sites numa casa velha de São Paulo, de madrugada, a mesa do dev",
-  "cena": { "largura": 1280, "altura": 800, "recorte_celular": 560 },
+  "cena": { "largura": 1280, "altura": 800, "recorte_celular": 560, "piso": "#BB8F60" },
   "dev": { "ancora": [952, 774], "inicio": "w-pc" },
   "waypoints": [
     { "id": "w-estante", "x": 110, "y": 774 },

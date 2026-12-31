@@ -7,6 +7,7 @@ import { construirGrafo } from './grafo';
 import { falaDoNpc, falasDoSegredo, mensagemParaAbrir, mensagensDoObjeto, naoLidasDoObjeto, nomeDeQuemEntrega, objetoDoCanalDoNpc, objetosVisiveis, ordenarPorProximidade, portaLiberada, resultadoDaTentativa, saidaDaTentativa, textoDoCalendario } from './estado';
 import type { ContextoDoEscritorio } from './estado';
 import conteudoJson from '../../../../docs/escritorios/1985.json';
+import conteudo2005Json from '../../../../docs/escritorios/2005.json';
 import asm1 from '../../../../docs/mensagens/asm-1.json';
 
 const conteudo = { ...conteudoJson, passeio_tarefas: ['asm-1'] } as unknown as EscritorioDoServidor;
@@ -115,6 +116,35 @@ describe('o que existe agora', () => {
         expect(aberta).toContain('obj-naldo');
         // Sem a marca no JSON, ninguém sai (1985 não muda).
         expect(ids(ctx({ feitas: 5, fechamentoLido: true }))).toContain('obj-dalva');
+    });
+
+    it('some_quando e so_quando escondem o objeto conforme a porta, e só ela (não as tarefas feitas)', () => {
+        const c = structuredClone(conteudo);
+        c.objetos.find((o) => o.id === 'obj-balde')!.some_quando = 'porta_aberta';
+        c.objetos.find((o) => o.id === 'obj-estante')!.so_quando = 'porta_aberta';
+        const ids = (x: ContextoDoEscritorio) => objetosVisiveis(x).map((o) => o.id);
+        const trancada = ids(ctx({ conteudo: c }));
+        expect(trancada).toContain('obj-balde');
+        expect(trancada).not.toContain('obj-estante');
+        // 5/5 sem o fechamento lido: a porta ainda está trancada, e a arte ainda é a de antes.
+        const quaseLa = ids(ctx({ conteudo: c, feitas: 5, fechamentoLido: false }));
+        expect(quaseLa).toContain('obj-balde');
+        expect(quaseLa).not.toContain('obj-estante');
+        const aberta = ids(ctx({ conteudo: c, feitas: 5, fechamentoLido: true }));
+        expect(aberta).not.toContain('obj-balde');
+        expect(aberta).toContain('obj-estante');
+        // `porta_trancada` é o inverso.
+        c.objetos.find((o) => o.id === 'obj-balde')!.some_quando = 'porta_trancada';
+        expect(ids(ctx({ conteudo: c }))).not.toContain('obj-balde');
+        expect(ids(ctx({ conteudo: c, feitas: 5, fechamentoLido: true }))).toContain('obj-balde');
+    });
+
+    it('2005: as caixas de panelas (tecla 9) somem junto com a arte, quando a porta abre', () => {
+        const c2005 = { ...conteudo2005Json, passeio_tarefas: [] } as unknown as EscritorioDoServidor;
+        const c = (extra: Partial<ContextoDoEscritorio>) => ({ ...ctx({ conteudo: c2005, tarefaId: 'sql-5', ...extra }) });
+        const panelas = (x: ContextoDoEscritorio) => objetosVisiveis(x).find((o) => o.atalho === 9);
+        expect(panelas(c({ feitas: 5, fechamentoLido: false }))?.id).toBe('obj-panelas');
+        expect(panelas(c({ feitas: 5, fechamentoLido: true }))).toBeUndefined();
     });
 
     it('a porta abre com as cinco tarefas feitas E o fechamento lido', () => {

@@ -86,6 +86,9 @@ class CarregadorDeEscritorio
         $largura = self::inteiro($cena, 'largura', 200, 4000, $erros, 'cena.');
         $altura = self::inteiro($cena, 'altura', 200, 4000, $erros, 'cena.');
         self::inteiro($cena, 'recorte_celular', 200, 4000, $erros, 'cena.');
+        if (array_key_exists('piso', $cena) && (! is_string($cena['piso']) || preg_match('/^#[0-9a-fA-F]{6}$/', $cena['piso']) !== 1)) {
+            $erros[] = 'cena.piso deve ser uma cor no formato #RRGGBB.';
+        }
 
         // Waypoints e ligações: o grafo por onde o dev anda.
         $waypoints = [];
@@ -139,6 +142,13 @@ class CarregadorDeEscritorio
         }
         if (! is_string($dev['inicio'] ?? null) || ! isset($waypoints[$dev['inicio']])) {
             $erros[] = 'dev.inicio deve ser um waypoint que existe.';
+        }
+        if (array_key_exists('escala', $dev) && (! (is_int($dev['escala']) || is_float($dev['escala'])) || $dev['escala'] < Catalogo::ESCALA_MINIMA_DO_DEV || $dev['escala'] > 1)) {
+            $erros[] = 'dev.escala deve ser um número de '.Catalogo::ESCALA_MINIMA_DO_DEV.' a 1.';
+        }
+        $extra = array_diff(array_keys($dev), ['ancora', 'inicio', 'escala']);
+        if ($extra !== []) {
+            $erros[] = 'dev tem campo fora do contrato: '.implode(', ', $extra).'.';
         }
 
         // Objetos.
@@ -229,6 +239,19 @@ class CarregadorDeEscritorio
                 } else {
                     self::listaDeFalas($o['falas'], "{$id}.falas", $erros);
                 }
+            }
+            foreach (['some_quando', 'so_quando'] as $campo) {
+                if (! array_key_exists($campo, $o)) {
+                    continue;
+                }
+                if (! in_array($tipo, Catalogo::TIPOS_QUE_SOMEM, true)) {
+                    $erros[] = "{$id}.{$campo} só existe em objeto do tipo ".implode(', ', Catalogo::TIPOS_QUE_SOMEM).'.';
+                } elseif (! is_string($o[$campo]) || ! in_array($o[$campo], Catalogo::ESTADOS_DE_VISIBILIDADE, true)) {
+                    $erros[] = "{$id}.{$campo} deve ser um de: ".implode(', ', Catalogo::ESTADOS_DE_VISIBILIDADE).'.';
+                }
+            }
+            if (array_key_exists('some_quando', $o) && array_key_exists('so_quando', $o)) {
+                $erros[] = "{$id}: use some_quando ou so_quando, não os dois.";
             }
             if ($tipo === 'guia' && (! is_string($o['guia'] ?? null) || preg_match('/^[a-z]{1,5}$/', $o['guia']) !== 1)) {
                 $erros[] = "{$id}.guia deve ser a linguagem do guia (\"asm\").";
@@ -540,6 +563,11 @@ class CarregadorDeEscritorio
             if ($o['tipo'] === 'npc') {
                 $saida['npc'] = (string) $o['npc'];
             }
+            foreach (['some_quando', 'so_quando'] as $campo) {
+                if (isset($o[$campo])) {
+                    $saida[$campo] = (string) $o[$campo];
+                }
+            }
             if ($o['tipo'] === 'segredo' && isset($o['falas'])) {
                 $saida['falas'] = array_values(array_map('strval', $o['falas']));
             }
@@ -581,8 +609,8 @@ class CarregadorDeEscritorio
             'fase' => (int) $d['fase'],
             'titulo' => (string) $d['titulo'],
             'descricao_da_cena' => (string) $d['descricao_da_cena'],
-            'cena' => ['largura' => (int) $d['cena']['largura'], 'altura' => (int) $d['cena']['altura'], 'recorte_celular' => (int) $d['cena']['recorte_celular']],
-            'dev' => ['ancora' => [(int) $d['dev']['ancora'][0], (int) $d['dev']['ancora'][1]], 'inicio' => (string) $d['dev']['inicio']],
+            'cena' => ['largura' => (int) $d['cena']['largura'], 'altura' => (int) $d['cena']['altura'], 'recorte_celular' => (int) $d['cena']['recorte_celular']] + (isset($d['cena']['piso']) ? ['piso' => strtoupper((string) $d['cena']['piso'])] : []),
+            'dev' => ['ancora' => [(int) $d['dev']['ancora'][0], (int) $d['dev']['ancora'][1]], 'inicio' => (string) $d['dev']['inicio']] + (isset($d['dev']['escala']) ? ['escala' => (float) $d['dev']['escala']] : []),
             'waypoints' => array_map(fn (array $w) => ['id' => (string) $w['id'], 'x' => (int) $w['x'], 'y' => (int) $w['y']], $d['waypoints']),
             'ligacoes' => array_map(fn (array $l) => [(string) $l[0], (string) $l[1]], $d['ligacoes']),
             'objetos' => $objetos,

@@ -267,7 +267,7 @@ describe('a cena de 2015 montada pelo motor', () => {
         await montar(p);
         for (const id of ['obj-mapa', 'obj-cafe']) {
             fireEvent.click(objeto(id));
-            expect(conteudo.objetos.find((o) => o.id === id)!.falas).toContain(screen.getByRole('status').textContent);
+            expect(conteudo.objetos.find((o) => o.id === id)!.falas!.some((f) => screen.getByRole('status').textContent?.endsWith(f))).toBe(true);
         }
         expect(p.mesa.abrirMesa).not.toHaveBeenCalled();
     });

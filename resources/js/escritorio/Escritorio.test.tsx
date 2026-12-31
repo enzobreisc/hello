@@ -100,6 +100,20 @@ describe('a cena', () => {
         expect(document.querySelector('.esc-dev')?.closest('[aria-hidden="true"]')).not.toBeNull();
     });
 
+    it('dev.escala encolhe o dev em torno dos pés, e cena.piso continua o chão sob a cena', async () => {
+        await montar();
+        const [ax, ay] = conteudo.dev.ancora;
+        expect(conteudo.cena.piso).toMatch(/^#[0-9A-Fa-f]{6}$/);
+        expect(document.querySelector('.esc-piso')).toHaveStyle({ background: conteudo.cena.piso });
+        // 1985 não encolhe o dev: sem transform.
+        expect(document.querySelector('.esc-dev > g')?.getAttribute('transform')).toBeNull();
+        cleanup();
+        const c = structuredClone(conteudo);
+        c.dev.escala = 0.8;
+        await montar(props({ conteudo: c }));
+        expect(document.querySelector('.esc-dev > g')?.getAttribute('transform')).toBe(`translate(${ax} ${ay}) scale(0.8) translate(${-ax} ${-ay})`);
+    });
+
     it('cada objeto é um botão de verdade, com nome falado e atalho', async () => {
         await montar();
         const telefone = screen.getByRole('button', { name: /^Telefone\. Telefone de disco/ });
@@ -193,6 +207,9 @@ describe('canais', () => {
         const mural = objeto('obj-mural');
         expect(within(mural).getByText('novo')).toBeInTheDocument();
         expect(mural.getAttribute('aria-label')).toMatch(/\d mensage(ns|m) nova/);
+        // Na lista o "novo" tem classe própria (`.esc-selo` é do selo de som).
+        expect(document.querySelector('.esc-perto-item .esc-perto-novo')).not.toBeNull();
+        expect(document.querySelector('.esc-perto-item .esc-selo')).toBeNull();
         // Tudo lido: o selo some.
         cleanup();
         const lidas = new Set(doRemetente(asm1).map((m) => m.id));
@@ -434,6 +451,20 @@ describe('calendário, HUD e porta', () => {
         await montar(p);
         fireEvent.keyDown(window, { key: '1' });
         expect(p.aoIrAoCodigo).toHaveBeenCalledTimes(1);
+    });
+
+    it('o atalho de um objeto sem janela (segredo, calendário, porta) leva o foco ao objeto e anuncia onde o dev chegou', async () => {
+        await montar(props());
+        for (const id of ['obj-balde', 'obj-calendario', 'obj-porta']) {
+            const o = conteudo.objetos.find((x) => x.id === id)!;
+            expect(o.atalho, id).not.toBeNull();
+            document.body.focus();
+            fireEvent.keyDown(window, { key: String(o.atalho) });
+            expect(document.activeElement, id).toBe(objeto(id));
+            expect(screen.getByRole('status'), id).toHaveTextContent(o.chegada);
+        }
+        // A fala vem junto com a chegada, numa frase só.
+        expect(screen.getByRole('status')).toHaveTextContent(/^Você está na porta do corredor\..+0\/5/);
     });
 
     it('as teclas de atalho não valem enquanto o jogador digita', async () => {
