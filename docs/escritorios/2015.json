@@ -59,7 +59,12 @@
     {
       "id": "obj-mapa", "numero": 6, "tipo": "segredo", "rotulo": "Mapa do bairro", "chegada": "Você está no mapa do bairro.", "atalho": 6,
       "descricao": "O mapa do bairro, com pinos de eletricista, diarista e professor.",
-      "area": { "x": 830, "y": 100, "w": 180, "h": 184 }, "para": "w-mesa"
+      "area": { "x": 830, "y": 100, "w": 180, "h": 184 }, "para": "w-mesa",
+      "falas": [
+        "Pino de eletricista, pino de diarista, pino de professor. Alguém vai precisar de um deles às 18h.",
+        "O mapa do bairro é o produto inteiro, preso na parede com tachinha.",
+        "Cada pino é uma pessoa que alguém ainda vai achar por perto."
+      ]
     },
     {
       "id": "obj-estante", "numero": 7, "tipo": "guia", "rotulo": "Estante", "chegada": "Você está na estante.", "atalho": 7,
@@ -109,7 +114,12 @@
     {
       "id": "obj-cafe", "numero": 15, "tipo": "segredo", "rotulo": "Máquina de café", "chegada": "Você está na máquina de café.",
       "descricao": "Máquina de café de cápsula, com um bilhete colado: ACABOU.",
-      "area": { "x": 198, "y": 398, "w": 162, "h": 212 }, "para": "w-cafe"
+      "area": { "x": 198, "y": 398, "w": 162, "h": 212 }, "para": "w-cafe",
+      "falas": [
+        "O bilhete diz ACABOU. A cápsula acaba sempre na hora de fechar o cartão.",
+        "Comprar café já virou cartão no quadro.",
+        "A máquina estala, pensa e não sai nada."
+      ]
     },
     {
       "id": "obj-passeio", "numero": 16, "tipo": "passeio", "rotulo": "Hello", "chegada": "Você está no Hello, sobre o notebook.",
@@ -172,8 +182,14 @@
     "sem_fechamento": "As cinco tarefas estão entregues. Falta ler o chat: o Hello tem a última mensagem.",
     "aberta": "Porta aberta. Do outro lado, 2026."
   },
+  "calendario": {
+    "andamento": "{feitas} de {total} tarefas feitas. Faltam {faltam}.",
+    "fechada": "{feitas} de {total} cartões no Feito. O ciclo fechou."
+  },
   "lembranca": {
     "objeto": "obj-adesivo",
+    "quem": "bia",
+    "formato": "peca",
     "fala": "Cola esse adesivo no notebook. Quando um PR crescer demais, olha para ele antes de abrir.",
     "frente": "Isso é um PR pequeno",
     "verso": "agora com uma estrela"

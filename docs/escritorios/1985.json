@@ -147,8 +147,14 @@
     "sem_fechamento": "As cinco tarefas estão feitas. Falta atender o telefone: a Zilda quer fechar a conversa.",
     "aberta": "Porta aberta. Do outro lado do corredor, 1989."
   },
+  "calendario": {
+    "andamento": "{feitas} de {total} tarefas feitas. Faltam {faltam}.",
+    "fechada": "{feitas} de {total} folhas viradas. A fase está fechada."
+  },
   "lembranca": {
     "objeto": "obj-folha",
+    "quem": "dalva",
+    "formato": "folha",
     "fala": "Toma uma folha do meu caderno. De um lado, \"existe\". Do outro, \"versão 2, anotada\". Nunca dei isso a ninguém.",
     "frente": "existe",
     "verso": "versão 2, anotada"

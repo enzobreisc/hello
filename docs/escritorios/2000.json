@@ -49,12 +49,22 @@
     {
       "id": "obj-fax", "numero": 5, "tipo": "segredo", "rotulo": "Fax", "chegada": "Você está no fax.", "atalho": 5,
       "descricao": "Fax com um papel URGENTE saindo. O Dr. Fausto manda fax quando quer deixar claro.",
-      "area": { "x": 500, "y": 646, "w": 110, "h": 134 }, "para": "w-recepcao"
+      "area": { "x": 500, "y": 646, "w": 110, "h": 134 }, "para": "w-recepcao",
+      "falas": [
+        "O fax cospe um papel com URGENTE na primeira linha.",
+        "O Dr. Fausto manda fax quando quer deixar claro que é sério.",
+        "Fax ligado de madrugada nunca é bom sinal."
+      ]
     },
     {
       "id": "obj-telefone", "numero": 6, "tipo": "segredo", "rotulo": "Telefone", "chegada": "Você está no telefone.", "atalho": 6,
       "descricao": "Telefone fixo, de fio, na prateleira. Toca à toa, em pulso único, depois da meia-noite.",
-      "area": { "x": 366, "y": 186, "w": 163, "h": 84 }, "para": "w-modem"
+      "area": { "x": 366, "y": 186, "w": 163, "h": 84 }, "para": "w-modem",
+      "falas": [
+        "O telefone toca à toa, um pulso só, e para.",
+        "Pulso único: toca uma vez e desiste. Depois da meia-noite é assim.",
+        "Ninguém atende. Quem liga já sabe que ninguém atende."
+      ]
     },
     {
       "id": "obj-estante", "numero": 7, "tipo": "guia", "rotulo": "Apostila de PHP", "chegada": "Você está na estante da Apostila de PHP.", "atalho": 7,
@@ -98,7 +108,12 @@
     {
       "id": "obj-pizza", "numero": 14, "tipo": "segredo", "rotulo": "Pizza fria", "chegada": "Você está perto da pizza.",
       "descricao": "Caixa de pizza aberta na recepção. Fria há horas.",
-      "area": { "x": 684, "y": 427, "w": 56, "h": 53 }, "para": "w-tico"
+      "area": { "x": 684, "y": 427, "w": 56, "h": 53 }, "para": "w-tico",
+      "falas": [
+        "Hoje é calabresa. Ontem também.",
+        "A pizza está fria há horas. Alguém ainda pega uma fatia.",
+        "A caixa está aberta na recepção, e ninguém lembra quem pediu."
+      ]
     },
     {
       "id": "obj-passeio", "numero": 15, "tipo": "passeio", "rotulo": "Passeio com o Hello", "chegada": "Você está no Psiu do PC, com o Hello.",
@@ -108,7 +123,7 @@
   ],
   "npcs": [
     {
-      "id": "kelly", "objeto": "obj-kelly", "nome": "Kelly", "remetente": "kelly",
+      "id": "kelly", "objeto": "obj-kelly", "nome": "Kelly", "remetente": "kelly", "abre": "obj-psiu",
       "bordao": "É pra ontem.",
       "reacoes": {
         "nenhuma": "É pra ontem. Já começou?",
@@ -117,7 +132,7 @@
       }
     },
     {
-      "id": "tico", "objeto": "obj-tico", "nome": "Tico", "remetente": "tico",
+      "id": "tico", "objeto": "obj-tico", "nome": "Tico", "remetente": "tico", "abre": "obj-psiu",
       "bordao": "Fica melhor com animação.",
       "reacoes": {
         "nenhuma": "Fica melhor com animação. Mas ainda não tem nada pra eu testar.",
@@ -153,8 +168,14 @@
     "sem_fechamento": "As cinco tarefas estão feitas. Falta abrir o Carteiro: a Kelly escreveu para fechar a fase.",
     "aberta": "Porta aberta. O modem desliga, e do outro lado está 2005."
   },
+  "calendario": {
+    "andamento": "{feitas} de {total} tarefas feitas. Faltam {faltam}.",
+    "fechada": "{feitas} de {total} tarefas feitas. O expediente acabou."
+  },
   "lembranca": {
     "objeto": "obj-cracha",
+    "quem": "kelly",
+    "formato": "peca",
     "fala": "Toma o seu crachá. Digitei o seu nome errado de propósito, para você lembrar de conferir a entrada do usuário.",
     "frente": "Crachá da agência",
     "verso": "O nome errado é de propósito."

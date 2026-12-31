@@ -119,7 +119,7 @@
   ],
   "npcs": [
     {
-      "id": "vania", "objeto": "obj-vania", "nome": "Vânia", "remetente": "vania",
+      "id": "vania", "objeto": "obj-vania", "nome": "Vânia", "remetente": "vania", "abre": "obj-mural",
       "bordao": "Compila antes de opinar.",
       "reacoes": {
         "nenhuma": "Já rodou alguma coisa? Compila antes de opinar.",
@@ -154,8 +154,14 @@
     "sem_fechamento": "As cinco tarefas estão feitas. Falta ler o bilhete da Vânia, que fecha a fase.",
     "aberta": "Porta aberta, e o rádio mudo. Do outro lado, o ano 2000."
   },
+  "calendario": {
+    "andamento": "{feitas} de {total} tarefas feitas. Faltam {faltam}.",
+    "fechada": "{feitas} de {total} tarefas feitas. A apuração fechou."
+  },
   "lembranca": {
     "objeto": "obj-disquete",
+    "quem": "vania",
+    "formato": "peca",
     "fala": "Deixei um disquete na tua mesa. Não formata. Não é pedido, é herança.",
     "frente": "hello.c",
     "verso": "NÃO FORMATAR"
