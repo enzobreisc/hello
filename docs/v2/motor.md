@@ -85,7 +85,7 @@ Conferido no navegador, mudo, em 390 e 1440 px, nas seis épocas com 0/5, 2/5 e 
 
 | Achado | Antes | Depois |
 | --- | --- | --- |
-| Rótulo cortado na borda do recorte a 390 px | 25 dos 36 estados tinham rótulo fora do recorte (2000: "Porta da casa" 28 px para fora; 2005: "E-mail da Marlene" e "Mensageiro"; 2026: "Painel de alertas") | nenhum, nos 36 estados (6 épocas x 3 x 2 larguras) |
+| Rótulo cortado na borda do recorte a 390 px | 14 dos 36 estados (todos a 390 px; a 1440 nenhum) tinham rótulo fora do recorte (2000: "Porta da casa" 28 px para fora; 2005: "E-mail da Marlene" e "Mensageiro"; 2026: "Painel de alertas") | nenhum, nos 36 estados (6 épocas x 3 x 2 larguras) |
 | Atalho 1..9 em segredo, porta, calendário | o dev andava, o foco ficava no `body` e o leitor de tela só ouvia a fala | o foco vai ao objeto e o anúncio é a chegada mais a fala |
 | Caixas de panelas (2005, 5/5) tocáveis sem arte | existia na lista e na tecla 9 | `some_quando: "porta_aberta"`: some da cena, da lista e da tecla 9 junto com a arte |
 | `.esc-selo` de dois donos | regra provisória `.esc-perto-item .esc-selo` | `.esc-perto-novo`; a regra provisória saiu |
