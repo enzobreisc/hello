@@ -128,3 +128,17 @@ main .inicio-marca {
         animation: none;
     }
 }
+
+/* Links soltos da entrada ("Ver por dentro", "Status"): alvo de toque de 44 px, sem mexer no texto. */
+.inicio-mais {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 12px;
+}
+
+.inicio-mais a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+}

@@ -1294,7 +1294,9 @@
 }
 
 .fase .guia summary {
-    min-height: 32px;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
     font-weight: 700;
     cursor: pointer;
 }
