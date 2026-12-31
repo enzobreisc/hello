@@ -173,6 +173,12 @@
     background: var(--esc-tinta);
 }
 
+/* No desktop a coluna da direita é do painel (a tarefa em cima, "Aqui perto" e a porta embaixo): a cena ocupa o resto da
+   largura e nada a cobre (1440 x 900: a cena de 1108 x 692 termina onde o painel começa). */
+.esc:not([data-celular]) .esc-palco {
+    padding-right: 332px;
+}
+
 .esc-recorte {
     position: relative;
     width: min(100%, calc((100dvh - var(--esc-hud)) * 1.6));

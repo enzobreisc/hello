@@ -25,6 +25,27 @@ O escritório **não escreve** progresso, ponto nem tentativa. Tudo que ele most
 
 O motor não muda. Se uma época pedir um comportamento que o motor não tem, isso é mudança de motor, não de época.
 
+## Campos do contrato por época (E1.1, correções do motor)
+
+Todos validados em `CarregadorDeEscritorio::validar`, montados campo a campo em `tipar` e tipados em `resources/js/escritorio/tipos.ts`. Campo novo que não esteja nos três não chega ao navegador.
+
+| Campo | Obrigatório | O que faz |
+| --- | --- | --- |
+| `lembranca.quem` | sim | O id de um NPC do arquivo: é quem fala (com o nome dele) quando a porta destrava. Antes era sempre a Dalva. |
+| `lembranca.formato` | sim | `folha` (frente e verso, como o caderno de 1985; `verso` obrigatório) ou `peca` (um objeto só: `frente` é o título e `verso`, opcional, a legenda; sem a inclinação da folha). |
+| `calendario.andamento` e `calendario.fechada` | não | O que o calendário diz, com `{feitas}`, `{total}` e `{faltam}`. Sem o bloco, texto neutro ("tarefas feitas"). 1985 usa "folhas viradas". |
+| `objetos[].falas` | não | Só em objeto `segredo`: de 2 a 10 falas, sem repetição, só dele, com contador próprio (`hello:escritorio:segredo:<fase>:<objeto>`). Sem `falas`, vale o bloco `segredo` da época e o contador antigo (`hello:escritorio:segredo:<fase>`). |
+| `npcs[].abre` | não | O objeto de canal que o NPC abre ao ser tocado. Precisa ser `canal` e listar o remetente do NPC em `de`. Sem ele, o primeiro canal do remetente (como antes). |
+| `npcs[].sai_ao_fechar` | não | O NPC já foi embora com a porta aberta (5/5 e fechamento lido): some da cena e da lista, junto com o botão. Usado em 2026. |
+
+A arte da época também recebe do motor (todos opcionais, as épocas antigas não mudam):
+
+- `Cenario` recebe `jogador`, o nome do jogador (`mesa.nome`). Só 2000 desenha nome (o crachá, `2000/cracha.ts`: errado de propósito, "Ana" vira "ANNA"; só letras, o texto entra como filho de `<text>`).
+- `Dev` recebe `variante`, o que `pacote.varianteDoDev(feitas, portaAberta)` devolve. 2000 troca o dev sentado pelo de pé, ao lado da cadeira vazia, quando a porta abre (`desktop-porta.html`). As outras épocas mostram o mesmo dev nas telas aprovadas, então não têm variante.
+- O gerador de 2000 (`tools/escritorio/gerar-cena-2000.mjs`) produz as duas variantes e a cadeira vazia; não edite `Arte2000.tsx` à mão.
+
+**Painel "Aqui perto"**: no desktop (a partir de 900 px) a coluna da direita é do painel e da tarefa em curso; a cena ocupa o resto (`.esc-palco` com `padding-right`). Nada cobre a porta nem os objetos. No celular o painel continua embaixo da cena.
+
 ## Desvios do plano (decididos na construção)
 
 - **Tipo `porta`**: o plano lista o objeto 9 como `calendario`; o JSON usa `porta` para a porta e mantém um `calendario` próprio (#8). O teste de contrato normaliza isso.
