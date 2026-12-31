@@ -417,12 +417,20 @@
     flex: 1;
 }
 
-.esc-selo {
+/* "novo" do Aqui perto. O selo de som (sons/sons.css) usa o mesmo nome de classe, absoluto no canto da cena: aqui desfaz tudo. */
+.esc-perto-item .esc-selo {
+    position: static;
+    display: inline-block;
+    max-width: none;
     padding: 2px 7px;
+    border: 0;
     border-radius: 99px;
     background: var(--esc-ambar);
     color: var(--esc-tinta);
     font: 700 11px var(--hello-fonte-mono, 'IBM Plex Mono', monospace);
+    pointer-events: auto;
+    transform: none;
+    animation: none;
 }
 
 .esc-estado,
