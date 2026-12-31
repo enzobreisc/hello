@@ -325,4 +325,19 @@ describe("Ordem da entrada: introdução → modo → abertura → fase", () => 
         expect(visit).toHaveBeenCalledWith("/passeio");
         expect(visit).not.toHaveBeenCalledWith("/abertura");
     });
+    it("vindo do Passeio, abre nos cartões com o Fácil marcado e uma nota, sem gravar nada sozinho", () => {
+        const fetchSpy = vi.spyOn(globalThis, "fetch");
+        render(<Modo modos={modos} atual="normal" primeiraFase={1} sugerido="facil" />);
+        expect(screen.getByRole("heading", { name: "Como você quer jogar?" })).toBeInTheDocument();
+        expect(screen.getByRole("radio", { name: "Fácil" })).toBeChecked();
+        expect(screen.getByRole("note")).toHaveTextContent(/Depois do Passeio/);
+        expect(screen.getByRole("button", { name: "Começar no modo Fácil" })).toBeInTheDocument();
+        expect(fetchSpy).not.toHaveBeenCalled();
+    });
+
+    it("sem sugestão, nada muda: a pergunta continua a primeira tela", () => {
+        render(<Modo modos={modos} atual="normal" primeiraFase={1} />);
+        expect(screen.getByRole("heading", { name: "Você já programou?" })).toBeInTheDocument();
+        expect(screen.queryByRole("note")).toBeNull();
+    });
 });

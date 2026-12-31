@@ -10,6 +10,7 @@ import GuiaDaLinguagem from '../GuiaDaLinguagem';
 import { useMesaDaFase } from '../mesa/contexto';
 import PassosGuiados from '../PassosGuiados';
 import Pistas from '../Pistas';
+import AvisoDeAjuda from '../AvisoDeAjuda';
 import SolucaoDaTarefa from '../SolucaoDaTarefa';
 import type { Jogo } from '../useJogo';
 import '../apoio.css';
@@ -139,6 +140,7 @@ export default function PainelDoPedido({ jogo, config, logado, pistasAbertas, on
                 </div>
             )}
 
+            <AvisoDeAjuda comAjuda={progresso.com_ajuda === true} concluida={concluida} />
             {jogo.modo === 'facil' && dif?.facil && !concluida && <PassosGuiados tarefa={tarefa.id} conteudo={dif.facil} etapa={jogo.etapaAtual} />}
             {logado && dif?.guia && dif.linguagem && jogo.modo !== 'dificil' && (
                 <GuiaDaLinguagem linguagem={dif.linguagem} tarefa={tarefa.id} abertoPorPadrao={jogo.modo === 'facil'} glossarioDaTarefa={dif.facil?.glossario} />

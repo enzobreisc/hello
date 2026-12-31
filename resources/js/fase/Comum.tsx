@@ -16,6 +16,7 @@ import ContadorDeTentativas from './ContadorDeTentativas';
 import GuiaDaLinguagem from './GuiaDaLinguagem';
 import PassosGuiados from './PassosGuiados';
 import ResumoDaTarefa from './ResumoDaTarefa';
+import AvisoDeAjuda from './AvisoDeAjuda';
 import SolucaoDaTarefa from './SolucaoDaTarefa';
 
 export interface PropsDoLayout {
@@ -96,6 +97,7 @@ export function Acompanhamento({ jogo, logado, mostrarEtapas = true }: { jogo: J
                     </button>
                 </p>
             )}
+            <AvisoDeAjuda comAjuda={progresso.com_ajuda === true} concluida={concluida} />
             {jogo.modo === 'facil' && dif?.facil && !concluida && <PassosGuiados tarefa={tarefa.id} conteudo={dif.facil} etapa={jogo.etapaAtual} />}
             {logado && dif?.guia && dif.linguagem && jogo.modo !== 'dificil' && (
                 <GuiaDaLinguagem linguagem={dif.linguagem} tarefa={tarefa.id} abertoPorPadrao={jogo.modo === 'facil'} glossarioDaTarefa={dif.facil?.glossario} />
