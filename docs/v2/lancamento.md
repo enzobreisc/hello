@@ -8,7 +8,7 @@ Este arquivo é a checklist para **ligar o escritório no Render** e o roteiro d
 
 | Item | Estado | O que fazer |
 | --- | --- | --- |
-| **O navegador não envia os marcos** | **Bloqueia.** `enviarMarcos` (`resources/js/conquistas/avisos.ts`) existe e tem teste, mas nenhum componente o chama; só `MarcosController` concede conquista. Ligado assim, nenhuma das 16 conquistas é concedida, `/conquistas` mostra tudo por ganhar e o bloco do escritório em `/status` fica vazio | Ligar o envio em lote em `Escritorio.tsx` (no máximo 1 pedido a cada 20 s e 1 ao sair da fase), com teste. Ou decidir lançar sem conquistas e dizer isso no README, que hoje já fala da lacuna |
+| ~~O navegador não envia os marcos~~ | **Resolvido (E11).** `Escritorio.tsx` envia as visitas em lote por `motor/marcos.ts` (até 20 ids, 1 pedido a cada 20 s, 1 ao sair da fase, falha silenciosa). Conferir no banco que `marcos_escritorio` enche com o flag ligado | Nada a fazer; só conferir depois de ligar |
 | Teste de carga com o flag ligado | Não existe (`docs/carga.md`) | Opcional; o custo medido é +3 consultas e +7 a 9 KB por visita à fase |
 | `render.yaml` não lista `HELLO_ESCRITORIO` | Normal: o padrão é desligado | Não editar o arquivo; ligar só no painel (abaixo). Se o dono quiser que o flag fique registrado no Blueprint, acrescentar `HELLO_ESCRITORIO` com `value: "false"` primeiro, em PR à parte |
 

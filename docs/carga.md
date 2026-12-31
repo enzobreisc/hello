@@ -63,7 +63,7 @@ Data: 2026-12-30. **Não houve teste de carga com o flag ligado.** Não existe s
 
 Conta de projeto, **não medida**: um jogador que fica 10 minutos numa fase manda no máximo 30 pedidos (3 por minuto, bem abaixo do teto de 60). Cada pedido mantém o Neon acordado, e o teto de 100 horas de computação por mês é o limite que importa, porque o `POST` impede que o banco durma entre pedidos. Se o número de horas apertar, o ajuste é aumentar o intervalo de 20 s (mudança no navegador, sem tocar no servidor).
 
-**Pendência que muda esta conta:** hoje o navegador **não envia** esses pedidos (`enviarMarcos`, em `resources/js/conquistas/avisos.ts`, não é chamado por nenhum componente). Com o flag ligado como está, o escritório acrescenta **zero** pedidos de marcos e só as consultas e os bytes da tabela acima. Quando o envio for ligado, a conta do parágrafo anterior passa a valer e este teste precisa ser refeito.
+**Atualização:** o navegador agora envia os marcos (`motor/marcos.ts`: lote de até 20 ids, no máximo 1 pedido a cada 20 s e 1 ao sair da fase). A conta do parágrafo anterior passa a valer; refazer a medição com o flag ligado antes de lançar.
 
 ### Como medir com o flag ligado, quando fizer sentido
 

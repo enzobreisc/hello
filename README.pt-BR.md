@@ -82,7 +82,7 @@ O que é real e o que é encenado:
 | `/spec` e `/status` mostram a tabela de verdade e contagens de verdade. O bloco do escritório em `/status` esconde uma fase até 5 jogadores diferentes a visitarem. | As cenas são desenhos, e os objetos são adereços que apontam para telas reais. |
 | As lembranças são derivadas do progresso: a fase está fechada, então a lembrança existe. | Os sons são sintetizados, não gravações da época. |
 
-**Lacuna conhecida antes de ligar o flag:** o lado do servidor das visitas e das conquistas está pronto e testado (`POST /escritorio/{fase}/marcos`), mas o navegador ainda não envia as visitas. Enquanto não enviar, nenhuma conquista é concedida e os números do escritório em `/status` ficam vazios. Isso está na checklist de lançamento.
+O navegador envia as visitas aos objetos em lote (no máximo uma requisição a cada 20 s e uma ao sair da fase) para `POST /escritorio/{fase}/marcos`; é isso que concede as conquistas e alimenta os números do escritório em `/status`.
 
 ## Capturas
 
