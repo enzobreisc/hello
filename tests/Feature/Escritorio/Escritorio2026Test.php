@@ -12,8 +12,8 @@ function escritorio2026(): array
     return json_decode((string) file_get_contents(base_path('docs/escritorios/2026.json')), true);
 }
 
-it('2026 tem os 16 pontos do plano, na ordem e com os mesmos tipos', function () {
-    $esperado = [1 => 'editor', 2 => 'canal', 3 => 'canal', 4 => 'canal', 5 => 'canal', 6 => 'saida', 7 => 'guia', 8 => 'calendario', 9 => 'porta', 10 => 'npc', 11 => 'npc', 12 => 'npc', 13 => 'npc', 14 => 'passeio', 15 => 'segredo', 16 => 'lembranca'];
+it('2026 tem os 17 pontos do plano (os 16 do plano e o quadro Por dentro), na ordem e com os mesmos tipos', function () {
+    $esperado = [1 => 'editor', 2 => 'canal', 3 => 'canal', 4 => 'canal', 5 => 'canal', 6 => 'saida', 7 => 'guia', 8 => 'calendario', 9 => 'porta', 10 => 'npc', 11 => 'npc', 12 => 'npc', 13 => 'npc', 14 => 'passeio', 15 => 'segredo', 16 => 'lembranca', 17 => 'pordentro'];
     $real = [];
     foreach (escritorio2026()['objetos'] as $o) {
         $real[$o['numero']] = $o['tipo'];
@@ -32,13 +32,14 @@ it('2026 tem os 16 pontos do plano, na ordem e com os mesmos tipos', function ()
     ksort($doPlano);
     $esperadoNoPlano = $esperado;
     $esperadoNoPlano[9] = 'calendario';
+    unset($esperadoNoPlano[17]); // o quadro Por dentro (E9) não está no plano da época
     expect($doPlano)->toBe($esperadoNoPlano);
 });
 
-it('os ids do JSON e os do config são exatamente os mesmos (a lembrança fica de fora: nunca é marcada pelo cliente)', function () {
+it('os ids do JSON e os do config são exatamente os mesmos (a lembrança e o quadro Por dentro ficam de fora: um é derivado, o outro só abre outra página)', function () {
     foreach ([1985 => 1, 2026 => 6] as $ano => $fase) {
         $d = json_decode((string) file_get_contents(base_path("docs/escritorios/{$ano}.json")), true);
-        $doJson = collect($d['objetos'])->reject(fn ($o) => $o['tipo'] === 'lembranca')->map(fn ($o) => preg_replace('/^obj-/', '', $o['id']))->sort()->values()->all();
+        $doJson = collect($d['objetos'])->reject(fn ($o) => in_array($o['tipo'], ['lembranca', 'pordentro'], true))->map(fn ($o) => preg_replace('/^obj-/', '', $o['id']))->sort()->values()->all();
         $doConfig = collect(config('hello.escritorio_objetos')[$fase])->sort()->values()->all();
 
         expect($doJson)->toBe($doConfig, "{$ano}: JSON e config divergem");

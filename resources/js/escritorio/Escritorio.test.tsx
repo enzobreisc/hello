@@ -1,6 +1,9 @@
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { router } from '@inertiajs/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
+vi.mock('@inertiajs/react', async (original) => ({ ...(await original<typeof import('@inertiajs/react')>()), router: { visit: vi.fn() } }));
 
 import type { MensagemDeTarefa } from '../canais/tipos';
 import type { RespostaDaTentativa, TarefaDoJogo } from '../tipos';
@@ -534,5 +537,18 @@ describe('movimento', () => {
         fireEvent.click(objeto('obj-porta'));
         await waitFor(() => expect(document.querySelector('.esc-mundo')).not.toHaveAttribute('data-caminhando'));
         expect(document.querySelector('.esc-dev')).toHaveAttribute('transform', 'translate(359 0)');
+    });
+
+    it('o quadro "Por dentro" abre uma janela com os dois destinos: /spec e /status, e só navega no clique', async () => {
+        const user = userEvent.setup();
+        const quadro = { id: 'obj-pordentro', numero: 99, tipo: 'pordentro', rotulo: 'Quadro Por dentro', chegada: 'Você está no quadro.', descricao: 'Quadro.', area: conteudo.objetos[0].area, para: conteudo.objetos[0].para, atalho: null };
+        await montar(props({ conteudo: { ...conteudo, objetos: [...conteudo.objetos, quadro] } as unknown as EscritorioDoServidor }));
+        await user.click(objeto('obj-pordentro'));
+        const janela = await screen.findByRole('dialog', { name: 'Quadro Por dentro' });
+        expect(router.visit).not.toHaveBeenCalled();
+        await user.click(within(janela).getByRole('button', { name: 'Ver os números' }));
+        expect(router.visit).toHaveBeenCalledWith('/status');
+        await user.click(within(janela).getByRole('button', { name: 'Ver a folha de segurança' }));
+        expect(router.visit).toHaveBeenCalledWith('/spec');
     });
 });

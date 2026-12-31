@@ -6,6 +6,7 @@ use App\Contas\Jogador;
 use App\Correcao\Corretor;
 use App\Correcao\MedicaoDeCorrecao;
 use App\Correcao\Tentativa;
+use App\Escritorio\MarcoDoEscritorio;
 use App\Jornada\Tarefa;
 use App\Status\ServicosDoStatus;
 use Illuminate\Support\Carbon;
@@ -219,4 +220,54 @@ it('banco de correção fora do ar entra como falha na medição, e a tentativa 
     $this->get('/status')->assertInertia(fn (AssertableInertia $p) => $p
         ->where('correcao.fases.0.falhas', 1)
         ->where('correcao.fases.0.mediana_ms', null));
+});
+
+/** Marcos de `n` jogadores de mentira numa fase: cada um com `visitas` visitas em dois objetos. */
+function statusMarcos(int $fase, int $jogadores, int $visitas): void
+{
+    for ($i = 0; $i < $jogadores; $i++) {
+        $jogador = Jogador::create(['apelido' => "marco-{$fase}-{$i}", 'email' => "marco-{$fase}-{$i}@exemplo.com.br", 'password' => 'senha-xyz-123']);
+        foreach (['xt', 'telefone'] as $objeto) {
+            MarcoDoEscritorio::create(['jogador_id' => $jogador->id, 'fase' => $fase, 'objeto' => $objeto, 'visitas' => $visitas, 'primeira_em' => now()]);
+        }
+    }
+}
+
+it('com o escritório desligado a chave escritorio é nula e a página é a da versão 1', function () {
+    config(['hello.escritorio' => false]);
+    statusMarcos(1, 6, 2);
+
+    $this->get('/status')->assertOk()->assertInertia(fn (AssertableInertia $p) => $p
+        ->component('Status')
+        ->where('escritorio', null)
+        ->has('correcao.fases')
+        ->has('servicos', 3));
+});
+
+it('com o escritório ligado, as visitas por época somam e contam jogadores distintos, e época com poucos jogadores não mostra número', function () {
+    config(['hello.escritorio' => true, 'hello.fases_ativas' => [1, 2, 3, 4, 5, 6]]);
+    statusMarcos(1, 6, 3);  // 6 jogadores, 2 objetos, 3 visitas cada: 36 visitas
+    statusMarcos(2, 4, 9);  // abaixo do mínimo de 5 jogadores
+
+    $this->get('/status')->assertOk()->assertInertia(fn (AssertableInertia $p) => $p
+        ->has('escritorio.fases', 6)
+        ->where('escritorio.fases.0', ['numero' => 1, 'ano' => 1985, 'visitas' => 36, 'jogadores' => 6])
+        ->where('escritorio.fases.1', ['numero' => 2, 'ano' => 1989, 'visitas' => null, 'jogadores' => null])
+        ->where('escritorio.fases.5', ['numero' => 6, 'ano' => 2026, 'visitas' => null, 'jogadores' => null]));
+});
+
+it('sem nenhum marco, o bloco do escritório sai com as seis épocas sem número, e nada quebra', function () {
+    config(['hello.escritorio' => true, 'hello.fases_ativas' => [1, 2, 3, 4, 5, 6]]);
+
+    $this->get('/status')->assertOk()->assertInertia(fn (AssertableInertia $p) => $p
+        ->has('escritorio.fases', 6)
+        ->where('escritorio.fases.0.visitas', null));
+});
+
+it('o bloco do escritório respeita as fases ativas', function () {
+    config(['hello.escritorio' => true, 'hello.fases_ativas' => [1, 4, 6]]);
+
+    $this->get('/status')->assertOk()->assertInertia(fn (AssertableInertia $p) => $p
+        ->has('escritorio.fases', 3)
+        ->where('escritorio.fases.1.numero', 4));
 });

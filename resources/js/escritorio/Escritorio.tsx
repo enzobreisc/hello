@@ -1,5 +1,6 @@
 import './escritorio.css';
 
+import { router } from '@inertiajs/react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import BotaoSom from '../cutscenes/comum/BotaoSom';
@@ -41,7 +42,7 @@ export interface PropsDoEscritorio {
     aoAbrirPasseio: (tarefaId: string) => void;
 }
 
-type Janelas = { tipo: 'guia' | 'saida' | 'lembranca' | 'passeio'; objeto: ObjetoDoEscritorio };
+type Janelas = { tipo: 'guia' | 'saida' | 'lembranca' | 'passeio' | 'pordentro'; objeto: ObjetoDoEscritorio };
 
 /** O bloco `segredo` da época tem um contador por fase; o objeto com falas próprias tem o seu. */
 const CHAVE_DO_SEGREDO = (fase: number, proprio: string | null) => `hello:escritorio:segredo:${fase}${proprio ? `:${proprio}` : ''}`;
@@ -184,6 +185,9 @@ export default function Escritorio({ conteudo, fase, jogo, mesa, arquivo, logado
                     return;
                 case 'passeio':
                     setJanela({ tipo: 'passeio', objeto: o });
+                    return;
+                case 'pordentro':
+                    setJanela({ tipo: 'pordentro', objeto: o });
                     return;
             }
         },
@@ -393,6 +397,19 @@ export default function Escritorio({ conteudo, fase, jogo, mesa, arquivo, logado
                         </button>
                         <button type="button" className="esc-botao" onClick={() => aoAbrirPasseio(jogo.tarefa.id)}>
                             Abrir o Passeio
+                        </button>
+                    </div>
+                </Janela>
+            )}
+            {janela?.tipo === 'pordentro' && (
+                <Janela titulo={janela.objeto.rotulo} rotulo="por dentro" onFechar={fecharJanela}>
+                    <p>A folha de segurança mostra cada proteção do jogo com o teste que a prova. Os números mostram o que o servidor mede, sem jogador nenhum.</p>
+                    <div className="esc-janela-acoes">
+                        <button type="button" className="esc-botao esc-botao-sec" onClick={() => router.visit('/status')}>
+                            Ver os números
+                        </button>
+                        <button type="button" className="esc-botao" onClick={() => router.visit('/spec')}>
+                            Ver a folha de segurança
                         </button>
                     </div>
                 </Janela>

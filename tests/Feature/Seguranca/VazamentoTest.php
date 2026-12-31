@@ -5,9 +5,11 @@ require_once __DIR__.'/Ajudas.php';
 use App\Contas\Jogador;
 use App\Correcao\Corretor;
 use App\Correcao\Tentativa;
+use App\Escritorio\MarcoDoEscritorio;
 use App\Jornada\CatalogoDeTarefas;
 use App\Jornada\Progresso;
 use App\Jornada\Tarefa;
+use App\Status\ServicosDoStatus;
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\Route;
 
@@ -206,4 +208,58 @@ it('a prop do escritório não carrega nada escondido', function () {
     expect(array_intersect(chavesDe($props['escritorio']), CHAVES_PROIBIDAS))->toBe([]);
     // Nem a solução, nem o `fim`, nem os testes, nem as pistas: o escritório é cena e texto de cena.
     expect(array_intersect(chavesDe($props['escritorio']), ['solucao', 'solucao_comentada', 'pista', 'pistas', 'dica', 'dicas', 'codigo', 'code', 'fim', 'testes', 'restricoes', 'hl']))->toBe([]);
+});
+
+it('o /status ampliado do escritório não carrega jogador, objeto nem segredo', function () {
+    config([
+        'hello.escritorio' => true,
+        'hello.fases_ativas' => [1, 2, 3, 4, 5, 6],
+        'database.connections.pgsql.password' => 'senha-do-jogo-vazamento',
+        'database.connections.descartavel.password' => 'senha-descartavel-vazamento',
+    ]);
+    app()->instance(ServicosDoStatus::class, new class extends ServicosDoStatus
+    {
+        protected function sondar(): bool
+        {
+            return false;
+        }
+    });
+
+    // Seis jogadores com marcos na fase 6, para o número aparecer de verdade (abaixo de 5 ele sai nulo).
+    $ids = [];
+    foreach (range(1, 6) as $i) {
+        $j = Jogador::create(['apelido' => "vazamento-nome-{$i}", 'email' => "vazamento-{$i}@exemplo.com.br", 'password' => 'senha-vazamento-xyz']);
+        $ids[] = $j->id;
+        foreach (['obj-neide-secreta', 'obj-pordentro'] as $objeto) {
+            MarcoDoEscritorio::create(['jogador_id' => $j->id, 'fase' => 6, 'objeto' => $objeto, 'visitas' => 7, 'primeira_em' => now()]);
+        }
+    }
+
+    $this->post('/visitante')->assertRedirect();
+    $html = (string) $this->get('/status')->assertOk()->getContent();
+    $pagina = $this->get('/status')->viewData('page');
+    $props = $pagina['props'];
+    // O mesmo conteúdo pelo caminho do Inertia (JSON), que é o que o navegador pede nas visitas seguintes.
+    $json = $this->withHeaders(['X-Inertia' => 'true', 'X-Inertia-Version' => (string) $pagina['version']])->get('/status');
+
+    foreach ([$html, (string) $json->getContent()] as $corpo) {
+        foreach (['vazamento-nome-', 'vazamento-1@exemplo', 'senha-vazamento-xyz', 'obj-neide-secreta', 'obj-pordentro', 'senha-do-jogo-vazamento', 'senha-descartavel-vazamento', '"jogador_id"', '"objeto"'] as $proibido) {
+            expect($corpo)->not->toContain($proibido);
+        }
+        if ((string) config('app.key') !== '') {
+            expect($corpo)->not->toContain((string) config('app.key'));
+        }
+        semSegredosNem($corpo, '/status');
+    }
+
+    // A lista de chaves é fixa: o bloco novo só tem número da fase, ano, visitas e jogadores.
+    expect($props['escritorio'])->toHaveKey('fases')->and(array_keys($props['escritorio']))->toBe(['fases']);
+    foreach ($props['escritorio']['fases'] as $linha) {
+        expect(array_keys($linha))->toBe(['numero', 'ano', 'visitas', 'jogadores']);
+    }
+    expect(collect($props['escritorio']['fases'])->firstWhere('numero', 6))->toBe(['numero' => 6, 'ano' => 2026, 'visitas' => 84, 'jogadores' => 6]);
+    expect(array_intersect(chavesDe($props), [...CHAVES_PROIBIDAS, 'jogador_id', 'objeto', 'ip', 'email', 'apelido', 'password', 'codigo']))->toBe([]);
+    foreach ($ids as $id) {
+        expect(json_encode($props['escritorio']))->not->toContain("\"id\":{$id}");
+    }
 });

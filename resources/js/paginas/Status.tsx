@@ -13,6 +13,14 @@ export interface FaseStatus {
     falhas: number;
 }
 
+export interface FaseDoEscritorio {
+    numero: number;
+    ano: number;
+    /** null quando há poucos jogadores na época: o servidor não solta contagem pequena. */
+    visitas: number | null;
+    jogadores: number | null;
+}
+
 export interface ServicoStatus {
     nome: string;
     estado: "no_ar" | "fora";
@@ -24,6 +32,8 @@ export interface Props {
     correcao: { fases: FaseStatus[] } | null;
     /** ao_vivo: false quando o agente de IA não tem chave e a cota não é gasta. Sem o campo, a legenda não aparece. */
     ia: { usados: number; limite: number; ao_vivo?: boolean } | null;
+    /** Só existe com o escritório ligado (HELLO_ESCRITORIO); sem ele a chave é nula e a seção não aparece. */
+    escritorio?: { fases: FaseDoEscritorio[] } | null;
     servicos: ServicoStatus[];
 }
 
@@ -59,6 +69,7 @@ export default function Status({
     gerado_em,
     correcao,
     ia,
+    escritorio = null,
     servicos,
 }: Props) {
     const fases = correcao?.fases ?? [];
@@ -233,6 +244,72 @@ export default function Status({
                         </>
                     )}
                 </section>
+
+                {escritorio !== null && (
+                    <section
+                        className="status-bloco"
+                        aria-labelledby="status-escritorio"
+                    >
+                        <h2 id="status-escritorio">
+                            Visitas ao escritório por época
+                        </h2>
+                        <p className="suave">
+                            Soma das vezes que os objetos do escritório foram
+                            visitados, desde o início, e quantos jogadores
+                            diferentes visitaram. Épocas com poucos jogadores
+                            ficam em "poucos dados": contagem pequena demais
+                            quase aponta uma pessoa.
+                        </p>
+                        <div
+                            className="tabela-rolavel"
+                            role="region"
+                            aria-label="Visitas ao escritório por época"
+                            tabIndex={0}
+                        >
+                            <table className="tabela-status">
+                                <caption className="visualmente-oculto">
+                                    Visitas ao escritório por época
+                                </caption>
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Época</th>
+                                        <th scope="col" className="num">
+                                            Visitas
+                                        </th>
+                                        <th scope="col" className="num">
+                                            Jogadores
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {escritorio.fases.map((f) => (
+                                        <tr key={f.numero}>
+                                            <th scope="row">
+                                                <span className="ano">
+                                                    {f.ano}
+                                                </span>
+                                            </th>
+                                            {f.visitas === null ? (
+                                                <td className="num" colSpan={2}>
+                                                    poucos dados
+                                                </td>
+                                            ) : (
+                                                <>
+                                                    <td className="num">
+                                                        {f.visitas}
+                                                    </td>
+                                                    <td className="num">
+                                                        {f.jogadores}
+                                                    </td>
+                                                </>
+                                            )}
+                                        </tr>
+                                    ))}
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+                )}
 
                 <p className="suave status-rodape">
                     Atualizado às{" "}

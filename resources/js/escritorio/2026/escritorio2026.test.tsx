@@ -39,8 +39,8 @@ const emBranco = (n: number) => document.querySelectorAll('rect[stroke-dasharray
 describe('o contrato de 2026 no motor', () => {
     const g = construirGrafo(conteudo.waypoints, conteudo.ligacoes);
 
-    it('tem os 16 pontos do plano e o grafo é conexo, com todo objeto parando num waypoint que existe', () => {
-        expect(objetos.map((o) => o.numero)).toEqual(Array.from({ length: 16 }, (_, i) => i + 1));
+    it('tem os 17 pontos (16 do plano e o quadro Por dentro) e o grafo é conexo, com todo objeto parando num waypoint que existe', () => {
+        expect(objetos.map((o) => o.numero)).toEqual(Array.from({ length: 17 }, (_, i) => i + 1));
         for (const w of conteudo.waypoints) expect(caminhoMaisCurto(g, conteudo.dev.inicio, w.id).length).toBeGreaterThan(0);
         for (const o of objetos) expect(g.pontos.has(o.para)).toBe(true);
         expect(g.pontos.has(conteudo.dev.inicio)).toBe(true);
@@ -283,11 +283,11 @@ describe('o escritório de 2026 montado', () => {
     });
     afterEach(cleanup);
 
-    it('mostra a pílula, a cena com o progresso e os 15 pontos de antes do fim (a parede só aparece com a porta aberta)', async () => {
+    it('mostra a pílula, a cena com o progresso e os 16 pontos de antes do fim (a parede só aparece com a porta aberta)', async () => {
         await montar(props());
         expect(screen.getByText('2026 · Agentes de IA')).toBeInTheDocument();
         expect(screen.getByRole('group', { name: 'Andar do Time de Produto, 2026, 2 de 5 tarefas' })).toBeInTheDocument();
-        expect(document.querySelectorAll('.esc-obj')).toHaveLength(14);
+        expect(document.querySelectorAll('.esc-obj')).toHaveLength(15);
         expect(objeto('obj-lembrancas')).toBeNull();
         expect(objeto('obj-passeio')).toBeNull();
         expect(screen.getByRole('button', { name: /^Painel de alertas\. Tela de alertas.*mensage/ })).toBeInTheDocument();
@@ -296,7 +296,7 @@ describe('o escritório de 2026 montado', () => {
     it('o Hello só oferece o Passeio nas tarefas que têm Passeio', async () => {
         await montar(props({ jogo: jogoDe(0), mesa: mesaDe(md1) }));
         expect(objeto('obj-passeio')).not.toBeNull();
-        expect(document.querySelectorAll('.esc-obj')).toHaveLength(15);
+        expect(document.querySelectorAll('.esc-obj')).toHaveLength(16);
     });
 
     it('com 5/5 mas sem ler o fechamento da Tânia, a porta continua trancada e a parede não aparece', async () => {

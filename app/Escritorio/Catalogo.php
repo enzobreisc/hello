@@ -12,7 +12,7 @@ final class Catalogo
     public const ANO_DA_FASE = [1 => 1985, 2 => 1989, 3 => 2000, 4 => 2005, 5 => 2015, 6 => 2026];
 
     /** Tipos de ponto (docs/v2/escritorios/_modelo-de-interacao.md). */
-    public const TIPOS = ['editor', 'canal', 'npc', 'guia', 'saida', 'calendario', 'lembranca', 'segredo', 'passeio', 'porta'];
+    public const TIPOS = ['editor', 'canal', 'npc', 'guia', 'saida', 'calendario', 'lembranca', 'segredo', 'passeio', 'porta', 'pordentro'];
 
     /** Como a lembrança aparece: `folha` (frente e verso, como o caderno de 1985) ou `peca` (um objeto só, com legenda). */
     public const FORMATOS_DA_LEMBRANCA = ['folha', 'peca'];

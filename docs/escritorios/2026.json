@@ -123,6 +123,11 @@
       "id": "obj-lembrancas", "numero": 16, "tipo": "lembranca", "rotulo": "Parede de lembranças", "chegada": "Você está na parede de lembranças.",
       "descricao": "Parede com uma moldura para cada época. Só se enche com o que você ganhou, quando a fase fecha.",
       "area": { "x": 934, "y": 70, "w": 322, "h": 162 }, "para": "w-porta"
+    },
+    {
+      "id": "obj-pordentro", "numero": 17, "tipo": "pordentro", "rotulo": "Quadro Por dentro", "chegada": "Você está no quadro Por dentro.",
+      "descricao": "Quadro na parede, ao lado da Neide, com as proteções do jogo. Abre a folha de segurança e os números do servidor.",
+      "area": { "x": 252, "y": 329, "w": 156, "h": 167 }, "para": "w-neide"
     }
   ],
   "npcs": [

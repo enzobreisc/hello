@@ -69,7 +69,7 @@ it('os ids do JSON de 2005 são exatamente os do config (menos a lembrança, que
 it('os ids de todo escritório entregue batem com o config da fase', function () {
     foreach (glob(base_path('docs/escritorios/*.json')) ?: [] as $arquivo) {
         $d = json_decode((string) file_get_contents($arquivo), true);
-        $ids = collect($d['objetos'])->reject(fn ($o) => $o['tipo'] === 'lembranca')->map(fn ($o) => preg_replace('/^obj-/', '', $o['id']))->values()->all();
+        $ids = collect($d['objetos'])->reject(fn ($o) => in_array($o['tipo'], ['lembranca', 'pordentro'], true))->map(fn ($o) => preg_replace('/^obj-/', '', $o['id']))->values()->all();
 
         expect($ids)->toEqualCanonicalizing(config('hello.escritorio_objetos')[$d['fase']], "{$d['ano']}: ids do JSON e do config divergem");
     }
