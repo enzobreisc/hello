@@ -91,7 +91,8 @@
     {
       "id": "obj-panelas", "numero": 16, "tipo": "segredo", "rotulo": "Caixas de panelas", "chegada": "Você está perto das caixas de panelas.", "atalho": 9,
       "descricao": "Caixas de panelas empilhadas até o teto: o estoque do Sr. Valadares.",
-      "area": { "x": 962, "y": 364, "w": 96, "h": 236 }, "para": "w-panelas"
+      "area": { "x": 962, "y": 364, "w": 96, "h": 236 }, "para": "w-panelas",
+      "some_quando": "porta_aberta"
     }
   ],
   "npcs": [

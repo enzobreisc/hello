@@ -34,7 +34,14 @@ export interface ObjetoDoEscritorio {
     npc?: string;
     /** Só no `segredo`: as falas deste objeto. Sem elas, vale o bloco `segredo` da época. */
     falas?: string[];
+    /** Some da cena, da lista e dos atalhos enquanto o estado vale (só segredo, guia e saída). */
+    some_quando?: EstadoDeVisibilidade;
+    /** Só existe enquanto o estado vale. Não vem junto com `some_quando`. */
+    so_quando?: EstadoDeVisibilidade;
 }
+
+/** `porta_aberta`: 5/5 e fechamento lido, o mesmo momento em que a arte troca para o cenário de dezembro. */
+export type EstadoDeVisibilidade = 'porta_aberta' | 'porta_trancada';
 
 export interface NpcDoEscritorio {
     id: string;

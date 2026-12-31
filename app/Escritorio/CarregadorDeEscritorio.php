@@ -230,6 +230,19 @@ class CarregadorDeEscritorio
                     self::listaDeFalas($o['falas'], "{$id}.falas", $erros);
                 }
             }
+            foreach (['some_quando', 'so_quando'] as $campo) {
+                if (! array_key_exists($campo, $o)) {
+                    continue;
+                }
+                if (! in_array($tipo, Catalogo::TIPOS_QUE_SOMEM, true)) {
+                    $erros[] = "{$id}.{$campo} só existe em objeto do tipo ".implode(', ', Catalogo::TIPOS_QUE_SOMEM).'.';
+                } elseif (! is_string($o[$campo]) || ! in_array($o[$campo], Catalogo::ESTADOS_DE_VISIBILIDADE, true)) {
+                    $erros[] = "{$id}.{$campo} deve ser um de: ".implode(', ', Catalogo::ESTADOS_DE_VISIBILIDADE).'.';
+                }
+            }
+            if (array_key_exists('some_quando', $o) && array_key_exists('so_quando', $o)) {
+                $erros[] = "{$id}: use some_quando ou so_quando, não os dois.";
+            }
             if ($tipo === 'guia' && (! is_string($o['guia'] ?? null) || preg_match('/^[a-z]{1,5}$/', $o['guia']) !== 1)) {
                 $erros[] = "{$id}.guia deve ser a linguagem do guia (\"asm\").";
             }
@@ -539,6 +552,11 @@ class CarregadorDeEscritorio
             }
             if ($o['tipo'] === 'npc') {
                 $saida['npc'] = (string) $o['npc'];
+            }
+            foreach (['some_quando', 'so_quando'] as $campo) {
+                if (isset($o[$campo])) {
+                    $saida[$campo] = (string) $o[$campo];
+                }
             }
             if ($o['tipo'] === 'segredo' && isset($o['falas'])) {
                 $saida['falas'] = array_values(array_map('strval', $o['falas']));

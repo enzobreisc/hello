@@ -127,7 +127,40 @@ it('waypoint, ligação e objeto apontando para o que não existe são recusados
     'NPC que abre objeto que não é canal' => [fn (&$d) => $d['npcs'][0]['abre'] = 'obj-xt', 'npc naldo.abre'],
     'NPC que abre canal onde o remetente não escreve' => [fn (&$d) => $d['npcs'][0]['abre'] = 'obj-telefone', 'onde o remetente naldo não escreve'],
     'NPC que sai com valor que não é booleano' => [fn (&$d) => $d['npcs'][0]['sai_ao_fechar'] = 'sim', 'sai_ao_fechar'],
+    'some_quando com estado que não existe' => [fn (&$d) => $d['objetos'][6]['some_quando'] = 'sempre', 'obj-balde.some_quando deve ser um de'],
+    'so_quando com valor que não é texto' => [fn (&$d) => $d['objetos'][6]['so_quando'] = ['porta_aberta'], 'obj-balde.so_quando deve ser um de'],
+    'some_quando e so_quando no mesmo objeto' => [function (&$d) {
+        $d['objetos'][6]['some_quando'] = 'porta_aberta';
+        $d['objetos'][6]['so_quando'] = 'porta_trancada';
+    }, 'use some_quando ou so_quando, não os dois'],
+    'some_quando na porta' => [fn (&$d) => $d['objetos'][array_search('porta', array_column($d['objetos'], 'tipo'))]['some_quando'] = 'porta_aberta', 'só existe em objeto do tipo segredo, guia, saida'],
+    'so_quando no editor' => [fn (&$d) => $d['objetos'][0]['so_quando'] = 'porta_aberta', 'obj-xt.so_quando só existe em objeto do tipo'],
 ]);
+
+it('some_quando e so_quando de um segredo chegam ao navegador, e só nele', function () {
+    $d = escritorioValidoParaTeste();
+    $d['objetos'][6]['some_quando'] = 'porta_aberta';
+    expect($d['objetos'][6]['tipo'])->toBe('segredo')
+        ->and(errosDoEscritorio($d))->toBe([]);
+
+    $c = carregadorDeEscritorioCom(['1985.json' => json_encode($d)])->doAno(1985)->paraNavegador();
+    expect($c['objetos'][6]['some_quando'])->toBe('porta_aberta')
+        ->and($c['objetos'][6])->not->toHaveKey('so_quando')
+        ->and($c['objetos'][0])->not->toHaveKey('some_quando')->not->toHaveKey('so_quando');
+
+    $d['objetos'][6]['so_quando'] = 'porta_aberta';
+    unset($d['objetos'][6]['some_quando']);
+    $c = carregadorDeEscritorioCom(['1985.json' => json_encode($d)])->doAno(1985)->paraNavegador();
+    expect($c['objetos'][6]['so_quando'])->toBe('porta_aberta')->and($c['objetos'][6])->not->toHaveKey('some_quando');
+});
+
+it('2005 esconde as caixas de panelas quando a porta abre (a arte as tira no mesmo momento)', function () {
+    $d = json_decode((string) file_get_contents(base_path('docs/escritorios/2005.json')), true);
+    $panelas = collect($d['objetos'])->firstWhere('id', 'obj-panelas');
+
+    expect(errosDoEscritorio($d, 2005))->toBe([])
+        ->and($panelas['some_quando'])->toBe('porta_aberta');
+});
 
 it('a lembrança e o calendário de cada época chegam ao navegador campo a campo', function () {
     $d = escritorioValidoParaTeste();
