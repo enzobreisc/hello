@@ -63,7 +63,7 @@
     },
     {
       "id": "obj-porta", "numero": 10, "tipo": "porta", "rotulo": "Porta de saída", "chegada": "Você está na porta de saída.", "atalho": 8,
-      "descricao": "A porta de saída do escritório, trancada com um cadeado de papel até as cinco tarefas terminarem.",
+      "descricao": "A porta de saída do escritório. O cadeado de papel só cai quando as cinco tarefas terminam.",
       "area": { "x": 1090, "y": 206, "w": 170, "h": 394 }, "para": "w-porta"
     },
     {

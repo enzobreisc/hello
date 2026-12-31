@@ -43,7 +43,7 @@
     {
       "id": "obj-modem", "numero": 4, "tipo": "canal", "rotulo": "Modem (#agencia)", "chegada": "Você está no modem, ouvindo a sala #agencia.", "atalho": 4,
       "descricao": "Modem externo de 56 mil, com os LEDs RD e SD piscando. A sala #agencia sai daqui: o Rubão grita e o Tico responde.",
-      "area": { "x": 350, "y": 676, "w": 150, "h": 104 }, "para": "w-modem",
+      "area": { "x": 350, "y": 692, "w": 150, "h": 88 }, "para": "w-modem",
       "canal": "irc", "de": ["rubao", "tico"]
     },
     {
@@ -79,7 +79,7 @@
     },
     {
       "id": "obj-porta", "numero": 9, "tipo": "porta", "rotulo": "Porta da casa", "chegada": "Você está na porta da casa.", "atalho": 9,
-      "descricao": "Porta da casa, trancada até as cinco tarefas terminarem.",
+      "descricao": "Porta da casa. O expediente só acaba quando as cinco tarefas terminam.",
       "area": { "x": 1090, "y": 352, "w": 150, "h": 248 }, "para": "w-porta"
     },
     {
